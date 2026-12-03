@@ -1,0 +1,2 @@
+# Filled Supabase config stays out of this test site. Sync is off.
+js/sync-config.js
