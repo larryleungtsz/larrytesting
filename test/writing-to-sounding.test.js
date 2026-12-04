@@ -1,7 +1,7 @@
 /**
  * writing_to_sounding runner. These cases use an in-memory quiz.
- * The shipped bank is writing_shadowing. This objective stays on the
- * schedule with no Q30 quiz files.
+ * The shipped bank is empty. This objective stays on the schedule
+ * with no Q30 quiz files.
  *   node test/writing-to-sounding.test.js
  */
 'use strict';
@@ -12,7 +12,6 @@ const path = require('path');
 
 const root = path.join(__dirname, '..');
 const QuizRunner = require(path.join(root, 'js/quiz-runner.js'));
-const Schedule = require(path.join(root, 'js/schedule.js'));
 
 const failed = [];
 
@@ -187,17 +186,12 @@ function choiceButtons(root) {
   });
 }
 
-test('writing_to_sounding stays on T01 and its quiz files are not in the bank', function () {
+test('Q30 quiz files are absent and writing_to_sounding stays on T01', function () {
   const groups = JSON.parse(read('data/groups.json'));
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(groups.groups.length, 1);
-  const group = groups.groups[0];
-  assert.strictEqual(group.slug, 'goku-semai-roji');
-  assert.strictEqual(group.chunks.length, 10);
-  group.chunks.forEach(function (chunk) {
-    assert.strictEqual(chunk.already_introduced, true);
-  });
+  assert.deepStrictEqual(groups.groups, []);
+  assert.deepStrictEqual(manifest.quizzes, []);
   assert.deepStrictEqual(schedule.chunk_schedule.writing_to_sounding, ['T01']);
   assert.deepStrictEqual(schedule.chunk_schedule.sounding_to_writing, ['T01']);
   assert.deepStrictEqual(schedule.chunk_schedule.input_method, ['T01']);
@@ -206,15 +200,7 @@ test('writing_to_sounding stays on T01 and its quiz files are not in the bank', 
   const files = fs.readdirSync(path.join(root, 'data/quizzes')).filter(function (name) {
     return name.endsWith('.json');
   });
-  files.forEach(function (name) {
-    assert.ok(name.indexOf('writing-to-sounding') === -1, name);
-    assert.ok(name.indexOf('input-method') === -1, name);
-    assert.ok(name.indexOf('sounding-to-writing') === -1, name);
-  });
-  manifest.quizzes.forEach(function (meta) {
-    assert.ok(meta.objective !== 'writing_to_sounding', meta.quiz_id);
-    assert.ok(meta.quiz_id.indexOf('writing-to-sounding') === -1, meta.quiz_id);
-  });
+  assert.deepStrictEqual(files, []);
 });
 
 test('objective label is 詞寫法 → Sounding and the report shows the Name', function () {

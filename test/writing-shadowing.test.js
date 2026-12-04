@@ -1,13 +1,13 @@
 /**
- * Q13 writing_shadowing on the shipped roji quizzes.
- * self_check false uses 確認, trims, compares to target, and fails with 寫法不對.
- * self_check true still uses the ✓/✗ bar. Other objectives are not graded here.
+ * Q13 writing_shadowing runner. These cases use an in-memory quiz.
+ * self_check false (system-check) uses 確認, shows 請輸入。, trims, compares
+ * to target, and fails with 寫法不對. A missing instruction falls back to 請輸入.
+ * self_check true still uses the ✓/✗ bar. The shipped bank is empty.
  *   node test/writing-shadowing.test.js
  */
 'use strict';
 
 const assert = require('assert');
-const fs = require('fs');
 const path = require('path');
 
 const root = path.join(__dirname, '..');
@@ -111,8 +111,23 @@ function click(node) {
 
 installDom();
 
-test('shipped Q13 quiz auto-checks: trim, 寫法不對, then pass', function () {
-  const quiz = JSON.parse(fs.readFileSync(path.join(root, 'data/quizzes/writing-roji-1-v2.json'), 'utf8'));
+test('system-check writing slide auto-checks: trim, 寫法不對, then pass', function () {
+  const quiz = {
+    quiz_id: 'writing-system-check',
+    objective: 'writing_shadowing',
+    level: 1,
+    variant: 1,
+    sentence: '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。',
+    chunk: { id: 1, text: '極く' },
+    slides: [
+      {
+        type: 'writing',
+        instruction: '請輸入。',
+        target: '極く',
+        self_check: false,
+      },
+    ],
+  };
   assert.strictEqual(quiz.slides[0].self_check, false);
   const rootEl = document.createElement('div');
   let passed = 0;
@@ -162,6 +177,28 @@ test('self_check true still uses the tick bar and does not say 寫法不對', fu
   });
   assert.strictEqual(feedback.textContent, '再試');
   assert.ok(feedback.textContent.indexOf('寫法不對') === -1);
+});
+
+test('a writing slide with no instruction falls back to 請輸入', function () {
+  const quiz = {
+    quiz_id: 'writing-instruction-fallback',
+    objective: 'writing_shadowing',
+    level: 1,
+    slides: [
+      {
+        type: 'writing',
+        target: '極く',
+        self_check: false,
+      },
+    ],
+  };
+  const rootEl = document.createElement('div');
+  QuizRunner.run(quiz, rootEl, {});
+  const instruction = find(rootEl, function (node) { return node.className === 'instruction'; });
+  const submit = find(rootEl, function (node) { return node.tagName === 'BUTTON' && node.textContent === '確認'; });
+  assert.strictEqual(instruction.textContent, '請輸入');
+  assert.ok(submit);
+  assert.ok(!find(rootEl, function (node) { return node.className === 'self-check'; }));
 });
 
 if (failed.length) {
