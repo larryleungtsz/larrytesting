@@ -20,6 +20,7 @@
   var OBJECTIVE_LABELS = {
     example_sentences_listening: '例句聆聽',
     gloss_to_palace_tap: '解釋對應宮殿',
+    input_method: '輸入法',
     loci_description_tap: '地點描述點選',
     meaning_object_select_and_tap: '意思物件選擇並點選',
     // Q19 Cloze: one slide (chunk + blanked L1 cards). Soft GO content still later.
@@ -59,10 +60,31 @@
     return named || key || '—';
   }
 
+  /**
+   * input_method hides the official written form until the learner passes.
+   * The passage sentence contains every chunk's Name, so it stays out of the
+   * report as well. After a correct answer, chunk text (this Name only) may show.
+   */
+  function concealsInputMethodAnswer(quiz, ctx) {
+    return !!(quiz && quiz.objective === 'input_method' && !(ctx && ctx.revealOfficial));
+  }
+
   function groupDisplay(quiz, ctx) {
     ctx = ctx || {};
     var title = ctx.groupTitle ? String(ctx.groupTitle) : '';
     var slug = ctx.groupSlug ? String(ctx.groupSlug) : '';
+    if (quiz && quiz.objective === 'input_method') {
+      var sentence = quiz.sentence ? String(quiz.sentence) : '';
+      if (sentence && title.indexOf(sentence) !== -1) title = '';
+      if (concealsInputMethodAnswer(quiz, ctx)) {
+        var official = quiz.chunk && quiz.chunk.text ? String(quiz.chunk.text) : '';
+        var ctxText = ctx.chunkText ? String(ctx.chunkText) : '';
+        if (official && title.indexOf(official) !== -1) title = '';
+        if (ctxText && title.indexOf(ctxText) !== -1) title = '';
+      }
+      if (title && slug) return title + '（' + slug + '）';
+      return title || slug || '—';
+    }
     if (!title && !slug && quiz && quiz.sentence) title = String(quiz.sentence);
     if (title && slug) return title + '（' + slug + '）';
     return title || slug || '—';
@@ -74,8 +96,10 @@
     var chunk = quiz && quiz.chunk && typeof quiz.chunk === 'object' ? quiz.chunk : null;
     var id = chunk && chunk.id != null ? chunk.id : (ctx.chunkId != null ? ctx.chunkId : null);
     var text = '';
-    if (chunk && chunk.text) text = String(chunk.text);
-    else if (ctx.chunkText) text = String(ctx.chunkText);
+    if (!concealsInputMethodAnswer(quiz, ctx)) {
+      if (chunk && chunk.text) text = String(chunk.text);
+      else if (ctx.chunkText) text = String(ctx.chunkText);
+    }
     if (kind === 'passage') return '整段 / n/a';
     if (kind === 'sentence') {
       var sentenceText = ctx.sentenceText ? String(ctx.sentenceText) : '';
@@ -156,8 +180,7 @@
 
   /** 「回報問題」 — collapsed until tapped; one Copy writes the plain-text block. */
   function mountReport(quiz, hooks) {
-    var ctx = (hooks && hooks.context) || {};
-    var text = formatReport(quiz, ctx);
+    var ctx = Object.assign({}, (hooks && hooks.context) || {});
     var wrap = el('div', 'report-problem');
     var toggle = el('button', 'btn btn-ghost report-toggle', '回報問題');
     toggle.type = 'button';
@@ -168,7 +191,11 @@
     panel.id = 'report-panel';
     panel.hidden = true;
 
-    var block = el('pre', 'report-text', text);
+    var block = el('pre', 'report-text');
+    function paintReport() {
+      block.textContent = formatReport(quiz, ctx);
+    }
+    paintReport();
     var side = el('div', 'report-side');
     var copyBtn = el('button', 'btn report-copy', '複製');
     copyBtn.type = 'button';
@@ -203,6 +230,14 @@
 
     wrap.appendChild(toggle);
     wrap.appendChild(panel);
+    wrap.refreshReport = function (patch) {
+      if (patch && typeof patch === 'object') {
+        Object.keys(patch).forEach(function (key) {
+          ctx[key] = patch[key];
+        });
+      }
+      paintReport();
+    };
     return wrap;
   }
 
@@ -666,6 +701,17 @@
    * order_text is correct when chosen indexes equal correct_order.
    * Indexes refer to slide.options, not the shuffled display.
    */
+  /**
+   * input_method: trim(input) against trim(slide.correct).
+   * correct is the same romaji as the prompt, not the official written form.
+   * null / undefined count as empty. Comparison is case-sensitive.
+   */
+  function gradeInputMethod(input, correct) {
+    var got = input == null ? '' : String(input).trim();
+    var want = correct == null ? '' : String(correct).trim();
+    return got === want;
+  }
+
   function gradeOrderText(correctOrder, chosenIndexes) {
     if (!Array.isArray(correctOrder) || !Array.isArray(chosenIndexes)) return false;
     if (correctOrder.length === 0 || correctOrder.length !== chosenIndexes.length) return false;
@@ -898,10 +944,11 @@
     const status = el('div', 'quiz-status');
     const body = el('div', 'quiz-body');
     const feedback = el('div', 'quiz-feedback');
+    const reportNode = mountReport(quiz, hooks);
     root.appendChild(status);
     root.appendChild(body);
     root.appendChild(feedback);
-    root.appendChild(mountReport(quiz, hooks));
+    root.appendChild(reportNode);
 
     function setStatus() {
       status.textContent =
@@ -913,10 +960,11 @@
         slides.length;
     }
 
-    function finishPass() {
+    function finishPass(delayMs) {
       feedback.textContent = '正確！';
       feedback.className = 'quiz-feedback ok';
-      setTimeout(() => hooks.onPass && hooks.onPass(quiz), 400);
+      var wait = delayMs == null ? 400 : delayMs;
+      setTimeout(() => hooks.onPass && hooks.onPass(quiz), wait);
     }
 
     function showFail(msg) {
@@ -1854,6 +1902,56 @@
         return;
       }
 
+      if (type === 'input_method') {
+        // One page: romaji prompt only. Latin letters, not a Japanese IME.
+        // Wrong shows 「輸入法不對」 and does not reveal the official Name.
+        // Right passes, then shows slide.official_name.
+        body.appendChild(el('p', 'prompt', slide.text || ''));
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'writing-input input-method-input';
+        input.lang = 'en';
+        input.inputMode = 'text';
+        input.autocomplete = 'off';
+        input.autocapitalize = 'none';
+        input.spellcheck = false;
+        input.setAttribute('autocorrect', 'off');
+        input.setAttribute('enterkeyhint', 'done');
+        input.setAttribute('aria-label', '羅馬字');
+        body.appendChild(input);
+        const submit = el('button', 'btn btn-primary', '確認');
+        submit.type = 'button';
+        var locked = false;
+        function submitInputMethod() {
+          if (locked) return;
+          if (!gradeInputMethod(input.value, slide.correct)) {
+            showFail('輸入法不對');
+            input.focus();
+            return;
+          }
+          locked = true;
+          input.disabled = true;
+          submit.disabled = true;
+          var name = slide.official_name == null ? '' : String(slide.official_name);
+          if (name) body.appendChild(el('p', 'writing-target official-name', name));
+          if (reportNode.refreshReport) reportNode.refreshReport({ revealOfficial: true });
+          idx++;
+          var delay = 2000;
+          if (idx >= slides.length) finishPass(delay);
+          else setTimeout(function () { renderSlide(); }, delay);
+        }
+        submit.addEventListener('click', submitInputMethod);
+        input.addEventListener('keydown', function (evt) {
+          if (evt.key === 'Enter') {
+            evt.preventDefault();
+            submitInputMethod();
+          }
+        });
+        body.appendChild(submit);
+        input.focus();
+        return;
+      }
+
       if (type === 'writing') {
         body.appendChild(el('p', 'instruction', slide.instruction || '請抄寫'));
         if (slide.target) body.appendChild(el('p', 'writing-target', slide.target));
@@ -2095,6 +2193,7 @@
     placementAfterReturnMisplaced: placementAfterReturnMisplaced,
     hotspotRect: hotspotRect,
     audioListenAdvanceLabel: audioListenAdvanceLabel,
+    gradeInputMethod: gradeInputMethod,
     gradeOrderText: gradeOrderText,
     orderTextSlideShown: orderTextSlideShown,
   };

@@ -32,7 +32,19 @@
     return;
   }
 
-  titleEl.textContent = group.title || group.sentence;
+  const passageTitle = group.title || group.sentence;
+  titleEl.textContent = passageTitle;
+
+  function showPassageTitle() {
+    titleEl.textContent = passageTitle;
+  }
+
+  function showRunningTitle(quiz) {
+    // The passage title is the full sentence, which contains every official Name.
+    // Keep it off the page while an input_method question is on screen.
+    if (quiz && quiz.objective === 'input_method') titleEl.textContent = '輸入法';
+    else showPassageTitle();
+  }
   const nowParam = params.get('now');
   const nowMs = nowParam ? new Date(nowParam).getTime() : Date.now();
   const nowIso = new Date(nowMs).toISOString();
@@ -423,6 +435,7 @@
     doneEl.hidden = true;
     runnerEl.hidden = false;
     if (!queue.length) {
+      showPassageTitle();
       runnerEl.hidden = true;
       doneEl.hidden = false;
       if (fixtureMode) {
@@ -442,6 +455,7 @@
     const item = queue[0];
     if (activeSession && !item.fixture) activeSession.startQuiz(item.meta);
     const quiz = item.quiz || await (await fetch(item.meta.file)).json();
+    showRunningTitle(quiz);
     const chunk = item.meta.kind === 'chunk' ? chunkMeta(item.meta.chunk_id) : null;
     const sentenceRow =
       item.meta.kind === 'sentence'
@@ -478,6 +492,7 @@
   }
 
   function abortPracticeStart() {
+    showPassageTitle();
     activeSession = null;
     sessionSaved = false;
     const btn = document.getElementById('start-btn');
@@ -518,6 +533,9 @@
   startBtn.addEventListener('click', () => {
     startBtn.setAttribute('data-practice-started', '1');
     startBtn.hidden = true;
+    if (queue[0] && queue[0].meta && queue[0].meta.objective === 'input_method') {
+      showRunningTitle(queue[0].meta);
+    }
     sessionSaved = false;
     try {
       if (!fixtureMode) {

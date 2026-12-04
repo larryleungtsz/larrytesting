@@ -344,11 +344,28 @@ test('skip, skipped, already_introduced, and shared_with_prior_group are exclude
   assert.strictEqual(SM.chunkIsLearnExcluded({ shared_with_prior_group: '' }), false);
 });
 
-test('empty groups.json has no learn-excluded chunk keys', function () {
+test('empty group list has no learn-excluded chunk keys', function () {
+  var set = SM.learnExcludedKeySet({ groups: [] });
+  assert.deepStrictEqual(Object.keys(set), []);
+});
+
+test('shipped input_method chunks are already introduced so they are not counted as new words', function () {
   var groups = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/groups.json'), 'utf8'));
   var set = SM.learnExcludedKeySet(groups);
-  assert.deepStrictEqual(groups.groups, []);
-  assert.deepStrictEqual(Object.keys(set), []);
+  assert.strictEqual(groups.groups.length, 1);
+  var keys = Object.keys(set).sort();
+  assert.deepStrictEqual(keys, [
+    'goku-semai-roji:1',
+    'goku-semai-roji:10',
+    'goku-semai-roji:2',
+    'goku-semai-roji:3',
+    'goku-semai-roji:4',
+    'goku-semai-roji:5',
+    'goku-semai-roji:6',
+    'goku-semai-roji:7',
+    'goku-semai-roji:8',
+    'goku-semai-roji:9',
+  ]);
 });
 
 test('resolveEnteredT1At stamps the crossing and does not invent past-T1 dates', function () {
