@@ -1,6 +1,6 @@
 # larrytesting — TEST / 測試
 
-呢個係 Passage Group 練習站嘅**測試副本**。架構同正式站一樣。唔係正式站。而家只得一條測試 passage，用嚟練 `writing_to_sounding`。
+呢個係 Passage Group 練習站嘅**測試副本**。架構同正式站一樣。唔係正式站。而家只得一條測試 passage，用嚟練 Q13 `writing_shadowing`（書寫跟讀，system-check）。
 
 | | |
 |---|---|
@@ -13,15 +13,15 @@
 
 ## 測試題
 
-只得一條 passage，10 題 `writing_to_sounding`（詞寫法 → Sounding）。冇抄正式站嘅音頻、fixture，或者其他題目。`input_method` 同 `sounding_to_writing` runner 仲喺度，chunk schedule 嘅 T01 都仲有呢兩個 objective，但冇 Q28、Q29 題目 JSON。
+題庫唔係空嘅。只得一條 passage，10 題 Q13 `writing_shadowing`（`writing-roji-1-v2` … `writing-roji-10-v2`）。每一題一頁：slide type `writing`，instruction 係「請抄寫。」，target 係正式 Name，`self_check` 係 `false`。冇 feedback。撳「確認」之後會 trim，再同 target 比較。寫錯只顯示「寫法不對」。冇抄正式站嘅音頻、fixture，或者其他題目。冇 Q28、Q29、Q30 題目 JSON。`writing_to_sounding`、`sounding_to_writing` 同 `input_method` runner 仲喺度，chunk schedule 嘅 T01 都仲有呢三個 objective。
 
 句子：極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。
 
-首頁會見到呢句。Slug 係 `goku-semai-roji`。10 個 chunk 都標 `already_introduced`，所以第一次打開 10 題一齊喺 T01 到期。`writing_to_sounding` 排喺 chunk schedule 嘅 T01。`input_method` 同 `sounding_to_writing` 都仲喺 T01，就算冇對應題目。如果當新 chunk，做完第一題會停喺 T02，後面嘅 chunk 就入唔到。
+首頁會見到呢句。Slug 係 `goku-semai-roji`。10 個 chunk 都標 `already_introduced`，所以第一次打開 10 題一齊喺 T01 到期。`writing_shadowing` 排喺 chunk schedule 嘅 T01（後面仲有 T02、T03、T2、T6、T11、T16）。`writing_to_sounding`、`input_method` 同 `sounding_to_writing` 都仲喺 T01，就算冇對應題目。如果當新 chunk，做完第一題會停喺 T02，後面嘅 chunk 就入唔到。
 
-試一題：開 `group.html?slug=goku-semai-roji`，撳「開始練習」。題面只顯示正式 Name（例如 `極く`）。四個選擇係成條 Default sounding，保留 `／`。冇「請選擇正確答案」。撳啱嘅會過題，唔會再標出正確諧音。撳錯只會話「諧音不對」，可以再試，唔會講正確答案。練習中標題係「詞寫法 → Sounding」，唔會放正確 sounding。成句入面有 Name，呢個對 Q30 係可以嘅。
+試一題：開 `group.html?slug=goku-semai-roji`，撳「開始練習」。題面係「請抄寫。」同正式 Name（例如 `極く`）。撳「確認」。同 target 一樣（trim 之後）就過題。唔同就話「寫法不對」，可以再試。
 
-`data/schedule.json` 仍然係 SRS 時間表。`writing_to_sounding`、`sounding_to_writing` 同 `input_method` 都喺 chunk schedule 嘅 T01。
+`data/schedule.json` 仍然係 SRS 時間表。`writing_shadowing`、`writing_to_sounding`、`sounding_to_writing` 同 `input_method` 都喺 chunk schedule。`writing_shadowing` 嘅第一檔係 T01。
 
 ## localStorage（同正式站分開）
 
@@ -68,9 +68,10 @@ node test/empty-bank.test.js
 node test/input-method.test.js
 node test/sounding-to-writing.test.js
 node test/writing-to-sounding.test.js
+node test/writing-shadowing.test.js
 ```
 
-正式站用來鎖 live 題庫嘅 `test/sentence-runners.test.js` 同 `test/softgo-live.test.js` 冇抄過嚟。呢度唔可以有 live 題目。測試題庫只得上面嗰 10 題 `writing_to_sounding`。
+正式站用來鎖 live 題庫嘅 `test/sentence-runners.test.js` 同 `test/softgo-live.test.js` 冇抄過嚟。呢度唔可以有 live 題目。測試題庫只得上面嗰 10 題 `writing_shadowing`。
 
 ## 檔案
 
@@ -81,9 +82,9 @@ stats.html          統計、匯出／匯入。雲端未設定
 export.html         手機匯出／匯入
 css/app.css
 js/                 schedule、progress、timing、quiz runner、sync（未連接）
-data/schedule.json  SRS 時間表（chunk 有 writing_to_sounding、sounding_to_writing、input_method @ T01）
+data/schedule.json  SRS 時間表（chunk 有 writing_shadowing，以及 writing_to_sounding、sounding_to_writing、input_method @ T01）
 data/groups.json    goku-semai-roji
-data/manifest.json  10 題 writing_to_sounding
-data/quizzes/       writing-to-sounding-roji-1-v1.json … 10
+data/manifest.json  10 題 writing_shadowing
+data/quizzes/       writing-roji-1-v2.json … 10
 supabase/schema.sql 參考。唔好跑喺正式 project
 ```

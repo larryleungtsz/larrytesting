@@ -1,6 +1,6 @@
 /**
  * sounding_to_writing runner. These cases use an in-memory quiz.
- * The shipped bank is writing_to_sounding. This objective stays on the
+ * The shipped bank is writing_shadowing. This objective stays on the
  * schedule with no Q29 quiz files.
  *   node test/sounding-to-writing.test.js
  */
