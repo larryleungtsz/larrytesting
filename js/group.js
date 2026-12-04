@@ -35,6 +35,7 @@
   const passageTitle = group.title || group.sentence;
   const SOUNDING_HEADING = 'Sounding → 詞寫法';
   const WRITING_TO_SOUNDING_HEADING = '詞寫法 → Sounding';
+  const FORM_FAMILIARITY_HEADING = '詞形熟悉';
   // A sounding-only group keeps this heading for the whole practice page.
   // The passage sentence is the Names joined together, so it cannot sit in the h1
   // before the quiz, during it, or after a pass.
@@ -49,12 +50,14 @@
 
   function showRunningTitle(quiz) {
     // The passage title is the full sentence, which contains every official Name.
-    // Keep it off the page while an input_method or sounding_to_writing question
-    // is on screen. The heading is the objective label, not 「{Name} - …」.
+    // Keep it off the page while an input_method, sounding_to_writing, or
+    // form_familiarity question is on screen. The heading is the objective label,
+    // not 「{Name} - …」.
     // writing_to_sounding uses its own label and must not put the sounding in the h1.
     if (quiz && quiz.objective === 'input_method') titleEl.textContent = '輸入法';
     else if (quiz && quiz.objective === 'sounding_to_writing') titleEl.textContent = SOUNDING_HEADING;
     else if (quiz && quiz.objective === 'writing_to_sounding') titleEl.textContent = WRITING_TO_SOUNDING_HEADING;
+    else if (quiz && quiz.objective === 'form_familiarity') titleEl.textContent = FORM_FAMILIARITY_HEADING;
     else showPassageTitle();
   }
   const nowParam = params.get('now');
@@ -554,7 +557,8 @@
     if (
       firstObjective === 'input_method' ||
       firstObjective === 'sounding_to_writing' ||
-      firstObjective === 'writing_to_sounding'
+      firstObjective === 'writing_to_sounding' ||
+      firstObjective === 'form_familiarity'
     ) {
       showRunningTitle(queue[0].meta);
     }

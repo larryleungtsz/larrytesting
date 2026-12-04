@@ -1,0 +1,60 @@
+{
+  "quiz_id": "form-familiarity-goku-v1",
+  "objective": "form_familiarity",
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 1,
+    "text": "極く"
+  },
+  "slides": [
+    {
+      "type": "show_form",
+      "show_name": true,
+      "name": "極く",
+      "instruction": "請記住呢個詞嘅寫法。",
+      "button_label": "記住咗",
+      "recording": false,
+      "self_check": false
+    },
+    {
+      "type": "highlight",
+      "show_name": false,
+      "instruction": "請喺段文入面劃出剛才嗰個詞。",
+      "recording": false,
+      "self_check": false,
+      "passage_selection": {
+        "mode": "random_one_per_attempt",
+        "retry_keeps_same_passage": true
+      },
+      "passages": [
+        {
+          "segment": 1,
+          "text": "沖縄本島北部の原生林の極く限られた地域だけに生息している日本最大の甲虫です。<br />形態<br />体長は、雄51～62mm、雌48～60mm、前節部は暗青銅緑色、上翅は緑から青銅色光沢のある黒色で、不規則な黄褐色の小紋を存在するが、個体による変化が著しいです。"
+        },
+        {
+          "segment": 2,
+          "text": "按摩が帰って了うと、松村も彼の机の前に坐って、何か紙切れに書いたものを読んでいる様であったが、軈て彼は懐中から、もう一枚の紙切れを取出して机の上に置いた。それは、極く薄く、二寸四方程の、小さいもので、細い文字が一面に認めてあった。彼は、この二枚の紙片れを、熱心に比較研究している様であった。"
+        },
+        {
+          "segment": 3,
+          "text": "判決を申上げますと私は賛成いたしかねます。と申しますのはこのような法案を早急的に成立させることは日本の国防上不利と私は考えるのであります。以下それにつきまして極く要点だけを申述べたいと思います。"
+        }
+      ],
+      "interaction": "highlight",
+      "answer": {
+        "expected_text": "極く",
+        "match": "exact_string_equals_name",
+        "allow_partial_or_extra": false
+      },
+      "feedback_wrong": "範圍不對",
+      "feedback_wrong_only": true,
+      "check_timing": "on_selection_end",
+      "submit_button": false,
+      "check_while_selecting": false,
+      "selection_end": "pointer_release_or_end_of_selection",
+      "on_correct": "pass"
+    }
+  ]
+}

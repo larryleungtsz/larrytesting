@@ -135,6 +135,30 @@ header h1 { font-size: 1.35rem; margin: 0; }
   touch-action: manipulation;
 }
 .handwriting-submit:disabled { opacity: 0.45; cursor: not-allowed; }
+.form-name {
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: center;
+  margin: 0.35rem 0 0.85rem;
+}
+.form-remember { min-height: 48px; touch-action: manipulation; }
+.highlight-passage {
+  margin: 0.35rem 0 0.75rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  font-size: 1.35rem;
+  line-height: 2;
+  cursor: text;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.highlight-passage::selection {
+  background: #3d8bfd;
+  color: #fff;
+}
 .writing-input {
   width: 100%;
   font-size: 1.25rem;
