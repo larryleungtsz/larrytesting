@@ -47,6 +47,7 @@
     word_shadowing_025: '單字跟讀 0.25×',
     writing_shadowing: '書寫跟讀',
     handwriting_shadowing: '手寫跟讀',
+    form_familiarity: '詞形熟悉',
     youglish_listen: 'YouGlish 聆聽',
   };
 
@@ -80,8 +81,17 @@
     return !!(quiz && quiz.objective === 'sounding_to_writing');
   }
 
+  /**
+   * form_familiarity shows the Name only on the remember page. The passage
+   * sentence and the report both contain that Name, so they stay hidden for
+   * the whole quiz. Page 2 is a highlight inside one passage.
+   */
+  function concealsFormAnswer(quiz) {
+    return !!(quiz && quiz.objective === 'form_familiarity');
+  }
+
   function hidesChunkText(quiz, ctx) {
-    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx);
+    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz);
   }
 
   /**
@@ -93,7 +103,9 @@
   function hidesPassageSentence(quiz) {
     return !!(
       quiz &&
-      (quiz.objective === 'input_method' || quiz.objective === 'sounding_to_writing')
+      (quiz.objective === 'input_method' ||
+        quiz.objective === 'sounding_to_writing' ||
+        quiz.objective === 'form_familiarity')
     );
   }
 
@@ -753,6 +765,92 @@
     return got === want;
   }
 
+  /**
+   * Highlight grading is exact string equality with the official Name.
+   * Too many or too few characters fail. Offsets are not an answer.
+   * Empty text fails. Nothing is trimmed or case-folded.
+   */
+  function gradeHighlightSelection(selectedText, expectedText) {
+    if (typeof selectedText !== 'string' || typeof expectedText !== 'string') return false;
+    if (!expectedText) return false;
+    return selectedText === expectedText;
+  }
+
+  /** Official Name for a highlight slide. exact_string_equals_name uses chunk.text. */
+  function highlightExpectedText(quiz, slide) {
+    var answer = slide && slide.answer && typeof slide.answer === 'object' ? slide.answer : {};
+    var fromChunk = quiz && quiz.chunk && quiz.chunk.text != null ? String(quiz.chunk.text) : '';
+    var fromAnswer = answer.expected_text != null ? String(answer.expected_text) : '';
+    if (answer.match === 'exact_string_equals_name') return fromChunk || fromAnswer;
+    return fromAnswer || fromChunk;
+  }
+
+  /**
+   * One passage per time the highlight slide is shown. The caller keeps the
+   * returned passage for retries; this function does not re-roll by itself.
+   */
+  function pickHighlightPassage(passages, randomFn) {
+    var list = [];
+    if (Array.isArray(passages)) {
+      for (var i = 0; i < passages.length; i++) {
+        if (passages[i] && passages[i].text != null) list.push(passages[i]);
+      }
+    }
+    if (!list.length) return null;
+    var rnd = typeof randomFn === 'function' ? randomFn() : Math.random();
+    if (typeof rnd !== 'number' || !(rnd >= 0) || rnd >= 1) rnd = 0;
+    var index = Math.floor(rnd * list.length);
+    if (index < 0) index = 0;
+    if (index >= list.length) index = list.length - 1;
+    return list[index];
+  }
+
+  /** Passage 1 stores line breaks as the characters <br />. Show them as breaks. */
+  function appendHighlightPassage(parent, text) {
+    var src = text == null ? '' : String(text);
+    var parts = src.split('<br />');
+    for (var i = 0; i < parts.length; i++) {
+      if (i > 0) parent.appendChild(document.createElement('br'));
+      parent.appendChild(document.createTextNode(parts[i]));
+    }
+  }
+
+  function nodeInside(root, node) {
+    var current = node;
+    while (current) {
+      if (current === root) return true;
+      current = current.parentNode;
+    }
+    return false;
+  }
+
+  /**
+   * Highlighted substring inside the passage, or null when there is nothing
+   * to grade (collapsed, empty, or entirely outside the passage).
+   * The string comes from the selection range, not from character offsets.
+   */
+  function highlightSelectionText(passageEl) {
+    if (!passageEl) return null;
+    var sel = null;
+    try {
+      if (typeof document !== 'undefined' && document.getSelection) sel = document.getSelection();
+      else if (global.getSelection) sel = global.getSelection();
+    } catch (e) {
+      sel = null;
+    }
+    if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
+    var range = null;
+    try { range = sel.getRangeAt(0); } catch (e2) { range = null; }
+    if (!range) return null;
+    var startIn = nodeInside(passageEl, range.startContainer);
+    var endIn = nodeInside(passageEl, range.endContainer);
+    if (!startIn && !endIn) return null;
+    var text = '';
+    try { text = range.toString(); } catch (e3) { text = ''; }
+    if (typeof text !== 'string' || text === '') return null;
+    return text;
+  }
+
   function gradeOrderText(correctOrder, chosenIndexes) {
     if (!Array.isArray(correctOrder) || !Array.isArray(chosenIndexes)) return false;
     if (correctOrder.length === 0 || correctOrder.length !== chosenIndexes.length) return false;
@@ -1166,12 +1264,109 @@
     };
   }
 
+  /**
+   * Q32 highlight page. Grade when the pointer goes up or the selection
+   * otherwise ends. Do not grade while the pointer is still down. No submit
+   * button, no text field, no tick/cross. A wrong span stays on this passage.
+   */
+  function mountHighlightSlide(parent, quiz, slide, onCorrect, onWrong) {
+    var instruction = slide && slide.instruction != null ? String(slide.instruction) : '';
+    if (instruction) parent.appendChild(el('p', 'instruction', instruction));
+    if (slide && slide.show_name === true) {
+      var shown = slide.name != null ? String(slide.name) : highlightExpectedText(quiz, slide);
+      if (shown) parent.appendChild(el('p', 'writing-target form-name', shown));
+    }
+    var picked = pickHighlightPassage(slide && slide.passages);
+    var passage = el('div', 'highlight-passage');
+    passage.setAttribute('lang', 'ja');
+    if (picked && picked.segment != null) passage.setAttribute('data-segment', String(picked.segment));
+    appendHighlightPassage(passage, picked && picked.text != null ? picked.text : '');
+    parent.appendChild(passage);
+
+    var expected = highlightExpectedText(quiz, slide);
+    var wrongMsg = slide && slide.feedback_wrong != null && String(slide.feedback_wrong) !== ''
+      ? String(slide.feedback_wrong)
+      : '範圍不對';
+    var disposed = false;
+    var passed = false;
+    var selecting = false;
+    var gradeTimer = null;
+
+    function gradeNow() {
+      if (disposed || passed) return;
+      var selected = highlightSelectionText(passage);
+      if (selected == null) return;
+      if (gradeHighlightSelection(selected, expected)) {
+        passed = true;
+        if (onCorrect) onCorrect();
+        return;
+      }
+      if (onWrong) onWrong(wrongMsg);
+    }
+
+    function scheduleGrade() {
+      if (disposed || passed || selecting) return;
+      if (gradeTimer != null) return;
+      gradeTimer = setTimeout(function () {
+        gradeTimer = null;
+        if (disposed || passed || selecting) return;
+        gradeNow();
+      }, 0);
+    }
+
+    function onDown() {
+      if (disposed || passed) return;
+      selecting = true;
+    }
+
+    function onUp() {
+      if (disposed || passed || !selecting) return;
+      selecting = false;
+      scheduleGrade();
+    }
+
+    function onSelectionChange() {
+      if (disposed || passed || selecting) return;
+      scheduleGrade();
+    }
+
+    var doc = document;
+    doc.addEventListener('pointerdown', onDown);
+    doc.addEventListener('mousedown', onDown);
+    doc.addEventListener('touchstart', onDown);
+    doc.addEventListener('pointerup', onUp);
+    doc.addEventListener('pointercancel', onUp);
+    doc.addEventListener('mouseup', onUp);
+    doc.addEventListener('touchend', onUp);
+    doc.addEventListener('touchcancel', onUp);
+    doc.addEventListener('selectionchange', onSelectionChange);
+
+    return function dispose() {
+      disposed = true;
+      selecting = false;
+      if (gradeTimer != null) {
+        clearTimeout(gradeTimer);
+        gradeTimer = null;
+      }
+      doc.removeEventListener('pointerdown', onDown);
+      doc.removeEventListener('mousedown', onDown);
+      doc.removeEventListener('touchstart', onDown);
+      doc.removeEventListener('pointerup', onUp);
+      doc.removeEventListener('pointercancel', onUp);
+      doc.removeEventListener('mouseup', onUp);
+      doc.removeEventListener('touchend', onUp);
+      doc.removeEventListener('touchcancel', onUp);
+      doc.removeEventListener('selectionchange', onSelectionChange);
+    };
+  }
+
   function run(quiz, root, hooks) {
     hooks = hooks || {};
     root.innerHTML = '';
     const slides = prepareSlides(quiz);
     let idx = 0;
     let disposeRecorder = null;
+    let disposeHighlight = null;
     const status = el('div', 'quiz-status');
     const body = el('div', 'quiz-body');
     const feedback = el('div', 'quiz-feedback');
@@ -1781,6 +1976,10 @@
 
     function renderSlide() {
       releaseRecorder();
+      if (disposeHighlight) {
+        disposeHighlight();
+        disposeHighlight = null;
+      }
       clearFeedback();
       body.innerHTML = '';
       if (idx >= slides.length) {
@@ -2264,6 +2463,37 @@
         return;
       }
 
+      if (type === 'show_form') {
+        // Q32 page 1. The Name, the prompt, and 記住咗. No pad, no recording, no ✓/✗.
+        var formInstruction = slide.instruction != null ? String(slide.instruction) : '';
+        if (formInstruction) body.appendChild(el('p', 'instruction', formInstruction));
+        if (slide.show_name !== false) {
+          var formName = slide.name != null ? String(slide.name) : highlightExpectedText(quiz, slide);
+          if (formName) body.appendChild(el('p', 'writing-target form-name', formName));
+        }
+        var formLabel = slide.button_label != null && String(slide.button_label) !== ''
+          ? String(slide.button_label)
+          : '記住咗';
+        var formBtn = el('button', 'btn btn-primary form-remember', formLabel);
+        formBtn.type = 'button';
+        formBtn.addEventListener('click', function () {
+          idx++;
+          renderSlide();
+        });
+        body.appendChild(formBtn);
+        return;
+      }
+
+      if (type === 'highlight') {
+        disposeHighlight = mountHighlightSlide(body, quiz, slide, function () {
+          idx++;
+          renderSlide();
+        }, function (msg) {
+          showFail(msg);
+        });
+        return;
+      }
+
       if (type === 'handwriting') {
         // Q31. Not the Q13 writing field: no keyboard input and no trim-compare.
         // 提交 passes this quiz. Strokes are not graded and are not kept.
@@ -2532,6 +2762,10 @@
     audioListenAdvanceLabel: audioListenAdvanceLabel,
     gradeInputMethod: gradeInputMethod,
     gradeSoundingToWriting: gradeSoundingToWriting,
+    gradeHighlightSelection: gradeHighlightSelection,
+    highlightExpectedText: highlightExpectedText,
+    pickHighlightPassage: pickHighlightPassage,
+    highlightSelectionText: highlightSelectionText,
     gradeOrderText: gradeOrderText,
     orderTextSlideShown: orderTextSlideShown,
   };

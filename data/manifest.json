@@ -90,6 +90,15 @@
       "kind": "chunk",
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
       "chunk_id": 10
+    },
+    {
+      "quiz_id": "form-familiarity-goku-v1",
+      "file": "data/quizzes/form-familiarity-goku-v1.json",
+      "objective": "form_familiarity",
+      "level": 1,
+      "kind": "chunk",
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "chunk_id": 1
     }
   ]
 }

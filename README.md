@@ -1,6 +1,6 @@
 # larrytesting — TEST / 測試
 
-呢個係 Passage Group 練習站嘅**測試副本**。架構同正式站一樣。唔係正式站。而家只得一條測試 passage，用嚟練 Q31 `handwriting_shadowing`（手寫跟讀，提交即過）。
+呢個係 Passage Group 練習站嘅**測試副本**。架構同正式站一樣。唔係正式站。而家只得一條測試 passage，用嚟練 Q31 `handwriting_shadowing`（手寫跟讀，提交即過）同 Q32 `form_familiarity`（詞形熟悉，劃出詞）。
 
 | | |
 |---|---|
@@ -21,11 +21,15 @@
 
 句子：極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。
 
-首頁會見到呢句。Slug 係 `goku-semai-roji`。10 個 chunk 都標 `already_introduced`，所以第一次打開 10 題一齊喺 T01 到期。`handwriting_shadowing` 排喺 chunk schedule 嘅 T01（同 `input_method`、`sounding_to_writing`、`writing_to_sounding` 一樣，只得呢一檔）。`writing_shadowing` 仍然係 T01、T02、T03、T2、T6、T11、T16，就算而家冇 Q13 題目。
+首頁會見到呢句。Slug 係 `goku-semai-roji`。10 個 chunk 都標 `already_introduced`，所以第一次打開，10 題手寫跟讀加 1 題詞形熟悉一齊喺 T01 到期。`handwriting_shadowing` 同 `form_familiarity` 都排喺 chunk schedule 嘅 T01（同 `input_method`、`sounding_to_writing`、`writing_to_sounding` 一樣，只得呢一檔）。`writing_shadowing` 仍然係 T01、T02、T03、T2、T6、T11、T16，就算而家冇 Q13 題目。
 
-試一題：開 `group.html?slug=goku-semai-roji`，撳「開始練習」。題面係「請抄寫。」同正式 Name（例如 `極く`），下面係手寫板。寫完撳「提交」就去下一題。
+試手寫：開 `group.html?slug=goku-semai-roji`，撳「開始練習」。詞形熟悉會先出（chunk 1，objective 名排喺手寫前面）。做完佢，下一題先係「請抄寫。」同正式 Name（`極く`），下面係手寫板。寫完撳「提交」就去下一題。
 
-`data/schedule.json` 仍然係 SRS 時間表。`handwriting_shadowing`、`writing_shadowing`、`writing_to_sounding`、`sounding_to_writing` 同 `input_method` 都喺 chunk schedule。
+試劃詞（Q32，`form-familiarity-goku-v1`，只得 chunk「極く」）：同一頁 `group.html?slug=goku-semai-roji`，撳「開始練習」。第一頁只顯示正式 Name「極く」、提示「請記住呢個詞嘅寫法。」同按鈕「記住咗」。冇錄音，冇剔／叉。撳「記住咗」之後，題目唔再單獨顯示 Name，提示係「請喺段文入面劃出剛才嗰個詞。」。每次開始呢題會喺 3 段文入面隨機顯示 1 段。用滑鼠或者手指劃字，放手先檢查。劃中嘅字同「極く」完全一樣就過；多劃或者少劃都只顯示「範圍不對」，同一段文可以再劃。冇「提交」按鈕。第一段文入面嘅 `<br />` 會顯示成換行。
+
+如果呢個 chunk 已經離開 T01，詞形熟悉唔會再到期。清測試進度 key `website-manager-progress-v2-test` 就可以重新喺 T01 見到佢。
+
+`data/schedule.json` 仍然係 SRS 時間表。`handwriting_shadowing`、`form_familiarity`、`writing_shadowing`、`writing_to_sounding`、`sounding_to_writing` 同 `input_method` 都喺 chunk schedule。
 
 ## localStorage（同正式站分開）
 
@@ -74,9 +78,10 @@ node test/sounding-to-writing.test.js
 node test/writing-to-sounding.test.js
 node test/writing-shadowing.test.js
 node test/handwriting-shadowing.test.js
+node test/form-familiarity.test.js
 ```
 
-正式站用來鎖 live 題庫嘅 `test/sentence-runners.test.js` 同 `test/softgo-live.test.js` 冇抄過嚟。呢度唔可以有 live 題目。測試題庫只得上面嗰 10 題 `handwriting_shadowing`。
+正式站用來鎖 live 題庫嘅 `test/sentence-runners.test.js` 同 `test/softgo-live.test.js` 冇抄過嚟。呢度唔可以有 live 題目。測試題庫係上面嗰 10 題 `handwriting_shadowing`，再加 1 題 Q32 `form_familiarity`（`form-familiarity-goku-v1`）。
 
 ## 檔案
 
@@ -87,9 +92,9 @@ stats.html          統計、匯出／匯入。雲端未設定
 export.html         手機匯出／匯入
 css/app.css
 js/                 schedule、progress、timing、quiz runner、sync（未連接）
-data/schedule.json  SRS 時間表（chunk 有 handwriting_shadowing @ T01，以及 writing_shadowing，同 writing_to_sounding、sounding_to_writing、input_method @ T01）
+data/schedule.json  SRS 時間表（chunk 有 handwriting_shadowing 同 form_familiarity @ T01，以及 writing_shadowing，同 writing_to_sounding、sounding_to_writing、input_method @ T01）
 data/groups.json    goku-semai-roji
-data/manifest.json  10 題 handwriting_shadowing
-data/quizzes/       handwriting-roji-1-v1.json … 10
+data/manifest.json  10 題 handwriting_shadowing，加 form-familiarity-goku-v1
+data/quizzes/       handwriting-roji-1-v1.json … 10，form-familiarity-goku-v1.json
 supabase/schema.sql 參考。唔好跑喺正式 project
 ```

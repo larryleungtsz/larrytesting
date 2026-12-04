@@ -1,6 +1,7 @@
 /**
- * The larrytesting copy stays off the live bank. The only quizzes are the
- * Q31 handwriting_shadowing roji set. writing_shadowing, writing_to_sounding,
+ * The larrytesting copy stays off the live bank. The quizzes are the
+ * Q31 handwriting_shadowing roji set plus one Q32 form_familiarity item
+ * (form-familiarity-goku-v1, chunk 極く). writing_shadowing, writing_to_sounding,
  * sounding_to_writing, and input_method stay on the chunk schedule, with no
  * shipped Q13, Q28, Q29, or Q30 quiz files.
  *   node test/empty-bank.test.js
@@ -51,7 +52,7 @@ const QUIZ_SHA256 = {
   'handwriting-roji-10-v1.json': 'b046a9a5b4f604e94e1a1b97b00596b101c8283710c4d4fe9f65bb73891783fc',
 };
 
-test('quiz bank is the 10 Q31 handwriting_shadowing quizzes', function () {
+test('quiz bank is the 10 Q31 handwriting quizzes plus one Q32 form_familiarity item', function () {
   const groups = JSON.parse(read('data/groups.json'));
   const manifest = JSON.parse(read('data/manifest.json'));
   const sentence = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
@@ -67,8 +68,16 @@ test('quiz bank is the 10 Q31 handwriting_shadowing quizzes', function () {
     assert.strictEqual(chunk.text, names[i]);
     assert.strictEqual(chunk.already_introduced, true);
   });
-  assert.strictEqual(manifest.quizzes.length, 10);
-  manifest.quizzes.forEach(function (q, i) {
+  assert.strictEqual(manifest.quizzes.length, 11);
+  const handwriting = manifest.quizzes.filter(function (q) {
+    return q.objective === 'handwriting_shadowing';
+  });
+  const form = manifest.quizzes.filter(function (q) {
+    return q.objective === 'form_familiarity';
+  });
+  assert.strictEqual(handwriting.length, 10);
+  assert.strictEqual(form.length, 1);
+  handwriting.forEach(function (q, i) {
     const fileName = 'handwriting-roji-' + (i + 1) + '-v1.json';
     assert.strictEqual(q.quiz_id, 'handwriting-roji-' + (i + 1) + '-v1');
     assert.strictEqual(q.objective, 'handwriting_shadowing');
@@ -99,14 +108,28 @@ test('quiz bank is the 10 Q31 handwriting_shadowing quizzes', function () {
     assert.strictEqual(quiz.slides[0].self_check, false);
     assert.ok(!Object.prototype.hasOwnProperty.call(quiz, 'feedback'));
   });
+  const formMeta = form[0];
+  assert.strictEqual(formMeta.quiz_id, 'form-familiarity-goku-v1');
+  assert.strictEqual(formMeta.kind, 'chunk');
+  assert.strictEqual(formMeta.level, 1);
+  assert.strictEqual(formMeta.chunk_id, 1);
+  assert.strictEqual(formMeta.sentence, sentence);
+  assert.strictEqual(formMeta.file, 'data/quizzes/form-familiarity-goku-v1.json');
+  const formQuiz = JSON.parse(read(formMeta.file));
+  assert.strictEqual(formQuiz.quiz_id, 'form-familiarity-goku-v1');
+  assert.strictEqual(formQuiz.objective, 'form_familiarity');
+  assert.strictEqual(formQuiz.chunk.id, 1);
+  assert.strictEqual(formQuiz.chunk.text, '極く');
+  assert.strictEqual(formQuiz.slides.length, 2);
+  assert.strictEqual(formQuiz.slides[0].type, 'show_form');
+  assert.strictEqual(formQuiz.slides[1].type, 'highlight');
   const quizFiles = fs.readdirSync(path.join(root, 'data/quizzes')).filter(function (name) {
     return name.endsWith('.json');
   });
-  assert.deepStrictEqual(quizFiles.slice().sort(function (a, b) {
-    return a.localeCompare(b, 'en', { numeric: true });
-  }), names.map(function (_, i) {
+  function byName(a, b) { return a.localeCompare(b, 'en', { numeric: true }); }
+  assert.deepStrictEqual(quizFiles.slice().sort(byName), names.map(function (_, i) {
     return 'handwriting-roji-' + (i + 1) + '-v1.json';
-  }));
+  }).concat(['form-familiarity-goku-v1.json']).sort(byName));
   assert.ok(!fs.existsSync(path.join(root, 'data/fixtures')));
   assert.ok(!fs.existsSync(path.join(root, 'data/audio')));
   assert.ok(fs.existsSync(path.join(root, 'data/schedule.json')));
@@ -116,16 +139,19 @@ test('quiz bank is the 10 Q31 handwriting_shadowing quizzes', function () {
   assert.ok(schedule.passage_schedule);
   assert.ok(schedule.sentence_schedule);
   assert.deepStrictEqual(schedule.chunk_schedule.handwriting_shadowing, ['T01']);
+  assert.deepStrictEqual(schedule.chunk_schedule.form_familiarity, ['T01']);
   assert.deepStrictEqual(schedule.chunk_schedule.writing_shadowing, ['T01', 'T02', 'T03', 'T2', 'T6', 'T11', 'T16']);
   assert.deepStrictEqual(schedule.chunk_schedule.writing_to_sounding, ['T01']);
   assert.deepStrictEqual(schedule.chunk_schedule.sounding_to_writing, ['T01']);
   assert.deepStrictEqual(schedule.chunk_schedule.input_method, ['T01']);
   assert.ok(!schedule.passage_schedule.handwriting_shadowing);
+  assert.ok(!schedule.passage_schedule.form_familiarity);
   assert.ok(!schedule.passage_schedule.writing_shadowing);
   assert.ok(!schedule.passage_schedule.writing_to_sounding);
   assert.ok(!schedule.passage_schedule.sounding_to_writing);
   assert.ok(!schedule.passage_schedule.input_method);
   assert.ok(!schedule.sentence_schedule.handwriting_shadowing);
+  assert.ok(!schedule.sentence_schedule.form_familiarity);
   assert.ok(!schedule.sentence_schedule.writing_shadowing);
   assert.ok(!schedule.sentence_schedule.writing_to_sounding);
   assert.ok(!schedule.sentence_schedule.sounding_to_writing);
@@ -156,6 +182,8 @@ test('quiz bank is the 10 Q31 handwriting_shadowing quizzes', function () {
   assert.ok(readme.indexOf('input_method') !== -1);
   assert.ok(readme.indexOf('題庫係空') === -1);
   assert.ok(readme.indexOf('handwriting-roji-') !== -1);
+  assert.ok(readme.indexOf('form-familiarity-goku-v1') !== -1);
+  assert.ok(readme.indexOf('form_familiarity') !== -1);
   assert.ok(!/(^|[^a-z])writing-roji-/.test(readme));
   assert.ok(readme.indexOf('js/sync-config.js') !== -1);
 });
