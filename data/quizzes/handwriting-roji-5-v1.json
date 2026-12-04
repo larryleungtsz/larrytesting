@@ -14,11 +14,7 @@
       "instruction": "請抄寫。",
       "target": "ひっそりと",
       "handwriting_pad": true,
-      "self_check": true
+      "self_check": false
     }
-  ],
-  "feedback": {
-    "on_tick": "pass",
-    "on_cross": "retry"
-  }
+  ]
 }

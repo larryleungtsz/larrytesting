@@ -1,7 +1,8 @@
 /**
  * Q31 handwriting_shadowing runner. These cases use an in-memory quiz and
- * the shipped handwriting-roji-1 file. Tick passes. Cross clears the canvas.
- * Strokes are not stored. Q13 writing stays on 確認 / 寫法不對.
+ * the shipped handwriting-roji-1 file. 提交 passes immediately. There is no
+ * tick/cross bar. Strokes are not stored or graded. Q13 writing stays on
+ * 確認 / 寫法不對.
  *   node test/handwriting-shadowing.test.js
  */
 'use strict';
@@ -161,10 +162,9 @@ function sampleQuiz(extraSlide) {
         instruction: '請抄寫。',
         target: '極く',
         handwriting_pad: true,
-        self_check: true,
+        self_check: false,
       }, extraSlide || {}),
     ],
-    feedback: { on_tick: 'pass', on_cross: 'retry' },
   };
 }
 
@@ -196,11 +196,7 @@ test('objective label is 手寫跟讀 and the report shows the Name', function (
   assert.ok(report.indexOf('極く') !== -1);
 });
 
-test('handwriting shows 請抄寫。 and the Name, then tick passes without saving strokes', function () {
-  installDom();
-  const beforeStored = stored.length;
-  const quiz = JSON.parse(fs.readFileSync(path.join(root, 'data/quizzes/handwriting-roji-1-v1.json'), 'utf8'));
-  const snapshot = JSON.stringify(quiz);
+function passOnSubmit(quiz) {
   const rootEl = document.createElement('div');
   let passed = 0;
   let passedQuiz = null;
@@ -210,6 +206,18 @@ test('handwriting shows 請抄寫。 and the Name, then tick passes without savi
       passedQuiz = got;
     },
   });
+  return { rootEl: rootEl, passed: function () { return passed; }, passedQuiz: function () { return passedQuiz; } };
+}
+
+test('handwriting shows 請抄寫。 and the Name, then 提交 passes without saving strokes', function () {
+  installDom();
+  const beforeStored = stored.length;
+  const quiz = JSON.parse(fs.readFileSync(path.join(root, 'data/quizzes/handwriting-roji-1-v1.json'), 'utf8'));
+  const snapshot = JSON.stringify(quiz);
+  assert.strictEqual(quiz.slides[0].self_check, false);
+  assert.ok(!Object.prototype.hasOwnProperty.call(quiz, 'feedback'));
+  const session = passOnSubmit(quiz);
+  const rootEl = session.rootEl;
   const instruction = find(rootEl, function (node) { return node.className === 'instruction'; });
   const target = find(rootEl, function (node) { return node.className === 'writing-target handwriting-name'; });
   const canvas = find(rootEl, function (node) { return node.tagName === 'CANVAS'; });
@@ -220,6 +228,8 @@ test('handwriting shows 請抄寫。 and the Name, then tick passes without savi
   assert.ok(submit);
   assert.ok(!find(rootEl, function (node) { return node.tagName === 'INPUT'; }));
   assert.ok(!find(rootEl, function (node) { return node.className === 'self-check'; }));
+  assert.ok(!find(rootEl, function (node) { return node.textContent === '✓ 通過'; }));
+  assert.ok(!find(rootEl, function (node) { return node.textContent === '✗ 再試'; }));
   assert.ok(!find(rootEl, function (node) { return node.tagName === 'BUTTON' && node.textContent === '確認'; }));
   assert.ok(visibleText(rootEl).indexOf('寫法不對') === -1);
   assert.ok(visibleText(rootEl).indexOf('請輸入') === -1);
@@ -227,20 +237,10 @@ test('handwriting shows 請抄寫。 and the Name, then tick passes without savi
   fire(canvas, 'pointermove', { pointerId: 1, clientX: 80, clientY: 90, preventDefault: function () {} });
   fire(canvas, 'pointerup', { pointerId: 1, clientX: 80, clientY: 90 });
   assert.ok(canvas.ctx.ops.indexOf('stroke') !== -1);
-  assert.strictEqual(canvas.className, 'handwriting-canvas');
-  click(submit);
-  assert.strictEqual(canvas.className, 'handwriting-canvas is-locked');
-  assert.strictEqual(submit.disabled, true);
-  assert.ok(find(rootEl, function (node) { return node.className === 'self-check'; }));
-  assert.strictEqual(canvas.parentNode != null, true);
-  const strokesAfterSubmit = canvas.ctx.ops.length;
-  fire(canvas, 'pointerdown', { button: 0, pointerId: 2, clientX: 30, clientY: 30, preventDefault: function () {} });
-  assert.strictEqual(canvas.ctx.ops.length, strokesAfterSubmit);
   const origTimeout = global.setTimeout;
   global.setTimeout = function (fn) { fn(); return 0; };
   try {
-    const tick = find(rootEl, function (node) { return node.textContent === '✓ 通過'; });
-    click(tick);
+    click(submit);
   } finally {
     global.setTimeout = origTimeout;
   }
@@ -248,45 +248,52 @@ test('handwriting shows 請抄寫。 and the Name, then tick passes without savi
     return node.className && node.className.indexOf('quiz-feedback') !== -1;
   });
   assert.strictEqual(feedback.textContent, '正確！');
-  assert.strictEqual(passed, 1);
-  assert.strictEqual(passedQuiz, quiz);
+  assert.strictEqual(session.passed(), 1);
+  assert.strictEqual(session.passedQuiz(), quiz);
+  assert.ok(!find(rootEl, function (node) { return node.className === 'self-check'; }));
+  assert.ok(!find(rootEl, function (node) { return node.textContent === '✓ 通過'; }));
+  assert.ok(!find(rootEl, function (node) { return node.textContent === '✗ 再試'; }));
+  assert.ok(visibleText(rootEl).indexOf('寫法不對') === -1);
   assert.strictEqual(JSON.stringify(quiz), snapshot);
   assert.ok(!Object.prototype.hasOwnProperty.call(quiz, 'strokes'));
   assert.strictEqual(stored.length, beforeStored);
 });
 
-test('cross clears the canvas and does not say 寫法不對', function () {
+test('an empty canvas still passes and a second slide advances without a self-check', function () {
   installDom();
   const quiz = sampleQuiz();
+  quiz.slides.push({
+    type: 'handwriting',
+    instruction: '請抄寫。',
+    target: '狭い',
+    handwriting_pad: true,
+    self_check: false,
+  });
   const rootEl = document.createElement('div');
   let passed = 0;
   QuizRunner.run(quiz, rootEl, { onPass: function () { passed += 1; } });
-  const canvas = find(rootEl, function (node) { return node.tagName === 'CANVAS'; });
-  const submit = find(rootEl, function (node) { return node.tagName === 'BUTTON' && node.textContent === '提交'; });
-  fire(canvas, 'pointerdown', { button: 0, pointerId: 1, clientX: 10, clientY: 10, preventDefault: function () {} });
-  fire(canvas, 'pointermove', { pointerId: 1, clientX: 40, clientY: 50, preventDefault: function () {} });
-  click(submit);
-  const before = canvas.ctx.ops.length;
-  const cross = find(rootEl, function (node) { return node.textContent === '✗ 再試'; });
-  click(cross);
+  const firstSubmit = find(rootEl, function (node) { return node.tagName === 'BUTTON' && node.textContent === '提交'; });
+  click(firstSubmit);
   assert.strictEqual(passed, 0);
-  assert.strictEqual(canvas.getAttribute('data-clear-count'), '1');
-  assert.ok(canvas.ctx.ops.slice(before).some(function (op) { return op.indexOf('fillRect') === 0; }));
-  assert.strictEqual(canvas.className, 'handwriting-canvas');
-  assert.strictEqual(submit.disabled, false);
+  const target = find(rootEl, function (node) { return node.className === 'writing-target handwriting-name'; });
+  assert.strictEqual(target.textContent, '狭い');
   assert.ok(!find(rootEl, function (node) { return node.className === 'self-check'; }));
-  assert.strictEqual(canvas.parentNode != null, true);
+  assert.ok(!find(rootEl, function (node) { return node.textContent === '✓ 通過'; }));
+  assert.ok(!find(rootEl, function (node) { return node.textContent === '✗ 再試'; }));
+  const origTimeout = global.setTimeout;
+  global.setTimeout = function (fn) { fn(); return 0; };
+  try {
+    const secondSubmit = find(rootEl, function (node) { return node.tagName === 'BUTTON' && node.textContent === '提交'; });
+    click(secondSubmit);
+  } finally {
+    global.setTimeout = origTimeout;
+  }
+  assert.strictEqual(passed, 1);
   const feedback = find(rootEl, function (node) {
     return node.className && node.className.indexOf('quiz-feedback') !== -1;
   });
-  assert.strictEqual(feedback.textContent, '');
+  assert.strictEqual(feedback.textContent, '正確！');
   assert.ok(visibleText(rootEl).indexOf('寫法不對') === -1);
-  const afterClear = canvas.ctx.ops.length;
-  fire(canvas, 'pointerdown', { button: 0, pointerId: 3, clientX: 15, clientY: 15, preventDefault: function () {} });
-  fire(canvas, 'pointermove', { pointerId: 3, clientX: 60, clientY: 70, preventDefault: function () {} });
-  assert.ok(canvas.ctx.ops.slice(afterClear).indexOf('stroke') !== -1);
-  click(submit);
-  assert.ok(find(rootEl, function (node) { return node.className === 'self-check'; }));
 });
 
 test('a handwriting slide with no instruction says 請抄寫。 and not 請輸入', function () {
@@ -301,18 +308,32 @@ test('a handwriting slide with no instruction says 請抄寫。 and not 請輸�
   assert.ok(!find(rootEl, function (node) { return node.tagName === 'BUTTON' && node.textContent === '確認'; }));
 });
 
-test('handwriting without self_check true does not auto-grade or say 寫法不對', function () {
+test('self_check true still has no tick bar; 提交 passes without grading strokes', function () {
   installDom();
-  const quiz = sampleQuiz({ self_check: false });
+  const quiz = sampleQuiz({ self_check: true });
+  quiz.feedback = { on_tick: 'pass', on_cross: 'retry' };
   const rootEl = document.createElement('div');
   let passed = 0;
   QuizRunner.run(quiz, rootEl, { onPass: function () { passed += 1; } });
-  const submit = find(rootEl, function (node) { return node.tagName === 'BUTTON' && node.textContent === '提交'; });
-  click(submit);
-  assert.strictEqual(passed, 0);
   assert.ok(!find(rootEl, function (node) { return node.className === 'self-check'; }));
+  const origTimeout = global.setTimeout;
+  global.setTimeout = function (fn) { fn(); return 0; };
+  try {
+    const submit = find(rootEl, function (node) { return node.tagName === 'BUTTON' && node.textContent === '提交'; });
+    click(submit);
+  } finally {
+    global.setTimeout = origTimeout;
+  }
+  assert.strictEqual(passed, 1);
+  assert.ok(!find(rootEl, function (node) { return node.className === 'self-check'; }));
+  assert.ok(!find(rootEl, function (node) { return node.textContent === '✓ 通過'; }));
+  assert.ok(!find(rootEl, function (node) { return node.textContent === '✗ 再試'; }));
   assert.ok(!find(rootEl, function (node) { return node.tagName === 'BUTTON' && node.textContent === '確認'; }));
-  assert.ok(visibleText(rootEl).indexOf('寫法不對') === -1);
+  const feedback = find(rootEl, function (node) {
+    return node.className && node.className.indexOf('quiz-feedback') !== -1;
+  });
+  assert.strictEqual(feedback.textContent, '正確！');
+  assert.ok(feedback.textContent.indexOf('寫法不對') === -1);
 });
 
 test('the handwriting pad does not persist or upload strokes', function () {
@@ -325,7 +346,7 @@ test('the handwriting pad does not persist or upload strokes', function () {
   const slide = src.slice(slideStart, slideEnd);
   assert.ok(start !== -1 && end > start);
   assert.ok(slideStart !== -1 && slideEnd > slideStart);
-  ['localStorage', 'toDataURL', 'getImageData', 'fetch(', 'XMLHttpRequest', '寫法不對', '確認'].forEach(function (needle) {
+  ['localStorage', 'toDataURL', 'getImageData', 'fetch(', 'XMLHttpRequest', '寫法不對', '確認', 'selfCheckBar', '✓ 通過', '✗ 再試'].forEach(function (needle) {
     assert.ok(pad.indexOf(needle) === -1, needle);
     assert.ok(slide.indexOf(needle) === -1, needle);
   });

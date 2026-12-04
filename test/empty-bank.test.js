@@ -38,17 +38,17 @@ const LIVE_KEYS = [
   'website-manager-sync-meta-v1',
 ];
 
-const DRAFT_SHA256 = {
-  'handwriting-roji-1-v1.json': '0a34d05dde5c1d8bb58c64ad19e979a12026d67734a80661440819e2e065aaf2',
-  'handwriting-roji-2-v1.json': '4abe2725db1e65a8e44a0ce0f560dacd72c5f9e0b15f9d6318620679f0350d9c',
-  'handwriting-roji-3-v1.json': '5ef345aef13fb6d585e7263cacefea75e904e762edd6ece7a3cb3b4b1bbca233',
-  'handwriting-roji-4-v1.json': '2c04a2618dbeac31a1e0a69866a4d411c7920e90e131ba45454dfb5b5c620a08',
-  'handwriting-roji-5-v1.json': '9d6235bd4034c6c91cccb608a7258a1dfde606c9400a29084658d13b32dd5ccf',
-  'handwriting-roji-6-v1.json': '6f9d114d75e2ab2f28a2f468026467c594b5d88d12b085c6f65019e2db5050a1',
-  'handwriting-roji-7-v1.json': '4386d450e0470cb2b5d6f56cf4e8674070e6938c9e5719b74e1ed0c66172baaa',
-  'handwriting-roji-8-v1.json': '467b4af33b2a6ee80937f708082a7a45ff32921972cbc16acd7d4e7af24dc81c',
-  'handwriting-roji-9-v1.json': '971c9d96251bdf1504e7b44dc1c47d5ef8e3585d48c581f377c0ef9dd3afa3da',
-  'handwriting-roji-10-v1.json': '1e2231accec01778ab369f84d06ceae54aed1ed8cb0c942ff2a79689c47469c3',
+const QUIZ_SHA256 = {
+  'handwriting-roji-1-v1.json': 'd9911b12269adad045ff4b46324e50771a893c306c90d56e3aed843796a4d3ce',
+  'handwriting-roji-2-v1.json': '3f20681706a830db0bed2f9461eba579478287c4e4473cb69f20e6cbde4d0047',
+  'handwriting-roji-3-v1.json': '3494d30ac8ba1e2f700adfa92eb723e3a794f11c18fade694386e23fc9e7a68c',
+  'handwriting-roji-4-v1.json': '60946b2ff183be1b1210b8ed46fcfec03a405bde83d6a6b7617de4802db8f5f2',
+  'handwriting-roji-5-v1.json': '56888cbec76db6535c68001b6b5507de1ab5b501de31093919f3da8950ef07c6',
+  'handwriting-roji-6-v1.json': 'dc8e22eb3ed7f3f571845fcee54ca568fe890701e0bb3d095172d26d4b679fb2',
+  'handwriting-roji-7-v1.json': '8fdb5b3dd58d78892ad1b46fce79d412c898c917afd30055ea55b36f154b3ed5',
+  'handwriting-roji-8-v1.json': '1493a01c9a2155291e6a0a8f3bf36ead6100a9c8ed8a60d897dd5f76c218066b',
+  'handwriting-roji-9-v1.json': '3773115289d8f3ea59d753910e88923167eb52a8d3d106aa2027f798b1a879ae',
+  'handwriting-roji-10-v1.json': 'b046a9a5b4f604e94e1a1b97b00596b101c8283710c4d4fe9f65bb73891783fc',
 };
 
 test('quiz bank is the 10 Q31 handwriting_shadowing quizzes', function () {
@@ -85,7 +85,7 @@ test('quiz bank is the 10 Q31 handwriting_shadowing quizzes', function () {
     assert.ok(!/^writing-roji-/.test(q.quiz_id));
     const raw = fs.readFileSync(path.join(root, q.file));
     const sha = crypto.createHash('sha256').update(raw).digest('hex');
-    assert.strictEqual(sha, DRAFT_SHA256[fileName], fileName);
+    assert.strictEqual(sha, QUIZ_SHA256[fileName], fileName);
     const quiz = JSON.parse(raw.toString('utf8'));
     assert.strictEqual(quiz.quiz_id, q.quiz_id);
     assert.strictEqual(quiz.objective, 'handwriting_shadowing');
@@ -96,9 +96,8 @@ test('quiz bank is the 10 Q31 handwriting_shadowing quizzes', function () {
     assert.strictEqual(quiz.slides[0].instruction, '請抄寫。');
     assert.strictEqual(quiz.slides[0].target, names[i]);
     assert.strictEqual(quiz.slides[0].handwriting_pad, true);
-    assert.strictEqual(quiz.slides[0].self_check, true);
-    assert.strictEqual(quiz.feedback.on_tick, 'pass');
-    assert.strictEqual(quiz.feedback.on_cross, 'retry');
+    assert.strictEqual(quiz.slides[0].self_check, false);
+    assert.ok(!Object.prototype.hasOwnProperty.call(quiz, 'feedback'));
   });
   const quizFiles = fs.readdirSync(path.join(root, 'data/quizzes')).filter(function (name) {
     return name.endsWith('.json');
