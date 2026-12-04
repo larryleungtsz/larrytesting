@@ -262,13 +262,21 @@ test('live passage quizzes are due on kind passage and the smoke shell is not', 
   assert.deepStrictEqual(smoke, []);
 });
 
-test('shipped quiz bank has no groups or quizzes', function () {
-  assert.deepStrictEqual(groups.groups, []);
-  assert.deepStrictEqual(manifest.quizzes, []);
+test('shipped quiz bank has no passage or sentence quizzes', function () {
+  assert.ok(groups.groups.length >= 1);
+  manifest.quizzes.forEach(function (q) {
+    assert.ok(q.kind !== 'passage' && q.kind !== 'sentence', q.quiz_id);
+  });
   const quizFiles = fs.readdirSync(path.join(root, 'data/quizzes')).filter(function (name) {
     return name.endsWith('.json');
   });
-  assert.deepStrictEqual(quizFiles, []);
+  assert.ok(quizFiles.length >= 1);
+  quizFiles.forEach(function (name) {
+    const quiz = JSON.parse(fs.readFileSync(path.join(root, 'data/quizzes', name), 'utf8'));
+    assert.ok(quiz.objective !== 'whole_sentence_listening', name);
+    assert.ok(quiz.objective !== 'sentence_segment_shadowing', name);
+    assert.ok(quiz.chunk && quiz.chunk.id != null, name);
+  });
 });
 
 test('chunk-boundary-wins joins a synthetic sentence and not live text', function () {
@@ -353,10 +361,10 @@ test('legacy progress.sentences migrates on load and advance keeps the mirror', 
   assert.strictEqual(store[Progress.KEY], frozen);
 });
 
-test('empty manifest has no due quizzes; a fresh sentence unit is still due at T01', function () {
+test('a fresh sentence unit is still due at T01 without a shipped sentence quiz', function () {
   const now = Date.parse('2026-11-03T00:00:00.000Z');
   const fresh = { stageIndex: 0, lastCompletedAt: null };
-  assert.strictEqual(manifest.quizzes.length, 0);
+  assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'sentence_listen_to_l1'; }));
   assert.deepStrictEqual(Schedule.dueStages({
     objective: 'sentence_listen_to_l1',
     kind: 'sentence',

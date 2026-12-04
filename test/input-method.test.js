@@ -1,6 +1,6 @@
 /**
- * input_method runner behavior. The shipped quiz bank stays empty;
- * these cases use an in-memory quiz and do not read data/quizzes.
+ * input_method runner behavior. These cases use an in-memory quiz and do not
+ * read data/quizzes. The shipped bank is sounding_to_writing, not these quizzes.
  *   node test/input-method.test.js
  */
 'use strict';
