@@ -1,5 +1,6 @@
 /**
- * The larrytesting copy is the practice-site shell with an empty bank.
+ * The larrytesting copy stays off the live bank. The only quizzes are the
+ * input_method roji set.
  *   node test/empty-bank.test.js
  */
 'use strict';
@@ -33,15 +34,24 @@ const LIVE_KEYS = [
   'website-manager-sync-meta-v1',
 ];
 
-test('groups, manifest, and quiz files are empty', function () {
+test('quiz bank is only the input_method roji passage', function () {
   const groups = JSON.parse(read('data/groups.json'));
   const manifest = JSON.parse(read('data/manifest.json'));
-  assert.deepStrictEqual(groups.groups, []);
-  assert.deepStrictEqual(manifest.quizzes, []);
+  const sentence = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
+  assert.strictEqual(groups.groups.length, 1);
+  assert.strictEqual(groups.groups[0].slug, 'goku-semai-roji');
+  assert.strictEqual(groups.groups[0].sentence, sentence);
+  assert.strictEqual(manifest.quizzes.length, 10);
+  manifest.quizzes.forEach(function (q) {
+    assert.strictEqual(q.objective, 'input_method');
+    assert.strictEqual(q.kind, 'chunk');
+    assert.strictEqual(q.sentence, sentence);
+    assert.ok(q.kind !== 'passage' && q.kind !== 'sentence');
+  });
   const quizFiles = fs.readdirSync(path.join(root, 'data/quizzes')).filter(function (name) {
     return name.endsWith('.json');
   });
-  assert.deepStrictEqual(quizFiles, []);
+  assert.strictEqual(quizFiles.length, 10);
   assert.ok(!fs.existsSync(path.join(root, 'data/fixtures')));
   assert.ok(!fs.existsSync(path.join(root, 'data/audio')));
   assert.ok(fs.existsSync(path.join(root, 'data/schedule.json')));
@@ -49,6 +59,8 @@ test('groups, manifest, and quiz files are empty', function () {
   assert.ok(schedule.chunk_schedule);
   assert.ok(schedule.passage_schedule);
   assert.ok(schedule.sentence_schedule);
+  assert.ok(!schedule.passage_schedule.input_method);
+  assert.ok(!schedule.sentence_schedule.input_method);
 });
 
 test('pages load the blank example config and show the test banner', function () {
@@ -60,6 +72,8 @@ test('pages load the blank example config and show the test banner', function ()
     const html = read(file);
     assert.ok(html.indexOf('test-site-banner') !== -1, file);
     assert.ok(html.indexOf('TEST / 測試') !== -1, file);
+    assert.ok(html.indexOf('測試題庫') !== -1, file);
+    assert.ok(html.indexOf('唔係正式練習站') !== -1, file);
     assert.ok(html.indexOf('js/sync-config.js') === -1, file);
   });
   assert.ok(read('index.html').indexOf('js/sync-config.example.js') !== -1);

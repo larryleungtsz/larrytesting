@@ -1,0 +1,19 @@
+{
+  "quiz_id": "input-method-roji-3-v2",
+  "objective": "input_method",
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 3,
+    "text": "路地の"
+  },
+  "slides": [
+    {
+      "type": "input_method",
+      "text": "rojino",
+      "correct": "rojino",
+      "official_name": "路地の"
+    }
+  ]
+}

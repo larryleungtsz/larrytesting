@@ -1,0 +1,19 @@
+{
+  "quiz_id": "input-method-roji-8-v2",
+  "objective": "input_method",
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 8,
+    "text": "少しでも"
+  },
+  "slides": [
+    {
+      "type": "input_method",
+      "text": "sukoshidemo",
+      "correct": "sukoshidemo",
+      "official_name": "少しでも"
+    }
+  ]
+}
