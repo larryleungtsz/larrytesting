@@ -1,7 +1,7 @@
 /**
  * sounding_to_writing runner. These cases use an in-memory quiz.
- * The shipped bank is empty. This objective stays on the schedule
- * with no Q29 quiz files.
+ * The shipped bank is the Q31 handwriting set, not Q29.
+ * This objective stays on the schedule with no Q29 quiz files.
  *   node test/sounding-to-writing.test.js
  */
 'use strict';
@@ -293,15 +293,33 @@ test('chunk schedule keeps sounding_to_writing and input_method at T01', functio
   assert.ok(!schedule.sentence_schedule.writing_to_sounding);
 });
 
-test('Q29 quiz files are absent and the bank has no roji group', function () {
+test('sounding_to_writing quiz files are absent and the roji chunks stay introduced', function () {
   const groups = JSON.parse(read('data/groups.json'));
   const manifest = JSON.parse(read('data/manifest.json'));
-  assert.deepStrictEqual(groups.groups, []);
-  assert.deepStrictEqual(manifest.quizzes, []);
+  const names = ['極く', '狭い', '路地の', '奥に', 'ひっそりと', 'ある', '店で', '少しでも', '気を抜くと', '見落としてしまう'];
+  assert.strictEqual(groups.groups.length, 1);
+  const group = groups.groups[0];
+  assert.strictEqual(group.slug, 'goku-semai-roji');
+  assert.strictEqual(group.sentence, SENTENCE);
+  assert.strictEqual(group.title, SENTENCE);
+  assert.strictEqual(group.chunks.length, 10);
+  group.chunks.forEach(function (chunk, i) {
+    assert.strictEqual(chunk.already_introduced, true);
+    assert.strictEqual(chunk.text, names[i]);
+    assert.strictEqual(chunk.id, i + 1);
+  });
   const files = fs.readdirSync(path.join(root, 'data/quizzes')).filter(function (name) {
     return name.endsWith('.json');
   });
-  assert.deepStrictEqual(files, []);
+  files.forEach(function (name) {
+    assert.ok(name.indexOf('sounding-to-writing') === -1, name);
+    assert.ok(name.indexOf('input-method') === -1, name);
+  });
+  manifest.quizzes.forEach(function (meta) {
+    assert.ok(meta.objective !== 'sounding_to_writing', meta.quiz_id);
+    assert.ok(meta.quiz_id.indexOf('sounding-to-writing') === -1, meta.quiz_id);
+    assert.ok(meta.quiz_id.indexOf('input-method') === -1, meta.quiz_id);
+  });
 });
 
 test('practice page heading is Sounding → 詞寫法 and not the Name or sentence', function () {

@@ -133,6 +133,9 @@
     ],
     "writing_to_sounding": [
       "T01"
+    ],
+    "handwriting_shadowing": [
+      "T01"
     ]
   },
   "passage_schedule": {

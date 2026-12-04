@@ -46,6 +46,7 @@
     sentence_shell_smoke: '句子層空殼',
     word_shadowing_025: '單字跟讀 0.25×',
     writing_shadowing: '書寫跟讀',
+    handwriting_shadowing: '手寫跟讀',
     youglish_listen: 'YouGlish 聆聽',
   };
 
@@ -972,6 +973,196 @@
       }
       revoke();
       playback.innerHTML = '';
+    };
+  }
+
+  /**
+   * Q31 handwriting pad. Strokes exist only in this canvas bitmap so the
+   * learner can compare them with the Name on the same page. Nothing here
+   * is saved, uploaded, or attached to the quiz.
+   */
+  function mountHandwritingPad(parent) {
+    var PAPER = '#f7f4ef';
+    var INK = '#1c1917';
+    var canvas = document.createElement('canvas');
+    canvas.className = 'handwriting-canvas';
+    canvas.setAttribute('aria-label', '抄寫');
+    if (canvas.style) canvas.style.touchAction = 'none';
+    var wrap = el('div', 'handwriting-pad');
+    wrap.appendChild(canvas);
+    parent.appendChild(wrap);
+
+    var ctx = null;
+    try {
+      if (typeof canvas.getContext === 'function') ctx = canvas.getContext('2d');
+    } catch (e) {
+      ctx = null;
+    }
+    var drawing = false;
+    var locked = false;
+    var hasStroke = false;
+    var last = null;
+    var activePointer = null;
+    var clearCount = 0;
+    canvas.setAttribute('data-clear-count', '0');
+
+    function dpr() {
+      var ratio = global.devicePixelRatio;
+      return ratio && ratio > 0 ? ratio : 1;
+    }
+
+    function layoutSize() {
+      var rect = null;
+      if (typeof canvas.getBoundingClientRect === 'function') {
+        try { rect = canvas.getBoundingClientRect(); } catch (e) { rect = null; }
+      }
+      var cssW = rect && rect.width > 0 ? rect.width : 0;
+      var cssH = rect && rect.height > 0 ? rect.height : 0;
+      return { cssW: cssW || 640, cssH: cssH || 280 };
+    }
+
+    function paint() {
+      if (!ctx) return;
+      var size = layoutSize();
+      var ratio = dpr();
+      var w = Math.max(1, Math.round(size.cssW * ratio));
+      var h = Math.max(1, Math.round(size.cssH * ratio));
+      canvas.width = w;
+      canvas.height = h;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.fillStyle = PAPER;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = INK;
+      ctx.fillStyle = INK;
+      ctx.lineWidth = Math.max(2.5, 3.25 * ratio);
+    }
+
+    function pointOf(evt) {
+      var rect = null;
+      if (typeof canvas.getBoundingClientRect === 'function') {
+        try { rect = canvas.getBoundingClientRect(); } catch (e2) { rect = null; }
+      }
+      var width = rect && rect.width ? rect.width : (canvas.width || 1);
+      var height = rect && rect.height ? rect.height : (canvas.height || 1);
+      var left = rect && rect.left != null ? rect.left : 0;
+      var top = rect && rect.top != null ? rect.top : 0;
+      var bitmapW = canvas.width || width;
+      var bitmapH = canvas.height || height;
+      var cx = evt && evt.clientX != null ? evt.clientX : 0;
+      var cy = evt && evt.clientY != null ? evt.clientY : 0;
+      return {
+        x: ((cx - left) / width) * bitmapW,
+        y: ((cy - top) / height) * bitmapH,
+      };
+    }
+
+    function dot(p) {
+      if (!ctx || !p) return;
+      ctx.beginPath();
+      ctx.fillStyle = INK;
+      ctx.arc(p.x, p.y, Math.max(1, ctx.lineWidth / 2), 0, Math.PI * 2);
+      ctx.fill();
+      hasStroke = true;
+    }
+
+    function strokeTo(evt) {
+      if (!ctx) {
+        last = pointOf(evt);
+        hasStroke = true;
+        return;
+      }
+      var events = [evt];
+      if (evt && typeof evt.getCoalescedEvents === 'function') {
+        var extra = evt.getCoalescedEvents();
+        if (extra && extra.length) events = extra;
+      }
+      for (var i = 0; i < events.length; i++) {
+        var p = pointOf(events[i]);
+        if (last) {
+          ctx.beginPath();
+          ctx.strokeStyle = INK;
+          ctx.moveTo(last.x, last.y);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+        }
+        last = p;
+      }
+      hasStroke = true;
+    }
+
+    function onDown(evt) {
+      if (locked) return;
+      if (evt && evt.button != null && evt.button !== 0) return;
+      if (!hasStroke) paint();
+      drawing = true;
+      activePointer = evt && evt.pointerId != null ? evt.pointerId : null;
+      if (canvas.setPointerCapture && evt && evt.pointerId != null) {
+        try { canvas.setPointerCapture(evt.pointerId); } catch (e) { /* ignore */ }
+      }
+      last = null;
+      strokeTo(evt);
+      dot(pointOf(evt));
+      if (evt && evt.preventDefault) evt.preventDefault();
+    }
+
+    function samePointer(evt) {
+      if (activePointer == null || !evt || evt.pointerId == null) return true;
+      return evt.pointerId === activePointer;
+    }
+
+    function onMove(evt) {
+      if (!drawing || locked || !samePointer(evt)) return;
+      strokeTo(evt);
+      if (evt && evt.preventDefault) evt.preventDefault();
+    }
+
+    function onUp(evt) {
+      if (!samePointer(evt)) return;
+      drawing = false;
+      last = null;
+      activePointer = null;
+    }
+
+    canvas.addEventListener('pointerdown', onDown, { passive: false });
+    canvas.addEventListener('pointermove', onMove, { passive: false });
+    canvas.addEventListener('pointerup', onUp);
+    canvas.addEventListener('pointercancel', onUp);
+    canvas.addEventListener('contextmenu', function (evt) {
+      if (evt && evt.preventDefault) evt.preventDefault();
+    });
+
+    paint();
+    if (typeof global.ResizeObserver === 'function') {
+      try {
+        var observer = new global.ResizeObserver(function () {
+          if (!hasStroke && !locked) paint();
+        });
+        observer.observe(canvas);
+      } catch (e) { /* layout observer is optional */ }
+    }
+
+    return {
+      canvas: canvas,
+      clear: function () {
+        drawing = false;
+        last = null;
+        activePointer = null;
+        hasStroke = false;
+        clearCount += 1;
+        canvas.setAttribute('data-clear-count', String(clearCount));
+        paint();
+      },
+      lock: function () {
+        locked = true;
+        drawing = false;
+        canvas.className = 'handwriting-canvas is-locked';
+      },
+      unlock: function () {
+        locked = false;
+        canvas.className = 'handwriting-canvas';
+      },
     };
   }
 
@@ -2070,6 +2261,53 @@
         });
         body.appendChild(submit);
         input.focus();
+        return;
+      }
+
+      if (type === 'handwriting') {
+        // Q31. Not the Q13 writing field: no keyboard input and no trim-compare.
+        // 提交 leaves the bitmap on screen. Tick passes. Cross clears it.
+        var hwInstruction =
+          slide.instruction != null && String(slide.instruction) !== ''
+            ? String(slide.instruction)
+            : '請抄寫。';
+        body.appendChild(el('p', 'instruction', hwInstruction));
+        if (slide.target != null && String(slide.target) !== '') {
+          body.appendChild(el('p', 'writing-target handwriting-name', String(slide.target)));
+        }
+        var pad = mountHandwritingPad(body);
+        var hwSubmitted = false;
+        var hwCheck = null;
+        var hwSubmit = el('button', 'btn btn-primary handwriting-submit', '提交');
+        hwSubmit.type = 'button';
+        function resetHandwritingTry() {
+          pad.clear();
+          pad.unlock();
+          hwSubmitted = false;
+          hwSubmit.disabled = false;
+          if (hwCheck) {
+            hwCheck.remove();
+            hwCheck = null;
+          }
+          feedback.textContent = '';
+          feedback.className = 'quiz-feedback';
+        }
+        hwSubmit.addEventListener('click', function () {
+          if (hwSubmitted) return;
+          hwSubmitted = true;
+          pad.lock();
+          hwSubmit.disabled = true;
+          if (slide.self_check !== true || hwCheck) return;
+          hwCheck = selfCheckBar(
+            function () {
+              idx++;
+              renderSlide();
+            },
+            resetHandwritingTry
+          );
+          body.appendChild(hwCheck);
+        });
+        body.appendChild(hwSubmit);
         return;
       }
 
