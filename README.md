@@ -13,13 +13,13 @@
 
 ## 測試題
 
-題庫唔係空嘅。只得一條 passage，10 題 Q13 `writing_shadowing`（`writing-roji-1-v2` … `writing-roji-10-v2`）。每一題一頁：slide type `writing`，instruction 係「請抄寫。」，target 係正式 Name，`self_check` 係 `false`。冇 feedback。撳「確認」之後會 trim，再同 target 比較。寫錯只顯示「寫法不對」。冇抄正式站嘅音頻、fixture，或者其他題目。冇 Q28、Q29、Q30 題目 JSON。`writing_to_sounding`、`sounding_to_writing` 同 `input_method` runner 仲喺度，chunk schedule 嘅 T01 都仲有呢三個 objective。
+題庫唔係空嘅。只得一條 passage，10 題 Q13 `writing_shadowing`（`writing-roji-1-v2` … `writing-roji-10-v2`）。每一題一頁：slide type `writing`，instruction 係「請輸入。」，target 係正式 Name，`self_check` 係 `false`。冇 feedback。撳「確認」之後會 trim，再同 target 比較。寫錯只顯示「寫法不對」。冇抄正式站嘅音頻、fixture，或者其他題目。冇 Q28、Q29、Q30 題目 JSON。`writing_to_sounding`、`sounding_to_writing` 同 `input_method` runner 仲喺度，chunk schedule 嘅 T01 都仲有呢三個 objective。
 
 句子：極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。
 
 首頁會見到呢句。Slug 係 `goku-semai-roji`。10 個 chunk 都標 `already_introduced`，所以第一次打開 10 題一齊喺 T01 到期。`writing_shadowing` 排喺 chunk schedule 嘅 T01（後面仲有 T02、T03、T2、T6、T11、T16）。`writing_to_sounding`、`input_method` 同 `sounding_to_writing` 都仲喺 T01，就算冇對應題目。如果當新 chunk，做完第一題會停喺 T02，後面嘅 chunk 就入唔到。
 
-試一題：開 `group.html?slug=goku-semai-roji`，撳「開始練習」。題面係「請抄寫。」同正式 Name（例如 `極く`）。撳「確認」。同 target 一樣（trim 之後）就過題。唔同就話「寫法不對」，可以再試。
+試一題：開 `group.html?slug=goku-semai-roji`，撳「開始練習」。題面係「請輸入。」同正式 Name（例如 `極く`）。撳「確認」。同 target 一樣（trim 之後）就過題。唔同就話「寫法不對」，可以再試。
 
 `data/schedule.json` 仍然係 SRS 時間表。`writing_shadowing`、`writing_to_sounding`、`sounding_to_writing` 同 `input_method` 都喺 chunk schedule。`writing_shadowing` 嘅第一檔係 T01。
 

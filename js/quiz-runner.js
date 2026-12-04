@@ -2074,7 +2074,7 @@
       }
 
       if (type === 'writing') {
-        body.appendChild(el('p', 'instruction', slide.instruction || '請抄寫'));
+        body.appendChild(el('p', 'instruction', slide.instruction || '請輸入'));
         if (slide.target) body.appendChild(el('p', 'writing-target', slide.target));
         const input = document.createElement('input');
         input.type = 'text';

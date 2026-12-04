@@ -119,7 +119,7 @@ test('shipped Q13 quiz auto-checks: trim, 寫法不對, then pass', function () 
   QuizRunner.run(quiz, rootEl, { onPass: function () { passed += 1; } });
   const instruction = find(rootEl, function (node) { return node.className === 'instruction'; });
   const target = find(rootEl, function (node) { return node.className === 'writing-target'; });
-  assert.strictEqual(instruction.textContent, '請抄寫。');
+  assert.strictEqual(instruction.textContent, '請輸入。');
   assert.strictEqual(target.textContent, '極く');
   assert.ok(!find(rootEl, function (node) { return node.className === 'self-check'; }));
   const input = find(rootEl, function (node) { return node.tagName === 'INPUT'; });
@@ -145,7 +145,7 @@ test('self_check true still uses the tick bar and does not say 寫法不對', fu
     slides: [
       {
         type: 'writing',
-        instruction: '請抄寫。',
+        instruction: '請輸入。',
         target: '極く',
         self_check: true,
       },

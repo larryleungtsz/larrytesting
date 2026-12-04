@@ -11,7 +11,7 @@
   "slides": [
     {
       "type": "writing",
-      "instruction": "請抄寫。",
+      "instruction": "請輸入。",
       "target": "奥に",
       "self_check": false
     }
