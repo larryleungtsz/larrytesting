@@ -21,6 +21,7 @@
     example_sentences_listening: '例句聆聽',
     gloss_to_palace_tap: '解釋對應宮殿',
     input_method: '輸入法',
+    sounding_to_writing: 'Sounding → 詞寫法',
     loci_description_tap: '地點描述點選',
     meaning_object_select_and_tap: '意思物件選擇並點選',
     // Q19 Cloze: one slide (chunk + blanked L1 cards). Soft GO content still later.
@@ -69,14 +70,34 @@
     return !!(quiz && quiz.objective === 'input_method' && !(ctx && ctx.revealOfficial));
   }
 
+  /**
+   * sounding_to_writing never reveals the official Name. A pass must not
+   * show the writing, so revealOfficial does not uncover it.
+   */
+  function concealsSoundingAnswer(quiz) {
+    return !!(quiz && quiz.objective === 'sounding_to_writing');
+  }
+
+  function hidesChunkText(quiz, ctx) {
+    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx);
+  }
+
+  /** Both objectives keep the passage sentence out of 回報問題. It contains every Name. */
+  function hidesPassageSentence(quiz) {
+    return !!(
+      quiz &&
+      (quiz.objective === 'input_method' || quiz.objective === 'sounding_to_writing')
+    );
+  }
+
   function groupDisplay(quiz, ctx) {
     ctx = ctx || {};
     var title = ctx.groupTitle ? String(ctx.groupTitle) : '';
     var slug = ctx.groupSlug ? String(ctx.groupSlug) : '';
-    if (quiz && quiz.objective === 'input_method') {
+    if (hidesPassageSentence(quiz)) {
       var sentence = quiz.sentence ? String(quiz.sentence) : '';
       if (sentence && title.indexOf(sentence) !== -1) title = '';
-      if (concealsInputMethodAnswer(quiz, ctx)) {
+      if (hidesChunkText(quiz, ctx)) {
         var official = quiz.chunk && quiz.chunk.text ? String(quiz.chunk.text) : '';
         var ctxText = ctx.chunkText ? String(ctx.chunkText) : '';
         if (official && title.indexOf(official) !== -1) title = '';
@@ -96,7 +117,7 @@
     var chunk = quiz && quiz.chunk && typeof quiz.chunk === 'object' ? quiz.chunk : null;
     var id = chunk && chunk.id != null ? chunk.id : (ctx.chunkId != null ? ctx.chunkId : null);
     var text = '';
-    if (!concealsInputMethodAnswer(quiz, ctx)) {
+    if (!hidesChunkText(quiz, ctx)) {
       if (chunk && chunk.text) text = String(chunk.text);
       else if (ctx.chunkText) text = String(ctx.chunkText);
     }
@@ -711,6 +732,18 @@
     if (!got) return false;
     var want = correct == null ? '' : String(correct).trim();
     return got.toLowerCase() === want.toLowerCase();
+  }
+
+  /**
+   * sounding_to_writing: trim, then compare the official Name exactly.
+   * Case is not folded. These answers are Japanese writing, not romaji.
+   * Empty or whitespace-only input fails. null / undefined count as empty.
+   */
+  function gradeSoundingToWriting(input, correct) {
+    var got = input == null ? '' : String(input).trim();
+    if (!got) return false;
+    var want = correct == null ? '' : String(correct).trim();
+    return got === want;
   }
 
   function gradeOrderText(correctOrder, chosenIndexes) {
@@ -1953,6 +1986,49 @@
         return;
       }
 
+      if (type === 'sounding_to_writing') {
+        // One page: the Default sounding only. Japanese IME, not a canvas.
+        // Trim, then compare to the official Name. Case is not folded.
+        // Wrong shows only 「寫法不對」 and stays on the slide.
+        // Right passes and does not reveal the Name.
+        body.appendChild(el('p', 'prompt', slide.text || ''));
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'writing-input sounding-to-writing-input';
+        input.lang = 'ja';
+        input.inputMode = 'text';
+        input.autocomplete = 'off';
+        input.autocapitalize = 'none';
+        input.spellcheck = false;
+        input.setAttribute('autocorrect', 'off');
+        input.setAttribute('enterkeyhint', 'done');
+        input.setAttribute('lang', 'ja');
+        input.setAttribute('aria-label', '詞寫法');
+        body.appendChild(input);
+        const submit = el('button', 'btn btn-primary', '確認');
+        submit.type = 'button';
+        function submitSounding() {
+          if (!gradeSoundingToWriting(input.value, slide.correct)) {
+            showFail('寫法不對');
+            input.focus();
+            return;
+          }
+          idx++;
+          renderSlide();
+        }
+        submit.addEventListener('click', submitSounding);
+        input.addEventListener('keydown', function (evt) {
+          if (evt.isComposing || evt.keyCode === 229) return;
+          if (evt.key === 'Enter') {
+            evt.preventDefault();
+            submitSounding();
+          }
+        });
+        body.appendChild(submit);
+        input.focus();
+        return;
+      }
+
       if (type === 'writing') {
         body.appendChild(el('p', 'instruction', slide.instruction || '請抄寫'));
         if (slide.target) body.appendChild(el('p', 'writing-target', slide.target));
@@ -2195,6 +2271,7 @@
     hotspotRect: hotspotRect,
     audioListenAdvanceLabel: audioListenAdvanceLabel,
     gradeInputMethod: gradeInputMethod,
+    gradeSoundingToWriting: gradeSoundingToWriting,
     gradeOrderText: gradeOrderText,
     orderTextSlideShown: orderTextSlideShown,
   };

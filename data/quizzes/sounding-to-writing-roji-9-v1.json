@@ -1,0 +1,18 @@
+{
+  "quiz_id": "sounding-to-writing-roji-9-v1",
+  "objective": "sounding_to_writing",
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 9,
+    "text": "気を抜くと"
+  },
+  "slides": [
+    {
+      "type": "sounding_to_writing",
+      "text": "企鵝／碌cool／丼",
+      "correct": "気を抜くと"
+    }
+  ]
+}

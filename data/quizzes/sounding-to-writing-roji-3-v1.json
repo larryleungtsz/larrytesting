@@ -1,0 +1,18 @@
+{
+  "quiz_id": "sounding-to-writing-roji-3-v1",
+  "objective": "sounding_to_writing",
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 3,
+    "text": "路地の"
+  },
+  "slides": [
+    {
+      "type": "sounding_to_writing",
+      "text": "攞／氈／螺",
+      "correct": "路地の"
+    }
+  ]
+}

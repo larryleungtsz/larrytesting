@@ -33,16 +33,23 @@
   }
 
   const passageTitle = group.title || group.sentence;
+  const SOUNDING_HEADING = 'Sounding → 詞寫法';
+  // A sounding-only group keeps this heading for the whole practice page.
+  // The passage sentence is the Names joined together, so it cannot sit in the h1
+  // before the quiz, during it, or after a pass.
+  let soundingOnly = false;
   titleEl.textContent = passageTitle;
 
   function showPassageTitle() {
-    titleEl.textContent = passageTitle;
+    titleEl.textContent = soundingOnly ? SOUNDING_HEADING : passageTitle;
   }
 
   function showRunningTitle(quiz) {
     // The passage title is the full sentence, which contains every official Name.
-    // Keep it off the page while an input_method question is on screen.
+    // Keep it off the page while an input_method or sounding_to_writing question
+    // is on screen. The heading is the objective label, not 「{Name} - …」.
     if (quiz && quiz.objective === 'input_method') titleEl.textContent = '輸入法';
+    else if (quiz && quiz.objective === 'sounding_to_writing') titleEl.textContent = SOUNDING_HEADING;
     else showPassageTitle();
   }
   const nowParam = params.get('now');
@@ -78,6 +85,11 @@
       q.sentence === group.sentence
     );
   });
+
+  soundingOnly =
+    groupQuizzes.length > 0 &&
+    groupQuizzes.every((q) => q.objective === 'sounding_to_writing');
+  if (soundingOnly) titleEl.textContent = SOUNDING_HEADING;
 
   function chunkMeta(chunkId) {
     return chunks.find((c) => c.id === chunkId) || null;
@@ -533,7 +545,8 @@
   startBtn.addEventListener('click', () => {
     startBtn.setAttribute('data-practice-started', '1');
     startBtn.hidden = true;
-    if (queue[0] && queue[0].meta && queue[0].meta.objective === 'input_method') {
+    var firstObjective = queue[0] && queue[0].meta && queue[0].meta.objective;
+    if (firstObjective === 'input_method' || firstObjective === 'sounding_to_writing') {
       showRunningTitle(queue[0].meta);
     }
     sessionSaved = false;
