@@ -702,14 +702,15 @@
    * Indexes refer to slide.options, not the shuffled display.
    */
   /**
-   * input_method: trim(input) against trim(slide.correct).
+   * input_method: trim, then compare romaji case-insensitively.
    * correct is the same romaji as the prompt, not the official written form.
-   * null / undefined count as empty. Comparison is case-sensitive.
+   * Empty or whitespace-only input fails. null / undefined count as empty.
    */
   function gradeInputMethod(input, correct) {
     var got = input == null ? '' : String(input).trim();
+    if (!got) return false;
     var want = correct == null ? '' : String(correct).trim();
-    return got === want;
+    return got.toLowerCase() === want.toLowerCase();
   }
 
   function gradeOrderText(correctOrder, chosenIndexes) {

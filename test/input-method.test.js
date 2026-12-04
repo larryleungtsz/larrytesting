@@ -56,16 +56,22 @@ const manifest = readJson('data/manifest.json');
 const schedule = readJson('data/schedule.json');
 const group = groups.groups[0];
 
-test('gradeInputMethod trims and matches romaji, not the official Name', function () {
+test('gradeInputMethod trims and matches romaji case-insensitively', function () {
   assert.strictEqual(QuizRunner.gradeInputMethod(' goku ', 'goku'), true);
   assert.strictEqual(QuizRunner.gradeInputMethod('goku', ' goku '), true);
-  assert.strictEqual(QuizRunner.gradeInputMethod('Goku', 'goku'), false);
+  assert.strictEqual(QuizRunner.gradeInputMethod('Goku', 'goku'), true);
+  assert.strictEqual(QuizRunner.gradeInputMethod('GOKU', 'goku'), true);
+  assert.strictEqual(QuizRunner.gradeInputMethod(' GoKu ', 'goku'), true);
+  assert.strictEqual(QuizRunner.gradeInputMethod('goku', 'Goku'), true);
   assert.strictEqual(QuizRunner.gradeInputMethod('gok', 'goku'), false);
   assert.strictEqual(QuizRunner.gradeInputMethod('', 'goku'), false);
   assert.strictEqual(QuizRunner.gradeInputMethod('   ', 'goku'), false);
+  assert.strictEqual(QuizRunner.gradeInputMethod(null, 'goku'), false);
+  assert.strictEqual(QuizRunner.gradeInputMethod(undefined, 'goku'), false);
   assert.strictEqual(QuizRunner.gradeInputMethod('極く', 'goku'), false);
-  assert.strictEqual(QuizRunner.gradeInputMethod(null, null), true);
-  assert.strictEqual(QuizRunner.gradeInputMethod(undefined, ''), true);
+  assert.strictEqual(QuizRunner.gradeInputMethod(null, null), false);
+  assert.strictEqual(QuizRunner.gradeInputMethod(undefined, ''), false);
+  assert.strictEqual(QuizRunner.gradeInputMethod('   ', '   '), false);
   assert.strictEqual(QuizRunner.gradeInputMethod('null', null), false);
 });
 
