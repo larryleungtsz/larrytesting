@@ -1,5 +1,7 @@
 /**
- * writing_to_sounding runner and the roji test bank.
+ * writing_to_sounding runner. These cases use an in-memory quiz.
+ * The shipped bank is writing_shadowing. This objective stays on the
+ * schedule with no Q30 quiz files.
  *   node test/writing-to-sounding.test.js
  */
 'use strict';
@@ -185,7 +187,7 @@ function choiceButtons(root) {
   });
 }
 
-test('shipped bank is the 10 writing_to_sounding quizzes and all 10 are due', function () {
+test('writing_to_sounding stays on T01 and its quiz files are not in the bank', function () {
   const groups = JSON.parse(read('data/groups.json'));
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
@@ -199,67 +201,19 @@ test('shipped bank is the 10 writing_to_sounding quizzes and all 10 are due', fu
   assert.deepStrictEqual(schedule.chunk_schedule.writing_to_sounding, ['T01']);
   assert.deepStrictEqual(schedule.chunk_schedule.sounding_to_writing, ['T01']);
   assert.deepStrictEqual(schedule.chunk_schedule.input_method, ['T01']);
+  assert.ok(!schedule.passage_schedule.writing_to_sounding);
+  assert.ok(!schedule.sentence_schedule.writing_to_sounding);
   const files = fs.readdirSync(path.join(root, 'data/quizzes')).filter(function (name) {
     return name.endsWith('.json');
-  }).sort(function (a, b) {
-    return a.localeCompare(b, 'en', { numeric: true });
   });
-  assert.deepStrictEqual(files, EXPECTED.map(function (row) {
-    return 'writing-to-sounding-roji-' + row.id + '-v1.json';
-  }));
-  assert.strictEqual(manifest.quizzes.length, 10);
-  manifest.quizzes.forEach(function (meta, i) {
-    const row = EXPECTED[i];
-    assert.strictEqual(meta.quiz_id, 'writing-to-sounding-roji-' + row.id + '-v1');
-    assert.strictEqual(meta.objective, 'writing_to_sounding');
-    assert.strictEqual(meta.kind, 'chunk');
-    assert.strictEqual(meta.chunk_id, row.id);
-    assert.strictEqual(meta.file, 'data/quizzes/' + meta.quiz_id + '.json');
-    const quiz = JSON.parse(read(meta.file));
-    assert.strictEqual(quiz.quiz_id, meta.quiz_id);
-    assert.strictEqual(quiz.objective, 'writing_to_sounding');
-    assert.strictEqual(quiz.chunk.text, row.prompt);
-    assert.strictEqual(quiz.slides.length, 1);
-    assert.deepStrictEqual(quiz.slides[0], {
-      type: 'select_text',
-      prompt: row.prompt,
-      correct: row.correct,
-      distractors: row.distractors,
-      shuffle: true,
-    });
-    const options = [quiz.slides[0].correct].concat(quiz.slides[0].distractors);
-    options.forEach(function (opt) {
-      assert.strictEqual(String(opt).indexOf('/'), -1, opt);
-    });
-    assert.ok(options.some(function (opt) { return String(opt).indexOf(FULLWIDTH_SLASH) !== -1; }));
-    const banned = ['self_check', 'feedback', 'instruction', 'official_name', 'target'];
-    const seen = [];
-    (function walkKeys(node) {
-      if (!node || typeof node !== 'object') return;
-      Object.keys(node).forEach(function (key) {
-        seen.push(key);
-        walkKeys(node[key]);
-      });
-    })(quiz);
-    banned.forEach(function (key) {
-      assert.ok(seen.indexOf(key) === -1, key + ' in ' + meta.quiz_id);
-    });
+  files.forEach(function (name) {
+    assert.ok(name.indexOf('writing-to-sounding') === -1, name);
+    assert.ok(name.indexOf('input-method') === -1, name);
+    assert.ok(name.indexOf('sounding-to-writing') === -1, name);
   });
-  const now = Date.parse('2026-12-04T12:00:00+08:00');
-  const fresh = { stageIndex: 0, lastCompletedAt: null };
-  const admitted = Schedule.admittedChunkIds(group.chunks, function () { return fresh; }, now);
-  assert.strictEqual(admitted.size, 10);
   manifest.quizzes.forEach(function (meta) {
-    assert.deepStrictEqual(Schedule.dueStages({
-      objective: meta.objective,
-      kind: meta.kind,
-      schedule: schedule,
-      chunkState: fresh,
-      completedStages: [],
-      now: now,
-      admitted: admitted.has(meta.chunk_id),
-      skipped: false,
-    }), ['T01']);
+    assert.ok(meta.objective !== 'writing_to_sounding', meta.quiz_id);
+    assert.ok(meta.quiz_id.indexOf('writing-to-sounding') === -1, meta.quiz_id);
   });
 });
 
