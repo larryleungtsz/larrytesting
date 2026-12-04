@@ -34,9 +34,12 @@
 
   const passageTitle = group.title || group.sentence;
   const SOUNDING_HEADING = 'Sounding → 詞寫法';
+  const WRITING_TO_SOUNDING_HEADING = '詞寫法 → Sounding';
   // A sounding-only group keeps this heading for the whole practice page.
   // The passage sentence is the Names joined together, so it cannot sit in the h1
   // before the quiz, during it, or after a pass.
+  // writing_to_sounding may show that sentence: the Names are the prompts.
+  // Its running heading is the objective label, never the Default sounding.
   let soundingOnly = false;
   titleEl.textContent = passageTitle;
 
@@ -48,8 +51,10 @@
     // The passage title is the full sentence, which contains every official Name.
     // Keep it off the page while an input_method or sounding_to_writing question
     // is on screen. The heading is the objective label, not 「{Name} - …」.
+    // writing_to_sounding uses its own label and must not put the sounding in the h1.
     if (quiz && quiz.objective === 'input_method') titleEl.textContent = '輸入法';
     else if (quiz && quiz.objective === 'sounding_to_writing') titleEl.textContent = SOUNDING_HEADING;
+    else if (quiz && quiz.objective === 'writing_to_sounding') titleEl.textContent = WRITING_TO_SOUNDING_HEADING;
     else showPassageTitle();
   }
   const nowParam = params.get('now');
@@ -546,7 +551,11 @@
     startBtn.setAttribute('data-practice-started', '1');
     startBtn.hidden = true;
     var firstObjective = queue[0] && queue[0].meta && queue[0].meta.objective;
-    if (firstObjective === 'input_method' || firstObjective === 'sounding_to_writing') {
+    if (
+      firstObjective === 'input_method' ||
+      firstObjective === 'sounding_to_writing' ||
+      firstObjective === 'writing_to_sounding'
+    ) {
       showRunningTitle(queue[0].meta);
     }
     sessionSaved = false;

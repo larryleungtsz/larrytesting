@@ -1,7 +1,7 @@
 /**
  * The larrytesting copy stays off the live bank. The only quizzes are the
- * sounding_to_writing roji set. input_method stays on the schedule, with no
- * shipped Q28 quiz files.
+ * writing_to_sounding roji set. input_method and sounding_to_writing stay on
+ * the schedule, with no shipped Q28 or Q29 quiz files. The bank is not empty.
  *   node test/empty-bank.test.js
  */
 'use strict';
@@ -35,7 +35,7 @@ const LIVE_KEYS = [
   'website-manager-sync-meta-v1',
 ];
 
-test('quiz bank is only the sounding_to_writing roji passage', function () {
+test('quiz bank is the 10 writing_to_sounding roji quizzes and is not empty', function () {
   const groups = JSON.parse(read('data/groups.json'));
   const manifest = JSON.parse(read('data/manifest.json'));
   const sentence = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
@@ -44,19 +44,22 @@ test('quiz bank is only the sounding_to_writing roji passage', function () {
   assert.strictEqual(groups.groups[0].sentence, sentence);
   assert.strictEqual(manifest.quizzes.length, 10);
   manifest.quizzes.forEach(function (q) {
-    assert.strictEqual(q.objective, 'sounding_to_writing');
+    assert.strictEqual(q.objective, 'writing_to_sounding');
     assert.strictEqual(q.kind, 'chunk');
     assert.strictEqual(q.sentence, sentence);
     assert.ok(q.kind !== 'passage' && q.kind !== 'sentence');
+    assert.ok(q.quiz_id.indexOf('writing-to-sounding-roji-') === 0);
     assert.ok(q.quiz_id.indexOf('input-method') === -1);
+    assert.ok(q.quiz_id.indexOf('sounding-to-writing') === -1);
   });
   const quizFiles = fs.readdirSync(path.join(root, 'data/quizzes')).filter(function (name) {
     return name.endsWith('.json');
   });
   assert.strictEqual(quizFiles.length, 10);
   quizFiles.forEach(function (name) {
-    assert.ok(name.indexOf('sounding-to-writing-roji-') === 0, name);
+    assert.ok(name.indexOf('writing-to-sounding-roji-') === 0, name);
     assert.ok(name.indexOf('input-method') === -1, name);
+    assert.ok(name.indexOf('sounding-to-writing') === -1, name);
   });
   assert.ok(!fs.existsSync(path.join(root, 'data/fixtures')));
   assert.ok(!fs.existsSync(path.join(root, 'data/audio')));
@@ -65,12 +68,20 @@ test('quiz bank is only the sounding_to_writing roji passage', function () {
   assert.ok(schedule.chunk_schedule);
   assert.ok(schedule.passage_schedule);
   assert.ok(schedule.sentence_schedule);
+  assert.deepStrictEqual(schedule.chunk_schedule.writing_to_sounding, ['T01']);
   assert.deepStrictEqual(schedule.chunk_schedule.sounding_to_writing, ['T01']);
   assert.deepStrictEqual(schedule.chunk_schedule.input_method, ['T01']);
+  assert.ok(!schedule.passage_schedule.writing_to_sounding);
   assert.ok(!schedule.passage_schedule.sounding_to_writing);
   assert.ok(!schedule.passage_schedule.input_method);
+  assert.ok(!schedule.sentence_schedule.writing_to_sounding);
   assert.ok(!schedule.sentence_schedule.sounding_to_writing);
   assert.ok(!schedule.sentence_schedule.input_method);
+  const readme = read('README.md');
+  assert.ok(readme.indexOf('writing_to_sounding') !== -1);
+  assert.ok(readme.indexOf('10 題 `writing_to_sounding`') !== -1);
+  assert.ok(readme.indexOf('10 題 `sounding_to_writing`') === -1);
+  assert.ok(readme.indexOf('group.html?slug=goku-semai-roji') !== -1);
 });
 
 test('pages load the blank example config and show the test banner', function () {

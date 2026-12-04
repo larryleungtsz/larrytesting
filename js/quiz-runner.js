@@ -22,6 +22,7 @@
     gloss_to_palace_tap: '解釋對應宮殿',
     input_method: '輸入法',
     sounding_to_writing: 'Sounding → 詞寫法',
+    writing_to_sounding: '詞寫法 → Sounding',
     loci_description_tap: '地點描述點選',
     meaning_object_select_and_tap: '意思物件選擇並點選',
     // Q19 Cloze: one slide (chunk + blanked L1 cards). Soft GO content still later.
@@ -82,7 +83,12 @@
     return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx);
   }
 
-  /** Both objectives keep the passage sentence out of 回報問題. It contains every Name. */
+  /**
+   * input_method and sounding_to_writing keep the passage sentence out of
+   * 回報問題 because it contains every Name. writing_to_sounding does not:
+   * the Name is the stem, and the sentence is those Names.
+   * The Default sounding is the answer. It is not a report field.
+   */
   function hidesPassageSentence(quiz) {
     return !!(
       quiz &&
@@ -1548,6 +1554,40 @@
       paint();
     }
 
+    /**
+     * Q30 writing_to_sounding. The JSON slide type stays select_text.
+     * Stem is the official Name (slide.prompt). Each option is one complete
+     * Default sounding, including fullwidth ／, with no extra instruction.
+     * Wrong shows only 「諧音不對」 and does not reveal the correct sounding.
+     * Right passes. Other select_text objectives stay on the generic path.
+     */
+    function mountWritingToSounding(slide) {
+      var stem = slide && slide.prompt != null ? String(slide.prompt) : '';
+      if (stem) body.appendChild(el('p', 'prompt', stem));
+      var correct = slide && slide.correct != null ? String(slide.correct) : '';
+      var pool = [correct];
+      var distractors = slide && slide.distractors ? slide.distractors : [];
+      for (var i = 0; i < distractors.length; i++) {
+        pool.push(distractors[i] == null ? '' : String(distractors[i]));
+      }
+      var ordered = slide && slide.shuffle === false ? pool.slice() : shuffle(pool);
+      var list = el('div', 'choices');
+      ordered.forEach(function (opt) {
+        var b = el('button', 'btn choice', opt);
+        b.type = 'button';
+        b.addEventListener('click', function () {
+          if (opt === correct) {
+            idx++;
+            renderSlide();
+          } else {
+            showFail('諧音不對');
+          }
+        });
+        list.appendChild(b);
+      });
+      body.appendChild(list);
+    }
+
     function renderSlide() {
       releaseRecorder();
       clearFeedback();
@@ -1576,6 +1616,10 @@
       }
 
       if (type === 'select_text') {
+        if (quiz.objective === 'writing_to_sounding') {
+          mountWritingToSounding(slide);
+          return;
+        }
         if (slide.multi_select === true) {
           mountSelectMulti(slide);
           return;

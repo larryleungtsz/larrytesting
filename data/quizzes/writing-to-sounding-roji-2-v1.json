@@ -1,0 +1,24 @@
+{
+  "quiz_id": "writing-to-sounding-roji-2-v1",
+  "objective": "writing_to_sounding",
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 2,
+    "text": "狭い"
+  },
+  "slides": [
+    {
+      "type": "select_text",
+      "prompt": "狭い",
+      "correct": "蛇／賣",
+      "distractors": [
+        "攞／氈／螺",
+        "鱷／拳／梨",
+        "Heat鎖／裂駝"
+      ],
+      "shuffle": true
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 /**
  * input_method runner behavior. These cases use an in-memory quiz and do not
- * read data/quizzes. The shipped bank is sounding_to_writing, not these quizzes.
+ * read data/quizzes. The shipped bank is writing_to_sounding. input_method
+ * stays on the schedule, with no Q28 quiz files.
  *   node test/input-method.test.js
  */
 'use strict';

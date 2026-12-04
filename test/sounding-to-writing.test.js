@@ -1,5 +1,7 @@
 /**
- * sounding_to_writing runner and the roji test bank.
+ * sounding_to_writing runner. These cases use an in-memory quiz.
+ * The shipped bank is writing_to_sounding. This objective stays on the
+ * schedule with no Q29 quiz files.
  *   node test/sounding-to-writing.test.js
  */
 'use strict';
@@ -296,16 +298,18 @@ test('chunk schedule keeps sounding_to_writing and input_method at T01', functio
   const schedule = JSON.parse(read('data/schedule.json'));
   assert.deepStrictEqual(schedule.chunk_schedule.sounding_to_writing, ['T01']);
   assert.deepStrictEqual(schedule.chunk_schedule.input_method, ['T01']);
+  assert.deepStrictEqual(schedule.chunk_schedule.writing_to_sounding, ['T01']);
   assert.ok(!schedule.passage_schedule.sounding_to_writing);
   assert.ok(!schedule.sentence_schedule.sounding_to_writing);
   assert.ok(!schedule.passage_schedule.input_method);
   assert.ok(!schedule.sentence_schedule.input_method);
+  assert.ok(!schedule.passage_schedule.writing_to_sounding);
+  assert.ok(!schedule.sentence_schedule.writing_to_sounding);
 });
 
-test('shipped bank is the 10 sounding_to_writing quizzes and all 10 are due', function () {
+test('sounding_to_writing quiz files are absent and the roji chunks stay introduced', function () {
   const groups = JSON.parse(read('data/groups.json'));
   const manifest = JSON.parse(read('data/manifest.json'));
-  const schedule = JSON.parse(read('data/schedule.json'));
   assert.strictEqual(groups.groups.length, 1);
   const group = groups.groups[0];
   assert.strictEqual(group.slug, 'goku-semai-roji');
@@ -317,64 +321,22 @@ test('shipped bank is the 10 sounding_to_writing quizzes and all 10 are due', fu
     assert.strictEqual(chunk.text, EXPECTED[i].correct);
     assert.strictEqual(chunk.id, EXPECTED[i].id);
   });
-  assert.strictEqual(manifest.quizzes.length, 10);
   const files = fs.readdirSync(path.join(root, 'data/quizzes')).filter(function (name) {
     return name.endsWith('.json');
-  }).sort(function (a, b) {
-    return a.localeCompare(b, 'en', { numeric: true });
   });
-  assert.deepStrictEqual(files, EXPECTED.map(function (row) {
-    return 'sounding-to-writing-roji-' + row.id + '-v1.json';
-  }));
-  manifest.quizzes.forEach(function (meta, i) {
-    const row = EXPECTED[i];
-    assert.strictEqual(meta.quiz_id, 'sounding-to-writing-roji-' + row.id + '-v1');
-    assert.strictEqual(meta.objective, 'sounding_to_writing');
-    assert.strictEqual(meta.kind, 'chunk');
-    assert.strictEqual(meta.chunk_id, row.id);
-    assert.strictEqual(meta.sentence, SENTENCE);
-    assert.strictEqual(meta.file, 'data/quizzes/' + meta.quiz_id + '.json');
-    const quiz = JSON.parse(read(meta.file));
-    assert.strictEqual(quiz.quiz_id, meta.quiz_id);
-    assert.strictEqual(quiz.objective, 'sounding_to_writing');
-    assert.strictEqual(quiz.sentence, SENTENCE);
-    assert.deepStrictEqual(quiz.chunk, { id: row.id, text: row.correct });
-    assert.strictEqual(quiz.slides.length, 1);
-    assert.deepStrictEqual(quiz.slides[0], {
-      type: 'sounding_to_writing',
-      text: row.text,
-      correct: row.correct,
-    });
-    assert.strictEqual(quiz.slides[0].text.indexOf('/'), -1);
-    const banned = ['official_name', 'self_check', 'target', 'feedback'];
-    const seen = [];
-    (function walkKeys(node) {
-      if (!node || typeof node !== 'object') return;
-      Object.keys(node).forEach(function (key) {
-        seen.push(key);
-        walkKeys(node[key]);
-      });
-    })(quiz);
-    banned.forEach(function (key) {
-      assert.ok(seen.indexOf(key) === -1, key + ' in ' + meta.quiz_id);
-    });
+  files.forEach(function (name) {
+    assert.ok(name.indexOf('sounding-to-writing') === -1, name);
+    assert.ok(name.indexOf('input-method') === -1, name);
+  });
+  manifest.quizzes.forEach(function (meta) {
+    assert.ok(meta.objective !== 'sounding_to_writing', meta.quiz_id);
+    assert.ok(meta.quiz_id.indexOf('sounding-to-writing') === -1, meta.quiz_id);
+    assert.ok(meta.quiz_id.indexOf('input-method') === -1, meta.quiz_id);
   });
   const now = Date.parse('2026-12-04T12:00:00+08:00');
   const fresh = { stageIndex: 0, lastCompletedAt: null };
   const admitted = Schedule.admittedChunkIds(group.chunks, function () { return fresh; }, now);
   assert.strictEqual(admitted.size, 10);
-  manifest.quizzes.forEach(function (meta) {
-    assert.deepStrictEqual(Schedule.dueStages({
-      objective: meta.objective,
-      kind: meta.kind,
-      schedule: schedule,
-      chunkState: fresh,
-      completedStages: [],
-      now: now,
-      admitted: admitted.has(meta.chunk_id),
-      skipped: false,
-    }), ['T01']);
-  });
   const plain = group.chunks.map(function (chunk) {
     return { id: chunk.id, text: chunk.text };
   });
