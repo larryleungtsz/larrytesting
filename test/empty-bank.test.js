@@ -78,7 +78,7 @@ test('quiz bank is the 10 Q13 writing_shadowing quizzes and is not empty', funct
     assert.strictEqual(quiz.chunk.text, names[i]);
     assert.strictEqual(quiz.slides.length, 1);
     assert.strictEqual(quiz.slides[0].type, 'writing');
-    assert.strictEqual(quiz.slides[0].instruction, '請抄寫。');
+    assert.strictEqual(quiz.slides[0].instruction, '請輸入。');
     assert.strictEqual(quiz.slides[0].target, names[i]);
     assert.strictEqual(quiz.slides[0].self_check, false);
     assert.ok(!Object.prototype.hasOwnProperty.call(quiz, 'feedback'));
