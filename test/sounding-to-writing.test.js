@@ -1,7 +1,7 @@
 /**
  * sounding_to_writing runner. These cases use an in-memory quiz.
- * The shipped bank is writing_to_sounding. This objective stays on the
- * schedule with no Q29 quiz files.
+ * The shipped bank is empty. This objective stays on the schedule
+ * with no Q29 quiz files.
  *   node test/sounding-to-writing.test.js
  */
 'use strict';
@@ -12,7 +12,6 @@ const path = require('path');
 
 const root = path.join(__dirname, '..');
 const QuizRunner = require(path.join(root, 'js/quiz-runner.js'));
-const Schedule = require(path.join(root, 'js/schedule.js'));
 
 const failed = [];
 
@@ -28,19 +27,6 @@ function test(name, fn) {
 }
 
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
-
-const EXPECTED = [
-  { id: 1, text: '哥／拳', correct: '極く' },
-  { id: 2, text: '蛇／賣', correct: '狭い' },
-  { id: 3, text: '攞／氈／螺', correct: '路地の' },
-  { id: 4, text: '鱷／拳／梨', correct: '奥に' },
-  { id: 5, text: 'Heat鎖／裂駝', correct: 'ひっそりと' },
-  { id: 6, text: '壓路', correct: 'ある' },
-  { id: 7, text: 'meat／蛇／掟', correct: '店で' },
-  { id: 8, text: 'squat／獅／釘／磨', correct: '少しでも' },
-  { id: 9, text: '企鵝／碌cool／丼', correct: '気を抜くと' },
-  { id: 10, text: '米鵝／dog／舌釘／獅馬烏', correct: '見落としてしまう' },
-];
 
 function read(rel) {
   return fs.readFileSync(path.join(root, rel), 'utf8');
@@ -307,41 +293,15 @@ test('chunk schedule keeps sounding_to_writing and input_method at T01', functio
   assert.ok(!schedule.sentence_schedule.writing_to_sounding);
 });
 
-test('sounding_to_writing quiz files are absent and the roji chunks stay introduced', function () {
+test('Q29 quiz files are absent and the bank has no roji group', function () {
   const groups = JSON.parse(read('data/groups.json'));
   const manifest = JSON.parse(read('data/manifest.json'));
-  assert.strictEqual(groups.groups.length, 1);
-  const group = groups.groups[0];
-  assert.strictEqual(group.slug, 'goku-semai-roji');
-  assert.strictEqual(group.sentence, SENTENCE);
-  assert.strictEqual(group.title, SENTENCE);
-  assert.strictEqual(group.chunks.length, 10);
-  group.chunks.forEach(function (chunk, i) {
-    assert.strictEqual(chunk.already_introduced, true);
-    assert.strictEqual(chunk.text, EXPECTED[i].correct);
-    assert.strictEqual(chunk.id, EXPECTED[i].id);
-  });
+  assert.deepStrictEqual(groups.groups, []);
+  assert.deepStrictEqual(manifest.quizzes, []);
   const files = fs.readdirSync(path.join(root, 'data/quizzes')).filter(function (name) {
     return name.endsWith('.json');
   });
-  files.forEach(function (name) {
-    assert.ok(name.indexOf('sounding-to-writing') === -1, name);
-    assert.ok(name.indexOf('input-method') === -1, name);
-  });
-  manifest.quizzes.forEach(function (meta) {
-    assert.ok(meta.objective !== 'sounding_to_writing', meta.quiz_id);
-    assert.ok(meta.quiz_id.indexOf('sounding-to-writing') === -1, meta.quiz_id);
-    assert.ok(meta.quiz_id.indexOf('input-method') === -1, meta.quiz_id);
-  });
-  const now = Date.parse('2026-12-04T12:00:00+08:00');
-  const fresh = { stageIndex: 0, lastCompletedAt: null };
-  const admitted = Schedule.admittedChunkIds(group.chunks, function () { return fresh; }, now);
-  assert.strictEqual(admitted.size, 10);
-  const plain = group.chunks.map(function (chunk) {
-    return { id: chunk.id, text: chunk.text };
-  });
-  const gated = Schedule.admittedChunkIds(plain, function () { return fresh; }, now);
-  assert.deepStrictEqual(Array.from(gated), [1]);
+  assert.deepStrictEqual(files, []);
 });
 
 test('practice page heading is Sounding → 詞寫法 and not the Name or sentence', function () {
