@@ -130,6 +130,9 @@
     ],
     "sounding_to_writing": [
       "T01"
+    ],
+    "writing_to_sounding": [
+      "T01"
     ]
   },
   "passage_schedule": {
