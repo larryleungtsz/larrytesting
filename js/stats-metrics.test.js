@@ -344,11 +344,30 @@ test('skip, skipped, already_introduced, and shared_with_prior_group are exclude
   assert.strictEqual(SM.chunkIsLearnExcluded({ shared_with_prior_group: '' }), false);
 });
 
-test('empty groups.json has no learn-excluded chunk keys', function () {
+test('shipped roji chunks are already_introduced and learn-excluded', function () {
   var groups = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/groups.json'), 'utf8'));
   var set = SM.learnExcludedKeySet(groups);
-  assert.deepStrictEqual(groups.groups, []);
-  assert.deepStrictEqual(Object.keys(set), []);
+  assert.strictEqual(groups.groups.length, 1);
+  assert.strictEqual(groups.groups[0].slug, 'goku-semai-roji');
+  groups.groups[0].chunks.forEach(function (chunk) {
+    assert.strictEqual(chunk.already_introduced, true);
+    assert.strictEqual(SM.chunkIsLearnExcluded(chunk), true);
+  });
+  var keys = Object.keys(set).sort(function (a, b) {
+    return a.localeCompare(b, 'en', { numeric: true });
+  });
+  assert.deepStrictEqual(keys, [
+    'goku-semai-roji:1',
+    'goku-semai-roji:2',
+    'goku-semai-roji:3',
+    'goku-semai-roji:4',
+    'goku-semai-roji:5',
+    'goku-semai-roji:6',
+    'goku-semai-roji:7',
+    'goku-semai-roji:8',
+    'goku-semai-roji:9',
+    'goku-semai-roji:10',
+  ]);
 });
 
 test('resolveEnteredT1At stamps the crossing and does not invent past-T1 dates', function () {

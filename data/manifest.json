@@ -1,4 +1,95 @@
 {
   "generated_at": null,
-  "quizzes": []
+  "quizzes": [
+    {
+      "quiz_id": "handwriting-roji-1-v1",
+      "file": "data/quizzes/handwriting-roji-1-v1.json",
+      "objective": "handwriting_shadowing",
+      "level": 1,
+      "kind": "chunk",
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "chunk_id": 1
+    },
+    {
+      "quiz_id": "handwriting-roji-2-v1",
+      "file": "data/quizzes/handwriting-roji-2-v1.json",
+      "objective": "handwriting_shadowing",
+      "level": 1,
+      "kind": "chunk",
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "chunk_id": 2
+    },
+    {
+      "quiz_id": "handwriting-roji-3-v1",
+      "file": "data/quizzes/handwriting-roji-3-v1.json",
+      "objective": "handwriting_shadowing",
+      "level": 1,
+      "kind": "chunk",
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "chunk_id": 3
+    },
+    {
+      "quiz_id": "handwriting-roji-4-v1",
+      "file": "data/quizzes/handwriting-roji-4-v1.json",
+      "objective": "handwriting_shadowing",
+      "level": 1,
+      "kind": "chunk",
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "chunk_id": 4
+    },
+    {
+      "quiz_id": "handwriting-roji-5-v1",
+      "file": "data/quizzes/handwriting-roji-5-v1.json",
+      "objective": "handwriting_shadowing",
+      "level": 1,
+      "kind": "chunk",
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "chunk_id": 5
+    },
+    {
+      "quiz_id": "handwriting-roji-6-v1",
+      "file": "data/quizzes/handwriting-roji-6-v1.json",
+      "objective": "handwriting_shadowing",
+      "level": 1,
+      "kind": "chunk",
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "chunk_id": 6
+    },
+    {
+      "quiz_id": "handwriting-roji-7-v1",
+      "file": "data/quizzes/handwriting-roji-7-v1.json",
+      "objective": "handwriting_shadowing",
+      "level": 1,
+      "kind": "chunk",
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "chunk_id": 7
+    },
+    {
+      "quiz_id": "handwriting-roji-8-v1",
+      "file": "data/quizzes/handwriting-roji-8-v1.json",
+      "objective": "handwriting_shadowing",
+      "level": 1,
+      "kind": "chunk",
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "chunk_id": 8
+    },
+    {
+      "quiz_id": "handwriting-roji-9-v1",
+      "file": "data/quizzes/handwriting-roji-9-v1.json",
+      "objective": "handwriting_shadowing",
+      "level": 1,
+      "kind": "chunk",
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "chunk_id": 9
+    },
+    {
+      "quiz_id": "handwriting-roji-10-v1",
+      "file": "data/quizzes/handwriting-roji-10-v1.json",
+      "objective": "handwriting_shadowing",
+      "level": 1,
+      "kind": "chunk",
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "chunk_id": 10
+    }
+  ]
 }
