@@ -2266,7 +2266,7 @@
 
       if (type === 'handwriting') {
         // Q31. Not the Q13 writing field: no keyboard input and no trim-compare.
-        // 提交 leaves the bitmap on screen. Tick passes. Cross clears it.
+        // 提交 passes this quiz. Strokes are not graded and are not kept.
         var hwInstruction =
           slide.instruction != null && String(slide.instruction) !== ''
             ? String(slide.instruction)
@@ -2275,37 +2275,15 @@
         if (slide.target != null && String(slide.target) !== '') {
           body.appendChild(el('p', 'writing-target handwriting-name', String(slide.target)));
         }
-        var pad = mountHandwritingPad(body);
+        mountHandwritingPad(body);
         var hwSubmitted = false;
-        var hwCheck = null;
         var hwSubmit = el('button', 'btn btn-primary handwriting-submit', '提交');
         hwSubmit.type = 'button';
-        function resetHandwritingTry() {
-          pad.clear();
-          pad.unlock();
-          hwSubmitted = false;
-          hwSubmit.disabled = false;
-          if (hwCheck) {
-            hwCheck.remove();
-            hwCheck = null;
-          }
-          feedback.textContent = '';
-          feedback.className = 'quiz-feedback';
-        }
         hwSubmit.addEventListener('click', function () {
           if (hwSubmitted) return;
           hwSubmitted = true;
-          pad.lock();
-          hwSubmit.disabled = true;
-          if (slide.self_check !== true || hwCheck) return;
-          hwCheck = selfCheckBar(
-            function () {
-              idx++;
-              renderSlide();
-            },
-            resetHandwritingTry
-          );
-          body.appendChild(hwCheck);
+          idx++;
+          renderSlide();
         });
         body.appendChild(hwSubmit);
         return;

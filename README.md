@@ -1,6 +1,6 @@
 # larrytesting — TEST / 測試
 
-呢個係 Passage Group 練習站嘅**測試副本**。架構同正式站一樣。唔係正式站。而家只得一條測試 passage，用嚟練 Q31 `handwriting_shadowing`（手寫跟讀，自己剔／叉）。
+呢個係 Passage Group 練習站嘅**測試副本**。架構同正式站一樣。唔係正式站。而家只得一條測試 passage，用嚟練 Q31 `handwriting_shadowing`（手寫跟讀，提交即過）。
 
 | | |
 |---|---|
@@ -13,9 +13,9 @@
 
 ## 測試題
 
-題庫有一條 passage，10 題 Q31 `handwriting_shadowing`（`handwriting-roji-1-v1` … `handwriting-roji-10-v1`）。每一題一頁：slide type `handwriting`，`handwriting_pad` 係 true，instruction 係「請抄寫。」，target 係正式 Name，`self_check` 係 true。`feedback.on_tick` 係 `pass`，`feedback.on_cross` 係 `retry`。
+題庫有一條 passage，10 題 Q31 `handwriting_shadowing`（`handwriting-roji-1-v1` … `handwriting-roji-10-v1`）。每一題一頁：slide type `handwriting`，`handwriting_pad` 係 true，instruction 係「請抄寫。」，target 係正式 Name，`self_check` 係 false。冇 `feedback`。
 
-畫面顯示 Name。學習者用滑鼠、手指或者筆喺手寫板寫，然後撳「提交」。筆跡只留喺畫面，用嚟對住 Name 比較。唔會儲存、上傳、寫入 localStorage，亦唔會送去任何地方。提交之後畫布仍然喺度。剔（✓ 通過）算過。叉（✗ 再試）清走筆跡，可以再寫。冇手寫識別，亦唔會自動評分。
+畫面顯示 Name。學習者用滑鼠、手指或者筆喺手寫板寫，然後撳「提交」。提交即過，去下一題或者完成今次練習。冇剔／叉。筆跡唔會儲存、上傳、寫入 localStorage，亦唔會送去任何地方。冇手寫識別，亦唔會自動評分。
 
 呢 10 題唔係 Q13。Q13 `writing_shadowing` 仍然係鍵盤：type `writing`，撳「確認」，trim 之後同 Name 比較，錯就顯示「寫法不對」，instruction 唔寫就用「請輸入」。冇 Q13、Q28、Q29、Q30 題目 JSON。`writing_shadowing`、`writing_to_sounding`、`sounding_to_writing` 同 `input_method` runner 仲喺度。
 
@@ -23,7 +23,7 @@
 
 首頁會見到呢句。Slug 係 `goku-semai-roji`。10 個 chunk 都標 `already_introduced`，所以第一次打開 10 題一齊喺 T01 到期。`handwriting_shadowing` 排喺 chunk schedule 嘅 T01（同 `input_method`、`sounding_to_writing`、`writing_to_sounding` 一樣，只得呢一檔）。`writing_shadowing` 仍然係 T01、T02、T03、T2、T6、T11、T16，就算而家冇 Q13 題目。
 
-試一題：開 `group.html?slug=goku-semai-roji`，撳「開始練習」。題面係「請抄寫。」同正式 Name（例如 `極く`），下面係手寫板。寫完撳「提交」，再剔或者叉。
+試一題：開 `group.html?slug=goku-semai-roji`，撳「開始練習」。題面係「請抄寫。」同正式 Name（例如 `極く`），下面係手寫板。寫完撳「提交」就去下一題。
 
 `data/schedule.json` 仍然係 SRS 時間表。`handwriting_shadowing`、`writing_shadowing`、`writing_to_sounding`、`sounding_to_writing` 同 `input_method` 都喺 chunk schedule。
 
