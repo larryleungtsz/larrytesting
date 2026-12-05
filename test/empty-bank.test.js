@@ -1,6 +1,7 @@
 /**
- * The larrytesting copy stays off the live bank. The registered catalog is
- * empty: no form_familiarity and no handwriting_shadowing.
+ * The larrytesting copy stays off the live bank. Q31 handwriting_shadowing
+ * and Q32 form_familiarity stay on disk and out of the manifest. The practice
+ * queue serves Q33 pronunciation_contrast for 極く.
  * The ten Q32 form_familiarity JSON files (form-familiarity-goku-v1 through
  * form-familiarity-miotoshiteshimau-v1) and the ten Q31 handwriting_shadowing
  * JSON files stay on disk. Neither objective is in the manifest, so a fresh
@@ -138,7 +139,12 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     assert.strictEqual(chunk.text, names[i]);
     assert.strictEqual(chunk.already_introduced, true);
   });
-  assert.strictEqual(manifest.quizzes.length, 0);
+  assert.strictEqual(manifest.quizzes.length, 1);
+  assert.strictEqual(manifest.quizzes[0].quiz_id, 'pronunciation-contrast-goku-v1');
+  assert.strictEqual(manifest.quizzes[0].objective, 'pronunciation_contrast');
+  assert.strictEqual(manifest.quizzes[0].kind, 'chunk');
+  assert.strictEqual(manifest.quizzes[0].chunk_id, 1);
+  assert.strictEqual(manifest.quizzes[0].file, 'data/quizzes/pronunciation-contrast-goku-v1.json');
   assert.strictEqual(manifest.quizzes.filter(function (q) {
     return q.objective === 'form_familiarity';
   }).length, 0);
@@ -218,7 +224,9 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
   function byName(a, b) { return a.localeCompare(b, 'en', { numeric: true }); }
   assert.deepStrictEqual(quizFiles.slice().sort(byName), names.map(function (_, i) {
     return 'handwriting-roji-' + (i + 1) + '-v1.json';
-  }).concat(FORM_IDS.map(function (id) { return id + '.json'; })).sort(byName));
+  }).concat(FORM_IDS.map(function (id) { return id + '.json'; })).concat([
+    'pronunciation-contrast-goku-v1.json',
+  ]).sort(byName));
   assert.ok(!fs.existsSync(path.join(root, 'data/fixtures')));
   assert.ok(!fs.existsSync(path.join(root, 'data/audio')));
   assert.ok(fs.existsSync(path.join(root, 'data/schedule.json')));
@@ -229,6 +237,9 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
   assert.ok(schedule.sentence_schedule);
   assert.deepStrictEqual(schedule.chunk_schedule.handwriting_shadowing, ['T01']);
   assert.deepStrictEqual(schedule.chunk_schedule.form_familiarity, ['T01']);
+  assert.deepStrictEqual(schedule.chunk_schedule.pronunciation_contrast, ['T01']);
+  assert.ok(!schedule.passage_schedule.pronunciation_contrast);
+  assert.ok(!schedule.sentence_schedule.pronunciation_contrast);
   assert.deepStrictEqual(schedule.chunk_schedule.writing_shadowing, ['T01', 'T02', 'T03', 'T2', 'T6', 'T11', 'T16']);
   assert.deepStrictEqual(schedule.chunk_schedule.writing_to_sounding, ['T01']);
   assert.deepStrictEqual(schedule.chunk_schedule.sounding_to_writing, ['T01']);
@@ -273,10 +284,14 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
       skipped: false,
     }).length > 0;
   });
-  assert.deepStrictEqual(due, []);
+  assert.strictEqual(due.length, 1);
+  assert.strictEqual(due[0].quiz_id, 'pronunciation-contrast-goku-v1');
+  assert.strictEqual(due[0].objective, 'pronunciation_contrast');
   due.forEach(function (meta) {
     const quiz = JSON.parse(read(meta.file));
-    quiz.slides.forEach(function (slide) {
+    assert.ok(meta.objective !== 'handwriting_shadowing', meta.quiz_id);
+    assert.ok(meta.objective !== 'form_familiarity', meta.quiz_id);
+    (quiz.slides || []).forEach(function (slide) {
       assert.ok(slide.type !== 'handwriting', meta.quiz_id);
       assert.ok(slide.handwriting_pad !== true, meta.quiz_id);
     });
