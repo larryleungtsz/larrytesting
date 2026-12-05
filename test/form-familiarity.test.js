@@ -617,8 +617,8 @@ test('the first form_familiarity entry auto-opens one shared clip and does not a
   const video = find(overlay, function (node) { return node.tagName === 'VIDEO'; });
   assert.ok(video);
   assert.strictEqual(QuizRunner.FORM_DEMO_SRC, 'media/q32-form-familiarity-demo.mp4');
-  assert.strictEqual(video.getAttribute('src'), 'media/q32-form-familiarity-demo.mp4?v=20261205ios');
-  assert.strictEqual(video.src, 'media/q32-form-familiarity-demo.mp4?v=20261205ios');
+  assert.strictEqual(video.getAttribute('src'), 'media/q32-form-familiarity-demo.mp4?v=20261205highlight5s');
+  assert.strictEqual(video.src, 'media/q32-form-familiarity-demo.mp4?v=20261205highlight5s');
   assert.strictEqual(video.controls, true);
   assert.ok(fs.existsSync(path.join(root, QuizRunner.FORM_DEMO_SRC)));
   assert.strictEqual(global.localStorage.getItem(QuizRunner.FORM_DEMO_SEEN_KEY), '1');
@@ -661,8 +661,8 @@ test('the first form_familiarity entry auto-opens one shared clip and does not a
   assert.ok(replay);
   assert.strictEqual(again.holds(), 1);
   const video2 = find(replay, function (node) { return node.tagName === 'VIDEO'; });
-  assert.strictEqual(video2.getAttribute('src'), 'media/q32-form-familiarity-demo.mp4?v=20261205ios');
-  assert.strictEqual(video2.src, 'media/q32-form-familiarity-demo.mp4?v=20261205ios');
+  assert.strictEqual(video2.getAttribute('src'), 'media/q32-form-familiarity-demo.mp4?v=20261205highlight5s');
+  assert.strictEqual(video2.src, 'media/q32-form-familiarity-demo.mp4?v=20261205highlight5s');
   press(demoButton(again.rootEl));
   assert.strictEqual(again.holds(), 1);
   fire(video2, 'ended');
