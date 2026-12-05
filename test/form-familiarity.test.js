@@ -103,6 +103,9 @@ Node.prototype.remove = function () {
   this.parentNode = null;
 };
 Node.prototype.focus = function () {};
+Node.prototype.removeAttribute = function (name) {
+  delete this.attributes[name];
+};
 
 const pending = [];
 const selection = {
@@ -342,10 +345,33 @@ test('the report hides the Name and the passage sentence', function () {
   assert.ok(report.indexOf(SENTENCE) === -1);
 });
 
-function startQuiz(randomValues) {
+function memoryStorage() {
+  const data = Object.create(null);
+  return {
+    getItem: function (key) {
+      return Object.prototype.hasOwnProperty.call(data, key) ? data[key] : null;
+    },
+    setItem: function (key, value) {
+      data[key] = String(value);
+    },
+    removeItem: function (key) {
+      delete data[key];
+    },
+  };
+}
+
+function ensureStorage() {
+  if (!global.localStorage) global.localStorage = memoryStorage();
+}
+
+function startQuiz(randomValues, opts) {
+  opts = opts || {};
   installDom();
   pending.splice(0, pending.length);
   setSelection('');
+  ensureStorage();
+  if (opts.demo === 'fresh') global.localStorage.removeItem(QuizRunner.FORM_DEMO_SEEN_KEY);
+  else if (opts.demo !== 'keep') global.localStorage.setItem(QuizRunner.FORM_DEMO_SEEN_KEY, '1');
   const rolls = randomValues.slice();
   Math.random = function () {
     return rolls.length ? rolls.shift() : 0;
@@ -353,14 +379,37 @@ function startQuiz(randomValues) {
   const quiz = loadQuiz();
   const rootEl = document.createElement('div');
   let passed = 0;
+  let holds = 0;
+  let releases = 0;
   QuizRunner.run(quiz, rootEl, {
     onPass: function () { passed += 1; },
+    onPracticeHold: function () { holds += 1; },
+    onPracticeRelease: function () { releases += 1; },
   });
   return {
     rootEl: rootEl,
     passed: function () { return passed; },
     rollsLeft: function () { return rolls.length; },
+    holds: function () { return holds; },
+    releases: function () { return releases; },
   };
+}
+
+function demoButton(rootNode) {
+  return find(rootNode, function (node) {
+    return node.tagName === 'BUTTON' && node.textContent === '示範';
+  });
+}
+
+function demoOverlay() {
+  return find(document.body, function (node) {
+    return node.className === 'form-demo-overlay';
+  });
+}
+
+function press(node) {
+  assert.ok(node);
+  fire(node, 'click');
 }
 
 function remember(session) {
@@ -371,13 +420,22 @@ function remember(session) {
   fire(button, 'click');
 }
 
-test('page 1 shows only the Name, the prompt, and 記住咗', function () {
+test('page 1 shows the Name, the prompt, 記住咗, and 示範', function () {
   const session = startQuiz([0]);
   const rootEl = session.rootEl;
   const instruction = find(rootEl, function (node) { return node.className === 'instruction'; });
   const name = find(rootEl, function (node) { return node.className === 'writing-target form-name'; });
+  const demo = demoButton(rootEl);
   assert.strictEqual(instruction.textContent, '請記住呢個詞嘅寫法。');
   assert.strictEqual(name.textContent, NAME);
+  assert.ok(demo);
+  assert.strictEqual(demo.parentNode.className, 'form-prompt-row');
+  assert.strictEqual(instruction.parentNode, demo.parentNode);
+  assert.deepStrictEqual([demo.textContent.charCodeAt(0), demo.textContent.charCodeAt(1)], [0x793a, 0x7bc4]);
+  assert.ok(buttons(rootEl).indexOf('記住咗') !== -1);
+  assert.ok(buttons(rootEl).indexOf('？') === -1);
+  assert.ok(!demoOverlay());
+  assert.strictEqual(session.holds(), 0);
   assert.ok(!find(rootEl, function (node) { return node.tagName === 'INPUT'; }));
   assert.ok(!find(rootEl, function (node) { return node.tagName === 'CANVAS'; }));
   assert.ok(!find(rootEl, function (node) { return node.className === 'self-check'; }));
@@ -400,6 +458,11 @@ test('page 2 renders one passage, turns <br /> into line breaks, and keeps 軈 a
   assert.ok(!find(session.rootEl, function (node) { return node.className && node.className.indexOf('writing-target') !== -1; }));
   const instruction = find(session.rootEl, function (node) { return node.className === 'instruction'; });
   assert.strictEqual(instruction.textContent, '請喺段文入面劃出剛才嗰個詞。');
+  const demo = demoButton(session.rootEl);
+  assert.ok(demo);
+  assert.strictEqual(demo.parentNode.className, 'form-prompt-row');
+  assert.strictEqual(instruction.parentNode, demo.parentNode);
+  assert.ok(!demoOverlay());
   const breaks = findAll(passage, function (node) { return node.tagName === 'BR'; });
   assert.strictEqual(breaks.length, 2);
   const texts = findAll(passage, function (node) { return node.tagName === '#text'; });
@@ -537,6 +600,138 @@ test('an exact 極く highlight passes, and the next attempt can roll a differen
   flushTimers();
   flushTimers();
   assert.strictEqual(again.passed(), 1);
+});
+
+test('the first form_familiarity entry auto-opens one shared clip and does not advance', function () {
+  const progressKey = 'website-manager-progress-v2-test';
+  ensureStorage();
+  global.localStorage.setItem(progressKey, '{"quizzes":{"keep":true}}');
+  const session = startQuiz([0], { demo: 'fresh' });
+  const overlay = demoOverlay();
+  assert.ok(overlay);
+  assert.strictEqual(overlay.getAttribute('role'), 'dialog');
+  assert.strictEqual(overlay.getAttribute('aria-modal'), 'true');
+  assert.strictEqual(overlay.getAttribute('aria-label'), '示範');
+  assert.strictEqual(session.rootEl.inert, true);
+  assert.strictEqual(session.rootEl.getAttribute('inert'), '');
+  const video = find(overlay, function (node) { return node.tagName === 'VIDEO'; });
+  assert.ok(video);
+  assert.strictEqual(video.getAttribute('src'), 'media/q32-form-familiarity-demo.mp4');
+  assert.strictEqual(video.src, QuizRunner.FORM_DEMO_SRC);
+  assert.strictEqual(video.controls, true);
+  assert.ok(fs.existsSync(path.join(root, QuizRunner.FORM_DEMO_SRC)));
+  assert.strictEqual(global.localStorage.getItem(QuizRunner.FORM_DEMO_SEEN_KEY), '1');
+  assert.strictEqual(global.localStorage.getItem(progressKey), '{"quizzes":{"keep":true}}');
+  assert.strictEqual(session.holds(), 1);
+  assert.strictEqual(session.releases(), 0);
+  assert.strictEqual(session.passed(), 0);
+  assert.strictEqual(
+    find(session.rootEl, function (node) { return node.className === 'instruction'; }).textContent,
+    '請記住呢個詞嘅寫法。'
+  );
+  fire(video, 'ended');
+  flushTimers();
+  assert.strictEqual(session.passed(), 0);
+  assert.strictEqual(session.releases(), 0);
+  assert.ok(demoOverlay());
+  assert.strictEqual(
+    find(session.rootEl, function (node) { return node.className === 'instruction'; }).textContent,
+    '請記住呢個詞嘅寫法。'
+  );
+  press(find(overlay, function (node) {
+    return node.tagName === 'BUTTON' && node.textContent === '跳過';
+  }));
+  assert.ok(!demoOverlay());
+  assert.strictEqual(session.rootEl.inert, false);
+  assert.strictEqual(session.rootEl.getAttribute('inert'), null);
+  assert.strictEqual(session.releases(), 1);
+  assert.strictEqual(session.passed(), 0);
+  assert.strictEqual(
+    find(session.rootEl, function (node) { return node.className === 'instruction'; }).textContent,
+    '請記住呢個詞嘅寫法。'
+  );
+
+  const again = startQuiz([0], { demo: 'keep' });
+  assert.ok(!demoOverlay());
+  assert.strictEqual(again.holds(), 0);
+  assert.strictEqual(again.passed(), 0);
+  press(demoButton(again.rootEl));
+  const replay = demoOverlay();
+  assert.ok(replay);
+  assert.strictEqual(again.holds(), 1);
+  const video2 = find(replay, function (node) { return node.tagName === 'VIDEO'; });
+  assert.strictEqual(video2.getAttribute('src'), QuizRunner.FORM_DEMO_SRC);
+  press(demoButton(again.rootEl));
+  assert.strictEqual(again.holds(), 1);
+  fire(video2, 'ended');
+  flushTimers();
+  assert.strictEqual(again.passed(), 0);
+  assert.strictEqual(
+    find(again.rootEl, function (node) { return node.className === 'instruction'; }).textContent,
+    '請記住呢個詞嘅寫法。'
+  );
+  press(find(replay, function (node) {
+    return node.tagName === 'BUTTON' && node.textContent === '關閉';
+  }));
+  assert.ok(!demoOverlay());
+  assert.strictEqual(again.releases(), 1);
+  assert.strictEqual(again.passed(), 0);
+  remember(again);
+  assert.strictEqual(
+    find(again.rootEl, function (node) { return node.className === 'instruction'; }).textContent,
+    '請喺段文入面劃出剛才嗰個詞。'
+  );
+  assert.ok(demoButton(again.rootEl));
+  assert.strictEqual(again.passed(), 0);
+
+  const Progress = require(path.join(root, 'js/progress.js'));
+  assert.strictEqual(Progress.KEY, progressKey);
+  Progress.resetAll();
+  assert.strictEqual(global.localStorage.getItem(progressKey), null);
+  assert.strictEqual(global.localStorage.getItem(QuizRunner.FORM_DEMO_SEEN_KEY), '1');
+  const afterClear = startQuiz([0], { demo: 'keep' });
+  assert.ok(!demoOverlay());
+  assert.ok(demoButton(afterClear.rootEl));
+  assert.strictEqual(afterClear.holds(), 0);
+  assert.ok(read('js/group.js').indexOf('onPracticeHold') !== -1);
+  assert.ok(read('js/group.js').indexOf('onPracticeRelease') !== -1);
+  assert.ok(read('data/quizzes/form-familiarity-goku-v1.json').indexOf('示範') === -1);
+  assert.ok(read('data/quizzes/form-familiarity-goku-v1.json').indexOf('q32-form-familiarity-demo') === -1);
+  const manifest = JSON.parse(read('data/manifest.json'));
+  assert.ok(!manifest.quizzes.some(function (quiz) { return quiz.objective === 'handwriting_shadowing'; }));
+});
+
+test('an open demonstration does not grade, and closing it leaves the same passage', function () {
+  const session = startQuiz([0]);
+  remember(session);
+  const passage = passageOf(session.rootEl);
+  const host = textNodeContaining(passage, NAME);
+  press(demoButton(session.rootEl));
+  assert.ok(demoOverlay());
+  assert.strictEqual(session.holds(), 1);
+  setSelection(NAME, host);
+  fire(document, 'pointerdown');
+  fire(document, 'pointerup');
+  fire(document, 'selectionchange');
+  flushTimers();
+  flushTimers();
+  assert.strictEqual(session.passed(), 0);
+  assert.strictEqual(feedbackOf(session.rootEl).textContent, '');
+  assert.strictEqual(passageOf(session.rootEl), passage);
+  press(find(demoOverlay(), function (node) {
+    return node.tagName === 'BUTTON' && node.textContent === '關閉';
+  }));
+  assert.ok(!demoOverlay());
+  assert.strictEqual(session.releases(), 1);
+  assert.strictEqual(session.passed(), 0);
+  assert.strictEqual(passageOf(session.rootEl).getAttribute('data-segment'), '1');
+  setSelection(NAME, host);
+  fire(document, 'pointerdown');
+  fire(document, 'pointerup');
+  flushTimers();
+  flushTimers();
+  assert.strictEqual(feedbackOf(session.rootEl).textContent, '正確！');
+  assert.strictEqual(session.passed(), 1);
 });
 
 test('keyboard selection grades only after the pointer is up', function () {

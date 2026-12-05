@@ -508,6 +508,16 @@
         if (activeSession && !item.fixture) activeSession.endQuiz(item.meta);
         leaveQuiz();
       },
+      onPracticeHold() {
+        if (activeSession && !item.fixture && typeof activeSession.holdPractice === 'function') {
+          activeSession.holdPractice();
+        }
+      },
+      onPracticeRelease() {
+        if (activeSession && !item.fixture && typeof activeSession.releasePractice === 'function') {
+          activeSession.releasePractice();
+        }
+      },
     });
   }
 
