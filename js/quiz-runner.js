@@ -48,6 +48,7 @@
     writing_shadowing: '書寫跟讀',
     handwriting_shadowing: '手寫跟讀',
     form_familiarity: '詞形熟悉',
+    pronunciation_contrast: '讀音對比',
     youglish_listen: 'YouGlish 聆聽',
   };
 
@@ -866,11 +867,238 @@
     return Array.isArray(slide.options) && slide.options.length > 1;
   }
 
+  /**
+   * Q33 pronunciation_contrast. Two confirmed types → two playback pages,
+   * then one graded multi-select. Playback order and the score-page choices
+   * are shuffled per attempt. Clips must not share a sentence identity.
+   */
+  var CONTRAST_IDENTITY_FIELDS = ['passage_palace_url', 'sentence_name', 'youtube_video_id'];
+  var CONTRAST_PROMPT = '你剛聽過嘅兩段，分別喺邊啲地方唔同？';
+  var CONTRAST_HELP = '可選多項；要揀齊所有正確項，而且唔好揀錯項。';
+
+  function contrastSentencesDiffer(a, b) {
+    var saw = false;
+    for (var i = 0; i < CONTRAST_IDENTITY_FIELDS.length; i++) {
+      var key = CONTRAST_IDENTITY_FIELDS[i];
+      var left = a && a[key] != null ? String(a[key]) : '';
+      var right = b && b[key] != null ? String(b[key]) : '';
+      if (!left || !right) continue;
+      saw = true;
+      if (left === right) return false;
+    }
+    return saw;
+  }
+
+  function contrastClipUsable(clip) {
+    if (!clip || clip.url == null || String(clip.url) === '') return false;
+    for (var i = 0; i < CONTRAST_IDENTITY_FIELDS.length; i++) {
+      var key = CONTRAST_IDENTITY_FIELDS[i];
+      if (clip[key] == null || String(clip[key]) === '') return false;
+    }
+    return true;
+  }
+
+  function contrastPoolClips(quiz, readingType) {
+    var pools = quiz && quiz.reading_type_pools;
+    var pool = pools && pools[readingType];
+    var clips = pool && Array.isArray(pool.clips) ? pool.clips : [];
+    var out = [];
+    for (var i = 0; i < clips.length; i++) {
+      if (contrastClipUsable(clips[i])) out.push(clips[i]);
+    }
+    return out;
+  }
+
+  function contrastChoiceLabels(quiz) {
+    var score = quiz && quiz.score && typeof quiz.score === 'object' ? quiz.score : {};
+    var choices = Array.isArray(score.choices) ? score.choices : [];
+    var correct = [];
+    var distractors = [];
+    for (var i = 0; i < choices.length; i++) {
+      var choice = choices[i] || {};
+      var label = choice.label != null ? String(choice.label) : '';
+      if (!label) continue;
+      if (choice.correct === true) correct.push(label);
+      else distractors.push(label);
+    }
+    return { correct: correct, distractors: distractors, score: score };
+  }
+
+  /** Exact set: every correct label, and nothing else. Partial selection fails. */
+  function gradeContrastSelection(selected, correctLabels) {
+    var want = [];
+    var seenWant = {};
+    (correctLabels || []).forEach(function (label) {
+      var text = label == null ? '' : String(label);
+      if (!text || seenWant[text]) return;
+      seenWant[text] = true;
+      want.push(text);
+    });
+    var got = {};
+    var count = 0;
+    (selected || []).forEach(function (label) {
+      var text = label == null ? '' : String(label);
+      if (!text || got[text]) return;
+      got[text] = true;
+      count += 1;
+    });
+    if (!want.length || count !== want.length) return false;
+    for (var i = 0; i < want.length; i++) {
+      if (!got[want[i]]) return false;
+    }
+    return true;
+  }
+
+  function pronunciationContrastSlides(quiz) {
+    var types = [];
+    var confirmed = quiz && quiz.confirmed_reading_types;
+    if (Array.isArray(confirmed)) {
+      for (var i = 0; i < confirmed.length; i++) {
+        if (confirmed[i] != null && String(confirmed[i]) !== '') types.push(String(confirmed[i]));
+      }
+    }
+    var orderedTypes = shuffle(types);
+    var pools = [];
+    for (var p = 0; p < orderedTypes.length; p++) {
+      pools.push(shuffle(contrastPoolClips(quiz, orderedTypes[p])));
+    }
+    var chosen = [];
+    function fits(clip) {
+      for (var u = 0; u < chosen.length; u++) {
+        if (!contrastSentencesDiffer(clip, chosen[u].clip)) return false;
+      }
+      return true;
+    }
+    function search(index) {
+      if (index >= pools.length) return true;
+      var pool = pools[index];
+      for (var i = 0; i < pool.length; i++) {
+        if (!fits(pool[i])) continue;
+        chosen.push({ type: orderedTypes[index], clip: pool[i] });
+        if (search(index + 1)) return true;
+        chosen.pop();
+      }
+      return false;
+    }
+    search(0);
+    var slides = [];
+    for (var t = 0; t < chosen.length; t++) {
+      var clip = chosen[t].clip;
+      slides.push({
+        type: 'contrast_playback',
+        audio: String(clip.url),
+        sha256: clip.sha256 != null ? String(clip.sha256) : '',
+        rate: 0.25,
+        play_once: true,
+        show_name: false,
+        show_subtitle: false,
+        show_captions: false,
+        auto_advance_after_audio: true,
+        recording: true,
+        check_recording: false,
+        self_check: false,
+        scoring: false,
+        reading_type: chosen[t].type,
+        clip: clip,
+      });
+    }
+    var labels = contrastChoiceLabels(quiz);
+    var score = labels.score;
+    var prompt = score.prompt != null && String(score.prompt).trim()
+      ? String(score.prompt).trim()
+      : CONTRAST_PROMPT;
+    var help = score.prompt_help != null && String(score.prompt_help).trim()
+      ? String(score.prompt_help).trim()
+      : CONTRAST_HELP;
+    var answer = score.answer && typeof score.answer === 'object' ? score.answer : {};
+    slides.push({
+      type: 'contrast_score',
+      scoring: true,
+      interaction: 'multi_select',
+      prompt: prompt,
+      prompt_help: help,
+      correct: labels.correct,
+      distractors: labels.distractors,
+      pass_rule: 'all_correct_and_no_distractors',
+      shuffle: true,
+      combined_correct_text: answer.combined_correct_text != null
+        ? String(answer.combined_correct_text)
+        : '',
+    });
+    return slides;
+  }
+
+  /**
+   * Q33 playback. Whole pre-cut file, once, at 0.25×. No name, subtitle, or
+   * caption. Auto-advance when the clip ends. Caller mounts the follow-along
+   * recorder; this function does not grade it.
+   */
+  function mountContrastPlayback(parent, slide, onEnded) {
+    var src = slide && slide.audio ? String(slide.audio) : '';
+    if (!src) {
+      parent.appendChild(el('p', 'hint', '未有音檔'));
+      return { start: function () {} };
+    }
+    var wrap = el('div', 'audio-wrap contrast-playback');
+    var audio = document.createElement('audio');
+    audio.controls = false;
+    audio.preload = 'auto';
+    audio.loop = false;
+    audio.playsInline = true;
+    try { audio.setAttribute('playsinline', ''); } catch (e0) { /* ignore */ }
+    audio.src = src;
+    function applyRate() {
+      try { audio.playbackRate = 0.25; } catch (e1) { /* ignore */ }
+    }
+    applyRate();
+    audio.addEventListener('loadedmetadata', applyRate);
+    audio.addEventListener('play', applyRate);
+    wrap.appendChild(audio);
+    var play = el('button', 'btn contrast-play', '播放');
+    play.type = 'button';
+    var finished = false;
+    var started = false;
+    function finish() {
+      if (finished) return;
+      finished = true;
+      try { audio.pause(); } catch (e2) { /* ignore */ }
+      if (typeof onEnded === 'function') onEnded();
+    }
+    audio.addEventListener('ended', finish);
+    function startPlayback() {
+      if (finished || started) return;
+      applyRate();
+      var pending = null;
+      try {
+        pending = typeof audio.play === 'function' ? audio.play() : null;
+      } catch (e3) {
+        pending = null;
+      }
+      if (pending && typeof pending.then === 'function') {
+        started = true;
+        pending.then(function () {
+          play.disabled = true;
+        }, function () {
+          started = false;
+          play.disabled = false;
+        });
+        return;
+      }
+      started = true;
+      if (typeof audio.play === 'function') play.disabled = true;
+    }
+    play.addEventListener('click', startPlayback);
+    wrap.appendChild(play);
+    parent.appendChild(wrap);
+    return { start: startPlayback };
+  }
+
   function prepareSlides(quiz) {
     if (!quiz) return [];
     var slides;
     if (quiz.objective === 'mother_cloze_usage') slides = clozeSlides(quiz);
     else if (quiz.objective === 'sentence_listen_to_l1') slides = listenToL1Slides(quiz);
+    else if (quiz.objective === 'pronunciation_contrast') slides = pronunciationContrastSlides(quiz);
     else slides = quiz.slides || [];
     var shown = [];
     for (var i = 0; i < slides.length; i++) {
@@ -2518,6 +2746,53 @@
       body.appendChild(list);
     }
 
+    /**
+     * Q33 score page. Multi-select, not single choice. Pass only when every
+     * correct option is selected and no distractor is. Choice order is shuffled
+     * for this attempt. The combined reading-type sentence is not shown.
+     */
+    function mountContrastScore(slide) {
+      var prompt = slide && slide.prompt ? String(slide.prompt) : CONTRAST_PROMPT;
+      var help = slide && slide.prompt_help ? String(slide.prompt_help) : CONTRAST_HELP;
+      body.appendChild(el('p', 'prompt', prompt));
+      body.appendChild(el('p', 'hint muted', help));
+      var correct = (slide.correct || []).map(function (label) { return String(label); });
+      var distractors = (slide.distractors || []).map(function (label) { return String(label); });
+      var pool = correct.concat(distractors);
+      var ordered = slide && slide.shuffle === false ? pool.slice() : shuffle(pool);
+      var selected = new Set();
+      var list = el('div', 'choices');
+      ordered.forEach(function (label) {
+        var b = el('button', 'btn choice', label);
+        b.type = 'button';
+        b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', function () {
+          if (selected.has(label)) {
+            selected.delete(label);
+            b.classList.remove('selected');
+            b.setAttribute('aria-pressed', 'false');
+          } else {
+            selected.add(label);
+            b.classList.add('selected');
+            b.setAttribute('aria-pressed', 'true');
+          }
+        });
+        list.appendChild(b);
+      });
+      body.appendChild(list);
+      var submit = el('button', 'btn btn-primary', '確認');
+      submit.type = 'button';
+      submit.addEventListener('click', function () {
+        if (gradeContrastSelection(Array.from(selected), correct)) {
+          idx++;
+          renderSlide();
+          return;
+        }
+        showFail('未全對。正確：' + correct.join(' / '));
+      });
+      body.appendChild(submit);
+    }
+
     function renderSlide() {
       releaseRecorder();
       if (disposeHighlight) {
@@ -3273,6 +3548,24 @@
         return;
       }
 
+      if (type === 'contrast_playback') {
+        // Name, subtitle, and captions stay off. Recording is follow-along only.
+        var playback = mountContrastPlayback(body, slide, function () {
+          idx++;
+          renderSlide();
+        });
+        if (slide.recording !== false && slide.check_recording !== true) {
+          disposeRecorder = mountEphemeralRecorder(body);
+        }
+        playback.start();
+        return;
+      }
+
+      if (type === 'contrast_score') {
+        mountContrastScore(slide);
+        return;
+      }
+
       // Unknown slide type: skip with note
       body.appendChild(el('p', 'instruction', '未支援嘅題型：' + type));
       const skip = el('button', 'btn', '跳過');
@@ -3316,6 +3609,11 @@
     FORM_SUBMIT_LABEL: FORM_SUBMIT_LABEL,
     gradeOrderText: gradeOrderText,
     orderTextSlideShown: orderTextSlideShown,
+    pronunciationContrastSlides: pronunciationContrastSlides,
+    contrastSentencesDiffer: contrastSentencesDiffer,
+    gradeContrastSelection: gradeContrastSelection,
+    CONTRAST_PROMPT: CONTRAST_PROMPT,
+    CONTRAST_HELP: CONTRAST_HELP,
   };
 
   if (typeof module === 'object' && module.exports) {

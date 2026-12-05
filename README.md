@@ -2,6 +2,8 @@
 
 呢個係 Passage Group 練習站嘅**測試副本**。架構同正式站一樣。唔係正式站。而家只得一條測試 passage。Q32 `form_familiarity`（詞形熟悉，劃出詞）同 Q31 `handwriting_shadowing`（手寫跟讀）嘅 runner 同題目 JSON 仲喺度，但冇登記喺 manifest，所以開始練習唔會出到劃詞題，亦唔會出到手寫板。
 
+Q33 `pronunciation_contrast`（讀音對比）登記咗 `pronunciation-contrast-goku-v1`，chunk 係「極く」。開始練習會出呢題，唔會出 Q31，亦唔會出 Q32。
+
 | | |
 |---|---|
 | Repo | https://github.com/larryleungtsz/larrytesting |
@@ -21,7 +23,9 @@
 
 句子：極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。
 
-首頁會見到呢句。Slug 係 `goku-semai-roji`。10 個 chunk 都標 `already_introduced`。`form_familiarity` 同 `handwriting_shadowing` 仍然排喺 chunk schedule 嘅 T01（同 `input_method`、`sounding_to_writing`、`writing_to_sounding` 一樣，只得呢一檔），但 manifest 冇詞形熟悉題，亦冇手寫題，時間表唔會自己發明題目。第一次打開，到期係 0 題。`writing_shadowing` 仍然係 T01、T02、T03、T2、T6、T11、T16，就算而家冇 Q13 題目。
+首頁會見到呢句。Slug 係 `goku-semai-roji`。10 個 chunk 都標 `already_introduced`。`form_familiarity` 同 `handwriting_shadowing` 仍然排喺 chunk schedule 嘅 T01（同 `input_method`、`sounding_to_writing`、`writing_to_sounding` 一樣，只得呢一檔），但 manifest 冇詞形熟悉題，亦冇手寫題，時間表唔會自己發明題目。`pronunciation_contrast` 都喺 T01，而且 manifest 有 `pronunciation-contrast-goku-v1`，所以第一次打開會到期呢題 Q33。`writing_shadowing` 仍然係 T01、T02、T03、T2、T6、T11、T16，就算而家冇 Q13 題目。
+
+Q33 點樣運作。兩頁播頁，然後一頁計分。冇第三頁播頁。每一頁播頁喺該款已確認讀音嘅池入面隨機抽 1 段官方短音，0.25× 播一次。兩段用 `passage_palace_url`、`sentence_name`、`youtube_video_id` 確保唔係同一句。兩款讀音嘅播放次序每次隨機。播頁唔顯示詞名、字幕或者 caption。段音播完自動去下一頁。可以跟讀錄音，但唔會檢查、唔會計分。計分頁先至評分，係多選，唔係單選。指示：「你剛聽過嘅兩段，分別喺邊啲地方唔同？」輔助說明：「可選多項；要揀齊所有正確項，而且唔好揀錯項。」四個選項每次打亂。要同時揀「1個音／2個音」同「有烏同無烏音」，而且唔好揀「高音／低音」同「大聲／細聲」。少揀或者揀中干擾都唔算過。音檔用 flashcard-app 已經切好嘅 commit-pin wav，呢度唔會再切。做完想再聽，清 `website-manager-progress-v2-test`。
 
 Q32 劃詞點樣運作（10 題 JSON 仲喺，chunk 1 至 10，第一題係 `form-familiarity-goku-v1`）。開始練習唔會載入呢 10 題。Runner 對每一題嘅做法係：第一頁顯示正式 Name「極く」、提示「請記住呢個詞嘅寫法。」、按鈕「記住咗」。呢一頁冇「說明」。冇錄音，冇剔／叉，冇手寫板。撳「記住咗」之後，題目唔再單獨顯示 Name，提示係「請喺段文入面劃出剛才嗰個詞。」，旁邊有「說明」。每次開始呢題會喺 3 段文入面隨機顯示 1 段。用滑鼠或者手指劃字。放手唔會檢查。劃完撳「提交」先至檢查。撳「提交」評嘅係最後一次喺段文入面劃定嘅字，就算手機已經收起原生選取都一樣。段文會留低嗰段嘅顏色，字同換行唔會改。冇揀到、揀咗空白、多劃或者少劃，都只顯示「範圍不對」。「提交」仍然可以再撳，同一段文可以再揀再交。劃中嘅字同「極く」完全一樣就過。第一頁冇「提交」。第一段文入面嘅 `<br />` 會顯示成換行。其餘 9 題同一種做法，Name 同段文各自唔同。
 
@@ -80,9 +84,10 @@ node test/writing-to-sounding.test.js
 node test/writing-shadowing.test.js
 node test/handwriting-shadowing.test.js
 node test/form-familiarity.test.js
+node test/pronunciation-contrast.test.js
 ```
 
-正式站用來鎖 live 題庫嘅 `test/sentence-runners.test.js` 同 `test/softgo-live.test.js` 冇抄過嚟。呢度唔可以有 live 題目。測試 manifest 冇登記任何題。10 題 Q32 `form_familiarity`（`form-familiarity-goku-v1` 至 `form-familiarity-miotoshiteshimau-v1`）同 10 題 `handwriting_shadowing` JSON 仲喺 repo，但唔喺 manifest。
+正式站用來鎖 live 題庫嘅 `test/sentence-runners.test.js` 同 `test/softgo-live.test.js` 冇抄過嚟。呢度唔可以有 live 題目。測試 manifest 登記 Q33 `pronunciation-contrast-goku-v1`，冇登記 Q31 同 Q32。10 題 Q32 `form_familiarity`（`form-familiarity-goku-v1` 至 `form-familiarity-miotoshiteshimau-v1`）同 10 題 `handwriting_shadowing` JSON 仲喺 repo，但唔喺 manifest。
 
 ## 檔案
 
@@ -95,7 +100,7 @@ css/app.css
 js/                 schedule、progress、timing、quiz runner、sync（未連接）
 data/schedule.json  SRS 時間表（chunk 有 handwriting_shadowing 同 form_familiarity @ T01，以及 writing_shadowing，同 writing_to_sounding、sounding_to_writing、input_method @ T01）
 data/groups.json    goku-semai-roji
-data/manifest.json  冇登記任何題（冇登記 form_familiarity，亦冇登記 handwriting_shadowing）
-data/quizzes/       handwriting-roji-1-v1.json … 10（未登記），form-familiarity-goku-v1.json 至 form-familiarity-miotoshiteshimau-v1.json（未登記）
+data/manifest.json  登記 pronunciation-contrast-goku-v1（冇登記 form_familiarity，亦冇登記 handwriting_shadowing）
+data/quizzes/       pronunciation-contrast-goku-v1.json（已登記），handwriting-roji-1-v1.json … 10（未登記），form-familiarity-goku-v1.json 至 form-familiarity-miotoshiteshimau-v1.json（未登記）
 supabase/schema.sql 參考。唔好跑喺正式 project
 ```

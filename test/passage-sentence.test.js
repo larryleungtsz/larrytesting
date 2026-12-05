@@ -364,12 +364,15 @@ test('legacy progress.sentences migrates on load and advance keeps the mirror', 
 test('manifest has no sentence-layer quizzes; a fresh sentence unit is still due at T01', function () {
   const now = Date.parse('2026-11-03T00:00:00.000Z');
   const fresh = { stageIndex: 0, lastCompletedAt: null };
-  assert.strictEqual(manifest.quizzes.length, 0);
+  assert.strictEqual(manifest.quizzes.length, 1);
+  assert.strictEqual(manifest.quizzes[0].objective, 'pronunciation_contrast');
+  assert.strictEqual(manifest.quizzes[0].kind, 'chunk');
   assert.strictEqual(manifest.quizzes.filter(function (q) {
     return q.objective === 'form_familiarity';
   }).length, 0);
   assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'handwriting_shadowing'; }));
   assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'sentence_listen_to_l1'; }));
+  assert.ok(!manifest.quizzes.some(function (q) { return q.kind === 'sentence' || q.kind === 'passage'; }));
   assert.deepStrictEqual(Schedule.dueStages({
     objective: 'sentence_listen_to_l1',
     kind: 'sentence',

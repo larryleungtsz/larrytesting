@@ -382,7 +382,11 @@ test('the shipped quiz keeps the gold Name, prompts, passages, and code points',
     skipped: false,
   }), ['T01']);
   const chunk1 = manifest.quizzes.filter(function (q) { return q.chunk_id === 1; });
-  assert.strictEqual(chunk1.length, 0);
+  assert.ok(chunk1.every(function (q) {
+    return q.objective !== 'form_familiarity' && q.objective !== 'handwriting_shadowing';
+  }));
+  assert.strictEqual(chunk1.length, 1);
+  assert.strictEqual(chunk1[0].quiz_id, 'pronunciation-contrast-goku-v1');
   assert.ok(read('js/group.js').indexOf("quiz.objective === 'form_familiarity'") !== -1);
 });
 
@@ -1195,7 +1199,7 @@ test('locked Q32 help copy is in the runner and the demo video is gone', functio
   const html = read('group.html');
   const scripts = html.match(/<script src="[^"]+"><\/script>/g);
   assert.ok(scripts && scripts.length);
-  assert.ok(scripts.some(function (tag) { return tag.indexOf('js/quiz-runner.js?v=20261205q32submit2') !== -1; }));
+  assert.ok(scripts.some(function (tag) { return tag.indexOf('js/quiz-runner.js?v=20261206q33') !== -1; }));
   assert.ok(html.indexOf('css/app.css?v=20261205q32submit2') !== -1);
   assert.ok(html.indexOf('q32help') === -1);
   scripts.forEach(function (tag) {
