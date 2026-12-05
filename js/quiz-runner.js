@@ -1075,18 +1075,19 @@
   }
 
   /**
-   * Shared Q32 form_familiarity demonstration. One screen recording for the
-   * whole question type. The seen flag lives in its own localStorage key so
-   * clearing SRS progress does not play it again. Opening, skipping, or
-   * finishing the clip does not score, advance a slide, or press 記住咗.
+   * Shared Q32 form_familiarity text help. One panel for the question type,
+   * on the highlight slide only. The seen flag lives in its own localStorage
+   * key so clearing SRS progress does not open the panel again. Closing,
+   * skipping, Escape, and a backdrop click finish viewing and mark it seen.
+   * That does not score, advance a slide, or press the remember button.
    * Practice timing is held only while this overlay is open.
    */
-  var FORM_DEMO_SEEN_KEY = 'website-manager-q32-demo-seen-v1-test';
-  // Filesystem path only. Tests stat this. The player appends a cache query.
-  var FORM_DEMO_SRC = 'media/q32-form-familiarity-demo.mp4';
-  // GitHub Pages caches the mp4 for 10 minutes. The query is not part of FORM_DEMO_SRC.
-  var FORM_DEMO_PLAY_SRC = FORM_DEMO_SRC + '?v=20261205highlight5s';
-  var FORM_DEMO_LABEL = '示範';
+  var FORM_HELP_SEEN_KEY = 'website-manager-q32-help-seen-v1-test';
+  var FORM_HELP_LABEL = '說明';
+  var FORM_HELP_LINES = [
+    '喺手機按實再揀嗰個詞就得。',
+    '電腦就按住滑鼠左鍵再拉就可以㗎啦。',
+  ];
   var formDemoCurrent = null;
 
   function formDemoStorage() {
@@ -1103,7 +1104,7 @@
     var store = formDemoStorage();
     if (!store) return false;
     try {
-      return store.getItem(FORM_DEMO_SEEN_KEY) === '1';
+      return store.getItem(FORM_HELP_SEEN_KEY) === '1';
     } catch (e2) {
       return false;
     }
@@ -1113,7 +1114,7 @@
     var store = formDemoStorage();
     if (!store) return;
     try {
-      store.setItem(FORM_DEMO_SEEN_KEY, '1');
+      store.setItem(FORM_HELP_SEEN_KEY, '1');
     } catch (e3) {}
   }
 
@@ -1131,14 +1132,10 @@
     try { hooks.onPracticeRelease(); } catch (e5) {}
   }
 
-  function dismissFormDemo() {
+  function dismissFormDemo(markSeen) {
     var overlay = formDemoCurrent;
     if (!overlay) return;
     formDemoCurrent = null;
-    var video = overlay._demoVideo;
-    if (video && typeof video.pause === 'function') {
-      try { video.pause(); } catch (e6) {}
-    }
     if (overlay._demoKeyTarget && overlay._demoOnKey) {
       overlay._demoKeyTarget.removeEventListener('keydown', overlay._demoOnKey);
     }
@@ -1148,6 +1145,7 @@
       quizRoot.inert = false;
       if (typeof quizRoot.removeAttribute === 'function') quizRoot.removeAttribute('inert');
     }
+    if (markSeen) markFormDemoSeen();
     releasePracticeForDemo(overlay._demoHooks);
   }
 
@@ -1158,7 +1156,7 @@
     var overlay = el('div', 'form-demo-overlay');
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
-    overlay.setAttribute('aria-label', FORM_DEMO_LABEL);
+    overlay.setAttribute('aria-label', FORM_HELP_LABEL);
     var panel = el('div', 'form-demo-panel');
     panel.tabIndex = -1;
     var bar = el('div', 'form-demo-toolbar');
@@ -1169,27 +1167,18 @@
     function shut(evt) {
       if (evt && evt.preventDefault) evt.preventDefault();
       if (evt && evt.stopPropagation) evt.stopPropagation();
-      dismissFormDemo();
+      dismissFormDemo(true);
     }
     skipBtn.addEventListener('click', shut);
     closeBtn.addEventListener('click', shut);
     bar.appendChild(skipBtn);
     bar.appendChild(closeBtn);
-    var video = document.createElement('video');
-    video.className = 'form-demo-video';
-    video.controls = true;
-    video.autoplay = true;
-    video.playsInline = true;
-    video.muted = true;
-    video.defaultMuted = true;
-    video.preload = 'auto';
-    video.src = FORM_DEMO_PLAY_SRC;
-    video.setAttribute('src', FORM_DEMO_PLAY_SRC);
-    video.setAttribute('playsinline', '');
-    video.setAttribute('muted', '');
-    video.setAttribute('aria-label', FORM_DEMO_LABEL);
+    var help = el('div', 'form-demo-help');
+    FORM_HELP_LINES.forEach(function (line) {
+      help.appendChild(el('p', 'form-demo-line', line));
+    });
     panel.appendChild(bar);
-    panel.appendChild(video);
+    panel.appendChild(help);
     overlay.appendChild(panel);
     function stopBubble(evt) {
       if (evt && evt.stopPropagation) evt.stopPropagation();
@@ -1210,7 +1199,7 @@
     overlay.addEventListener('click', function (evt) {
       if (evt && evt.target === overlay) shut(evt);
     });
-    var focusables = [skipBtn, closeBtn, video];
+    var focusables = [skipBtn, closeBtn];
     function onKey(evt) {
       if (!evt || formDemoCurrent !== overlay) return;
       if (evt.key === 'Escape') {
@@ -1228,7 +1217,6 @@
       }
     }
     document.addEventListener('keydown', onKey);
-    overlay._demoVideo = video;
     overlay._demoOnKey = onKey;
     overlay._demoKeyTarget = document;
     overlay._demoRoot = root || null;
@@ -1239,22 +1227,15 @@
     }
     host.appendChild(overlay);
     formDemoCurrent = overlay;
-    markFormDemoSeen();
     holdPracticeForDemo(hooks);
     if (panel.focus) panel.focus();
-    if (typeof video.play === 'function') {
-      try {
-        var pendingPlay = video.play();
-        if (pendingPlay && typeof pendingPlay.catch === 'function') pendingPlay.catch(function () {});
-      } catch (e7) {}
-    }
   }
 
   function appendFormDemoPrompt(parent, instructionText, root, hooks) {
     var row = el('div', 'form-prompt-row');
     var text = instructionText != null ? String(instructionText) : '';
     if (text) row.appendChild(el('p', 'instruction', text));
-    var btn = el('button', 'btn btn-ghost form-demo', FORM_DEMO_LABEL);
+    var btn = el('button', 'btn btn-ghost form-demo', FORM_HELP_LABEL);
     btn.type = 'button';
     btn.setAttribute('aria-haspopup', 'dialog');
     btn.addEventListener('click', function (evt) {
@@ -1554,6 +1535,8 @@
     doc.addEventListener('touchend', onUp);
     doc.addEventListener('touchcancel', onUp);
     doc.addEventListener('selectionchange', onSelectionChange);
+
+    if (quiz && quiz.objective === 'form_familiarity') maybeAutoOpenFormDemo(root, hooks);
 
     return function dispose() {
       disposed = true;
@@ -2680,13 +2663,9 @@
       }
 
       if (type === 'show_form') {
-        // Q32 page 1. The Name, the prompt, 記住咗, and 示範. No pad, no recording, no ✓/✗.
+        // Q32 page 1. Name, prompt, and remember button. No help button, no pad, no recording, no tick or cross.
         var formInstruction = slide.instruction != null ? String(slide.instruction) : '';
-        if (quiz && quiz.objective === 'form_familiarity') {
-          appendFormDemoPrompt(body, formInstruction, root, hooks);
-        } else if (formInstruction) {
-          body.appendChild(el('p', 'instruction', formInstruction));
-        }
+        if (formInstruction) body.appendChild(el('p', 'instruction', formInstruction));
         if (slide.show_name !== false) {
           var formName = slide.name != null ? String(slide.name) : highlightExpectedText(quiz, slide);
           if (formName) body.appendChild(el('p', 'writing-target form-name', formName));
@@ -2961,7 +2940,6 @@
     }
 
     renderSlide();
-    if (quiz && quiz.objective === 'form_familiarity') maybeAutoOpenFormDemo(root, hooks);
   }
 
   global.QuizRunner = {
@@ -2987,8 +2965,9 @@
     highlightExpectedText: highlightExpectedText,
     pickHighlightPassage: pickHighlightPassage,
     highlightSelectionText: highlightSelectionText,
-    FORM_DEMO_SEEN_KEY: FORM_DEMO_SEEN_KEY,
-    FORM_DEMO_SRC: FORM_DEMO_SRC,
+    FORM_HELP_SEEN_KEY: FORM_HELP_SEEN_KEY,
+    FORM_HELP_LABEL: FORM_HELP_LABEL,
+    FORM_HELP_LINES: FORM_HELP_LINES,
     gradeOrderText: gradeOrderText,
     orderTextSlideShown: orderTextSlideShown,
   };
