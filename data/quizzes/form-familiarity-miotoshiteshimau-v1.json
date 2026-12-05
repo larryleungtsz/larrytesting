@@ -1,0 +1,60 @@
+{
+  "quiz_id": "form-familiarity-miotoshiteshimau-v1",
+  "objective": "form_familiarity",
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 10,
+    "text": "見落としてしまう"
+  },
+  "slides": [
+    {
+      "type": "show_form",
+      "show_name": true,
+      "name": "見落としてしまう",
+      "instruction": "請記住呢個詞嘅寫法。",
+      "button_label": "記住咗",
+      "recording": false,
+      "self_check": false
+    },
+    {
+      "type": "highlight",
+      "show_name": false,
+      "instruction": "請喺段文入面劃出剛才嗰個詞。",
+      "recording": false,
+      "self_check": false,
+      "passage_selection": {
+        "mode": "random_one_per_attempt",
+        "retry_keeps_same_passage": true
+      },
+      "passages": [
+        {
+          "segment": 1,
+          "text": "見落としてしまう場合があります。間違ってタイプされている箇所に消し線を引き、そこから欄外まで線を引いて、できるだけ大きく目立つように記入してください。"
+        },
+        {
+          "segment": 2,
+          "text": "この細い道は、一般的に路地（ろーじ）と呼ばれますが、厳密には、路地というのは奥に入って行き止まりになっている道の事・・・大路や小路を結ぶ（つまり通り抜けられる）道は、図子（辻子・ずし）と言います。いずれにしても、つい見落としてしまうくらい細いのです。たとえば、田村はんのビールのCMでお馴染みの、この巽橋（たつみばし）付近・・・ここでは、CMにも写っていた辰巳大明神が目に止まりますが、そのすぐ近くに・・・"
+        },
+        {
+          "segment": 3,
+          "text": "そして、地域の地盤特性や気候などの地域特性を熟知した地元の業者が対応すれば無駄の削減につながる可能性も高く、最終的に必要となる公共資金も少なくて済むかもしれません。例えば、地方の事情を知らないコンサルが来て、ここは五十年たったから直しますといって直さなくていい道路を直す一方、三十年で直さなくてはならない橋を見落としてしまうこともあります。"
+        }
+      ],
+      "interaction": "highlight",
+      "answer": {
+        "expected_text": "見落としてしまう",
+        "match": "exact_string_equals_name",
+        "allow_partial_or_extra": false
+      },
+      "feedback_wrong": "範圍不對",
+      "feedback_wrong_only": true,
+      "check_timing": "on_selection_end",
+      "submit_button": false,
+      "check_while_selecting": false,
+      "selection_end": "pointer_release_or_end_of_selection",
+      "on_correct": "pass"
+    }
+  ]
+}

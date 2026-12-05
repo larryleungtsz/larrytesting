@@ -1,0 +1,60 @@
+{
+  "quiz_id": "form-familiarity-sukoshidemo-v1",
+  "objective": "form_familiarity",
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 8,
+    "text": "少しでも"
+  },
+  "slides": [
+    {
+      "type": "show_form",
+      "show_name": true,
+      "name": "少しでも",
+      "instruction": "請記住呢個詞嘅寫法。",
+      "button_label": "記住咗",
+      "recording": false,
+      "self_check": false
+    },
+    {
+      "type": "highlight",
+      "show_name": false,
+      "instruction": "請喺段文入面劃出剛才嗰個詞。",
+      "recording": false,
+      "self_check": false,
+      "passage_selection": {
+        "mode": "random_one_per_attempt",
+        "retry_keeps_same_passage": true
+      },
+      "passages": [
+        {
+          "segment": 1,
+          "text": "少しでも医療再編を目指す医療機関等が合理的に事を進められるようになることを願っております。ありがとうございます。では次に、ちょっとテーマを変えさせていただきます。"
+        },
+        {
+          "segment": 2,
+          "text": "買物に列をつくるのを止めようといつても、誰かゞひとより先によいものをとらうとしたり、誰かゞ、自分だけ不自由な思ひを少くしようとする気持があれば、列を作ることは止まない。列を作ることを止めるのには、物が円滑に行渡るといふことといつしよにみんなが、自分だけ少しでも不自由を避けやうとする、自分本位の考へ方を止めなければならない。それとともに、また一方には、列をつくらないでも間に合ふやうな、やり方を考へてゆくことが必要である。"
+        },
+        {
+          "segment": 3,
+          "text": "また、これまでの最高裁判決において、現行の認定基準でございます昭和五十二年判断条件については否定されていないと理解しており、環境省として現行の認定基準を見直すことについては考えていないところでございます。最終解決の実現を目指し、公害健康被害補償法の丁寧な運用や医療、福祉の充実、地域の再生、融和、振興等の取組をこれまでも進めてきたところでございますが、こうした水俣病問題の歴史と経緯を踏まえつつ、水俣病対策を少しでも前進させるため全力で尽くしてまいりたいと考えております。"
+        }
+      ],
+      "interaction": "highlight",
+      "answer": {
+        "expected_text": "少しでも",
+        "match": "exact_string_equals_name",
+        "allow_partial_or_extra": false
+      },
+      "feedback_wrong": "範圍不對",
+      "feedback_wrong_only": true,
+      "check_timing": "on_selection_end",
+      "submit_button": false,
+      "check_while_selecting": false,
+      "selection_end": "pointer_release_or_end_of_selection",
+      "on_correct": "pass"
+    }
+  ]
+}
