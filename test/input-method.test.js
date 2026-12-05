@@ -1,6 +1,6 @@
 /**
  * input_method runner behavior. These cases use an in-memory quiz and do not
- * read data/quizzes. The shipped bank is Q31 handwriting. input_method stays
+ * read data/quizzes. The live catalog is Q32 form_familiarity. input_method stays
  * on the schedule, with no Q28 quiz files.
  *   node test/input-method.test.js
  */

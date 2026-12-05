@@ -1,6 +1,7 @@
 /**
  * Q31 handwriting_shadowing runner. These cases use an in-memory quiz and
- * the shipped handwriting-roji-1 file. 提交 passes immediately. There is no
+ * the unregistered handwriting-roji-1 file. The file stays on disk and is
+ * not in the manifest. 提交 passes immediately. There is no
  * tick/cross bar. Strokes are not stored or graded. Q13 writing stays on
  * 確認 / 寫法不對.
  *   node test/handwriting-shadowing.test.js
@@ -334,6 +335,14 @@ test('self_check true still has no tick bar; 提交 passes without grading strok
   });
   assert.strictEqual(feedback.textContent, '正確！');
   assert.ok(feedback.textContent.indexOf('寫法不對') === -1);
+});
+
+test('handwriting-roji-1 stays on disk and is not in the manifest', function () {
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'data/manifest.json'), 'utf8'));
+  assert.ok(fs.existsSync(path.join(root, 'data/quizzes/handwriting-roji-1-v1.json')));
+  assert.ok(!manifest.quizzes.some(function (q) {
+    return q.quiz_id === 'handwriting-roji-1-v1' || q.objective === 'handwriting_shadowing';
+  }));
 });
 
 test('the handwriting pad does not persist or upload strokes', function () {

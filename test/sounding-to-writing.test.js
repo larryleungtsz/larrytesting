@@ -1,6 +1,6 @@
 /**
  * sounding_to_writing runner. These cases use an in-memory quiz.
- * The shipped bank is the Q31 handwriting set, not Q29.
+ * The live catalog is Q32 form_familiarity, not Q29.
  * This objective stays on the schedule with no Q29 quiz files.
  *   node test/sounding-to-writing.test.js
  */
