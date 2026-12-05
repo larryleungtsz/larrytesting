@@ -301,7 +301,44 @@
       chunks: [],
       _openQuiz: null,
       _excludedMs: 0,
+      _heldMs: 0,
+      _heldAt: null,
     };
+
+    function pendingHold(from, now) {
+      if (from == null) return 0;
+      return Math.max(0, now - from);
+    }
+
+    function sessionHeldMs(now) {
+      return (session._heldMs || 0) + pendingHold(session._heldAt, now);
+    }
+
+    function quizHeldMs(open, now) {
+      if (!open) return 0;
+      return (open.heldMs || 0) + pendingHold(open.heldAt, now);
+    }
+
+    /** Pause practice timing while the Q32 demonstration overlay is open. */
+    function holdPractice() {
+      const now = Date.now();
+      if (session._heldAt == null) session._heldAt = now;
+      const open = session._openQuiz;
+      if (open && open.heldAt == null) open.heldAt = now;
+    }
+
+    function releasePractice() {
+      const now = Date.now();
+      if (session._heldAt != null) {
+        session._heldMs = (session._heldMs || 0) + pendingHold(session._heldAt, now);
+        session._heldAt = null;
+      }
+      const open = session._openQuiz;
+      if (open && open.heldAt != null) {
+        open.heldMs = (open.heldMs || 0) + pendingHold(open.heldAt, now);
+        open.heldAt = null;
+      }
+    }
 
     function startQuiz(meta) {
       const now = Date.now();
@@ -321,7 +358,10 @@
             : null,
         startedAt: new Date(now).toISOString(),
         startedAtMs: now,
+        heldMs: 0,
+        heldAt: null,
       };
+      if (session._heldAt != null) session._openQuiz.heldAt = Date.now();
       return session._openQuiz;
     }
 
@@ -329,7 +369,7 @@
       const now = Date.now();
       const open = session._openQuiz;
       if (!open) return null;
-      const elapsedMs = Math.max(0, now - open.startedAtMs);
+      const elapsedMs = Math.max(0, now - open.startedAtMs - quizHeldMs(open, now));
       const timingValid = isQuizDurationValid(elapsedMs);
       const record = {
         quizId: open.quizId,
@@ -358,7 +398,7 @@
       // Wall clock from 開始練習, minus completed quizzes over the 2-minute cap.
       // Quizzes at exactly MAX_VALID_QUIZ_MS stay inside this total.
       const wallMs = Math.max(0, now - session.startedAtMs);
-      session.totalMs = Math.max(0, wallMs - (session._excludedMs || 0));
+      session.totalMs = Math.max(0, wallMs - sessionHeldMs(now) - (session._excludedMs || 0));
       session.chunks = aggregateChunks(session.quizzes);
       // Strip internal fields before save
       const saved = {
@@ -386,7 +426,7 @@
     }
 
     function getElapsedMs() {
-      return Math.max(0, Date.now() - session.startedAtMs);
+      return Math.max(0, Date.now() - session.startedAtMs - sessionHeldMs(Date.now()));
     }
 
     return {
@@ -394,6 +434,8 @@
       startQuiz,
       endQuiz,
       finalize,
+      holdPractice,
+      releasePractice,
       getElapsedMs,
       get quizzes() {
         return session.quizzes;

@@ -322,4 +322,46 @@ test('leaving during an open quiz does not store it; wall clock still includes t
   assert.strictEqual(env.Timing.excludedQuizCount(saved), 0);
 });
 
+test('time spent in a practice hold is left out of the quiz and the session total', () => {
+  const env = setup();
+  const session = env.Timing.createSession({ groupSlug: 'g', groupTitle: 'G' });
+  env._session = session;
+  session.startQuiz(quizMeta({ quiz_id: 'form-familiarity-goku-v1', objective: 'form_familiarity' }));
+  env.advance(4000);
+  session.holdPractice();
+  session.holdPractice();
+  env.advance(55900);
+  assert.strictEqual(session.getElapsedMs(), 4000);
+  session.releasePractice();
+  session.releasePractice();
+  env.advance(6000);
+  const record = session.endQuiz(quizMeta());
+  const saved = session.finalize('complete');
+  assert.strictEqual(record.timingValid, true);
+  assert.strictEqual(record.durationMs, 10000);
+  assert.strictEqual(saved.totalMs, 10000);
+  assert.strictEqual(saved.chunks[0].totalMs, 10000);
+  assert.strictEqual(env.Timing.excludedQuizCount(saved), 0);
+  const raw = env.store[env.Timing.KEY];
+  assert.ok(!raw.includes('_heldMs'));
+  assert.ok(!raw.includes('55900'));
+});
+
+test('a hold that pushes the wall clock past 2 minutes still counts the practice time', () => {
+  const env = setup();
+  const session = env.Timing.createSession({ groupSlug: 'g', groupTitle: 'G' });
+  session.startQuiz(quizMeta());
+  env.advance(90000);
+  session.holdPractice();
+  env.advance(50000);
+  session.releasePractice();
+  env.advance(20000);
+  const record = session.endQuiz(quizMeta());
+  const saved = session.finalize('complete');
+  assert.strictEqual(record.timingValid, true);
+  assert.strictEqual(record.durationMs, 110000);
+  assert.strictEqual(saved.totalMs, 110000);
+  assert.strictEqual(env.Timing.quizTimePresentation(record).durationText, '1 分 50 秒');
+});
+
 console.log(passed + ' passed');

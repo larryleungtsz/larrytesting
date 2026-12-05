@@ -1075,6 +1075,201 @@
   }
 
   /**
+   * Shared Q32 form_familiarity demonstration. One screen recording for the
+   * whole question type. The seen flag lives in its own localStorage key so
+   * clearing SRS progress does not play it again. Opening, skipping, or
+   * finishing the clip does not score, advance a slide, or press 記住咗.
+   * Practice timing is held only while this overlay is open.
+   */
+  var FORM_DEMO_SEEN_KEY = 'website-manager-q32-demo-seen-v1-test';
+  var FORM_DEMO_SRC = 'media/q32-form-familiarity-demo.mp4';
+  var FORM_DEMO_LABEL = '示範';
+  var formDemoCurrent = null;
+
+  function formDemoStorage() {
+    try {
+      var store = global.localStorage;
+      if (!store || typeof store.getItem !== 'function' || typeof store.setItem !== 'function') return null;
+      return store;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function formDemoAlreadySeen() {
+    var store = formDemoStorage();
+    if (!store) return false;
+    try {
+      return store.getItem(FORM_DEMO_SEEN_KEY) === '1';
+    } catch (e2) {
+      return false;
+    }
+  }
+
+  function markFormDemoSeen() {
+    var store = formDemoStorage();
+    if (!store) return;
+    try {
+      store.setItem(FORM_DEMO_SEEN_KEY, '1');
+    } catch (e3) {}
+  }
+
+  function formDemoIsOpen() {
+    return !!formDemoCurrent;
+  }
+
+  function holdPracticeForDemo(hooks) {
+    if (!hooks || typeof hooks.onPracticeHold !== 'function') return;
+    try { hooks.onPracticeHold(); } catch (e4) {}
+  }
+
+  function releasePracticeForDemo(hooks) {
+    if (!hooks || typeof hooks.onPracticeRelease !== 'function') return;
+    try { hooks.onPracticeRelease(); } catch (e5) {}
+  }
+
+  function dismissFormDemo() {
+    var overlay = formDemoCurrent;
+    if (!overlay) return;
+    formDemoCurrent = null;
+    var video = overlay._demoVideo;
+    if (video && typeof video.pause === 'function') {
+      try { video.pause(); } catch (e6) {}
+    }
+    if (overlay._demoKeyTarget && overlay._demoOnKey) {
+      overlay._demoKeyTarget.removeEventListener('keydown', overlay._demoOnKey);
+    }
+    if (overlay.parentNode) overlay.remove();
+    var quizRoot = overlay._demoRoot;
+    if (quizRoot) {
+      quizRoot.inert = false;
+      if (typeof quizRoot.removeAttribute === 'function') quizRoot.removeAttribute('inert');
+    }
+    releasePracticeForDemo(overlay._demoHooks);
+  }
+
+  function openFormDemo(root, hooks) {
+    if (formDemoCurrent) return;
+    var host = (typeof document !== 'undefined' && document.body) ? document.body : root;
+    if (!host) return;
+    var overlay = el('div', 'form-demo-overlay');
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', FORM_DEMO_LABEL);
+    var panel = el('div', 'form-demo-panel');
+    panel.tabIndex = -1;
+    var bar = el('div', 'form-demo-toolbar');
+    var skipBtn = el('button', 'btn btn-ghost form-demo-skip', '跳過');
+    skipBtn.type = 'button';
+    var closeBtn = el('button', 'btn btn-ghost form-demo-close', '關閉');
+    closeBtn.type = 'button';
+    function shut(evt) {
+      if (evt && evt.preventDefault) evt.preventDefault();
+      if (evt && evt.stopPropagation) evt.stopPropagation();
+      dismissFormDemo();
+    }
+    skipBtn.addEventListener('click', shut);
+    closeBtn.addEventListener('click', shut);
+    bar.appendChild(skipBtn);
+    bar.appendChild(closeBtn);
+    var video = document.createElement('video');
+    video.className = 'form-demo-video';
+    video.controls = true;
+    video.autoplay = true;
+    video.playsInline = true;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.preload = 'auto';
+    video.src = FORM_DEMO_SRC;
+    video.setAttribute('src', FORM_DEMO_SRC);
+    video.setAttribute('playsinline', '');
+    video.setAttribute('muted', '');
+    video.setAttribute('aria-label', FORM_DEMO_LABEL);
+    panel.appendChild(bar);
+    panel.appendChild(video);
+    overlay.appendChild(panel);
+    function stopBubble(evt) {
+      if (evt && evt.stopPropagation) evt.stopPropagation();
+    }
+    [
+      'pointerdown',
+      'pointerup',
+      'pointercancel',
+      'mousedown',
+      'mouseup',
+      'touchstart',
+      'touchend',
+      'touchcancel',
+      'click',
+    ].forEach(function (type) {
+      overlay.addEventListener(type, stopBubble);
+    });
+    overlay.addEventListener('click', function (evt) {
+      if (evt && evt.target === overlay) shut(evt);
+    });
+    var focusables = [skipBtn, closeBtn, video];
+    function onKey(evt) {
+      if (!evt || formDemoCurrent !== overlay) return;
+      if (evt.key === 'Escape') {
+        shut(evt);
+        return;
+      }
+      if (evt.key !== 'Tab') return;
+      var active = document.activeElement;
+      var backward = !!evt.shiftKey;
+      var edge = backward ? focusables[0] : focusables[focusables.length - 1];
+      var next = backward ? focusables[focusables.length - 1] : focusables[0];
+      if (active === edge || !nodeInside(overlay, active)) {
+        if (evt.preventDefault) evt.preventDefault();
+        if (next && next.focus) next.focus();
+      }
+    }
+    document.addEventListener('keydown', onKey);
+    overlay._demoVideo = video;
+    overlay._demoOnKey = onKey;
+    overlay._demoKeyTarget = document;
+    overlay._demoRoot = root || null;
+    overlay._demoHooks = hooks || null;
+    if (root) {
+      root.inert = true;
+      if (typeof root.setAttribute === 'function') root.setAttribute('inert', '');
+    }
+    host.appendChild(overlay);
+    formDemoCurrent = overlay;
+    markFormDemoSeen();
+    holdPracticeForDemo(hooks);
+    if (panel.focus) panel.focus();
+    if (typeof video.play === 'function') {
+      try {
+        var pendingPlay = video.play();
+        if (pendingPlay && typeof pendingPlay.catch === 'function') pendingPlay.catch(function () {});
+      } catch (e7) {}
+    }
+  }
+
+  function appendFormDemoPrompt(parent, instructionText, root, hooks) {
+    var row = el('div', 'form-prompt-row');
+    var text = instructionText != null ? String(instructionText) : '';
+    if (text) row.appendChild(el('p', 'instruction', text));
+    var btn = el('button', 'btn btn-ghost form-demo', FORM_DEMO_LABEL);
+    btn.type = 'button';
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.addEventListener('click', function (evt) {
+      if (evt && evt.preventDefault) evt.preventDefault();
+      if (evt && evt.stopPropagation) evt.stopPropagation();
+      openFormDemo(root, hooks);
+    });
+    row.appendChild(btn);
+    parent.appendChild(row);
+    return row;
+  }
+
+  function maybeAutoOpenFormDemo(root, hooks) {
+    if (formDemoAlreadySeen()) return;
+    openFormDemo(root, hooks);
+  }
+
+  /**
    * Q31 handwriting pad. Strokes exist only in this canvas bitmap so the
    * learner can compare them with the Name on the same page. Nothing here
    * is saved, uploaded, or attached to the quiz.
@@ -1269,9 +1464,13 @@
    * otherwise ends. Do not grade while the pointer is still down. No submit
    * button, no text field, no tick/cross. A wrong span stays on this passage.
    */
-  function mountHighlightSlide(parent, quiz, slide, onCorrect, onWrong) {
+  function mountHighlightSlide(parent, quiz, slide, onCorrect, onWrong, root, hooks) {
     var instruction = slide && slide.instruction != null ? String(slide.instruction) : '';
-    if (instruction) parent.appendChild(el('p', 'instruction', instruction));
+    if (quiz && quiz.objective === 'form_familiarity') {
+      appendFormDemoPrompt(parent, instruction, root, hooks);
+    } else if (instruction) {
+      parent.appendChild(el('p', 'instruction', instruction));
+    }
     if (slide && slide.show_name === true) {
       var shown = slide.name != null ? String(slide.name) : highlightExpectedText(quiz, slide);
       if (shown) parent.appendChild(el('p', 'writing-target form-name', shown));
@@ -1292,8 +1491,19 @@
     var selecting = false;
     var gradeTimer = null;
 
+    function demoBlocksGrade(evt) {
+      if (formDemoIsOpen()) return true;
+      var target = evt && evt.target;
+      if (!target || typeof target.closest !== 'function') return false;
+      try {
+        return !!target.closest('.form-demo-overlay');
+      } catch (e) {
+        return false;
+      }
+    }
+
     function gradeNow() {
-      if (disposed || passed) return;
+      if (disposed || passed || formDemoIsOpen()) return;
       var selected = highlightSelectionText(passage);
       if (selected == null) return;
       if (gradeHighlightSelection(selected, expected)) {
@@ -1314,19 +1524,20 @@
       }, 0);
     }
 
-    function onDown() {
-      if (disposed || passed) return;
+    function onDown(evt) {
+      if (disposed || passed || demoBlocksGrade(evt)) return;
       selecting = true;
     }
 
-    function onUp() {
+    function onUp(evt) {
+      if (demoBlocksGrade(evt)) return;
       if (disposed || passed || !selecting) return;
       selecting = false;
       scheduleGrade();
     }
 
     function onSelectionChange() {
-      if (disposed || passed || selecting) return;
+      if (disposed || passed || selecting || formDemoIsOpen()) return;
       scheduleGrade();
     }
 
@@ -1362,6 +1573,7 @@
 
   function run(quiz, root, hooks) {
     hooks = hooks || {};
+    dismissFormDemo();
     root.innerHTML = '';
     const slides = prepareSlides(quiz);
     let idx = 0;
@@ -1387,6 +1599,7 @@
     }
 
     function finishPass(delayMs) {
+      dismissFormDemo();
       feedback.textContent = '正確！';
       feedback.className = 'quiz-feedback ok';
       var wait = delayMs == null ? 400 : delayMs;
@@ -2464,9 +2677,13 @@
       }
 
       if (type === 'show_form') {
-        // Q32 page 1. The Name, the prompt, and 記住咗. No pad, no recording, no ✓/✗.
+        // Q32 page 1. The Name, the prompt, 記住咗, and 示範. No pad, no recording, no ✓/✗.
         var formInstruction = slide.instruction != null ? String(slide.instruction) : '';
-        if (formInstruction) body.appendChild(el('p', 'instruction', formInstruction));
+        if (quiz && quiz.objective === 'form_familiarity') {
+          appendFormDemoPrompt(body, formInstruction, root, hooks);
+        } else if (formInstruction) {
+          body.appendChild(el('p', 'instruction', formInstruction));
+        }
         if (slide.show_name !== false) {
           var formName = slide.name != null ? String(slide.name) : highlightExpectedText(quiz, slide);
           if (formName) body.appendChild(el('p', 'writing-target form-name', formName));
@@ -2490,7 +2707,7 @@
           renderSlide();
         }, function (msg) {
           showFail(msg);
-        });
+        }, root, hooks);
         return;
       }
 
@@ -2741,6 +2958,7 @@
     }
 
     renderSlide();
+    if (quiz && quiz.objective === 'form_familiarity') maybeAutoOpenFormDemo(root, hooks);
   }
 
   global.QuizRunner = {
@@ -2766,6 +2984,8 @@
     highlightExpectedText: highlightExpectedText,
     pickHighlightPassage: pickHighlightPassage,
     highlightSelectionText: highlightSelectionText,
+    FORM_DEMO_SEEN_KEY: FORM_DEMO_SEEN_KEY,
+    FORM_DEMO_SRC: FORM_DEMO_SRC,
     gradeOrderText: gradeOrderText,
     orderTextSlideShown: orderTextSlideShown,
   };
