@@ -1,12 +1,13 @@
 /**
  * The larrytesting copy stays off the live bank. The registered catalog is
- * ten Q32 form_familiarity quizzes (form-familiarity-goku-v1 through
- * form-familiarity-miotoshiteshimau-v1, chunks 1–10).
- * The ten Q31 handwriting_shadowing JSON files stay on disk and the runner
- * stays, but they are not in the manifest, so a fresh practice queue does
- * not serve them. writing_shadowing, writing_to_sounding, sounding_to_writing,
- * input_method, and handwriting_shadowing stay on the chunk schedule, with
- * no shipped Q13, Q28, Q29, or Q30 quiz files.
+ * empty: no form_familiarity and no handwriting_shadowing.
+ * The ten Q32 form_familiarity JSON files (form-familiarity-goku-v1 through
+ * form-familiarity-miotoshiteshimau-v1) and the ten Q31 handwriting_shadowing
+ * JSON files stay on disk. Neither objective is in the manifest, so a fresh
+ * practice queue does not serve them. writing_shadowing, writing_to_sounding,
+ * sounding_to_writing, input_method, handwriting_shadowing, and
+ * form_familiarity stay on the chunk schedule, with no shipped Q13, Q28, Q29,
+ * or Q30 quiz files.
  *   node test/empty-bank.test.js
  */
 'use strict';
@@ -121,7 +122,7 @@ const FORM_PASSAGE_SHA256 = {
   ],
 };
 
-test('live catalog is ten Q32 form_familiarity quizzes; Q31 files stay unregistered', function () {
+test('live catalog has no form_familiarity or handwriting_shadowing; both quiz files stay on disk', function () {
   const groups = JSON.parse(read('data/groups.json'));
   const manifest = JSON.parse(read('data/manifest.json'));
   const sentence = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
@@ -137,10 +138,15 @@ test('live catalog is ten Q32 form_familiarity quizzes; Q31 files stay unregiste
     assert.strictEqual(chunk.text, names[i]);
     assert.strictEqual(chunk.already_introduced, true);
   });
-  assert.strictEqual(manifest.quizzes.length, 10);
+  assert.strictEqual(manifest.quizzes.length, 0);
+  assert.strictEqual(manifest.quizzes.filter(function (q) {
+    return q.objective === 'form_familiarity';
+  }).length, 0);
   assert.ok(!manifest.quizzes.some(function (q) {
     return q.objective === 'handwriting_shadowing' ||
-      String(q.quiz_id).indexOf('handwriting-roji-') === 0;
+      q.objective === 'form_familiarity' ||
+      String(q.quiz_id).indexOf('handwriting-roji-') === 0 ||
+      String(q.quiz_id).indexOf('form-familiarity-') === 0;
   }));
   names.forEach(function (name, i) {
     const fileName = 'handwriting-roji-' + (i + 1) + '-v1.json';
@@ -164,20 +170,14 @@ test('live catalog is ten Q32 form_familiarity quizzes; Q31 files stay unregiste
       return q.quiz_id === quiz.quiz_id || q.file === rel;
     }));
   });
-  const form = manifest.quizzes.filter(function (q) {
-    return q.objective === 'form_familiarity';
-  });
-  assert.strictEqual(form.length, 10);
-  assert.deepStrictEqual(form.map(function (q) { return q.quiz_id; }), FORM_IDS);
-  form.forEach(function (formMeta, i) {
-    assert.strictEqual(formMeta.quiz_id, FORM_IDS[i]);
-    assert.strictEqual(formMeta.kind, 'chunk');
-    assert.strictEqual(formMeta.level, 1);
-    assert.strictEqual(formMeta.chunk_id, i + 1);
-    assert.strictEqual(formMeta.sentence, sentence);
-    assert.strictEqual(formMeta.file, 'data/quizzes/' + FORM_IDS[i] + '.json');
-    const formQuiz = JSON.parse(read(formMeta.file));
-    assert.strictEqual(formQuiz.quiz_id, FORM_IDS[i]);
+  FORM_IDS.forEach(function (id, i) {
+    const rel = 'data/quizzes/' + id + '.json';
+    assert.ok(fs.existsSync(path.join(root, rel)), id);
+    assert.ok(!manifest.quizzes.some(function (q) {
+      return q.quiz_id === id || q.file === rel || q.objective === 'form_familiarity';
+    }), id);
+    const formQuiz = JSON.parse(read(rel));
+    assert.strictEqual(formQuiz.quiz_id, id);
     assert.strictEqual(formQuiz.objective, 'form_familiarity');
     assert.strictEqual(formQuiz.level, 1);
     assert.strictEqual(formQuiz.variant, 1);
@@ -207,9 +207,9 @@ test('live catalog is ten Q32 form_familiarity quizzes; Q31 files stay unregiste
       assert.strictEqual(passage.text.split(names[i]).length, 2);
       assert.deepStrictEqual(Object.keys(passage), ['segment', 'text']);
     });
-    const rawQuiz = read(formMeta.file);
+    const rawQuiz = read(rel);
     ['"status"', '"q_number"', '"lexicon_url"', '"pages"', '"prompt"', '"source_page"', '"source_url"', '"origin"'].forEach(function (key) {
-      assert.strictEqual(rawQuiz.indexOf(key), -1, formMeta.file + ' ' + key);
+      assert.strictEqual(rawQuiz.indexOf(key), -1, rel + ' ' + key);
     });
   });
   const quizFiles = fs.readdirSync(path.join(root, 'data/quizzes')).filter(function (name) {
@@ -249,17 +249,17 @@ test('live catalog is ten Q32 form_familiarity quizzes; Q31 files stay unregiste
   const fresh = { stageIndex: 0, lastCompletedAt: null };
   const admitted = Schedule.admittedChunkIds(group.chunks, function () { return fresh; }, now);
   assert.strictEqual(admitted.size, 10);
-  manifest.quizzes.forEach(function (meta) {
+  ['form_familiarity', 'handwriting_shadowing'].forEach(function (objective) {
     assert.deepStrictEqual(Schedule.dueStages({
-      objective: meta.objective,
-      kind: meta.kind,
+      objective: objective,
+      kind: 'chunk',
       schedule: schedule,
       chunkState: fresh,
       completedStages: [],
       now: now,
-      admitted: admitted.has(meta.chunk_id),
+      admitted: true,
       skipped: false,
-    }), ['T01']);
+    }), ['T01'], objective);
   });
   const due = manifest.quizzes.filter(function (meta) {
     return Schedule.dueStages({
@@ -272,13 +272,8 @@ test('live catalog is ten Q32 form_familiarity quizzes; Q31 files stay unregiste
       admitted: admitted.has(meta.chunk_id),
       skipped: false,
     }).length > 0;
-  }).sort(function (a, b) {
-    const ca = a.chunk_id == null ? 0 : a.chunk_id;
-    const cb = b.chunk_id == null ? 0 : b.chunk_id;
-    if (ca !== cb) return ca - cb;
-    return (a.objective || '').localeCompare(b.objective || '') || a.quiz_id.localeCompare(b.quiz_id);
   });
-  assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), FORM_IDS);
+  assert.deepStrictEqual(due, []);
   due.forEach(function (meta) {
     const quiz = JSON.parse(read(meta.file));
     quiz.slides.forEach(function (slide) {
@@ -306,6 +301,10 @@ test('live catalog is ten Q32 form_familiarity quizzes; Q31 files stay unregiste
   assert.ok(readme.indexOf('handwriting-roji-') !== -1);
   assert.ok(readme.indexOf('form-familiarity-goku-v1') !== -1);
   assert.ok(readme.indexOf('10 題 Q32') !== -1);
+  assert.ok(readme.indexOf('開始練習唔會') !== -1);
+  assert.ok(readme.indexOf('練習目錄有 10 題') === -1);
+  assert.ok(readme.indexOf('用嚟練 Q32') === -1);
+  assert.ok(readme.indexOf('詞形熟悉喺 T01 到期') === -1);
   assert.ok(readme.indexOf('只得 1 題') === -1);
   FORM_IDS.forEach(function (id) {
     assert.ok(readme.indexOf(id) !== -1, id);

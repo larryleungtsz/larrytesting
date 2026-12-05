@@ -1,6 +1,7 @@
 /**
- * Q32 form_familiarity highlight runner. The live catalog has 10 quizzes.
- * These cases run form-familiarity-goku-v1.
+ * Q32 form_familiarity highlight runner. The live catalog registers none of
+ * these quizzes. The ten JSON files stay on disk. These cases run
+ * form-familiarity-goku-v1.
  * Page 1 shows the Name and 記住咗. Page 2 highlights one passage.
  * The selected string must equal 極く. Offsets are not the answer.
  * Page 2 grades only when the submit button is pressed.
@@ -341,7 +342,6 @@ test('the shipped quiz keeps the gold Name, prompts, passages, and code points',
   assert.ok(p2.indexOf('軈て') !== -1);
   assert.ok(p2.indexOf('懐中') !== -1);
   assert.ok(p2.indexOf('\u61f7') === -1);
-  const formIds = manifest.quizzes.filter(function (q) { return q.objective === 'form_familiarity'; });
   const formCatalog = [
     'form-familiarity-goku-v1',
     'form-familiarity-semai-v1',
@@ -354,14 +354,21 @@ test('the shipped quiz keeps the gold Name, prompts, passages, and code points',
     'form-familiarity-kiwonukuto-v1',
     'form-familiarity-miotoshiteshimau-v1',
   ];
-  assert.strictEqual(formIds.length, 10);
-  assert.deepStrictEqual(formIds.map(function (q) { return q.quiz_id; }), formCatalog);
-  assert.deepStrictEqual(formIds.map(function (q) { return q.chunk_id; }), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-  assert.strictEqual(formIds[0].quiz_id, 'form-familiarity-goku-v1');
-  assert.strictEqual(formIds[0].chunk_id, 1);
-  assert.ok(formIds.every(function (q) {
-    return q.kind === 'chunk' && q.sentence === groups.groups[0].sentence;
-  }));
+  assert.strictEqual(manifest.quizzes.filter(function (q) {
+    return q.objective === 'form_familiarity';
+  }).length, 0);
+  assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'handwriting_shadowing'; }));
+  formCatalog.forEach(function (id) {
+    const rel = 'data/quizzes/' + id + '.json';
+    assert.ok(fs.existsSync(path.join(root, rel)), id);
+    const onDisk = JSON.parse(read(rel));
+    assert.strictEqual(onDisk.quiz_id, id);
+    assert.strictEqual(onDisk.objective, 'form_familiarity');
+    assert.strictEqual(onDisk.sentence, groups.groups[0].sentence);
+    assert.ok(!manifest.quizzes.some(function (q) {
+      return q.quiz_id === id || q.file === rel;
+    }), id);
+  });
   assert.deepStrictEqual(schedule.chunk_schedule.form_familiarity, ['T01']);
   const now = Date.parse('2026-12-05T12:00:00+08:00');
   assert.deepStrictEqual(Schedule.dueStages({
@@ -375,9 +382,7 @@ test('the shipped quiz keeps the gold Name, prompts, passages, and code points',
     skipped: false,
   }), ['T01']);
   const chunk1 = manifest.quizzes.filter(function (q) { return q.chunk_id === 1; });
-  chunk1.sort(function (a, b) { return a.objective.localeCompare(b.objective); });
-  assert.strictEqual(chunk1.length, 1);
-  assert.strictEqual(chunk1[0].quiz_id, 'form-familiarity-goku-v1');
+  assert.strictEqual(chunk1.length, 0);
   assert.ok(read('js/group.js').indexOf("quiz.objective === 'form_familiarity'") !== -1);
 });
 
@@ -1242,15 +1247,35 @@ test('locked Q32 help copy is in the runner and the demo video is gone', functio
   });
 });
 
-test('each of the 10 form_familiarity quizzes shows its Name and passes an exact highlight', function () {
+test('the 10 form_familiarity JSON files stay on disk, stay unregistered, and still pass an exact highlight', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
-  assert.strictEqual(manifest.quizzes.length, 10);
+  const ids = [
+    'form-familiarity-goku-v1',
+    'form-familiarity-semai-v1',
+    'form-familiarity-rojino-v1',
+    'form-familiarity-okuni-v1',
+    'form-familiarity-hissorito-v1',
+    'form-familiarity-aru-v1',
+    'form-familiarity-misede-v1',
+    'form-familiarity-sukoshidemo-v1',
+    'form-familiarity-kiwonukuto-v1',
+    'form-familiarity-miotoshiteshimau-v1',
+  ];
+  assert.strictEqual(manifest.quizzes.filter(function (quiz) {
+    return quiz.objective === 'form_familiarity';
+  }).length, 0);
   assert.ok(!manifest.quizzes.some(function (quiz) { return quiz.objective === 'handwriting_shadowing'; }));
   const gold = loadQuiz();
-  manifest.quizzes.forEach(function (meta, i) {
-    assert.strictEqual(meta.chunk_id, i + 1);
-    assert.strictEqual(meta.objective, 'form_familiarity');
-    const quiz = JSON.parse(read(meta.file));
+  ids.forEach(function (id, i) {
+    const file = 'data/quizzes/' + id + '.json';
+    assert.ok(fs.existsSync(path.join(root, file)), id);
+    assert.ok(!manifest.quizzes.some(function (quiz) {
+      return quiz.quiz_id === id || quiz.file === file;
+    }), id);
+    const quiz = JSON.parse(read(file));
+    assert.strictEqual(quiz.quiz_id, id);
+    assert.strictEqual(quiz.objective, 'form_familiarity');
+    assert.strictEqual(quiz.chunk.id, i + 1);
     const name = quiz.slides[0].name;
     assert.strictEqual(quiz.chunk.text, name);
     assert.strictEqual(quiz.chunk.id, i + 1);
@@ -1265,37 +1290,37 @@ test('each of the 10 form_familiarity quizzes shows its Name and passes an exact
     assert.strictEqual(quiz.slides[1].submit_button, true);
     assert.strictEqual(quiz.slides[1].check_while_selecting, false);
     assert.ok(!Object.prototype.hasOwnProperty.call(quiz.slides[1], 'selection_end'));
-    const raw = read(meta.file);
-    assert.ok(raw.indexOf('on_selection_end') === -1, meta.quiz_id);
-    assert.ok(raw.indexOf('pointer_release_or_end_of_selection') === -1, meta.quiz_id);
-    assert.ok(raw.indexOf('"selection_end"') === -1, meta.quiz_id);
+    const raw = read(file);
+    assert.ok(raw.indexOf('on_selection_end') === -1, id);
+    assert.ok(raw.indexOf('pointer_release_or_end_of_selection') === -1, id);
+    assert.ok(raw.indexOf('"selection_end"') === -1, id);
     const session = startQuiz([0], { quiz: quiz, demo: 'keep' });
     const shown = find(session.rootEl, function (node) { return node.className === 'writing-target form-name'; });
-    assert.strictEqual(shown.textContent, name, meta.quiz_id);
+    assert.strictEqual(shown.textContent, name, id);
     const button = find(session.rootEl, function (node) {
       return node.tagName === 'BUTTON' && node.textContent === quiz.slides[0].button_label;
     });
-    assert.ok(button, meta.quiz_id);
+    assert.ok(button, id);
     assert.ok(!demoButton(session.rootEl));
-    assert.ok(!submitButton(session.rootEl), meta.quiz_id);
+    assert.ok(!submitButton(session.rootEl), id);
     fire(button, 'click');
     const passage = passageOf(session.rootEl);
-    assert.ok(passage, meta.quiz_id);
-    assert.ok(submitButton(session.rootEl), meta.quiz_id);
+    assert.ok(passage, id);
+    assert.ok(submitButton(session.rootEl), id);
     const host = textNodeContaining(passage, name);
-    assert.ok(host, meta.quiz_id);
+    assert.ok(host, id);
     setSelection(name, host);
     fire(document, 'pointerdown');
     fire(document, 'pointerup');
     fire(document, 'selectionchange');
     flushTimers();
     flushTimers();
-    assert.strictEqual(session.passed(), 0, meta.quiz_id);
-    assert.strictEqual(feedbackOf(session.rootEl).textContent, '', meta.quiz_id);
+    assert.strictEqual(session.passed(), 0, id);
+    assert.strictEqual(feedbackOf(session.rootEl).textContent, '', id);
     clickSubmit(session.rootEl);
     flushTimers();
-    assert.strictEqual(feedbackOf(session.rootEl).textContent, '正確！', meta.quiz_id);
-    assert.strictEqual(session.passed(), 1, meta.quiz_id);
+    assert.strictEqual(feedbackOf(session.rootEl).textContent, '正確！', id);
+    assert.strictEqual(session.passed(), 1, id);
   });
 });
 
