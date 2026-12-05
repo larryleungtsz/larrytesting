@@ -1,6 +1,6 @@
 # larrytesting — TEST / 測試
 
-呢個係 Passage Group 練習站嘅**測試副本**。架構同正式站一樣。唔係正式站。而家只得一條測試 passage，用嚟練 Q32 `form_familiarity`（詞形熟悉，劃出詞）。Q31 `handwriting_shadowing`（手寫跟讀）嘅 runner 同 10 題 JSON 仲喺度，但冇登記喺 manifest，所以開始練習唔會出到手寫板。
+呢個係 Passage Group 練習站嘅**測試副本**。架構同正式站一樣。唔係正式站。而家只得一條測試 passage。Q32 `form_familiarity`（詞形熟悉，劃出詞）同 Q31 `handwriting_shadowing`（手寫跟讀）嘅 runner 同題目 JSON 仲喺度，但冇登記喺 manifest，所以開始練習唔會出到劃詞題，亦唔會出到手寫板。
 
 | | |
 |---|---|
@@ -13,21 +13,21 @@
 
 ## 測試題
 
-題庫有一條 passage。練習目錄有 10 題 Q32 `form_familiarity`，按 chunk 1 至 10：`form-familiarity-goku-v1`、`form-familiarity-semai-v1`、`form-familiarity-rojino-v1`、`form-familiarity-okuni-v1`、`form-familiarity-hissorito-v1`、`form-familiarity-aru-v1`、`form-familiarity-misede-v1`、`form-familiarity-sukoshidemo-v1`、`form-familiarity-kiwonukuto-v1`、`form-familiarity-miotoshiteshimau-v1`。
+題庫有一條 passage。10 題 Q32 `form_familiarity` 嘅 JSON 仲喺 `data/quizzes/`，按 chunk 1 至 10：`form-familiarity-goku-v1`、`form-familiarity-semai-v1`、`form-familiarity-rojino-v1`、`form-familiarity-okuni-v1`、`form-familiarity-hissorito-v1`、`form-familiarity-aru-v1`、`form-familiarity-misede-v1`、`form-familiarity-sukoshidemo-v1`、`form-familiarity-kiwonukuto-v1`、`form-familiarity-miotoshiteshimau-v1`。呢 10 題冇寫入 `data/manifest.json`。練習頁只跟 manifest 出題，所以開始練習唔會見到任何 Q32 題。
 
 10 題 Q31 `handwriting_shadowing`（`handwriting-roji-1-v1` … `handwriting-roji-10-v1`）仲喺 `data/quizzes/`。每一題一頁：slide type `handwriting`，`handwriting_pad` 係 true，instruction 係「請抄寫。」，target 係正式 Name，`self_check` 係 false。冇 `feedback`。畫面會顯示 Name。學習者用滑鼠、手指或者筆喺手寫板寫，然後撳「提交」。提交即過。冇剔／叉。筆跡唔會儲存、上傳、寫入 localStorage，亦唔會送去任何地方。冇手寫識別，亦唔會自動評分。呢 10 題冇寫入 `data/manifest.json`。練習頁只跟 manifest 出題，所以開始練習唔會見到呢啲題，亦唔會出到手寫板。手寫 runner 同 canvas 仲喺程式入面。
 
-呢 10 題唔係 Q13。Q13 `writing_shadowing` 仍然係鍵盤：type `writing`，撳「確認」，trim 之後同 Name 比較，錯就顯示「寫法不對」，instruction 唔寫就用「請輸入」。冇 Q13、Q28、Q29、Q30 題目 JSON。Q31 題目 JSON 仲喺，但未登記。`writing_shadowing`、`writing_to_sounding`、`sounding_to_writing`、`input_method` 同 `handwriting_shadowing` runner 仲喺度。
+呢 10 題唔係 Q13。Q13 `writing_shadowing` 仍然係鍵盤：type `writing`，撳「確認」，trim 之後同 Name 比較，錯就顯示「寫法不對」，instruction 唔寫就用「請輸入」。冇 Q13、Q28、Q29、Q30 題目 JSON。Q31 同 Q32 題目 JSON 仲喺，但未登記。`writing_shadowing`、`writing_to_sounding`、`sounding_to_writing`、`input_method`、`handwriting_shadowing` 同 `form_familiarity` runner 仲喺度。
 
 句子：極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。
 
-首頁會見到呢句。Slug 係 `goku-semai-roji`。10 個 chunk 都標 `already_introduced`。`form_familiarity` 排喺 chunk schedule 嘅 T01，所以第一次打開，詞形熟悉喺 T01 到期。`handwriting_shadowing` 仍然排喺 T01（同 `input_method`、`sounding_to_writing`、`writing_to_sounding` 一樣，只得呢一檔），但 manifest 冇手寫題，時間表唔會自己發明題目。`writing_shadowing` 仍然係 T01、T02、T03、T2、T6、T11、T16，就算而家冇 Q13 題目。
+首頁會見到呢句。Slug 係 `goku-semai-roji`。10 個 chunk 都標 `already_introduced`。`form_familiarity` 同 `handwriting_shadowing` 仍然排喺 chunk schedule 嘅 T01（同 `input_method`、`sounding_to_writing`、`writing_to_sounding` 一樣，只得呢一檔），但 manifest 冇詞形熟悉題，亦冇手寫題，時間表唔會自己發明題目。第一次打開，到期係 0 題。`writing_shadowing` 仍然係 T01、T02、T03、T2、T6、T11、T16，就算而家冇 Q13 題目。
 
-試劃詞（Q32，10 題，chunk 1 至 10。第一題係 `form-familiarity-goku-v1`）：開 `group.html?slug=goku-semai-roji`，撳「開始練習」。第一頁顯示正式 Name「極く」、提示「請記住呢個詞嘅寫法。」、按鈕「記住咗」。呢一頁冇「說明」。冇錄音，冇剔／叉，冇手寫板。撳「記住咗」之後，題目唔再單獨顯示 Name，提示係「請喺段文入面劃出剛才嗰個詞。」，旁邊有「說明」。每次開始呢題會喺 3 段文入面隨機顯示 1 段。用滑鼠或者手指劃字。放手唔會檢查。劃完撳「提交」先至檢查。撳「提交」評嘅係最後一次喺段文入面劃定嘅字，就算手機已經收起原生選取都一樣。段文會留低嗰段嘅顏色，字同換行唔會改。冇揀到、揀咗空白、多劃或者少劃，都只顯示「範圍不對」。「提交」仍然可以再撳，同一段文可以再揀再交。劃中嘅字同「極く」完全一樣就過。第一頁冇「提交」。第一段文入面嘅 `<br />` 會顯示成換行。其餘 9 題同一種做法，Name 同段文各自唔同。10 題按 chunk 順序做完先完成。
+Q32 劃詞點樣運作（10 題 JSON 仲喺，chunk 1 至 10，第一題係 `form-familiarity-goku-v1`）。開始練習唔會載入呢 10 題。Runner 對每一題嘅做法係：第一頁顯示正式 Name「極く」、提示「請記住呢個詞嘅寫法。」、按鈕「記住咗」。呢一頁冇「說明」。冇錄音，冇剔／叉，冇手寫板。撳「記住咗」之後，題目唔再單獨顯示 Name，提示係「請喺段文入面劃出剛才嗰個詞。」，旁邊有「說明」。每次開始呢題會喺 3 段文入面隨機顯示 1 段。用滑鼠或者手指劃字。放手唔會檢查。劃完撳「提交」先至檢查。撳「提交」評嘅係最後一次喺段文入面劃定嘅字，就算手機已經收起原生選取都一樣。段文會留低嗰段嘅顏色，字同換行唔會改。冇揀到、揀咗空白、多劃或者少劃，都只顯示「範圍不對」。「提交」仍然可以再撳，同一段文可以再揀再交。劃中嘅字同「極く」完全一樣就過。第一頁冇「提交」。第一段文入面嘅 `<br />` 會顯示成換行。其餘 9 題同一種做法，Name 同段文各自唔同。
 
 「說明」係成個 `form_familiarity` 共用嘅文字說明，只出現喺劃詞嗰一頁。唔係每題一條，亦唔係題目 JSON 入面嘅欄位。學習者第一次進入呢種題型，並且去到劃詞頁，會自動打開說明，可以「關閉」或者「跳過」，撳 Escape 或者面板外面都會關。關咗、跳過、或者睇完，都唔會代撳「記住咗」或者其他練習掣，學習者要自己再做。之後只留「說明」掣，撳就再顯示同一三行字。看過的記錄喺 `website-manager-q32-help-seen-v2-test`。呢個 key 由 `website-manager-q32-help-seen-v1-test` 改過，所以睇過兩行說明嘅人會再自動見到三行一次。同 `website-manager-progress-v2-test` 分開。說明打開嗰陣，練習計時會暫停，關閉之後先繼續計，所以唔會計分，亦唔計入用時。面板打開嗰陣撳「提交」唔會檢查。三行係：「喺手機按實再揀嗰個詞就得。」「電腦就按住滑鼠左鍵再拉就可以㗎啦。」，第三行：揀好之後撳「提交」。
 
-如果呢個 chunk 已經離開 T01，詞形熟悉唔會再到期。清測試進度 key `website-manager-progress-v2-test` 就可以重新喺 T01 見到佢。清呢個 progress key 唔會清 `website-manager-q32-help-seen-v2-test`，說明唔會再自動打開。想再睇就撳「說明」。
+manifest 冇詞形熟悉題，清測試進度 key `website-manager-progress-v2-test` 都唔會喺練習隊列見到 Q32。清呢個 progress key 唔會清 `website-manager-q32-help-seen-v2-test`，說明唔會再自動打開。想再睇就撳「說明」。
 
 `data/schedule.json` 仍然係 SRS 時間表。`handwriting_shadowing`、`form_familiarity`、`writing_shadowing`、`writing_to_sounding`、`sounding_to_writing` 同 `input_method` 都喺 chunk schedule。
 
@@ -82,7 +82,7 @@ node test/handwriting-shadowing.test.js
 node test/form-familiarity.test.js
 ```
 
-正式站用來鎖 live 題庫嘅 `test/sentence-runners.test.js` 同 `test/softgo-live.test.js` 冇抄過嚟。呢度唔可以有 live 題目。測試題庫係 10 題 Q32 `form_familiarity`（`form-familiarity-goku-v1` 至 `form-familiarity-miotoshiteshimau-v1`）。10 題 `handwriting_shadowing` JSON 仲喺 repo，但唔喺 manifest。
+正式站用來鎖 live 題庫嘅 `test/sentence-runners.test.js` 同 `test/softgo-live.test.js` 冇抄過嚟。呢度唔可以有 live 題目。測試 manifest 冇登記任何題。10 題 Q32 `form_familiarity`（`form-familiarity-goku-v1` 至 `form-familiarity-miotoshiteshimau-v1`）同 10 題 `handwriting_shadowing` JSON 仲喺 repo，但唔喺 manifest。
 
 ## 檔案
 
@@ -95,7 +95,7 @@ css/app.css
 js/                 schedule、progress、timing、quiz runner、sync（未連接）
 data/schedule.json  SRS 時間表（chunk 有 handwriting_shadowing 同 form_familiarity @ T01，以及 writing_shadowing，同 writing_to_sounding、sounding_to_writing、input_method @ T01）
 data/groups.json    goku-semai-roji
-data/manifest.json  10 題 form_familiarity（form-familiarity-goku-v1 至 form-familiarity-miotoshiteshimau-v1）
-data/quizzes/       handwriting-roji-1-v1.json … 10（未登記），form-familiarity-goku-v1.json 至 form-familiarity-miotoshiteshimau-v1.json
+data/manifest.json  冇登記任何題（冇登記 form_familiarity，亦冇登記 handwriting_shadowing）
+data/quizzes/       handwriting-roji-1-v1.json … 10（未登記），form-familiarity-goku-v1.json 至 form-familiarity-miotoshiteshimau-v1.json（未登記）
 supabase/schema.sql 參考。唔好跑喺正式 project
 ```

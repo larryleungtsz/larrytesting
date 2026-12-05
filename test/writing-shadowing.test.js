@@ -2,7 +2,7 @@
  * Q13 writing_shadowing runner. These cases use an in-memory quiz.
  * self_check false (system-check) uses 確認, shows 請輸入。, trims, compares
  * to target, and fails with 寫法不對. A missing instruction falls back to 請輸入.
- * self_check true still uses the ✓/✗ bar. The live catalog is Q32 form_familiarity.
+ * self_check true still uses the ✓/✗ bar. The live catalog registers no form_familiarity quizzes.
  *   node test/writing-shadowing.test.js
  */
 'use strict';
