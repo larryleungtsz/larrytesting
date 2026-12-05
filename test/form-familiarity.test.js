@@ -4,6 +4,8 @@
  * Page 1 shows the Name and 記住咗. Page 2 highlights one passage.
  * The selected string must equal 極く. Offsets are not the answer.
  * Page 2 grades only when the submit button is pressed.
+ * 提交 uses the last in-passage highlight if the phone has already
+ * dismissed the native selection.
  *   node test/form-familiarity.test.js
  */
 'use strict';
@@ -280,7 +282,10 @@ test('highlight grading is exact string equality and ignores offsets', function 
   assert.ok(mount.indexOf('FORM_SUBMIT_LABEL') !== -1);
   assert.ok(mount.indexOf('highlightChecksOnSubmit') !== -1);
   assert.ok(mount.indexOf('form-highlight-submit') !== -1);
-  assert.ok(mount.indexOf('selectionchange') === -1);
+  assert.ok(mount.indexOf('selectionchange') !== -1);
+  assert.ok(mount.indexOf('pointerdown') !== -1);
+  assert.ok(mount.indexOf('touchstart') !== -1);
+  assert.ok(mount.indexOf('mousedown') !== -1);
   assert.ok(mount.indexOf('pointerup') === -1);
   assert.ok(mount.indexOf('mouseup') === -1);
   assert.ok(mount.indexOf('touchend') === -1);
@@ -610,10 +615,14 @@ test('releasing a selection does not grade; submit with nothing or a wrong span 
   fire(document, 'pointerup');
   fire(document, 'mouseup');
   fire(document, 'touchend');
-  fire(document, 'selectionchange');
   flushTimers();
   flushTimers();
   assert.strictEqual(feedbackOf(session.rootEl).textContent, WRONG_LABEL);
+  assert.strictEqual(session.passed(), 0);
+  fire(document, 'selectionchange');
+  flushTimers();
+  flushTimers();
+  assert.strictEqual(feedbackOf(session.rootEl).textContent, '');
   assert.strictEqual(session.passed(), 0);
   assert.strictEqual(passageOf(session.rootEl), passage);
   clickSubmit(session.rootEl);
@@ -663,9 +672,13 @@ function releaseDoesNotClear(session) {
   const before = feedbackOf(session.rootEl).textContent;
   fire(document, 'pointerdown');
   fire(document, 'pointerup');
-  fire(document, 'selectionchange');
+  flushTimers();
   flushTimers();
   assert.strictEqual(feedbackOf(session.rootEl).textContent, before);
+  assert.strictEqual(session.passed(), 0);
+  fire(document, 'selectionchange');
+  flushTimers();
+  assert.strictEqual(feedbackOf(session.rootEl).textContent, '');
   assert.strictEqual(session.passed(), 0);
 }
 
@@ -698,10 +711,14 @@ test('an exact highlight passes only when submit is pressed, and the next attemp
   fire(document, 'pointerup');
   fire(document, 'mouseup');
   fire(document, 'touchend');
-  fire(document, 'selectionchange');
   flushTimers();
   flushTimers();
   assert.strictEqual(feedbackOf(session.rootEl).textContent, WRONG_LABEL);
+  assert.strictEqual(session.passed(), 0);
+  fire(document, 'selectionchange');
+  flushTimers();
+  flushTimers();
+  assert.strictEqual(feedbackOf(session.rootEl).textContent, '');
   assert.strictEqual(session.passed(), 0);
   assert.strictEqual(passageOf(session.rootEl), passage);
   const submit = submitButton(session.rootEl);
@@ -735,6 +752,125 @@ test('an exact highlight passes only when submit is pressed, and the next attemp
   clickSubmit(again.rootEl);
   flushTimers();
   assert.strictEqual(again.passed(), 1);
+});
+
+function passagePlain(passage) {
+  return findAll(passage, function (node) {
+    return node.tagName === '#text';
+  }).map(function (node) { return node._text; }).join('');
+}
+
+function markText(passage) {
+  const mark = find(passage, function (node) { return node.className === 'form-highlight-mark'; });
+  if (!mark) return '';
+  return findAll(mark, function (node) { return node.tagName === '#text'; }).map(function (node) {
+    return node._text;
+  }).join('');
+}
+
+test('submit grades the saved in-passage highlight after the phone clears the selection', function () {
+  const session = startQuiz([0]);
+  remember(session);
+  const passage = passageOf(session.rootEl);
+  const plain = passagePlain(passage);
+  const brs = findAll(passage, function (node) { return node.tagName === 'BR'; }).length;
+  assert.strictEqual(plain, loadQuiz().slides[1].passages[0].text.split('<br />').join(''));
+  assert.strictEqual(brs, 2);
+
+  clickSubmit(session.rootEl);
+  assert.strictEqual(feedbackOf(session.rootEl).textContent, WRONG_LABEL);
+  assert.strictEqual(feedbackOf(session.rootEl).className, 'quiz-feedback bad');
+  assert.strictEqual(passageOf(session.rootEl), passage);
+  assert.strictEqual(session.passed(), 0);
+  assert.strictEqual(submitButton(session.rootEl).disabled, false);
+
+  let host = textNodeContaining(passage, NAME);
+  setSelection('極', host);
+  fire(document, 'pointerup');
+  fire(document, 'selectionchange');
+  flushTimers();
+  flushTimers();
+  assert.strictEqual(session.passed(), 0);
+  assert.strictEqual(feedbackOf(session.rootEl).textContent, '');
+  clickSubmit(session.rootEl);
+  assert.strictEqual(feedbackOf(session.rootEl).textContent, WRONG_LABEL);
+  assert.strictEqual(passageOf(session.rootEl), passage);
+  assert.strictEqual(passage.getAttribute('data-segment'), '1');
+  assert.strictEqual(submitButton(session.rootEl).disabled, false);
+  assert.strictEqual(session.passed(), 0);
+
+  host = textNodeContaining(passage, NAME);
+  fire(document, 'pointerdown', { target: host });
+  fire(document, 'mousedown', { target: host });
+  fire(document, 'touchstart', { target: host });
+  assert.strictEqual(feedbackOf(session.rootEl).textContent, '');
+  assert.strictEqual(session.passed(), 0);
+  assert.strictEqual(markText(passage), '');
+
+  host = textNodeContaining(passage, NAME);
+  setSelection(NAME, host);
+  fire(document, 'selectionchange');
+  flushTimers();
+  assert.strictEqual(session.passed(), 0);
+  assert.strictEqual(markText(passage), '');
+  setSelection('', host);
+  fire(document, 'selectionchange');
+  fire(document, 'pointerup');
+  fire(document, 'mouseup');
+  fire(document, 'touchend');
+  flushTimers();
+  flushTimers();
+  assert.strictEqual(session.passed(), 0);
+  assert.strictEqual(feedbackOf(session.rootEl).textContent, '');
+  assert.strictEqual(markText(passage), NAME);
+  assert.strictEqual(passagePlain(passage), plain);
+  assert.strictEqual(findAll(passage, function (node) { return node.tagName === 'BR'; }).length, brs);
+  assert.ok(passagePlain(passage).indexOf('<br') === -1);
+  clickSubmit(session.rootEl);
+  flushTimers();
+  assert.strictEqual(feedbackOf(session.rootEl).textContent, '正確！');
+  assert.strictEqual(session.passed(), 1);
+
+  const stay = startQuiz([0]);
+  remember(stay);
+  const stayPassage = passageOf(stay.rootEl);
+  const stayHost = textNodeContaining(stayPassage, NAME);
+  setSelection(NAME, stayHost);
+  fire(document, 'selectionchange');
+  flushTimers();
+  flushTimers();
+  assert.strictEqual(stay.passed(), 0);
+  assert.strictEqual(feedbackOf(stay.rootEl).textContent, '');
+  clickSubmit(stay.rootEl);
+  flushTimers();
+  assert.strictEqual(feedbackOf(stay.rootEl).textContent, '正確！');
+  assert.strictEqual(stay.passed(), 1);
+
+  const early = startQuiz([0]);
+  remember(early);
+  const earlyPassage = passageOf(early.rootEl);
+  const earlyHost = textNodeContaining(earlyPassage, NAME);
+  const earlyPlain = passagePlain(earlyPassage);
+  setSelection(NAME, earlyHost);
+  const button = submitButton(early.rootEl);
+  fire(document, 'pointerdown', { target: button });
+  fire(document, 'touchstart', { target: button });
+  fire(document, 'mousedown', { target: button });
+  assert.strictEqual(early.passed(), 0);
+  assert.strictEqual(markText(earlyPassage), '');
+  setSelection('', earlyHost);
+  fire(document, 'selectionchange');
+  fire(document, 'pointerup');
+  flushTimers();
+  flushTimers();
+  assert.strictEqual(early.passed(), 0);
+  assert.strictEqual(markText(earlyPassage), NAME);
+  assert.strictEqual(passagePlain(earlyPassage), earlyPlain);
+  clickSubmit(early.rootEl);
+  flushTimers();
+  assert.strictEqual(feedbackOf(early.rootEl).textContent, '正確！');
+  assert.strictEqual(early.passed(), 1);
+  assert.strictEqual(passagePlain(earlyPassage), earlyPlain);
 });
 
 test('a leftover selection_end field does not grade, and submit follows the check fields', function () {
@@ -1054,8 +1190,8 @@ test('locked Q32 help copy is in the runner and the demo video is gone', functio
   const html = read('group.html');
   const scripts = html.match(/<script src="[^"]+"><\/script>/g);
   assert.ok(scripts && scripts.length);
-  assert.ok(scripts.some(function (tag) { return tag.indexOf('js/quiz-runner.js?v=20261205q32submit') !== -1; }));
-  assert.ok(html.indexOf('css/app.css?v=20261205q32submit') !== -1);
+  assert.ok(scripts.some(function (tag) { return tag.indexOf('js/quiz-runner.js?v=20261205q32submit2') !== -1; }));
+  assert.ok(html.indexOf('css/app.css?v=20261205q32submit2') !== -1);
   assert.ok(html.indexOf('q32help') === -1);
   scripts.forEach(function (tag) {
     assert.strictEqual(tag.indexOf('q32-form-familiarity-demo'), -1, tag);
@@ -1070,6 +1206,7 @@ test('locked Q32 help copy is in the runner and the demo video is gone', functio
   assert.ok(css.indexOf('.form-demo-line:last-child') !== -1);
   assert.ok(css.indexOf('.form-demo-line + .form-demo-line') === -1);
   assert.ok(css.indexOf('.form-highlight-submit') !== -1);
+  assert.ok(css.indexOf('.form-highlight-mark') !== -1);
   const readme = read('README.md');
   assert.ok(readme.indexOf('website-manager-q32-help-seen-v2-test') !== -1);
   assert.ok(readme.indexOf('website-manager-q32-help-seen-v1-test') !== -1);
@@ -1079,6 +1216,7 @@ test('locked Q32 help copy is in the runner and the demo video is gone', functio
   assert.ok(readme.indexOf(HELP_LINE2) !== -1);
   assert.ok(readme.indexOf(HELP_LINE3) !== -1);
   assert.ok(readme.indexOf(SUBMIT_LABEL) !== -1);
+  assert.ok(readme.indexOf('原生選取') !== -1);
   assert.ok(readme.indexOf('放手先檢查') === -1);
   assert.ok(readme.indexOf('冇「' + SUBMIT_LABEL + '」按鈕') === -1);
   assert.ok(readme.indexOf('website-manager-q32-demo-seen-v1-test') === -1);

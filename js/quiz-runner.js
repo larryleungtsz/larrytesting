@@ -1458,11 +1458,294 @@
     return true;
   }
 
+  function highlightChildList(node) {
+    if (!node) return [];
+    var live = node.childNodes != null ? node.childNodes : (node.children || []);
+    var out = [];
+    for (var i = 0; i < live.length; i++) out.push(live[i]);
+    return out;
+  }
+
+  function isHighlightText(node) {
+    if (!node) return false;
+    if (node.nodeType === 3) return true;
+    return node.tagName === '#text';
+  }
+
+  function highlightNodeText(node) {
+    if (!node) return '';
+    if (typeof node.nodeValue === 'string') return node.nodeValue;
+    if (node.tagName === '#text') return node.textContent || '';
+    return '';
+  }
+
+  function setHighlightNodeText(node, text) {
+    if (!node) return;
+    try { node.nodeValue = text; } catch (e) {}
+    if (node.nodeType === 3 || node.tagName === '#text') node.textContent = text;
+  }
+
+  function insertHighlightNode(parent, node, ref) {
+    if (!parent || !node) return;
+    if (typeof parent.insertBefore === 'function') {
+      parent.insertBefore(node, ref || null);
+      return;
+    }
+    if (node.parentNode && node.parentNode.children) {
+      var old = node.parentNode.children;
+      var oldAt = old.indexOf(node);
+      if (oldAt !== -1) old.splice(oldAt, 1);
+    }
+    node.parentNode = parent;
+    var list = parent.children;
+    if (!list) return;
+    if (!ref) {
+      list.push(node);
+      return;
+    }
+    var at = list.indexOf(ref);
+    if (at < 0) list.push(node);
+    else list.splice(at, 0, node);
+  }
+
+  function removeHighlightNode(node) {
+    if (!node) return;
+    if (typeof node.remove === 'function') {
+      node.remove();
+      return;
+    }
+    if (node.parentNode && typeof node.parentNode.removeChild === 'function') {
+      node.parentNode.removeChild(node);
+    }
+  }
+
+  function collectHighlightTextNodes(root) {
+    var out = [];
+    function walk(node) {
+      var kids = highlightChildList(node);
+      for (var i = 0; i < kids.length; i++) {
+        if (isHighlightText(kids[i])) out.push(kids[i]);
+        else walk(kids[i]);
+      }
+    }
+    walk(root);
+    return out;
+  }
+
+  function isHighlightMark(node) {
+    if (!node || isHighlightText(node)) return false;
+    var cls = node.className != null ? String(node.className) : '';
+    return cls.indexOf('form-highlight-mark') !== -1;
+  }
+
+  function mergeHighlightText(node) {
+    if (!node || isHighlightText(node)) return;
+    var kids = highlightChildList(node);
+    for (var i = 0; i < kids.length; i++) {
+      if (!isHighlightText(kids[i])) mergeHighlightText(kids[i]);
+    }
+    kids = highlightChildList(node);
+    var at = 0;
+    while (at < kids.length - 1) {
+      if (isHighlightText(kids[at]) && isHighlightText(kids[at + 1])) {
+        setHighlightNodeText(kids[at], highlightNodeText(kids[at]) + highlightNodeText(kids[at + 1]));
+        removeHighlightNode(kids[at + 1]);
+        kids = highlightChildList(node);
+        continue;
+      }
+      at++;
+    }
+  }
+
+  function clearPassageHighlight(passage) {
+    if (!passage) return;
+    var marks = [];
+    function walk(node) {
+      var kids = highlightChildList(node);
+      for (var i = 0; i < kids.length; i++) {
+        if (isHighlightMark(kids[i])) marks.push(kids[i]);
+        else if (!isHighlightText(kids[i])) walk(kids[i]);
+      }
+    }
+    walk(passage);
+    for (var m = 0; m < marks.length; m++) {
+      var mark = marks[m];
+      var parent = mark.parentNode;
+      var text = '';
+      var parts = collectHighlightTextNodes(mark);
+      for (var p = 0; p < parts.length; p++) text += highlightNodeText(parts[p]);
+      if (parent) insertHighlightNode(parent, document.createTextNode(text), mark);
+      removeHighlightNode(mark);
+    }
+    mergeHighlightText(passage);
+  }
+
+  function wrapHighlightSlice(textNode, start, end) {
+    var full = highlightNodeText(textNode);
+    var before = full.slice(0, start);
+    var mid = full.slice(start, end);
+    var after = full.slice(end);
+    var parent = textNode.parentNode;
+    if (!parent || !mid) return;
+    if (before) insertHighlightNode(parent, document.createTextNode(before), textNode);
+    var mark = document.createElement('span');
+    mark.className = 'form-highlight-mark';
+    mark.appendChild(document.createTextNode(mid));
+    insertHighlightNode(parent, mark, textNode);
+    if (after) insertHighlightNode(parent, document.createTextNode(after), textNode);
+    removeHighlightNode(textNode);
+  }
+
+  /** Offsets are used only when they reproduce the selected string. */
+  function highlightPiecesFromRange(passage, range, text) {
+    if (!range || !passage || !text) return null;
+    var startNode = range.startContainer;
+    var endNode = range.endContainer;
+    if (!isHighlightText(startNode) || !isHighlightText(endNode)) return null;
+    if (!nodeInside(passage, startNode) || !nodeInside(passage, endNode)) return null;
+    var nodes = collectHighlightTextNodes(passage);
+    var startIdx = nodes.indexOf(startNode);
+    var endIdx = nodes.indexOf(endNode);
+    if (startIdx < 0 || endIdx < startIdx) return null;
+    var pieces = [];
+    for (var i = startIdx; i <= endIdx; i++) {
+      var nodeText = highlightNodeText(nodes[i]);
+      var lo = i === startIdx ? range.startOffset : 0;
+      var hi = i === endIdx ? range.endOffset : nodeText.length;
+      if (typeof lo !== 'number' || typeof hi !== 'number') return null;
+      if (lo < 0 || hi > nodeText.length || lo > hi) return null;
+      if (lo < hi) pieces.push({ node: nodes[i], start: lo, end: hi });
+    }
+    var built = '';
+    for (var j = 0; j < pieces.length; j++) {
+      built += highlightNodeText(pieces[j].node).slice(pieces[j].start, pieces[j].end);
+    }
+    if (built !== text) return null;
+    return pieces;
+  }
+
+  function highlightPiecesFromString(passage, text) {
+    var nodes = collectHighlightTextNodes(passage);
+    var full = '';
+    var map = [];
+    for (var i = 0; i < nodes.length; i++) {
+      var part = highlightNodeText(nodes[i]);
+      map.push({ node: nodes[i], from: full.length, text: part });
+      full += part;
+    }
+    var at = full.indexOf(text);
+    if (at < 0) return null;
+    var end = at + text.length;
+    var pieces = [];
+    for (var j = 0; j < map.length; j++) {
+      var item = map[j];
+      var lo = item.from > at ? item.from : at;
+      var hi = item.from + item.text.length < end ? item.from + item.text.length : end;
+      if (lo < hi) pieces.push({ node: item.node, start: lo - item.from, end: hi - item.from });
+    }
+    return pieces.length ? pieces : null;
+  }
+
+  /** Character index of this selection. Offsets count only if they match the string. */
+  function locateHighlightIndex(passage, text, range) {
+    var pieces = highlightPiecesFromRange(passage, range, text);
+    if (pieces && pieces.length) {
+      var nodes = collectHighlightTextNodes(passage);
+      var full = 0;
+      for (var i = 0; i < nodes.length; i++) {
+        if (nodes[i] === pieces[0].node) return full + pieces[0].start;
+        full += highlightNodeText(nodes[i]).length;
+      }
+    }
+    var plain = '';
+    var plainNodes = collectHighlightTextNodes(passage);
+    for (var j = 0; j < plainNodes.length; j++) plain += highlightNodeText(plainNodes[j]);
+    return plain.indexOf(text);
+  }
+
+  function highlightPiecesAt(passage, text, index) {
+    if (!passage || !text || typeof index !== 'number' || index < 0) return null;
+    var nodes = collectHighlightTextNodes(passage);
+    var full = '';
+    var map = [];
+    for (var i = 0; i < nodes.length; i++) {
+      var part = highlightNodeText(nodes[i]);
+      map.push({ node: nodes[i], from: full.length, text: part });
+      full += part;
+    }
+    if (full.slice(index, index + text.length) !== text) return null;
+    var end = index + text.length;
+    var pieces = [];
+    for (var j = 0; j < map.length; j++) {
+      var item = map[j];
+      var lo = item.from > index ? item.from : index;
+      var hi = item.from + item.text.length < end ? item.from + item.text.length : end;
+      if (lo < hi) pieces.push({ node: item.node, start: lo - item.from, end: hi - item.from });
+    }
+    return pieces.length ? pieces : null;
+  }
+
   /**
-   * Q32 highlight page. Grade only when the submit button is pressed.
-   * A miss or an empty selection stays on this passage and the button
-   * stays enabled. After a pass, further submits are ignored.
-   * An open help overlay blocks submit, including a click aimed at it.
+   * Draw the snapshotted span without changing passage characters or breaks.
+   * index is into the passage text, ignoring line-break elements.
+   */
+  function paintPassageHighlight(passage, text, index) {
+    clearPassageHighlight(passage);
+    if (!passage || typeof text !== 'string' || text === '') return;
+    var pieces = highlightPiecesAt(passage, text, index) || highlightPiecesFromString(passage, text);
+    if (!pieces) return;
+    for (var i = pieces.length - 1; i >= 0; i--) {
+      wrapHighlightSlice(pieces[i].node, pieces[i].start, pieces[i].end);
+    }
+  }
+
+  function readPassageSelection(passageEl) {
+    var text = highlightSelectionText(passageEl);
+    if (typeof text !== 'string' || text === '') return null;
+    var range = null;
+    try {
+      var sel = null;
+      if (typeof document !== 'undefined' && document.getSelection) sel = document.getSelection();
+      else if (global.getSelection) sel = global.getSelection();
+      if (sel && sel.rangeCount && sel.getRangeAt) range = sel.getRangeAt(0);
+    } catch (e) {
+      range = null;
+    }
+    return { text: text, range: range };
+  }
+
+  function findQuizFeedback(root) {
+    var found = null;
+    function walk(node) {
+      if (!node || found) return;
+      var cls = node.className != null ? String(node.className) : '';
+      if (cls.indexOf('quiz-feedback') !== -1) {
+        found = node;
+        return;
+      }
+      var kids = highlightChildList(node);
+      for (var i = 0; i < kids.length; i++) walk(kids[i]);
+    }
+    walk(root);
+    return found;
+  }
+
+  function clearBadFeedback(root) {
+    var feedback = findQuizFeedback(root);
+    if (!feedback) return;
+    var cls = feedback.className != null ? String(feedback.className) : '';
+    if (cls.indexOf('bad') === -1) return;
+    feedback.className = 'quiz-feedback';
+    feedback.textContent = '';
+  }
+
+  /**
+   * Q32 highlight page. Grade only when 提交 is pressed.
+   * The graded string is the last non-empty selection inside the passage,
+   * kept even if the phone dismisses the native selection before the click.
+   * A collapsed selection does not wipe that snapshot. A new selection
+   * inside the passage replaces it. A miss stays on this passage and the
+   * button stays enabled. An open help overlay does not grade.
    */
   function mountHighlightSlide(parent, quiz, slide, onCorrect, onWrong, root, hooks) {
     var instruction = slide && slide.instruction != null ? String(slide.instruction) : '';
@@ -1489,6 +1772,12 @@
     var disposed = false;
     var passed = false;
     var submitBtn = null;
+    var snapshot = '';
+    var haveSnapshot = false;
+    var snapshotIndex = -1;
+    var gestureBase = null;
+    var painting = false;
+    var doc = document;
 
     function eventHitsHelp(evt) {
       if (formDemoIsOpen()) return true;
@@ -1501,9 +1790,30 @@
       return false;
     }
 
+    function showSnapshot() {
+      if (painting) return;
+      painting = true;
+      try {
+        if (haveSnapshot && snapshot) paintPassageHighlight(passage, snapshot, snapshotIndex);
+        else clearPassageHighlight(passage);
+      } catch (e) {
+        // A mark is only a reminder. Grading still uses the snapshot string.
+      }
+      painting = false;
+    }
+
+    function rememberLive() {
+      var read = readPassageSelection(passage);
+      if (!read || !read.text) return false;
+      snapshot = read.text;
+      haveSnapshot = true;
+      snapshotIndex = locateHighlightIndex(passage, read.text, read.range || null);
+      return true;
+    }
+
     function gradeNow() {
       if (disposed || passed || formDemoIsOpen()) return;
-      var selected = highlightSelectionText(passage);
+      var selected = haveSnapshot ? snapshot : '';
       if (typeof selected !== 'string' || selected === '') {
         if (onWrong) onWrong(wrongMsg);
         return;
@@ -1523,6 +1833,50 @@
       gradeNow();
     }
 
+    // A collapsed selectionchange after 提交 must not drop the snapshot.
+    // Only a new non-empty range inside the passage replaces it.
+    function onSelectionChange() {
+      if (disposed || passed || formDemoIsOpen() || painting) return;
+      var read = readPassageSelection(passage);
+      var text = read && read.text ? read.text : '';
+      if (!text) {
+        if (haveSnapshot) showSnapshot();
+        return;
+      }
+      if (gestureBase != null && text === gestureBase) return;
+      var changed = !haveSnapshot || snapshot !== text;
+      gestureBase = null;
+      snapshot = text;
+      haveSnapshot = true;
+      snapshotIndex = locateHighlightIndex(passage, text, read.range || null);
+      if (changed) clearBadFeedback(root);
+    }
+
+    function beginPassageSelection() {
+      var read = readPassageSelection(passage);
+      gestureBase = read && read.text ? read.text : '';
+      snapshot = '';
+      haveSnapshot = false;
+      snapshotIndex = -1;
+      clearPassageHighlight(passage);
+      clearBadFeedback(root);
+    }
+
+    function onPointerDown(evt) {
+      if (disposed || passed || formDemoIsOpen() || eventHitsHelp(evt)) return;
+      var target = evt && evt.target;
+      if (nodeInside(passage, target)) {
+        beginPassageSelection();
+        return;
+      }
+      if (submitBtn && (target === submitBtn || nodeInside(submitBtn, target))) {
+        // Save the string only. Drawing here changes the passage during the
+        // tap and can swallow the click that follows on iPhone.
+        gestureBase = null;
+        rememberLive();
+      }
+    }
+
     if (highlightChecksOnSubmit(slide)) {
       var actions = el('div', 'form-highlight-actions');
       submitBtn = el('button', 'btn btn-primary form-highlight-submit', FORM_SUBMIT_LABEL);
@@ -1530,6 +1884,10 @@
       submitBtn.addEventListener('click', onSubmit);
       actions.appendChild(submitBtn);
       parent.appendChild(actions);
+      doc.addEventListener('selectionchange', onSelectionChange);
+      doc.addEventListener('pointerdown', onPointerDown, true);
+      doc.addEventListener('mousedown', onPointerDown, true);
+      doc.addEventListener('touchstart', onPointerDown, true);
     }
 
     if (quiz && quiz.objective === 'form_familiarity') maybeAutoOpenFormDemo(root, hooks);
@@ -1537,6 +1895,10 @@
     return function dispose() {
       disposed = true;
       if (submitBtn) submitBtn.removeEventListener('click', onSubmit);
+      doc.removeEventListener('selectionchange', onSelectionChange);
+      doc.removeEventListener('pointerdown', onPointerDown, true);
+      doc.removeEventListener('mousedown', onPointerDown, true);
+      doc.removeEventListener('touchstart', onPointerDown, true);
     };
   }
 
