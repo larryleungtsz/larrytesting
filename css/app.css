@@ -174,7 +174,7 @@ header h1 { font-size: 1.35rem; margin: 0; }
   background: rgba(8, 12, 18, 0.72);
 }
 .form-demo-panel {
-  width: min(920px, 100%);
+  width: min(36rem, 100%);
   max-height: calc(100vh - 4.5rem);
   overflow: auto;
   background: var(--card);
@@ -190,13 +190,18 @@ header h1 { font-size: 1.35rem; margin: 0; }
   margin-bottom: 0.65rem;
 }
 .form-demo-toolbar .btn { margin: 0; }
-.form-demo-video {
+.form-demo-help {
+  margin: 0;
+  padding: 0.15rem 0.1rem 0.35rem;
+}
+.form-demo-line {
   display: block;
-  width: 100%;
-  max-height: calc(100vh - 8.5rem);
-  object-fit: contain;
-  background: #000;
-  border-radius: 8px;
+  margin: 0 0 0.85rem;
+  font-size: 1.2rem;
+  line-height: 1.7;
+}
+.form-demo-line + .form-demo-line {
+  margin-bottom: 0;
 }
 .highlight-passage {
   margin: 0.35rem 0 0.75rem;

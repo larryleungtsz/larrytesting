@@ -17,6 +17,22 @@ const Schedule = require(path.join(root, 'js/schedule.js'));
 
 const failed = [];
 const NAME = '極く';
+const HELP_LABEL_CPS = [0x8aaa, 0x660e];
+const HELP_LINE1_CPS = [0x55ba, 0x624b, 0x6a5f, 0x6309, 0x5be6, 0x518d, 0x63c0, 0x55f0, 0x500b, 0x8a5e, 0x5c31, 0x5f97, 0x3002];
+const HELP_LINE2_CPS = [0x96fb, 0x8166, 0x5c31, 0x6309, 0x4f4f, 0x6ed1, 0x9f20, 0x5de6, 0x9375, 0x518d, 0x62c9, 0x5c31, 0x53ef, 0x4ee5, 0x35ce, 0x5566, 0x3002];
+function fromCodePoints(cps) {
+  return cps.map(function (cp) { return String.fromCodePoint(cp); }).join('');
+}
+function codepoints(text) {
+  return Array.from(text).map(function (ch) { return ch.codePointAt(0); });
+}
+const HELP_LABEL = fromCodePoints(HELP_LABEL_CPS);
+const HELP_LINE1 = fromCodePoints(HELP_LINE1_CPS);
+const HELP_LINE2 = fromCodePoints(HELP_LINE2_CPS);
+const OLD_DEMO_LABEL = String.fromCodePoint(0x793a, 0x7bc4);
+const HELP_SKIP_LABEL = "跳過";
+const HELP_CLOSE_LABEL = "關閉";
+
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const PASSAGE_SHA256 = [
   'c2ea0d114494c3a4a9fb989e2656c8badf608507f5e4c376201fc91e6b2bf395',
@@ -167,9 +183,9 @@ function findAll(rootNode, pred) {
   return out;
 }
 
-function fire(target, type) {
+function fire(target, type, evt) {
   const list = ((target && target.listeners && target.listeners[type]) || []).slice();
-  list.forEach(function (fn) { fn({}); });
+  list.forEach(function (fn) { fn(evt || {}); });
 }
 
 function flushTimers() {
@@ -370,8 +386,8 @@ function startQuiz(randomValues, opts) {
   pending.splice(0, pending.length);
   setSelection('');
   ensureStorage();
-  if (opts.demo === 'fresh') global.localStorage.removeItem(QuizRunner.FORM_DEMO_SEEN_KEY);
-  else if (opts.demo !== 'keep') global.localStorage.setItem(QuizRunner.FORM_DEMO_SEEN_KEY, '1');
+  if (opts.demo === 'fresh') global.localStorage.removeItem(QuizRunner.FORM_HELP_SEEN_KEY);
+  else if (opts.demo !== 'keep') global.localStorage.setItem(QuizRunner.FORM_HELP_SEEN_KEY, '1');
   const rolls = randomValues.slice();
   Math.random = function () {
     return rolls.length ? rolls.shift() : 0;
@@ -397,7 +413,7 @@ function startQuiz(randomValues, opts) {
 
 function demoButton(rootNode) {
   return find(rootNode, function (node) {
-    return node.tagName === 'BUTTON' && node.textContent === '示範';
+    return node.tagName === 'BUTTON' && node.textContent === HELP_LABEL;
   });
 }
 
@@ -420,18 +436,16 @@ function remember(session) {
   fire(button, 'click');
 }
 
-test('page 1 shows the Name, the prompt, 記住咗, and 示範', function () {
+test('page 1 shows the Name, the prompt, 記住咗, and no help button', function () {
   const session = startQuiz([0]);
   const rootEl = session.rootEl;
   const instruction = find(rootEl, function (node) { return node.className === 'instruction'; });
   const name = find(rootEl, function (node) { return node.className === 'writing-target form-name'; });
-  const demo = demoButton(rootEl);
   assert.strictEqual(instruction.textContent, '請記住呢個詞嘅寫法。');
   assert.strictEqual(name.textContent, NAME);
-  assert.ok(demo);
-  assert.strictEqual(demo.parentNode.className, 'form-prompt-row');
-  assert.strictEqual(instruction.parentNode, demo.parentNode);
-  assert.deepStrictEqual([demo.textContent.charCodeAt(0), demo.textContent.charCodeAt(1)], [0x793a, 0x7bc4]);
+  assert.ok(!demoButton(rootEl));
+  assert.strictEqual(instruction.parentNode.className, 'quiz-body');
+  assert.ok(!find(rootEl, function (node) { return node.className === 'form-prompt-row'; }));
   assert.ok(buttons(rootEl).indexOf('記住咗') !== -1);
   assert.ok(buttons(rootEl).indexOf('？') === -1);
   assert.ok(!demoOverlay());
@@ -460,6 +474,7 @@ test('page 2 renders one passage, turns <br /> into line breaks, and keeps 軈 a
   assert.strictEqual(instruction.textContent, '請喺段文入面劃出剛才嗰個詞。');
   const demo = demoButton(session.rootEl);
   assert.ok(demo);
+  assert.deepStrictEqual(codepoints(demo.textContent), HELP_LABEL_CPS);
   assert.strictEqual(demo.parentNode.className, 'form-prompt-row');
   assert.strictEqual(instruction.parentNode, demo.parentNode);
   assert.ok(!demoOverlay());
@@ -602,108 +617,173 @@ test('an exact 極く highlight passes, and the next attempt can roll a differen
   assert.strictEqual(again.passed(), 1);
 });
 
-test('the first form_familiarity entry auto-opens one shared clip and does not advance', function () {
+test('slide 2 auto-opens text help once, and closing or skipping marks it seen', function () {
   const progressKey = 'website-manager-progress-v2-test';
+  const oldKey = 'website-manager-q32-demo-seen-v1-test';
   ensureStorage();
   global.localStorage.setItem(progressKey, '{"quizzes":{"keep":true}}');
+  global.localStorage.setItem(oldKey, 'legacy');
   const session = startQuiz([0], { demo: 'fresh' });
+  const slide1 = loadQuiz().slides[0];
+  const slide2 = loadQuiz().slides[1];
+  assert.ok(!demoOverlay());
+  assert.ok(!demoButton(session.rootEl));
+  assert.strictEqual(session.holds(), 0);
+  assert.strictEqual(session.passed(), 0);
+  assert.strictEqual(global.localStorage.getItem(QuizRunner.FORM_HELP_SEEN_KEY), null);
+  assert.strictEqual(global.localStorage.getItem(oldKey), 'legacy');
+  assert.strictEqual(
+    find(session.rootEl, function (node) { return node.className === 'instruction'; }).textContent,
+    slide1.instruction
+  );
+  assert.ok(buttons(session.rootEl).indexOf(slide1.button_label) !== -1);
+
+  remember(session);
   const overlay = demoOverlay();
   assert.ok(overlay);
   assert.strictEqual(overlay.getAttribute('role'), 'dialog');
   assert.strictEqual(overlay.getAttribute('aria-modal'), 'true');
-  assert.strictEqual(overlay.getAttribute('aria-label'), '示範');
+  assert.strictEqual(overlay.getAttribute('aria-label'), HELP_LABEL);
   assert.strictEqual(session.rootEl.inert, true);
   assert.strictEqual(session.rootEl.getAttribute('inert'), '');
-  const video = find(overlay, function (node) { return node.tagName === 'VIDEO'; });
-  assert.ok(video);
-  assert.strictEqual(QuizRunner.FORM_DEMO_SRC, 'media/q32-form-familiarity-demo.mp4');
-  assert.strictEqual(video.getAttribute('src'), 'media/q32-form-familiarity-demo.mp4?v=20261205highlight5s');
-  assert.strictEqual(video.src, 'media/q32-form-familiarity-demo.mp4?v=20261205highlight5s');
-  assert.strictEqual(video.controls, true);
-  assert.ok(fs.existsSync(path.join(root, QuizRunner.FORM_DEMO_SRC)));
-  assert.strictEqual(global.localStorage.getItem(QuizRunner.FORM_DEMO_SEEN_KEY), '1');
+  assert.ok(!find(overlay, function (node) { return node.tagName === 'VIDEO'; }));
+  assert.ok(!find(document.body, function (node) { return node.tagName === 'VIDEO'; }));
+  const lines = findAll(overlay, function (node) { return node.className === 'form-demo-line'; });
+  assert.strictEqual(lines.length, 2);
+  assert.strictEqual(lines[0].tagName, 'P');
+  assert.strictEqual(lines[1].tagName, 'P');
+  assert.strictEqual(lines[0].parentNode.className, 'form-demo-help');
+  assert.strictEqual(lines[0].parentNode, lines[1].parentNode);
+  assert.notStrictEqual(lines[0], lines[1]);
+  assert.strictEqual(lines[0].textContent, HELP_LINE1);
+  assert.strictEqual(lines[1].textContent, HELP_LINE2);
+  assert.deepStrictEqual(codepoints(lines[0].textContent), HELP_LINE1_CPS);
+  assert.deepStrictEqual(codepoints(lines[1].textContent), HELP_LINE2_CPS);
+  assert.strictEqual(lines[1].textContent.codePointAt(14), 0x35ce);
+  assert.ok(lines[0].textContent.indexOf(HELP_LINE2) === -1);
+  assert.ok(lines[1].textContent.indexOf(HELP_LINE1) === -1);
+  assert.ok(demoButton(session.rootEl));
+  assert.deepStrictEqual(codepoints(demoButton(session.rootEl).textContent), HELP_LABEL_CPS);
+  assert.strictEqual(global.localStorage.getItem(QuizRunner.FORM_HELP_SEEN_KEY), null);
+  assert.strictEqual(global.localStorage.getItem(oldKey), 'legacy');
   assert.strictEqual(global.localStorage.getItem(progressKey), '{"quizzes":{"keep":true}}');
   assert.strictEqual(session.holds(), 1);
   assert.strictEqual(session.releases(), 0);
   assert.strictEqual(session.passed(), 0);
   assert.strictEqual(
     find(session.rootEl, function (node) { return node.className === 'instruction'; }).textContent,
-    '請記住呢個詞嘅寫法。'
+    slide2.instruction
   );
-  fire(video, 'ended');
+  assert.ok(buttons(session.rootEl).indexOf(slide1.button_label) === -1);
+  const passage = passageOf(session.rootEl);
+  const host = textNodeContaining(passage, NAME);
+  setSelection(NAME, host);
+  fire(document, 'pointerdown');
+  fire(document, 'pointerup');
+  fire(document, 'selectionchange');
+  flushTimers();
   flushTimers();
   assert.strictEqual(session.passed(), 0);
-  assert.strictEqual(session.releases(), 0);
-  assert.ok(demoOverlay());
-  assert.strictEqual(
-    find(session.rootEl, function (node) { return node.className === 'instruction'; }).textContent,
-    '請記住呢個詞嘅寫法。'
-  );
-  press(find(overlay, function (node) {
-    return node.tagName === 'BUTTON' && node.textContent === '跳過';
-  }));
+  assert.strictEqual(feedbackOf(session.rootEl).textContent, '');
+  assert.strictEqual(passageOf(session.rootEl), passage);
+  setSelection('', host);
+
+  const skipBtn = find(overlay, function (node) {
+    return node.tagName === 'BUTTON' && node.className.indexOf('form-demo-skip') !== -1;
+  });
+  const closeBtn = find(overlay, function (node) {
+    return node.tagName === 'BUTTON' && node.className.indexOf('form-demo-close') !== -1;
+  });
+  assert.strictEqual(skipBtn.textContent, HELP_SKIP_LABEL);
+  assert.strictEqual(closeBtn.textContent, HELP_CLOSE_LABEL);
+  press(skipBtn);
   assert.ok(!demoOverlay());
   assert.strictEqual(session.rootEl.inert, false);
   assert.strictEqual(session.rootEl.getAttribute('inert'), null);
   assert.strictEqual(session.releases(), 1);
   assert.strictEqual(session.passed(), 0);
+  assert.strictEqual(global.localStorage.getItem(QuizRunner.FORM_HELP_SEEN_KEY), '1');
+  assert.strictEqual(global.localStorage.getItem(oldKey), 'legacy');
   assert.strictEqual(
     find(session.rootEl, function (node) { return node.className === 'instruction'; }).textContent,
-    '請記住呢個詞嘅寫法。'
+    slide2.instruction
   );
+  assert.ok(demoButton(session.rootEl));
 
   const again = startQuiz([0], { demo: 'keep' });
   assert.ok(!demoOverlay());
+  assert.ok(!demoButton(again.rootEl));
   assert.strictEqual(again.holds(), 0);
   assert.strictEqual(again.passed(), 0);
+  remember(again);
+  assert.ok(!demoOverlay());
+  assert.strictEqual(again.holds(), 0);
+  assert.ok(demoButton(again.rootEl));
   press(demoButton(again.rootEl));
   const replay = demoOverlay();
   assert.ok(replay);
   assert.strictEqual(again.holds(), 1);
-  const video2 = find(replay, function (node) { return node.tagName === 'VIDEO'; });
-  assert.strictEqual(video2.getAttribute('src'), 'media/q32-form-familiarity-demo.mp4?v=20261205highlight5s');
-  assert.strictEqual(video2.src, 'media/q32-form-familiarity-demo.mp4?v=20261205highlight5s');
+  const replayLines = findAll(replay, function (node) { return node.className === 'form-demo-line'; });
+  assert.deepStrictEqual(replayLines.map(function (node) { return node.textContent; }), [HELP_LINE1, HELP_LINE2]);
+  assert.ok(!find(replay, function (node) { return node.tagName === 'VIDEO'; }));
   press(demoButton(again.rootEl));
   assert.strictEqual(again.holds(), 1);
-  fire(video2, 'ended');
-  flushTimers();
   assert.strictEqual(again.passed(), 0);
   assert.strictEqual(
     find(again.rootEl, function (node) { return node.className === 'instruction'; }).textContent,
-    '請記住呢個詞嘅寫法。'
+    slide2.instruction
   );
   press(find(replay, function (node) {
-    return node.tagName === 'BUTTON' && node.textContent === '關閉';
+    return node.tagName === 'BUTTON' && node.className.indexOf('form-demo-close') !== -1;
   }));
   assert.ok(!demoOverlay());
   assert.strictEqual(again.releases(), 1);
   assert.strictEqual(again.passed(), 0);
-  remember(again);
+  assert.strictEqual(global.localStorage.getItem(QuizRunner.FORM_HELP_SEEN_KEY), '1');
+
+  press(demoButton(again.rootEl));
+  assert.strictEqual(again.holds(), 2);
+  fire(document, 'keydown', { key: 'Escape' });
+  assert.ok(!demoOverlay());
+  assert.strictEqual(again.releases(), 2);
+  assert.strictEqual(again.passed(), 0);
+  assert.strictEqual(global.localStorage.getItem(QuizRunner.FORM_HELP_SEEN_KEY), '1');
+
+  press(demoButton(again.rootEl));
+  const backdrop = demoOverlay();
+  assert.strictEqual(again.holds(), 3);
+  fire(backdrop, 'click', { target: backdrop });
+  assert.ok(!demoOverlay());
+  assert.strictEqual(again.releases(), 3);
+  assert.strictEqual(again.passed(), 0);
   assert.strictEqual(
     find(again.rootEl, function (node) { return node.className === 'instruction'; }).textContent,
-    '請喺段文入面劃出剛才嗰個詞。'
+    slide2.instruction
   );
-  assert.ok(demoButton(again.rootEl));
-  assert.strictEqual(again.passed(), 0);
 
   const Progress = require(path.join(root, 'js/progress.js'));
   assert.strictEqual(Progress.KEY, progressKey);
   Progress.resetAll();
   assert.strictEqual(global.localStorage.getItem(progressKey), null);
-  assert.strictEqual(global.localStorage.getItem(QuizRunner.FORM_DEMO_SEEN_KEY), '1');
+  assert.strictEqual(global.localStorage.getItem(QuizRunner.FORM_HELP_SEEN_KEY), '1');
+  assert.strictEqual(global.localStorage.getItem(oldKey), 'legacy');
   const afterClear = startQuiz([0], { demo: 'keep' });
+  assert.ok(!demoOverlay());
+  assert.ok(!demoButton(afterClear.rootEl));
+  remember(afterClear);
   assert.ok(!demoOverlay());
   assert.ok(demoButton(afterClear.rootEl));
   assert.strictEqual(afterClear.holds(), 0);
   assert.ok(read('js/group.js').indexOf('onPracticeHold') !== -1);
   assert.ok(read('js/group.js').indexOf('onPracticeRelease') !== -1);
-  assert.ok(read('data/quizzes/form-familiarity-goku-v1.json').indexOf('示範') === -1);
-  assert.ok(read('data/quizzes/form-familiarity-goku-v1.json').indexOf('q32-form-familiarity-demo') === -1);
+  const quizJson = read('data/quizzes/form-familiarity-goku-v1.json');
+  assert.ok(quizJson.indexOf(OLD_DEMO_LABEL) === -1);
+  assert.ok(quizJson.indexOf('q32-form-familiarity-demo') === -1);
   const manifest = JSON.parse(read('data/manifest.json'));
   assert.ok(!manifest.quizzes.some(function (quiz) { return quiz.objective === 'handwriting_shadowing'; }));
 });
 
-test('an open demonstration does not grade, and closing it leaves the same passage', function () {
+test('an open help panel does not grade, and closing it leaves the same passage', function () {
   const session = startQuiz([0]);
   remember(session);
   const passage = passageOf(session.rootEl);
@@ -747,6 +827,71 @@ test('keyboard selection grades only after the pointer is up', function () {
   flushTimers();
   flushTimers();
   assert.strictEqual(session.passed(), 1);
+});
+
+
+test('locked Q32 help copy is in the runner and the demo video is gone', function () {
+  assert.deepStrictEqual(QuizRunner.FORM_HELP_LINES, [HELP_LINE1, HELP_LINE2]);
+  assert.strictEqual(QuizRunner.FORM_HELP_LABEL, HELP_LABEL);
+  assert.strictEqual(QuizRunner.FORM_HELP_SEEN_KEY, 'website-manager-q32-help-seen-v1-test');
+  assert.strictEqual(QuizRunner.FORM_DEMO_SRC, undefined);
+  assert.strictEqual(QuizRunner.FORM_DEMO_SEEN_KEY, undefined);
+  const runnerBuf = fs.readFileSync(path.join(root, 'js/quiz-runner.js'));
+  function hasBytes(buf, text) {
+    return buf.indexOf(Buffer.from(text, 'utf8')) !== -1;
+  }
+  assert.ok(hasBytes(runnerBuf, HELP_LABEL));
+  assert.ok(hasBytes(runnerBuf, HELP_LINE1));
+  assert.ok(hasBytes(runnerBuf, HELP_LINE2));
+  assert.ok(!hasBytes(runnerBuf, HELP_LINE1 + HELP_LINE2));
+  assert.ok(!hasBytes(runnerBuf, 'q32-form-familiarity-demo'));
+  assert.ok(!hasBytes(runnerBuf, 'website-manager-q32-demo-seen-v1-test'));
+  assert.ok(!hasBytes(runnerBuf, "createElement('video')"));
+  assert.ok(!hasBytes(runnerBuf, OLD_DEMO_LABEL));
+  assert.ok(hasBytes(runnerBuf, 'website-manager-q32-help-seen-v1-test'));
+  ['FORM_DEMO_SRC', 'FORM_DEMO_SEEN_KEY', 'FORM_DEMO_PLAY_SRC', 'FORM_DEMO_LABEL', 'form-demo-video'].forEach(function (token) {
+    assert.ok(!hasBytes(runnerBuf, token), token);
+  });
+  assert.ok(!fs.existsSync(path.join(root, 'media/q32-form-familiarity-demo.mp4')));
+  const html = read('group.html');
+  const scripts = html.match(/<script src="[^"]+"><\/script>/g);
+  assert.ok(scripts && scripts.length);
+  assert.ok(scripts.some(function (tag) { return tag.indexOf('js/quiz-runner.js?v=20261205q32help') !== -1; }));
+  scripts.forEach(function (tag) {
+    assert.strictEqual(tag.indexOf('q32-form-familiarity-demo'), -1, tag);
+    assert.strictEqual(tag.indexOf('.mp4'), -1, tag);
+    assert.strictEqual(tag.indexOf(OLD_DEMO_LABEL), -1, tag);
+    assert.strictEqual(tag.indexOf('highlight5s'), -1, tag);
+  });
+  const css = read('css/app.css');
+  assert.ok(css.indexOf('.form-demo-line') !== -1);
+  assert.ok(css.indexOf('.form-demo-video') === -1);
+  const readme = read('README.md');
+  assert.ok(readme.indexOf('website-manager-q32-help-seen-v1-test') !== -1);
+  assert.ok(readme.indexOf(HELP_LABEL) !== -1);
+  assert.ok(readme.indexOf(HELP_LINE1) !== -1);
+  assert.ok(readme.indexOf(HELP_LINE2) !== -1);
+  assert.ok(readme.indexOf('website-manager-q32-demo-seen-v1-test') === -1);
+  assert.ok(readme.indexOf(OLD_DEMO_LABEL) === -1);
+  assert.ok(readme.indexOf('q32-form-familiarity-demo') === -1);
+  function walk(dir, out) {
+    fs.readdirSync(dir).forEach(function (name) {
+      if (name === '.git' || name === 'node_modules') return;
+      const full = path.join(dir, name);
+      if (fs.statSync(full).isDirectory()) walk(full, out);
+      else out.push(full);
+    });
+  }
+  const files = [];
+  walk(root, files);
+  files.forEach(function (full) {
+    assert.ok(!full.endsWith('.mp4'), full);
+    if (full === __filename) return;
+    if (!/\.(js|html|css|md|json)$/.test(full)) return;
+    const buf = fs.readFileSync(full);
+    assert.ok(buf.indexOf(Buffer.from('q32-form-familiarity-demo')) === -1, full);
+    assert.ok(buf.indexOf(Buffer.from('website-manager-q32-demo-seen-v1-test')) === -1, full);
+  });
 });
 
 global.setTimeout = origSetTimeout;
