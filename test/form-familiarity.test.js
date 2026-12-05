@@ -1,7 +1,9 @@
 /**
- * Q32 form_familiarity highlight runner for form-familiarity-goku-v1.
- * Page 1 shows the Name and 記住咗. Page 2 highlights one passage.
- * The selected string must equal 極く. Offsets are not the answer.
+ * Q32 form_familiarity highlight runner. The gold case is
+ * form-familiarity-goku-v1. The live catalog is that quiz plus the nine
+ * chunk 2–10 quizzes. Page 1 shows the Name and 記住咗. Page 2 highlights
+ * one passage. The selected string must equal the official Name. Offsets
+ * are not the answer.
  *   node test/form-familiarity.test.js
  */
 'use strict';
@@ -297,9 +299,10 @@ test('the shipped quiz keeps the gold Name, prompts, passages, and code points',
   assert.ok(p2.indexOf('懐中') !== -1);
   assert.ok(p2.indexOf('\u61f7') === -1);
   const formIds = manifest.quizzes.filter(function (q) { return q.objective === 'form_familiarity'; });
-  assert.strictEqual(formIds.length, 1);
+  assert.strictEqual(formIds.length, 10);
   assert.strictEqual(formIds[0].quiz_id, 'form-familiarity-goku-v1');
   assert.strictEqual(formIds[0].chunk_id, 1);
+  assert.deepStrictEqual(formIds.map(function (q) { return q.chunk_id; }), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
   assert.strictEqual(formIds[0].kind, 'chunk');
   assert.strictEqual(formIds[0].sentence, groups.groups[0].sentence);
   assert.deepStrictEqual(schedule.chunk_schedule.form_familiarity, ['T01']);
@@ -319,6 +322,157 @@ test('the shipped quiz keeps the gold Name, prompts, passages, and code points',
   assert.strictEqual(chunk1.length, 1);
   assert.strictEqual(chunk1[0].quiz_id, 'form-familiarity-goku-v1');
   assert.ok(read('js/group.js').indexOf("quiz.objective === 'form_familiarity'") !== -1);
+});
+
+const NINE = [
+  {
+    quiz_id: 'form-familiarity-semai-v1',
+    chunk_id: 2,
+    name: '狭い',
+    codes: [0x72ed, 0x3044],
+    passages: [
+      '3a6d354199fc86cf597907944c25ba731ffcb7abeeed5ae602bdaa0c65323979',
+      'd2d776ce0274e8eb0d6339e5925ab546b1cbe9ff45f3fd93409aea9c683d38bc',
+      '9093aeac33180d436cd2c30a46ae0214f03feda773c1de38bc9634654acaa916',
+    ],
+  },
+  {
+    quiz_id: 'form-familiarity-rojino-v1',
+    chunk_id: 3,
+    name: '路地の',
+    codes: [0x8def, 0x5730, 0x306e],
+    passages: [
+      'bee02415d85d80891aa789b7fbae5c2c18f62ff8bae61060feb4f0428b73cb77',
+      '5ba6d2f218c447261fffef5c5b0e71d2bc0d598bc68305103edb2333d0d3ca2b',
+      '28a46c2dfc9da1fb91924ea10c7d951575b33e652e5b3296f23af126173d128f',
+    ],
+  },
+  {
+    quiz_id: 'form-familiarity-okuni-v1',
+    chunk_id: 4,
+    name: '奥に',
+    codes: [0x5965, 0x306b],
+    passages: [
+      '5dfb36f760e977c7eda07ce5f8044b50bf059d71a065e47ec6910a1af1fb123d',
+      '1320a77af4dc882670fe6151cf737f05021d73de484dc907a37d4c645ea66b7c',
+      '69d04cad9823944c70b2f24982b7f46bc0643e6eb3a2f63a8776cd8a5e118c20',
+    ],
+  },
+  {
+    quiz_id: 'form-familiarity-hissorito-v1',
+    chunk_id: 5,
+    name: 'ひっそりと',
+    codes: [0x3072, 0x3063, 0x305d, 0x308a, 0x3068],
+    passages: [
+      'f74d296b844b156db89e4a37d2494e69cd13a54d1c1e27062b2f1d8d59235e76',
+      '7c02e14304364319d6a8d2b212147f4eefa8a56a6dce5784ad039b42e445e3dd',
+      'fd75a4655051a94a1330b5891a85bad56498aeb625a87d092d79711270361ba9',
+    ],
+  },
+  {
+    quiz_id: 'form-familiarity-aru-v1',
+    chunk_id: 6,
+    name: 'ある',
+    codes: [0x3042, 0x308b],
+    passages: [
+      'fe75978b43a36deb902edd45254a2c42389cde9696444c95cd2476c06bc6ba12',
+      '827152f88d016e8666f13906566799dc0403b8381417aac5c1c4761406a85cc9',
+      'e045eff8e0cd765cdabcca5f4e129b906443a2e3f7435f4af3071bf8c60a9600',
+    ],
+  },
+  {
+    quiz_id: 'form-familiarity-misede-v1',
+    chunk_id: 7,
+    name: '店で',
+    codes: [0x5e97, 0x3067],
+    passages: [
+      'adfe48ed379c2162f50f5b0b08feb8813861c868c5645ee63e93ac52ab8d9c07',
+      '668971fb3928678b9d0ca819b915f6641f41f020dfcfb999b100ad57842fdd4d',
+      'd58112c98b83a6e50e4b023f77221c6d0350baedb611aa8888fe26ec60c0c699',
+    ],
+  },
+  {
+    quiz_id: 'form-familiarity-sukoshidemo-v1',
+    chunk_id: 8,
+    name: '少しでも',
+    codes: [0x5c11, 0x3057, 0x3067, 0x3082],
+    passages: [
+      'f8630e8e8b0904c30ca6e94fe268ebc5e06401d7a181eea189ceff7abe2e7c91',
+      'c40a9f80d901dcbfaddfad990ea52b0ad72e9a1d949d5512da7d75d1174aae80',
+      'da3f633dc2062121d038b26617e8962a8209d7200164b0728c87dc9cf29104c0',
+    ],
+  },
+  {
+    quiz_id: 'form-familiarity-kiwonukuto-v1',
+    chunk_id: 9,
+    name: '気を抜くと',
+    codes: [0x6c17, 0x3092, 0x629c, 0x304f, 0x3068],
+    passages: [
+      '6cced2ab1692826175e75d8ada18ebcf73bf6c0d3e14ccfb6562800ca907d73d',
+      '7708f63b515f8309fb56a95fb8a935f7dd085edb0ed0f7fad36713bf92d0bf35',
+      '5c597537d35ad38141e17d6fa18f697c7289272113a3221774be3941122031b1',
+    ],
+  },
+  {
+    quiz_id: 'form-familiarity-miotoshiteshimau-v1',
+    chunk_id: 10,
+    name: '見落としてしまう',
+    codes: [0x898b, 0x843d, 0x3068, 0x3057, 0x3066, 0x3057, 0x307e, 0x3046],
+    passages: [
+      '0a35a1c6eaba6654e91a4c24c567a2d32dc48d0763f86fabcfb61341a4482376',
+      'bee21b78deb622919cbdcd5a0ef927731b3b5bc74cc2177a896a56f07b1e2979',
+      'f028306a6e772c45ef5c144ada55f1851005d82c8ef64e8162e8a0195165b3e7',
+    ],
+  },
+];
+
+test('the nine chunk quizzes keep the shipped shape, Names, and passage text', function () {
+  const highlight = '請喺段文入面劃出剛才嗰個詞。';
+  assert.strictEqual(highlight.charCodeAt(highlight.indexOf('嗰')), 0x55f0);
+  assert.strictEqual(highlight.indexOf('啲'), -1);
+  NINE.forEach(function (spec) {
+    const quiz = JSON.parse(read('data/quizzes/' + spec.quiz_id + '.json'));
+    assert.strictEqual(quiz.quiz_id, spec.quiz_id);
+    assert.strictEqual(quiz.objective, 'form_familiarity');
+    assert.strictEqual(quiz.level, 1);
+    assert.strictEqual(quiz.variant, 1);
+    assert.strictEqual(quiz.sentence, SENTENCE);
+    assert.strictEqual(quiz.chunk.id, spec.chunk_id);
+    assert.strictEqual(quiz.chunk.text, spec.name);
+    assert.deepStrictEqual(
+      Array.from(quiz.chunk.text).map(function (ch) { return ch.codePointAt(0); }),
+      spec.codes
+    );
+    assert.strictEqual(quiz.slides[0].type, 'show_form');
+    assert.strictEqual(quiz.slides[0].name, spec.name);
+    assert.strictEqual(quiz.slides[0].button_label, '記住咗');
+    assert.strictEqual(quiz.slides[1].instruction, highlight);
+    assert.ok(!Object.prototype.hasOwnProperty.call(quiz.slides[1], 'name'));
+    assert.strictEqual(quiz.slides[1].answer.expected_text, spec.name);
+    assert.strictEqual(quiz.slides[1].passages.length, 3);
+    quiz.slides[1].passages.forEach(function (passage, i) {
+      const hash = crypto.createHash('sha256').update(Buffer.from(passage.text, 'utf8')).digest('hex');
+      assert.strictEqual(hash, spec.passages[i], spec.quiz_id + ' passage ' + (i + 1));
+      assert.deepStrictEqual(Object.keys(passage), ['segment', 'text']);
+      assert.strictEqual(passage.text.split(spec.name).length, 2);
+    });
+  });
+  const aru = JSON.parse(read('data/quizzes/form-familiarity-aru-v1.json'));
+  const ellipsis = aru.slides[1].passages[2].text;
+  assert.strictEqual(ellipsis.charCodeAt(ellipsis.indexOf('…')), 0x2026);
+  const misede = JSON.parse(read('data/quizzes/form-familiarity-misede-v1.json'));
+  const bar = misede.slides[1].passages[0].text;
+  assert.strictEqual(bar.charCodeAt(bar.indexOf('―')), 0x2015);
+  const ki = JSON.parse(read('data/quizzes/form-familiarity-kiwonukuto-v1.json'));
+  const kilo = ki.slides[1].passages[2].text;
+  assert.strictEqual(kilo.charCodeAt(kilo.indexOf('㎏')), 0x338f);
+  assert.ok(ki.chunk.text.indexOf('ぬ') === -1);
+  const mio = JSON.parse(read('data/quizzes/form-familiarity-miotoshiteshimau-v1.json'));
+  const paren = mio.slides[1].passages[1].text;
+  assert.strictEqual(paren.charCodeAt(paren.indexOf('（')), 0xff08);
+  assert.strictEqual(paren.charCodeAt(paren.indexOf('）')), 0xff09);
+  assert.ok(mio.chunk.text.indexOf('と') !== -1);
+  assert.ok(mio.chunk.text !== '見落してしまう');
 });
 
 test('the report hides the Name and the passage sentence', function () {

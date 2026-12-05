@@ -1,6 +1,6 @@
 /**
  * writing_to_sounding runner. These cases use an in-memory quiz.
- * The live catalog is Q32 form_familiarity, not Q30.
+ * The live catalog is the ten Q32 form_familiarity quizzes, not Q30.
  * This objective stays on the schedule with no Q30 quiz files.
  * handwriting_shadowing stays on T01; its files are not registered.
  *   node test/writing-to-sounding.test.js

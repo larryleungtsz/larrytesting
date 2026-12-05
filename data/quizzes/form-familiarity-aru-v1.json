@@ -1,0 +1,60 @@
+{
+  "quiz_id": "form-familiarity-aru-v1",
+  "objective": "form_familiarity",
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 6,
+    "text": "ある"
+  },
+  "slides": [
+    {
+      "type": "show_form",
+      "show_name": true,
+      "name": "ある",
+      "instruction": "請記住呢個詞嘅寫法。",
+      "button_label": "記住咗",
+      "recording": false,
+      "self_check": false
+    },
+    {
+      "type": "highlight",
+      "show_name": false,
+      "instruction": "請喺段文入面劃出剛才嗰個詞。",
+      "recording": false,
+      "self_check": false,
+      "passage_selection": {
+        "mode": "random_one_per_attempt",
+        "retry_keeps_same_passage": true
+      },
+      "passages": [
+        {
+          "segment": 1,
+          "text": "ある日のこと、この大きなかえるは、人間の住んでいる家は、どんなような有り様だろうと思いました。「ひとつ、今日は見物にいってみましょう。」といって、のこのこと坂を下りて、町へやってきたのでした。かえるの足は、のろかったから、町へきた時分は、もう、かれこれ晩方になっていました。"
+        },
+        {
+          "segment": 2,
+          "text": "不思議なことには、しぜんと体が疲れてきて眠くなるからでありました。それで日に幾人となくこの町を通る旅人が、みなこの町にきかかると、急に体に疲れを覚えて眠くなりますので、町はずれの木かげの下や、もしくは町の中にある石の上に腰を下ろして、しばらく休もうといたしまするうちに、まるで深い深い穴の中にでも引き込まれるように眠くなって、つい知らず知らず眠ってしまいます。ようやく目がさめた時分には、もういつしか日が暮れかかっているので、驚いて起ち上がって道を急ぐのでありました。"
+        },
+        {
+          "segment": 3,
+          "text": "夜は早く妻に店番を譲って寝床へ這い込む。いつもの癖で、いろいろの幻影がちらつく。私の前には一筋の白い路がある、果てしなく続く一筋の白い路が、……"
+        }
+      ],
+      "interaction": "highlight",
+      "answer": {
+        "expected_text": "ある",
+        "match": "exact_string_equals_name",
+        "allow_partial_or_extra": false
+      },
+      "feedback_wrong": "範圍不對",
+      "feedback_wrong_only": true,
+      "check_timing": "on_selection_end",
+      "submit_button": false,
+      "check_while_selecting": false,
+      "selection_end": "pointer_release_or_end_of_selection",
+      "on_correct": "pass"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "quiz_id": "form-familiarity-kiwonukuto-v1",
+  "objective": "form_familiarity",
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 9,
+    "text": "気を抜くと"
+  },
+  "slides": [
+    {
+      "type": "show_form",
+      "show_name": true,
+      "name": "気を抜くと",
+      "instruction": "請記住呢個詞嘅寫法。",
+      "button_label": "記住咗",
+      "recording": false,
+      "self_check": false
+    },
+    {
+      "type": "highlight",
+      "show_name": false,
+      "instruction": "請喺段文入面劃出剛才嗰個詞。",
+      "recording": false,
+      "self_check": false,
+      "passage_selection": {
+        "mode": "random_one_per_attempt",
+        "retry_keeps_same_passage": true
+      },
+      "passages": [
+        {
+          "segment": 1,
+          "text": "気を抜くとミスした後に切り替えより先に『あ〜』みたいな感じになって守備への切り替えを忘れていることも、、、サッカーにミスはつきもの！ミスした後がめちゃくちゃ大事！！"
+        },
+        {
+          "segment": 2,
+          "text": "新型コロナウイルス感染症は、ここで終わっているわけではなくて、若干気を抜くとまたふえてきます。結構長い間私たちは対応しなければならないと思っていまして、今局長の御答弁があったとおり、三カ月間は期間を延ばしてあげるよと。"
+        },
+        {
+          "segment": 3,
+          "text": "そうして最後にたわんだ場所に溜まった魚を大きなタモ網ですくい上げ、船のタンクに移します。このタモ網、満杯に入れば300㎏ほどもあるので気を抜くと船の上で振り子のように動いてしまい危険です。"
+        }
+      ],
+      "interaction": "highlight",
+      "answer": {
+        "expected_text": "気を抜くと",
+        "match": "exact_string_equals_name",
+        "allow_partial_or_extra": false
+      },
+      "feedback_wrong": "範圍不對",
+      "feedback_wrong_only": true,
+      "check_timing": "on_selection_end",
+      "submit_button": false,
+      "check_while_selecting": false,
+      "selection_end": "pointer_release_or_end_of_selection",
+      "on_correct": "pass"
+    }
+  ]
+}
