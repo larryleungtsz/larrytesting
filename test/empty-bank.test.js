@@ -1,9 +1,11 @@
 /**
- * The larrytesting copy stays off the live bank. The quizzes are the
- * Q31 handwriting_shadowing roji set plus one Q32 form_familiarity item
- * (form-familiarity-goku-v1, chunk 極く). writing_shadowing, writing_to_sounding,
- * sounding_to_writing, and input_method stay on the chunk schedule, with no
- * shipped Q13, Q28, Q29, or Q30 quiz files.
+ * The larrytesting copy stays off the live bank. The registered quiz is
+ * one Q32 form_familiarity item (form-familiarity-goku-v1, chunk 極く).
+ * The ten Q31 handwriting_shadowing JSON files stay on disk and the runner
+ * stays, but they are not in the manifest, so a fresh practice queue does
+ * not serve them. writing_shadowing, writing_to_sounding, sounding_to_writing,
+ * input_method, and handwriting_shadowing stay on the chunk schedule, with
+ * no shipped Q13, Q28, Q29, or Q30 quiz files.
  *   node test/empty-bank.test.js
  */
 'use strict';
@@ -52,7 +54,7 @@ const QUIZ_SHA256 = {
   'handwriting-roji-10-v1.json': 'b046a9a5b4f604e94e1a1b97b00596b101c8283710c4d4fe9f65bb73891783fc',
 };
 
-test('quiz bank is the 10 Q31 handwriting quizzes plus one Q32 form_familiarity item', function () {
+test('live catalog is the Q32 form_familiarity quiz; Q31 files stay unregistered', function () {
   const groups = JSON.parse(read('data/groups.json'));
   const manifest = JSON.parse(read('data/manifest.json'));
   const sentence = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
@@ -68,46 +70,37 @@ test('quiz bank is the 10 Q31 handwriting quizzes plus one Q32 form_familiarity 
     assert.strictEqual(chunk.text, names[i]);
     assert.strictEqual(chunk.already_introduced, true);
   });
-  assert.strictEqual(manifest.quizzes.length, 11);
-  const handwriting = manifest.quizzes.filter(function (q) {
-    return q.objective === 'handwriting_shadowing';
+  assert.strictEqual(manifest.quizzes.length, 1);
+  assert.ok(!manifest.quizzes.some(function (q) {
+    return q.objective === 'handwriting_shadowing' ||
+      String(q.quiz_id).indexOf('handwriting-roji-') === 0;
+  }));
+  names.forEach(function (name, i) {
+    const fileName = 'handwriting-roji-' + (i + 1) + '-v1.json';
+    const rel = 'data/quizzes/' + fileName;
+    const raw = fs.readFileSync(path.join(root, rel));
+    const sha = crypto.createHash('sha256').update(raw).digest('hex');
+    assert.strictEqual(sha, QUIZ_SHA256[fileName], fileName);
+    const quiz = JSON.parse(raw.toString('utf8'));
+    assert.strictEqual(quiz.quiz_id, 'handwriting-roji-' + (i + 1) + '-v1');
+    assert.strictEqual(quiz.objective, 'handwriting_shadowing');
+    assert.strictEqual(quiz.chunk.id, i + 1);
+    assert.strictEqual(quiz.chunk.text, name);
+    assert.strictEqual(quiz.slides.length, 1);
+    assert.strictEqual(quiz.slides[0].type, 'handwriting');
+    assert.strictEqual(quiz.slides[0].instruction, '請抄寫。');
+    assert.strictEqual(quiz.slides[0].target, name);
+    assert.strictEqual(quiz.slides[0].handwriting_pad, true);
+    assert.strictEqual(quiz.slides[0].self_check, false);
+    assert.ok(!Object.prototype.hasOwnProperty.call(quiz, 'feedback'));
+    assert.ok(!manifest.quizzes.some(function (q) {
+      return q.quiz_id === quiz.quiz_id || q.file === rel;
+    }));
   });
   const form = manifest.quizzes.filter(function (q) {
     return q.objective === 'form_familiarity';
   });
-  assert.strictEqual(handwriting.length, 10);
   assert.strictEqual(form.length, 1);
-  handwriting.forEach(function (q, i) {
-    const fileName = 'handwriting-roji-' + (i + 1) + '-v1.json';
-    assert.strictEqual(q.quiz_id, 'handwriting-roji-' + (i + 1) + '-v1');
-    assert.strictEqual(q.objective, 'handwriting_shadowing');
-    assert.strictEqual(q.kind, 'chunk');
-    assert.strictEqual(q.level, 1);
-    assert.strictEqual(q.chunk_id, i + 1);
-    assert.strictEqual(q.sentence, sentence);
-    assert.strictEqual(q.file, 'data/quizzes/' + fileName);
-    assert.ok(q.kind !== 'passage' && q.kind !== 'sentence');
-    assert.ok(q.quiz_id.indexOf('handwriting-roji-') === 0);
-    assert.ok(q.quiz_id.indexOf('input-method') === -1);
-    assert.ok(q.quiz_id.indexOf('sounding-to-writing') === -1);
-    assert.ok(q.quiz_id.indexOf('writing-to-sounding') === -1);
-    assert.ok(!/^writing-roji-/.test(q.quiz_id));
-    const raw = fs.readFileSync(path.join(root, q.file));
-    const sha = crypto.createHash('sha256').update(raw).digest('hex');
-    assert.strictEqual(sha, QUIZ_SHA256[fileName], fileName);
-    const quiz = JSON.parse(raw.toString('utf8'));
-    assert.strictEqual(quiz.quiz_id, q.quiz_id);
-    assert.strictEqual(quiz.objective, 'handwriting_shadowing');
-    assert.strictEqual(quiz.chunk.id, i + 1);
-    assert.strictEqual(quiz.chunk.text, names[i]);
-    assert.strictEqual(quiz.slides.length, 1);
-    assert.strictEqual(quiz.slides[0].type, 'handwriting');
-    assert.strictEqual(quiz.slides[0].instruction, '請抄寫。');
-    assert.strictEqual(quiz.slides[0].target, names[i]);
-    assert.strictEqual(quiz.slides[0].handwriting_pad, true);
-    assert.strictEqual(quiz.slides[0].self_check, false);
-    assert.ok(!Object.prototype.hasOwnProperty.call(quiz, 'feedback'));
-  });
   const formMeta = form[0];
   assert.strictEqual(formMeta.quiz_id, 'form-familiarity-goku-v1');
   assert.strictEqual(formMeta.kind, 'chunk');
@@ -172,6 +165,39 @@ test('quiz bank is the 10 Q31 handwriting quizzes plus one Q32 form_familiarity 
       skipped: false,
     }), ['T01']);
   });
+  const due = manifest.quizzes.filter(function (meta) {
+    return Schedule.dueStages({
+      objective: meta.objective,
+      kind: meta.kind,
+      schedule: schedule,
+      chunkState: fresh,
+      completedStages: [],
+      now: now,
+      admitted: admitted.has(meta.chunk_id),
+      skipped: false,
+    }).length > 0;
+  }).sort(function (a, b) {
+    const ca = a.chunk_id == null ? 0 : a.chunk_id;
+    const cb = b.chunk_id == null ? 0 : b.chunk_id;
+    if (ca !== cb) return ca - cb;
+    return (a.objective || '').localeCompare(b.objective || '') || a.quiz_id.localeCompare(b.quiz_id);
+  });
+  assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), ['form-familiarity-goku-v1']);
+  due.forEach(function (meta) {
+    const quiz = JSON.parse(read(meta.file));
+    quiz.slides.forEach(function (slide) {
+      assert.ok(slide.type !== 'handwriting', meta.quiz_id);
+      assert.ok(slide.handwriting_pad !== true, meta.quiz_id);
+    });
+  });
+  const groupJs = read('js/group.js');
+  assert.ok(groupJs.indexOf('manifest.quizzes') !== -1);
+  assert.ok(groupJs.indexOf('fetch(item.meta.file)') !== -1);
+  assert.ok(groupJs.indexOf('readdir') === -1);
+  assert.ok(groupJs.indexOf('data/quizzes') === -1);
+  const runner = read('js/quiz-runner.js');
+  assert.ok(runner.indexOf("type === 'handwriting'") !== -1);
+  assert.ok(runner.indexOf('handwriting-canvas') !== -1);
   const readme = read('README.md');
   assert.ok(readme.indexOf('handwriting_shadowing') !== -1);
   assert.ok(readme.indexOf('goku-semai-roji') !== -1);
@@ -184,6 +210,11 @@ test('quiz bank is the 10 Q31 handwriting quizzes plus one Q32 form_familiarity 
   assert.ok(readme.indexOf('handwriting-roji-') !== -1);
   assert.ok(readme.indexOf('form-familiarity-goku-v1') !== -1);
   assert.ok(readme.indexOf('form_familiarity') !== -1);
+  assert.ok(readme.indexOf('唔會出到手寫板') !== -1);
+  assert.ok(readme.indexOf('未登記') !== -1);
+  assert.ok(readme.indexOf('10 題手寫跟讀加 1 題') === -1);
+  assert.ok(readme.indexOf('詞形熟悉會先出') === -1);
+  assert.ok(readme.indexOf('試手寫') === -1);
   assert.ok(!/(^|[^a-z])writing-roji-/.test(readme));
   assert.ok(readme.indexOf('js/sync-config.js') !== -1);
 });

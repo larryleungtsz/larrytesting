@@ -316,6 +316,7 @@ test('the shipped quiz keeps the gold Name, prompts, passages, and code points',
   }), ['T01']);
   const chunk1 = manifest.quizzes.filter(function (q) { return q.chunk_id === 1; });
   chunk1.sort(function (a, b) { return a.objective.localeCompare(b.objective); });
+  assert.strictEqual(chunk1.length, 1);
   assert.strictEqual(chunk1[0].quiz_id, 'form-familiarity-goku-v1');
   assert.ok(read('js/group.js').indexOf("quiz.objective === 'form_familiarity'") !== -1);
 });

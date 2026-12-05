@@ -1,7 +1,8 @@
 /**
  * writing_to_sounding runner. These cases use an in-memory quiz.
- * The shipped bank is the Q31 handwriting set, not Q30.
+ * The live catalog is Q32 form_familiarity, not Q30.
  * This objective stays on the schedule with no Q30 quiz files.
+ * handwriting_shadowing stays on T01; its files are not registered.
  *   node test/writing-to-sounding.test.js
  */
 'use strict';
@@ -216,6 +217,8 @@ test('writing_to_sounding stays on T01 and its quiz files are not in the bank', 
   manifest.quizzes.forEach(function (meta) {
     assert.ok(meta.objective !== 'writing_to_sounding', meta.quiz_id);
     assert.ok(meta.quiz_id.indexOf('writing-to-sounding') === -1, meta.quiz_id);
+    assert.ok(meta.objective !== 'handwriting_shadowing', meta.quiz_id);
+    assert.ok(meta.quiz_id.indexOf('handwriting-roji-') === -1, meta.quiz_id);
   });
 });
 
