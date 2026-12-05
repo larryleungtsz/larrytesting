@@ -1,0 +1,60 @@
+{
+  "quiz_id": "form-familiarity-okuni-v1",
+  "objective": "form_familiarity",
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 4,
+    "text": "奥に"
+  },
+  "slides": [
+    {
+      "type": "show_form",
+      "show_name": true,
+      "name": "奥に",
+      "instruction": "請記住呢個詞嘅寫法。",
+      "button_label": "記住咗",
+      "recording": false,
+      "self_check": false
+    },
+    {
+      "type": "highlight",
+      "show_name": false,
+      "instruction": "請喺段文入面劃出剛才嗰個詞。",
+      "recording": false,
+      "self_check": false,
+      "passage_selection": {
+        "mode": "random_one_per_attempt",
+        "retry_keeps_same_passage": true
+      },
+      "passages": [
+        {
+          "segment": 1,
+          "text": "今までに得た知識によりますと、四階南側の寝具等の売り場の奥にありました見本のカーテンが燃え上がったという情報が確実のようでございます。現時点における情報では十二時三十分を過ぎたころ発火しておるようであります。出火原因についてはなお調査中であります。"
+        },
+        {
+          "segment": 2,
+          "text": "それで、はあと言ったら、私は小柴という人とつき合ったのが運の尽きでした、その小柴という人に次から次へと要求されて、とにかく微妙な光を測定できる装置をつくれ、ランプをつくれと言われて、何十年かつき合ったんですと。そして、あの岐阜県の山の中の奥にランプを、何かあのじいさん埋めちゃって、それで何とかはかると言うんですよね、困った大学教授でね、でも、私はその人につき合っていくんですと言っていました。小柴先生のカミオカンデにおけるニュートリノの発見、それを見た、そして重さがあるということがわかったということのようなんですけれども、私は、多分、浜松ホトニクスという会社が小柴教授のお手伝いをしなかったら、ノーベル賞に行き着かなかったのではないかなぐらいに思っておるんですけれども、その辺について、二、三十年の歴史のようですから、ちょっと一言お話しいただければと思います。"
+        },
+        {
+          "segment": 3,
+          "text": "しかしこの古い湖がいまだに非常な若さを持っている、ということは、その陥没する状態あたりはいまだに年々陥没している、非常な若さを持っていると言われているのであります。そんな関係で四百万年もたっているという関係から、滋賀県民はこの琵琶湖というものと生活は全く一体になっているということであります。山の奥に住んでおっても琵琶湖との関係は、生活的にもあるいは経済的にも、これと関係なしには滋賀県には住むことができぬと言われるほど、非常に県民生活というものとの関係は深いということであります。"
+        }
+      ],
+      "interaction": "highlight",
+      "answer": {
+        "expected_text": "奥に",
+        "match": "exact_string_equals_name",
+        "allow_partial_or_extra": false
+      },
+      "feedback_wrong": "範圍不對",
+      "feedback_wrong_only": true,
+      "check_timing": "on_selection_end",
+      "submit_button": false,
+      "check_while_selecting": false,
+      "selection_end": "pointer_release_or_end_of_selection",
+      "on_correct": "pass"
+    }
+  ]
+}

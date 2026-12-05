@@ -1,0 +1,60 @@
+{
+  "quiz_id": "form-familiarity-rojino-v1",
+  "objective": "form_familiarity",
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 3,
+    "text": "路地の"
+  },
+  "slides": [
+    {
+      "type": "show_form",
+      "show_name": true,
+      "name": "路地の",
+      "instruction": "請記住呢個詞嘅寫法。",
+      "button_label": "記住咗",
+      "recording": false,
+      "self_check": false
+    },
+    {
+      "type": "highlight",
+      "show_name": false,
+      "instruction": "請喺段文入面劃出剛才嗰個詞。",
+      "recording": false,
+      "self_check": false,
+      "passage_selection": {
+        "mode": "random_one_per_attempt",
+        "retry_keeps_same_passage": true
+      },
+      "passages": [
+        {
+          "segment": 1,
+          "text": "中には、路地の奥、細街路、そういったところで、無接道の敷地に建てられた建物も結構あります。安心、安全に住み続けられる、災害に強い、そういった町にするためには、無接道の建物の適切な更新が必要であったためであります。これを可能にするために、京都市では、接道許可制度が建て替えや修繕を可能にしてまいりました。"
+        },
+        {
+          "segment": 2,
+          "text": "輿石先生とは、お互いに国会対策委員長時代が長く、その間、党派を超えて信頼関係を築いていただいたものと今も確信するところでございます。今もお話がございましたように、ある豪雨の深夜、路地の屋台で冷や酒を飲みながら、問題山積する明日からの国会運営について、知恵を出し合い御指導をいただいたこと、忘れ得ぬ思い出の一つでございます。さて、私は、昭和五十八年暮れの総選挙に自らの不明を顧みず出馬をいたしました。"
+        },
+        {
+          "segment": 3,
+          "text": "シックな色合いの町家が立ち並ぶ非常に美しい路地裏である。町家が面としてここまで残されている路地はなかなか珍しい。路地の途中には町単位の消火器ボックスが設置されており、火災対策もバッチリだ。"
+        }
+      ],
+      "interaction": "highlight",
+      "answer": {
+        "expected_text": "路地の",
+        "match": "exact_string_equals_name",
+        "allow_partial_or_extra": false
+      },
+      "feedback_wrong": "範圍不對",
+      "feedback_wrong_only": true,
+      "check_timing": "on_selection_end",
+      "submit_button": false,
+      "check_while_selecting": false,
+      "selection_end": "pointer_release_or_end_of_selection",
+      "on_correct": "pass"
+    }
+  ]
+}

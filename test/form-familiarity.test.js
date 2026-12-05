@@ -1,5 +1,6 @@
 /**
- * Q32 form_familiarity highlight runner for form-familiarity-goku-v1.
+ * Q32 form_familiarity highlight runner. The live catalog has 10 quizzes.
+ * These cases run form-familiarity-goku-v1.
  * Page 1 shows the Name and 記住咗. Page 2 highlights one passage.
  * The selected string must equal 極く. Offsets are not the answer.
  *   node test/form-familiarity.test.js
@@ -316,11 +317,26 @@ test('the shipped quiz keeps the gold Name, prompts, passages, and code points',
   assert.ok(p2.indexOf('懐中') !== -1);
   assert.ok(p2.indexOf('\u61f7') === -1);
   const formIds = manifest.quizzes.filter(function (q) { return q.objective === 'form_familiarity'; });
-  assert.strictEqual(formIds.length, 1);
+  const formCatalog = [
+    'form-familiarity-goku-v1',
+    'form-familiarity-semai-v1',
+    'form-familiarity-rojino-v1',
+    'form-familiarity-okuni-v1',
+    'form-familiarity-hissorito-v1',
+    'form-familiarity-aru-v1',
+    'form-familiarity-misede-v1',
+    'form-familiarity-sukoshidemo-v1',
+    'form-familiarity-kiwonukuto-v1',
+    'form-familiarity-miotoshiteshimau-v1',
+  ];
+  assert.strictEqual(formIds.length, 10);
+  assert.deepStrictEqual(formIds.map(function (q) { return q.quiz_id; }), formCatalog);
+  assert.deepStrictEqual(formIds.map(function (q) { return q.chunk_id; }), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
   assert.strictEqual(formIds[0].quiz_id, 'form-familiarity-goku-v1');
   assert.strictEqual(formIds[0].chunk_id, 1);
-  assert.strictEqual(formIds[0].kind, 'chunk');
-  assert.strictEqual(formIds[0].sentence, groups.groups[0].sentence);
+  assert.ok(formIds.every(function (q) {
+    return q.kind === 'chunk' && q.sentence === groups.groups[0].sentence;
+  }));
   assert.deepStrictEqual(schedule.chunk_schedule.form_familiarity, ['T01']);
   const now = Date.parse('2026-12-05T12:00:00+08:00');
   assert.deepStrictEqual(Schedule.dueStages({
@@ -392,7 +408,7 @@ function startQuiz(randomValues, opts) {
   Math.random = function () {
     return rolls.length ? rolls.shift() : 0;
   };
-  const quiz = loadQuiz();
+  const quiz = opts.quiz || loadQuiz();
   const rootEl = document.createElement('div');
   let passed = 0;
   let holds = 0;
@@ -891,6 +907,47 @@ test('locked Q32 help copy is in the runner and the demo video is gone', functio
     const buf = fs.readFileSync(full);
     assert.ok(buf.indexOf(Buffer.from('q32-form-familiarity-demo')) === -1, full);
     assert.ok(buf.indexOf(Buffer.from('website-manager-q32-demo-seen-v1-test')) === -1, full);
+  });
+});
+
+test('each of the 10 form_familiarity quizzes shows its Name and passes an exact highlight', function () {
+  const manifest = JSON.parse(read('data/manifest.json'));
+  assert.strictEqual(manifest.quizzes.length, 10);
+  assert.ok(!manifest.quizzes.some(function (quiz) { return quiz.objective === 'handwriting_shadowing'; }));
+  const gold = loadQuiz();
+  manifest.quizzes.forEach(function (meta, i) {
+    assert.strictEqual(meta.chunk_id, i + 1);
+    assert.strictEqual(meta.objective, 'form_familiarity');
+    const quiz = JSON.parse(read(meta.file));
+    const name = quiz.slides[0].name;
+    assert.strictEqual(quiz.chunk.text, name);
+    assert.strictEqual(quiz.chunk.id, i + 1);
+    assert.strictEqual(quiz.sentence, SENTENCE);
+    assert.deepStrictEqual(codepoints(quiz.slides[0].button_label), [0x8a18, 0x4f4f, 0x5497]);
+    assert.strictEqual(quiz.slides[0].instruction, gold.slides[0].instruction);
+    assert.strictEqual(quiz.slides[1].instruction, gold.slides[1].instruction);
+    assert.strictEqual(quiz.slides[1].feedback_wrong, gold.slides[1].feedback_wrong);
+    assert.strictEqual(quiz.slides[1].answer.expected_text, name);
+    const session = startQuiz([0], { quiz: quiz, demo: 'keep' });
+    const shown = find(session.rootEl, function (node) { return node.className === 'writing-target form-name'; });
+    assert.strictEqual(shown.textContent, name, meta.quiz_id);
+    const button = find(session.rootEl, function (node) {
+      return node.tagName === 'BUTTON' && node.textContent === quiz.slides[0].button_label;
+    });
+    assert.ok(button, meta.quiz_id);
+    assert.ok(!demoButton(session.rootEl));
+    fire(button, 'click');
+    const passage = passageOf(session.rootEl);
+    assert.ok(passage, meta.quiz_id);
+    const host = textNodeContaining(passage, name);
+    assert.ok(host, meta.quiz_id);
+    setSelection(name, host);
+    fire(document, 'pointerdown');
+    fire(document, 'pointerup');
+    flushTimers();
+    flushTimers();
+    assert.strictEqual(feedbackOf(session.rootEl).textContent, '正確！', meta.quiz_id);
+    assert.strictEqual(session.passed(), 1, meta.quiz_id);
   });
 });
 
