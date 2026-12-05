@@ -1082,11 +1082,13 @@
    * That does not score, advance a slide, or press the remember button.
    * Practice timing is held only while this overlay is open.
    */
-  var FORM_HELP_SEEN_KEY = 'website-manager-q32-help-seen-v1-test';
+  var FORM_HELP_SEEN_KEY = 'website-manager-q32-help-seen-v2-test';
   var FORM_HELP_LABEL = '說明';
+  var FORM_SUBMIT_LABEL = String.fromCodePoint(0x63d0, 0x4ea4);
   var FORM_HELP_LINES = [
     '喺手機按實再揀嗰個詞就得。',
     '電腦就按住滑鼠左鍵再拉就可以㗎啦。',
+    String.fromCodePoint(0x63c0, 0x597d, 0x4e4b, 0x5f8c, 0x64b3, 0x300c, 0x63d0, 0x4ea4, 0x300d, 0x3002),
   ];
   var formDemoCurrent = null;
 
@@ -1444,9 +1446,23 @@
   }
 
   /**
-   * Q32 highlight page. Grade when the pointer goes up or the selection
-   * otherwise ends. Do not grade while the pointer is still down. No submit
-   * button, no text field, no tick/cross. A wrong span stays on this passage.
+   * Q32 checks on submit only. check_timing, submit_button, and
+   * check_while_selecting have to match the shipped quiz. selection_end
+   * is not read, so a pointer release cannot grade.
+   */
+  function highlightChecksOnSubmit(slide) {
+    if (!slide || typeof slide !== 'object') return false;
+    if (slide.check_timing !== 'on_submit') return false;
+    if (slide.submit_button !== true) return false;
+    if (slide.check_while_selecting !== false) return false;
+    return true;
+  }
+
+  /**
+   * Q32 highlight page. Grade only when the submit button is pressed.
+   * A miss or an empty selection stays on this passage and the button
+   * stays enabled. After a pass, further submits are ignored.
+   * An open help overlay blocks submit, including a click aimed at it.
    */
   function mountHighlightSlide(parent, quiz, slide, onCorrect, onWrong, root, hooks) {
     var instruction = slide && slide.instruction != null ? String(slide.instruction) : '';
@@ -1469,91 +1485,58 @@
     var expected = highlightExpectedText(quiz, slide);
     var wrongMsg = slide && slide.feedback_wrong != null && String(slide.feedback_wrong) !== ''
       ? String(slide.feedback_wrong)
-      : '範圍不對';
+      : String.fromCodePoint(0x7bc4, 0x570d, 0x4e0d, 0x5c0d);
     var disposed = false;
     var passed = false;
-    var selecting = false;
-    var gradeTimer = null;
+    var submitBtn = null;
 
-    function demoBlocksGrade(evt) {
+    function eventHitsHelp(evt) {
       if (formDemoIsOpen()) return true;
-      var target = evt && evt.target;
-      if (!target || typeof target.closest !== 'function') return false;
-      try {
-        return !!target.closest('.form-demo-overlay');
-      } catch (e) {
-        return false;
+      var node = evt && evt.target;
+      while (node) {
+        var cls = node.className != null ? String(node.className) : '';
+        if (cls.indexOf('form-demo-overlay') !== -1) return true;
+        node = node.parentNode;
       }
+      return false;
     }
 
     function gradeNow() {
       if (disposed || passed || formDemoIsOpen()) return;
       var selected = highlightSelectionText(passage);
-      if (selected == null) return;
+      if (typeof selected !== 'string' || selected === '') {
+        if (onWrong) onWrong(wrongMsg);
+        return;
+      }
       if (gradeHighlightSelection(selected, expected)) {
         passed = true;
+        if (submitBtn) submitBtn.disabled = true;
         if (onCorrect) onCorrect();
         return;
       }
       if (onWrong) onWrong(wrongMsg);
     }
 
-    function scheduleGrade() {
-      if (disposed || passed || selecting) return;
-      if (gradeTimer != null) return;
-      gradeTimer = setTimeout(function () {
-        gradeTimer = null;
-        if (disposed || passed || selecting) return;
-        gradeNow();
-      }, 0);
+    function onSubmit(evt) {
+      if (evt && evt.preventDefault) evt.preventDefault();
+      if (disposed || passed || eventHitsHelp(evt)) return;
+      gradeNow();
     }
 
-    function onDown(evt) {
-      if (disposed || passed || demoBlocksGrade(evt)) return;
-      selecting = true;
+    if (highlightChecksOnSubmit(slide)) {
+      var actions = el('div', 'form-highlight-actions');
+      submitBtn = el('button', 'btn btn-primary form-highlight-submit', FORM_SUBMIT_LABEL);
+      submitBtn.type = 'button';
+      submitBtn.addEventListener('click', onSubmit);
+      actions.appendChild(submitBtn);
+      parent.appendChild(actions);
     }
-
-    function onUp(evt) {
-      if (demoBlocksGrade(evt)) return;
-      if (disposed || passed || !selecting) return;
-      selecting = false;
-      scheduleGrade();
-    }
-
-    function onSelectionChange() {
-      if (disposed || passed || selecting || formDemoIsOpen()) return;
-      scheduleGrade();
-    }
-
-    var doc = document;
-    doc.addEventListener('pointerdown', onDown);
-    doc.addEventListener('mousedown', onDown);
-    doc.addEventListener('touchstart', onDown);
-    doc.addEventListener('pointerup', onUp);
-    doc.addEventListener('pointercancel', onUp);
-    doc.addEventListener('mouseup', onUp);
-    doc.addEventListener('touchend', onUp);
-    doc.addEventListener('touchcancel', onUp);
-    doc.addEventListener('selectionchange', onSelectionChange);
 
     if (quiz && quiz.objective === 'form_familiarity') maybeAutoOpenFormDemo(root, hooks);
 
     return function dispose() {
       disposed = true;
-      selecting = false;
-      if (gradeTimer != null) {
-        clearTimeout(gradeTimer);
-        gradeTimer = null;
-      }
-      doc.removeEventListener('pointerdown', onDown);
-      doc.removeEventListener('mousedown', onDown);
-      doc.removeEventListener('touchstart', onDown);
-      doc.removeEventListener('pointerup', onUp);
-      doc.removeEventListener('pointercancel', onUp);
-      doc.removeEventListener('mouseup', onUp);
-      doc.removeEventListener('touchend', onUp);
-      doc.removeEventListener('touchcancel', onUp);
-      doc.removeEventListener('selectionchange', onSelectionChange);
+      if (submitBtn) submitBtn.removeEventListener('click', onSubmit);
     };
   }
 
@@ -2968,6 +2951,7 @@
     FORM_HELP_SEEN_KEY: FORM_HELP_SEEN_KEY,
     FORM_HELP_LABEL: FORM_HELP_LABEL,
     FORM_HELP_LINES: FORM_HELP_LINES,
+    FORM_SUBMIT_LABEL: FORM_SUBMIT_LABEL,
     gradeOrderText: gradeOrderText,
     orderTextSlideShown: orderTextSlideShown,
   };
