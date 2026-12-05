@@ -1082,7 +1082,10 @@
    * Practice timing is held only while this overlay is open.
    */
   var FORM_DEMO_SEEN_KEY = 'website-manager-q32-demo-seen-v1-test';
+  // Filesystem path only. Tests stat this. The player appends a cache query.
   var FORM_DEMO_SRC = 'media/q32-form-familiarity-demo.mp4';
+  // GitHub Pages caches the mp4 for 10 minutes. The query is not part of FORM_DEMO_SRC.
+  var FORM_DEMO_PLAY_SRC = FORM_DEMO_SRC + '?v=20261205ios';
   var FORM_DEMO_LABEL = '示範';
   var formDemoCurrent = null;
 
@@ -1180,8 +1183,8 @@
     video.muted = true;
     video.defaultMuted = true;
     video.preload = 'auto';
-    video.src = FORM_DEMO_SRC;
-    video.setAttribute('src', FORM_DEMO_SRC);
+    video.src = FORM_DEMO_PLAY_SRC;
+    video.setAttribute('src', FORM_DEMO_PLAY_SRC);
     video.setAttribute('playsinline', '');
     video.setAttribute('muted', '');
     video.setAttribute('aria-label', FORM_DEMO_LABEL);
