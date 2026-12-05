@@ -200,7 +200,7 @@ header h1 { font-size: 1.35rem; margin: 0; }
   font-size: 1.2rem;
   line-height: 1.7;
 }
-.form-demo-line + .form-demo-line {
+.form-demo-line:last-child {
   margin-bottom: 0;
 }
 .highlight-passage {
@@ -218,6 +218,15 @@ header h1 { font-size: 1.35rem; margin: 0; }
 .highlight-passage::selection {
   background: #3d8bfd;
   color: #fff;
+}
+.form-highlight-actions {
+  margin: 0.15rem 0 0.35rem;
+}
+.form-highlight-submit {
+  min-height: 48px;
+  min-width: 7.5rem;
+  font-size: 1.15rem;
+  touch-action: manipulation;
 }
 .writing-input {
   width: 100%;

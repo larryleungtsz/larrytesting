@@ -50,10 +50,9 @@
       },
       "feedback_wrong": "範圍不對",
       "feedback_wrong_only": true,
-      "check_timing": "on_selection_end",
-      "submit_button": false,
+      "check_timing": "on_submit",
+      "submit_button": true,
       "check_while_selecting": false,
-      "selection_end": "pointer_release_or_end_of_selection",
       "on_correct": "pass"
     }
   ]
