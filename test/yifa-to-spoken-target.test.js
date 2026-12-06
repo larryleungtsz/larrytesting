@@ -1,0 +1,783 @@
+/**
+ * Q34 yifa_to_spoken_target for 極く on the test site.
+ * One page, one drawn short name, local download only.
+ * Q31 and Q32 stay out of the manifest. This quiz is not Q15.
+ *   node test/yifa-to-spoken-target.test.js
+ */
+'use strict';
+
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+
+const root = path.join(__dirname, '..');
+const QuizRunner = require(path.join(root, 'js/quiz-runner.js'));
+const Schedule = require(path.join(root, 'js/schedule.js'));
+
+const failed = [];
+const pending = [];
+
+function test(name, fn) {
+  let result;
+  try {
+    result = fn();
+  } catch (err) {
+    failed.push(name);
+    console.error('FAIL ' + name);
+    console.error(err && err.stack ? err.stack : err);
+    return;
+  }
+  if (result && typeof result.then === 'function') {
+    pending.push(result.then(function () {
+      console.log('ok  ' + name);
+    }, function (err) {
+      failed.push(name);
+      console.error('FAIL ' + name);
+      console.error(err && err.stack ? err.stack : err);
+    }));
+    return;
+  }
+  console.log('ok  ' + name);
+}
+
+function read(rel) {
+  return fs.readFileSync(path.join(root, rel), 'utf8');
+}
+
+const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
+const POOL = ['極之', '極', '極其', '非常'];
+const NAME = '極く';
+const HEADING = '譯法 → 讀出目標詞';
+
+function loadQuiz() {
+  return JSON.parse(read('data/quizzes/yifa-to-spoken-target-goku-v1.json'));
+}
+
+function item(meta) {
+  return { meta: meta };
+}
+
+function installDom() {
+  function Node(tag) {
+    this.tagName = String(tag || 'div').toUpperCase();
+    this.className = '';
+    this.id = '';
+    this.hidden = false;
+    this.type = '';
+    this.value = '';
+    this.disabled = false;
+    this.download = '';
+    this.href = '';
+    this.rel = '';
+    this.children = [];
+    this.parentNode = null;
+    this.style = {};
+    this.listeners = {};
+    this.attributes = {};
+    this._text = '';
+    this.controls = false;
+    this.src = '';
+  }
+  Object.defineProperty(Node.prototype, 'textContent', {
+    get: function () { return this._text; },
+    set: function (v) { this._text = v == null ? '' : String(v); },
+  });
+  Object.defineProperty(Node.prototype, 'innerHTML', {
+    get: function () { return ''; },
+    set: function () {
+      this.children.forEach(function (child) { child.parentNode = null; });
+      this.children = [];
+    },
+  });
+  Node.prototype.setAttribute = function (name, value) {
+    this.attributes[name] = value == null ? '' : String(value);
+    if (name === 'download') this.download = this.attributes[name];
+  };
+  Node.prototype.getAttribute = function (name) {
+    return Object.prototype.hasOwnProperty.call(this.attributes, name) ? this.attributes[name] : null;
+  };
+  Node.prototype.addEventListener = function (type, fn) {
+    if (!this.listeners[type]) this.listeners[type] = [];
+    this.listeners[type].push(fn);
+  };
+  Node.prototype.removeEventListener = function (type, fn) {
+    const list = this.listeners[type] || [];
+    const at = list.indexOf(fn);
+    if (at !== -1) list.splice(at, 1);
+  };
+  Node.prototype.appendChild = function (child) {
+    if (child.parentNode && child.parentNode.children) {
+      const old = child.parentNode.children;
+      const at = old.indexOf(child);
+      if (at !== -1) old.splice(at, 1);
+    }
+    child.parentNode = this;
+    this.children.push(child);
+    return child;
+  };
+  Node.prototype.remove = function () {
+    if (!this.parentNode) return;
+    const list = this.parentNode.children;
+    const at = list.indexOf(this);
+    if (at !== -1) list.splice(at, 1);
+    this.parentNode = null;
+  };
+  Node.prototype.click = function () {
+    (this.listeners.click || []).slice().forEach(function (fn) {
+      fn({ type: 'click', preventDefault: function () {} });
+    });
+  };
+  function createElement(tag) { return new Node(tag); }
+  global.document = {
+    createElement: createElement,
+    body: createElement('body'),
+  };
+}
+
+function walk(node, fn) {
+  if (!node) return;
+  fn(node);
+  (node.children || []).forEach(function (child) { walk(child, fn); });
+}
+
+function find(rootNode, pred) {
+  let found = null;
+  walk(rootNode, function (node) {
+    if (!found && pred(node)) found = node;
+  });
+  return found;
+}
+
+function findAll(rootNode, pred) {
+  const found = [];
+  walk(rootNode, function (node) {
+    if (pred(node)) found.push(node);
+  });
+  return found;
+}
+
+function visibleText(rootNode) {
+  const parts = [];
+  walk(rootNode, function (node) {
+    if (node._text) parts.push(node._text);
+  });
+  return parts.join('\n');
+}
+
+function click(node) {
+  node.click();
+}
+
+function flush() {
+  return new Promise(function (resolve) { setImmediate(resolve); });
+}
+
+function installRecorder() {
+  function FakeRecorder(stream, opts) {
+    this.stream = stream;
+    this.mimeType = (opts && opts.mimeType) || '';
+    this.state = 'inactive';
+    this.ondataavailable = null;
+    this.onstop = null;
+  }
+  FakeRecorder.isTypeSupported = function (type) { return type === 'audio/webm'; };
+  FakeRecorder.prototype.start = function () {
+    this.state = 'recording';
+    if (this.mimeType === 'audio/webm') this.mimeType = 'audio/webm;codecs=opus';
+  };
+  FakeRecorder.prototype.stop = function () {
+    this.state = 'inactive';
+    const blob = new Blob(['take'], { type: 'audio/webm' });
+    if (this.ondataavailable) this.ondataavailable({ data: blob });
+    if (this.onstop) this.onstop();
+  };
+  global.MediaRecorder = FakeRecorder;
+  Object.defineProperty(global, 'navigator', {
+    configurable: true,
+    writable: true,
+    value: {
+      mediaDevices: {
+        getUserMedia: function () {
+          return Promise.resolve({
+            getTracks: function () { return [{ stop: function () {} }]; },
+          });
+        },
+      },
+    },
+  });
+  if (typeof URL.createObjectURL !== 'function') {
+    URL.createObjectURL = function () { return 'blob:q34-take'; };
+  }
+  if (typeof URL.revokeObjectURL !== 'function') {
+    URL.revokeObjectURL = function () {};
+  }
+}
+
+test('the shipped Q34 quiz keeps the confirmed sense pool and stays off Q15', function () {
+  const quiz = loadQuiz();
+  const raw = read('data/quizzes/yifa-to-spoken-target-goku-v1.json');
+  const manifest = JSON.parse(read('data/manifest.json'));
+  const schedule = JSON.parse(read('data/schedule.json'));
+  const groups = JSON.parse(read('data/groups.json'));
+  assert.strictEqual(quiz.quiz_id, 'yifa-to-spoken-target-goku-v1');
+  assert.strictEqual(quiz.objective, 'yifa_to_spoken_target');
+  assert.notStrictEqual(quiz.objective, 'mother_to_target_language');
+  assert.strictEqual(quiz.q_number, 'Q34');
+  assert.strictEqual(quiz.not_written_to_chunk_quiz_objectives, true);
+  assert.strictEqual(quiz.level, 1);
+  assert.strictEqual(quiz.variant, 1);
+  assert.strictEqual(quiz.total_pages, 1);
+  assert.strictEqual(quiz.sentence, SENTENCE);
+  assert.strictEqual(quiz.sentence, groups.groups[0].sentence);
+  assert.strictEqual(quiz.chunk.id, 1);
+  assert.strictEqual(quiz.chunk.text, NAME);
+  assert.strictEqual(quiz.chunk.name, NAME);
+  assert.strictEqual(groups.groups[0].chunks[0].text, NAME);
+  assert.deepStrictEqual(quiz.yifa_short_name_pool, POOL);
+  assert.deepStrictEqual(quiz.excluded_yifa, ['好']);
+  assert.strictEqual(quiz.confirmed_senses.length, 1);
+  assert.strictEqual(quiz.confirmed_senses[0].sense_id, 'S1');
+  assert.deepStrictEqual(quiz.confirmed_senses[0].yifa_short_name_pool, POOL);
+  assert.strictEqual(quiz.runtime_rules.prompt_shows, 'drawn_yifa_short_name_only');
+  assert.strictEqual(quiz.runtime_rules.independent_of_q15, true);
+  assert.strictEqual(quiz.runtime_rules.autoplay, false);
+  assert.strictEqual(quiz.runtime_rules.play_audio_on_prompt, false);
+  assert.strictEqual(quiz.runtime_rules.play_official_chunk_audio_after_recording, false);
+  assert.strictEqual(quiz.runtime_rules.show_name, false);
+  assert.strictEqual(quiz.runtime_rules.show_name_after_recording, false);
+  assert.strictEqual(quiz.runtime_rules.self_check, false);
+  assert.strictEqual(quiz.runtime_rules.asr, false);
+  assert.strictEqual(quiz.runtime_rules.scoring, false);
+  assert.strictEqual(quiz.runtime_rules.on_recording_complete, 'local_download_only_no_feedback_no_name_no_official_audio');
+  assert.strictEqual(quiz.recording_retention.destination, 'local_download_only');
+  assert.strictEqual(quiz.recording_retention.do_not_upload_to_test_site, true);
+  assert.strictEqual(quiz.recording_retention.timezone, 'Asia/Hong_Kong');
+  assert.strictEqual(
+    quiz.recording_retention.filename_pattern,
+    'Q34_{chunk_name}_{drawn_yifa_short_name}_{yyyyMMdd-HHmmss}_HKT.{ext}'
+  );
+  assert.ok(raw.indexOf('mother_to_target_language') === -1);
+  assert.ok(!Object.prototype.hasOwnProperty.call(quiz, 'slides'));
+  assert.strictEqual(manifest.quizzes.length, 5);
+  const registered = manifest.quizzes.filter(function (meta) {
+    return meta.quiz_id === quiz.quiz_id;
+  });
+  assert.strictEqual(registered.length, 1);
+  assert.strictEqual(registered[0].objective, 'yifa_to_spoken_target');
+  assert.strictEqual(registered[0].kind, 'chunk');
+  assert.strictEqual(registered[0].chunk_id, 1);
+  assert.strictEqual(registered[0].level, 1);
+  assert.strictEqual(registered[0].file, 'data/quizzes/yifa-to-spoken-target-goku-v1.json');
+  assert.ok(!manifest.quizzes.some(function (meta) {
+    return meta.objective === 'handwriting_shadowing' ||
+      meta.objective === 'form_familiarity' ||
+      meta.objective === 'mother_to_target_language' ||
+      String(meta.quiz_id).indexOf('handwriting-roji-') === 0 ||
+      String(meta.quiz_id).indexOf('form-familiarity-') === 0;
+  }));
+  assert.deepStrictEqual(schedule.chunk_schedule.yifa_to_spoken_target, ['T01']);
+  assert.ok(!schedule.passage_schedule.yifa_to_spoken_target);
+  assert.ok(!schedule.sentence_schedule.yifa_to_spoken_target);
+  const now = Date.parse('2026-12-07T04:00:00.000Z');
+  assert.deepStrictEqual(Schedule.dueStages({
+    objective: 'yifa_to_spoken_target',
+    kind: 'chunk',
+    schedule: schedule,
+    chunkState: { stageIndex: 0, lastCompletedAt: null },
+    completedStages: [],
+    now: now,
+    admitted: true,
+    skipped: false,
+  }), ['T01']);
+});
+
+test('the draw stays inside the confirmed pool and never uses 好', function () {
+  const quiz = loadQuiz();
+  const seen = {};
+  [0, 0.24, 0.25, 0.49, 0.5, 0.74, 0.75, 0.99].forEach(function (value) {
+    const name = QuizRunner.drawYifaShortName(quiz, function () { return value; });
+    assert.ok(POOL.indexOf(name) !== -1, name);
+    assert.notStrictEqual(name, '好');
+    assert.notStrictEqual(name, NAME);
+    seen[name] = true;
+  });
+  assert.deepStrictEqual(Object.keys(seen).sort(), POOL.slice().sort());
+  assert.strictEqual(QuizRunner.drawYifaShortName(quiz, function () { return 0; }), '極之');
+  assert.strictEqual(QuizRunner.drawYifaShortName(quiz, function () { return 0.25; }), '極');
+  assert.strictEqual(QuizRunner.drawYifaShortName(quiz, function () { return 0.5; }), '極其');
+  assert.strictEqual(QuizRunner.drawYifaShortName(quiz, function () { return 0.99; }), '非常');
+  const polluted = {
+    excluded_yifa: ['好'],
+    confirmed_senses: [{
+      sense_id: 'S1',
+      yifa_short_name_pool: ['好', '極之', '好'],
+    }],
+  };
+  assert.strictEqual(QuizRunner.drawYifaShortName(polluted, function () { return 0; }), '極之');
+  assert.strictEqual(QuizRunner.drawYifaShortName(polluted, function () { return 0.99; }), '極之');
+  const twoSenses = {
+    excluded_yifa: ['好'],
+    confirmed_senses: [
+      { sense_id: 'S1', yifa_short_name_pool: ['極之', '極'] },
+      { sense_id: 'S2', yifa_short_name_pool: ['好', '非常'] },
+    ],
+  };
+  const picks = [];
+  QuizRunner.drawYifaShortName(twoSenses, function () {
+    picks.push('rand');
+    return picks.length === 1 ? 0 : 0.99;
+  });
+  assert.strictEqual(picks.length, 2);
+  let n = 0;
+  assert.strictEqual(QuizRunner.drawYifaShortName(twoSenses, function () {
+    n += 1;
+    return n === 1 ? 0.99 : 0;
+  }), '非常');
+  const slides = QuizRunner.yifaToSpokenSlides(quiz);
+  assert.strictEqual(slides.length, 1);
+  assert.strictEqual(slides[0].type, 'yifa_prompt_and_record');
+  assert.strictEqual(slides[0].show_name, false);
+  assert.strictEqual(slides[0].show_name_after_recording, false);
+  assert.strictEqual(slides[0].autoplay, false);
+  assert.strictEqual(slides[0].self_check, false);
+  assert.strictEqual(slides[0].scoring, false);
+  assert.ok(!slides[0].instruction);
+  assert.ok(POOL.indexOf(slides[0].prompt) !== -1);
+});
+
+test('the download filename uses the chunk name, the drawn short name, and Hong Kong time', function () {
+  const at = new Date('2026-12-07T07:30:45.000Z');
+  assert.strictEqual(QuizRunner.formatHktStamp(at), '20261207-153045');
+  assert.strictEqual(QuizRunner.formatHktStamp(new Date('2026-12-06T16:00:00.000Z')), '20261207-000000');
+  assert.strictEqual(QuizRunner.formatHktStamp(new Date('2026-12-07T15:59:59.000Z')), '20261207-235959');
+  assert.strictEqual(QuizRunner.recordingExtension('audio/webm;codecs=opus'), 'webm');
+  assert.strictEqual(QuizRunner.recordingExtension('audio/mp4'), 'mp4');
+  assert.strictEqual(
+    QuizRunner.yifaRecordingFilename({
+      qNumber: 'Q34',
+      chunkName: NAME,
+      shortName: '極其',
+      at: at,
+      mimeType: 'audio/webm;codecs=opus',
+    }),
+    'Q34_極く_極其_20261207-153045_HKT.webm'
+  );
+  assert.strictEqual(
+    QuizRunner.yifaRecordingFilename({
+      qNumber: 'Q34',
+      chunkName: NAME,
+      shortName: '極',
+      at: at,
+      mimeType: 'audio/mp4',
+    }),
+    'Q34_極く_極_20261207-153045_HKT.mp4'
+  );
+});
+
+test('same-chunk order puts Q34 before Q33 without moving other kinds, levels, or chunks', function () {
+  assert.deepStrictEqual(Schedule.OBJECTIVE_PRACTICE_ORDER, [
+    'yifa_to_spoken_target',
+    'pronunciation_contrast',
+  ]);
+  assert.ok(Schedule.compareObjectives('yifa_to_spoken_target', 'pronunciation_contrast') < 0);
+  assert.ok(Schedule.compareObjectives('pronunciation_contrast', 'yifa_to_spoken_target') > 0);
+  assert.ok('pronunciation_contrast'.localeCompare('yifa_to_spoken_target') < 0);
+  assert.strictEqual(
+    Schedule.compareObjectives('input_method', 'form_familiarity'),
+    'input_method'.localeCompare('form_familiarity')
+  );
+  assert.strictEqual(
+    Schedule.compareObjectives('input_method', 'yifa_to_spoken_target'),
+    'input_method'.localeCompare('yifa_to_spoken_target')
+  );
+  assert.strictEqual(
+    Schedule.compareObjectives('pronunciation_contrast', 'youglish_listen'),
+    'pronunciation_contrast'.localeCompare('youglish_listen')
+  );
+  assert.strictEqual(
+    Schedule.compareObjectives('mother_to_target_language', 'yifa_to_spoken_target'),
+    'mother_to_target_language'.localeCompare('yifa_to_spoken_target')
+  );
+  const sameChunk = [
+    item({ quiz_id: 'pronunciation-contrast-goku-v1', objective: 'pronunciation_contrast', kind: 'chunk', level: 1, chunk_id: 1 }),
+    item({ quiz_id: 'yifa-to-spoken-target-goku-v1', objective: 'yifa_to_spoken_target', kind: 'chunk', level: 1, chunk_id: 1 }),
+  ];
+  sameChunk.sort(Schedule.compareDueQueueItems);
+  assert.deepStrictEqual(sameChunk.map(function (row) { return row.meta.quiz_id; }), [
+    'yifa-to-spoken-target-goku-v1',
+    'pronunciation-contrast-goku-v1',
+  ]);
+  const acrossChunks = [
+    item({ quiz_id: 'q33-c2', objective: 'pronunciation_contrast', kind: 'chunk', level: 1, chunk_id: 2 }),
+    item({ quiz_id: 'q34-c1', objective: 'yifa_to_spoken_target', kind: 'chunk', level: 1, chunk_id: 1 }),
+    item({ quiz_id: 'q33-c1', objective: 'pronunciation_contrast', kind: 'chunk', level: 1, chunk_id: 1 }),
+    item({ quiz_id: 'later-level', objective: 'input_method', kind: 'chunk', level: 2, chunk_id: 1 }),
+  ];
+  acrossChunks.sort(Schedule.compareDueQueueItems);
+  assert.deepStrictEqual(acrossChunks.map(function (row) { return row.meta.quiz_id; }), [
+    'q34-c1',
+    'q33-c1',
+    'q33-c2',
+    'later-level',
+  ]);
+  const kinds = [
+    item({ quiz_id: 'passage-z', objective: 'whole_sentence_listening', kind: 'passage', level: 1, chunk_id: 1 }),
+    item({ quiz_id: 'sentence-b', objective: 'sentence_listen_to_l1', kind: 'sentence', sentence_id: 's2' }),
+    item({ quiz_id: 'sentence-a', objective: 'sentence_shadowing_125', kind: 'sentence', sentence_id: 's1' }),
+    item({ quiz_id: 'chunk-a', objective: 'youglish_listen', kind: 'chunk', level: 1, chunk_id: 3 }),
+  ];
+  kinds.sort(Schedule.compareDueQueueItems);
+  assert.deepStrictEqual(kinds.map(function (row) { return row.meta.quiz_id; }), [
+    'chunk-a',
+    'sentence-a',
+    'sentence-b',
+    'passage-z',
+  ]);
+  const manifest = JSON.parse(read('data/manifest.json'));
+  const live = manifest.quizzes.map(function (meta) { return item(meta); });
+  live.sort(Schedule.compareDueQueueItems);
+  assert.deepStrictEqual(live.map(function (row) { return row.meta.quiz_id; }), [
+    'yifa-to-spoken-target-goku-v1',
+    'pronunciation-contrast-goku-v1',
+    'pronunciation-contrast-semai-v1',
+    'pronunciation-contrast-rojino-v1',
+    'pronunciation-contrast-okuni-v1',
+  ]);
+  const groupJs = read('js/group.js');
+  assert.ok(groupJs.indexOf('Schedule.compareDueQueueItems') !== -1);
+  assert.ok(groupJs.indexOf("(a.meta.objective || '').localeCompare") === -1);
+  assert.ok(groupJs.indexOf('data/manifest.json?v=20261207q34goku') !== -1);
+  assert.ok(groupJs.indexOf(HEADING) !== -1);
+  assert.ok(groupJs.indexOf("quiz.objective === 'yifa_to_spoken_target'") !== -1);
+  assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261207q34goku') !== -1);
+});
+
+test('chunk catch-up returns one earlier label and does not revive a finished Q33', function () {
+  const schedule = JSON.parse(read('data/schedule.json'));
+  const now = Date.parse('2026-12-07T12:00:00+08:00');
+  const atT1 = {
+    stageIndex: Schedule.T1_STAGE_INDEX,
+    lastCompletedAt: '2020-01-01T00:00:00.000Z',
+  };
+  const waitingAtT2 = {
+    stageIndex: Schedule.T1_STAGE_INDEX + 1,
+    lastCompletedAt: new Date(now).toISOString(),
+  };
+  const readyAtT2 = {
+    stageIndex: Schedule.T1_STAGE_INDEX + 1,
+    lastCompletedAt: '2020-01-01T00:00:00.000Z',
+  };
+  function due(objective, chunkState, completedStages, extra) {
+    return Schedule.dueStages(Object.assign({
+      objective: objective,
+      kind: 'chunk',
+      schedule: schedule,
+      chunkState: chunkState,
+      completedStages: completedStages,
+      now: now,
+      admitted: true,
+      skipped: false,
+    }, extra || {}));
+  }
+  assert.deepStrictEqual(due('yifa_to_spoken_target', { stageIndex: 0, lastCompletedAt: null }, []), ['T01']);
+  assert.deepStrictEqual(due('yifa_to_spoken_target', atT1, []), ['T01']);
+  assert.deepStrictEqual(due('yifa_to_spoken_target', readyAtT2, []), ['T01']);
+  assert.deepStrictEqual(due('yifa_to_spoken_target', atT1, ['T01']), []);
+  assert.deepStrictEqual(due('yifa_to_spoken_target', readyAtT2, ['T01']), []);
+  assert.deepStrictEqual(due('pronunciation_contrast', atT1, ['T01']), []);
+  assert.deepStrictEqual(due('pronunciation_contrast', readyAtT2, ['T01']), []);
+  assert.deepStrictEqual(due('yifa_to_spoken_target', atT1, [], { skipped: true }), []);
+  assert.deepStrictEqual(due('yifa_to_spoken_target', atT1, [], { admitted: false }), []);
+  assert.deepStrictEqual(due('writing_shadowing', atT1, []), ['T01']);
+  assert.deepStrictEqual(due('writing_shadowing', atT1, ['T01']), ['T02']);
+  assert.deepStrictEqual(due('writing_shadowing', atT1, ['T01', 'T02', 'T03']), []);
+  assert.deepStrictEqual(due('writing_shadowing', readyAtT2, ['T01', 'T02', 'T03']), ['T2']);
+  assert.deepStrictEqual(due('writing_shadowing', waitingAtT2, ['T01', 'T02', 'T03']), []);
+  assert.deepStrictEqual(due('writing_shadowing', waitingAtT2, []), ['T01']);
+  assert.deepStrictEqual(Schedule.dueStages({
+    objective: 'sentence_listen_to_l1',
+    kind: 'sentence',
+    schedule: schedule,
+    sentenceUnitState: { stageIndex: 1, lastCompletedAt: '2020-01-01T00:00:00.000Z' },
+    completedStages: [],
+    now: now,
+  }), ['T02']);
+});
+
+test('passing a waiting T01 catch-up does not advance the chunk cursor', function () {
+  const store = Object.create(null);
+  global.localStorage = {
+    getItem: function (k) {
+      return Object.prototype.hasOwnProperty.call(store, k) ? store[k] : null;
+    },
+    setItem: function (k, v) { store[k] = String(v); },
+    removeItem: function (k) { delete store[k]; },
+  };
+  const Progress = require(path.join(root, 'js/progress.js'));
+  Progress.resetAll();
+  const schedule = JSON.parse(read('data/schedule.json'));
+  const manifest = JSON.parse(read('data/manifest.json'));
+  const now = Date.parse('2026-12-07T12:00:00+08:00');
+  const nowIso = new Date(now).toISOString();
+  const slug = 'goku-semai-roji';
+  const groupJs = read('js/group.js');
+  const afterPass = groupJs.slice(groupJs.indexOf('function afterPass'));
+  assert.ok(afterPass.indexOf('Progress.markPassed(item.meta.quiz_id, item.dueStages, nowIso)') !== -1);
+  assert.ok(afterPass.indexOf('Schedule.shouldAdvanceChunk(chunkState, nowMs, chunkHasDue(chunkId))') !== -1);
+  assert.ok(afterPass.indexOf('if (!chunkHasDue(item.meta.chunk_id))') === -1);
+
+  function seed(stageIndex, lastCompletedAt) {
+    Progress.resetAll();
+    const all = {
+      quizzes: {
+        'pronunciation-contrast-goku-v1': {
+          completedStages: ['T01'],
+          lastReviewedAt: lastCompletedAt,
+        },
+      },
+      chunks: {
+        'goku-semai-roji:1': {
+          stageIndex: stageIndex,
+          lastCompletedAt: lastCompletedAt,
+          updatedAt: lastCompletedAt,
+        },
+      },
+      passages: {},
+      sentences: {},
+      sentenceUnits: {},
+    };
+    global.localStorage.setItem(Progress.KEY, JSON.stringify(all));
+  }
+
+  function completedMap() {
+    const quizzes = JSON.parse(global.localStorage.getItem(Progress.KEY)).quizzes;
+    const out = {};
+    Object.keys(quizzes).forEach(function (id) {
+      out[id] = quizzes[id].completedStages || [];
+    });
+    return out;
+  }
+
+  function chunkStillDue(chunkState) {
+    const done = completedMap();
+    return manifest.quizzes.some(function (meta) {
+      if (meta.kind !== 'chunk' || meta.chunk_id !== 1) return false;
+      return Schedule.dueStages({
+        objective: meta.objective,
+        kind: meta.kind,
+        schedule: schedule,
+        chunkState: chunkState,
+        completedStages: done[meta.quiz_id] || [],
+        now: now,
+        admitted: true,
+        skipped: false,
+      }).length > 0;
+    });
+  }
+
+  function passCatchUp() {
+    const before = Progress.getChunk(slug, 1);
+    const due = Schedule.dueStages({
+      objective: 'yifa_to_spoken_target',
+      kind: 'chunk',
+      schedule: schedule,
+      chunkState: before,
+      completedStages: completedMap()['yifa-to-spoken-target-goku-v1'] || [],
+      now: now,
+      admitted: true,
+      skipped: false,
+    });
+    assert.deepStrictEqual(due, ['T01']);
+    assert.strictEqual(chunkStillDue(before), true);
+    Progress.markPassed('yifa-to-spoken-target-goku-v1', due, nowIso);
+    const marked = Progress.getQuiz('yifa-to-spoken-target-goku-v1');
+    assert.ok(marked.completedStages.indexOf('T01') !== -1);
+    const state = Progress.getChunk(slug, 1);
+    const stillDue = chunkStillDue(state);
+    assert.strictEqual(stillDue, false);
+    assert.deepStrictEqual(Schedule.dueStages({
+      objective: 'yifa_to_spoken_target',
+      kind: 'chunk',
+      schedule: schedule,
+      chunkState: state,
+      completedStages: marked.completedStages,
+      now: now,
+      admitted: true,
+    }), []);
+    assert.deepStrictEqual(Schedule.dueStages({
+      objective: 'pronunciation_contrast',
+      kind: 'chunk',
+      schedule: schedule,
+      chunkState: state,
+      completedStages: ['T01'],
+      now: now,
+      admitted: true,
+    }), []);
+    if (Schedule.shouldAdvanceChunk(state, now, stillDue)) {
+      Progress.advanceChunk(slug, 1, nowIso, { id: 1, text: '極く', already_introduced: true });
+    }
+    return { before: before, after: Progress.getChunk(slug, 1) };
+  }
+
+  const waitingAt = new Date(now - 60 * 1000).toISOString();
+  [Schedule.T1_STAGE_INDEX, Schedule.T1_STAGE_INDEX + 1].forEach(function (stageIndex) {
+    seed(stageIndex, waitingAt);
+    const result = passCatchUp();
+    assert.strictEqual(Schedule.isChunkStageReady(result.before, now), false, 'stage ' + stageIndex);
+    assert.strictEqual(Schedule.shouldAdvanceChunk(result.before, now, false), false);
+    assert.strictEqual(result.after.stageIndex, stageIndex);
+    assert.strictEqual(result.after.lastCompletedAt, waitingAt);
+  });
+
+  const readyAt = '2020-01-01T00:00:00.000Z';
+  seed(Schedule.T1_STAGE_INDEX, readyAt);
+  const ready = Progress.getChunk(slug, 1);
+  assert.strictEqual(Schedule.isChunkStageReady(ready, now), true);
+  assert.strictEqual(Schedule.shouldAdvanceChunk(ready, now, true), false);
+  const advanced = passCatchUp();
+  assert.strictEqual(advanced.after.stageIndex, Schedule.T1_STAGE_INDEX + 1);
+  assert.strictEqual(advanced.after.lastCompletedAt, nowIso);
+  assert.strictEqual(Schedule.shouldAdvanceChunk({ stageIndex: 0, lastCompletedAt: null }, now, false), true);
+  assert.strictEqual(Schedule.shouldAdvanceChunk({ stageIndex: 0, lastCompletedAt: null }, now, true), false);
+});
+
+test('a browser without a recorder stays on the short name and does not pass', function () {
+  installDom();
+  global.MediaRecorder = undefined;
+  Object.defineProperty(global, 'navigator', {
+    configurable: true,
+    writable: true,
+    value: {},
+  });
+  const quiz = loadQuiz();
+  const rootNode = document.createElement('div');
+  let passed = 0;
+  const prevRandom = Math.random;
+  Math.random = function () { return 0.5; };
+  try {
+    QuizRunner.run(quiz, rootNode, { onPass: function () { passed += 1; } });
+    const prompt = find(rootNode, function (node) { return node.className.indexOf('yifa-prompt') !== -1; });
+    assert.strictEqual(prompt.textContent, '極其');
+    click(find(rootNode, function (node) { return node.textContent === '開始錄音'; }));
+    assert.strictEqual(passed, 0);
+    const status = find(rootNode, function (node) { return node.className === 'record-status'; });
+    assert.strictEqual(status.textContent, '呢個瀏覽器未支援錄音。');
+    const page = visibleText(rootNode);
+    assert.ok(page.indexOf(NAME) === -1, page);
+    assert.ok(page.indexOf(SENTENCE) === -1, page);
+    assert.ok(page.indexOf('好') === -1, page);
+    assert.ok(!find(rootNode, function (node) { return node.tagName === 'AUDIO'; }));
+  } finally {
+    Math.random = prevRandom;
+  }
+});
+
+test('the page shows only the drawn short name, then downloads without revealing the Name', async function () {
+  installDom();
+  installRecorder();
+  const downloads = [];
+  const uploads = [];
+  const origAppend = document.body.appendChild;
+  document.body.appendChild = function (child) {
+    if (child && child.download) downloads.push(child.download);
+    return origAppend.call(this, child);
+  };
+  global.fetch = function () {
+    uploads.push('fetch');
+    throw new Error('upload');
+  };
+  global.XMLHttpRequest = function () {
+    uploads.push('xhr');
+  };
+  const quiz = loadQuiz();
+  const rootNode = document.createElement('div');
+  let passed = 0;
+  const prevRandom = Math.random;
+  Math.random = function () { return 0; };
+  try {
+    QuizRunner.run(quiz, rootNode, {
+      onPass: function () { passed += 1; },
+      context: {
+        groupTitle: SENTENCE,
+        groupSlug: 'goku-semai-roji',
+        kind: 'chunk',
+        chunkId: 1,
+        chunkText: NAME,
+      },
+    });
+    const lines = QuizRunner.reportLines(quiz, {
+      groupTitle: SENTENCE,
+      groupSlug: 'goku-semai-roji',
+      kind: 'chunk',
+      chunkId: 1,
+      chunkText: NAME,
+    });
+    assert.strictEqual(lines[0].value, HEADING + '（yifa_to_spoken_target）');
+    const report = QuizRunner.formatReport(quiz, {
+      groupTitle: SENTENCE,
+      groupSlug: 'goku-semai-roji',
+      kind: 'chunk',
+      chunkId: 1,
+      chunkText: NAME,
+    });
+    assert.ok(report.indexOf(NAME) === -1, report);
+    assert.ok(report.indexOf(SENTENCE) === -1, report);
+    assert.ok(report.indexOf('好') === -1, report);
+    const prompt = find(rootNode, function (node) { return node.className.indexOf('yifa-prompt') !== -1; });
+    assert.ok(prompt);
+    assert.strictEqual(prompt.textContent, '極之');
+    assert.ok(!find(rootNode, function (node) { return node.className === 'instruction'; }));
+    assert.ok(!find(rootNode, function (node) { return node.className.indexOf('gloss') !== -1; }));
+    assert.ok(!find(rootNode, function (node) { return node.className === 'self-check'; }));
+    assert.ok(!find(rootNode, function (node) { return node.tagName === 'AUDIO'; }));
+    assert.ok(!find(rootNode, function (node) { return node.textContent === '完成跟讀'; }));
+    assert.ok(!find(rootNode, function (node) { return node.textContent === '正確！'; }));
+    let page = visibleText(rootNode);
+    assert.ok(page.indexOf(NAME) === -1, page);
+    assert.ok(page.indexOf(SENTENCE) === -1, page);
+    assert.ok(page.indexOf('好') === -1, page);
+    assert.ok(page.indexOf('程度極高') === -1, page);
+    assert.ok(page.indexOf('極之') !== -1);
+    assert.strictEqual(passed, 0);
+    assert.strictEqual(downloads.length, 0);
+    click(find(rootNode, function (node) { return node.textContent === '開始錄音'; }));
+    await flush();
+    assert.strictEqual(passed, 0);
+    assert.ok(!find(rootNode, function (node) { return node.tagName === 'AUDIO'; }));
+    assert.ok(page.indexOf(NAME) === -1);
+    click(find(rootNode, function (node) { return node.textContent === '停止錄音'; }));
+    assert.strictEqual(passed, 1);
+    assert.strictEqual(downloads.length, 1);
+    assert.ok(/^Q34_極く_極之_\d{8}-\d{6}_HKT\.webm$/.test(downloads[0]), downloads[0]);
+    assert.strictEqual(uploads.length, 0);
+    page = visibleText(rootNode) + visibleText(document.body);
+    assert.ok(page.indexOf(NAME) === -1, page);
+    assert.ok(page.indexOf(downloads[0]) === -1, page);
+    assert.ok(page.indexOf('正確') === -1, page);
+    assert.ok(!find(rootNode, function (node) { return node.tagName === 'AUDIO'; }));
+    assert.ok(!find(document.body, function (node) { return node.tagName === 'AUDIO'; }));
+    const feedback = find(rootNode, function (node) {
+      return node.className && node.className.indexOf('quiz-feedback') !== -1;
+    });
+    assert.strictEqual(feedback.textContent, '');
+  } finally {
+    Math.random = prevRandom;
+  }
+});
+
+function finish() {
+  if (failed.length) {
+    console.error(failed.length + ' failed');
+    process.exit(1);
+  }
+  console.log('all yifa-to-spoken-target tests passed');
+}
+
+Promise.resolve().then(function wait() {
+  if (!pending.length) return finish();
+  const batch = pending.splice(0, pending.length);
+  return Promise.all(batch).then(wait);
+}).catch(function (err) {
+  console.error(err && err.stack ? err.stack : err);
+  process.exit(1);
+});

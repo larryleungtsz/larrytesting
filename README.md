@@ -2,7 +2,7 @@
 
 呢個係 Passage Group 練習站嘅**測試副本**。架構同正式站一樣。唔係正式站。而家只得一條測試 passage。Q32 `form_familiarity`（詞形熟悉，劃出詞）同 Q31 `handwriting_shadowing`（手寫跟讀）嘅 runner 同題目 JSON 仲喺度，但冇登記喺 manifest，所以開始練習唔會出到劃詞題，亦唔會出到手寫板。
 
-Q33 `pronunciation_contrast`（讀音對比）登記咗四題：`pronunciation-contrast-goku-v1`（極く）、`pronunciation-contrast-semai-v1`（狭い）、`pronunciation-contrast-rojino-v1`（路地の）同 `pronunciation-contrast-okuni-v1`（奥に）。開始練習會出呢四題，唔會出 Q31，亦唔會出 Q32。Q31 同 Q32 嘅 JSON 可以留喺 `data/quizzes/`，但未登記。
+Q34 `yifa_to_spoken_target`（譯法 → 讀出目標詞）登記咗一題：`yifa-to-spoken-target-goku-v1`（極く，chunk 1）。Q33 `pronunciation_contrast`（讀音對比）登記咗四題：`pronunciation-contrast-goku-v1`（極く）、`pronunciation-contrast-semai-v1`（狭い）、`pronunciation-contrast-rojino-v1`（路地の）同 `pronunciation-contrast-okuni-v1`（奥に）。開始練習會出 Q34 同呢四題 Q33，唔會出 Q31，亦唔會出 Q32。同一個 chunk 如果 Q34 同 Q33 一齊到期，會先做 Q34，再做 Q33。Q31 同 Q32 嘅 JSON 可以留喺 `data/quizzes/`，但未登記。
 
 | | |
 |---|---|
@@ -23,7 +23,9 @@ Q33 `pronunciation_contrast`（讀音對比）登記咗四題：`pronunciation-c
 
 句子：極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。
 
-首頁會見到呢句。Slug 係 `goku-semai-roji`。10 個 chunk 都標 `already_introduced`。`form_familiarity` 同 `handwriting_shadowing` 仍然排喺 chunk schedule 嘅 T01（同 `input_method`、`sounding_to_writing`、`writing_to_sounding` 一樣，只得呢一檔），但 manifest 冇詞形熟悉題，亦冇手寫題，時間表唔會自己發明題目。`pronunciation_contrast` 都喺 T01，而且 manifest 有 `pronunciation-contrast-goku-v1`（極く）、`pronunciation-contrast-semai-v1`（狭い）、`pronunciation-contrast-rojino-v1`（路地の）同 `pronunciation-contrast-okuni-v1`（奥に），所以第一次打開會到期呢四題 Q33。`writing_shadowing` 仍然係 T01、T02、T03、T2、T6、T11、T16，就算而家冇 Q13 題目。
+首頁會見到呢句。Slug 係 `goku-semai-roji`。10 個 chunk 都標 `already_introduced`。`form_familiarity` 同 `handwriting_shadowing` 仍然排喺 chunk schedule 嘅 T01（同 `input_method`、`sounding_to_writing`、`writing_to_sounding` 一樣，只得呢一檔），但 manifest 冇詞形熟悉題，亦冇手寫題，時間表唔會自己發明題目。`pronunciation_contrast` 都喺 T01，而且 manifest 有 `pronunciation-contrast-goku-v1`（極く）、`pronunciation-contrast-semai-v1`（狭い）、`pronunciation-contrast-rojino-v1`（路地の）同 `pronunciation-contrast-okuni-v1`（奥に）。`yifa_to_spoken_target` 同樣只排喺 chunk schedule 嘅 T01，manifest 有 `yifa-to-spoken-target-goku-v1`（極く）。所以第一次打開會到期極く嘅 Q34，再到期呢四題 Q33。同一 chunk 嘅次序係明確 objective 順序：`yifa_to_spoken_target` 先過 `pronunciation_contrast`，唔係字母序。其他 kind、level、chunk 次序冇改。如果極く已經離開 T01（Q33 做完，chunk 去到 T02、T1 或更後），而 Q34 未完成過 T01，Q34 仍然會到期，補做嗰個最早未完成、又唔遲過而家 stage 嘅檔。一次只補一檔。Q34 補完 T01 之後唔會再喺後面嘅 stage 出現，因為佢只排 T01。已經完成 T01 嘅 Q33 唔會再出。如果而家嘅 stage 仲未到時間，補做完呢個較早嘅 T01 唔會推進 chunk，亦唔會改寫 lastCompletedAt。只有而家嘅 stage 已經可以做、而且呢個 chunk 再冇到期題，先至會去下一檔。`writing_shadowing` 仍然係 T01、T02、T03、T2、T6、T11、T16，就算而家冇 Q13 題目。
+
+Q34 `yifa-to-spoken-target-goku-v1`（極く）點樣運作。唔係 Q15 `mother_to_target_language`。得一頁。呢題喺畫面嗰陣，頁頂唔顯示成句，因為成句入面有答案「極く」。標題係「譯法 → 讀出目標詞」。提示只顯示一個隨機抽到嘅譯法簡稱，範圍係已確認嘅同一意思：極之、極、極其、非常。唔顯示「好」，亦唔顯示其他譯法。唔顯示場合、例子、Gloss、正式 Name。提示冇指令句。冇音檔，唔會自動播。學習者自己讀出「極く」。冇即場檢查、冇評分、冇語音識別、冇自評剔叉。錄完只會下載一個本機檔，唔會上傳，亦唔會播官方 chunk 音，亦唔會再顯示 Name。檔名係 `Q34_{chunk_name}_{drawn_yifa_short_name}_{yyyyMMdd-HHmmss}_HKT.{ext}`，時間係 Asia/Hong_Kong。副檔名跟瀏覽器錄音（例如 webm）。
 
 Q33 `pronunciation-contrast-goku-v1`（極く）點樣運作。每次作答先打亂已確認讀音嘅次序，每一款隨機抽 1 段官方短音，用 `passage_palace_url`、`sentence_name`、`youtube_video_id` 確保唔係同一句。呢個次序成題共用：「讀音1」然後「讀音2」。兩頁都要過先算過，頁序固定。第一頁把兩段分入「1個音」或者「2個音」。第二頁同一對片段，分入「尾部有烏音」或者「無烏音」。箱名左右固定，唔會對調。撳一段再撳個箱，或者拖入個箱，都可以改放。兩段都放咗而且放啱先算過。未放齊或者放錯，停留喺同一頁，顯示「分類不對」。已經放喺正確箱嘅讀音會標「啱」；一個箱要入面啱晒、又冇其他讀音，先至標「啱」。未放或者放錯嘅讀音唔會標，亦唔會講出應該去邊。再搬任何一張，啱標同「分類不對」會一齊收起，可以再撳「提交」。第一頁提交啱，會顯示「答啱 到下一題！」，大約一秒後先去第二頁，第二頁唔會自動播。嗰一秒再撳「提交」唔會跳過。第二頁提交啱，顯示「答啱！」，測驗完成。每個「讀音」有自己嘅「播放」，0.25×，撳先播，可以再撳再聽。播一個唔會開或者停另一個。唔會播完自動跳頁，亦唔會一打開就播。標籤只係次序，唔係讀音類型名。唔顯示詞名、句子、字幕或者 caption。冇跟讀錄音。音檔用 flashcard-app 已經切好嘅 commit-pin wav，呢度唔會再切。做完想再聽，清 `website-manager-progress-v2-test`。日後如果多一款已確認讀音，兩頁都會多「讀音3」一齊分類。而家唔會自己加第三款或者多個箱。
 
@@ -91,9 +93,10 @@ node test/writing-shadowing.test.js
 node test/handwriting-shadowing.test.js
 node test/form-familiarity.test.js
 node test/pronunciation-contrast.test.js
+node test/yifa-to-spoken-target.test.js
 ```
 
-正式站用來鎖 live 題庫嘅 `test/sentence-runners.test.js` 同 `test/softgo-live.test.js` 冇抄過嚟。呢度唔可以有 live 題目。測試 manifest 登記四題 Q33：`pronunciation-contrast-goku-v1`（極く）、`pronunciation-contrast-semai-v1`（狭い）、`pronunciation-contrast-rojino-v1`（路地の）同 `pronunciation-contrast-okuni-v1`（奥に）。冇登記 Q31 同 Q32。10 題 Q32 `form_familiarity`（`form-familiarity-goku-v1` 至 `form-familiarity-miotoshiteshimau-v1`）同 10 題 `handwriting_shadowing` JSON 仲喺 repo，但唔喺 manifest。
+正式站用來鎖 live 題庫嘅 `test/sentence-runners.test.js` 同 `test/softgo-live.test.js` 冇抄過嚟。呢度唔可以有 live 題目。測試 manifest 登記一題 Q34 `yifa-to-spoken-target-goku-v1`（極く），同四題 Q33：`pronunciation-contrast-goku-v1`（極く）、`pronunciation-contrast-semai-v1`（狭い）、`pronunciation-contrast-rojino-v1`（路地の）同 `pronunciation-contrast-okuni-v1`（奥に）。同一個 chunk 先出 Q34，再出 Q33。冇登記 Q31 同 Q32。10 題 Q32 `form_familiarity`（`form-familiarity-goku-v1` 至 `form-familiarity-miotoshiteshimau-v1`）同 10 題 `handwriting_shadowing` JSON 仲喺 repo，但唔喺 manifest。
 
 ## 檔案
 
@@ -104,9 +107,9 @@ stats.html          統計、匯出／匯入。雲端未設定
 export.html         手機匯出／匯入
 css/app.css
 js/                 schedule、progress、timing、quiz runner、sync（未連接）
-data/schedule.json  SRS 時間表（chunk 有 handwriting_shadowing 同 form_familiarity @ T01，以及 writing_shadowing，同 writing_to_sounding、sounding_to_writing、input_method @ T01）
+data/schedule.json  SRS 時間表（chunk 有 yifa_to_spoken_target、pronunciation_contrast、handwriting_shadowing 同 form_familiarity @ T01，以及 writing_shadowing，同 writing_to_sounding、sounding_to_writing、input_method @ T01）
 data/groups.json    goku-semai-roji
-data/manifest.json  登記 pronunciation-contrast-goku-v1、pronunciation-contrast-semai-v1、pronunciation-contrast-rojino-v1 同 pronunciation-contrast-okuni-v1（冇登記 form_familiarity，亦冇登記 handwriting_shadowing）
-data/quizzes/       pronunciation-contrast-goku-v1.json、pronunciation-contrast-semai-v1.json、pronunciation-contrast-rojino-v1.json 同 pronunciation-contrast-okuni-v1.json（已登記），handwriting-roji-1-v1.json … 10（未登記），form-familiarity-goku-v1.json 至 form-familiarity-miotoshiteshimau-v1.json（未登記）
+data/manifest.json  登記 yifa-to-spoken-target-goku-v1、pronunciation-contrast-goku-v1、pronunciation-contrast-semai-v1、pronunciation-contrast-rojino-v1 同 pronunciation-contrast-okuni-v1（冇登記 form_familiarity，亦冇登記 handwriting_shadowing）
+data/quizzes/       yifa-to-spoken-target-goku-v1.json、pronunciation-contrast-goku-v1.json、pronunciation-contrast-semai-v1.json、pronunciation-contrast-rojino-v1.json 同 pronunciation-contrast-okuni-v1.json（已登記），handwriting-roji-1-v1.json … 10（未登記），form-familiarity-goku-v1.json 至 form-familiarity-miotoshiteshimau-v1.json（未登記）
 supabase/schema.sql 參考。唔好跑喺正式 project
 ```

@@ -1,0 +1,54 @@
+{
+  "quiz_id": "yifa-to-spoken-target-goku-v1",
+  "objective": "yifa_to_spoken_target",
+  "q_number": "Q34",
+  "not_written_to_chunk_quiz_objectives": true,
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 1,
+    "text": "極く",
+    "name": "極く",
+    "lexicon_url": "https://app.notion.com/p/4113b2a72956817db787d2b54c94a30e"
+  },
+  "confirmed_senses": [
+    {
+      "sense_id": "S1",
+      "sense_name": "極く｜S1｜程度極高",
+      "yifa_short_name_pool": ["極之", "極", "極其", "非常"],
+      "yifa_ids": ["S1-T1", "S1-T2", "S1-T3", "S1-T4"]
+    }
+  ],
+  "yifa_short_name_pool": ["極之", "極", "極其", "非常"],
+  "excluded_yifa": ["好"],
+  "total_pages": 1,
+  "runtime_rules": {
+    "total_pages": 1,
+    "independent_of_q15": true,
+    "sense_scope": "random_draw_only_within_the_same_confirmed_sense",
+    "prompt_pick": "random_one_from_same_sense_yifa_short_name_pool",
+    "prompt_shows": "drawn_yifa_short_name_only",
+    "do_not_show_on_prompt": ["occasions", "examples", "name", "gloss_as_fixed_prompt", "unconfirmed_or_excluded_yifa", "instruction_sentence"],
+    "autoplay": false,
+    "play_audio_on_prompt": false,
+    "play_official_chunk_audio_after_recording": false,
+    "show_name": false,
+    "show_name_after_recording": false,
+    "recording": true,
+    "learner_speaks": "chunk.name",
+    "self_check": false,
+    "asr": false,
+    "scoring": false,
+    "check_recording": false,
+    "on_recording_complete": "local_download_only_no_feedback_no_name_no_official_audio"
+  },
+  "recording_retention": {
+    "phase": "trial",
+    "destination": "local_download_only",
+    "do_not_upload_to_test_site": true,
+    "timezone": "Asia/Hong_Kong",
+    "must_record": ["chunk_name", "drawn_yifa_short_name", "recorded_at"],
+    "filename_pattern": "Q34_{chunk_name}_{drawn_yifa_short_name}_{yyyyMMdd-HHmmss}_HKT.{ext}"
+  }
+}

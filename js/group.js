@@ -19,7 +19,7 @@
       : Promise.resolve();
   const [groupsRes, manifestRes, scheduleRes] = await Promise.all([
     fetch('data/groups.json'),
-    fetch('data/manifest.json?v=20261206rojiokuniq33'),
+    fetch('data/manifest.json?v=20261207q34goku'),
     fetch('data/schedule.json'),
     syncReady,
   ]);
@@ -36,6 +36,7 @@
   const SOUNDING_HEADING = 'Sounding → 詞寫法';
   const WRITING_TO_SOUNDING_HEADING = '詞寫法 → Sounding';
   const FORM_FAMILIARITY_HEADING = '詞形熟悉';
+  const YIFA_SPOKEN_HEADING = '譯法 → 讀出目標詞';
   // A sounding-only group keeps this heading for the whole practice page.
   // The passage sentence is the Names joined together, so it cannot sit in the h1
   // before the quiz, during it, or after a pass.
@@ -50,14 +51,17 @@
 
   function showRunningTitle(quiz) {
     // The passage title is the full sentence, which contains every official Name.
-    // Keep it off the page while an input_method, sounding_to_writing, or
-    // form_familiarity question is on screen. The heading is the objective label,
-    // not 「{Name} - …」.
+    // Keep it off the page while an input_method, sounding_to_writing,
+    // form_familiarity, or yifa_to_spoken_target question is on screen.
+    // The heading is the objective label, not 「{Name} - …」.
     // writing_to_sounding uses its own label and must not put the sounding in the h1.
+    // Q34's sentence contains the spoken target, so the heading stays the
+    // objective label for the whole time that question is on screen.
     if (quiz && quiz.objective === 'input_method') titleEl.textContent = '輸入法';
     else if (quiz && quiz.objective === 'sounding_to_writing') titleEl.textContent = SOUNDING_HEADING;
     else if (quiz && quiz.objective === 'writing_to_sounding') titleEl.textContent = WRITING_TO_SOUNDING_HEADING;
     else if (quiz && quiz.objective === 'form_familiarity') titleEl.textContent = FORM_FAMILIARITY_HEADING;
+    else if (quiz && quiz.objective === 'yifa_to_spoken_target') titleEl.textContent = YIFA_SPOKEN_HEADING;
     else showPassageTitle();
   }
   const nowParam = params.get('now');
@@ -150,29 +154,9 @@
     }
     // L1 → L2 → L3 chunks, then Sentence units, then Passage.
     // Groups with no due Sentence quizzes keep the old chunk-then-passage order.
-    due.sort((a, b) => {
-      const rank = (kind) => (kind === 'sentence' ? 1 : kind === 'passage' ? 2 : 0);
-      const ka = rank(a.meta.kind);
-      const kb = rank(b.meta.kind);
-      if (ka !== kb) return ka - kb;
-      if (ka === 0) {
-        const la = a.meta.level ?? 99;
-        const lb = b.meta.level ?? 99;
-        if (la !== lb) return la - lb;
-        const ca = a.meta.chunk_id ?? 0;
-        const cb = b.meta.chunk_id ?? 0;
-        if (ca !== cb) return ca - cb;
-      }
-      if (ka === 1) {
-        const sa = String(a.meta.sentence_id || '');
-        const sb = String(b.meta.sentence_id || '');
-        if (sa !== sb) return sa.localeCompare(sb);
-      }
-      return (
-        (a.meta.objective || '').localeCompare(b.meta.objective || '') ||
-        a.meta.quiz_id.localeCompare(b.meta.quiz_id)
-      );
-    });
+    // Same kind / level / chunk: explicit objective order, then quiz_id.
+    // Q34 yifa_to_spoken_target is before Q33 pronunciation_contrast.
+    due.sort((a, b) => Schedule.compareDueQueueItems(a, b));
     return due;
   }
 
@@ -432,13 +416,14 @@
     Progress.markPassed(item.meta.quiz_id, item.dueStages, nowIso);
 
     if (item.meta.kind === 'chunk') {
-      if (!chunkHasDue(item.meta.chunk_id)) {
-        Progress.advanceChunk(
-          slug,
-          item.meta.chunk_id,
-          nowIso,
-          chunkMeta(item.meta.chunk_id)
-        );
+      // markPassed already ran, so chunkHasDue sees this quiz's catch-up
+      // label as completed. Advance only if the current stage is ready and
+      // nothing else on the chunk is due. A T01 catch-up while T1 or T2
+      // is still waiting must not move the cursor.
+      const chunkId = item.meta.chunk_id;
+      const chunkState = Progress.getChunk(slug, chunkId);
+      if (Schedule.shouldAdvanceChunk(chunkState, nowMs, chunkHasDue(chunkId))) {
+        Progress.advanceChunk(slug, chunkId, nowIso, chunkMeta(chunkId));
       }
     } else if (item.meta.kind === 'passage') {
       if (!passageHasDue()) {
@@ -568,7 +553,8 @@
       firstObjective === 'input_method' ||
       firstObjective === 'sounding_to_writing' ||
       firstObjective === 'writing_to_sounding' ||
-      firstObjective === 'form_familiarity'
+      firstObjective === 'form_familiarity' ||
+      firstObjective === 'yifa_to_spoken_target'
     ) {
       showRunningTitle(queue[0].meta);
     }

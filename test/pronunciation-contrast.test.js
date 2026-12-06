@@ -1,10 +1,10 @@
 /**
  * Q33 pronunciation_contrast on the test site.
- * Four registered quizzes: pronunciation-contrast-goku-v1 for 極く,
+ * Four registered Q33 quizzes: pronunciation-contrast-goku-v1 for 極く,
  * pronunciation-contrast-semai-v1 for 狭い,
  * pronunciation-contrast-rojino-v1 for 路地の,
  * and pronunciation-contrast-okuni-v1 for 奥に.
- * Q31 and Q32 stay out of the manifest.
+ * Q34 yifa-to-spoken-target-goku-v1 is also registered. Q31 and Q32 stay out.
  *   node test/pronunciation-contrast.test.js
  */
 'use strict';
@@ -363,7 +363,7 @@ test('the shipped quiz keeps the commit-pin audio and the two fixed classificati
   assert.ok(runner.indexOf("showFail(slide.fail_message || CONTRAST_FAIL_MESSAGE)") !== -1);
   assert.ok(runner.indexOf('握') === -1);
   assert.ok(runner.indexOf('撿') === -1);
-  assert.strictEqual(manifest.quizzes.length, 4);
+  assert.strictEqual(manifest.quizzes.length, 5);
   assert.strictEqual(manifest.quizzes[0].quiz_id, quiz.quiz_id);
   assert.strictEqual(manifest.quizzes[0].objective, 'pronunciation_contrast');
   assert.strictEqual(manifest.quizzes[0].chunk_id, 1);
@@ -810,7 +810,7 @@ test('狭い is the second registered Q33 and matches the reviewed ship audio', 
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 4);
+  assert.strictEqual(manifest.quizzes.length, 5);
   assert.strictEqual(manifest.quizzes[0].quiz_id, 'pronunciation-contrast-goku-v1');
   assert.strictEqual(manifest.quizzes[0].chunk_id, 1);
   assert.strictEqual(manifest.quizzes[1].quiz_id, 'pronunciation-contrast-semai-v1');
@@ -1336,12 +1336,13 @@ test('路地の is the third registered Q33 and keeps the three-bin ship audio',
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 4);
+  assert.strictEqual(manifest.quizzes.length, 5);
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
     'pronunciation-contrast-goku-v1',
     'pronunciation-contrast-semai-v1',
     'pronunciation-contrast-rojino-v1',
     'pronunciation-contrast-okuni-v1',
+    'yifa-to-spoken-target-goku-v1',
   ]);
   assert.strictEqual(manifest.quizzes[2].objective, 'pronunciation_contrast');
   assert.strictEqual(manifest.quizzes[2].kind, 'chunk');

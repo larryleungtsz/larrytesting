@@ -80,6 +80,17 @@
     return now >= unlockedAt;
   }
 
+  /**
+   * Move the chunk cursor only when this stage is unlocked and no quiz
+   * on the chunk is still due. Completing an earlier catch-up while the
+   * current stage is waiting must leave stageIndex and lastCompletedAt
+   * alone. hasRemainingDue is checked after the pass is recorded.
+   */
+  function shouldAdvanceChunk(chunkState, now, hasRemainingDue) {
+    if (hasRemainingDue) return false;
+    return isChunkStageReady(chunkState, now);
+  }
+
   /** ISO / ms when the chunk's current stage becomes ready (null if already or unknown). */
   function chunkStageReadyAt(chunkState) {
     const state = chunkState || defaultChunkState();
@@ -442,8 +453,37 @@
   }
 
   /**
+   * Earliest planned chunk label at or before the current stage that this
+   * quiz has not completed. One label only. The current label is due only
+   * when that stage is ready. An earlier missed label is due even while the
+   * current stage is still waiting, so a quiz planned only at T01 still
+   * appears after the chunk has moved on. Passage and sentence timelines
+   * do not use this.
+   */
+  function chunkCatchUpLabel(labels, stageIndex, planned, done, state, now) {
+    let earliest = null;
+    let earliestIndex = Infinity;
+    for (let i = 0; i < planned.length; i++) {
+      const label = planned[i];
+      const idx = labels.indexOf(label);
+      if (idx < 0 || idx > stageIndex) continue;
+      if (done.has(label)) continue;
+      if (idx < earliestIndex) {
+        earliestIndex = idx;
+        earliest = label;
+      }
+    }
+    if (!earliest) return [];
+    if (earliestIndex === stageIndex && !isChunkStageReady(state, now)) return [];
+    return [earliest];
+  }
+
+  /**
    * Due stage labels for one quiz under completion-based unlock.
-   * Only the timeline's current stage can be due (once ready and not yet marked on quiz).
+   * Passage and sentence: only the timeline's current stage can be due
+   * (once ready and not yet marked on that quiz).
+   * Chunk: the current stage, plus catch-up of the earliest uncompleted
+   * planned label at or before that stage. One label, not every miss.
    * Pass admitted=false to suppress chunk dues for a chunk not yet admitted.
    * Pass underChunkGate, or underChunksLeftDense=false, to hide sentence-layer
    * dues until every Keep chunk under that sentence has left dense.
@@ -512,17 +552,67 @@
     const state = chunkState || defaultChunkState();
     const si = state.stageIndex | 0;
     if (si < 0 || si >= labels.length) return [];
-    if (!isChunkStageReady(state, now)) return [];
-    const label = labels[si];
     const planned = (schedule.chunk_schedule || {})[objective] || [];
-    if (!planned.includes(label)) return [];
-    if (done.has(label)) return [];
-    return [label];
+    return chunkCatchUpLabel(labels, si, planned, done, state, now);
   }
 
   function latestDueStage(due) {
     if (!due.length) return null;
     return due[due.length - 1];
+  }
+
+  /**
+   * Explicit same-chunk objective order. When two due quizzes use
+   * objectives that are both in this list, the earlier entry is practiced
+   * first. Q34 yifa_to_spoken_target stays ahead of Q33
+   * pronunciation_contrast. Alphabetical localeCompare would do the
+   * opposite. Objectives outside this list, and a listed objective
+   * compared with an unlisted one, keep localeCompare, so unrelated
+   * objectives stay where they were.
+   */
+  const OBJECTIVE_PRACTICE_ORDER = [
+    'yifa_to_spoken_target',
+    'pronunciation_contrast',
+  ];
+
+  function compareObjectives(a, b) {
+    const left = a || '';
+    const right = b || '';
+    if (left === right) return 0;
+    const ia = OBJECTIVE_PRACTICE_ORDER.indexOf(left);
+    const ib = OBJECTIVE_PRACTICE_ORDER.indexOf(right);
+    if (ia !== -1 && ib !== -1 && ia !== ib) return ia - ib;
+    return String(left).localeCompare(String(right));
+  }
+
+  /**
+   * Due-queue order: kind (chunk, then sentence, then passage), then
+   * level, then chunk_id, then sentence_id, then objective, then quiz_id.
+   * Kind, level, and chunk_id are unchanged. Objective order is
+   * compareObjectives, not a bare localeCompare.
+   */
+  function compareDueQueueItems(a, b) {
+    const rank = (kind) => (kind === 'sentence' ? 1 : kind === 'passage' ? 2 : 0);
+    const ka = rank(a.meta.kind);
+    const kb = rank(b.meta.kind);
+    if (ka !== kb) return ka - kb;
+    if (ka === 0) {
+      const la = a.meta.level ?? 99;
+      const lb = b.meta.level ?? 99;
+      if (la !== lb) return la - lb;
+      const ca = a.meta.chunk_id ?? 0;
+      const cb = b.meta.chunk_id ?? 0;
+      if (ca !== cb) return ca - cb;
+    }
+    if (ka === 1) {
+      const sa = String(a.meta.sentence_id || '');
+      const sb = String(b.meta.sentence_id || '');
+      if (sa !== sb) return sa.localeCompare(sb);
+    }
+    return (
+      compareObjectives(a.meta.objective, b.meta.objective) ||
+      a.meta.quiz_id.localeCompare(b.meta.quiz_id)
+    );
   }
 
   function formatHKT(ms) {
@@ -547,6 +637,7 @@
     defaultSentenceState,
     defaultSentenceUnitState,
     isChunkStageReady,
+    shouldAdvanceChunk,
     chunkStageReadyAt,
     isChunkInDense,
     isAlreadyIntroduced,
@@ -572,6 +663,9 @@
     fastForwardVacuousSentenceUnits,
     dueStages,
     latestDueStage,
+    OBJECTIVE_PRACTICE_ORDER,
+    compareObjectives,
+    compareDueQueueItems,
     formatHKT,
     HOUR_MS,
     DAY_MS,
