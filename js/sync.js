@@ -32,6 +32,7 @@
         return Promise.resolve();
       },
       onLocalWrite: function () {},
+      currentUser: function () { return ''; },
     };
     return;
   }
@@ -660,6 +661,11 @@
     return String(email).trim().toLowerCase();
   }
 
+  /** Signed-in Google account on this test site, or '' when signed out. */
+  function currentUser() {
+    return state.email ? String(state.email) : '';
+  }
+
   function ensureMapping(sb, user) {
     var email = userEmail(user);
     var cfg = readConfig();
@@ -1145,6 +1151,7 @@ function syncOnce() {
     ready: ready,
     onLocalWrite: onLocalWrite,
     syncNow: syncNow,
+    currentUser: currentUser,
     OWNER_ID: OWNER_ID,
     decidePageReload: decidePageReload,
     shouldRefreshPracticeQueue: shouldRefreshPracticeQueue,
