@@ -80,6 +80,17 @@
     return now >= unlockedAt;
   }
 
+  /**
+   * Move the chunk cursor only when this stage is unlocked and no quiz
+   * on the chunk is still due. Completing an earlier catch-up while the
+   * current stage is waiting must leave stageIndex and lastCompletedAt
+   * alone. hasRemainingDue is checked after the pass is recorded.
+   */
+  function shouldAdvanceChunk(chunkState, now, hasRemainingDue) {
+    if (hasRemainingDue) return false;
+    return isChunkStageReady(chunkState, now);
+  }
+
   /** ISO / ms when the chunk's current stage becomes ready (null if already or unknown). */
   function chunkStageReadyAt(chunkState) {
     const state = chunkState || defaultChunkState();
@@ -626,6 +637,7 @@
     defaultSentenceState,
     defaultSentenceUnitState,
     isChunkStageReady,
+    shouldAdvanceChunk,
     chunkStageReadyAt,
     isChunkInDense,
     isAlreadyIntroduced,

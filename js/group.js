@@ -416,13 +416,14 @@
     Progress.markPassed(item.meta.quiz_id, item.dueStages, nowIso);
 
     if (item.meta.kind === 'chunk') {
-      if (!chunkHasDue(item.meta.chunk_id)) {
-        Progress.advanceChunk(
-          slug,
-          item.meta.chunk_id,
-          nowIso,
-          chunkMeta(item.meta.chunk_id)
-        );
+      // markPassed already ran, so chunkHasDue sees this quiz's catch-up
+      // label as completed. Advance only if the current stage is ready and
+      // nothing else on the chunk is due. A T01 catch-up while T1 or T2
+      // is still waiting must not move the cursor.
+      const chunkId = item.meta.chunk_id;
+      const chunkState = Progress.getChunk(slug, chunkId);
+      if (Schedule.shouldAdvanceChunk(chunkState, nowMs, chunkHasDue(chunkId))) {
+        Progress.advanceChunk(slug, chunkId, nowIso, chunkMeta(chunkId));
       }
     } else if (item.meta.kind === 'passage') {
       if (!passageHasDue()) {

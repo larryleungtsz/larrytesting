@@ -504,6 +504,143 @@ test('chunk catch-up returns one earlier label and does not revive a finished Q3
   }), ['T02']);
 });
 
+test('passing a waiting T01 catch-up does not advance the chunk cursor', function () {
+  const store = Object.create(null);
+  global.localStorage = {
+    getItem: function (k) {
+      return Object.prototype.hasOwnProperty.call(store, k) ? store[k] : null;
+    },
+    setItem: function (k, v) { store[k] = String(v); },
+    removeItem: function (k) { delete store[k]; },
+  };
+  const Progress = require(path.join(root, 'js/progress.js'));
+  Progress.resetAll();
+  const schedule = JSON.parse(read('data/schedule.json'));
+  const manifest = JSON.parse(read('data/manifest.json'));
+  const now = Date.parse('2026-12-07T12:00:00+08:00');
+  const nowIso = new Date(now).toISOString();
+  const slug = 'goku-semai-roji';
+  const groupJs = read('js/group.js');
+  const afterPass = groupJs.slice(groupJs.indexOf('function afterPass'));
+  assert.ok(afterPass.indexOf('Progress.markPassed(item.meta.quiz_id, item.dueStages, nowIso)') !== -1);
+  assert.ok(afterPass.indexOf('Schedule.shouldAdvanceChunk(chunkState, nowMs, chunkHasDue(chunkId))') !== -1);
+  assert.ok(afterPass.indexOf('if (!chunkHasDue(item.meta.chunk_id))') === -1);
+
+  function seed(stageIndex, lastCompletedAt) {
+    Progress.resetAll();
+    const all = {
+      quizzes: {
+        'pronunciation-contrast-goku-v1': {
+          completedStages: ['T01'],
+          lastReviewedAt: lastCompletedAt,
+        },
+      },
+      chunks: {
+        'goku-semai-roji:1': {
+          stageIndex: stageIndex,
+          lastCompletedAt: lastCompletedAt,
+          updatedAt: lastCompletedAt,
+        },
+      },
+      passages: {},
+      sentences: {},
+      sentenceUnits: {},
+    };
+    global.localStorage.setItem(Progress.KEY, JSON.stringify(all));
+  }
+
+  function completedMap() {
+    const quizzes = JSON.parse(global.localStorage.getItem(Progress.KEY)).quizzes;
+    const out = {};
+    Object.keys(quizzes).forEach(function (id) {
+      out[id] = quizzes[id].completedStages || [];
+    });
+    return out;
+  }
+
+  function chunkStillDue(chunkState) {
+    const done = completedMap();
+    return manifest.quizzes.some(function (meta) {
+      if (meta.kind !== 'chunk' || meta.chunk_id !== 1) return false;
+      return Schedule.dueStages({
+        objective: meta.objective,
+        kind: meta.kind,
+        schedule: schedule,
+        chunkState: chunkState,
+        completedStages: done[meta.quiz_id] || [],
+        now: now,
+        admitted: true,
+        skipped: false,
+      }).length > 0;
+    });
+  }
+
+  function passCatchUp() {
+    const before = Progress.getChunk(slug, 1);
+    const due = Schedule.dueStages({
+      objective: 'yifa_to_spoken_target',
+      kind: 'chunk',
+      schedule: schedule,
+      chunkState: before,
+      completedStages: completedMap()['yifa-to-spoken-target-goku-v1'] || [],
+      now: now,
+      admitted: true,
+      skipped: false,
+    });
+    assert.deepStrictEqual(due, ['T01']);
+    assert.strictEqual(chunkStillDue(before), true);
+    Progress.markPassed('yifa-to-spoken-target-goku-v1', due, nowIso);
+    const marked = Progress.getQuiz('yifa-to-spoken-target-goku-v1');
+    assert.ok(marked.completedStages.indexOf('T01') !== -1);
+    const state = Progress.getChunk(slug, 1);
+    const stillDue = chunkStillDue(state);
+    assert.strictEqual(stillDue, false);
+    assert.deepStrictEqual(Schedule.dueStages({
+      objective: 'yifa_to_spoken_target',
+      kind: 'chunk',
+      schedule: schedule,
+      chunkState: state,
+      completedStages: marked.completedStages,
+      now: now,
+      admitted: true,
+    }), []);
+    assert.deepStrictEqual(Schedule.dueStages({
+      objective: 'pronunciation_contrast',
+      kind: 'chunk',
+      schedule: schedule,
+      chunkState: state,
+      completedStages: ['T01'],
+      now: now,
+      admitted: true,
+    }), []);
+    if (Schedule.shouldAdvanceChunk(state, now, stillDue)) {
+      Progress.advanceChunk(slug, 1, nowIso, { id: 1, text: '極く', already_introduced: true });
+    }
+    return { before: before, after: Progress.getChunk(slug, 1) };
+  }
+
+  const waitingAt = new Date(now - 60 * 1000).toISOString();
+  [Schedule.T1_STAGE_INDEX, Schedule.T1_STAGE_INDEX + 1].forEach(function (stageIndex) {
+    seed(stageIndex, waitingAt);
+    const result = passCatchUp();
+    assert.strictEqual(Schedule.isChunkStageReady(result.before, now), false, 'stage ' + stageIndex);
+    assert.strictEqual(Schedule.shouldAdvanceChunk(result.before, now, false), false);
+    assert.strictEqual(result.after.stageIndex, stageIndex);
+    assert.strictEqual(result.after.lastCompletedAt, waitingAt);
+  });
+
+  const readyAt = '2020-01-01T00:00:00.000Z';
+  seed(Schedule.T1_STAGE_INDEX, readyAt);
+  const ready = Progress.getChunk(slug, 1);
+  assert.strictEqual(Schedule.isChunkStageReady(ready, now), true);
+  assert.strictEqual(Schedule.shouldAdvanceChunk(ready, now, true), false);
+  const advanced = passCatchUp();
+  assert.strictEqual(advanced.after.stageIndex, Schedule.T1_STAGE_INDEX + 1);
+  assert.strictEqual(advanced.after.lastCompletedAt, nowIso);
+  assert.strictEqual(Schedule.shouldAdvanceChunk({ stageIndex: 0, lastCompletedAt: null }, now, false), true);
+  assert.strictEqual(Schedule.shouldAdvanceChunk({ stageIndex: 0, lastCompletedAt: null }, now, true), false);
+});
+
 test('a browser without a recorder stays on the short name and does not pass', function () {
   installDom();
   global.MediaRecorder = undefined;
