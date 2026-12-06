@@ -868,9 +868,10 @@
   }
 
   /**
-   * Q33 pronunciation_contrast. Two confirmed types → two playback pages,
-   * then one graded multi-select. Playback order and the score-page choices
-   * are shuffled per attempt. Clips must not share a sentence identity.
+   * Q33 pronunciation_contrast. One slide: a player for each confirmed
+   * reading type, in shuffled order, then the graded multi-select.
+   * A divider follows every player, including the last. Clips must not
+   * share a sentence identity. Choices are shuffled per attempt.
    */
   var CONTRAST_IDENTITY_FIELDS = ['passage_palace_url', 'sentence_name', 'youtube_video_id'];
   var CONTRAST_PROMPT = '你剛聽過嘅兩段，分別喺邊啲地方唔同？';
@@ -981,27 +982,6 @@
       return false;
     }
     search(0);
-    var slides = [];
-    for (var t = 0; t < chosen.length; t++) {
-      var clip = chosen[t].clip;
-      slides.push({
-        type: 'contrast_playback',
-        audio: String(clip.url),
-        sha256: clip.sha256 != null ? String(clip.sha256) : '',
-        rate: 0.25,
-        play_once: true,
-        show_name: false,
-        show_subtitle: false,
-        show_captions: false,
-        auto_advance_after_audio: true,
-        recording: true,
-        check_recording: false,
-        self_check: false,
-        scoring: false,
-        reading_type: chosen[t].type,
-        clip: clip,
-      });
-    }
     var labels = contrastChoiceLabels(quiz);
     var score = labels.score;
     var prompt = score.prompt != null && String(score.prompt).trim()
@@ -1011,8 +991,25 @@
       ? String(score.prompt_help).trim()
       : CONTRAST_HELP;
     var answer = score.answer && typeof score.answer === 'object' ? score.answer : {};
-    slides.push({
-      type: 'contrast_score',
+    var players = [];
+    for (var t = 0; t < chosen.length; t++) {
+      var clip = chosen[t].clip;
+      players.push({
+        audio: String(clip.url),
+        sha256: clip.sha256 != null ? String(clip.sha256) : '',
+        rate: 0.25,
+        replay: true,
+        auto_start: false,
+        show_name: false,
+        show_subtitle: false,
+        show_captions: false,
+        reading_type: chosen[t].type,
+        clip: clip,
+      });
+    }
+    return [{
+      type: 'contrast_listen',
+      clips: players,
       scoring: true,
       interaction: 'multi_select',
       prompt: prompt,
@@ -1021,24 +1018,21 @@
       distractors: labels.distractors,
       pass_rule: 'all_correct_and_no_distractors',
       shuffle: true,
+      recording: false,
+      check_recording: false,
+      auto_advance_after_audio: false,
       combined_correct_text: answer.combined_correct_text != null
         ? String(answer.combined_correct_text)
         : '',
-    });
-    return slides;
+    }];
   }
 
   /**
-   * Q33 playback. Whole pre-cut file, once, at 0.25×. No name, subtitle, or
-   * caption. Auto-advance when the clip ends. Caller mounts the follow-along
-   * recorder; this function does not grade it.
+   * One Q33 player. Starts only from its own 播放 button, at 0.25×.
+   * Clicking 播放 again restarts this clip. This function does not touch
+   * any other audio element, and it does not advance the quiz.
    */
-  function mountContrastPlayback(parent, slide, onEnded) {
-    var src = slide && slide.audio ? String(slide.audio) : '';
-    if (!src) {
-      parent.appendChild(el('p', 'hint', '未有音檔'));
-      return { start: function () {} };
-    }
+  function mountContrastPlayer(parent, src) {
     var wrap = el('div', 'audio-wrap contrast-playback');
     var audio = document.createElement('audio');
     audio.controls = false;
@@ -1046,7 +1040,7 @@
     audio.loop = false;
     audio.playsInline = true;
     try { audio.setAttribute('playsinline', ''); } catch (e0) { /* ignore */ }
-    audio.src = src;
+    if (src) audio.src = src;
     function applyRate() {
       try { audio.playbackRate = 0.25; } catch (e1) { /* ignore */ }
     }
@@ -1056,41 +1050,20 @@
     wrap.appendChild(audio);
     var play = el('button', 'btn contrast-play', '播放');
     play.type = 'button';
-    var finished = false;
-    var started = false;
-    function finish() {
-      if (finished) return;
-      finished = true;
-      try { audio.pause(); } catch (e2) { /* ignore */ }
-      if (typeof onEnded === 'function') onEnded();
-    }
-    audio.addEventListener('ended', finish);
-    function startPlayback() {
-      if (finished || started) return;
+    play.addEventListener('click', function () {
       applyRate();
+      try { audio.currentTime = 0; } catch (e2) { /* ignore */ }
       var pending = null;
       try {
         pending = typeof audio.play === 'function' ? audio.play() : null;
       } catch (e3) {
         pending = null;
       }
-      if (pending && typeof pending.then === 'function') {
-        started = true;
-        pending.then(function () {
-          play.disabled = true;
-        }, function () {
-          started = false;
-          play.disabled = false;
-        });
-        return;
-      }
-      started = true;
-      if (typeof audio.play === 'function') play.disabled = true;
-    }
-    play.addEventListener('click', startPlayback);
+      if (pending && typeof pending.catch === 'function') pending.catch(function () {});
+    });
     wrap.appendChild(play);
     parent.appendChild(wrap);
-    return { start: startPlayback };
+    return audio;
   }
 
   function prepareSlides(quiz) {
@@ -2747,9 +2720,11 @@
     }
 
     /**
-     * Q33 score page. Multi-select, not single choice. Pass only when every
-     * correct option is selected and no distractor is. Choice order is shuffled
-     * for this attempt. The combined reading-type sentence is not shown.
+     * Q33 feature question on the same slide as the players. Multi-select,
+     * not single choice. Pass only when every correct option is selected and
+     * no distractor is. A wrong set stays on this slide so the learner can
+     * change the selection. Choice order is shuffled for this attempt.
+     * The combined reading-type sentence is not shown.
      */
     function mountContrastScore(slide) {
       var prompt = slide && slide.prompt ? String(slide.prompt) : CONTRAST_PROMPT;
@@ -3548,20 +3523,12 @@
         return;
       }
 
-      if (type === 'contrast_playback') {
-        // Name, subtitle, and captions stay off. Recording is follow-along only.
-        var playback = mountContrastPlayback(body, slide, function () {
-          idx++;
-          renderSlide();
-        });
-        if (slide.recording !== false && slide.check_recording !== true) {
-          disposeRecorder = mountEphemeralRecorder(body);
+      if (type === 'contrast_listen') {
+        var contrastClips = slide.clips || [];
+        for (var contrastIndex = 0; contrastIndex < contrastClips.length; contrastIndex++) {
+          mountContrastPlayer(body, contrastClips[contrastIndex] && contrastClips[contrastIndex].audio);
+          body.appendChild(el('hr', 'contrast-divider'));
         }
-        playback.start();
-        return;
-      }
-
-      if (type === 'contrast_score') {
         mountContrastScore(slide);
         return;
       }

@@ -233,14 +233,31 @@ function withRandom(value, fn) {
   }
 }
 
-function assertPlaybackQuiet(root, quiz) {
+function audiosOf(root) {
+  return findAll(root, function (node) { return node.tagName === 'AUDIO'; });
+}
+
+function playButtons(root) {
+  return findAll(root, function (node) {
+    return node.tagName === 'BUTTON' && node.className.indexOf('contrast-play') !== -1;
+  });
+}
+
+function quizBody(root) {
+  return find(root, function (node) { return node.className === 'quiz-body'; });
+}
+
+function assertListenPageQuiet(root, quiz) {
   const text = bodyText(root);
+  assert.ok(text.indexOf(PROMPT) !== -1, text);
+  assert.ok(text.indexOf(HELP) !== -1, text);
   assert.ok(text.indexOf('極く') === -1, text);
   assert.ok(text.indexOf(SENTENCE) === -1);
   assert.ok(text.indexOf(TYPE_GOKU) === -1, text);
   assert.ok(text.indexOf(TYPE_GOK) === -1, text);
   assert.ok(text.indexOf(COMBINED) === -1, text);
-  assert.ok(text.indexOf(PROMPT) === -1, text);
+  assert.ok(text.indexOf('握') === -1);
+  assert.ok(text.indexOf('撿') === -1);
   const pools = quiz.reading_type_pools;
   Object.keys(pools).forEach(function (typeName) {
     pools[typeName].clips.forEach(function (clip) {
@@ -251,17 +268,16 @@ function assertPlaybackQuiet(root, quiz) {
   });
   assert.ok(!find(root, function (node) { return node.tagName === 'TRACK'; }));
   assert.ok(!find(root, function (node) { return node.className === 'self-check'; }));
+  assert.ok(!find(root, function (node) { return node.className === 'record-box'; }));
+  assert.ok(!find(root, function (node) { return node.textContent === '開始錄音'; }));
   assert.ok(!find(root, function (node) { return node.textContent === '完成跟讀'; }));
   assert.ok(!find(root, function (node) { return node.textContent === '下一題'; }));
-  assert.ok(!find(root, function (node) { return node.textContent === '確認'; }));
-  assert.ok(find(root, function (node) { return node.className === 'record-box'; }));
-  assert.ok(find(root, function (node) { return node.textContent === '開始錄音'; }));
-  const audio = audioOf(root);
-  assert.ok(audio);
-  assert.strictEqual(audio.controls, false);
-  assert.strictEqual(audio.loop, false);
-  assert.strictEqual(audio.playbackRate, 0.25);
-  assert.ok(audio.src.indexOf('/main/') === -1, audio.src);
+  audiosOf(root).forEach(function (audio) {
+    assert.strictEqual(audio.controls, false);
+    assert.strictEqual(audio.loop, false);
+    assert.strictEqual(audio.playbackRate, 0.25);
+    assert.ok(audio.src.indexOf('/main/') === -1, audio.src);
+  });
 }
 
 test('the shipped quiz keeps the locked copy, commit-pin audio, and 揀', function () {
@@ -355,10 +371,10 @@ test('each attempt draws two different sentences and shuffles type order', funct
   const seenOrders = {};
   for (let n = 0; n < 40; n++) {
     const slides = QuizRunner.pronunciationContrastSlides(quiz);
-    const playback = slides.filter(function (slide) { return slide.type === 'contrast_playback'; });
-    assert.strictEqual(slides.length, 3);
+    assert.strictEqual(slides.length, 1);
+    assert.strictEqual(slides[0].type, 'contrast_listen');
+    const playback = slides[0].clips;
     assert.strictEqual(playback.length, 2);
-    assert.strictEqual(slides[2].type, 'contrast_score');
     assert.notStrictEqual(playback[0].reading_type, playback[1].reading_type);
     assert.ok(QuizRunner.contrastSentencesDiffer(playback[0].clip, playback[1].clip));
     assert.strictEqual(playback[0].rate, 0.25);
@@ -366,35 +382,36 @@ test('each attempt draws two different sentences and shuffles type order', funct
     assert.strictEqual(playback[0].show_name, false);
     assert.strictEqual(playback[0].show_subtitle, false);
     assert.strictEqual(playback[0].show_captions, false);
-    assert.strictEqual(playback[0].auto_advance_after_audio, true);
-    assert.strictEqual(playback[0].recording, true);
-    assert.strictEqual(playback[0].check_recording, false);
-    assert.strictEqual(playback[0].scoring, false);
+    assert.strictEqual(playback[0].auto_start, false);
+    assert.strictEqual(playback[0].replay, true);
+    assert.strictEqual(slides[0].auto_advance_after_audio, false);
+    assert.strictEqual(slides[0].recording, false);
+    assert.strictEqual(slides[0].check_recording, false);
     assert.strictEqual(playback[0].audio, playback[0].clip.url);
     assert.ok(playback[0].audio.indexOf('/main/') === -1);
-    assert.strictEqual(slides[2].prompt, PROMPT);
-    assert.strictEqual(slides[2].prompt_help, HELP);
-    assert.deepStrictEqual(slides[2].correct, CORRECT);
-    assert.deepStrictEqual(slides[2].distractors, DISTRACTORS);
-    assert.strictEqual(slides[2].combined_correct_text, COMBINED);
-    assert.strictEqual(slides[2].interaction, 'multi_select');
+    assert.strictEqual(slides[0].prompt, PROMPT);
+    assert.strictEqual(slides[0].prompt_help, HELP);
+    assert.deepStrictEqual(slides[0].correct, CORRECT);
+    assert.deepStrictEqual(slides[0].distractors, DISTRACTORS);
+    assert.strictEqual(slides[0].combined_correct_text, COMBINED);
+    assert.strictEqual(slides[0].interaction, 'multi_select');
     seenOrders[playback[0].reading_type + '>' + playback[1].reading_type] = true;
   }
   assert.ok(seenOrders[TYPE_GOKU + '>' + TYPE_GOK]);
   assert.ok(seenOrders[TYPE_GOK + '>' + TYPE_GOKU]);
   withRandom(0, function () {
-    const slides = QuizRunner.pronunciationContrastSlides(quiz);
-    assert.strictEqual(slides[0].reading_type, TYPE_GOK);
-    assert.strictEqual(slides[0].clip.file, 'gZfjyzbKscY-gok.wav');
-    assert.strictEqual(slides[1].reading_type, TYPE_GOKU);
-    assert.strictEqual(slides[1].clip.file, '2L8dWMX8u3o-goku.wav');
+    const clips = QuizRunner.pronunciationContrastSlides(quiz)[0].clips;
+    assert.strictEqual(clips[0].reading_type, TYPE_GOK);
+    assert.strictEqual(clips[0].clip.file, 'gZfjyzbKscY-gok.wav');
+    assert.strictEqual(clips[1].reading_type, TYPE_GOKU);
+    assert.strictEqual(clips[1].clip.file, '2L8dWMX8u3o-goku.wav');
   });
   withRandom(0.9, function () {
-    const slides = QuizRunner.pronunciationContrastSlides(quiz);
-    assert.strictEqual(slides[0].reading_type, TYPE_GOKU);
-    assert.strictEqual(slides[0].clip.file, '46PxgGJiqqA-goku.wav');
-    assert.strictEqual(slides[1].reading_type, TYPE_GOK);
-    assert.strictEqual(slides[1].clip.file, 'd0DrguC0Flc-gok.wav');
+    const clips = QuizRunner.pronunciationContrastSlides(quiz)[0].clips;
+    assert.strictEqual(clips[0].reading_type, TYPE_GOKU);
+    assert.strictEqual(clips[0].clip.file, '46PxgGJiqqA-goku.wav');
+    assert.strictEqual(clips[1].reading_type, TYPE_GOK);
+    assert.strictEqual(clips[1].clip.file, 'd0DrguC0Flc-gok.wav');
   });
 });
 
@@ -443,12 +460,49 @@ test('a shared sentence identity is not played on both pages', function () {
   };
   withRandom(0, function () {
     const slides = QuizRunner.pronunciationContrastSlides(quiz);
-    assert.strictEqual(slides.filter(function (slide) { return slide.type === 'contrast_playback'; }).length, 2);
-    assert.strictEqual(slides[0].clip.youtube_video_id, 'unique');
-    assert.strictEqual(slides[0].clip.sentence_name, 'sentence-unique');
-    assert.strictEqual(slides[1].clip.youtube_video_id, 'shared');
-    assert.ok(QuizRunner.contrastSentencesDiffer(slides[0].clip, slides[1].clip));
+    assert.strictEqual(slides.length, 1);
+    const clips = slides[0].clips;
+    assert.strictEqual(clips.length, 2);
+    assert.strictEqual(clips[0].clip.youtube_video_id, 'unique');
+    assert.strictEqual(clips[0].clip.sentence_name, 'sentence-unique');
+    assert.strictEqual(clips[1].clip.youtube_video_id, 'shared');
+    assert.ok(QuizRunner.contrastSentencesDiffer(clips[0].clip, clips[1].clip));
   });
+});
+
+test('a later third confirmed type adds a third player on the same slide', function () {
+  function clip(id) {
+    return {
+      url: 'https://example.com/' + id + '.wav',
+      passage_palace_url: 'https://app.notion.com/p/' + id,
+      sentence_name: id,
+      youtube_video_id: id,
+    };
+  }
+  const quiz = {
+    objective: 'pronunciation_contrast',
+    confirmed_reading_types: ['A', 'B', 'C'],
+    reading_type_pools: {
+      A: { clips: [clip('a')] },
+      B: { clips: [clip('b')] },
+      C: { clips: [clip('c')] },
+    },
+    score: {
+      prompt: PROMPT,
+      prompt_help: HELP,
+      choices: [
+        { label: CORRECT[0], correct: true },
+        { label: CORRECT[1], correct: true },
+        { label: DISTRACTORS[0], correct: false },
+        { label: DISTRACTORS[1], correct: false },
+      ],
+    },
+  };
+  const slides = QuizRunner.pronunciationContrastSlides(quiz);
+  assert.strictEqual(slides.length, 1);
+  assert.strictEqual(slides[0].clips.length, 3);
+  const ids = slides[0].clips.map(function (row) { return row.clip.youtube_video_id; }).sort();
+  assert.deepStrictEqual(ids, ['a', 'b', 'c']);
 });
 
 test('grading requires both correct options and neither distractor', function () {
@@ -461,7 +515,7 @@ test('grading requires both correct options and neither distractor', function ()
   assert.strictEqual(QuizRunner.gradeContrastSelection([], CORRECT), false);
 });
 
-test('playback auto-advances at 0.25× without the word, then the score page grades', function () {
+test('one slide stacks both players, dividers, and the question without auto-advance', function () {
   installDom();
   const quiz = loadQuiz();
   const prevTimeout = global.setTimeout;
@@ -472,42 +526,61 @@ test('playback auto-advances at 0.25× without the word, then the score page gra
     const root = document.createElement('div');
     let passed = 0;
     QuizRunner.run(quiz, root, { onPass: function () { passed += 1; } });
-    assert.ok(statusText(root).indexOf('1/3') !== -1, statusText(root));
-    assertPlaybackQuiet(root, quiz);
-    const first = audioOf(root);
-    assert.ok(first.src.indexOf('gZfjyzbKscY-gok.wav') !== -1, first.src);
-    assert.ok(first.src.indexOf('f0b645b23d898a968e7f1427821acc4a199aefc6') !== -1, first.src);
-    fire(first, 'ended');
-    fire(first, 'ended');
+    assert.ok(statusText(root).indexOf('1/1') !== -1, statusText(root));
+    assertListenPageQuiet(root, quiz);
+    const sequence = quizBody(root).children.map(function (node) {
+      return node.tagName + ':' + node.className;
+    });
+    assert.deepStrictEqual(sequence.slice(0, 4), [
+      'DIV:audio-wrap contrast-playback',
+      'HR:contrast-divider',
+      'DIV:audio-wrap contrast-playback',
+      'HR:contrast-divider',
+    ]);
+    assert.strictEqual(sequence[4], 'P:prompt');
+    const players = audiosOf(root);
+    assert.strictEqual(players.length, 2);
+    assert.ok(players[0].src.indexOf('gZfjyzbKscY-gok.wav') !== -1, players[0].src);
+    assert.ok(players[0].src.indexOf('f0b645b23d898a968e7f1427821acc4a199aefc6') !== -1);
+    assert.ok(players[1].src.indexOf('2L8dWMX8u3o-goku.wav') !== -1, players[1].src);
+    assert.ok(players[1].src.indexOf('414fdbc9d307f47f27d4547caf6a021c27e9c8a1') !== -1);
+    const plays = playButtons(root);
+    assert.strictEqual(plays.length, 2);
+    players.forEach(function (audio) {
+      audio.calls = [];
+      audio.currentTime = 4;
+      audio.play = function () {
+        audio.calls.push('play');
+        return { catch: function () {} };
+      };
+      audio.pause = function () { audio.calls.push('pause'); };
+    });
+    click(plays[0]);
+    assert.deepStrictEqual(players[0].calls, ['play']);
+    assert.strictEqual(players[0].currentTime, 0);
+    assert.deepStrictEqual(players[1].calls, []);
+    assert.strictEqual(players[1].currentTime, 4);
+    click(plays[0]);
+    assert.deepStrictEqual(players[0].calls, ['play', 'play']);
+    assert.deepStrictEqual(players[1].calls, []);
+    click(plays[1]);
+    assert.deepStrictEqual(players[0].calls, ['play', 'play']);
+    assert.deepStrictEqual(players[1].calls, ['play']);
+    assert.strictEqual(players[1].currentTime, 0);
+    fire(players[0], 'ended');
+    fire(players[1], 'ended');
     assert.strictEqual(passed, 0);
-    assert.ok(statusText(root).indexOf('2/3') !== -1, statusText(root));
-    assertPlaybackQuiet(root, quiz);
-    const second = audioOf(root);
-    assert.notStrictEqual(second, first);
-    assert.ok(second.src.indexOf('2L8dWMX8u3o-goku.wav') !== -1, second.src);
-    assert.ok(second.src.indexOf('414fdbc9d307f47f27d4547caf6a021c27e9c8a1') !== -1, second.src);
-    fire(second, 'ended');
-    assert.strictEqual(passed, 0);
-    assert.ok(statusText(root).indexOf('3/3') !== -1, statusText(root));
-    assert.ok(!audioOf(root));
-    assert.ok(!find(root, function (node) { return node.textContent === '開始錄音'; }));
-    const text = bodyText(root);
-    assert.ok(text.indexOf('極く') === -1);
-    assert.ok(text.indexOf(COMBINED) === -1);
-    assert.ok(text.indexOf(TYPE_GOKU) === -1);
-    assert.ok(text.indexOf('握') === -1);
-    assert.ok(text.indexOf('撿') === -1);
-    const prompt = find(root, function (node) { return node.className === 'prompt'; });
-    const help = find(root, function (node) { return node.className.indexOf('hint') !== -1; });
-    assert.strictEqual(prompt.textContent, PROMPT);
-    assert.strictEqual(help.textContent, HELP);
+    assert.ok(statusText(root).indexOf('1/1') !== -1);
+    assert.strictEqual(audiosOf(root).length, 2);
+    assert.strictEqual(find(root, function (node) { return node.className === 'prompt'; }).textContent, PROMPT);
+    assert.strictEqual(find(root, function (node) { return node.className.indexOf('hint') !== -1; }).textContent, HELP);
     const labels = choiceButtons(root).map(function (node) { return node.textContent; });
     assert.deepStrictEqual(labels, ['有烏同無烏音', '高音／低音', '大聲／細聲', '1個音／2個音']);
     assert.notDeepStrictEqual(labels, AUTHORED_ORDER);
     click(find(root, function (node) { return node.textContent === '確認'; }));
     assert.strictEqual(passed, 0);
     assert.ok(feedbackText(root).indexOf('未全對') !== -1);
-    assert.ok(feedbackText(root).indexOf(COMBINED) === -1);
+    assert.strictEqual(audiosOf(root).length, 2);
     clickChoice(root, CORRECT[1]);
     click(find(root, function (node) { return node.textContent === '確認'; }));
     assert.strictEqual(passed, 0);
@@ -515,12 +588,11 @@ test('playback auto-advances at 0.25× without the word, then the score page gra
     clickChoice(root, DISTRACTORS[0]);
     click(find(root, function (node) { return node.textContent === '確認'; }));
     assert.strictEqual(passed, 0);
-    assert.ok(statusText(root).indexOf('3/3') !== -1);
+    assert.ok(statusText(root).indexOf('1/1') !== -1);
     clickChoice(root, DISTRACTORS[0]);
     click(find(root, function (node) { return node.textContent === '確認'; }));
     assert.strictEqual(passed, 1);
     assert.strictEqual(feedbackText(root), '正確！');
-    assert.ok(feedbackText(root).indexOf(COMBINED) === -1);
   } finally {
     global.setTimeout = prevTimeout;
     Math.random = prevRandom;
@@ -533,12 +605,11 @@ test('score choices are not pinned correct-first', function () {
   withRandom(0.4, function () {
     const root = document.createElement('div');
     QuizRunner.run(quiz, root, {});
-    fire(audioOf(root), 'ended');
-    fire(audioOf(root), 'ended');
     const labels = choiceButtons(root).map(function (node) { return node.textContent; });
     assert.deepStrictEqual(labels, ['高音／低音', '1個音／2個音', '大聲／細聲', '有烏同無烏音']);
     assert.notStrictEqual(labels[0], CORRECT[0]);
     assert.notDeepStrictEqual(labels, AUTHORED_ORDER);
+    assert.strictEqual(audiosOf(root).length, 2);
   });
 });
 

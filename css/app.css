@@ -294,6 +294,12 @@ header h1 { font-size: 1.35rem; margin: 0; }
 .record-playback { margin-top: 0.4rem; }
 .record-playback audio { width: 100%; }
 .audio-wrap { margin: 0.5rem 0; }
+.contrast-divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 1rem 0;
+  height: 0;
+}
 .audio-btns { margin-top: 0.4rem; }
 .self-check { margin-top: 0.75rem; }
 .yt-frame {
