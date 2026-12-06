@@ -1,0 +1,163 @@
+{
+  "quiz_id": "pronunciation-contrast-rojino-v1",
+  "objective": "pronunciation_contrast",
+  "q_number": "Q33",
+  "revision": "classification-one-slide-three-bins-v1",
+  "not_written_to_chunk_quiz_objectives": true,
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 3,
+    "text": "路地の",
+    "name": "路地の",
+    "lexicon_url": "https://app.notion.com/p/4113b2a7295681daace3d1a56dd787f0"
+  },
+  "confirmed_reading_types": [
+    "3拍",
+    "じ壓縮",
+    "の弱化"
+  ],
+  "reading_type_pools": {
+    "3拍": {
+      "reading_type": "3拍",
+      "clips": [
+        {
+          "clip_id": "U9Nzc1NY22A-510-rojino",
+          "passage_palace_url": "https://app.notion.com/p/42e3b2a7295681528b9dcfaa73973859",
+          "sentence_name": "路地のルールを決めるだとか",
+          "youtube_video_id": "U9Nzc1NY22A",
+          "file": "U9Nzc1NY22A-510-rojino.wav",
+          "sha256": "706a795894aecab928c36fb329e2318836b92f3028658ea7f490e7d64bf14ea0",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/e69947d3473ac1ae2fb1bf871955a54fd5e09e00/audio/youglish-rojino/U9Nzc1NY22A-510-rojino.wav"
+        },
+        {
+          "clip_id": "evJ8kH2dMD0-134-rojino",
+          "passage_palace_url": "https://app.notion.com/p/42e3b2a7295681aa9445d3436fa4231b",
+          "sentence_name": "周辺をおしゃれな路地の中にぽつんとそびえ立っているっていう感じです",
+          "youtube_video_id": "evJ8kH2dMD0",
+          "file": "evJ8kH2dMD0-134-rojino.wav",
+          "sha256": "1217e630f55a2865a5872f55b2b53e6310eb85531a99ae024d00e240d579ddf8",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/e69947d3473ac1ae2fb1bf871955a54fd5e09e00/audio/youglish-rojino/evJ8kH2dMD0-134-rojino.wav"
+        },
+        {
+          "clip_id": "CGglRaUYaDM-111-rojino",
+          "passage_palace_url": "https://app.notion.com/p/42e3b2a729568190a1fbe56aa04aedb7",
+          "sentence_name": "この色合いとかねこの路地の細い路地の",
+          "youtube_video_id": "CGglRaUYaDM",
+          "file": "CGglRaUYaDM-111-rojino.wav",
+          "sha256": "47f2d41d47c1dadad714ff13023e3c62173c27bd529fa5f4268ac4a10949b864",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/e69947d3473ac1ae2fb1bf871955a54fd5e09e00/audio/youglish-rojino/CGglRaUYaDM-111-rojino.wav"
+        },
+        {
+          "clip_id": "x-BLDIGEhU4-248-rojino",
+          "passage_palace_url": "https://app.notion.com/p/42e3b2a7295681bbb95bf8a2316ac1a2",
+          "sentence_name": "こういう狭い路地の角に人が隠れていて、不意に襲われる",
+          "youtube_video_id": "x-BLDIGEhU4",
+          "file": "x-BLDIGEhU4-248-rojino.wav",
+          "sha256": "ba2c92e7a3b9858337d07d826afdab0b0b24221e2fcec42e0fadb09ac12279d2",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/e69947d3473ac1ae2fb1bf871955a54fd5e09e00/audio/youglish-rojino/x-BLDIGEhU4-248-rojino.wav"
+        }
+      ]
+    },
+    "じ壓縮": {
+      "reading_type": "じ壓縮",
+      "clips": [
+        {
+          "clip_id": "6bmFqqN0zEc-9-rojino",
+          "passage_palace_url": "https://app.notion.com/p/42e3b2a729568154b1d8e48ef562c0e6",
+          "sentence_name": "伊勢はね　こういう路地のことを世古っていうんさな",
+          "youtube_video_id": "6bmFqqN0zEc",
+          "file": "6bmFqqN0zEc-9-rojino.wav",
+          "sha256": "801e7ebb43733a3a066d13fdf9b1d83467ca717eb05e244205346d2dc527276d",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/e69947d3473ac1ae2fb1bf871955a54fd5e09e00/audio/youglish-rojino/6bmFqqN0zEc-9-rojino.wav"
+        },
+        {
+          "clip_id": "NqKWVLMhW18-1-rojino",
+          "passage_palace_url": "https://app.notion.com/p/42e3b2a7295681c4918fca82887b8107",
+          "sentence_name": "その店は、にぎやかな通りから一歩入った路地の中にありました。",
+          "youtube_video_id": "NqKWVLMhW18",
+          "file": "NqKWVLMhW18-1-rojino.wav",
+          "sha256": "e0641dbd229c0d410257acf7ec5b5cb26185fdd1340798513a6e2a7f891ef0a8",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/e69947d3473ac1ae2fb1bf871955a54fd5e09e00/audio/youglish-rojino/NqKWVLMhW18-1-rojino.wav"
+        },
+        {
+          "clip_id": "Rv4pJr1yFyY-273-rojino",
+          "passage_palace_url": "https://app.notion.com/p/42e3b2a7295681b999c7d853ece4ae8d",
+          "sentence_name": "この路地のところ",
+          "youtube_video_id": "Rv4pJr1yFyY",
+          "file": "Rv4pJr1yFyY-273-rojino.wav",
+          "sha256": "890dff4979623e95b7e4ab6bda5be2c19fd1837f626562bc6d7264838a108bd6",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/e69947d3473ac1ae2fb1bf871955a54fd5e09e00/audio/youglish-rojino/Rv4pJr1yFyY-273-rojino.wav"
+        },
+        {
+          "clip_id": "xVSsZbF7Zws-2938-rojino",
+          "passage_palace_url": "https://app.notion.com/p/42e3b2a729568108976ee5f70aac47e6",
+          "sentence_name": "そこら辺の路地の裏で寝たりとか、そういうようなことをしていたんだって。",
+          "youtube_video_id": "xVSsZbF7Zws",
+          "file": "xVSsZbF7Zws-2938-rojino.wav",
+          "sha256": "e3e9343e5ac100d7b4cbc456283e53b4191fea65db6cd6f4cbf9116fc5e6ed1b",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/e69947d3473ac1ae2fb1bf871955a54fd5e09e00/audio/youglish-rojino/xVSsZbF7Zws-2938-rojino.wav"
+        }
+      ]
+    },
+    "の弱化": {
+      "reading_type": "の弱化",
+      "clips": [
+        {
+          "clip_id": "EZZ0DoCpTQA-47-rojino",
+          "passage_palace_url": "https://app.notion.com/p/42e3b2a729568101909dc203b9c5bab5",
+          "sentence_name": "路地のそこここで思い思いの時を過ごしている。",
+          "youtube_video_id": "EZZ0DoCpTQA",
+          "file": "EZZ0DoCpTQA-47-rojino.wav",
+          "sha256": "e1cde6f86534f2d4f4d1556a46b006d727c5359c20c0b4cf3a6dab904227cd1c",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/e69947d3473ac1ae2fb1bf871955a54fd5e09e00/audio/youglish-rojino/EZZ0DoCpTQA-47-rojino.wav"
+        },
+        {
+          "clip_id": "v1_NPB-xMOM-440-rojino",
+          "passage_palace_url": "https://app.notion.com/p/42e3b2a72956818f82e1ca200f7ee684",
+          "sentence_name": "路地の方に入ってきたら",
+          "youtube_video_id": "v1_NPB-xMOM",
+          "file": "v1_NPB-xMOM-440-rojino.wav",
+          "sha256": "bd5858c1253f89fc1d97f2c5501ed63c08d269a4c9e75d823126df25ff77c272",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/e69947d3473ac1ae2fb1bf871955a54fd5e09e00/audio/youglish-rojino/v1_NPB-xMOM-440-rojino.wav"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "答啱！",
+    "slides": [
+      {
+        "id": "reading_contrast",
+        "bins": [
+          {
+            "id": "three_sounds",
+            "label": "3個音"
+          },
+          {
+            "id": "mid_compressed",
+            "label": "中間較壓"
+          },
+          {
+            "id": "final_weakened",
+            "label": "最後較弱"
+          }
+        ]
+      }
+    ],
+    "placements": {
+      "3拍": {
+        "reading_contrast": "three_sounds"
+      },
+      "じ壓縮": {
+        "reading_contrast": "mid_compressed"
+      },
+      "の弱化": {
+        "reading_contrast": "final_weakened"
+      }
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "quiz_id": "pronunciation-contrast-okuni-v1",
+  "objective": "pronunciation_contrast",
+  "q_number": "Q33",
+  "revision": "classification-one-slide-v1",
+  "not_written_to_chunk_quiz_objectives": true,
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 4,
+    "text": "奥に",
+    "name": "奥に",
+    "lexicon_url": "https://app.notion.com/p/4113b2a72956811aa620f1f59068f62e"
+  },
+  "confirmed_reading_types": [
+    "3拍",
+    "壓縮"
+  ],
+  "reading_type_pools": {
+    "3拍": {
+      "reading_type": "3拍",
+      "clips": [
+        {
+          "clip_id": "NrBwEOmDe6I-766-okuni",
+          "passage_palace_url": "https://app.notion.com/p/42e3b2a72956819d9d69e7d1f65e1f18",
+          "sentence_name": "くり抜いて奥に何を入れると思いますか",
+          "youtube_video_id": "NrBwEOmDe6I",
+          "file": "NrBwEOmDe6I-766-okuni.wav",
+          "sha256": "bd5bd044c89d3aee7b8305485c36f9220db9b25d5036119b5b4af2d014340835",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/e69947d3473ac1ae2fb1bf871955a54fd5e09e00/audio/youglish-okuni/NrBwEOmDe6I-766-okuni.wav"
+        },
+        {
+          "clip_id": "_Ghejp17HoY-628-okuni",
+          "passage_palace_url": "https://app.notion.com/p/42e3b2a7295681b4b36ec29b2e06f03e",
+          "sentence_name": "心の奥に持っています",
+          "youtube_video_id": "_Ghejp17HoY",
+          "file": "_Ghejp17HoY-628-okuni.wav",
+          "sha256": "c691d3727d521ad933950f3efca9ef81f3d00cda086343e5e4dc09c4df3afa51",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/e69947d3473ac1ae2fb1bf871955a54fd5e09e00/audio/youglish-okuni/_Ghejp17HoY-628-okuni.wav"
+        },
+        {
+          "clip_id": "K5E_5PeqtJ4-940-okuni",
+          "passage_palace_url": "https://app.notion.com/p/42e3b2a729568178bd0cc7641d14bac3",
+          "sentence_name": "そして 声や言葉のもっと奥にある",
+          "youtube_video_id": "K5E_5PeqtJ4",
+          "file": "K5E_5PeqtJ4-940-okuni.wav",
+          "sha256": "1c76c1356a117d1d3929a54f0f5623a7da6fe5932a2ee33f3eb272dba2d48739",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/e69947d3473ac1ae2fb1bf871955a54fd5e09e00/audio/youglish-okuni/K5E_5PeqtJ4-940-okuni.wav"
+        },
+        {
+          "clip_id": "7SNFV9qctDo-145-okuni",
+          "passage_palace_url": "https://app.notion.com/p/42e3b2a72956810581fee4b76b38eb3e",
+          "sentence_name": "奥にあるんですね！？",
+          "youtube_video_id": "7SNFV9qctDo",
+          "file": "7SNFV9qctDo-145-okuni.wav",
+          "sha256": "b6ef1a703e194cd4383b7f3b6485e4009a4a17ec913fb4bc30c32b833c321686",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/e69947d3473ac1ae2fb1bf871955a54fd5e09e00/audio/youglish-okuni/7SNFV9qctDo-145-okuni.wav"
+        }
+      ]
+    },
+    "壓縮": {
+      "reading_type": "壓縮",
+      "clips": [
+        {
+          "clip_id": "-IhtF44fZoA-60-okuni",
+          "passage_palace_url": "https://app.notion.com/p/42e3b2a72956816c8908f4fc58627fbe",
+          "sentence_name": "眼球の奥にある網膜",
+          "youtube_video_id": "-IhtF44fZoA",
+          "file": "-IhtF44fZoA-60-okuni.wav",
+          "sha256": "d2348cfb251e09041dfaa1a3fc7a6f07be36470972ea4b3e5d5904ddeba9a5d5",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/e69947d3473ac1ae2fb1bf871955a54fd5e09e00/audio/youglish-okuni/-IhtF44fZoA-60-okuni.wav"
+        },
+        {
+          "clip_id": "x4ECxR1rTsI-372-okuni",
+          "passage_palace_url": "https://app.notion.com/p/42e3b2a72956810bb44ed7603c79f2d5",
+          "sentence_name": "多分このホールの奥にいる人にも",
+          "youtube_video_id": "x4ECxR1rTsI",
+          "file": "x4ECxR1rTsI-372-okuni.wav",
+          "sha256": "8b17af06519a38869fbc73548a8aa02239010d6ac4d4088523a80574d08bf8b1",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/e69947d3473ac1ae2fb1bf871955a54fd5e09e00/audio/youglish-okuni/x4ECxR1rTsI-372-okuni.wav"
+        },
+        {
+          "clip_id": "KqdT9J10rg0-403-okuni",
+          "passage_palace_url": "https://app.notion.com/p/42e3b2a72956813cb7b6fbb0fb7c40e2",
+          "sentence_name": "こんな信念を みんな 心の奥に持っています",
+          "youtube_video_id": "KqdT9J10rg0",
+          "file": "KqdT9J10rg0-403-okuni.wav",
+          "sha256": "126ecea969f3acf32c7503dd7aca18f0d080d2ef9d6dd7c8df7446ed3af4814a",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/e69947d3473ac1ae2fb1bf871955a54fd5e09e00/audio/youglish-okuni/KqdT9J10rg0-403-okuni.wav"
+        },
+        {
+          "clip_id": "5DvEGO04FHw-34-okuni",
+          "passage_palace_url": "https://app.notion.com/p/42e3b2a72956815ca5bacc24aa4f6695",
+          "sentence_name": "ゆらゆらと揺れる新緑の山々の奥に",
+          "youtube_video_id": "5DvEGO04FHw",
+          "file": "5DvEGO04FHw-34-okuni.wav",
+          "sha256": "1384c79d8c4ad0607b28c1bf37bc7080f7e94121176c913208b3c53e66cd9bbc",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/e69947d3473ac1ae2fb1bf871955a54fd5e09e00/audio/youglish-okuni/5DvEGO04FHw-34-okuni.wav"
+        },
+        {
+          "clip_id": "8ml5RFxrRTU-448-okuni",
+          "passage_palace_url": "https://app.notion.com/p/42e3b2a72956814ebe70c20e24110347",
+          "sentence_name": "取ってから奥に刺す",
+          "youtube_video_id": "8ml5RFxrRTU",
+          "file": "8ml5RFxrRTU-448-okuni.wav",
+          "sha256": "145b59821bb20602242f2ec248d0566be501e72be6586e46e0a64ea1965cc308",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/e69947d3473ac1ae2fb1bf871955a54fd5e09e00/audio/youglish-okuni/8ml5RFxrRTU-448-okuni.wav"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "答啱！",
+    "slides": [
+      {
+        "id": "sound_count",
+        "bins": [
+          {
+            "id": "three_sounds",
+            "label": "3個音"
+          },
+          {
+            "id": "fewer_than_three_sounds",
+            "label": "少過3個音"
+          }
+        ]
+      }
+    ],
+    "placements": {
+      "3拍": {
+        "sound_count": "three_sounds"
+      },
+      "壓縮": {
+        "sound_count": "fewer_than_three_sounds"
+      }
+    }
+  }
+}
