@@ -891,6 +891,9 @@
   ];
   var CONTRAST_SUBMIT_LABEL = '提交';
   var CONTRAST_FAIL_MESSAGE = '分類不對';
+  var CONTRAST_NEXT_MESSAGE = '答啱 到下一題！';
+  var CONTRAST_DONE_MESSAGE = '答啱！';
+  var CONTRAST_NEXT_DELAY_MS = 1000;
 
   function contrastSentencesDiffer(a, b) {
     var saw = false;
@@ -2898,13 +2901,30 @@
 
       var submit = el('button', 'btn btn-primary contrast-submit', slide.submit_label || CONTRAST_SUBMIT_LABEL);
       submit.type = 'button';
+      var advancing = false;
       submit.addEventListener('click', function () {
-        if (gradeContrastClassification(placement, clips)) {
-          idx++;
-          renderSlide();
+        if (advancing || submit.disabled) return;
+        if (!gradeContrastClassification(placement, clips)) {
+          showFail(slide.fail_message || CONTRAST_FAIL_MESSAGE);
           return;
         }
-        showFail(slide.fail_message || CONTRAST_FAIL_MESSAGE);
+        advancing = true;
+        submit.disabled = true;
+        var next = slides[idx + 1];
+        var moreClassify = !!(next && next.type === 'contrast_classify');
+        feedback.textContent = moreClassify ? CONTRAST_NEXT_MESSAGE : CONTRAST_DONE_MESSAGE;
+        feedback.className = 'quiz-feedback ok';
+        if (moreClassify) {
+          setTimeout(function () {
+            idx++;
+            renderSlide();
+          }, CONTRAST_NEXT_DELAY_MS);
+          return;
+        }
+        dismissFormDemo();
+        setTimeout(function () {
+          if (hooks.onPass) hooks.onPass(quiz);
+        }, 400);
       });
       body.appendChild(submit);
     }
@@ -3717,6 +3737,9 @@
     gradeContrastClassification: gradeContrastClassification,
     CONTRAST_SUBMIT_LABEL: CONTRAST_SUBMIT_LABEL,
     CONTRAST_FAIL_MESSAGE: CONTRAST_FAIL_MESSAGE,
+    CONTRAST_NEXT_MESSAGE: CONTRAST_NEXT_MESSAGE,
+    CONTRAST_DONE_MESSAGE: CONTRAST_DONE_MESSAGE,
+    CONTRAST_NEXT_DELAY_MS: CONTRAST_NEXT_DELAY_MS,
   };
 
   if (typeof module === 'object' && module.exports) {
