@@ -994,8 +994,12 @@ test('the page shows only the drawn short name, then downloads without revealing
       return node.className && node.className.indexOf('quiz-feedback') !== -1;
     });
     assert.strictEqual(feedback.textContent, '');
+    await flush();
+    assert.strictEqual(uploads.length, 1);
   } finally {
     Math.random = prevRandom;
+    delete global.fetch;
+    delete global.XMLHttpRequest;
   }
 });
 
@@ -1020,6 +1024,7 @@ test('the exclamation circle reveals only the chunk Name, and stopping does not 
     if (child && child.download) downloads.push(child.download);
     return origAppend.call(this, child);
   };
+  global.fetch = function () { return Promise.resolve({ ok: true, status: 200 }); };
   const quiz = loadQuiz();
   const rootNode = document.createElement('div');
   let passed = 0;
@@ -1102,8 +1107,10 @@ test('the exclamation circle reveals only the chunk Name, and stopping does not 
     assertPlayback(ui);
     click(ui.done);
     assert.strictEqual(passed, 1);
+    await flush();
   } finally {
     Math.random = prevRandom;
+    delete global.fetch;
   }
 });
 
@@ -1149,6 +1156,7 @@ test('a denied microphone keeps 開始錄音 and shows 未開到咪。', async f
 test('a finished take brings 完成 into view, and leaving returns to the top', async function () {
   installDom();
   installRecorder();
+  global.fetch = function () { return Promise.resolve({ ok: true, status: 200 }); };
   const quiz = loadQuiz();
   const rootNode = document.createElement('div');
   let passed = 0;
@@ -1174,9 +1182,11 @@ test('a finished take brings 完成 into view, and leaving returns to the top', 
     click(ui.done);
     assert.strictEqual(passed, 1);
     assert.deepStrictEqual(top, [0, 0]);
+    await flush();
   } finally {
     Math.random = prevRandom;
     delete global.scrollTo;
+    delete global.fetch;
   }
 });
 
@@ -1252,9 +1262,243 @@ test('a Q34 take stops at 5 seconds and counts as a completed take', async funct
     assert.strictEqual(passed, 1);
     click(ui.done);
     assert.strictEqual(passed, 1);
+    await flush();
+    assert.strictEqual(uploads.length, 1);
   } finally {
     Math.random = prevRandom;
     clock.restore();
+    delete global.fetch;
+  }
+});
+
+function installClock(startMs) {
+  const Real = Date;
+  let now = startMs;
+  function FakeDate(a, b, c, d, e, f, g) {
+    if (!(this instanceof FakeDate)) return Real();
+    if (arguments.length === 0) return new Real(now);
+    if (arguments.length === 1) return new Real(a);
+    return new Real(a, b, c, d, e, f, g);
+  }
+  FakeDate.prototype = Real.prototype;
+  FakeDate.now = function () { return now; };
+  FakeDate.parse = Real.parse;
+  FakeDate.UTC = Real.UTC;
+  global.Date = FakeDate;
+  return {
+    advance: function (ms) { now += ms; },
+    restore: function () { global.Date = Real; },
+  };
+}
+
+function installTakePayloads() {
+  let n = 0;
+  global.MediaRecorder.prototype.stop = function () {
+    this.state = 'inactive';
+    n += 1;
+    const blob = new Blob(['take-' + n], { type: 'audio/webm' });
+    if (this.ondataavailable) this.ondataavailable({ data: blob });
+    if (this.onstop) this.onstop();
+  };
+}
+
+test('完成 posts only the last completed take, after stop and auto-stop stay local', async function () {
+  installDom();
+  installRecorder();
+  installTakePayloads();
+  const clock = installTimerCapture();
+  const hkt = installClock(Date.parse('2026-12-07T07:30:45.000Z'));
+  const downloads = [];
+  const calls = [];
+  const origAppend = document.body.appendChild;
+  document.body.appendChild = function (child) {
+    if (child && child.download) downloads.push(child.download);
+    return origAppend.call(this, child);
+  };
+  global.fetch = function (url, init) {
+    calls.push({ url: url, init: init });
+    return Promise.resolve({ ok: true, status: 200 });
+  };
+  global.Sync = {
+    currentUser: function () { return 'learner@example.com'; },
+  };
+  const quiz = loadQuiz();
+  const rootNode = document.createElement('div');
+  let passed = 0;
+  const prevRandom = Math.random;
+  Math.random = function () { return 0; };
+  try {
+    QuizRunner.run(quiz, rootNode, { onPass: function () { passed += 1; } });
+    const ui = yifaUi(rootNode);
+    click(ui.done);
+    await flush();
+    assert.strictEqual(passed, 0);
+    assert.strictEqual(calls.length, 0);
+    assert.strictEqual(downloads.length, 0);
+
+    click(ui.record);
+    await flush();
+    click(ui.record);
+    assert.strictEqual(downloads.length, 1);
+    assert.strictEqual(downloads[0], 'Q34_極く_極之_20261207-153045_HKT.webm');
+    assert.strictEqual(calls.length, 0);
+    assert.strictEqual(passed, 0);
+
+    hkt.advance(2000);
+    click(ui.record);
+    await flush();
+    assertRecordingControls(ui);
+    assert.strictEqual(calls.length, 0);
+    const armed = clock.pending(QuizRunner.YIFA_MAX_RECORDING_MS);
+    assert.strictEqual(armed.length, 1);
+    armed[0].fn();
+    assert.strictEqual(downloads.length, 2);
+    assert.strictEqual(downloads[1], 'Q34_極く_極之_20261207-153047_HKT.webm');
+    assert.strictEqual(calls.length, 0);
+    assert.strictEqual(passed, 0);
+    assert.strictEqual(ui.record.textContent, '再錄一次');
+
+    hkt.advance(3000);
+    click(ui.done);
+    assert.strictEqual(passed, 1);
+    const feedback = find(rootNode, function (node) {
+      return node.className && node.className.indexOf('quiz-feedback') !== -1;
+    });
+    assert.strictEqual(feedback.textContent, '');
+    assert.ok(feedback.className.indexOf('bad') === -1);
+    await flush();
+    assert.strictEqual(calls.length, 1);
+    assert.strictEqual(calls[0].url, 'https://q34-test-site-relay.larrytesting.workers.dev');
+    assert.strictEqual(calls[0].url, QuizRunner.Q34_COMPLETION_RELAY_URL);
+    assert.strictEqual(calls[0].init.method, 'POST');
+    assert.strictEqual(calls[0].init.credentials, 'omit');
+    assert.deepStrictEqual(calls[0].init.headers, { 'Content-Type': 'application/json' });
+    assert.ok(!Object.prototype.hasOwnProperty.call(calls[0].init.headers, 'Authorization'));
+    const payload = JSON.parse(calls[0].init.body);
+    assert.deepStrictEqual(Object.keys(payload).sort(), [
+      'audio', 'chunk', 'filename', 'mime', 'quiz_id', 'time_hkt', 'user', 'yifa',
+    ]);
+    assert.strictEqual(payload.filename, downloads[1]);
+    assert.notStrictEqual(payload.filename, downloads[0]);
+    assert.ok(payload.filename.indexOf('Q34_') === 0);
+    assert.strictEqual(payload.chunk, NAME);
+    assert.strictEqual(payload.yifa, '極之');
+    assert.strictEqual(payload.quiz_id, 'yifa-to-spoken-target-goku-v1');
+    assert.strictEqual(payload.time_hkt, '20261207-153050 HKT');
+    assert.strictEqual(payload.mime, 'audio/webm;codecs=opus');
+    assert.strictEqual(payload.user, 'learner@example.com');
+    assert.ok(payload.audio.indexOf('data:') !== 0);
+    assert.strictEqual(Buffer.from(payload.audio, 'base64').toString(), 'take-2');
+    assert.strictEqual(payload.audio, Buffer.from('take-2').toString('base64'));
+    click(ui.done);
+    await flush();
+    assert.strictEqual(passed, 1);
+    assert.strictEqual(calls.length, 1);
+    assert.strictEqual(downloads.length, 2);
+  } finally {
+    Math.random = prevRandom;
+    hkt.restore();
+    clock.restore();
+    delete global.Sync;
+    delete global.fetch;
+  }
+});
+
+test('a failed relay, a blank user, or the wrong quiz id still lets 完成 pass', async function () {
+  installDom();
+  installRecorder();
+  const downloads = [];
+  const calls = [];
+  let bodyReads = 0;
+  const origAppend = document.body.appendChild;
+  document.body.appendChild = function (child) {
+    if (child && child.download) downloads.push(child.download);
+    return origAppend.call(this, child);
+  };
+  function armFetch(impl) {
+    calls.length = 0;
+    bodyReads = 0;
+    global.fetch = function (url, init) {
+      calls.push({ url: url, init: init });
+      return impl(url, init);
+    };
+  }
+  async function finishOne(quiz, user) {
+    const rootNode = document.createElement('div');
+    let passed = 0;
+    if (user === undefined) delete global.Sync;
+    else global.Sync = { currentUser: user };
+    QuizRunner.run(quiz, rootNode, { onPass: function () { passed += 1; } });
+    const ui = yifaUi(rootNode);
+    click(ui.record);
+    await flush();
+    click(ui.record);
+    assert.strictEqual(calls.length, 0);
+    assert.strictEqual(ui.status.textContent, QuizRunner.YIFA_AFTER_STATUS);
+    click(ui.done);
+    const passedNow = passed;
+    const feedback = find(rootNode, function (node) {
+      return node.className && node.className.indexOf('quiz-feedback') !== -1;
+    });
+    await flush();
+    return { passed: passedNow, feedback: feedback, status: ui.status, ui: ui };
+  }
+  const prevRandom = Math.random;
+  Math.random = function () { return 0.25; };
+  try {
+    armFetch(function () {
+      return Promise.resolve({
+        ok: false,
+        status: 502,
+        text: function () {
+          bodyReads += 1;
+          return Promise.resolve('secret-relay-body');
+        },
+        json: function () {
+          bodyReads += 1;
+          return Promise.resolve({ error: 'secret' });
+        },
+      });
+    });
+    const httpFail = await finishOne(loadQuiz(), function () { return '  '; });
+    assert.strictEqual(httpFail.passed, 1);
+    assert.strictEqual(calls.length, 1);
+    assert.strictEqual(bodyReads, 0);
+    assert.strictEqual(httpFail.feedback.textContent, '');
+    assert.ok(httpFail.feedback.className.indexOf('bad') === -1);
+    assert.strictEqual(httpFail.status.textContent, QuizRunner.YIFA_AFTER_STATUS);
+    const omitted = JSON.parse(calls[0].init.body);
+    assert.ok(!Object.prototype.hasOwnProperty.call(omitted, 'user'));
+    assert.strictEqual(omitted.yifa, '極');
+    assert.strictEqual(omitted.chunk, NAME);
+
+    armFetch(function () { return Promise.reject(new Error('network down')); });
+    const offline = await finishOne(loadQuiz(), function () { throw new Error('session'); });
+    assert.strictEqual(offline.passed, 1);
+    assert.strictEqual(calls.length, 1);
+    assert.strictEqual(offline.feedback.textContent, '');
+    await flush();
+    assert.strictEqual(offline.feedback.textContent, '');
+
+    armFetch(function () { throw new Error('upload'); });
+    const thrown = await finishOne(loadQuiz(), undefined);
+    assert.strictEqual(thrown.passed, 1);
+    assert.strictEqual(calls.length, 1);
+    assert.strictEqual(thrown.feedback.textContent, '');
+    const noUser = JSON.parse(calls[0].init.body);
+    assert.ok(!Object.prototype.hasOwnProperty.call(noUser, 'user'));
+
+    const other = loadQuiz();
+    other.quiz_id = 'not-a-yifa-quiz';
+    armFetch(function () { return Promise.resolve({ ok: true }); });
+    const skipped = await finishOne(other, function () { return 'learner@example.com'; });
+    assert.strictEqual(skipped.passed, 1);
+    assert.strictEqual(calls.length, 0);
+    assert.ok(downloads.length >= 1);
+  } finally {
+    Math.random = prevRandom;
+    delete global.Sync;
+    delete global.fetch;
   }
 });
 
@@ -1285,12 +1529,26 @@ test('the peek stays a circle, Q34 uses the shared recorder, and cache params ch
   assert.strictEqual(QuizRunner.YIFA_DONE_LABEL, '完成');
   assert.strictEqual(QuizRunner.YIFA_REPLAY_LABEL, '重聽自己');
   assert.strictEqual(QuizRunner.YIFA_MAX_RECORDING_MS, 5000);
+  assert.strictEqual(QuizRunner.Q34_COMPLETION_RELAY_URL, 'https://q34-test-site-relay.larrytesting.workers.dev');
+  assert.strictEqual(runner.split(QuizRunner.Q34_COMPLETION_RELAY_URL).length - 1, 1);
+  assert.ok(runner.indexOf('Authorization') === -1);
+  assert.ok(runner.indexOf('Bearer') === -1);
+  ['js/sync.js', 'group.html', 'index.html', 'stats.html', 'README.md', 'css/app.css'].forEach(function (rel) {
+    const text = read(rel);
+    assert.ok(text.indexOf('Authorization') === -1, rel);
+    assert.ok(text.indexOf('Bearer') === -1, rel);
+    assert.ok(text.indexOf('workers.dev') === -1 || rel === 'README.md', rel);
+  });
   assert.ok(runner.indexOf('yifa-recording-spin') === -1);
   assert.ok(runner.indexOf("el('button', 'btn', '開始錄音')") !== -1);
   assert.ok(runner.indexOf('mountEphemeralRecorder') !== -1);
   const groupHtml = read('group.html');
-  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261208q34limit') !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261209q34relay') !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261208q34limit') === -1);
   assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261208q34lines') === -1);
+  assert.ok(groupHtml.indexOf('js/sync.js?v=20261209q34relay') !== -1);
+  assert.ok(read('index.html').indexOf('js/sync.js?v=20261209q34relay') !== -1);
+  assert.ok(read('stats.html').indexOf('js/sync.js?v=20261209q34relay') !== -1);
   assert.ok(groupHtml.indexOf('css/app.css?v=20261208q34lines') !== -1);
   assert.ok(groupHtml.indexOf('20261208q34done') === -1);
   assert.ok(groupHtml.indexOf('20261207q34peek') === -1);

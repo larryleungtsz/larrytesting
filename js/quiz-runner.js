@@ -30,6 +30,8 @@
   var YIFA_DONE_LABEL = '完成';
   var YIFA_REPLAY_LABEL = '重聽自己';
   var YIFA_MAX_RECORDING_MS = 5000;
+  /** Test-site relay only. No secret, no auth header, no other webhook. */
+  var Q34_COMPLETION_RELAY_URL = 'https://q34-test-site-relay.larrytesting.workers.dev';
 
   /** Friendly 題型 names. Unknown keys fall back to the objective key itself. */
   var OBJECTIVE_LABELS = {
@@ -1500,7 +1502,7 @@
   }
 
   /**
-   * Local file download only. The blob is not fetched, posted, or stored.
+   * Local file download only. This helper does not fetch or post.
    * The anchor has no visible text, so the filename (which contains the
    * Name) does not appear on the page.
    */
@@ -1526,13 +1528,109 @@
     }, 1500);
   }
 
+  function bytesToBase64(bytes) {
+    var alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+    var out = '';
+    var i = 0;
+    var len = bytes ? bytes.length : 0;
+    while (i + 2 < len) {
+      var n = (bytes[i] << 16) | (bytes[i + 1] << 8) | bytes[i + 2];
+      out += alphabet.charAt((n >> 18) & 63);
+      out += alphabet.charAt((n >> 12) & 63);
+      out += alphabet.charAt((n >> 6) & 63);
+      out += alphabet.charAt(n & 63);
+      i += 3;
+    }
+    if (i < len) {
+      var a = bytes[i];
+      var b = i + 1 < len ? bytes[i + 1] : 0;
+      var rest = (a << 16) | (b << 8);
+      out += alphabet.charAt((rest >> 18) & 63);
+      out += alphabet.charAt((rest >> 12) & 63);
+      out += i + 1 < len ? alphabet.charAt((rest >> 6) & 63) : '=';
+      out += '=';
+    }
+    return out;
+  }
+
+  function blobToBase64(blob) {
+    return new Promise(function (resolve, reject) {
+      if (!blob || typeof blob.arrayBuffer !== 'function') {
+        reject(new Error('no audio'));
+        return;
+      }
+      blob.arrayBuffer().then(function (buf) {
+        resolve(bytesToBase64(new Uint8Array(buf)));
+      }, reject);
+    });
+  }
+
+  /** Google account from Sync, when the learner is signed in. */
+  function q34SignedInUser() {
+    try {
+      var sync = global.Sync;
+      if (!sync || typeof sync.currentUser !== 'function') return '';
+      var name = sync.currentUser();
+      if (name == null) return '';
+      return String(name).trim();
+    } catch (err) {
+      return '';
+    }
+  }
+
+  /**
+   * Fire-and-forget POST of the take used for 完成. Stop, the 5s auto-stop,
+   * and 再錄一次 do not call this. A network or HTTP failure is ignored so
+   * the quiz still passes. The response body is never read or shown.
+   */
+  function postQ34Completion(quiz, take) {
+    if (!take || !take.blob) return;
+    if (!quiz || quiz.objective !== 'yifa_to_spoken_target') return;
+    var quizId = quiz.quiz_id == null ? '' : String(quiz.quiz_id);
+    if (quizId.indexOf('yifa-to-spoken-target-') !== 0) return;
+    var filename = take.filename == null ? '' : String(take.filename);
+    if (filename.indexOf('Q34_') !== 0) return;
+    var relayFetch = global.fetch;
+    if (typeof relayFetch !== 'function') return;
+    var timeHkt = formatHktStamp(new Date()) + ' HKT';
+    var user = q34SignedInUser();
+    var mime = take.mimeType == null ? '' : String(take.mimeType).trim();
+    var sent;
+    try {
+      sent = blobToBase64(take.blob).then(function (audio) {
+        var payload = {
+          filename: filename,
+          chunk: take.chunkName == null ? '' : String(take.chunkName),
+          yifa: take.shortName == null ? '' : String(take.shortName),
+          quiz_id: quizId,
+          time_hkt: timeHkt,
+          audio: audio,
+        };
+        if (mime) payload.mime = mime;
+        if (user) payload.user = user;
+        return relayFetch(Q34_COMPLETION_RELAY_URL, {
+          method: 'POST',
+          credentials: 'omit',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+      });
+    } catch (err) {
+      return;
+    }
+    if (sent && typeof sent.then === 'function') {
+      sent.then(function () {}, function () {});
+    }
+  }
+
   /**
    * Q34 recorder. Same control stack as mountEphemeralRecorder: a status
    * line, one plain .btn, then a playback area. Button text cycles
    * 開始錄音 → 停止錄音 → 再錄一次. A finished take is downloaded and can
    * be replayed. Each take stops itself at 5 seconds, through the same
-   * stop path as 停止錄音. Stopping does not leave the slide, play official
-   * audio, reveal the Name, or score. The mic-failure line stays 「未開到咪。」
+   * stop path as 停止錄音. Stopping, the auto-stop, and a retake do not
+   * post. Stopping does not leave the slide, play official audio, reveal
+   * the Name, or score. The mic-failure line stays 「未開到咪。」
    */
   function mountYifaDownloadRecorder(parent, spec) {
     spec = spec || {};
@@ -1543,6 +1641,7 @@
     var disposed = false;
     var stopRequested = false;
     var limitTimer = null;
+    var lastTake = null;
     var status = el('p', 'record-status', YIFA_IDLE_STATUS);
     var btn = el('button', 'btn', '開始錄音');
     btn.type = 'button';
@@ -1630,13 +1729,21 @@
           playback.appendChild(audio);
           status.textContent = YIFA_AFTER_STATUS;
           btn.textContent = '再錄一次';
-          triggerLocalDownload(blob, yifaRecordingFilename({
+          var filename = yifaRecordingFilename({
             qNumber: spec.qNumber || 'Q34',
             chunkName: spec.chunkName,
             shortName: spec.shortName,
             at: spec.at || new Date(),
             mimeType: mimeType,
-          }));
+          });
+          lastTake = {
+            blob: blob,
+            mimeType: mimeType,
+            filename: filename,
+            chunkName: spec.chunkName == null ? '' : String(spec.chunkName),
+            shortName: spec.shortName == null ? '' : String(spec.shortName),
+          };
+          triggerLocalDownload(blob, filename);
           if (typeof spec.onRecorded === 'function') spec.onRecorded();
         };
         rec.start();
@@ -1656,7 +1763,7 @@
     box.appendChild(playback);
     parent.appendChild(box);
 
-    return function dispose() {
+    function dispose() {
       disposed = true;
       clearLimit();
       chunks = [];
@@ -1671,7 +1778,9 @@
       }
       revoke();
       playback.innerHTML = '';
-    };
+    }
+    dispose.completedTake = function () { return lastTake; };
+    return dispose;
   }
 
   /**
@@ -4097,7 +4206,9 @@
         // peek sit under the short name, with the peek after the second
         // line. Name stays empty until the peek is opened,
         // and closing it clears the writing again. A finished take downloads
-        // and stays on screen; only 完成 leaves, and only after one take.
+        // and stays on screen. Stop, the 5s auto-stop, and 再錄一次 do not
+        // post. 完成 posts the last completed take, then leaves. A failed
+        // post still leaves. 完成 does nothing until one take is finished.
         var yifaPrompt = slide.prompt != null ? String(slide.prompt) : '';
         body.appendChild(el('p', 'yifa-sense-label', YIFA_SENSE_LABEL));
         body.appendChild(el('p', 'prompt yifa-prompt', yifaPrompt));
@@ -4135,10 +4246,14 @@
         yifaDone.addEventListener('click', function () {
           if (yifaLeft || yifaTakes < 1) return;
           yifaLeft = true;
+          var take = disposeRecorder && typeof disposeRecorder.completedTake === 'function'
+            ? disposeRecorder.completedTake()
+            : null;
           try {
             if (typeof global.scrollTo === 'function') global.scrollTo(0, 0);
           } catch (e7) { /* ignore */ }
           releaseRecorder();
+          try { postQ34Completion(quiz, take); } catch (e9) { /* relay must not block 完成 */ }
           if (hooks.onPass) hooks.onPass(quiz);
         });
         disposeRecorder = mountYifaDownloadRecorder(body, {
@@ -4216,6 +4331,7 @@
     YIFA_DONE_LABEL: YIFA_DONE_LABEL,
     YIFA_REPLAY_LABEL: YIFA_REPLAY_LABEL,
     YIFA_MAX_RECORDING_MS: YIFA_MAX_RECORDING_MS,
+    Q34_COMPLETION_RELAY_URL: Q34_COMPLETION_RELAY_URL,
     formatHktStamp: formatHktStamp,
     recordingExtension: recordingExtension,
     contrastSentencesDiffer: contrastSentencesDiffer,
