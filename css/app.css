@@ -86,42 +86,42 @@ header h1 { font-size: 1.35rem; margin: 0; }
   margin: 0.15rem 0 0.35rem;
 }
 .yifa-instruction-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem 0.6rem;
   margin: 0 0 0.35rem;
+  text-align: center;
+  line-height: 1.45;
 }
 .yifa-instruction {
+  display: inline-block;
   margin: 0;
   font-size: 1.05rem;
-  line-height: 1.4;
+  line-height: 1.45;
   text-align: center;
+  vertical-align: bottom;
+  white-space: pre-line;
 }
 .yifa-name-peek {
   appearance: none;
   -webkit-appearance: none;
   box-sizing: border-box;
-  width: 2.4rem;
-  height: 2.4rem;
-  min-width: 2.4rem;
-  min-height: 2.4rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  min-width: 1.6rem;
+  min-height: 1.6rem;
   padding: 0;
-  margin: 0;
+  margin: 0 0 0 0.35rem;
   border-radius: 50%;
   border: 2px solid currentColor;
   background: transparent;
   color: var(--text);
   font: inherit;
-  font-size: 1.15rem;
+  font-size: 0.85rem;
   font-weight: 700;
   line-height: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  vertical-align: bottom;
   cursor: pointer;
-  flex: 0 0 auto;
 }
 .yifa-name-peek[aria-expanded="true"] {
   background: var(--text);

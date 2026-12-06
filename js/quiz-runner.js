@@ -18,7 +18,11 @@
 
   var YIFA_STEP_LABEL = '譯法 → 讀出目標詞';
   var YIFA_SENSE_LABEL = '中文譯法：';
-  var YIFA_RECORD_INSTRUCTION = '錄低呢個字嘅日文';
+  // Two lines. Pointing emoji is U+261D U+1F3FB (☝🏻). U+FE0F detaches
+  // the light skin tone into a second glyph. Verb is U+3A52, not U+64B3.
+  var YIFA_RECORD_INSTRUCTION =
+    '請讀出上面\u261D\uD83C\uDFFB呢個意思嘅日文\n' +
+    '可以\u3A52感嘆號睇番呢個字嘅日文';
   var YIFA_PEEK_MARK = '！';
   var YIFA_IDLE_STATUS = '錄完會下載到呢部機，唔會評分。';
   var YIFA_RECORDING_STATUS = '錄音中…';
@@ -4060,8 +4064,9 @@
 
       if (type === 'yifa_prompt_and_record') {
         // The label sits above the drawn short name so that name is not
-        // read as Japanese. The instruction and the exclamation peek sit
-        // under the short name. Name stays empty until the peek is opened,
+        // read as Japanese. The two-line instruction and the exclamation
+        // peek sit under the short name, with the peek after the second
+        // line. Name stays empty until the peek is opened,
         // and closing it clears the writing again. A finished take downloads
         // and stays on screen; only 完成 leaves, and only after one take.
         var yifaPrompt = slide.prompt != null ? String(slide.prompt) : '';

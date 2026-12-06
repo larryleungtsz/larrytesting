@@ -29,7 +29,7 @@
     "sense_scope": "random_draw_only_within_the_same_confirmed_sense",
     "prompt_pick": "random_one_from_same_sense_yifa_short_name_pool",
     "prompt_shows": "drawn_yifa_short_name_only",
-    "instruction": "錄低呢個字嘅日文",
+    "instruction": "請讀出上面☝🏻呢個意思嘅日文\n可以㩒感嘆號睇番呢個字嘅日文",
     "name_peek": "exclamation_circle_toggles_chunk_name_only",
     "do_not_show_on_prompt": ["occasions", "examples", "name", "gloss_as_fixed_prompt", "unconfirmed_or_excluded_yifa"],
     "autoplay": false,

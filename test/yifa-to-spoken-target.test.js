@@ -59,6 +59,21 @@ const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少�
 const POOL = ['極之', '極', '極其', '非常'];
 const NAME = '極く';
 const HEADING = '譯法 → 讀出目標詞';
+const INSTRUCTION_LINE_1 = '請讀出上面\u261D\u{1F3FB}呢個意思嘅日文';
+const INSTRUCTION_LINE_2 = '可以\u3A52感嘆號睇番呢個字嘅日文';
+const INSTRUCTION = INSTRUCTION_LINE_1 + '\n' + INSTRUCTION_LINE_2;
+const INSTRUCTION_LINE_1_CPS = [
+  0x8acb, 0x8b80, 0x51fa, 0x4e0a, 0x9762, 0x261d, 0x1f3fb,
+  0x5462, 0x500b, 0x610f, 0x601d, 0x5605, 0x65e5, 0x6587,
+];
+const INSTRUCTION_LINE_2_CPS = [
+  0x53ef, 0x4ee5, 0x3a52, 0x611f, 0x5606, 0x865f, 0x7747, 0x756a,
+  0x5462, 0x500b, 0x5b57, 0x5605, 0x65e5, 0x6587,
+];
+
+function codePoints(text) {
+  return Array.from(String(text)).map(function (ch) { return ch.codePointAt(0); });
+}
 
 function loadQuiz() {
   return JSON.parse(read('data/quizzes/yifa-to-spoken-target-goku-v1.json'));
@@ -354,11 +369,19 @@ test('the shipped Q34 quiz keeps the confirmed sense pool and stays off Q15', fu
   assert.strictEqual(quiz.confirmed_senses[0].sense_id, 'S1');
   assert.deepStrictEqual(quiz.confirmed_senses[0].yifa_short_name_pool, POOL);
   assert.strictEqual(quiz.runtime_rules.prompt_shows, 'drawn_yifa_short_name_only');
-  assert.strictEqual(quiz.runtime_rules.instruction, '錄低呢個字嘅日文');
+  assert.strictEqual(quiz.runtime_rules.instruction, INSTRUCTION);
+  assert.deepStrictEqual(codePoints(INSTRUCTION_LINE_1), INSTRUCTION_LINE_1_CPS);
+  assert.deepStrictEqual(codePoints(INSTRUCTION_LINE_2), INSTRUCTION_LINE_2_CPS);
+  assert.strictEqual(INSTRUCTION.indexOf(String.fromCodePoint(0x1F446)), -1);
+  assert.strictEqual(INSTRUCTION.indexOf('\u64EC'), -1);
+  assert.strictEqual(INSTRUCTION.indexOf('\u64B3'), -1);
+  assert.strictEqual(INSTRUCTION.indexOf('着番'), -1);
+  assert.strictEqual(INSTRUCTION.indexOf('睇返'), -1);
+  assert.ok(INSTRUCTION.indexOf('睇番') !== -1);
   assert.strictEqual(quiz.runtime_rules.name_peek, 'exclamation_circle_toggles_chunk_name_only');
   assert.ok(quiz.runtime_rules.do_not_show_on_prompt.indexOf('name') !== -1);
   assert.ok(quiz.runtime_rules.do_not_show_on_prompt.indexOf('instruction_sentence') === -1);
-  assert.strictEqual(QuizRunner.YIFA_RECORD_INSTRUCTION, '錄低呢個字嘅日文');
+  assert.strictEqual(QuizRunner.YIFA_RECORD_INSTRUCTION, INSTRUCTION);
   assert.strictEqual(QuizRunner.YIFA_RECORD_INSTRUCTION, quiz.runtime_rules.instruction);
   assert.strictEqual(QuizRunner.YIFA_STEP_LABEL, HEADING);
   assert.strictEqual(QuizRunner.YIFA_PEEK_MARK, '！');
@@ -871,7 +894,8 @@ test('the page shows only the drawn short name, then downloads without revealing
     assert.ok(ui.step.textContent.indexOf('yifa_to_spoken_target') === -1, ui.step.textContent);
     assert.ok(ui.step.textContent.indexOf('譬法') === -1, ui.step.textContent);
     assert.ok(ui.step.textContent.indexOf('譭法') === -1, ui.step.textContent);
-    assert.strictEqual(ui.instruction.textContent, '錄低呢個字嘅日文');
+    assert.strictEqual(ui.instruction.textContent, INSTRUCTION);
+    assert.deepStrictEqual(ui.instruction.textContent.split('\n'), [INSTRUCTION_LINE_1, INSTRUCTION_LINE_2]);
     assert.strictEqual(ui.instruction.parentNode, ui.row);
     assert.strictEqual(ui.peek.parentNode, ui.row);
     assert.notStrictEqual(ui.peek.parentNode, ui.prompt);
@@ -894,7 +918,9 @@ test('the page shows only the drawn short name, then downloads without revealing
     assert.ok(page.indexOf('程度極高') === -1, page);
     assert.ok(page.indexOf('極之') !== -1);
     assert.ok(page.indexOf('中文譯法：') !== -1);
-    assert.ok(page.indexOf('錄低呢個字嘅日文') !== -1);
+    assert.ok(page.indexOf(INSTRUCTION_LINE_1) !== -1);
+    assert.ok(page.indexOf(INSTRUCTION_LINE_2) !== -1);
+    assert.ok(page.indexOf('錄低呢個字嘅日文') === -1);
     assert.ok(page.indexOf('譬法') === -1, page);
     assert.ok(page.indexOf('譭法') === -1, page);
     assert.strictEqual(passed, 0);
@@ -1074,7 +1100,8 @@ test('a denied microphone keeps 開始錄音 and shows 未開到咪。', async f
     assert.strictEqual(ui.label.textContent, '中文譯法：');
     assert.strictEqual(ui.prompt.textContent, '極');
     assert.ok(ui.prompt.textContent.indexOf('中文譯法') === -1);
-    assert.strictEqual(ui.instruction.textContent, '錄低呢個字嘅日文');
+    assert.strictEqual(ui.instruction.textContent, INSTRUCTION);
+    assert.deepStrictEqual(ui.instruction.textContent.split('\n'), [INSTRUCTION_LINE_1, INSTRUCTION_LINE_2]);
     click(ui.done);
     assert.strictEqual(passed, 0);
     click(ui.record);
@@ -1147,7 +1174,15 @@ test('other quizzes still show the English objective id on the step line', funct
 test('the peek stays a circle, Q34 uses the shared recorder, and cache params changed', function () {
   const css = read('css/app.css');
   const runner = read('js/quiz-runner.js');
-  assert.ok(/\.yifa-name-peek\s*\{[^}]*border-radius:\s*50%/.test(css), 'peek is circular');
+  const peekCss = css.match(/\.yifa-name-peek\s*\{([^}]*)\}/);
+  assert.ok(peekCss, 'peek rule exists');
+  assert.ok(/border-radius:\s*50%/.test(peekCss[1]), 'peek is circular');
+  assert.ok(/width:\s*1\.6rem/.test(peekCss[1]), 'peek is smaller');
+  assert.ok(/height:\s*1\.6rem/.test(peekCss[1]));
+  assert.ok(/min-width:\s*1\.6rem/.test(peekCss[1]));
+  assert.ok(/min-height:\s*1\.6rem/.test(peekCss[1]));
+  assert.ok(!/width:\s*2\.4rem/.test(peekCss[1]));
+  assert.ok(/\.yifa-instruction\s*\{[^}]*white-space:\s*pre-line/.test(css), 'instruction keeps the two lines');
   assert.ok(/\.yifa-sense-label\s*\{[^}]*font-size:\s*1\.05rem/.test(css));
   assert.ok(/\.yifa-prompt\s*\{[^}]*font-size:\s*2rem/.test(css));
   assert.ok(css.indexOf('yifa-recording-spin') === -1);
@@ -1166,11 +1201,12 @@ test('the peek stays a circle, Q34 uses the shared recorder, and cache params ch
   assert.ok(runner.indexOf("el('button', 'btn', '開始錄音')") !== -1);
   assert.ok(runner.indexOf('mountEphemeralRecorder') !== -1);
   const groupHtml = read('group.html');
-  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261208q34done') !== -1);
-  assert.ok(groupHtml.indexOf('css/app.css?v=20261208q34done') !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261208q34lines') !== -1);
+  assert.ok(groupHtml.indexOf('css/app.css?v=20261208q34lines') !== -1);
+  assert.ok(groupHtml.indexOf('20261208q34done') === -1);
   assert.ok(groupHtml.indexOf('20261207q34peek') === -1);
-  assert.ok(read('index.html').indexOf('css/app.css?v=20261208q34done') !== -1);
-  assert.ok(read('stats.html').indexOf('css/app.css?v=20261208q34done') !== -1);
+  assert.ok(read('index.html').indexOf('css/app.css?v=20261208q34lines') !== -1);
+  assert.ok(read('stats.html').indexOf('css/app.css?v=20261208q34lines') !== -1);
   assert.ok(runner.indexOf('譬法') === -1);
   assert.ok(runner.indexOf('譭法') === -1);
   assert.ok(read('js/group.js').indexOf('譬法') === -1);
