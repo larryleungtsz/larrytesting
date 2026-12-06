@@ -146,6 +146,22 @@ function installDom() {
     if (at !== -1) list.splice(at, 1);
     this.parentNode = null;
   };
+  Node.prototype.insertBefore = function (child, ref) {
+    if (child.parentNode && child.parentNode.children) {
+      const old = child.parentNode.children;
+      const at = old.indexOf(child);
+      if (at !== -1) old.splice(at, 1);
+    }
+    child.parentNode = this;
+    if (!ref) {
+      this.children.push(child);
+      return child;
+    }
+    const idx = this.children.indexOf(ref);
+    if (idx === -1) this.children.push(child);
+    else this.children.splice(idx, 0, child);
+    return child;
+  };
   Node.prototype.focus = function () { this.focused = true; };
   function createElement(tag) { return new Node(tag); }
   global.document = {
@@ -1684,6 +1700,371 @@ test('奥に one classification slide fails with 分類不對 and succeeds with 
     assert.strictEqual(passed, 0);
     assert.strictEqual(queued[0].ms, 400);
     queued.shift().fn();
+    assert.strictEqual(passed, 1);
+  } finally {
+    global.setTimeout = prevTimeout;
+    Math.random = prevRandom;
+  }
+});
+
+function marksIn(root, className) {
+  return findAll(root, function (node) {
+    return node.className === className;
+  });
+}
+
+function assertNoRightMarks(root) {
+  assert.strictEqual(marksIn(root, 'contrast-mark').length, 0);
+  assert.strictEqual(marksIn(root, 'contrast-bin-mark').length, 0);
+}
+
+function cardTexts(root, label) {
+  const card = cardNamed(root, label);
+  assert.ok(card, label);
+  const parts = [];
+  walk(card, function (node) {
+    if (node.textContent) parts.push(node.textContent);
+  });
+  return parts;
+}
+
+function cardRightMarked(root, label) {
+  return cardTexts(root, label).indexOf(QuizRunner.CONTRAST_RIGHT_MARK) !== -1 &&
+    marksIn(cardNamed(root, label), 'contrast-mark').length === 1;
+}
+
+function binRightMarked(root, label) {
+  const bin = binNamed(root, label);
+  assert.ok(bin, label);
+  const marks = marksIn(bin, 'contrast-bin-mark');
+  return marks.length === 1 && marks[0].textContent === QuizRunner.CONTRAST_RIGHT_MARK;
+}
+
+function cardHome(root, label) {
+  const card = cardNamed(root, label);
+  let node = card && card.parentNode;
+  while (node) {
+    if (node.className === 'contrast-bin') {
+      const heading = find(node, function (item) {
+        return item.className === 'contrast-bin-heading';
+      });
+      return heading ? heading.textContent : '';
+    }
+    if (node.className === 'contrast-pool') return 'pool';
+    node = node.parentNode;
+  }
+  return '';
+}
+
+function submitContrast(root) {
+  const button = find(root, function (node) {
+    return node.tagName === 'BUTTON' && node.textContent === '提交';
+  });
+  assert.ok(button, '提交');
+  click(button);
+  return button;
+}
+
+function assertFailMessageOnly(root) {
+  const feedback = find(root, function (node) {
+    return node.className && node.className.indexOf('quiz-feedback') !== -1;
+  });
+  assert.strictEqual(feedback.textContent, '分類不對');
+  assert.strictEqual(feedback.className, 'quiz-feedback bad');
+  assert.strictEqual(feedback.children.length, 0);
+  assert.ok(feedback.textContent.indexOf('應該') === -1);
+  assert.ok(feedback.textContent.indexOf('正確') === -1);
+  assert.ok(statusText(root).indexOf('1/1') !== -1, statusText(root));
+}
+
+function unplaceItem(root, itemLabel) {
+  const card = cardNamed(root, itemLabel);
+  const pool = find(root, function (node) { return node.className === 'contrast-pool'; });
+  assert.ok(card, itemLabel);
+  assert.ok(pool);
+  click(card);
+  click(pool);
+  assert.strictEqual(cardHome(root, itemLabel), 'pool');
+}
+
+function directContrastQuiz(bins, clips) {
+  return {
+    quiz_id: 'contrast-partial-direct',
+    objective: 'contrast_partial_direct',
+    level: 1,
+    slides: [{
+      type: 'contrast_classify',
+      bins: bins,
+      clips: clips,
+      submit_label: '提交',
+      fail_message: '分類不對',
+    }],
+  };
+}
+
+function directClip(ordinal, bin) {
+  return {
+    ordinal: ordinal,
+    audio: 'https://example.com/contrast-' + ordinal + '.wav',
+    correct_bin: bin,
+  };
+}
+
+test('contrast partial credit ignores unplaced cards and contaminated bins', function () {
+  assert.strictEqual(QuizRunner.CONTRAST_RIGHT_MARK, '啱');
+  const clips = [
+    { ordinal: 1, correct_bin: 'a' },
+    { ordinal: 2, correct_bin: 'a' },
+    { ordinal: 3, correct_bin: 'b' },
+  ];
+  assert.deepStrictEqual(QuizRunner.contrastPartialCredit({ 1: 'a', 2: 'b' }, clips), {
+    cards: ['1'],
+    bins: [],
+  });
+  assert.deepStrictEqual(QuizRunner.contrastPartialCredit({ 1: 'a', 2: 'a' }, clips), {
+    cards: ['1', '2'],
+    bins: ['a'],
+  });
+  assert.deepStrictEqual(QuizRunner.contrastPartialCredit({ 1: 'a', 2: 'a', 3: 'a' }, clips), {
+    cards: ['1', '2'],
+    bins: [],
+  });
+  assert.deepStrictEqual(QuizRunner.contrastPartialCredit({ 1: null, 2: '', 3: 'c' }, clips), {
+    cards: [],
+    bins: [],
+  });
+  assert.deepStrictEqual(QuizRunner.contrastPartialCredit({}, clips), {
+    cards: [],
+    bins: [],
+  });
+  assert.deepStrictEqual(QuizRunner.contrastPartialCredit({ 1: 'a', 2: 'a', 3: 'b' }, clips), {
+    cards: ['1', '2', '3'],
+    bins: ['a', 'b'],
+  });
+  const css = read('css/app.css');
+  assert.ok(/\.contrast-bins \{[^}]*display:\s*flex/.test(css));
+  assert.ok(/\.contrast-bins \{[^}]*flex-wrap:\s*nowrap/.test(css));
+  assert.ok(/\.contrast-bin \{[^}]*flex:\s*1 1 0/.test(css));
+  assert.ok(/\.contrast-bin \{[^}]*min-width:\s*0/.test(css));
+  assert.ok(css.indexOf('.contrast-mark') !== -1);
+  assert.ok(css.indexOf('.contrast-bin-mark') !== -1);
+  assert.ok(/\.contrast-mark,\s*\.contrast-bin-mark \{[^}]*font-weight:\s*800/.test(css));
+  assert.ok(/\.contrast-mark,\s*\.contrast-bin-mark \{[^}]*font-size:\s*1rem/.test(css));
+});
+
+test('a failed 3-bin submit marks only cards and complete bins already right', function () {
+  installDom();
+  const prevTimeout = global.setTimeout;
+  const queued = [];
+  global.setTimeout = function (fn, ms) {
+    queued.push({ fn: fn, ms: ms });
+    return queued.length;
+  };
+  const bins = [
+    { id: 'a', label: '甲' },
+    { id: 'b', label: '乙' },
+    { id: 'c', label: '丙' },
+  ];
+  try {
+    const root = document.createElement('div');
+    let passed = 0;
+    QuizRunner.run(directContrastQuiz(bins, [
+      directClip(1, 'a'),
+      directClip(2, 'a'),
+      directClip(3, 'b'),
+    ]), root, { onPass: function () { passed += 1; } });
+    assert.strictEqual(find(root, function (node) { return node.className === 'contrast-bins'; }).children.length, 3);
+    assertNoRightMarks(root);
+    submitContrast(root);
+    assertFailMessageOnly(root);
+    assertNoRightMarks(root);
+    assert.strictEqual(queued.length, 0);
+    assert.strictEqual(passed, 0);
+
+    placeItem(root, '讀音1', '甲');
+    placeItem(root, '讀音2', '乙');
+    submitContrast(root);
+    assertFailMessageOnly(root);
+    assert.strictEqual(cardRightMarked(root, '讀音1'), true);
+    assert.strictEqual(cardRightMarked(root, '讀音2'), false);
+    assert.strictEqual(cardRightMarked(root, '讀音3'), false);
+    assert.strictEqual(binRightMarked(root, '甲'), false);
+    assert.strictEqual(binRightMarked(root, '乙'), false);
+    assert.strictEqual(binRightMarked(root, '丙'), false);
+    assert.deepStrictEqual(cardTexts(root, '讀音2'), ['讀音2', '播放']);
+    assert.deepStrictEqual(cardTexts(root, '讀音3'), ['讀音3', '播放']);
+    assert.strictEqual(cardHome(root, '讀音1'), '甲');
+    assert.strictEqual(cardHome(root, '讀音2'), '乙');
+    assert.strictEqual(cardHome(root, '讀音3'), 'pool');
+    assert.deepStrictEqual(findAll(root, function (node) {
+      return node.className === 'contrast-bin-heading';
+    }).map(function (node) { return node.textContent; }), ['甲', '乙', '丙']);
+    assert.strictEqual(queued.length, 0);
+    assert.strictEqual(passed, 0);
+
+    placeItem(root, '讀音2', '甲');
+    assert.strictEqual(feedbackText(root), '');
+    assertNoRightMarks(root);
+    submitContrast(root);
+    assertFailMessageOnly(root);
+    assert.strictEqual(cardRightMarked(root, '讀音1'), true);
+    assert.strictEqual(cardRightMarked(root, '讀音2'), true);
+    assert.strictEqual(cardRightMarked(root, '讀音3'), false);
+    assert.strictEqual(binRightMarked(root, '甲'), true);
+    assert.strictEqual(binRightMarked(root, '乙'), false);
+    assert.strictEqual(binRightMarked(root, '丙'), false);
+    assert.strictEqual(cardHome(root, '讀音3'), 'pool');
+    const markedBin = binNamed(root, '甲');
+    assert.strictEqual(markedBin.children[0].className, 'contrast-bin-heading');
+    assert.strictEqual(markedBin.children[0].textContent, '甲');
+    assert.strictEqual(markedBin.children[1].className, 'contrast-bin-mark');
+    assert.strictEqual(markedBin.children[1].textContent, '啱');
+
+    placeItem(root, '讀音3', '甲');
+    assertNoRightMarks(root);
+    assert.strictEqual(feedbackText(root), '');
+    submitContrast(root);
+    assertFailMessageOnly(root);
+    assert.strictEqual(cardRightMarked(root, '讀音1'), true);
+    assert.strictEqual(cardRightMarked(root, '讀音2'), true);
+    assert.strictEqual(cardRightMarked(root, '讀音3'), false);
+    assert.strictEqual(binRightMarked(root, '甲'), false);
+    assert.strictEqual(binRightMarked(root, '乙'), false);
+    assert.strictEqual(cardHome(root, '讀音3'), '甲');
+    assert.ok(cardTexts(root, '讀音3').indexOf('乙') === -1);
+    walk(cardNamed(root, '讀音3'), function (node) {
+      const attrs = node.attributes || {};
+      Object.keys(attrs).forEach(function (key) {
+        assert.ok(key.toLowerCase().indexOf('correct') === -1, key);
+        assert.ok(String(attrs[key]).indexOf('b') === -1, key);
+      });
+    });
+
+    placeItem(root, '讀音3', '乙');
+    assertNoRightMarks(root);
+    const submit = submitContrast(root);
+    assert.strictEqual(feedbackText(root), '答啱！');
+    assert.strictEqual(feedbackText(root), QuizRunner.CONTRAST_DONE_MESSAGE);
+    assert.ok(feedbackText(root).indexOf('到下一題') === -1);
+    assert.strictEqual(find(root, function (node) {
+      return node.className && node.className.indexOf('quiz-feedback') !== -1;
+    }).className, 'quiz-feedback ok');
+    assertNoRightMarks(root);
+    assert.strictEqual(submit.disabled, true);
+    assert.strictEqual(passed, 0);
+    assert.strictEqual(queued.length, 1);
+    assert.strictEqual(queued[0].ms, 400);
+    click(submit);
+    assert.strictEqual(queued.length, 1);
+    queued.shift().fn();
+    assert.strictEqual(passed, 1);
+    assert.strictEqual(feedbackText(root), '答啱！');
+  } finally {
+    global.setTimeout = prevTimeout;
+  }
+});
+
+test('a failed 2-bin submit marks a clean bin and clears marks when a card moves', function () {
+  installDom();
+  const prevTimeout = global.setTimeout;
+  const queued = [];
+  global.setTimeout = function (fn, ms) {
+    queued.push({ fn: fn, ms: ms });
+    return queued.length;
+  };
+  try {
+    const root = document.createElement('div');
+    let passed = 0;
+    QuizRunner.run(directContrastQuiz([
+      { id: 'one_sound', label: BIN_ONE },
+      { id: 'two_sounds', label: BIN_TWO },
+    ], [
+      directClip(1, 'one_sound'),
+      directClip(2, 'two_sounds'),
+    ]), root, { onPass: function () { passed += 1; } });
+    assert.strictEqual(find(root, function (node) { return node.className === 'contrast-bins'; }).children.length, 2);
+    placeItem(root, '讀音1', BIN_ONE);
+    placeItem(root, '讀音2', BIN_ONE);
+    submitContrast(root);
+    assertFailMessageOnly(root);
+    assert.strictEqual(cardRightMarked(root, '讀音1'), true);
+    assert.strictEqual(cardRightMarked(root, '讀音2'), false);
+    assert.strictEqual(binRightMarked(root, BIN_ONE), false);
+    assert.strictEqual(binRightMarked(root, BIN_TWO), false);
+    assert.strictEqual(cardHome(root, '讀音2'), BIN_ONE);
+    assert.deepStrictEqual(cardTexts(root, '讀音2'), ['讀音2', '播放']);
+
+    unplaceItem(root, '讀音2');
+    assert.strictEqual(feedbackText(root), '');
+    assertNoRightMarks(root);
+    submitContrast(root);
+    assertFailMessageOnly(root);
+    assert.strictEqual(cardRightMarked(root, '讀音1'), true);
+    assert.strictEqual(cardRightMarked(root, '讀音2'), false);
+    assert.strictEqual(binRightMarked(root, BIN_ONE), true);
+    assert.strictEqual(binRightMarked(root, BIN_TWO), false);
+    assert.strictEqual(cardHome(root, '讀音2'), 'pool');
+
+    placeItem(root, '讀音1', BIN_ONE);
+    assertNoRightMarks(root);
+    assert.strictEqual(feedbackText(root), '');
+    placeItem(root, '讀音2', BIN_TWO);
+    submitContrast(root);
+    assert.strictEqual(feedbackText(root), '答啱！');
+    assert.strictEqual(feedbackText(root), QuizRunner.CONTRAST_DONE_MESSAGE);
+    assertNoRightMarks(root);
+    assert.strictEqual(passed, 0);
+    assert.strictEqual(queued.length, 1);
+    assert.strictEqual(queued[0].ms, 400);
+    queued.shift().fn();
+    assert.strictEqual(passed, 1);
+  } finally {
+    global.setTimeout = prevTimeout;
+  }
+});
+
+test('路地の failed submit marks the placed-right card and not the contaminated bin', function () {
+  installDom();
+  const quiz = loadRojinoQuiz();
+  const prevTimeout = global.setTimeout;
+  const prevRandom = Math.random;
+  Math.random = function () { return 0; };
+  global.setTimeout = function (fn) { fn(); return 0; };
+  try {
+    const planned = QuizRunner.pronunciationContrastSlides(quiz);
+    const clips = planned[0].clips;
+    assert.strictEqual(clips.length, 3);
+    const labels = {};
+    planned[0].bins.forEach(function (bin) { labels[bin.id] = bin.label; });
+    const root = document.createElement('div');
+    let passed = 0;
+    QuizRunner.run(quiz, root, { onPass: function () { passed += 1; } });
+    assert.deepStrictEqual(findAll(root, function (node) {
+      return node.className === 'contrast-bin-heading';
+    }).map(function (node) { return node.textContent; }), [ROJI_BIN_THREE, ROJI_BIN_MID, ROJI_BIN_FINAL]);
+    placeItem(root, clips[0].label, labels[clips[0].correct_bin]);
+    placeItem(root, clips[1].label, labels[clips[0].correct_bin]);
+    submitContrast(root);
+    assert.strictEqual(feedbackText(root), '分類不對');
+    assert.strictEqual(cardRightMarked(root, clips[0].label), true);
+    assert.strictEqual(cardRightMarked(root, clips[1].label), false);
+    assert.strictEqual(cardRightMarked(root, clips[2].label), false);
+    assert.strictEqual(binRightMarked(root, labels[clips[0].correct_bin]), false);
+    assert.strictEqual(binRightMarked(root, labels[clips[1].correct_bin]), false);
+    assert.strictEqual(binRightMarked(root, labels[clips[2].correct_bin]), false);
+    assert.strictEqual(cardHome(root, clips[1].label), labels[clips[0].correct_bin]);
+    assert.strictEqual(cardHome(root, clips[2].label), 'pool');
+    assert.ok(cardTexts(root, clips[1].label).indexOf(labels[clips[1].correct_bin]) === -1);
+    assert.strictEqual(passed, 0);
+    assert.ok(statusText(root).indexOf('1/1') !== -1);
+    unplaceItem(root, clips[1].label);
+    assert.strictEqual(feedbackText(root), '');
+    assertNoRightMarks(root);
+    placeItem(root, clips[0].label, labels[clips[0].correct_bin]);
+    placeItem(root, clips[1].label, labels[clips[1].correct_bin]);
+    placeItem(root, clips[2].label, labels[clips[2].correct_bin]);
+    submitContrast(root);
+    assert.strictEqual(feedbackText(root), '答啱！');
     assert.strictEqual(passed, 1);
   } finally {
     global.setTimeout = prevTimeout;

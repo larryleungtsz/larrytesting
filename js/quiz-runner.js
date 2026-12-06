@@ -891,6 +891,7 @@
   ];
   var CONTRAST_SUBMIT_LABEL = '提交';
   var CONTRAST_FAIL_MESSAGE = '分類不對';
+  var CONTRAST_RIGHT_MARK = '啱';
   var CONTRAST_NEXT_MESSAGE = '答啱 到下一題！';
   var CONTRAST_DONE_MESSAGE = '答啱！';
   var CONTRAST_NEXT_DELAY_MS = 1000;
@@ -975,6 +976,45 @@
       if (String(got) !== String(clip.correct_bin || '')) return false;
     }
     return true;
+  }
+
+  /**
+   * Partial credit for a failed classification. A card counts only when it
+   * is sitting in its own correct_bin. A bin counts only when every clip
+   * that belongs there is in it and no other clip is. Unplaced cards,
+   * wrong cards, incomplete bins, and bins that also hold a wrong card
+   * are left out. This does not say where a wrong card should move.
+   */
+  function contrastPartialCredit(placement, clips) {
+    var list = clips || [];
+    var placed = placement || {};
+    var cards = [];
+    var bins = {};
+    function binRow(id) {
+      if (!bins[id]) bins[id] = { expected: 0, hit: 0, extra: 0 };
+      return bins[id];
+    }
+    for (var i = 0; i < list.length; i++) {
+      var clip = list[i] || {};
+      var key = String(clip.ordinal);
+      var want = clip.correct_bin == null || clip.correct_bin === '' ? '' : String(clip.correct_bin);
+      var gotRaw = placed[key];
+      var has = gotRaw != null && gotRaw !== '';
+      var got = has ? String(gotRaw) : '';
+      if (want && has && got === want) cards.push(key);
+      if (want) {
+        var row = binRow(want);
+        row.expected++;
+        if (has && got === want) row.hit++;
+      }
+      if (has && got !== want) binRow(got).extra++;
+    }
+    var complete = [];
+    Object.keys(bins).forEach(function (id) {
+      var row = bins[id];
+      if (row.expected > 0 && row.hit === row.expected && row.extra === 0) complete.push(id);
+    });
+    return { cards: cards, bins: complete };
   }
 
   function pronunciationContrastSlides(quiz) {
@@ -2755,8 +2795,9 @@
 
     /**
      * Q33 classification slide. Tap a 讀音 card, then tap a bin, or drag the
-     * card into a bin. Both clips must be in the correct bin. A miss stays
-     * on this slide and does not name the correct bin.
+     * card into a bin. Every clip must be in its correct bin. A miss stays
+     * on this slide, shows 分類不對, and marks only cards and bins that are
+     * already right. It does not name or move a wrong card.
      */
     function mountContrastClassify(slide) {
       var clips = slide.clips || [];
@@ -2765,6 +2806,8 @@
       var selected = null;
       var cardByOrdinal = {};
       var slotById = {};
+      var binById = {};
+      var contrastMarks = [];
       var dragState = null;
       var pool = el('div', 'contrast-pool');
       body.appendChild(pool);
@@ -2790,11 +2833,41 @@
         var key = String(ordinal);
         placement[key] = binId;
         var card = cardByOrdinal[key];
-        var slot = binId ? slotById[binId] : pool;
+        var slot = binId ? slotById[String(binId)] : pool;
         if (card && slot) slot.appendChild(card);
         selected = null;
         paintSelection();
         clearFeedback();
+        clearContrastMarks();
+      }
+
+      function clearContrastMarks() {
+        for (var i = 0; i < contrastMarks.length; i++) {
+          if (contrastMarks[i] && contrastMarks[i].remove) contrastMarks[i].remove();
+        }
+        contrastMarks = [];
+      }
+
+      function paintContrastMarks() {
+        clearContrastMarks();
+        var credit = contrastPartialCredit(placement, clips);
+        credit.cards.forEach(function (ordinal) {
+          var card = cardByOrdinal[String(ordinal)];
+          if (!card) return;
+          var mark = el('span', 'contrast-mark', CONTRAST_RIGHT_MARK);
+          card.appendChild(mark);
+          contrastMarks.push(mark);
+        });
+        credit.bins.forEach(function (binId) {
+          var id = String(binId);
+          var bin = binById[id];
+          var slot = slotById[id];
+          if (!bin) return;
+          var mark = el('span', 'contrast-bin-mark', CONTRAST_RIGHT_MARK);
+          if (slot && slot.parentNode === bin) bin.insertBefore(mark, slot);
+          else bin.appendChild(mark);
+          contrastMarks.push(mark);
+        });
       }
 
       function dropTarget(x, y) {
@@ -2886,7 +2959,8 @@
         var slot = el('div', 'contrast-bin-slots');
         bin.appendChild(heading);
         bin.appendChild(slot);
-        slotById[binSpec.id] = slot;
+        slotById[String(binSpec.id)] = slot;
+        binById[String(binSpec.id)] = bin;
         bin.addEventListener('click', function () {
           if (selected == null) return;
           place(selected, binSpec.id);
@@ -2906,6 +2980,7 @@
         if (advancing || submit.disabled) return;
         if (!gradeContrastClassification(placement, clips)) {
           showFail(slide.fail_message || CONTRAST_FAIL_MESSAGE);
+          paintContrastMarks();
           return;
         }
         advancing = true;
@@ -3735,8 +3810,10 @@
     pronunciationContrastSlides: pronunciationContrastSlides,
     contrastSentencesDiffer: contrastSentencesDiffer,
     gradeContrastClassification: gradeContrastClassification,
+    contrastPartialCredit: contrastPartialCredit,
     CONTRAST_SUBMIT_LABEL: CONTRAST_SUBMIT_LABEL,
     CONTRAST_FAIL_MESSAGE: CONTRAST_FAIL_MESSAGE,
+    CONTRAST_RIGHT_MARK: CONTRAST_RIGHT_MARK,
     CONTRAST_NEXT_MESSAGE: CONTRAST_NEXT_MESSAGE,
     CONTRAST_DONE_MESSAGE: CONTRAST_DONE_MESSAGE,
     CONTRAST_NEXT_DELAY_MS: CONTRAST_NEXT_DELAY_MS,
