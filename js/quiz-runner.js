@@ -17,8 +17,14 @@
   }
 
   var YIFA_STEP_LABEL = '譯法 → 讀出目標詞';
+  var YIFA_SENSE_LABEL = '中文譯法：';
   var YIFA_RECORD_INSTRUCTION = '錄低呢個字嘅日文';
   var YIFA_PEEK_MARK = '！';
+  var YIFA_IDLE_STATUS = '錄完會下載到呢部機，唔會評分。';
+  var YIFA_RECORDING_STATUS = '錄音中…';
+  var YIFA_AFTER_STATUS = '可以重聽自己。錄音已下載到呢部機，唔會評分。';
+  var YIFA_DONE_LABEL = '完成';
+  var YIFA_REPLAY_LABEL = '重聽自己';
 
   /** Friendly 題型 names. Unknown keys fall back to the objective key itself. */
   var OBJECTIVE_LABELS = {
@@ -1516,40 +1522,29 @@
   }
 
   /**
-   * Q34 recorder. Idle shows one 「開始錄音」 button. While recording, that
-   * button is replaced by a red spinner on the left and 「停止錄音」 beside
-   * it. After stop: download the take, then finish. No replay, no official
-   * audio, no Name, no score, no self-check.
+   * Q34 recorder. Same control stack as mountEphemeralRecorder: a status
+   * line, one plain .btn, then a playback area. Button text cycles
+   * 開始錄音 → 停止錄音 → 再錄一次. A finished take is downloaded and can
+   * be replayed. Stopping does not leave the slide, play official audio,
+   * reveal the Name, or score. The mic-failure line stays 「未開到咪。」
    */
   function mountYifaDownloadRecorder(parent, spec) {
     spec = spec || {};
     var rec = null;
     var chunks = [];
+    var objectUrl = null;
     var stream = null;
     var disposed = false;
-    var finished = false;
-    var box = el('div', 'yifa-recorder');
-    var startBtn = el('button', 'btn btn-primary yifa-record yifa-record-start', '開始錄音');
-    startBtn.type = 'button';
-    var recordingRow = el('div', 'yifa-recording');
-    recordingRow.hidden = true;
-    var spin = el('span', 'yifa-recording-spin');
-    spin.setAttribute('role', 'img');
-    spin.setAttribute('aria-label', '錄音中');
-    var stopBtn = el('button', 'btn btn-primary yifa-record yifa-record-stop', '停止錄音');
-    stopBtn.type = 'button';
-    recordingRow.appendChild(spin);
-    recordingRow.appendChild(stopBtn);
-    var status = null;
+    var status = el('p', 'record-status', YIFA_IDLE_STATUS);
+    var btn = el('button', 'btn', '開始錄音');
+    btn.type = 'button';
+    var playback = el('div', 'record-playback');
 
-    function showIdle() {
-      startBtn.hidden = false;
-      recordingRow.hidden = true;
-    }
-
-    function showRecording() {
-      startBtn.hidden = true;
-      recordingRow.hidden = false;
+    function revoke() {
+      if (objectUrl) {
+        try { URL.revokeObjectURL(objectUrl); } catch (e) { /* already gone */ }
+        objectUrl = null;
+      }
     }
 
     function stopTracks() {
@@ -1561,73 +1556,72 @@
     }
 
     function unsupported(msg) {
-      showIdle();
-      if (!status) {
-        status = el('p', 'record-status', msg);
-        box.appendChild(status);
-      } else {
-        status.textContent = msg;
+      status.textContent = msg;
+      btn.textContent = '開始錄音';
+    }
+
+    btn.addEventListener('click', function () {
+      if (disposed) return;
+      if (rec && rec.state === 'recording') {
+        try { rec.stop(); } catch (e1) { unsupported('停唔到錄音。'); }
+        return;
       }
-    }
-
-    function finishTake(mimeType) {
-      if (disposed || finished) return;
-      finished = true;
-      var take = chunks.slice();
-      chunks = [];
-      stopTracks();
-      var blob = new Blob(take, { type: mimeType || 'audio/webm' });
-      var filename = yifaRecordingFilename({
-        qNumber: spec.qNumber || 'Q34',
-        chunkName: spec.chunkName,
-        shortName: spec.shortName,
-        at: spec.at || new Date(),
-        mimeType: mimeType,
-      });
-      rec = null;
-      triggerLocalDownload(blob, filename);
-      if (typeof spec.onRecorded === 'function') spec.onRecorded();
-    }
-
-    startBtn.addEventListener('click', function () {
-      if (disposed || finished) return;
       var devices = navigator.mediaDevices;
       if (!devices || typeof devices.getUserMedia !== 'function' || typeof MediaRecorder === 'undefined') {
         unsupported('呢個瀏覽器未支援錄音。');
         return;
       }
       devices.getUserMedia({ audio: true }).then(function (nextStream) {
-        if (disposed || finished) {
+        if (disposed) {
           try { nextStream.getTracks().forEach(function (track) { track.stop(); }); } catch (e2) { /* ignore */ }
           return;
         }
         stopTracks();
         stream = nextStream;
         chunks = [];
+        revoke();
+        playback.innerHTML = '';
         rec = createAudioRecorder(nextStream);
         rec.ondataavailable = function (event) {
           if (event.data && event.data.size) chunks.push(event.data);
         };
         rec.onstop = function () {
           var mimeType = rec && rec.mimeType ? rec.mimeType : 'audio/webm';
-          finishTake(mimeType);
+          var take = chunks.slice();
+          chunks = [];
+          stopTracks();
+          if (disposed) return;
+          var blob = new Blob(take, { type: mimeType });
+          revoke();
+          objectUrl = URL.createObjectURL(blob);
+          var audio = document.createElement('audio');
+          audio.controls = true;
+          audio.src = objectUrl;
+          playback.appendChild(el('p', 'hint', YIFA_REPLAY_LABEL));
+          playback.appendChild(audio);
+          status.textContent = YIFA_AFTER_STATUS;
+          btn.textContent = '再錄一次';
+          triggerLocalDownload(blob, yifaRecordingFilename({
+            qNumber: spec.qNumber || 'Q34',
+            chunkName: spec.chunkName,
+            shortName: spec.shortName,
+            at: spec.at || new Date(),
+            mimeType: mimeType,
+          }));
+          if (typeof spec.onRecorded === 'function') spec.onRecorded();
         };
         rec.start();
-        showRecording();
+        btn.textContent = '停止錄音';
+        status.textContent = YIFA_RECORDING_STATUS;
       }, function () {
-        if (!disposed && !finished) unsupported('未開到咪。');
+        if (!disposed) unsupported('未開到咪。');
       });
     });
 
-    stopBtn.addEventListener('click', function () {
-      if (disposed || finished) return;
-      if (rec && rec.state === 'recording') {
-        try { rec.stop(); } catch (e1) { unsupported('停唔到錄音。'); }
-      }
-    });
-
-    box.appendChild(startBtn);
-    box.appendChild(recordingRow);
+    var box = el('div', 'record-box');
+    box.appendChild(status);
+    box.appendChild(btn);
+    box.appendChild(playback);
     parent.appendChild(box);
 
     return function dispose() {
@@ -1642,6 +1636,8 @@
       } else {
         stopTracks();
       }
+      revoke();
+      playback.innerHTML = '';
     };
   }
 
@@ -4063,10 +4059,13 @@
       }
 
       if (type === 'yifa_prompt_and_record') {
-        // The big prompt is the drawn short name only. The instruction and
-        // the exclamation peek sit under it. Name stays empty until the
-        // peek is opened, and closing it clears the writing again.
+        // The label sits above the drawn short name so that name is not
+        // read as Japanese. The instruction and the exclamation peek sit
+        // under the short name. Name stays empty until the peek is opened,
+        // and closing it clears the writing again. A finished take downloads
+        // and stays on screen; only 完成 leaves, and only after one take.
         var yifaPrompt = slide.prompt != null ? String(slide.prompt) : '';
+        body.appendChild(el('p', 'yifa-sense-label', YIFA_SENSE_LABEL));
         body.appendChild(el('p', 'prompt yifa-prompt', yifaPrompt));
         var yifaChunk = quiz.chunk && typeof quiz.chunk === 'object' ? quiz.chunk : {};
         var yifaName = yifaChunk.name || yifaChunk.text || '';
@@ -4095,15 +4094,34 @@
         instructionRow.appendChild(peekBtn);
         body.appendChild(instructionRow);
         body.appendChild(reveal);
+        var yifaTakes = 0;
+        var yifaLeft = false;
+        var yifaDone = el('button', 'btn btn-primary', YIFA_DONE_LABEL);
+        yifaDone.type = 'button';
+        yifaDone.addEventListener('click', function () {
+          if (yifaLeft || yifaTakes < 1) return;
+          yifaLeft = true;
+          try {
+            if (typeof global.scrollTo === 'function') global.scrollTo(0, 0);
+          } catch (e7) { /* ignore */ }
+          releaseRecorder();
+          if (hooks.onPass) hooks.onPass(quiz);
+        });
         disposeRecorder = mountYifaDownloadRecorder(body, {
           qNumber: quiz.q_number || 'Q34',
           chunkName: yifaName,
           shortName: yifaPrompt,
           onRecorded: function () {
-            releaseRecorder();
-            if (hooks.onPass) hooks.onPass(quiz);
+            yifaTakes += 1;
+            if (!yifaDone || typeof yifaDone.scrollIntoView !== 'function') return;
+            try {
+              yifaDone.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            } catch (e6) {
+              try { yifaDone.scrollIntoView(false); } catch (e8) { /* ignore */ }
+            }
           },
         });
+        body.appendChild(yifaDone);
         return;
       }
 
@@ -4155,8 +4173,14 @@
     yifaToSpokenSlides: yifaToSpokenSlides,
     yifaRecordingFilename: yifaRecordingFilename,
     YIFA_STEP_LABEL: YIFA_STEP_LABEL,
+    YIFA_SENSE_LABEL: YIFA_SENSE_LABEL,
     YIFA_RECORD_INSTRUCTION: YIFA_RECORD_INSTRUCTION,
     YIFA_PEEK_MARK: YIFA_PEEK_MARK,
+    YIFA_IDLE_STATUS: YIFA_IDLE_STATUS,
+    YIFA_RECORDING_STATUS: YIFA_RECORDING_STATUS,
+    YIFA_AFTER_STATUS: YIFA_AFTER_STATUS,
+    YIFA_DONE_LABEL: YIFA_DONE_LABEL,
+    YIFA_REPLAY_LABEL: YIFA_REPLAY_LABEL,
     formatHktStamp: formatHktStamp,
     recordingExtension: recordingExtension,
     contrastSentencesDiffer: contrastSentencesDiffer,

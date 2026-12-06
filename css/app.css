@@ -72,11 +72,18 @@ header h1 { font-size: 1.35rem; margin: 0; }
 .choices { display: flex; flex-direction: column; gap: 0.4rem; }
 .choice { text-align: left; width: 100%; }
 .prompt, .instruction, .gloss, .example-l1, .writing-target { white-space: pre-wrap; }
+.yifa-sense-label {
+  margin: 1.25rem 0 0.15rem;
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
 .yifa-prompt {
   font-size: 2rem;
   font-weight: 700;
   text-align: center;
-  margin: 1.25rem 0 0.35rem;
+  margin: 0.15rem 0 0.35rem;
 }
 .yifa-instruction-row {
   display: flex;
@@ -131,38 +138,9 @@ header h1 { font-size: 1.35rem; margin: 0; }
   font-weight: 700;
   letter-spacing: 0.08em;
 }
-.yifa-recorder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: 0.85rem;
-}
-.yifa-recording {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-}
-.yifa-recording-spin {
-  width: 1.15rem;
-  height: 1.15rem;
-  border-radius: 50%;
-  border: 3px solid rgba(240, 113, 120, 0.35);
-  border-top-color: #f07178;
-  animation: yifa-recording-spin 0.75s linear infinite;
-  flex: 0 0 auto;
-}
-@keyframes yifa-recording-spin {
-  to { transform: rotate(360deg); }
-}
-.yifa-record { margin: 0; }
-.yifa-record-start[hidden],
-.yifa-recording[hidden],
 .yifa-name-reveal[hidden] {
   display: none;
 }
-.yifa-recorder .record-status { text-align: center; margin: 0.55rem 0 0; }
 /* Q19 Cloze: one slide — chunk prompt and blanked L1 cards together. Blank is display-only; grading stays exact select_text. */
 .cloze-slide {
   display: flex;
