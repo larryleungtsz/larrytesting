@@ -43,11 +43,11 @@
     "asr": false,
     "scoring": false,
     "check_recording": false,
-    "on_recording_complete": "local_download_only_no_feedback_no_name_no_official_audio"
+    "on_recording_complete": "replay_only_no_download_no_post_no_feedback_no_name_no_official_audio"
   },
   "recording_retention": {
     "phase": "trial",
-    "destination": "local_download_only",
+    "destination": "relay_on_done_no_local_download",
     "do_not_upload_to_test_site": true,
     "timezone": "Asia/Hong_Kong",
     "must_record": ["chunk_name", "drawn_yifa_short_name", "recorded_at"],

@@ -1,6 +1,7 @@
 /**
  * Q34 yifa_to_spoken_target for 極く on the test site.
- * One page, one drawn short name, local download only.
+ * One page, one drawn short name. The take stays in the page player.
+ * 完成 posts the last take. Stop, auto-stop, and retake do not download or post.
  * Q31 and Q32 stay out of the manifest. This quiz is not Q15.
  *   node test/yifa-to-spoken-target.test.js
  */
@@ -247,7 +248,7 @@ function assertIdleRecorder(ui) {
   assertSharedRecorderShape(ui);
   assert.strictEqual(ui.record.textContent, '開始錄音');
   assert.strictEqual(ui.status.className, 'record-status');
-  assert.strictEqual(ui.status.textContent, '錄完會下載到呢部機，唔會評分。');
+  assert.strictEqual(ui.status.textContent, '錄完唔會評分。撳「完成」之後會寄去分析。');
   assert.strictEqual(ui.status.textContent, QuizRunner.YIFA_IDLE_STATUS);
   assertNoSavedCopy(ui.status.textContent);
   assert.strictEqual(ui.playback.children.length, 0);
@@ -269,7 +270,7 @@ function assertRecordingControls(ui) {
 function assertPlayback(ui) {
   assertSharedRecorderShape(ui);
   assert.strictEqual(ui.record.textContent, '再錄一次');
-  assert.strictEqual(ui.status.textContent, '可以重聽自己。錄音已下載到呢部機，唔會評分。');
+  assert.strictEqual(ui.status.textContent, '可以重聽自己。撳「完成」之後會寄去分析，唔會評分。');
   assert.strictEqual(ui.status.textContent, QuizRunner.YIFA_AFTER_STATUS);
   assertNoSavedCopy(ui.status.textContent);
   const hint = find(ui.playback, function (node) { return node.textContent === '重聽自己'; });
@@ -419,8 +420,8 @@ test('the shipped Q34 quiz keeps the confirmed sense pool and stays off Q15', fu
   assert.strictEqual(quiz.runtime_rules.self_check, false);
   assert.strictEqual(quiz.runtime_rules.asr, false);
   assert.strictEqual(quiz.runtime_rules.scoring, false);
-  assert.strictEqual(quiz.runtime_rules.on_recording_complete, 'local_download_only_no_feedback_no_name_no_official_audio');
-  assert.strictEqual(quiz.recording_retention.destination, 'local_download_only');
+  assert.strictEqual(quiz.runtime_rules.on_recording_complete, 'replay_only_no_download_no_post_no_feedback_no_name_no_official_audio');
+  assert.strictEqual(quiz.recording_retention.destination, 'relay_on_done_no_local_download');
   assert.strictEqual(quiz.recording_retention.do_not_upload_to_test_site, true);
   assert.strictEqual(quiz.recording_retention.timezone, 'Asia/Hong_Kong');
   assert.strictEqual(
@@ -516,7 +517,7 @@ test('the draw stays inside the confirmed pool and never uses 好', function () 
   assert.ok(POOL.indexOf(slides[0].prompt) !== -1);
 });
 
-test('the download filename uses the chunk name, the drawn short name, and Hong Kong time', function () {
+test('the relay filename uses the chunk name, the drawn short name, and Hong Kong time', function () {
   const at = new Date('2026-12-07T07:30:45.000Z');
   assert.strictEqual(QuizRunner.formatHktStamp(at), '20261207-153045');
   assert.strictEqual(QuizRunner.formatHktStamp(new Date('2026-12-06T16:00:00.000Z')), '20261207-000000');
@@ -855,7 +856,7 @@ test('a browser without a recorder stays on the short name and does not pass', f
   }
 });
 
-test('the page shows only the drawn short name, then downloads without revealing the Name', async function () {
+test('the page shows only the drawn short name, keeps the take for replay, and does not reveal the Name', async function () {
   installDom();
   installRecorder();
   const downloads = [];
@@ -961,14 +962,14 @@ test('the page shows only the drawn short name, then downloads without revealing
     assertPeekClosed(rootNode, ui);
     click(ui.record);
     assert.strictEqual(passed, 0);
-    assert.strictEqual(downloads.length, 1);
-    assert.ok(/^Q34_極く_極之_\d{8}-\d{6}_HKT\.webm$/.test(downloads[0]), downloads[0]);
+    assert.strictEqual(downloads.length, 0);
     assert.strictEqual(uploads.length, 0);
     assertPlayback(ui);
     assertPeekClosed(rootNode, ui);
     page = visibleText(rootNode) + visibleText(document.body);
     assert.ok(page.indexOf(NAME) === -1, page);
-    assert.ok(page.indexOf(downloads[0]) === -1, page);
+    assert.ok(page.indexOf('Q34_') === -1, page);
+    assert.ok(page.indexOf('.webm') === -1, page);
     assert.ok(page.indexOf('正確') === -1, page);
     assert.ok(page.indexOf('重聽自己') !== -1, page);
     assert.ok(page.indexOf('唔會儲存') === -1, page);
@@ -983,8 +984,8 @@ test('the page shows only the drawn short name, then downloads without revealing
     assertPeekClosed(rootNode, ui);
     click(ui.record);
     assert.strictEqual(passed, 0);
-    assert.strictEqual(downloads.length, 2);
-    assert.ok(/^Q34_極く_極之_\d{8}-\d{6}_HKT\.webm$/.test(downloads[1]), downloads[1]);
+    assert.strictEqual(downloads.length, 0);
+    assert.strictEqual(uploads.length, 0);
     assertPlayback(ui);
     click(ui.done);
     assert.strictEqual(passed, 1);
@@ -996,6 +997,7 @@ test('the page shows only the drawn short name, then downloads without revealing
     assert.strictEqual(feedback.textContent, '');
     await flush();
     assert.strictEqual(uploads.length, 1);
+    assert.strictEqual(downloads.length, 0);
   } finally {
     Math.random = prevRandom;
     delete global.fetch;
@@ -1089,8 +1091,7 @@ test('the exclamation circle reveals only the chunk Name, and stopping does not 
     assertPeekClosed(rootNode, ui);
     click(ui.record);
     assert.strictEqual(passed, 0);
-    assert.strictEqual(downloads.length, 1);
-    assert.ok(/^Q34_極く_非常_\d{8}-\d{6}_HKT\.webm$/.test(downloads[0]), downloads[0]);
+    assert.strictEqual(downloads.length, 0);
     assertPlayback(ui);
     assertPeekClosed(rootNode, ui);
     assert.strictEqual(audioBuilds, 1);
@@ -1239,8 +1240,7 @@ test('a Q34 take stops at 5 seconds and counts as a completed take', async funct
     clock.pending(QuizRunner.YIFA_MAX_RECORDING_MS)[0].fn();
     assert.strictEqual(clock.pending(QuizRunner.YIFA_MAX_RECORDING_MS).length, 0);
     assertPlayback(ui);
-    assert.strictEqual(downloads.length, 1);
-    assert.ok(/^Q34_極く_極之_\d{8}-\d{6}_HKT\.webm$/.test(downloads[0]), downloads[0]);
+    assert.strictEqual(downloads.length, 0);
     assert.strictEqual(uploads.length, 0);
     assertPeekClosed(rootNode, ui);
     assert.strictEqual(passed, 0);
@@ -1253,9 +1253,9 @@ test('a Q34 take stops at 5 seconds and counts as a completed take', async funct
     click(ui.record);
     assert.strictEqual(armed[0].cleared, true);
     assertPlayback(ui);
-    assert.strictEqual(downloads.length, 2);
+    assert.strictEqual(downloads.length, 0);
     armed[0].fn();
-    assert.strictEqual(downloads.length, 2);
+    assert.strictEqual(downloads.length, 0);
     assert.strictEqual(passed, 0);
     assertPlayback(ui);
     click(ui.done);
@@ -1302,7 +1302,7 @@ function installTakePayloads() {
   };
 }
 
-test('完成 posts only the last completed take, after stop and auto-stop stay local', async function () {
+test('完成 posts only the last completed take; stop, auto-stop, and retake do not download or post', async function () {
   installDom();
   installRecorder();
   installTakePayloads();
@@ -1339,8 +1339,7 @@ test('完成 posts only the last completed take, after stop and auto-stop stay l
     click(ui.record);
     await flush();
     click(ui.record);
-    assert.strictEqual(downloads.length, 1);
-    assert.strictEqual(downloads[0], 'Q34_極く_極之_20261207-153045_HKT.webm');
+    assert.strictEqual(downloads.length, 0);
     assert.strictEqual(calls.length, 0);
     assert.strictEqual(passed, 0);
 
@@ -1352,8 +1351,7 @@ test('完成 posts only the last completed take, after stop and auto-stop stay l
     const armed = clock.pending(QuizRunner.YIFA_MAX_RECORDING_MS);
     assert.strictEqual(armed.length, 1);
     armed[0].fn();
-    assert.strictEqual(downloads.length, 2);
-    assert.strictEqual(downloads[1], 'Q34_極く_極之_20261207-153047_HKT.webm');
+    assert.strictEqual(downloads.length, 0);
     assert.strictEqual(calls.length, 0);
     assert.strictEqual(passed, 0);
     assert.strictEqual(ui.record.textContent, '再錄一次');
@@ -1378,8 +1376,8 @@ test('完成 posts only the last completed take, after stop and auto-stop stay l
     assert.deepStrictEqual(Object.keys(payload).sort(), [
       'audio', 'chunk', 'filename', 'mime', 'quiz_id', 'time_hkt', 'user', 'yifa',
     ]);
-    assert.strictEqual(payload.filename, downloads[1]);
-    assert.notStrictEqual(payload.filename, downloads[0]);
+    assert.strictEqual(payload.filename, 'Q34_極く_極之_20261207-153047_HKT.webm');
+    assert.notStrictEqual(payload.filename, 'Q34_極く_極之_20261207-153045_HKT.webm');
     assert.ok(payload.filename.indexOf('Q34_') === 0);
     assert.strictEqual(payload.chunk, NAME);
     assert.strictEqual(payload.yifa, '極之');
@@ -1394,7 +1392,7 @@ test('完成 posts only the last completed take, after stop and auto-stop stay l
     await flush();
     assert.strictEqual(passed, 1);
     assert.strictEqual(calls.length, 1);
-    assert.strictEqual(downloads.length, 2);
+    assert.strictEqual(downloads.length, 0);
   } finally {
     Math.random = prevRandom;
     hkt.restore();
@@ -1494,7 +1492,7 @@ test('a failed relay, a blank user, or the wrong quiz id still lets 完成 pass'
     const skipped = await finishOne(other, function () { return 'learner@example.com'; });
     assert.strictEqual(skipped.passed, 1);
     assert.strictEqual(calls.length, 0);
-    assert.ok(downloads.length >= 1);
+    assert.strictEqual(downloads.length, 0);
   } finally {
     Math.random = prevRandom;
     delete global.Sync;
@@ -1523,9 +1521,18 @@ test('the peek stays a circle, Q34 uses the shared recorder, and cache params ch
   assert.ok(css.indexOf('.record-status') !== -1);
   assert.ok(css.indexOf('.record-playback') !== -1);
   assert.strictEqual(QuizRunner.YIFA_SENSE_LABEL, '中文譯法：');
-  assert.strictEqual(QuizRunner.YIFA_IDLE_STATUS, '錄完會下載到呢部機，唔會評分。');
+  assert.strictEqual(QuizRunner.YIFA_IDLE_STATUS, '錄完唔會評分。撳「完成」之後會寄去分析。');
   assert.strictEqual(QuizRunner.YIFA_RECORDING_STATUS, '錄音中…');
-  assert.strictEqual(QuizRunner.YIFA_AFTER_STATUS, '可以重聽自己。錄音已下載到呢部機，唔會評分。');
+  assert.strictEqual(QuizRunner.YIFA_AFTER_STATUS, '可以重聽自己。撳「完成」之後會寄去分析，唔會評分。');
+  assert.strictEqual(QuizRunner.YIFA_IDLE_STATUS.indexOf('撲'), -1);
+  assert.strictEqual(QuizRunner.YIFA_AFTER_STATUS.indexOf('撲'), -1);
+  assert.strictEqual(QuizRunner.YIFA_IDLE_STATUS.indexOf('唔會儲存'), -1);
+  assert.strictEqual(QuizRunner.YIFA_AFTER_STATUS.indexOf('唔會儲存'), -1);
+  assert.ok(runner.indexOf('triggerLocalDownload') === -1);
+  assert.ok(runner.indexOf('mountYifaDownloadRecorder') === -1);
+  assert.ok(runner.indexOf('.download') === -1);
+  assert.ok(runner.indexOf('錄完會下載到呢部機') === -1);
+  assert.ok(runner.indexOf('錄音已下載到呢部機') === -1);
   assert.strictEqual(QuizRunner.YIFA_DONE_LABEL, '完成');
   assert.strictEqual(QuizRunner.YIFA_REPLAY_LABEL, '重聽自己');
   assert.strictEqual(QuizRunner.YIFA_MAX_RECORDING_MS, 5000);
@@ -1543,9 +1550,13 @@ test('the peek stays a circle, Q34 uses the shared recorder, and cache params ch
   assert.ok(runner.indexOf("el('button', 'btn', '開始錄音')") !== -1);
   assert.ok(runner.indexOf('mountEphemeralRecorder') !== -1);
   const groupHtml = read('group.html');
-  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261209q34relay') !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261210q34send') !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261209q34relay') === -1);
   assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261208q34limit') === -1);
   assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261208q34lines') === -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261208q34done') === -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261207q34peek') === -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261207q34wait') === -1);
   assert.ok(groupHtml.indexOf('js/sync.js?v=20261209q34relay') !== -1);
   assert.ok(read('index.html').indexOf('js/sync.js?v=20261209q34relay') !== -1);
   assert.ok(read('stats.html').indexOf('js/sync.js?v=20261209q34relay') !== -1);
@@ -1558,6 +1569,21 @@ test('the peek stays a circle, Q34 uses the shared recorder, and cache params ch
   assert.ok(runner.indexOf('譭法') === -1);
   assert.ok(read('js/group.js').indexOf('譬法') === -1);
   assert.ok(read('js/group.js').indexOf(HEADING) !== -1);
+  const readme = read('README.md');
+  const q34How = readme.split('\n').filter(function (line) {
+    return line.indexOf('yifa-to-spoken-target-goku-v1') !== -1 && line.indexOf('點樣運作') !== -1;
+  });
+  assert.strictEqual(q34How.length, 1);
+  assert.ok(q34How[0].indexOf('錄完唔會評分。撳「完成」之後會寄去分析。') !== -1);
+  assert.ok(q34How[0].indexOf('可以重聽自己。撳「完成」之後會寄去分析，唔會評分。') !== -1);
+  assert.ok(q34How[0].indexOf('https://q34-test-site-relay.larrytesting.workers.dev') !== -1);
+  assert.ok(q34How[0].indexOf('Q34_{chunk_name}_{drawn_yifa_short_name}_{yyyyMMdd-HHmmss}_HKT.{ext}') !== -1);
+  assert.strictEqual(q34How[0].indexOf('撲'), -1);
+  assert.strictEqual(q34How[0].indexOf('唔會儲存'), -1);
+  assert.strictEqual(q34How[0].indexOf('錄完會下載到呢部機'), -1);
+  assert.strictEqual(q34How[0].indexOf('錄音已下載到呢部機'), -1);
+  assert.strictEqual(q34How[0].indexOf('本機下載照舊'), -1);
+  assert.strictEqual(q34How[0].indexOf('下載本機檔'), -1);
   assert.ok(read('data/manifest.json').indexOf('handwriting-roji-') === -1);
   assert.ok(read('data/manifest.json').indexOf('form-familiarity-') === -1);
   const manifest = JSON.parse(read('data/manifest.json'));

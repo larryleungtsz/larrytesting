@@ -24,9 +24,10 @@
     '請讀出上面\u261D\uD83C\uDFFB呢個意思嘅日文\n' +
     '可以\u3A52感嘆號睇番呢個字嘅日文';
   var YIFA_PEEK_MARK = '！';
-  var YIFA_IDLE_STATUS = '錄完會下載到呢部機，唔會評分。';
+  // Status verb is 撳 (U+64B3). The instruction line above uses 㩒 (U+3A52).
+  var YIFA_IDLE_STATUS = '錄完唔會評分。撳「完成」之後會寄去分析。';
   var YIFA_RECORDING_STATUS = '錄音中…';
-  var YIFA_AFTER_STATUS = '可以重聽自己。錄音已下載到呢部機，唔會評分。';
+  var YIFA_AFTER_STATUS = '可以重聽自己。撳「完成」之後會寄去分析，唔會評分。';
   var YIFA_DONE_LABEL = '完成';
   var YIFA_REPLAY_LABEL = '重聽自己';
   var YIFA_MAX_RECORDING_MS = 5000;
@@ -1269,7 +1270,7 @@
   /**
    * Prefer audio/webm when the browser offers it. Otherwise let
    * MediaRecorder pick. The recorded mime, not this preference, decides
-   * the file extension for a Q34 download.
+   * the extension on the Q34 relay filename.
    */
   function createAudioRecorder(stream) {
     var mime = '';
@@ -1419,7 +1420,8 @@
 
   /**
    * Q34_{chunk_name}_{drawn_yifa_short_name}_{yyyyMMdd-HHmmss}_HKT.{ext}
-   * The name is the download filename only. It is not written into the page.
+   * This is the relay filename. It is not written into the page, and the
+   * take is not downloaded.
    */
   function yifaRecordingFilename(spec) {
     spec = spec || {};
@@ -1499,33 +1501,6 @@
       scoring: false,
       check_recording: false,
     }];
-  }
-
-  /**
-   * Local file download only. This helper does not fetch or post.
-   * The anchor has no visible text, so the filename (which contains the
-   * Name) does not appear on the page.
-   */
-  function triggerLocalDownload(blob, filename) {
-    var urlApi = typeof URL !== 'undefined' ? URL : null;
-    if (!urlApi || typeof urlApi.createObjectURL !== 'function') return;
-    if (typeof document === 'undefined' || !document.body || !document.createElement) return;
-    var objectUrl = urlApi.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = objectUrl;
-    a.download = filename;
-    if (a.setAttribute) a.setAttribute('download', filename);
-    a.rel = 'noopener';
-    if (a.style) a.style.display = 'none';
-    document.body.appendChild(a);
-    try {
-      if (typeof a.click === 'function') a.click();
-    } finally {
-      if (typeof a.remove === 'function') a.remove();
-    }
-    setTimeout(function () {
-      try { urlApi.revokeObjectURL(objectUrl); } catch (e) { /* already gone */ }
-    }, 1500);
   }
 
   function bytesToBase64(bytes) {
@@ -1626,13 +1601,14 @@
   /**
    * Q34 recorder. Same control stack as mountEphemeralRecorder: a status
    * line, one plain .btn, then a playback area. Button text cycles
-   * 開始錄音 → 停止錄音 → 再錄一次. A finished take is downloaded and can
-   * be replayed. Each take stops itself at 5 seconds, through the same
-   * stop path as 停止錄音. Stopping, the auto-stop, and a retake do not
-   * post. Stopping does not leave the slide, play official audio, reveal
-   * the Name, or score. The mic-failure line stays 「未開到咪。」
+   * 開始錄音 → 停止錄音 → 再錄一次. A finished take stays in the
+   * 重聽自己 player. Each take stops itself at 5 seconds, through the
+   * same stop path as 停止錄音. Stopping, the auto-stop, and a retake
+   * do not download and do not post. Stopping does not leave the slide,
+   * play official audio, reveal the Name, or score. The mic-failure
+   * line stays 「未開到咪。」
    */
-  function mountYifaDownloadRecorder(parent, spec) {
+  function mountYifaRecorder(parent, spec) {
     spec = spec || {};
     var rec = null;
     var chunks = [];
@@ -1743,7 +1719,6 @@
             chunkName: spec.chunkName == null ? '' : String(spec.chunkName),
             shortName: spec.shortName == null ? '' : String(spec.shortName),
           };
-          triggerLocalDownload(blob, filename);
           if (typeof spec.onRecorded === 'function') spec.onRecorded();
         };
         rec.start();
@@ -4205,10 +4180,11 @@
         // read as Japanese. The two-line instruction and the exclamation
         // peek sit under the short name, with the peek after the second
         // line. Name stays empty until the peek is opened,
-        // and closing it clears the writing again. A finished take downloads
-        // and stays on screen. Stop, the 5s auto-stop, and 再錄一次 do not
-        // post. 完成 posts the last completed take, then leaves. A failed
-        // post still leaves. 完成 does nothing until one take is finished.
+        // and closing it clears the writing again. A finished take stays
+        // in the 重聽自己 player. Stop, the 5s auto-stop, and 再錄一次 do
+        // not download and do not post. 完成 posts the last completed
+        // take, then leaves. A failed post still leaves. 完成 does nothing
+        // until one take is finished.
         var yifaPrompt = slide.prompt != null ? String(slide.prompt) : '';
         body.appendChild(el('p', 'yifa-sense-label', YIFA_SENSE_LABEL));
         body.appendChild(el('p', 'prompt yifa-prompt', yifaPrompt));
@@ -4256,7 +4232,7 @@
           try { postQ34Completion(quiz, take); } catch (e9) { /* relay must not block 完成 */ }
           if (hooks.onPass) hooks.onPass(quiz);
         });
-        disposeRecorder = mountYifaDownloadRecorder(body, {
+        disposeRecorder = mountYifaRecorder(body, {
           qNumber: quiz.q_number || 'Q34',
           chunkName: yifaName,
           shortName: yifaPrompt,

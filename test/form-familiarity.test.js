@@ -1202,7 +1202,7 @@ test('locked Q32 help copy is in the runner and the demo video is gone', functio
   const html = read('group.html');
   const scripts = html.match(/<script src="[^"]+"><\/script>/g);
   assert.ok(scripts && scripts.length);
-  assert.ok(scripts.some(function (tag) { return tag.indexOf('js/quiz-runner.js?v=20261209q34relay') !== -1; }));
+  assert.ok(scripts.some(function (tag) { return tag.indexOf('js/quiz-runner.js?v=20261210q34send') !== -1; }));
   assert.ok(html.indexOf('css/app.css?v=20261208q34lines') !== -1);
   assert.ok(html.indexOf('q32help') === -1);
   scripts.forEach(function (tag) {
