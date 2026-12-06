@@ -322,6 +322,7 @@ header h1 { font-size: 1.35rem; margin: 0; }
 .contrast-pool { margin: 0.25rem 0 0.75rem; }
 .contrast-card {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.35rem;
   border: 1px solid var(--accent);
@@ -348,6 +349,7 @@ header h1 { font-size: 1.35rem; margin: 0; }
 }
 .contrast-bins {
   display: flex;
+  flex-wrap: nowrap;
   gap: 0.6rem;
   margin: 0.35rem 0 0.75rem;
 }
@@ -364,6 +366,46 @@ header h1 { font-size: 1.35rem; margin: 0; }
   font-size: 1.05rem;
   font-weight: 700;
   color: var(--text);
+}
+.contrast-mark,
+.contrast-bin-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  min-width: 1.75rem;
+  min-height: 1.75rem;
+  margin: 0;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: #143528;
+  color: #e8fff3;
+  border: 2px solid var(--ok);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.contrast-card > .contrast-mark {
+  flex: 1 0 100%;
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  margin-top: 0.25rem;
+}
+.contrast-bin-mark {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 0.4rem;
+}
+.contrast-card:has(> .contrast-mark) {
+  border-color: var(--ok);
+}
+.contrast-bin:has(> .contrast-bin-mark) {
+  border-style: solid;
+  border-color: var(--ok);
 }
 .contrast-submit { margin-top: 0.35rem; }
 .audio-btns { margin-top: 0.4rem; }
