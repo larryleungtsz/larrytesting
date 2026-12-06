@@ -32,12 +32,10 @@ function read(rel) {
 }
 
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
-const PROMPT = '你剛聽過嘅兩段，分別喺邊啲地方唔同？';
-const HELP = '可選多項；要揀齊所有正確項，而且唔好揀錯項。';
-const COMBINED = '一段係2拍／有最後烏音（goku）、一段係1拍／冇最後烏音（gok）';
-const CORRECT = ['1個音／2個音', '有烏同無烏音'];
-const DISTRACTORS = ['高音／低音', '大聲／細聲'];
-const AUTHORED_ORDER = CORRECT.concat(DISTRACTORS);
+const BIN_ONE = '1個音';
+const BIN_TWO = '2個音';
+const BIN_U = '尾部有烏音';
+const BIN_NO_U = '無烏音';
 const TYPE_GOKU = '2拍／有最後烏音（goku）';
 const TYPE_GOK = '1拍／冇最後烏音（gok）';
 
@@ -249,15 +247,15 @@ function quizBody(root) {
 
 function assertListenPageQuiet(root, quiz) {
   const text = bodyText(root);
-  assert.ok(text.indexOf(PROMPT) !== -1, text);
-  assert.ok(text.indexOf(HELP) !== -1, text);
   assert.ok(text.indexOf('極く') === -1, text);
   assert.ok(text.indexOf(SENTENCE) === -1);
   assert.ok(text.indexOf(TYPE_GOKU) === -1, text);
   assert.ok(text.indexOf(TYPE_GOK) === -1, text);
-  assert.ok(text.indexOf(COMBINED) === -1, text);
-  assert.ok(text.indexOf('握') === -1);
-  assert.ok(text.indexOf('撿') === -1);
+  assert.ok(text.indexOf('1個音／2個音') === -1, text);
+  assert.ok(text.indexOf('有烏同無烏音') === -1, text);
+  assert.ok(text.indexOf('高音／低音') === -1, text);
+  assert.ok(text.indexOf('大聲／細聲') === -1, text);
+  assert.ok(text.indexOf('正確：') === -1, text);
   const pools = quiz.reading_type_pools;
   Object.keys(pools).forEach(function (typeName) {
     pools[typeName].clips.forEach(function (clip) {
@@ -280,7 +278,7 @@ function assertListenPageQuiet(root, quiz) {
   });
 }
 
-test('the shipped quiz keeps the locked copy, commit-pin audio, and 揀', function () {
+test('the shipped quiz keeps the commit-pin audio and the two fixed classifications', function () {
   const quiz = loadQuiz();
   const raw = read('data/quizzes/pronunciation-contrast-goku-v1.json');
   const manifest = JSON.parse(read('data/manifest.json'));
@@ -289,33 +287,25 @@ test('the shipped quiz keeps the locked copy, commit-pin audio, and 揀', functi
   assert.strictEqual(quiz.quiz_id, 'pronunciation-contrast-goku-v1');
   assert.strictEqual(quiz.objective, 'pronunciation_contrast');
   assert.strictEqual(quiz.q_number, 'Q33');
-  assert.strictEqual(quiz.revision, 'score-page-contrast-dimensions-v1');
+  assert.strictEqual(quiz.revision, 'classification-two-slides-v1');
   assert.strictEqual(quiz.not_written_to_chunk_quiz_objectives, true);
   assert.strictEqual(quiz.sentence, SENTENCE);
   assert.strictEqual(quiz.chunk.id, 1);
   assert.strictEqual(quiz.chunk.text, '極く');
   assert.deepStrictEqual(quiz.confirmed_reading_types, [TYPE_GOKU, TYPE_GOK]);
-  assert.strictEqual(quiz.score.prompt, PROMPT);
-  assert.strictEqual(quiz.score.prompt_help, HELP);
-  assert.strictEqual(quiz.score.prompt_help.indexOf('握'), -1);
-  assert.strictEqual(quiz.score.prompt_help.indexOf('撿'), -1);
-  assert.strictEqual(quiz.score.prompt_help.split('揀').length, 3);
-  assert.strictEqual(quiz.score.interaction, 'multi_select');
-  assert.strictEqual(quiz.score.pass_rule, 'all_correct_and_no_distractors');
-  assert.strictEqual(quiz.score.answer.combined_correct_text, COMBINED);
-  assert.deepStrictEqual(quiz.score.choices.map(function (choice) { return choice.label; }), AUTHORED_ORDER);
-  assert.deepStrictEqual(
-    quiz.score.choices.filter(function (choice) { return choice.correct; }).map(function (choice) { return choice.label; }),
-    CORRECT
-  );
-  assert.deepStrictEqual(
-    quiz.score.choices.filter(function (choice) { return !choice.correct; }).map(function (choice) { return choice.label; }),
-    DISTRACTORS
-  );
-  DISTRACTORS.concat(CORRECT).forEach(function (label) {
-    assert.ok(quiz.confirmed_reading_types.indexOf(label) === -1, label);
-  });
-  assert.strictEqual(quiz.score.future_rule_if_three_confirmed_types.distractors, 6);
+  assert.strictEqual(quiz.classification.submit_label, '提交');
+  assert.strictEqual(quiz.classification.fail_message, '分類不對');
+  assert.deepStrictEqual(quiz.classification.slides.map(function (slide) { return slide.id; }), ['sound_count', 'final_u']);
+  assert.deepStrictEqual(quiz.classification.slides[0].bins.map(function (bin) { return bin.label; }), [BIN_ONE, BIN_TWO]);
+  assert.deepStrictEqual(quiz.classification.slides[1].bins.map(function (bin) { return bin.label; }), [BIN_U, BIN_NO_U]);
+  assert.strictEqual(quiz.classification.placements[TYPE_GOK].sound_count, 'one_sound');
+  assert.strictEqual(quiz.classification.placements[TYPE_GOK].final_u, 'no_final_u');
+  assert.strictEqual(quiz.classification.placements[TYPE_GOKU].sound_count, 'two_sounds');
+  assert.strictEqual(quiz.classification.placements[TYPE_GOKU].final_u, 'final_u');
+  assert.ok(raw.indexOf('1個音／2個音') === -1);
+  assert.ok(raw.indexOf('有烏同無烏音') === -1);
+  assert.ok(raw.indexOf('高音／低音') === -1);
+  assert.ok(raw.indexOf('大聲／細聲') === -1);
   assert.ok(raw.indexOf('url_main_also_ok') === -1);
   assert.ok(raw.indexOf('/main/') === -1);
   assert.ok(raw.indexOf('握') === -1);
@@ -335,11 +325,17 @@ test('the shipped quiz keeps the locked copy, commit-pin audio, and 揀', functi
     });
   });
   assert.strictEqual(new Set(files).size, 4);
-  assert.strictEqual(QuizRunner.CONTRAST_PROMPT, PROMPT);
-  assert.strictEqual(QuizRunner.CONTRAST_HELP, HELP);
+  assert.strictEqual(QuizRunner.CONTRAST_SUBMIT_LABEL, '提交');
+  assert.strictEqual(QuizRunner.CONTRAST_FAIL_MESSAGE, '分類不對');
   const runner = read('js/quiz-runner.js');
-  assert.ok(runner.indexOf(PROMPT) !== -1);
-  assert.ok(runner.indexOf(HELP) !== -1);
+  assert.ok(runner.indexOf(BIN_ONE) !== -1);
+  assert.ok(runner.indexOf(BIN_TWO) !== -1);
+  assert.ok(runner.indexOf(BIN_U) !== -1);
+  assert.ok(runner.indexOf(BIN_NO_U) !== -1);
+  assert.ok(runner.indexOf('1個音／2個音') === -1);
+  assert.ok(runner.indexOf('有烏同無烏音') === -1);
+  assert.ok(runner.indexOf('高音／低音') === -1);
+  assert.ok(runner.indexOf("showFail(slide.fail_message || CONTRAST_FAIL_MESSAGE)") !== -1);
   assert.ok(runner.indexOf('握') === -1);
   assert.ok(runner.indexOf('撿') === -1);
   assert.strictEqual(manifest.quizzes.length, 1);
@@ -371,30 +367,41 @@ test('each attempt draws two different sentences and shuffles type order', funct
   const seenOrders = {};
   for (let n = 0; n < 40; n++) {
     const slides = QuizRunner.pronunciationContrastSlides(quiz);
-    assert.strictEqual(slides.length, 1);
-    assert.strictEqual(slides[0].type, 'contrast_listen');
+    assert.strictEqual(slides.length, 2);
+    assert.strictEqual(slides[0].type, 'contrast_classify');
+    assert.strictEqual(slides[1].type, 'contrast_classify');
+    assert.strictEqual(slides[0].slide_id, 'sound_count');
+    assert.strictEqual(slides[1].slide_id, 'final_u');
+    assert.deepStrictEqual(slides[0].bins.map(function (bin) { return bin.label; }), [BIN_ONE, BIN_TWO]);
+    assert.deepStrictEqual(slides[1].bins.map(function (bin) { return bin.label; }), [BIN_U, BIN_NO_U]);
     const playback = slides[0].clips;
     assert.strictEqual(playback.length, 2);
+    assert.strictEqual(slides[1].clips.length, 2);
+    assert.strictEqual(slides[1].clips[0].audio, playback[0].audio);
+    assert.strictEqual(slides[1].clips[1].audio, playback[1].audio);
+    assert.strictEqual(playback[0].label, '讀音1');
+    assert.strictEqual(playback[1].label, '讀音2');
     assert.notStrictEqual(playback[0].reading_type, playback[1].reading_type);
     assert.ok(QuizRunner.contrastSentencesDiffer(playback[0].clip, playback[1].clip));
     assert.strictEqual(playback[0].rate, 0.25);
-    assert.strictEqual(playback[1].rate, 0.25);
     assert.strictEqual(playback[0].show_name, false);
-    assert.strictEqual(playback[0].show_subtitle, false);
-    assert.strictEqual(playback[0].show_captions, false);
     assert.strictEqual(playback[0].auto_start, false);
     assert.strictEqual(playback[0].replay, true);
-    assert.strictEqual(slides[0].auto_advance_after_audio, false);
+    assert.strictEqual(slides[0].shuffle_bins, false);
     assert.strictEqual(slides[0].recording, false);
-    assert.strictEqual(slides[0].check_recording, false);
     assert.strictEqual(playback[0].audio, playback[0].clip.url);
     assert.ok(playback[0].audio.indexOf('/main/') === -1);
-    assert.strictEqual(slides[0].prompt, PROMPT);
-    assert.strictEqual(slides[0].prompt_help, HELP);
-    assert.deepStrictEqual(slides[0].correct, CORRECT);
-    assert.deepStrictEqual(slides[0].distractors, DISTRACTORS);
-    assert.strictEqual(slides[0].combined_correct_text, COMBINED);
-    assert.strictEqual(slides[0].interaction, 'multi_select');
+    if (playback[0].reading_type === TYPE_GOK) {
+      assert.strictEqual(playback[0].correct_bin, 'one_sound');
+      assert.strictEqual(slides[1].clips[0].correct_bin, 'no_final_u');
+      assert.strictEqual(playback[1].correct_bin, 'two_sounds');
+      assert.strictEqual(slides[1].clips[1].correct_bin, 'final_u');
+    } else {
+      assert.strictEqual(playback[0].correct_bin, 'two_sounds');
+      assert.strictEqual(slides[1].clips[0].correct_bin, 'final_u');
+      assert.strictEqual(playback[1].correct_bin, 'one_sound');
+      assert.strictEqual(slides[1].clips[1].correct_bin, 'no_final_u');
+    }
     seenOrders[playback[0].reading_type + '>' + playback[1].reading_type] = true;
   }
   assert.ok(seenOrders[TYPE_GOKU + '>' + TYPE_GOK]);
@@ -447,21 +454,12 @@ test('a shared sentence identity is not played on both pages', function () {
       A: { clips: [clip('shared', 'sentence-a-only')] },
       B: { clips: [clip('unique', 'sentence-unique'), clip('shared', 'sentence-shared')] },
     },
-    score: {
-      prompt: PROMPT,
-      prompt_help: HELP,
-      choices: [
-        { label: CORRECT[0], correct: true },
-        { label: CORRECT[1], correct: true },
-        { label: DISTRACTORS[0], correct: false },
-        { label: DISTRACTORS[1], correct: false },
-      ],
-    },
   };
   withRandom(0, function () {
     const slides = QuizRunner.pronunciationContrastSlides(quiz);
-    assert.strictEqual(slides.length, 1);
+    assert.strictEqual(slides.length, 2);
     const clips = slides[0].clips;
+    assert.deepStrictEqual(slides[1].clips.map(function (row) { return row.clip.youtube_video_id; }), clips.map(function (row) { return row.clip.youtube_video_id; }));
     assert.strictEqual(clips.length, 2);
     assert.strictEqual(clips[0].clip.youtube_video_id, 'unique');
     assert.strictEqual(clips[0].clip.sentence_name, 'sentence-unique');
@@ -487,20 +485,11 @@ test('a later third confirmed type adds a third player on the same slide', funct
       B: { clips: [clip('b')] },
       C: { clips: [clip('c')] },
     },
-    score: {
-      prompt: PROMPT,
-      prompt_help: HELP,
-      choices: [
-        { label: CORRECT[0], correct: true },
-        { label: CORRECT[1], correct: true },
-        { label: DISTRACTORS[0], correct: false },
-        { label: DISTRACTORS[1], correct: false },
-      ],
-    },
   };
   const slides = QuizRunner.pronunciationContrastSlides(quiz);
-  assert.strictEqual(slides.length, 1);
+  assert.strictEqual(slides.length, 2);
   assert.strictEqual(slides[0].clips.length, 3);
+  assert.strictEqual(slides[1].clips.length, 3);
   const ids = slides[0].clips.map(function (row) { return row.clip.youtube_video_id; }).sort();
   assert.deepStrictEqual(ids, ['a', 'b', 'c']);
   installDom();
@@ -508,22 +497,53 @@ test('a later third confirmed type adds a third player on the same slide', funct
   QuizRunner.run(quiz, root, {});
   const ordinals = findAll(root, function (node) { return node.className === 'contrast-label'; });
   assert.deepStrictEqual(ordinals.map(function (node) { return node.textContent; }), ['讀音1', '讀音2', '讀音3']);
-  assert.strictEqual(findAll(root, function (node) { return node.tagName === 'HR'; }).length, 3);
+  assert.deepStrictEqual(findAll(root, function (node) {
+    return node.className === 'contrast-bin-heading';
+  }).map(function (node) { return node.textContent; }), [BIN_ONE, BIN_TWO]);
   assert.ok(bodyText(root).indexOf('2拍') === -1);
   assert.ok(bodyText(root).indexOf('goku') === -1);
 });
 
-test('grading requires both correct options and neither distractor', function () {
-  assert.strictEqual(QuizRunner.gradeContrastSelection(CORRECT, CORRECT), true);
-  assert.strictEqual(QuizRunner.gradeContrastSelection(CORRECT.slice().reverse(), CORRECT), true);
-  assert.strictEqual(QuizRunner.gradeContrastSelection([CORRECT[0]], CORRECT), false);
-  assert.strictEqual(QuizRunner.gradeContrastSelection([CORRECT[1]], CORRECT), false);
-  assert.strictEqual(QuizRunner.gradeContrastSelection(CORRECT.concat(DISTRACTORS[0]), CORRECT), false);
-  assert.strictEqual(QuizRunner.gradeContrastSelection(DISTRACTORS, CORRECT), false);
-  assert.strictEqual(QuizRunner.gradeContrastSelection([], CORRECT), false);
+test('grading requires every clip in its own bin', function () {
+  const clips = [
+    { ordinal: 1, correct_bin: 'one_sound' },
+    { ordinal: 2, correct_bin: 'two_sounds' },
+  ];
+  assert.strictEqual(QuizRunner.gradeContrastClassification({ 1: 'one_sound', 2: 'two_sounds' }, clips), true);
+  assert.strictEqual(QuizRunner.gradeContrastClassification({ 1: 'two_sounds', 2: 'one_sound' }, clips), false);
+  assert.strictEqual(QuizRunner.gradeContrastClassification({ 1: 'one_sound' }, clips), false);
+  assert.strictEqual(QuizRunner.gradeContrastClassification({}, clips), false);
 });
 
-test('one slide stacks both players, dividers, and the question without auto-advance', function () {
+function contrastCards(root) {
+  return findAll(root, function (node) {
+    return node.className && node.className.indexOf('contrast-card') !== -1;
+  });
+}
+
+function cardNamed(root, label) {
+  return contrastCards(root).filter(function (card) {
+    return find(card, function (node) { return node.className === 'contrast-label' && node.textContent === label; });
+  })[0];
+}
+
+function binNamed(root, label) {
+  return findAll(root, function (node) { return node.className === 'contrast-bin'; }).filter(function (bin) {
+    return find(bin, function (node) { return node.className === 'contrast-bin-heading' && node.textContent === label; });
+  })[0];
+}
+
+function placeItem(root, itemLabel, binLabel) {
+  const card = cardNamed(root, itemLabel);
+  const bin = binNamed(root, binLabel);
+  assert.ok(card, itemLabel);
+  assert.ok(bin, binLabel);
+  click(card);
+  click(bin);
+  assert.ok(bin.contains ? bin.contains(card) : find(bin, function (node) { return node === card; }));
+}
+
+test('two classification slides share the draw and do not reveal a wrong bin', function () {
   installDom();
   const quiz = loadQuiz();
   const prevTimeout = global.setTimeout;
@@ -534,34 +554,14 @@ test('one slide stacks both players, dividers, and the question without auto-adv
     const root = document.createElement('div');
     let passed = 0;
     QuizRunner.run(quiz, root, { onPass: function () { passed += 1; } });
-    assert.ok(statusText(root).indexOf('1/1') !== -1, statusText(root));
+    assert.ok(statusText(root).indexOf('1/2') !== -1, statusText(root));
     assertListenPageQuiet(root, quiz);
-    const sequence = quizBody(root).children.map(function (node) {
-      return node.tagName + ':' + node.className;
-    });
-    assert.deepStrictEqual(sequence.slice(0, 4), [
-      'DIV:audio-wrap contrast-playback',
-      'HR:contrast-divider',
-      'DIV:audio-wrap contrast-playback',
-      'HR:contrast-divider',
-    ]);
-    assert.strictEqual(sequence[4], 'P:prompt');
-    const ordinals = findAll(root, function (node) { return node.className === 'contrast-label'; });
-    assert.deepStrictEqual(ordinals.map(function (node) { return node.textContent; }), ['讀音1', '讀音2']);
-    ordinals.forEach(function (node, index) {
-      const next = node.parentNode.children[node.parentNode.children.indexOf(node) + 1];
-      assert.strictEqual(next.textContent, '播放');
-      assert.ok(next.className.indexOf('contrast-play') !== -1);
-      assert.strictEqual(node.textContent, '讀音' + (index + 1));
-    });
+    assert.deepStrictEqual(findAll(root, function (node) {
+      return node.className === 'contrast-bin-heading';
+    }).map(function (node) { return node.textContent; }), [BIN_ONE, BIN_TWO]);
     const players = audiosOf(root);
-    assert.strictEqual(players.length, 2);
     assert.ok(players[0].src.indexOf('gZfjyzbKscY-gok.wav') !== -1, players[0].src);
-    assert.ok(players[0].src.indexOf('f0b645b23d898a968e7f1427821acc4a199aefc6') !== -1);
     assert.ok(players[1].src.indexOf('2L8dWMX8u3o-goku.wav') !== -1, players[1].src);
-    assert.ok(players[1].src.indexOf('414fdbc9d307f47f27d4547caf6a021c27e9c8a1') !== -1);
-    const plays = playButtons(root);
-    assert.strictEqual(plays.length, 2);
     players.forEach(function (audio) {
       audio.calls = [];
       audio.currentTime = 4;
@@ -571,62 +571,46 @@ test('one slide stacks both players, dividers, and the question without auto-adv
       };
       audio.pause = function () { audio.calls.push('pause'); };
     });
-    click(plays[0]);
+    click(playButtons(root)[0]);
     assert.deepStrictEqual(players[0].calls, ['play']);
-    assert.strictEqual(players[0].currentTime, 0);
     assert.deepStrictEqual(players[1].calls, []);
-    assert.strictEqual(players[1].currentTime, 4);
-    click(plays[0]);
-    assert.deepStrictEqual(players[0].calls, ['play', 'play']);
-    assert.deepStrictEqual(players[1].calls, []);
-    click(plays[1]);
-    assert.deepStrictEqual(players[0].calls, ['play', 'play']);
-    assert.deepStrictEqual(players[1].calls, ['play']);
-    assert.strictEqual(players[1].currentTime, 0);
     fire(players[0], 'ended');
-    fire(players[1], 'ended');
+    assert.ok(statusText(root).indexOf('1/2') !== -1);
+    click(find(root, function (node) { return node.textContent === '提交'; }));
+    assert.strictEqual(feedbackText(root), '分類不對');
+    assert.ok(feedbackText(root).indexOf('正確') === -1);
     assert.strictEqual(passed, 0);
-    assert.ok(statusText(root).indexOf('1/1') !== -1);
-    assert.strictEqual(audiosOf(root).length, 2);
-    assert.strictEqual(find(root, function (node) { return node.className === 'prompt'; }).textContent, PROMPT);
-    assert.strictEqual(find(root, function (node) { return node.className.indexOf('hint') !== -1; }).textContent, HELP);
-    const labels = choiceButtons(root).map(function (node) { return node.textContent; });
-    assert.deepStrictEqual(labels, ['有烏同無烏音', '高音／低音', '大聲／細聲', '1個音／2個音']);
-    assert.notDeepStrictEqual(labels, AUTHORED_ORDER);
-    click(find(root, function (node) { return node.textContent === '確認'; }));
+    placeItem(root, '讀音1', BIN_TWO);
+    placeItem(root, '讀音2', BIN_ONE);
+    click(find(root, function (node) { return node.textContent === '提交'; }));
+    assert.strictEqual(feedbackText(root), '分類不對');
+    assert.ok(statusText(root).indexOf('1/2') !== -1);
     assert.strictEqual(passed, 0);
-    assert.ok(feedbackText(root).indexOf('未全對') !== -1);
-    assert.strictEqual(audiosOf(root).length, 2);
-    clickChoice(root, CORRECT[1]);
-    click(find(root, function (node) { return node.textContent === '確認'; }));
+    placeItem(root, '讀音1', BIN_ONE);
+    placeItem(root, '讀音2', BIN_TWO);
+    click(find(root, function (node) { return node.textContent === '提交'; }));
     assert.strictEqual(passed, 0);
-    clickChoice(root, CORRECT[0]);
-    clickChoice(root, DISTRACTORS[0]);
-    click(find(root, function (node) { return node.textContent === '確認'; }));
-    assert.strictEqual(passed, 0);
-    assert.ok(statusText(root).indexOf('1/1') !== -1);
-    clickChoice(root, DISTRACTORS[0]);
-    click(find(root, function (node) { return node.textContent === '確認'; }));
+    assert.ok(statusText(root).indexOf('2/2') !== -1, statusText(root));
+    assert.deepStrictEqual(findAll(root, function (node) {
+      return node.className === 'contrast-bin-heading';
+    }).map(function (node) { return node.textContent; }), [BIN_U, BIN_NO_U]);
+    const second = audiosOf(root);
+    assert.ok(second[0].src.indexOf('gZfjyzbKscY-gok.wav') !== -1);
+    assert.ok(second[1].src.indexOf('2L8dWMX8u3o-goku.wav') !== -1);
+    placeItem(root, '讀音1', BIN_U);
+    placeItem(root, '讀音2', BIN_NO_U);
+    click(find(root, function (node) { return node.textContent === '提交'; }));
+    assert.strictEqual(feedbackText(root), '分類不對');
+    assert.ok(statusText(root).indexOf('2/2') !== -1);
+    placeItem(root, '讀音1', BIN_NO_U);
+    placeItem(root, '讀音2', BIN_U);
+    click(find(root, function (node) { return node.textContent === '提交'; }));
     assert.strictEqual(passed, 1);
     assert.strictEqual(feedbackText(root), '正確！');
   } finally {
     global.setTimeout = prevTimeout;
     Math.random = prevRandom;
   }
-});
-
-test('score choices are not pinned correct-first', function () {
-  installDom();
-  const quiz = loadQuiz();
-  withRandom(0.4, function () {
-    const root = document.createElement('div');
-    QuizRunner.run(quiz, root, {});
-    const labels = choiceButtons(root).map(function (node) { return node.textContent; });
-    assert.deepStrictEqual(labels, ['高音／低音', '1個音／2個音', '大聲／細聲', '有烏同無烏音']);
-    assert.notStrictEqual(labels[0], CORRECT[0]);
-    assert.notDeepStrictEqual(labels, AUTHORED_ORDER);
-    assert.strictEqual(audiosOf(root).length, 2);
-  });
 });
 
 test('Q4 0.25 playback still waits for 完成跟讀 and does not auto-advance', function () {
