@@ -1,6 +1,7 @@
 /**
  * Q33 pronunciation_contrast on the test site.
- * One registered quiz, pronunciation-contrast-goku-v1, for 極く.
+ * Two registered quizzes: pronunciation-contrast-goku-v1 for 極く,
+ * and pronunciation-contrast-semai-v1 for 狭い.
  * Q31 and Q32 stay out of the manifest.
  *   node test/pronunciation-contrast.test.js
  */
@@ -344,11 +345,16 @@ test('the shipped quiz keeps the commit-pin audio and the two fixed classificati
   assert.ok(runner.indexOf("showFail(slide.fail_message || CONTRAST_FAIL_MESSAGE)") !== -1);
   assert.ok(runner.indexOf('握') === -1);
   assert.ok(runner.indexOf('撿') === -1);
-  assert.strictEqual(manifest.quizzes.length, 1);
+  assert.strictEqual(manifest.quizzes.length, 2);
   assert.strictEqual(manifest.quizzes[0].quiz_id, quiz.quiz_id);
   assert.strictEqual(manifest.quizzes[0].objective, 'pronunciation_contrast');
   assert.strictEqual(manifest.quizzes[0].chunk_id, 1);
   assert.strictEqual(manifest.quizzes[0].sentence, groups.groups[0].sentence);
+  assert.strictEqual(manifest.quizzes[1].quiz_id, 'pronunciation-contrast-semai-v1');
+  assert.strictEqual(manifest.quizzes[1].objective, 'pronunciation_contrast');
+  assert.strictEqual(manifest.quizzes[1].kind, 'chunk');
+  assert.strictEqual(manifest.quizzes[1].chunk_id, 2);
+  assert.strictEqual(manifest.quizzes[1].file, 'data/quizzes/pronunciation-contrast-semai-v1.json');
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.objective === 'handwriting_shadowing' || meta.objective === 'form_familiarity';
   }));
@@ -681,6 +687,324 @@ test('Q4 0.25 playback still waits for 完成跟讀 and does not auto-advance', 
     assert.strictEqual(q4Feedback.textContent, '正確！');
   } finally {
     global.setTimeout = prevTimeout;
+  }
+});
+
+const SEMAI_PIN = '935be02e1d4cfe72e67a08a340876637d2950a44';
+const SEMAI_BIN_THREE = '3個音';
+const SEMAI_BIN_FEWER = '少過3個音';
+const SEMAI_TYPE_THREE = '3拍';
+const SEMAI_TYPE_COMPRESSED = '壓縮';
+const SEMAI_SUCCESS = '答啱！';
+// Library order: 3拍 is clips 1,3,4,5,6,7 and 壓縮 is clips 2,8,9,10.
+const SEMAI_CLIPS = {
+  1: {
+    type: SEMAI_TYPE_THREE,
+    file: 'e9er_Ym7KsM-529-semai.wav',
+    sha256: '64c95c24520739dd24a7a0979bd2b30d28ec325bc38579f89f9f6803f47d1e27',
+    youtube_video_id: 'e9er_Ym7KsM',
+  },
+  2: {
+    type: SEMAI_TYPE_COMPRESSED,
+    file: 'O0FxgLshiE4-250-semai.wav',
+    sha256: '2390d38931726d422030c138a0b2022ef31f6bd60a0c0bbc48fd5f2046c89ca6',
+    youtube_video_id: 'O0FxgLshiE4',
+  },
+  3: {
+    type: SEMAI_TYPE_THREE,
+    file: 'arDLkbSzwnM-134-semai.wav',
+    sha256: 'f656ded5f7f11b37da3915426a0fffd1cc4a06c3760c29cedc1a5d6b0add3db7',
+    youtube_video_id: 'arDLkbSzwnM',
+  },
+  4: {
+    type: SEMAI_TYPE_THREE,
+    file: 'D_tdPf2eTa8-173-semai.wav',
+    sha256: 'd179e1092614f0e659d151ccde0ca356f2ed54087bb89321b81913aa70a746a6',
+    youtube_video_id: 'D_tdPf2eTa8',
+  },
+  5: {
+    type: SEMAI_TYPE_THREE,
+    file: 'zwW9qvs2M50-115-semai.wav',
+    sha256: '9c9c289da39155d7d5c06e62f911a3bb58efc7bc181dc1eb5b3d9e6ce13cbdcb',
+    youtube_video_id: 'zwW9qvs2M50',
+  },
+  6: {
+    type: SEMAI_TYPE_THREE,
+    file: 'RwNAbPL7G_A-400-semai.wav',
+    sha256: 'd994d938a2ea228fa17061274063bb8db6efdde86ad34e0f28a0a673ad8d35d3',
+    youtube_video_id: 'RwNAbPL7G_A',
+    sentence_name: '私が医者の当時 感じていたもの これは狭い正義',
+    passage_palace_url: 'https://app.notion.com/p/42e3b2a729568144b3e9cfbcc020fc82',
+  },
+  7: {
+    type: SEMAI_TYPE_THREE,
+    file: 'ZqvQgX5gvoM-605-semai.wav',
+    sha256: 'f77124954f26d8ada19d720b61d4bc4651d76c25aae26d7fb6c778f7f482562c',
+    youtube_video_id: 'ZqvQgX5gvoM',
+  },
+  8: {
+    type: SEMAI_TYPE_COMPRESSED,
+    file: 'PaboSgRcAJg-240-semai.wav',
+    sha256: '61287cb02504212190c888c941d2eb440d4ff9994104953944b2b2ceafe84055',
+    youtube_video_id: 'PaboSgRcAJg',
+  },
+  9: {
+    type: SEMAI_TYPE_COMPRESSED,
+    file: 'RwNAbPL7G_A-432-semai.wav',
+    sha256: '0325c5510342928c7219a65d12e7d2d14b4c45eefc98c5f5bca8100c281d1058',
+    youtube_video_id: 'RwNAbPL7G_A',
+    sentence_name: 'それは皆さんが 今お話しした 狭い正義の外から見た時に',
+    passage_palace_url: 'https://app.notion.com/p/42e3b2a72956816491bbc72eedaf716a',
+  },
+  10: {
+    type: SEMAI_TYPE_COMPRESSED,
+    file: 'b12CCnWzZbg-128-semai.wav',
+    sha256: '839d45d5a20b6b1bce98324aa860b0fa433f8f2eb4d29ce0cd0002000b54de2c',
+    youtube_video_id: 'b12CCnWzZbg',
+  },
+};
+
+function loadSemaiQuiz() {
+  return JSON.parse(read('data/quizzes/pronunciation-contrast-semai-v1.json'));
+}
+
+function semaiAudioUrl(file) {
+  return 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/' + SEMAI_PIN + '/audio/youglish-semai/' + file;
+}
+
+function semaiSuccessCodes(text) {
+  return [text.charCodeAt(0), text.charCodeAt(1), text.charCodeAt(2), text.length];
+}
+
+test('狭い is the second registered Q33 and matches the reviewed ship audio', function () {
+  const quiz = loadSemaiQuiz();
+  const raw = read('data/quizzes/pronunciation-contrast-semai-v1.json');
+  const manifest = JSON.parse(read('data/manifest.json'));
+  const groups = JSON.parse(read('data/groups.json'));
+  const schedule = JSON.parse(read('data/schedule.json'));
+  assert.strictEqual(manifest.quizzes.length, 2);
+  assert.strictEqual(manifest.quizzes[0].quiz_id, 'pronunciation-contrast-goku-v1');
+  assert.strictEqual(manifest.quizzes[0].chunk_id, 1);
+  assert.strictEqual(manifest.quizzes[1].quiz_id, 'pronunciation-contrast-semai-v1');
+  assert.strictEqual(manifest.quizzes[1].objective, 'pronunciation_contrast');
+  assert.strictEqual(manifest.quizzes[1].kind, 'chunk');
+  assert.strictEqual(manifest.quizzes[1].level, 1);
+  assert.strictEqual(manifest.quizzes[1].variant, 1);
+  assert.strictEqual(manifest.quizzes[1].chunk_id, 2);
+  assert.strictEqual(manifest.quizzes[1].sentence, SENTENCE);
+  assert.strictEqual(manifest.quizzes[1].file, 'data/quizzes/pronunciation-contrast-semai-v1.json');
+  assert.ok(!manifest.quizzes.some(function (meta) {
+    return meta.objective === 'handwriting_shadowing' ||
+      meta.objective === 'form_familiarity' ||
+      String(meta.quiz_id).indexOf('handwriting-roji-') === 0 ||
+      String(meta.quiz_id).indexOf('form-familiarity-') === 0;
+  }));
+  assert.strictEqual(quiz.quiz_id, 'pronunciation-contrast-semai-v1');
+  assert.strictEqual(quiz.objective, 'pronunciation_contrast');
+  assert.strictEqual(quiz.q_number, 'Q33');
+  assert.strictEqual(quiz.revision, 'classification-one-slide-v1');
+  assert.strictEqual(quiz.chunk.id, 2);
+  assert.strictEqual(quiz.chunk.text, '狭い');
+  assert.strictEqual(groups.groups[0].chunks[1].id, 2);
+  assert.strictEqual(groups.groups[0].chunks[1].text, '狭い');
+  assert.deepStrictEqual(schedule.chunk_schedule.pronunciation_contrast, ['T01']);
+  assert.deepStrictEqual(quiz.confirmed_reading_types, [SEMAI_TYPE_THREE, SEMAI_TYPE_COMPRESSED]);
+  assert.strictEqual(quiz.classification.slides.length, 1);
+  assert.strictEqual(quiz.classification.slides[0].id, 'sound_count');
+  assert.deepStrictEqual(quiz.classification.slides[0].bins.map(function (bin) { return bin.label; }), [SEMAI_BIN_THREE, SEMAI_BIN_FEWER]);
+  assert.strictEqual(quiz.classification.placements[SEMAI_TYPE_THREE].sound_count, 'three_sounds');
+  assert.strictEqual(quiz.classification.placements[SEMAI_TYPE_COMPRESSED].sound_count, 'fewer_than_three_sounds');
+  assert.strictEqual(quiz.classification.fail_message, '分類不對');
+  assert.strictEqual(quiz.classification.success_message, SEMAI_SUCCESS);
+  assert.deepStrictEqual(semaiSuccessCodes(quiz.classification.success_message), [0x7b54, 0x5571, 0xff01, 3]);
+  assert.strictEqual(QuizRunner.CONTRAST_DONE_MESSAGE, SEMAI_SUCCESS);
+  assert.deepStrictEqual(semaiSuccessCodes(QuizRunner.CONTRAST_DONE_MESSAGE), [0x7b54, 0x5571, 0xff01, 3]);
+  assert.strictEqual(QuizRunner.CONTRAST_FAIL_MESSAGE, '分類不對');
+  assert.ok(raw.indexOf('答啲') === -1);
+  assert.ok(raw.indexOf('答啵') === -1);
+  assert.ok(raw.indexOf('答嘯') === -1);
+  assert.ok(raw.indexOf(SEMAI_PIN) !== -1);
+  const seen = {};
+  [1, 3, 4, 5, 6, 7].forEach(function (n) {
+    assert.strictEqual(SEMAI_CLIPS[n].type, SEMAI_TYPE_THREE, 'clip ' + n);
+  });
+  [2, 8, 9, 10].forEach(function (n) {
+    assert.strictEqual(SEMAI_CLIPS[n].type, SEMAI_TYPE_COMPRESSED, 'clip ' + n);
+  });
+  Object.keys(SEMAI_CLIPS).forEach(function (n) {
+    const expected = SEMAI_CLIPS[n];
+    const clips = quiz.reading_type_pools[expected.type].clips;
+    const clip = clips.filter(function (row) { return row.file === expected.file; })[0];
+    assert.ok(clip, expected.file);
+    assert.strictEqual(clip.sha256, expected.sha256, expected.file);
+    assert.strictEqual(clip.url, semaiAudioUrl(expected.file), expected.file);
+    assert.strictEqual(clip.youtube_video_id, expected.youtube_video_id, expected.file);
+    assert.ok(clip.url.indexOf('/' + SEMAI_PIN + '/') !== -1, clip.url);
+    if (expected.sentence_name) assert.strictEqual(clip.sentence_name, expected.sentence_name);
+    if (expected.passage_palace_url) assert.strictEqual(clip.passage_palace_url, expected.passage_palace_url);
+    seen[expected.file] = true;
+  });
+  quiz.confirmed_reading_types.forEach(function (typeName) {
+    quiz.reading_type_pools[typeName].clips.forEach(function (clip) {
+      assert.ok(seen[clip.file], clip.file);
+    });
+  });
+  assert.strictEqual(quiz.reading_type_pools[SEMAI_TYPE_THREE].clips.length, 6);
+  assert.strictEqual(quiz.reading_type_pools[SEMAI_TYPE_COMPRESSED].clips.length, 4);
+});
+
+test('狭い draws one classification slide and never pairs clips 6 and 9', function () {
+  const quiz = loadSemaiQuiz();
+  const pools = quiz.reading_type_pools;
+  const clip6 = pools[SEMAI_TYPE_THREE].clips.filter(function (clip) {
+    return clip.file === SEMAI_CLIPS[6].file;
+  })[0];
+  const clip9 = pools[SEMAI_TYPE_COMPRESSED].clips.filter(function (clip) {
+    return clip.file === SEMAI_CLIPS[9].file;
+  })[0];
+  assert.strictEqual(clip6.youtube_video_id, 'RwNAbPL7G_A');
+  assert.strictEqual(clip9.youtube_video_id, 'RwNAbPL7G_A');
+  assert.notStrictEqual(clip6.sentence_name, clip9.sentence_name);
+  assert.notStrictEqual(clip6.passage_palace_url, clip9.passage_palace_url);
+  assert.strictEqual(QuizRunner.contrastSentencesDiffer(clip6, clip9), false);
+  ['passage_palace_url', 'sentence_name', 'youtube_video_id'].forEach(function (field) {
+    const left = {
+      passage_palace_url: 'palace-left-' + field,
+      sentence_name: 'sentence-left-' + field,
+      youtube_video_id: 'yt-left-' + field,
+    };
+    const right = {
+      passage_palace_url: 'palace-right-' + field,
+      sentence_name: 'sentence-right-' + field,
+      youtube_video_id: 'yt-right-' + field,
+    };
+    right[field] = left[field];
+    assert.strictEqual(QuizRunner.contrastSentencesDiffer(left, right), false, field);
+  });
+  for (let n = 0; n < 40; n++) {
+    const slides = QuizRunner.pronunciationContrastSlides(quiz);
+    assert.strictEqual(slides.length, 1);
+    assert.strictEqual(slides[0].type, 'contrast_classify');
+    assert.strictEqual(slides[0].slide_id, 'sound_count');
+    assert.deepStrictEqual(slides[0].bins.map(function (bin) { return bin.label; }), [SEMAI_BIN_THREE, SEMAI_BIN_FEWER]);
+    const playback = slides[0].clips;
+    assert.strictEqual(playback.length, 2);
+    assert.notStrictEqual(playback[0].reading_type, playback[1].reading_type);
+    assert.ok(QuizRunner.contrastSentencesDiffer(playback[0].clip, playback[1].clip));
+    assert.strictEqual(playback[0].label, '讀音1');
+    assert.strictEqual(playback[1].label, '讀音2');
+    playback.forEach(function (row) {
+      assert.strictEqual(row.rate, 0.25);
+      assert.strictEqual(row.replay, true);
+      assert.strictEqual(row.auto_start, false);
+      assert.strictEqual(row.show_name, false);
+      assert.strictEqual(row.audio, row.clip.url);
+      assert.ok(row.audio.indexOf('/' + SEMAI_PIN + '/') !== -1);
+      if (row.reading_type === SEMAI_TYPE_THREE) assert.strictEqual(row.correct_bin, 'three_sounds');
+      else assert.strictEqual(row.correct_bin, 'fewer_than_three_sounds');
+    });
+    const files = playback.map(function (row) { return row.clip.file; });
+    assert.ok(!(files.indexOf(clip6.file) !== -1 && files.indexOf(clip9.file) !== -1));
+    const ids = playback.map(function (row) { return row.clip.youtube_video_id; });
+    assert.ok(!(ids[0] === 'RwNAbPL7G_A' && ids[1] === 'RwNAbPL7G_A'));
+  }
+  const onlyShared = {
+    objective: 'pronunciation_contrast',
+    confirmed_reading_types: [SEMAI_TYPE_THREE, SEMAI_TYPE_COMPRESSED],
+    classification: quiz.classification,
+    reading_type_pools: {
+      '3拍': { clips: [clip6] },
+      '壓縮': { clips: [clip9] },
+    },
+  };
+  const forced = QuizRunner.pronunciationContrastSlides(onlyShared);
+  assert.strictEqual(forced.length, 1);
+  const forcedFiles = forced[0].clips.map(function (row) { return row.clip.file; });
+  assert.ok(!(forcedFiles.indexOf(clip6.file) !== -1 && forcedFiles.indexOf(clip9.file) !== -1));
+});
+
+test('狭い one classification slide fails with 分類不對 and succeeds with 答啱！', function () {
+  installDom();
+  const quiz = loadSemaiQuiz();
+  const prevTimeout = global.setTimeout;
+  const prevRandom = Math.random;
+  Math.random = function () { return 0; };
+  global.setTimeout = function (fn) { fn(); return 0; };
+  try {
+    const planned = QuizRunner.pronunciationContrastSlides(quiz);
+    assert.strictEqual(planned.length, 1);
+    const root = document.createElement('div');
+    let passed = 0;
+    QuizRunner.run(quiz, root, { onPass: function () { passed += 1; } });
+    assert.ok(statusText(root).indexOf('1/1') !== -1, statusText(root));
+    const text = bodyText(root);
+    assert.ok(text.indexOf(SEMAI_TYPE_THREE) === -1, text);
+    assert.ok(text.indexOf(SEMAI_TYPE_COMPRESSED) === -1, text);
+    assert.ok(text.indexOf('狭い') === -1, text);
+    assert.deepStrictEqual(findAll(root, function (node) {
+      return node.className === 'contrast-bin-heading';
+    }).map(function (node) { return node.textContent; }), [SEMAI_BIN_THREE, SEMAI_BIN_FEWER]);
+    const players = audiosOf(root);
+    assert.strictEqual(players.length, 2);
+    players.forEach(function (audio) {
+      assert.strictEqual(audio.playbackRate, 0.25);
+      assert.strictEqual(audio.controls, false);
+      assert.strictEqual(audio.loop, false);
+      audio.calls = [];
+      audio.play = function () {
+        audio.calls.push('play');
+        return { catch: function () {} };
+      };
+      audio.pause = function () { audio.calls.push('pause'); };
+    });
+    assert.deepStrictEqual(players[0].calls, []);
+    assert.deepStrictEqual(players[1].calls, []);
+    click(playButtons(root)[0]);
+    click(playButtons(root)[0]);
+    assert.deepStrictEqual(players[0].calls, ['play', 'play']);
+    assert.deepStrictEqual(players[1].calls, []);
+    click(find(root, function (node) { return node.textContent === '提交'; }));
+    assert.strictEqual(feedbackText(root), '分類不對');
+    assert.ok(feedbackText(root).indexOf('正確') === -1);
+    assert.strictEqual(passed, 0);
+    const labels = { three_sounds: SEMAI_BIN_THREE, fewer_than_three_sounds: SEMAI_BIN_FEWER };
+    const swapped = {
+      three_sounds: SEMAI_BIN_FEWER,
+      fewer_than_three_sounds: SEMAI_BIN_THREE,
+    };
+    planned[0].clips.forEach(function (clip) {
+      placeItem(root, clip.label, swapped[clip.correct_bin]);
+    });
+    click(find(root, function (node) { return node.textContent === '提交'; }));
+    assert.strictEqual(feedbackText(root), '分類不對');
+    assert.ok(statusText(root).indexOf('1/1') !== -1);
+    assert.strictEqual(passed, 0);
+    planned[0].clips.forEach(function (clip) {
+      placeItem(root, clip.label, labels[clip.correct_bin]);
+    });
+    const queued = [];
+    global.setTimeout = function (fn, ms) {
+      queued.push({ fn: fn, ms: ms });
+      return queued.length;
+    };
+    click(find(root, function (node) { return node.textContent === '提交'; }));
+    assert.strictEqual(feedbackText(root), SEMAI_SUCCESS);
+    assert.deepStrictEqual(semaiSuccessCodes(feedbackText(root)), [0x7b54, 0x5571, 0xff01, 3]);
+    assert.ok(feedbackText(root).indexOf('答啲') === -1);
+    assert.ok(feedbackText(root).indexOf('答啵') === -1);
+    assert.ok(feedbackText(root).indexOf('答嘯') === -1);
+    assert.ok(feedbackText(root).indexOf('到下一題') === -1);
+    assert.strictEqual(feedbackText(root), QuizRunner.CONTRAST_DONE_MESSAGE);
+    assert.ok(statusText(root).indexOf('1/1') !== -1);
+    assert.strictEqual(passed, 0);
+    assert.strictEqual(queued.length, 1);
+    assert.strictEqual(queued[0].ms, 400);
+    queued.shift().fn();
+    assert.strictEqual(passed, 1);
+    assert.strictEqual(feedbackText(root), SEMAI_SUCCESS);
+  } finally {
+    global.setTimeout = prevTimeout;
+    Math.random = prevRandom;
   }
 });
 
