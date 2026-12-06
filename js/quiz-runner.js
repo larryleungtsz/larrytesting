@@ -29,6 +29,7 @@
   var YIFA_AFTER_STATUS = '可以重聽自己。錄音已下載到呢部機，唔會評分。';
   var YIFA_DONE_LABEL = '完成';
   var YIFA_REPLAY_LABEL = '重聽自己';
+  var YIFA_MAX_RECORDING_MS = 5000;
 
   /** Friendly 題型 names. Unknown keys fall back to the objective key itself. */
   var OBJECTIVE_LABELS = {
@@ -1529,8 +1530,9 @@
    * Q34 recorder. Same control stack as mountEphemeralRecorder: a status
    * line, one plain .btn, then a playback area. Button text cycles
    * 開始錄音 → 停止錄音 → 再錄一次. A finished take is downloaded and can
-   * be replayed. Stopping does not leave the slide, play official audio,
-   * reveal the Name, or score. The mic-failure line stays 「未開到咪。」
+   * be replayed. Each take stops itself at 5 seconds, through the same
+   * stop path as 停止錄音. Stopping does not leave the slide, play official
+   * audio, reveal the Name, or score. The mic-failure line stays 「未開到咪。」
    */
   function mountYifaDownloadRecorder(parent, spec) {
     spec = spec || {};
@@ -1539,10 +1541,31 @@
     var objectUrl = null;
     var stream = null;
     var disposed = false;
+    var stopRequested = false;
+    var limitTimer = null;
     var status = el('p', 'record-status', YIFA_IDLE_STATUS);
     var btn = el('button', 'btn', '開始錄音');
     btn.type = 'button';
     var playback = el('div', 'record-playback');
+
+    function clearLimit() {
+      if (limitTimer == null) return;
+      clearTimeout(limitTimer);
+      limitTimer = null;
+    }
+
+    function finishTake() {
+      clearLimit();
+      if (disposed || stopRequested) return;
+      if (!rec || rec.state !== 'recording') return;
+      stopRequested = true;
+      try {
+        rec.stop();
+      } catch (e1) {
+        stopRequested = false;
+        unsupported('停唔到錄音。');
+      }
+    }
 
     function revoke() {
       if (objectUrl) {
@@ -1567,7 +1590,7 @@
     btn.addEventListener('click', function () {
       if (disposed) return;
       if (rec && rec.state === 'recording') {
-        try { rec.stop(); } catch (e1) { unsupported('停唔到錄音。'); }
+        finishTake();
         return;
       }
       var devices = navigator.mediaDevices;
@@ -1590,6 +1613,8 @@
           if (event.data && event.data.size) chunks.push(event.data);
         };
         rec.onstop = function () {
+          stopRequested = false;
+          clearLimit();
           var mimeType = rec && rec.mimeType ? rec.mimeType : 'audio/webm';
           var take = chunks.slice();
           chunks = [];
@@ -1615,6 +1640,9 @@
           if (typeof spec.onRecorded === 'function') spec.onRecorded();
         };
         rec.start();
+        stopRequested = false;
+        clearLimit();
+        limitTimer = setTimeout(finishTake, YIFA_MAX_RECORDING_MS);
         btn.textContent = '停止錄音';
         status.textContent = YIFA_RECORDING_STATUS;
       }, function () {
@@ -1630,6 +1658,7 @@
 
     return function dispose() {
       disposed = true;
+      clearLimit();
       chunks = [];
       if (rec && rec.state === 'recording') {
         rec.ondataavailable = null;
@@ -4186,6 +4215,7 @@
     YIFA_AFTER_STATUS: YIFA_AFTER_STATUS,
     YIFA_DONE_LABEL: YIFA_DONE_LABEL,
     YIFA_REPLAY_LABEL: YIFA_REPLAY_LABEL,
+    YIFA_MAX_RECORDING_MS: YIFA_MAX_RECORDING_MS,
     formatHktStamp: formatHktStamp,
     recordingExtension: recordingExtension,
     contrastSentencesDiffer: contrastSentencesDiffer,

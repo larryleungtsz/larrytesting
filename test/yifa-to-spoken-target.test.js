@@ -302,6 +302,30 @@ function flush() {
   return new Promise(function (resolve) { setImmediate(resolve); });
 }
 
+function installTimerCapture() {
+  const timers = [];
+  const origSet = global.setTimeout;
+  const origClear = global.clearTimeout;
+  global.setTimeout = function (fn, ms) {
+    timers.push({ fn: fn, ms: ms, cleared: false });
+    return timers.length;
+  };
+  global.clearTimeout = function (id) {
+    const entry = timers[id - 1];
+    if (entry) entry.cleared = true;
+  };
+  return {
+    timers: timers,
+    restore: function () {
+      global.setTimeout = origSet;
+      global.clearTimeout = origClear;
+    },
+    pending: function (ms) {
+      return timers.filter(function (entry) { return entry.ms === ms && !entry.cleared; });
+    },
+  };
+}
+
 function installRecorder() {
   function FakeRecorder(stream, opts) {
     this.stream = stream;
@@ -1171,6 +1195,69 @@ test('other quizzes still show the English objective id on the step line', funct
   assert.ok(!find(rootNode, function (node) { return hasClass(node, 'yifa-name-peek'); }));
 });
 
+test('a Q34 take stops at 5 seconds and counts as a completed take', async function () {
+  installDom();
+  installRecorder();
+  const clock = installTimerCapture();
+  const downloads = [];
+  const uploads = [];
+  const origAppend = document.body.appendChild;
+  document.body.appendChild = function (child) {
+    if (child && child.download) downloads.push(child.download);
+    return origAppend.call(this, child);
+  };
+  global.fetch = function () {
+    uploads.push('fetch');
+    throw new Error('upload');
+  };
+  const quiz = loadQuiz();
+  const rootNode = document.createElement('div');
+  let passed = 0;
+  const prevRandom = Math.random;
+  Math.random = function () { return 0; };
+  try {
+    QuizRunner.run(quiz, rootNode, { onPass: function () { passed += 1; } });
+    const ui = yifaUi(rootNode);
+    assert.strictEqual(QuizRunner.YIFA_MAX_RECORDING_MS, 5000);
+    assert.strictEqual(ui.instruction.textContent, INSTRUCTION);
+    click(ui.record);
+    await flush();
+    assertRecordingControls(ui);
+    assert.strictEqual(clock.pending(QuizRunner.YIFA_MAX_RECORDING_MS).length, 1);
+    assert.strictEqual(downloads.length, 0);
+    assert.strictEqual(passed, 0);
+    clock.pending(QuizRunner.YIFA_MAX_RECORDING_MS)[0].fn();
+    assert.strictEqual(clock.pending(QuizRunner.YIFA_MAX_RECORDING_MS).length, 0);
+    assertPlayback(ui);
+    assert.strictEqual(downloads.length, 1);
+    assert.ok(/^Q34_極く_極之_\d{8}-\d{6}_HKT\.webm$/.test(downloads[0]), downloads[0]);
+    assert.strictEqual(uploads.length, 0);
+    assertPeekClosed(rootNode, ui);
+    assert.strictEqual(passed, 0);
+    click(ui.record);
+    await flush();
+    assert.strictEqual(passed, 0);
+    assertRecordingControls(ui);
+    const armed = clock.pending(QuizRunner.YIFA_MAX_RECORDING_MS);
+    assert.strictEqual(armed.length, 1);
+    click(ui.record);
+    assert.strictEqual(armed[0].cleared, true);
+    assertPlayback(ui);
+    assert.strictEqual(downloads.length, 2);
+    armed[0].fn();
+    assert.strictEqual(downloads.length, 2);
+    assert.strictEqual(passed, 0);
+    assertPlayback(ui);
+    click(ui.done);
+    assert.strictEqual(passed, 1);
+    click(ui.done);
+    assert.strictEqual(passed, 1);
+  } finally {
+    Math.random = prevRandom;
+    clock.restore();
+  }
+});
+
 test('the peek stays a circle, Q34 uses the shared recorder, and cache params changed', function () {
   const css = read('css/app.css');
   const runner = read('js/quiz-runner.js');
@@ -1197,11 +1284,13 @@ test('the peek stays a circle, Q34 uses the shared recorder, and cache params ch
   assert.strictEqual(QuizRunner.YIFA_AFTER_STATUS, '可以重聽自己。錄音已下載到呢部機，唔會評分。');
   assert.strictEqual(QuizRunner.YIFA_DONE_LABEL, '完成');
   assert.strictEqual(QuizRunner.YIFA_REPLAY_LABEL, '重聽自己');
+  assert.strictEqual(QuizRunner.YIFA_MAX_RECORDING_MS, 5000);
   assert.ok(runner.indexOf('yifa-recording-spin') === -1);
   assert.ok(runner.indexOf("el('button', 'btn', '開始錄音')") !== -1);
   assert.ok(runner.indexOf('mountEphemeralRecorder') !== -1);
   const groupHtml = read('group.html');
-  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261208q34lines') !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261208q34limit') !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261208q34lines') === -1);
   assert.ok(groupHtml.indexOf('css/app.css?v=20261208q34lines') !== -1);
   assert.ok(groupHtml.indexOf('20261208q34done') === -1);
   assert.ok(groupHtml.indexOf('20261207q34peek') === -1);
