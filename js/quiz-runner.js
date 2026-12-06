@@ -868,14 +868,29 @@
   }
 
   /**
-   * Q33 pronunciation_contrast. One slide: a player for each confirmed
-   * reading type, in shuffled order, then the graded multi-select.
-   * A divider follows every player, including the last. Clips must not
-   * share a sentence identity. Choices are shuffled per attempt.
+   * Q33 pronunciation_contrast. Two classification slides in a fixed order.
+   * Clip order is shuffled once per attempt and shared by both slides.
+   * Clips must not share a sentence identity. Bin headings are not shuffled.
    */
   var CONTRAST_IDENTITY_FIELDS = ['passage_palace_url', 'sentence_name', 'youtube_video_id'];
-  var CONTRAST_PROMPT = '你剛聽過嘅兩段，分別喺邊啲地方唔同？';
-  var CONTRAST_HELP = '可選多項；要揀齊所有正確項，而且唔好揀錯項。';
+  var CONTRAST_CLASSIFY_SLIDES = [
+    {
+      id: 'sound_count',
+      bins: [
+        { id: 'one_sound', label: '1個音' },
+        { id: 'two_sounds', label: '2個音' },
+      ],
+    },
+    {
+      id: 'final_u',
+      bins: [
+        { id: 'final_u', label: '尾部有烏音' },
+        { id: 'no_final_u', label: '無烏音' },
+      ],
+    },
+  ];
+  var CONTRAST_SUBMIT_LABEL = '提交';
+  var CONTRAST_FAIL_MESSAGE = '分類不對';
 
   function contrastSentencesDiffer(a, b) {
     var saw = false;
@@ -910,42 +925,51 @@
     return out;
   }
 
-  function contrastChoiceLabels(quiz) {
-    var score = quiz && quiz.score && typeof quiz.score === 'object' ? quiz.score : {};
-    var choices = Array.isArray(score.choices) ? score.choices : [];
-    var correct = [];
-    var distractors = [];
-    for (var i = 0; i < choices.length; i++) {
-      var choice = choices[i] || {};
-      var label = choice.label != null ? String(choice.label) : '';
-      if (!label) continue;
-      if (choice.correct === true) correct.push(label);
-      else distractors.push(label);
+  function contrastClassifySpec(quiz) {
+    var spec = quiz && quiz.classification;
+    var slides = spec && Array.isArray(spec.slides) && spec.slides.length
+      ? spec.slides
+      : CONTRAST_CLASSIFY_SLIDES;
+    var out = [];
+    for (var i = 0; i < slides.length; i++) {
+      var slide = slides[i] || {};
+      var bins = [];
+      var sourceBins = Array.isArray(slide.bins) ? slide.bins : [];
+      for (var b = 0; b < sourceBins.length; b++) {
+        var bin = sourceBins[b] || {};
+        if (bin.id == null || bin.label == null) continue;
+        bins.push({ id: String(bin.id), label: String(bin.label) });
+      }
+      if (!bins.length) continue;
+      out.push({ id: slide.id != null ? String(slide.id) : 'slide_' + i, bins: bins });
     }
-    return { correct: correct, distractors: distractors, score: score };
+    return out.length ? out : CONTRAST_CLASSIFY_SLIDES;
   }
 
-  /** Exact set: every correct label, and nothing else. Partial selection fails. */
-  function gradeContrastSelection(selected, correctLabels) {
-    var want = [];
-    var seenWant = {};
-    (correctLabels || []).forEach(function (label) {
-      var text = label == null ? '' : String(label);
-      if (!text || seenWant[text]) return;
-      seenWant[text] = true;
-      want.push(text);
-    });
-    var got = {};
-    var count = 0;
-    (selected || []).forEach(function (label) {
-      var text = label == null ? '' : String(label);
-      if (!text || got[text]) return;
-      got[text] = true;
-      count += 1;
-    });
-    if (!want.length || count !== want.length) return false;
-    for (var i = 0; i < want.length; i++) {
-      if (!got[want[i]]) return false;
+  function contrastCorrectBin(quiz, readingType, slideId) {
+    var spec = quiz && quiz.classification;
+    var placements = spec && spec.placements;
+    var row = placements && placements[readingType];
+    if (!row || row[slideId] == null || row[slideId] === '') return '';
+    return String(row[slideId]);
+  }
+
+  /**
+   * Every clip must be placed, and every placement must be that clip's bin.
+   * A missing placement fails. Order does not matter.
+   */
+  function gradeContrastClassification(placement, clips) {
+    var list = clips || [];
+    if (!list.length) return false;
+    var seen = {};
+    for (var i = 0; i < list.length; i++) {
+      var clip = list[i] || {};
+      var key = String(clip.ordinal);
+      if (seen[key]) return false;
+      seen[key] = true;
+      var got = placement ? placement[key] : null;
+      if (got == null || got === '') return false;
+      if (String(got) !== String(clip.correct_bin || '')) return false;
     }
     return true;
   }
@@ -982,49 +1006,50 @@
       return false;
     }
     search(0);
-    var labels = contrastChoiceLabels(quiz);
-    var score = labels.score;
-    var prompt = score.prompt != null && String(score.prompt).trim()
-      ? String(score.prompt).trim()
-      : CONTRAST_PROMPT;
-    var help = score.prompt_help != null && String(score.prompt_help).trim()
-      ? String(score.prompt_help).trim()
-      : CONTRAST_HELP;
-    var answer = score.answer && typeof score.answer === 'object' ? score.answer : {};
-    var players = [];
-    for (var t = 0; t < chosen.length; t++) {
-      var clip = chosen[t].clip;
-      players.push({
-        audio: String(clip.url),
-        sha256: clip.sha256 != null ? String(clip.sha256) : '',
-        rate: 0.25,
-        replay: true,
-        auto_start: false,
-        show_name: false,
-        show_subtitle: false,
-        show_captions: false,
-        reading_type: chosen[t].type,
-        clip: clip,
+    var spec = contrastClassifySpec(quiz);
+    var classify = quiz && quiz.classification;
+    var submitLabel = classify && classify.submit_label
+      ? String(classify.submit_label)
+      : CONTRAST_SUBMIT_LABEL;
+    var failMessage = classify && classify.fail_message
+      ? String(classify.fail_message)
+      : CONTRAST_FAIL_MESSAGE;
+    var slides = [];
+    for (var s = 0; s < spec.length; s++) {
+      var players = [];
+      for (var t = 0; t < chosen.length; t++) {
+        var clip = chosen[t].clip;
+        players.push({
+          ordinal: t + 1,
+          label: '讀音' + (t + 1),
+          audio: String(clip.url),
+          sha256: clip.sha256 != null ? String(clip.sha256) : '',
+          rate: 0.25,
+          replay: true,
+          auto_start: false,
+          show_name: false,
+          show_subtitle: false,
+          show_captions: false,
+          reading_type: chosen[t].type,
+          correct_bin: contrastCorrectBin(quiz, chosen[t].type, spec[s].id),
+          clip: clip,
+        });
+      }
+      slides.push({
+        type: 'contrast_classify',
+        slide_id: spec[s].id,
+        bins: spec[s].bins,
+        clips: players,
+        scoring: true,
+        submit_label: submitLabel,
+        fail_message: failMessage,
+        recording: false,
+        check_recording: false,
+        auto_advance_after_audio: false,
+        shuffle_bins: false,
       });
     }
-    return [{
-      type: 'contrast_listen',
-      clips: players,
-      scoring: true,
-      interaction: 'multi_select',
-      prompt: prompt,
-      prompt_help: help,
-      correct: labels.correct,
-      distractors: labels.distractors,
-      pass_rule: 'all_correct_and_no_distractors',
-      shuffle: true,
-      recording: false,
-      check_recording: false,
-      auto_advance_after_audio: false,
-      combined_correct_text: answer.combined_correct_text != null
-        ? String(answer.combined_correct_text)
-        : '',
-    }];
+    return slides;
   }
 
   /**
@@ -1052,7 +1077,11 @@
     wrap.appendChild(label);
     var play = el('button', 'btn contrast-play', '播放');
     play.type = 'button';
-    play.addEventListener('click', function () {
+    play.addEventListener('pointerdown', function (evt) {
+      if (evt && evt.stopPropagation) evt.stopPropagation();
+    });
+    play.addEventListener('click', function (evt) {
+      if (evt && evt.stopPropagation) evt.stopPropagation();
       applyRate();
       try { audio.currentTime = 0; } catch (e2) { /* ignore */ }
       var pending = null;
@@ -2722,50 +2751,160 @@
     }
 
     /**
-     * Q33 feature question on the same slide as the players. Multi-select,
-     * not single choice. Pass only when every correct option is selected and
-     * no distractor is. A wrong set stays on this slide so the learner can
-     * change the selection. Choice order is shuffled for this attempt.
-     * The combined reading-type sentence is not shown.
+     * Q33 classification slide. Tap a 讀音 card, then tap a bin, or drag the
+     * card into a bin. Both clips must be in the correct bin. A miss stays
+     * on this slide and does not name the correct bin.
      */
-    function mountContrastScore(slide) {
-      var prompt = slide && slide.prompt ? String(slide.prompt) : CONTRAST_PROMPT;
-      var help = slide && slide.prompt_help ? String(slide.prompt_help) : CONTRAST_HELP;
-      body.appendChild(el('p', 'prompt', prompt));
-      body.appendChild(el('p', 'hint muted', help));
-      var correct = (slide.correct || []).map(function (label) { return String(label); });
-      var distractors = (slide.distractors || []).map(function (label) { return String(label); });
-      var pool = correct.concat(distractors);
-      var ordered = slide && slide.shuffle === false ? pool.slice() : shuffle(pool);
-      var selected = new Set();
-      var list = el('div', 'choices');
-      ordered.forEach(function (label) {
-        var b = el('button', 'btn choice', label);
-        b.type = 'button';
-        b.setAttribute('aria-pressed', 'false');
-        b.addEventListener('click', function () {
-          if (selected.has(label)) {
-            selected.delete(label);
-            b.classList.remove('selected');
-            b.setAttribute('aria-pressed', 'false');
-          } else {
-            selected.add(label);
-            b.classList.add('selected');
-            b.setAttribute('aria-pressed', 'true');
+    function mountContrastClassify(slide) {
+      var clips = slide.clips || [];
+      var bins = slide.bins || [];
+      var placement = {};
+      var selected = null;
+      var cardByOrdinal = {};
+      var slotById = {};
+      var dragState = null;
+      var pool = el('div', 'contrast-pool');
+      body.appendChild(pool);
+
+      function eventTargetIsPlay(evt) {
+        var node = evt && evt.target;
+        while (node) {
+          if (node.classList && node.classList.contains('contrast-play')) return true;
+          node = node.parentNode;
+        }
+        return false;
+      }
+
+      function paintSelection() {
+        Object.keys(cardByOrdinal).forEach(function (key) {
+          var card = cardByOrdinal[key];
+          if (String(selected) === String(key)) card.classList.add('selected');
+          else card.classList.remove('selected');
+        });
+      }
+
+      function place(ordinal, binId) {
+        var key = String(ordinal);
+        placement[key] = binId;
+        var card = cardByOrdinal[key];
+        var slot = binId ? slotById[binId] : pool;
+        if (card && slot) slot.appendChild(card);
+        selected = null;
+        paintSelection();
+        clearFeedback();
+      }
+
+      function dropTarget(x, y) {
+        if (!document.elementFromPoint) return null;
+        var node = null;
+        try { node = document.elementFromPoint(x, y); } catch (e) { node = null; }
+        while (node) {
+          if (node.classList && node.classList.contains('contrast-bin')) {
+            return { kind: 'bin', id: node.getAttribute('data-bin') };
+          }
+          if (node.classList && node.classList.contains('contrast-pool')) return { kind: 'pool' };
+          node = node.parentNode;
+        }
+        return null;
+      }
+
+      clips.forEach(function (clip) {
+        var ordinal = String(clip.ordinal);
+        var card = el('div', 'contrast-card');
+        card.setAttribute('data-ordinal', ordinal);
+        mountContrastPlayer(card, clip.audio, clip.ordinal);
+        cardByOrdinal[ordinal] = card;
+        pool.appendChild(card);
+
+        card.addEventListener('pointerdown', function (evt) {
+          if (eventTargetIsPlay(evt)) return;
+          if (evt && evt.button != null && evt.button !== 0) return;
+          dragState = {
+            ordinal: ordinal,
+            x: evt && evt.clientX != null ? evt.clientX : 0,
+            y: evt && evt.clientY != null ? evt.clientY : 0,
+            moved: false,
+          };
+          if (card.setPointerCapture && evt && evt.pointerId != null) {
+            try { card.setPointerCapture(evt.pointerId); } catch (e) { /* ignore */ }
           }
         });
-        list.appendChild(b);
+        card.addEventListener('pointermove', function (evt) {
+          if (!dragState || dragState.ordinal !== ordinal) return;
+          var dx = (evt && evt.clientX != null ? evt.clientX : 0) - dragState.x;
+          var dy = (evt && evt.clientY != null ? evt.clientY : 0) - dragState.y;
+          if (!dragState.moved && dx * dx + dy * dy < 36) return;
+          dragState.moved = true;
+          card.classList.add('dragging');
+          card.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+          card.style.zIndex = '4';
+        });
+        card.addEventListener('pointerup', function (evt) {
+          if (!dragState || dragState.ordinal !== ordinal) return;
+          var moved = dragState.moved;
+          dragState = null;
+          card.classList.remove('dragging');
+          card.style.transform = '';
+          card.style.zIndex = '';
+          if (!moved) return;
+          card.style.pointerEvents = 'none';
+          var target = dropTarget(
+            evt && evt.clientX != null ? evt.clientX : 0,
+            evt && evt.clientY != null ? evt.clientY : 0
+          );
+          card.style.pointerEvents = '';
+          if (target && target.kind === 'bin') place(ordinal, target.id);
+          else if (target && target.kind === 'pool') place(ordinal, null);
+          if (document.addEventListener) {
+            var ignoreDragClick = function (clickEvt) {
+              if (clickEvt.stopPropagation) clickEvt.stopPropagation();
+              if (clickEvt.preventDefault) clickEvt.preventDefault();
+              document.removeEventListener('click', ignoreDragClick, true);
+            };
+            document.addEventListener('click', ignoreDragClick, true);
+            setTimeout(function () {
+              if (document.removeEventListener) document.removeEventListener('click', ignoreDragClick, true);
+            }, 0);
+          }
+        });
+        card.addEventListener('click', function (evt) {
+          if (eventTargetIsPlay(evt)) return;
+          if (evt && evt.stopPropagation) evt.stopPropagation();
+          selected = selected === ordinal ? null : ordinal;
+          paintSelection();
+        });
       });
-      body.appendChild(list);
-      var submit = el('button', 'btn btn-primary', '確認');
+
+      var binsWrap = el('div', 'contrast-bins');
+      bins.forEach(function (binSpec) {
+        var bin = el('section', 'contrast-bin');
+        bin.setAttribute('data-bin', binSpec.id);
+        var heading = el('h2', 'contrast-bin-heading', binSpec.label);
+        var slot = el('div', 'contrast-bin-slots');
+        bin.appendChild(heading);
+        bin.appendChild(slot);
+        slotById[binSpec.id] = slot;
+        bin.addEventListener('click', function () {
+          if (selected == null) return;
+          place(selected, binSpec.id);
+        });
+        binsWrap.appendChild(bin);
+      });
+      body.appendChild(binsWrap);
+      pool.addEventListener('click', function () {
+        if (selected == null) return;
+        place(selected, null);
+      });
+
+      var submit = el('button', 'btn btn-primary contrast-submit', slide.submit_label || CONTRAST_SUBMIT_LABEL);
       submit.type = 'button';
       submit.addEventListener('click', function () {
-        if (gradeContrastSelection(Array.from(selected), correct)) {
+        if (gradeContrastClassification(placement, clips)) {
           idx++;
           renderSlide();
           return;
         }
-        showFail('未全對。正確：' + correct.join(' / '));
+        showFail(slide.fail_message || CONTRAST_FAIL_MESSAGE);
       });
       body.appendChild(submit);
     }
@@ -3525,17 +3664,8 @@
         return;
       }
 
-      if (type === 'contrast_listen') {
-        var contrastClips = slide.clips || [];
-        for (var contrastIndex = 0; contrastIndex < contrastClips.length; contrastIndex++) {
-          mountContrastPlayer(
-            body,
-            contrastClips[contrastIndex] && contrastClips[contrastIndex].audio,
-            contrastIndex + 1
-          );
-          body.appendChild(el('hr', 'contrast-divider'));
-        }
-        mountContrastScore(slide);
+      if (type === 'contrast_classify') {
+        mountContrastClassify(slide);
         return;
       }
 
@@ -3584,9 +3714,9 @@
     orderTextSlideShown: orderTextSlideShown,
     pronunciationContrastSlides: pronunciationContrastSlides,
     contrastSentencesDiffer: contrastSentencesDiffer,
-    gradeContrastSelection: gradeContrastSelection,
-    CONTRAST_PROMPT: CONTRAST_PROMPT,
-    CONTRAST_HELP: CONTRAST_HELP,
+    gradeContrastClassification: gradeContrastClassification,
+    CONTRAST_SUBMIT_LABEL: CONTRAST_SUBMIT_LABEL,
+    CONTRAST_FAIL_MESSAGE: CONTRAST_FAIL_MESSAGE,
   };
 
   if (typeof module === 'object' && module.exports) {

@@ -2,7 +2,7 @@
   "quiz_id": "pronunciation-contrast-goku-v1",
   "objective": "pronunciation_contrast",
   "q_number": "Q33",
-  "revision": "score-page-contrast-dimensions-v1",
+  "revision": "classification-two-slides-v1",
   "not_written_to_chunk_quiz_objectives": true,
   "level": 1,
   "variant": 1,
@@ -65,46 +65,34 @@
       ]
     }
   },
-  "score": {
-    "interaction": "multi_select",
-    "prompt": "你剛聽過嘅兩段，分別喺邊啲地方唔同？",
-    "prompt_help": "可選多項；要揀齊所有正確項，而且唔好揀錯項。",
-    "pass_rule": "all_correct_and_no_distractors",
-    "choices_display_order": "random_shuffle_each_attempt",
-    "choices": [
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "slides": [
       {
-        "id": "correct_one_or_two_sounds",
-        "label": "1個音／2個音",
-        "correct": true
+        "id": "sound_count",
+        "bins": [
+          { "id": "one_sound", "label": "1個音" },
+          { "id": "two_sounds", "label": "2個音" }
+        ]
       },
       {
-        "id": "correct_with_and_without_final_u",
-        "label": "有烏同無烏音",
-        "correct": true
-      },
-      {
-        "id": "distractor_high_low_pitch",
-        "label": "高音／低音",
-        "correct": false
-      },
-      {
-        "id": "distractor_loud_soft",
-        "label": "大聲／細聲",
-        "correct": false
+        "id": "final_u",
+        "bins": [
+          { "id": "final_u", "label": "尾部有烏音" },
+          { "id": "no_final_u", "label": "無烏音" }
+        ]
       }
     ],
-    "answer": {
-      "correct_option_labels": [
-        "1個音／2個音",
-        "有烏同無烏音"
-      ],
-      "combined_correct_text": "一段係2拍／有最後烏音（goku）、一段係1拍／冇最後烏音（gok）"
-    },
-    "future_rule_if_three_confirmed_types": {
-      "correct_options": 3,
-      "distractors": 6,
-      "total": 9,
-      "note": "只註明規則。而家不要出第 3 正確項，亦不要寫那 6 個干擾的具體文案。"
+    "placements": {
+      "1拍／冇最後烏音（gok）": {
+        "sound_count": "one_sound",
+        "final_u": "no_final_u"
+      },
+      "2拍／有最後烏音（goku）": {
+        "sound_count": "two_sounds",
+        "final_u": "final_u"
+      }
     }
   }
 }
