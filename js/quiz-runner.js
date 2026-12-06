@@ -16,6 +16,10 @@
     return n;
   }
 
+  var YIFA_STEP_LABEL = '譯法 → 讀出目標詞';
+  var YIFA_RECORD_INSTRUCTION = '錄低呢個字嘅日文';
+  var YIFA_PEEK_MARK = '！';
+
   /** Friendly 題型 names. Unknown keys fall back to the objective key itself. */
   var OBJECTIVE_LABELS = {
     example_sentences_listening: '例句聆聽',
@@ -49,7 +53,7 @@
     handwriting_shadowing: '手寫跟讀',
     form_familiarity: '詞形熟悉',
     pronunciation_contrast: '讀音對比',
-    yifa_to_spoken_target: '譯法 → 讀出目標詞',
+    yifa_to_spoken_target: YIFA_STEP_LABEL,
     youglish_listen: 'YouGlish 聆聽',
   };
 
@@ -1512,9 +1516,10 @@
   }
 
   /**
-   * Q34 recorder. Same MediaRecorder start/stop as shadowing. After stop:
-   * download the take, then finish. No replay, no official audio, no Name,
-   * no score, no self-check.
+   * Q34 recorder. Idle shows one 「開始錄音」 button. While recording, that
+   * button is replaced by a red spinner on the left and 「停止錄音」 beside
+   * it. After stop: download the take, then finish. No replay, no official
+   * audio, no Name, no score, no self-check.
    */
   function mountYifaDownloadRecorder(parent, spec) {
     spec = spec || {};
@@ -1523,9 +1528,29 @@
     var stream = null;
     var disposed = false;
     var finished = false;
-    var btn = el('button', 'btn btn-primary yifa-record', '開始錄音');
-    btn.type = 'button';
+    var box = el('div', 'yifa-recorder');
+    var startBtn = el('button', 'btn btn-primary yifa-record yifa-record-start', '開始錄音');
+    startBtn.type = 'button';
+    var recordingRow = el('div', 'yifa-recording');
+    recordingRow.hidden = true;
+    var spin = el('span', 'yifa-recording-spin');
+    spin.setAttribute('role', 'img');
+    spin.setAttribute('aria-label', '錄音中');
+    var stopBtn = el('button', 'btn btn-primary yifa-record yifa-record-stop', '停止錄音');
+    stopBtn.type = 'button';
+    recordingRow.appendChild(spin);
+    recordingRow.appendChild(stopBtn);
     var status = null;
+
+    function showIdle() {
+      startBtn.hidden = false;
+      recordingRow.hidden = true;
+    }
+
+    function showRecording() {
+      startBtn.hidden = true;
+      recordingRow.hidden = false;
+    }
 
     function stopTracks() {
       if (!stream) return;
@@ -1536,10 +1561,10 @@
     }
 
     function unsupported(msg) {
-      btn.textContent = '開始錄音';
+      showIdle();
       if (!status) {
         status = el('p', 'record-status', msg);
-        parent.appendChild(status);
+        box.appendChild(status);
       } else {
         status.textContent = msg;
       }
@@ -1564,12 +1589,8 @@
       if (typeof spec.onRecorded === 'function') spec.onRecorded();
     }
 
-    btn.addEventListener('click', function () {
+    startBtn.addEventListener('click', function () {
       if (disposed || finished) return;
-      if (rec && rec.state === 'recording') {
-        try { rec.stop(); } catch (e1) { unsupported('停唔到錄音。'); }
-        return;
-      }
       var devices = navigator.mediaDevices;
       if (!devices || typeof devices.getUserMedia !== 'function' || typeof MediaRecorder === 'undefined') {
         unsupported('呢個瀏覽器未支援錄音。');
@@ -1592,13 +1613,22 @@
           finishTake(mimeType);
         };
         rec.start();
-        btn.textContent = '停止錄音';
+        showRecording();
       }, function () {
         if (!disposed && !finished) unsupported('未開到咪。');
       });
     });
 
-    parent.appendChild(btn);
+    stopBtn.addEventListener('click', function () {
+      if (disposed || finished) return;
+      if (rec && rec.state === 'recording') {
+        try { rec.stop(); } catch (e1) { unsupported('停唔到錄音。'); }
+      }
+    });
+
+    box.appendChild(startBtn);
+    box.appendChild(recordingRow);
+    parent.appendChild(box);
 
     return function dispose() {
       disposed = true;
@@ -2461,8 +2491,10 @@
     root.appendChild(reportNode);
 
     function setStatus() {
+      var objectiveText = quiz.objective || '';
+      if (quiz.objective === 'yifa_to_spoken_target') objectiveText = YIFA_STEP_LABEL;
       status.textContent =
-        (quiz.objective || '') +
+        objectiveText +
         (quiz.level != null ? ' · Level ' + quiz.level : '') +
         ' · 步驟 ' +
         (idx + 1) +
@@ -4031,13 +4063,41 @@
       }
 
       if (type === 'yifa_prompt_and_record') {
-        // One drawn short name. No instruction, no audio, no Name, no gloss.
+        // The big prompt is the drawn short name only. The instruction and
+        // the exclamation peek sit under it. Name stays empty until the
+        // peek is opened, and closing it clears the writing again.
         var yifaPrompt = slide.prompt != null ? String(slide.prompt) : '';
         body.appendChild(el('p', 'prompt yifa-prompt', yifaPrompt));
         var yifaChunk = quiz.chunk && typeof quiz.chunk === 'object' ? quiz.chunk : {};
+        var yifaName = yifaChunk.name || yifaChunk.text || '';
+        var instructionRow = el('div', 'yifa-instruction-row');
+        instructionRow.appendChild(el('p', 'yifa-instruction', YIFA_RECORD_INSTRUCTION));
+        var peekBtn = el('button', 'yifa-name-peek', YIFA_PEEK_MARK);
+        peekBtn.type = 'button';
+        peekBtn.setAttribute('aria-label', '顯示日文寫法');
+        peekBtn.setAttribute('aria-expanded', 'false');
+        var reveal = el('p', 'yifa-name-reveal');
+        reveal.hidden = true;
+        peekBtn.addEventListener('click', function () {
+          var open = peekBtn.getAttribute('aria-expanded') === 'true';
+          if (open) {
+            reveal.textContent = '';
+            reveal.hidden = true;
+            peekBtn.setAttribute('aria-expanded', 'false');
+            peekBtn.setAttribute('aria-label', '顯示日文寫法');
+            return;
+          }
+          reveal.textContent = yifaName;
+          reveal.hidden = false;
+          peekBtn.setAttribute('aria-expanded', 'true');
+          peekBtn.setAttribute('aria-label', '收起日文寫法');
+        });
+        instructionRow.appendChild(peekBtn);
+        body.appendChild(instructionRow);
+        body.appendChild(reveal);
         disposeRecorder = mountYifaDownloadRecorder(body, {
           qNumber: quiz.q_number || 'Q34',
-          chunkName: yifaChunk.name || yifaChunk.text || '',
+          chunkName: yifaName,
           shortName: yifaPrompt,
           onRecorded: function () {
             releaseRecorder();
@@ -4094,6 +4154,9 @@
     drawYifaShortName: drawYifaShortName,
     yifaToSpokenSlides: yifaToSpokenSlides,
     yifaRecordingFilename: yifaRecordingFilename,
+    YIFA_STEP_LABEL: YIFA_STEP_LABEL,
+    YIFA_RECORD_INSTRUCTION: YIFA_RECORD_INSTRUCTION,
+    YIFA_PEEK_MARK: YIFA_PEEK_MARK,
     formatHktStamp: formatHktStamp,
     recordingExtension: recordingExtension,
     contrastSentencesDiffer: contrastSentencesDiffer,

@@ -15,29 +15,40 @@ const QuizRunner = require(path.join(root, 'js/quiz-runner.js'));
 const Schedule = require(path.join(root, 'js/schedule.js'));
 
 const failed = [];
-const pending = [];
+const queue = [];
 
 function test(name, fn) {
-  let result;
-  try {
-    result = fn();
-  } catch (err) {
-    failed.push(name);
-    console.error('FAIL ' + name);
-    console.error(err && err.stack ? err.stack : err);
-    return;
-  }
-  if (result && typeof result.then === 'function') {
-    pending.push(result.then(function () {
-      console.log('ok  ' + name);
-    }, function (err) {
-      failed.push(name);
-      console.error('FAIL ' + name);
+  queue.push({ name: name, fn: fn });
+}
+
+function runQueue() {
+  function next() {
+    if (!queue.length) return Promise.resolve();
+    const item = queue.shift();
+    let result;
+    try {
+      result = item.fn();
+    } catch (err) {
+      failed.push(item.name);
+      console.error('FAIL ' + item.name);
       console.error(err && err.stack ? err.stack : err);
-    }));
-    return;
+      return next();
+    }
+    if (result && typeof result.then === 'function') {
+      return result.then(function () {
+        console.log('ok  ' + item.name);
+        return next();
+      }, function (err) {
+        failed.push(item.name);
+        console.error('FAIL ' + item.name);
+        console.error(err && err.stack ? err.stack : err);
+        return next();
+      });
+    }
+    console.log('ok  ' + item.name);
+    return next();
   }
-  console.log('ok  ' + name);
+  return next();
 }
 
 function read(rel) {
@@ -168,6 +179,66 @@ function click(node) {
   node.click();
 }
 
+function byClass(rootNode, className) {
+  return find(rootNode, function (node) {
+    return node.className === className;
+  });
+}
+
+function hasClass(node, className) {
+  return !!node && String(node.className || '').split(/\s+/).indexOf(className) !== -1;
+}
+
+function yifaUi(rootNode) {
+  return {
+    prompt: find(rootNode, function (node) { return hasClass(node, 'yifa-prompt'); }),
+    row: byClass(rootNode, 'yifa-instruction-row'),
+    instruction: byClass(rootNode, 'yifa-instruction'),
+    peek: find(rootNode, function (node) { return hasClass(node, 'yifa-name-peek'); }),
+    reveal: byClass(rootNode, 'yifa-name-reveal'),
+    start: find(rootNode, function (node) { return hasClass(node, 'yifa-record-start'); }),
+    stop: find(rootNode, function (node) { return hasClass(node, 'yifa-record-stop'); }),
+    spin: find(rootNode, function (node) { return hasClass(node, 'yifa-recording-spin'); }),
+    recording: byClass(rootNode, 'yifa-recording'),
+    step: byClass(rootNode, 'quiz-status'),
+  };
+}
+
+function assertIdleRecorder(ui) {
+  assert.ok(ui.start);
+  assert.strictEqual(ui.start.hidden, false);
+  assert.strictEqual(ui.start.textContent, '開始錄音');
+  assert.strictEqual(ui.recording.hidden, true);
+  assert.strictEqual(ui.stop.textContent, '停止錄音');
+  assert.strictEqual(ui.recording.children[0], ui.spin);
+  assert.strictEqual(ui.recording.children[1], ui.stop);
+  assert.strictEqual(ui.spin.tagName, 'SPAN');
+  assert.notStrictEqual(ui.spin.tagName, 'BUTTON');
+}
+
+function assertRecordingControls(ui) {
+  assert.strictEqual(ui.start.hidden, true);
+  assert.strictEqual(ui.recording.hidden, false);
+  assert.strictEqual(ui.stop.hidden, false);
+  assert.strictEqual(ui.stop.textContent, '停止錄音');
+  assert.strictEqual(ui.recording.children[0], ui.spin);
+  assert.strictEqual(ui.recording.children[1], ui.stop);
+}
+
+function assertPeekClosed(rootNode, ui) {
+  assert.strictEqual(ui.reveal.hidden, true);
+  assert.strictEqual(ui.reveal.textContent, '');
+  assert.strictEqual(ui.peek.getAttribute('aria-expanded'), 'false');
+  assert.ok(visibleText(rootNode).indexOf(NAME) === -1, visibleText(rootNode));
+  assert.ok(ui.peek.textContent.indexOf(NAME) === -1);
+  assert.ok(JSON.stringify(ui.peek.attributes).indexOf(NAME) === -1);
+}
+
+function assertNoAudio(rootNode) {
+  assert.ok(!find(rootNode, function (node) { return node.tagName === 'AUDIO'; }));
+  assert.ok(!find(document.body, function (node) { return node.tagName === 'AUDIO'; }));
+}
+
 function flush() {
   return new Promise(function (resolve) { setImmediate(resolve); });
 }
@@ -239,6 +310,15 @@ test('the shipped Q34 quiz keeps the confirmed sense pool and stays off Q15', fu
   assert.strictEqual(quiz.confirmed_senses[0].sense_id, 'S1');
   assert.deepStrictEqual(quiz.confirmed_senses[0].yifa_short_name_pool, POOL);
   assert.strictEqual(quiz.runtime_rules.prompt_shows, 'drawn_yifa_short_name_only');
+  assert.strictEqual(quiz.runtime_rules.instruction, '錄低呢個字嘅日文');
+  assert.strictEqual(quiz.runtime_rules.name_peek, 'exclamation_circle_toggles_chunk_name_only');
+  assert.ok(quiz.runtime_rules.do_not_show_on_prompt.indexOf('name') !== -1);
+  assert.ok(quiz.runtime_rules.do_not_show_on_prompt.indexOf('instruction_sentence') === -1);
+  assert.strictEqual(QuizRunner.YIFA_RECORD_INSTRUCTION, '錄低呢個字嘅日文');
+  assert.strictEqual(QuizRunner.YIFA_RECORD_INSTRUCTION, quiz.runtime_rules.instruction);
+  assert.strictEqual(QuizRunner.YIFA_STEP_LABEL, HEADING);
+  assert.strictEqual(QuizRunner.YIFA_PEEK_MARK, '！');
+  assert.notStrictEqual(QuizRunner.YIFA_PEEK_MARK, 'i');
   assert.strictEqual(quiz.runtime_rules.independent_of_q15, true);
   assert.strictEqual(quiz.runtime_rules.autoplay, false);
   assert.strictEqual(quiz.runtime_rules.play_audio_on_prompt, false);
@@ -656,17 +736,22 @@ test('a browser without a recorder stays on the short name and does not pass', f
   Math.random = function () { return 0.5; };
   try {
     QuizRunner.run(quiz, rootNode, { onPass: function () { passed += 1; } });
-    const prompt = find(rootNode, function (node) { return node.className.indexOf('yifa-prompt') !== -1; });
-    assert.strictEqual(prompt.textContent, '極其');
-    click(find(rootNode, function (node) { return node.textContent === '開始錄音'; }));
+    const ui = yifaUi(rootNode);
+    assert.strictEqual(ui.prompt.textContent, '極其');
+    assert.strictEqual(ui.step.textContent, HEADING + ' · Level 1 · 步驟 1/1');
+    assert.ok(ui.step.textContent.indexOf('yifa_to_spoken_target') === -1);
+    assertIdleRecorder(ui);
+    click(ui.start);
     assert.strictEqual(passed, 0);
     const status = find(rootNode, function (node) { return node.className === 'record-status'; });
     assert.strictEqual(status.textContent, '呢個瀏覽器未支援錄音。');
+    assertIdleRecorder(ui);
+    assertPeekClosed(rootNode, ui);
     const page = visibleText(rootNode);
     assert.ok(page.indexOf(NAME) === -1, page);
     assert.ok(page.indexOf(SENTENCE) === -1, page);
     assert.ok(page.indexOf('好') === -1, page);
-    assert.ok(!find(rootNode, function (node) { return node.tagName === 'AUDIO'; }));
+    assertNoAudio(rootNode);
   } finally {
     Math.random = prevRandom;
   }
@@ -723,13 +808,26 @@ test('the page shows only the drawn short name, then downloads without revealing
     assert.ok(report.indexOf(NAME) === -1, report);
     assert.ok(report.indexOf(SENTENCE) === -1, report);
     assert.ok(report.indexOf('好') === -1, report);
-    const prompt = find(rootNode, function (node) { return node.className.indexOf('yifa-prompt') !== -1; });
-    assert.ok(prompt);
-    assert.strictEqual(prompt.textContent, '極之');
+    const ui = yifaUi(rootNode);
+    assert.ok(ui.prompt);
+    assert.strictEqual(ui.prompt.textContent, '極之');
+    assert.strictEqual(ui.step.textContent, HEADING + ' · Level 1 · 步驟 1/1');
+    assert.ok(ui.step.textContent.indexOf('yifa_to_spoken_target') === -1, ui.step.textContent);
+    assert.ok(ui.step.textContent.indexOf('譬法') === -1, ui.step.textContent);
+    assert.strictEqual(ui.instruction.textContent, '錄低呢個字嘅日文');
+    assert.strictEqual(ui.instruction.parentNode, ui.row);
+    assert.strictEqual(ui.peek.parentNode, ui.row);
+    assert.notStrictEqual(ui.peek.parentNode, ui.prompt);
+    assert.ok(!find(ui.prompt, function (node) { return hasClass(node, 'yifa-name-peek'); }));
+    assert.strictEqual(ui.row.children[0], ui.instruction);
+    assert.strictEqual(ui.row.children[1], ui.peek);
+    assert.strictEqual(ui.peek.textContent, '！');
+    assertPeekClosed(rootNode, ui);
+    assertIdleRecorder(ui);
     assert.ok(!find(rootNode, function (node) { return node.className === 'instruction'; }));
     assert.ok(!find(rootNode, function (node) { return node.className.indexOf('gloss') !== -1; }));
     assert.ok(!find(rootNode, function (node) { return node.className === 'self-check'; }));
-    assert.ok(!find(rootNode, function (node) { return node.tagName === 'AUDIO'; }));
+    assertNoAudio(rootNode);
     assert.ok(!find(rootNode, function (node) { return node.textContent === '完成跟讀'; }));
     assert.ok(!find(rootNode, function (node) { return node.textContent === '正確！'; }));
     let page = visibleText(rootNode);
@@ -738,14 +836,18 @@ test('the page shows only the drawn short name, then downloads without revealing
     assert.ok(page.indexOf('好') === -1, page);
     assert.ok(page.indexOf('程度極高') === -1, page);
     assert.ok(page.indexOf('極之') !== -1);
+    assert.ok(page.indexOf('錄低呢個字嘅日文') !== -1);
+    assert.ok(page.indexOf('譬法') === -1, page);
     assert.strictEqual(passed, 0);
     assert.strictEqual(downloads.length, 0);
-    click(find(rootNode, function (node) { return node.textContent === '開始錄音'; }));
+    click(ui.start);
     await flush();
     assert.strictEqual(passed, 0);
-    assert.ok(!find(rootNode, function (node) { return node.tagName === 'AUDIO'; }));
-    assert.ok(page.indexOf(NAME) === -1);
-    click(find(rootNode, function (node) { return node.textContent === '停止錄音'; }));
+    assertRecordingControls(ui);
+    assert.strictEqual(ui.step.textContent, HEADING + ' · Level 1 · 步驟 1/1');
+    assertNoAudio(rootNode);
+    assertPeekClosed(rootNode, ui);
+    click(ui.stop);
     assert.strictEqual(passed, 1);
     assert.strictEqual(downloads.length, 1);
     assert.ok(/^Q34_極く_極之_\d{8}-\d{6}_HKT\.webm$/.test(downloads[0]), downloads[0]);
@@ -754,8 +856,7 @@ test('the page shows only the drawn short name, then downloads without revealing
     assert.ok(page.indexOf(NAME) === -1, page);
     assert.ok(page.indexOf(downloads[0]) === -1, page);
     assert.ok(page.indexOf('正確') === -1, page);
-    assert.ok(!find(rootNode, function (node) { return node.tagName === 'AUDIO'; }));
-    assert.ok(!find(document.body, function (node) { return node.tagName === 'AUDIO'; }));
+    assertNoAudio(rootNode);
     const feedback = find(rootNode, function (node) {
       return node.className && node.className.indexOf('quiz-feedback') !== -1;
     });
@@ -763,6 +864,167 @@ test('the page shows only the drawn short name, then downloads without revealing
   } finally {
     Math.random = prevRandom;
   }
+});
+
+test('the exclamation circle reveals only the chunk Name, and stopping does not show it', async function () {
+  installDom();
+  installRecorder();
+  let audioBuilds = 0;
+  const origCreate = document.createElement;
+  document.createElement = function (tag) {
+    if (String(tag).toLowerCase() === 'audio') audioBuilds += 1;
+    return origCreate(tag);
+  };
+  let mediaCalls = 0;
+  const origGet = global.navigator.mediaDevices.getUserMedia;
+  global.navigator.mediaDevices.getUserMedia = function () {
+    mediaCalls += 1;
+    return origGet();
+  };
+  const downloads = [];
+  const origAppend = document.body.appendChild;
+  document.body.appendChild = function (child) {
+    if (child && child.download) downloads.push(child.download);
+    return origAppend.call(this, child);
+  };
+  const quiz = loadQuiz();
+  const rootNode = document.createElement('div');
+  let passed = 0;
+  const prevRandom = Math.random;
+  Math.random = function () { return 0.99; };
+  try {
+    QuizRunner.run(quiz, rootNode, { onPass: function () { passed += 1; } });
+    const ui = yifaUi(rootNode);
+    const body = byClass(rootNode, 'quiz-body');
+    assert.deepStrictEqual(body.children.slice(0, 3).map(function (node) {
+      return node.className;
+    }), [
+      'prompt yifa-prompt',
+      'yifa-instruction-row',
+      'yifa-name-reveal',
+    ]);
+    assert.strictEqual(ui.prompt.textContent, '非常');
+    assert.strictEqual(ui.instruction.textContent, QuizRunner.YIFA_RECORD_INSTRUCTION);
+    assert.notStrictEqual(ui.reveal.parentNode, ui.row);
+    assert.notStrictEqual(ui.reveal.parentNode, ui.prompt);
+    assertPeekClosed(rootNode, ui);
+    assert.strictEqual(ui.peek.disabled, false);
+    assert.strictEqual(ui.peek.hidden, false);
+    click(ui.peek);
+    assert.strictEqual(passed, 0);
+    assert.strictEqual(mediaCalls, 0);
+    assert.strictEqual(audioBuilds, 0);
+    assert.strictEqual(downloads.length, 0);
+    assert.strictEqual(ui.reveal.hidden, false);
+    assert.strictEqual(ui.reveal.textContent, NAME);
+    assert.strictEqual(ui.reveal.children.length, 0);
+    assert.strictEqual(ui.peek.getAttribute('aria-expanded'), 'true');
+    assert.strictEqual(ui.peek.textContent, '！');
+    assert.ok(ui.peek.textContent.indexOf('i') === -1);
+    assert.ok(ui.peek.textContent.indexOf(NAME) === -1);
+    assertIdleRecorder(ui);
+    assertNoAudio(rootNode);
+    const openPage = visibleText(rootNode);
+    assert.ok(openPage.indexOf(NAME) !== -1);
+    assert.ok(openPage.indexOf(SENTENCE) === -1, openPage);
+    assert.ok(openPage.indexOf('程度極高') === -1, openPage);
+    click(ui.peek);
+    assertPeekClosed(rootNode, ui);
+    click(ui.start);
+    await flush();
+    assert.strictEqual(mediaCalls, 1);
+    assertRecordingControls(ui);
+    assert.strictEqual(ui.peek.hidden, false);
+    assert.strictEqual(ui.peek.disabled, false);
+    assertPeekClosed(rootNode, ui);
+    click(ui.peek);
+    assert.strictEqual(mediaCalls, 1);
+    assert.strictEqual(audioBuilds, 0);
+    assert.strictEqual(ui.reveal.textContent, NAME);
+    assert.strictEqual(passed, 0);
+    click(ui.peek);
+    assertPeekClosed(rootNode, ui);
+    click(ui.stop);
+    assert.strictEqual(passed, 1);
+    assert.strictEqual(downloads.length, 1);
+    assert.ok(/^Q34_極く_非常_\d{8}-\d{6}_HKT\.webm$/.test(downloads[0]), downloads[0]);
+    assertPeekClosed(rootNode, ui);
+    assert.strictEqual(audioBuilds, 0);
+    assertNoAudio(rootNode);
+    assert.strictEqual(ui.step.textContent, HEADING + ' · Level 1 · 步驟 1/1');
+    assert.ok(ui.step.textContent.indexOf('yifa_to_spoken_target') === -1);
+  } finally {
+    Math.random = prevRandom;
+  }
+});
+
+test('a denied microphone keeps 開始錄音 and shows 未開到咪。', async function () {
+  installDom();
+  installRecorder();
+  global.navigator.mediaDevices.getUserMedia = function () {
+    return Promise.reject(new Error('denied'));
+  };
+  const quiz = loadQuiz();
+  const rootNode = document.createElement('div');
+  let passed = 0;
+  const prevRandom = Math.random;
+  Math.random = function () { return 0.25; };
+  try {
+    QuizRunner.run(quiz, rootNode, { onPass: function () { passed += 1; } });
+    const ui = yifaUi(rootNode);
+    assert.strictEqual(ui.prompt.textContent, '極');
+    assert.strictEqual(ui.instruction.textContent, '錄低呢個字嘅日文');
+    click(ui.start);
+    await flush();
+    assert.strictEqual(passed, 0);
+    const status = find(rootNode, function (node) { return node.className === 'record-status'; });
+    assert.strictEqual(status.textContent, '未開到咪。');
+    assertIdleRecorder(ui);
+    assertPeekClosed(rootNode, ui);
+    assert.strictEqual(ui.peek.hidden, false);
+    assertNoAudio(rootNode);
+  } finally {
+    Math.random = prevRandom;
+  }
+});
+
+test('other quizzes still show the English objective id on the step line', function () {
+  installDom();
+  const rootNode = document.createElement('div');
+  QuizRunner.run({
+    objective: 'story_select_image',
+    level: 1,
+    quiz_id: 'step-line-guard',
+    slides: [{ type: 'prompt', text: '圖' }],
+  }, rootNode, { onPass: function () {} });
+  const step = byClass(rootNode, 'quiz-status');
+  assert.strictEqual(step.textContent, 'story_select_image · Level 1 · 步驟 1/1');
+  assert.ok(!byClass(rootNode, 'yifa-instruction'));
+  assert.ok(!find(rootNode, function (node) { return hasClass(node, 'yifa-name-peek'); }));
+});
+
+test('the peek is a circle, the recording mark spins red, and cache params changed', function () {
+  const css = read('css/app.css');
+  assert.ok(/\.yifa-name-peek\s*\{[^}]*border-radius:\s*50%/.test(css), 'peek is circular');
+  assert.ok(/\.yifa-recording-spin\s*\{[^}]*border-top-color:\s*#f07178/.test(css), 'spinner is red');
+  assert.ok(/animation:\s*yifa-recording-spin/.test(css));
+  assert.ok(/@keyframes yifa-recording-spin\s*\{[^}]*rotate\(360deg\)/.test(css));
+  assert.ok(css.indexOf('yifa-instruction-row') !== -1);
+  const groupHtml = read('group.html');
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261207q34peek') !== -1);
+  assert.ok(groupHtml.indexOf('css/app.css?v=20261207q34peek') !== -1);
+  assert.ok(read('index.html').indexOf('css/app.css?v=20261207q34peek') !== -1);
+  assert.ok(read('stats.html').indexOf('css/app.css?v=20261207q34peek') !== -1);
+  assert.ok(read('js/quiz-runner.js').indexOf('譬法') === -1);
+  assert.ok(read('js/group.js').indexOf('譬法') === -1);
+  assert.ok(read('js/group.js').indexOf(HEADING) !== -1);
+  assert.ok(read('data/manifest.json').indexOf('handwriting-roji-') === -1);
+  assert.ok(read('data/manifest.json').indexOf('form-familiarity-') === -1);
+  const manifest = JSON.parse(read('data/manifest.json'));
+  assert.ok(manifest.quizzes.some(function (meta) {
+    return meta.quiz_id === 'yifa-to-spoken-target-goku-v1';
+  }));
+  assert.strictEqual(manifest.quizzes.length, 5);
 });
 
 function finish() {
@@ -773,11 +1035,7 @@ function finish() {
   console.log('all yifa-to-spoken-target tests passed');
 }
 
-Promise.resolve().then(function wait() {
-  if (!pending.length) return finish();
-  const batch = pending.splice(0, pending.length);
-  return Promise.all(batch).then(wait);
-}).catch(function (err) {
+runQueue().then(finish, function (err) {
   console.error(err && err.stack ? err.stack : err);
   process.exit(1);
 });
