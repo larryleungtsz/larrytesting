@@ -1,7 +1,9 @@
 /**
  * Q33 pronunciation_contrast on the test site.
- * Two registered quizzes: pronunciation-contrast-goku-v1 for 極く,
- * and pronunciation-contrast-semai-v1 for 狭い.
+ * Four registered quizzes: pronunciation-contrast-goku-v1 for 極く,
+ * pronunciation-contrast-semai-v1 for 狭い,
+ * pronunciation-contrast-rojino-v1 for 路地の,
+ * and pronunciation-contrast-okuni-v1 for 奥に.
  * Q31 and Q32 stay out of the manifest.
  *   node test/pronunciation-contrast.test.js
  */
@@ -345,7 +347,7 @@ test('the shipped quiz keeps the commit-pin audio and the two fixed classificati
   assert.ok(runner.indexOf("showFail(slide.fail_message || CONTRAST_FAIL_MESSAGE)") !== -1);
   assert.ok(runner.indexOf('握') === -1);
   assert.ok(runner.indexOf('撿') === -1);
-  assert.strictEqual(manifest.quizzes.length, 2);
+  assert.strictEqual(manifest.quizzes.length, 4);
   assert.strictEqual(manifest.quizzes[0].quiz_id, quiz.quiz_id);
   assert.strictEqual(manifest.quizzes[0].objective, 'pronunciation_contrast');
   assert.strictEqual(manifest.quizzes[0].chunk_id, 1);
@@ -355,6 +357,16 @@ test('the shipped quiz keeps the commit-pin audio and the two fixed classificati
   assert.strictEqual(manifest.quizzes[1].kind, 'chunk');
   assert.strictEqual(manifest.quizzes[1].chunk_id, 2);
   assert.strictEqual(manifest.quizzes[1].file, 'data/quizzes/pronunciation-contrast-semai-v1.json');
+  assert.strictEqual(manifest.quizzes[2].quiz_id, 'pronunciation-contrast-rojino-v1');
+  assert.strictEqual(manifest.quizzes[2].objective, 'pronunciation_contrast');
+  assert.strictEqual(manifest.quizzes[2].kind, 'chunk');
+  assert.strictEqual(manifest.quizzes[2].chunk_id, 3);
+  assert.strictEqual(manifest.quizzes[2].file, 'data/quizzes/pronunciation-contrast-rojino-v1.json');
+  assert.strictEqual(manifest.quizzes[3].quiz_id, 'pronunciation-contrast-okuni-v1');
+  assert.strictEqual(manifest.quizzes[3].objective, 'pronunciation_contrast');
+  assert.strictEqual(manifest.quizzes[3].kind, 'chunk');
+  assert.strictEqual(manifest.quizzes[3].chunk_id, 4);
+  assert.strictEqual(manifest.quizzes[3].file, 'data/quizzes/pronunciation-contrast-okuni-v1.json');
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.objective === 'handwriting_shadowing' || meta.objective === 'form_familiarity';
   }));
@@ -782,7 +794,7 @@ test('狭い is the second registered Q33 and matches the reviewed ship audio', 
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 2);
+  assert.strictEqual(manifest.quizzes.length, 4);
   assert.strictEqual(manifest.quizzes[0].quiz_id, 'pronunciation-contrast-goku-v1');
   assert.strictEqual(manifest.quizzes[0].chunk_id, 1);
   assert.strictEqual(manifest.quizzes[1].quiz_id, 'pronunciation-contrast-semai-v1');
@@ -1002,6 +1014,677 @@ test('狭い one classification slide fails with 分類不對 and succeeds with 
     queued.shift().fn();
     assert.strictEqual(passed, 1);
     assert.strictEqual(feedbackText(root), SEMAI_SUCCESS);
+  } finally {
+    global.setTimeout = prevTimeout;
+    Math.random = prevRandom;
+  }
+});
+
+const ROJI_CLIPS = [
+  {
+    type: "3拍",
+    clip_id: "U9Nzc1NY22A-510-rojino",
+    file: "U9Nzc1NY22A-510-rojino.wav",
+    sha256: "706a795894aecab928c36fb329e2318836b92f3028658ea7f490e7d64bf14ea0",
+    youtube_video_id: "U9Nzc1NY22A",
+    sentence_name: "路地のルールを決めるだとか",
+    passage_palace_url: "https://app.notion.com/p/42e3b2a7295681528b9dcfaa73973859",
+  },
+  {
+    type: "3拍",
+    clip_id: "evJ8kH2dMD0-134-rojino",
+    file: "evJ8kH2dMD0-134-rojino.wav",
+    sha256: "1217e630f55a2865a5872f55b2b53e6310eb85531a99ae024d00e240d579ddf8",
+    youtube_video_id: "evJ8kH2dMD0",
+    sentence_name: "周辺をおしゃれな路地の中にぽつんとそびえ立っているっていう感じです",
+    passage_palace_url: "https://app.notion.com/p/42e3b2a7295681aa9445d3436fa4231b",
+  },
+  {
+    type: "3拍",
+    clip_id: "CGglRaUYaDM-111-rojino",
+    file: "CGglRaUYaDM-111-rojino.wav",
+    sha256: "47f2d41d47c1dadad714ff13023e3c62173c27bd529fa5f4268ac4a10949b864",
+    youtube_video_id: "CGglRaUYaDM",
+    sentence_name: "この色合いとかねこの路地の細い路地の",
+    passage_palace_url: "https://app.notion.com/p/42e3b2a729568190a1fbe56aa04aedb7",
+  },
+  {
+    type: "3拍",
+    clip_id: "x-BLDIGEhU4-248-rojino",
+    file: "x-BLDIGEhU4-248-rojino.wav",
+    sha256: "ba2c92e7a3b9858337d07d826afdab0b0b24221e2fcec42e0fadb09ac12279d2",
+    youtube_video_id: "x-BLDIGEhU4",
+    sentence_name: "こういう狭い路地の角に人が隠れていて、不意に襲われる",
+    passage_palace_url: "https://app.notion.com/p/42e3b2a7295681bbb95bf8a2316ac1a2",
+  },
+  {
+    type: "じ壓縮",
+    clip_id: "6bmFqqN0zEc-9-rojino",
+    file: "6bmFqqN0zEc-9-rojino.wav",
+    sha256: "801e7ebb43733a3a066d13fdf9b1d83467ca717eb05e244205346d2dc527276d",
+    youtube_video_id: "6bmFqqN0zEc",
+    sentence_name: "伊勢はね　こういう路地のことを世古っていうんさな",
+    passage_palace_url: "https://app.notion.com/p/42e3b2a729568154b1d8e48ef562c0e6",
+  },
+  {
+    type: "じ壓縮",
+    clip_id: "NqKWVLMhW18-1-rojino",
+    file: "NqKWVLMhW18-1-rojino.wav",
+    sha256: "e0641dbd229c0d410257acf7ec5b5cb26185fdd1340798513a6e2a7f891ef0a8",
+    youtube_video_id: "NqKWVLMhW18",
+    sentence_name: "その店は、にぎやかな通りから一歩入った路地の中にありました。",
+    passage_palace_url: "https://app.notion.com/p/42e3b2a7295681c4918fca82887b8107",
+  },
+  {
+    type: "じ壓縮",
+    clip_id: "Rv4pJr1yFyY-273-rojino",
+    file: "Rv4pJr1yFyY-273-rojino.wav",
+    sha256: "890dff4979623e95b7e4ab6bda5be2c19fd1837f626562bc6d7264838a108bd6",
+    youtube_video_id: "Rv4pJr1yFyY",
+    sentence_name: "この路地のところ",
+    passage_palace_url: "https://app.notion.com/p/42e3b2a7295681b999c7d853ece4ae8d",
+  },
+  {
+    type: "じ壓縮",
+    clip_id: "xVSsZbF7Zws-2938-rojino",
+    file: "xVSsZbF7Zws-2938-rojino.wav",
+    sha256: "e3e9343e5ac100d7b4cbc456283e53b4191fea65db6cd6f4cbf9116fc5e6ed1b",
+    youtube_video_id: "xVSsZbF7Zws",
+    sentence_name: "そこら辺の路地の裏で寝たりとか、そういうようなことをしていたんだって。",
+    passage_palace_url: "https://app.notion.com/p/42e3b2a729568108976ee5f70aac47e6",
+  },
+  {
+    type: "の弱化",
+    clip_id: "EZZ0DoCpTQA-47-rojino",
+    file: "EZZ0DoCpTQA-47-rojino.wav",
+    sha256: "e1cde6f86534f2d4f4d1556a46b006d727c5359c20c0b4cf3a6dab904227cd1c",
+    youtube_video_id: "EZZ0DoCpTQA",
+    sentence_name: "路地のそこここで思い思いの時を過ごしている。",
+    passage_palace_url: "https://app.notion.com/p/42e3b2a729568101909dc203b9c5bab5",
+  },
+  {
+    type: "の弱化",
+    clip_id: "v1_NPB-xMOM-440-rojino",
+    file: "v1_NPB-xMOM-440-rojino.wav",
+    sha256: "bd5858c1253f89fc1d97f2c5501ed63c08d269a4c9e75d823126df25ff77c272",
+    youtube_video_id: "v1_NPB-xMOM",
+    sentence_name: "路地の方に入ってきたら",
+    passage_palace_url: "https://app.notion.com/p/42e3b2a72956818f82e1ca200f7ee684",
+  },
+];
+
+const OKUNI_CLIPS = [
+  {
+    type: "3拍",
+    clip_id: "NrBwEOmDe6I-766-okuni",
+    file: "NrBwEOmDe6I-766-okuni.wav",
+    sha256: "bd5bd044c89d3aee7b8305485c36f9220db9b25d5036119b5b4af2d014340835",
+    youtube_video_id: "NrBwEOmDe6I",
+    sentence_name: "くり抜いて奥に何を入れると思いますか",
+    passage_palace_url: "https://app.notion.com/p/42e3b2a72956819d9d69e7d1f65e1f18",
+  },
+  {
+    type: "3拍",
+    clip_id: "_Ghejp17HoY-628-okuni",
+    file: "_Ghejp17HoY-628-okuni.wav",
+    sha256: "c691d3727d521ad933950f3efca9ef81f3d00cda086343e5e4dc09c4df3afa51",
+    youtube_video_id: "_Ghejp17HoY",
+    sentence_name: "心の奥に持っています",
+    passage_palace_url: "https://app.notion.com/p/42e3b2a7295681b4b36ec29b2e06f03e",
+  },
+  {
+    type: "3拍",
+    clip_id: "K5E_5PeqtJ4-940-okuni",
+    file: "K5E_5PeqtJ4-940-okuni.wav",
+    sha256: "1c76c1356a117d1d3929a54f0f5623a7da6fe5932a2ee33f3eb272dba2d48739",
+    youtube_video_id: "K5E_5PeqtJ4",
+    sentence_name: "そして 声や言葉のもっと奥にある",
+    passage_palace_url: "https://app.notion.com/p/42e3b2a729568178bd0cc7641d14bac3",
+  },
+  {
+    type: "3拍",
+    clip_id: "7SNFV9qctDo-145-okuni",
+    file: "7SNFV9qctDo-145-okuni.wav",
+    sha256: "b6ef1a703e194cd4383b7f3b6485e4009a4a17ec913fb4bc30c32b833c321686",
+    youtube_video_id: "7SNFV9qctDo",
+    sentence_name: "奥にあるんですね！？",
+    passage_palace_url: "https://app.notion.com/p/42e3b2a72956810581fee4b76b38eb3e",
+  },
+  {
+    type: "壓縮",
+    clip_id: "-IhtF44fZoA-60-okuni",
+    file: "-IhtF44fZoA-60-okuni.wav",
+    sha256: "d2348cfb251e09041dfaa1a3fc7a6f07be36470972ea4b3e5d5904ddeba9a5d5",
+    youtube_video_id: "-IhtF44fZoA",
+    sentence_name: "眼球の奥にある網膜",
+    passage_palace_url: "https://app.notion.com/p/42e3b2a72956816c8908f4fc58627fbe",
+  },
+  {
+    type: "壓縮",
+    clip_id: "x4ECxR1rTsI-372-okuni",
+    file: "x4ECxR1rTsI-372-okuni.wav",
+    sha256: "8b17af06519a38869fbc73548a8aa02239010d6ac4d4088523a80574d08bf8b1",
+    youtube_video_id: "x4ECxR1rTsI",
+    sentence_name: "多分このホールの奥にいる人にも",
+    passage_palace_url: "https://app.notion.com/p/42e3b2a72956810bb44ed7603c79f2d5",
+  },
+  {
+    type: "壓縮",
+    clip_id: "KqdT9J10rg0-403-okuni",
+    file: "KqdT9J10rg0-403-okuni.wav",
+    sha256: "126ecea969f3acf32c7503dd7aca18f0d080d2ef9d6dd7c8df7446ed3af4814a",
+    youtube_video_id: "KqdT9J10rg0",
+    sentence_name: "こんな信念を みんな 心の奥に持っています",
+    passage_palace_url: "https://app.notion.com/p/42e3b2a72956813cb7b6fbb0fb7c40e2",
+  },
+  {
+    type: "壓縮",
+    clip_id: "5DvEGO04FHw-34-okuni",
+    file: "5DvEGO04FHw-34-okuni.wav",
+    sha256: "1384c79d8c4ad0607b28c1bf37bc7080f7e94121176c913208b3c53e66cd9bbc",
+    youtube_video_id: "5DvEGO04FHw",
+    sentence_name: "ゆらゆらと揺れる新緑の山々の奥に",
+    passage_palace_url: "https://app.notion.com/p/42e3b2a72956815ca5bacc24aa4f6695",
+  },
+  {
+    type: "壓縮",
+    clip_id: "8ml5RFxrRTU-448-okuni",
+    file: "8ml5RFxrRTU-448-okuni.wav",
+    sha256: "145b59821bb20602242f2ec248d0566be501e72be6586e46e0a64ea1965cc308",
+    youtube_video_id: "8ml5RFxrRTU",
+    sentence_name: "取ってから奥に刺す",
+    passage_palace_url: "https://app.notion.com/p/42e3b2a72956814ebe70c20e24110347",
+  },
+];
+const ROJI_PIN = 'e69947d3473ac1ae2fb1bf871955a54fd5e09e00';
+const ROJI_BIN_THREE = '3個音';
+const ROJI_BIN_MID = '中間較壓';
+const ROJI_BIN_FINAL = '最後較弱';
+const ROJI_TYPE_THREE = '3拍';
+const ROJI_TYPE_MID = 'じ壓縮';
+const ROJI_TYPE_FINAL = 'の弱化';
+const OKUNI_BIN_THREE = '3個音';
+const OKUNI_BIN_FEWER = '少過3個音';
+const OKUNI_TYPE_THREE = '3拍';
+const OKUNI_TYPE_COMPRESSED = '壓縮';
+
+function loadRojinoQuiz() {
+  return JSON.parse(read('data/quizzes/pronunciation-contrast-rojino-v1.json'));
+}
+
+function loadOkuniQuiz() {
+  return JSON.parse(read('data/quizzes/pronunciation-contrast-okuni-v1.json'));
+}
+
+function pinnedAudioUrl(dir, file) {
+  return 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/' + ROJI_PIN + '/audio/' + dir + '/' + file;
+}
+
+function assertContrastShipShape(quiz, raw) {
+  assert.deepStrictEqual(Object.keys(quiz), [
+    'quiz_id',
+    'objective',
+    'q_number',
+    'revision',
+    'not_written_to_chunk_quiz_objectives',
+    'level',
+    'variant',
+    'sentence',
+    'chunk',
+    'confirmed_reading_types',
+    'reading_type_pools',
+    'classification',
+  ]);
+  assert.deepStrictEqual(Object.keys(quiz.chunk), ['id', 'text', 'name', 'lexicon_url']);
+  assert.deepStrictEqual(Object.keys(quiz.classification), [
+    'submit_label',
+    'fail_message',
+    'success_message',
+    'slides',
+    'placements',
+  ]);
+  quiz.classification.slides.forEach(function (slide) {
+    assert.deepStrictEqual(Object.keys(slide), ['id', 'bins']);
+    slide.bins.forEach(function (bin) {
+      assert.deepStrictEqual(Object.keys(bin), ['id', 'label']);
+    });
+  });
+  Object.keys(quiz.reading_type_pools).forEach(function (typeName) {
+    const pool = quiz.reading_type_pools[typeName];
+    assert.deepStrictEqual(Object.keys(pool), ['reading_type', 'clips']);
+    assert.strictEqual(pool.reading_type, typeName);
+    pool.clips.forEach(function (clip) {
+      assert.deepStrictEqual(Object.keys(clip), [
+        'clip_id',
+        'passage_palace_url',
+        'sentence_name',
+        'youtube_video_id',
+        'file',
+        'sha256',
+        'url',
+      ]);
+    });
+  });
+  [
+    'draft_meta',
+    'playback',
+    'draw_rules',
+    'materials_verification',
+    'soft_go_ordinal',
+    'learner_bin_label',
+    'learner_bin_id',
+    'filename_note',
+    'success_message_note',
+    'success_message_non_last_slide',
+    'id_note',
+    'bin_order_note',
+    'shuffle_bins',
+    'reading',
+    'status',
+    'role',
+  ].forEach(function (key) {
+    assert.strictEqual(raw.indexOf('"' + key + '"'), -1, key);
+  });
+}
+
+function assertReviewedClips(quiz, specs, dir) {
+  const seen = {};
+  specs.forEach(function (expected) {
+    const clips = quiz.reading_type_pools[expected.type].clips;
+    const clip = clips.filter(function (row) { return row.file === expected.file; })[0];
+    assert.ok(clip, expected.file);
+    assert.strictEqual(clip.clip_id, expected.clip_id, expected.file);
+    assert.strictEqual(clip.sha256, expected.sha256, expected.file);
+    assert.strictEqual(clip.youtube_video_id, expected.youtube_video_id, expected.file);
+    assert.strictEqual(clip.sentence_name, expected.sentence_name, expected.file);
+    assert.strictEqual(clip.passage_palace_url, expected.passage_palace_url, expected.file);
+    assert.strictEqual(clip.url, pinnedAudioUrl(dir, expected.file), expected.file);
+    assert.ok(clip.url.indexOf('/' + ROJI_PIN + '/') !== -1, clip.url);
+    assert.ok(clip.file.indexOf(expected.youtube_video_id) === 0, expected.file);
+    seen[expected.file] = expected.type;
+  });
+  const files = [];
+  quiz.confirmed_reading_types.forEach(function (typeName) {
+    quiz.reading_type_pools[typeName].clips.forEach(function (clip) {
+      assert.strictEqual(seen[clip.file], typeName, clip.file);
+      files.push(clip.file);
+    });
+  });
+  assert.strictEqual(new Set(files).size, specs.length);
+  assert.strictEqual(files.length, specs.length);
+}
+
+test('路地の is the third registered Q33 and keeps the three-bin ship audio', function () {
+  const quiz = loadRojinoQuiz();
+  const raw = read('data/quizzes/pronunciation-contrast-rojino-v1.json');
+  const manifest = JSON.parse(read('data/manifest.json'));
+  const groups = JSON.parse(read('data/groups.json'));
+  const schedule = JSON.parse(read('data/schedule.json'));
+  assert.strictEqual(manifest.quizzes.length, 4);
+  assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
+    'pronunciation-contrast-goku-v1',
+    'pronunciation-contrast-semai-v1',
+    'pronunciation-contrast-rojino-v1',
+    'pronunciation-contrast-okuni-v1',
+  ]);
+  assert.strictEqual(manifest.quizzes[2].objective, 'pronunciation_contrast');
+  assert.strictEqual(manifest.quizzes[2].kind, 'chunk');
+  assert.strictEqual(manifest.quizzes[2].level, 1);
+  assert.strictEqual(manifest.quizzes[2].variant, 1);
+  assert.strictEqual(manifest.quizzes[2].chunk_id, 3);
+  assert.strictEqual(manifest.quizzes[2].sentence, SENTENCE);
+  assert.strictEqual(manifest.quizzes[2].file, 'data/quizzes/pronunciation-contrast-rojino-v1.json');
+  assert.ok(!manifest.quizzes.some(function (meta) {
+    return meta.objective === 'handwriting_shadowing' ||
+      meta.objective === 'form_familiarity' ||
+      String(meta.quiz_id).indexOf('handwriting-roji-') === 0 ||
+      String(meta.quiz_id).indexOf('form-familiarity-') === 0;
+  }));
+  assert.strictEqual(quiz.quiz_id, 'pronunciation-contrast-rojino-v1');
+  assert.strictEqual(quiz.objective, 'pronunciation_contrast');
+  assert.strictEqual(quiz.q_number, 'Q33');
+  assert.strictEqual(quiz.revision, 'classification-one-slide-three-bins-v1');
+  assert.strictEqual(quiz.not_written_to_chunk_quiz_objectives, true);
+  assert.strictEqual(quiz.level, 1);
+  assert.strictEqual(quiz.variant, 1);
+  assert.strictEqual(quiz.sentence, SENTENCE);
+  assert.strictEqual(quiz.chunk.id, 3);
+  assert.strictEqual(quiz.chunk.text, '路地の');
+  assert.strictEqual(quiz.chunk.name, '路地の');
+  assert.strictEqual(groups.groups[0].chunks[2].id, 3);
+  assert.strictEqual(groups.groups[0].chunks[2].text, '路地の');
+  assert.strictEqual(groups.groups[0].chunks.length, 10);
+  assert.deepStrictEqual(schedule.chunk_schedule.pronunciation_contrast, ['T01']);
+  assert.deepStrictEqual(quiz.confirmed_reading_types, [ROJI_TYPE_THREE, ROJI_TYPE_MID, ROJI_TYPE_FINAL]);
+  assert.strictEqual(quiz.classification.submit_label, '提交');
+  assert.strictEqual(quiz.classification.fail_message, '分類不對');
+  assert.strictEqual(quiz.classification.success_message, SEMAI_SUCCESS);
+  assert.deepStrictEqual(semaiSuccessCodes(quiz.classification.success_message), [0x7b54, 0x5571, 0xff01, 3]);
+  assert.strictEqual(quiz.classification.slides.length, 1);
+  assert.strictEqual(quiz.classification.slides[0].id, 'reading_contrast');
+  assert.deepStrictEqual(quiz.classification.slides[0].bins.map(function (bin) { return bin.id; }), [
+    'three_sounds',
+    'mid_compressed',
+    'final_weakened',
+  ]);
+  assert.deepStrictEqual(quiz.classification.slides[0].bins.map(function (bin) { return bin.label; }), [
+    ROJI_BIN_THREE,
+    ROJI_BIN_MID,
+    ROJI_BIN_FINAL,
+  ]);
+  assert.strictEqual(quiz.classification.placements[ROJI_TYPE_THREE].reading_contrast, 'three_sounds');
+  assert.strictEqual(quiz.classification.placements[ROJI_TYPE_MID].reading_contrast, 'mid_compressed');
+  assert.strictEqual(quiz.classification.placements[ROJI_TYPE_FINAL].reading_contrast, 'final_weakened');
+  assertContrastShipShape(quiz, raw);
+  assertReviewedClips(quiz, ROJI_CLIPS, 'youglish-rojino');
+  assert.strictEqual(quiz.reading_type_pools[ROJI_TYPE_THREE].clips.length, 4);
+  assert.strictEqual(quiz.reading_type_pools[ROJI_TYPE_MID].clips.length, 4);
+  assert.strictEqual(quiz.reading_type_pools[ROJI_TYPE_FINAL].clips.length, 2);
+  const squeezed = quiz.reading_type_pools[ROJI_TYPE_MID].clips.filter(function (clip) {
+    return clip.file === '6bmFqqN0zEc-9-rojino.wav';
+  })[0];
+  assert.strictEqual(squeezed.sentence_name.charCodeAt(4), 0x3000);
+  assert.ok(raw.indexOf('答啲') === -1);
+  assert.ok(raw.indexOf('答啵') === -1);
+  assert.ok(raw.indexOf('答嘯') === -1);
+  assert.ok(raw.indexOf('sound_count') === -1);
+});
+
+test('路地の draws one slide, three clips, and does not shuffle the three bins', function () {
+  const quiz = loadRojinoQuiz();
+  const seenOrders = {};
+  for (let n = 0; n < 40; n++) {
+    const slides = QuizRunner.pronunciationContrastSlides(quiz);
+    assert.strictEqual(slides.length, 1);
+    assert.strictEqual(slides[0].type, 'contrast_classify');
+    assert.strictEqual(slides[0].slide_id, 'reading_contrast');
+    assert.strictEqual(slides[0].shuffle_bins, false);
+    assert.deepStrictEqual(slides[0].bins.map(function (bin) { return bin.label; }), [
+      ROJI_BIN_THREE,
+      ROJI_BIN_MID,
+      ROJI_BIN_FINAL,
+    ]);
+    const playback = slides[0].clips;
+    assert.strictEqual(playback.length, 3);
+    const types = playback.map(function (row) { return row.reading_type; });
+    assert.strictEqual(new Set(types).size, 3);
+    playback.forEach(function (row, index) {
+      assert.strictEqual(row.label, '讀音' + (index + 1));
+      assert.strictEqual(row.rate, 0.25);
+      assert.strictEqual(row.replay, true);
+      assert.strictEqual(row.auto_start, false);
+      assert.strictEqual(row.show_name, false);
+      assert.strictEqual(row.audio, row.clip.url);
+      assert.ok(row.audio.indexOf('/' + ROJI_PIN + '/') !== -1);
+      if (row.reading_type === ROJI_TYPE_THREE) assert.strictEqual(row.correct_bin, 'three_sounds');
+      else if (row.reading_type === ROJI_TYPE_MID) assert.strictEqual(row.correct_bin, 'mid_compressed');
+      else assert.strictEqual(row.correct_bin, 'final_weakened');
+    });
+    assert.ok(QuizRunner.contrastSentencesDiffer(playback[0].clip, playback[1].clip));
+    assert.ok(QuizRunner.contrastSentencesDiffer(playback[0].clip, playback[2].clip));
+    assert.ok(QuizRunner.contrastSentencesDiffer(playback[1].clip, playback[2].clip));
+    seenOrders[types.join('>')] = true;
+  }
+  assert.ok(Object.keys(seenOrders).length >= 2);
+});
+
+test('路地の one classification slide fails with 分類不對 and succeeds with 答啱！', function () {
+  installDom();
+  const quiz = loadRojinoQuiz();
+  const prevTimeout = global.setTimeout;
+  const prevRandom = Math.random;
+  Math.random = function () { return 0; };
+  global.setTimeout = function (fn) { fn(); return 0; };
+  try {
+    const planned = QuizRunner.pronunciationContrastSlides(quiz);
+    assert.strictEqual(planned.length, 1);
+    assert.strictEqual(planned[0].clips.length, 3);
+    const root = document.createElement('div');
+    let passed = 0;
+    QuizRunner.run(quiz, root, { onPass: function () { passed += 1; } });
+    assert.ok(statusText(root).indexOf('1/1') !== -1, statusText(root));
+    const text = bodyText(root);
+    assert.ok(text.indexOf(ROJI_TYPE_THREE) === -1, text);
+    assert.ok(text.indexOf(ROJI_TYPE_MID) === -1, text);
+    assert.ok(text.indexOf(ROJI_TYPE_FINAL) === -1, text);
+    assert.ok(text.indexOf('路地の') === -1, text);
+    assert.deepStrictEqual(findAll(root, function (node) {
+      return node.className === 'contrast-bin-heading';
+    }).map(function (node) { return node.textContent; }), [ROJI_BIN_THREE, ROJI_BIN_MID, ROJI_BIN_FINAL]);
+    const players = audiosOf(root);
+    assert.strictEqual(players.length, 3);
+    players.forEach(function (audio) {
+      assert.strictEqual(audio.playbackRate, 0.25);
+      assert.strictEqual(audio.controls, false);
+      assert.strictEqual(audio.loop, false);
+      audio.calls = [];
+      audio.play = function () {
+        audio.calls.push('play');
+        return { catch: function () {} };
+      };
+    });
+    assert.deepStrictEqual(players.map(function (audio) { return audio.calls.length; }), [0, 0, 0]);
+    click(playButtons(root)[0]);
+    assert.deepStrictEqual(players[0].calls, ['play']);
+    assert.deepStrictEqual(players[1].calls, []);
+    assert.deepStrictEqual(players[2].calls, []);
+    click(find(root, function (node) { return node.textContent === '提交'; }));
+    assert.strictEqual(feedbackText(root), '分類不對');
+    assert.ok(feedbackText(root).indexOf('正確') === -1);
+    assert.strictEqual(passed, 0);
+    const labels = {
+      three_sounds: ROJI_BIN_THREE,
+      mid_compressed: ROJI_BIN_MID,
+      final_weakened: ROJI_BIN_FINAL,
+    };
+    const swapped = {
+      three_sounds: ROJI_BIN_MID,
+      mid_compressed: ROJI_BIN_FINAL,
+      final_weakened: ROJI_BIN_THREE,
+    };
+    planned[0].clips.forEach(function (clip) {
+      placeItem(root, clip.label, swapped[clip.correct_bin]);
+    });
+    click(find(root, function (node) { return node.textContent === '提交'; }));
+    assert.strictEqual(feedbackText(root), '分類不對');
+    assert.ok(feedbackText(root).indexOf(ROJI_BIN_MID) === -1);
+    assert.ok(statusText(root).indexOf('1/1') !== -1);
+    assert.strictEqual(passed, 0);
+    planned[0].clips.forEach(function (clip) {
+      placeItem(root, clip.label, labels[clip.correct_bin]);
+    });
+    const queued = [];
+    global.setTimeout = function (fn, ms) {
+      queued.push({ fn: fn, ms: ms });
+      return queued.length;
+    };
+    click(find(root, function (node) { return node.textContent === '提交'; }));
+    assert.strictEqual(feedbackText(root), SEMAI_SUCCESS);
+    assert.deepStrictEqual(semaiSuccessCodes(feedbackText(root)), [0x7b54, 0x5571, 0xff01, 3]);
+    assert.ok(feedbackText(root).indexOf('到下一題') === -1);
+    assert.strictEqual(feedbackText(root), QuizRunner.CONTRAST_DONE_MESSAGE);
+    assert.strictEqual(passed, 0);
+    assert.strictEqual(queued.length, 1);
+    assert.strictEqual(queued[0].ms, 400);
+    queued.shift().fn();
+    assert.strictEqual(passed, 1);
+    assert.strictEqual(feedbackText(root), SEMAI_SUCCESS);
+  } finally {
+    global.setTimeout = prevTimeout;
+    Math.random = prevRandom;
+  }
+});
+
+test('奥に is the fourth registered Q33 and keeps the leading filename characters', function () {
+  const quiz = loadOkuniQuiz();
+  const raw = read('data/quizzes/pronunciation-contrast-okuni-v1.json');
+  const manifest = JSON.parse(read('data/manifest.json'));
+  const groups = JSON.parse(read('data/groups.json'));
+  assert.strictEqual(manifest.quizzes[3].quiz_id, 'pronunciation-contrast-okuni-v1');
+  assert.strictEqual(manifest.quizzes[3].objective, 'pronunciation_contrast');
+  assert.strictEqual(manifest.quizzes[3].kind, 'chunk');
+  assert.strictEqual(manifest.quizzes[3].level, 1);
+  assert.strictEqual(manifest.quizzes[3].variant, 1);
+  assert.strictEqual(manifest.quizzes[3].chunk_id, 4);
+  assert.strictEqual(manifest.quizzes[3].sentence, SENTENCE);
+  assert.strictEqual(manifest.quizzes[3].file, 'data/quizzes/pronunciation-contrast-okuni-v1.json');
+  assert.strictEqual(quiz.quiz_id, 'pronunciation-contrast-okuni-v1');
+  assert.strictEqual(quiz.objective, 'pronunciation_contrast');
+  assert.strictEqual(quiz.q_number, 'Q33');
+  assert.strictEqual(quiz.revision, 'classification-one-slide-v1');
+  assert.strictEqual(quiz.not_written_to_chunk_quiz_objectives, true);
+  assert.strictEqual(quiz.chunk.id, 4);
+  assert.strictEqual(quiz.chunk.text, '奥に');
+  assert.strictEqual(quiz.chunk.name, '奥に');
+  assert.strictEqual(groups.groups[0].chunks[3].id, 4);
+  assert.strictEqual(groups.groups[0].chunks[3].text, '奥に');
+  assert.deepStrictEqual(quiz.confirmed_reading_types, [OKUNI_TYPE_THREE, OKUNI_TYPE_COMPRESSED]);
+  assert.strictEqual(quiz.classification.submit_label, '提交');
+  assert.strictEqual(quiz.classification.fail_message, '分類不對');
+  assert.strictEqual(quiz.classification.success_message, SEMAI_SUCCESS);
+  assert.deepStrictEqual(semaiSuccessCodes(quiz.classification.success_message), [0x7b54, 0x5571, 0xff01, 3]);
+  assert.strictEqual(quiz.classification.slides.length, 1);
+  assert.strictEqual(quiz.classification.slides[0].id, 'sound_count');
+  assert.deepStrictEqual(quiz.classification.slides[0].bins.map(function (bin) { return bin.id; }), [
+    'three_sounds',
+    'fewer_than_three_sounds',
+  ]);
+  assert.deepStrictEqual(quiz.classification.slides[0].bins.map(function (bin) { return bin.label; }), [
+    OKUNI_BIN_THREE,
+    OKUNI_BIN_FEWER,
+  ]);
+  assert.strictEqual(quiz.classification.placements[OKUNI_TYPE_THREE].sound_count, 'three_sounds');
+  assert.strictEqual(quiz.classification.placements[OKUNI_TYPE_COMPRESSED].sound_count, 'fewer_than_three_sounds');
+  assertContrastShipShape(quiz, raw);
+  assertReviewedClips(quiz, OKUNI_CLIPS, 'youglish-okuni');
+  assert.strictEqual(quiz.reading_type_pools[OKUNI_TYPE_THREE].clips.length, 4);
+  assert.strictEqual(quiz.reading_type_pools[OKUNI_TYPE_COMPRESSED].clips.length, 5);
+  const underscored = quiz.reading_type_pools[OKUNI_TYPE_THREE].clips.filter(function (clip) {
+    return clip.youtube_video_id === '_Ghejp17HoY';
+  })[0];
+  const hyphenated = quiz.reading_type_pools[OKUNI_TYPE_COMPRESSED].clips.filter(function (clip) {
+    return clip.youtube_video_id === '-IhtF44fZoA';
+  })[0];
+  assert.strictEqual(underscored.file, '_Ghejp17HoY-628-okuni.wav');
+  assert.strictEqual(underscored.clip_id, '_Ghejp17HoY-628-okuni');
+  assert.ok(underscored.url.endsWith('/_Ghejp17HoY-628-okuni.wav'), underscored.url);
+  assert.strictEqual(hyphenated.file, '-IhtF44fZoA-60-okuni.wav');
+  assert.strictEqual(hyphenated.clip_id, '-IhtF44fZoA-60-okuni');
+  assert.ok(hyphenated.url.endsWith('/-IhtF44fZoA-60-okuni.wav'), hyphenated.url);
+  assert.ok(raw.indexOf('"_Ghejp17HoY-628-okuni.wav"') !== -1);
+  assert.ok(raw.indexOf('"-IhtF44fZoA-60-okuni.wav"') !== -1);
+  assert.strictEqual(raw.indexOf('"Ghejp17HoY-628-okuni'), -1);
+  assert.strictEqual(raw.indexOf('"IhtF44fZoA-60-okuni'), -1);
+  const spaced = quiz.reading_type_pools[OKUNI_TYPE_COMPRESSED].clips.filter(function (clip) {
+    return clip.file === 'KqdT9J10rg0-403-okuni.wav';
+  })[0];
+  assert.strictEqual(spaced.sentence_name.charCodeAt(6), 0x20);
+  assert.strictEqual(spaced.sentence_name.charCodeAt(10), 0x20);
+  assert.ok(raw.indexOf('答啲') === -1);
+  assert.ok(raw.indexOf('答啵') === -1);
+  assert.ok(raw.indexOf('答嘯') === -1);
+});
+
+test('奥に draws one classification slide and can play the leading-character clips', function () {
+  const quiz = loadOkuniQuiz();
+  for (let n = 0; n < 40; n++) {
+    const slides = QuizRunner.pronunciationContrastSlides(quiz);
+    assert.strictEqual(slides.length, 1);
+    assert.strictEqual(slides[0].type, 'contrast_classify');
+    assert.strictEqual(slides[0].slide_id, 'sound_count');
+    assert.strictEqual(slides[0].shuffle_bins, false);
+    assert.deepStrictEqual(slides[0].bins.map(function (bin) { return bin.label; }), [OKUNI_BIN_THREE, OKUNI_BIN_FEWER]);
+    const playback = slides[0].clips;
+    assert.strictEqual(playback.length, 2);
+    assert.notStrictEqual(playback[0].reading_type, playback[1].reading_type);
+    assert.ok(QuizRunner.contrastSentencesDiffer(playback[0].clip, playback[1].clip));
+    assert.strictEqual(playback[0].label, '讀音1');
+    assert.strictEqual(playback[1].label, '讀音2');
+    playback.forEach(function (row) {
+      assert.strictEqual(row.rate, 0.25);
+      assert.strictEqual(row.replay, true);
+      assert.strictEqual(row.auto_start, false);
+      assert.strictEqual(row.show_name, false);
+      assert.strictEqual(row.audio, row.clip.url);
+      if (row.reading_type === OKUNI_TYPE_THREE) assert.strictEqual(row.correct_bin, 'three_sounds');
+      else assert.strictEqual(row.correct_bin, 'fewer_than_three_sounds');
+    });
+  }
+  const underscored = quiz.reading_type_pools[OKUNI_TYPE_THREE].clips.filter(function (clip) {
+    return clip.file === '_Ghejp17HoY-628-okuni.wav';
+  })[0];
+  const hyphenated = quiz.reading_type_pools[OKUNI_TYPE_COMPRESSED].clips.filter(function (clip) {
+    return clip.file === '-IhtF44fZoA-60-okuni.wav';
+  })[0];
+  const onlySpecial = {
+    objective: 'pronunciation_contrast',
+    confirmed_reading_types: [OKUNI_TYPE_THREE, OKUNI_TYPE_COMPRESSED],
+    classification: quiz.classification,
+    reading_type_pools: {
+      '3拍': { clips: [underscored] },
+      '壓縮': { clips: [hyphenated] },
+    },
+  };
+  const forced = QuizRunner.pronunciationContrastSlides(onlySpecial);
+  assert.strictEqual(forced.length, 1);
+  const forcedFiles = forced[0].clips.map(function (row) { return row.clip.file; }).sort();
+  assert.deepStrictEqual(forcedFiles, ['-IhtF44fZoA-60-okuni.wav', '_Ghejp17HoY-628-okuni.wav']);
+});
+
+test('奥に one classification slide fails with 分類不對 and succeeds with 答啱！', function () {
+  installDom();
+  const quiz = loadOkuniQuiz();
+  const prevTimeout = global.setTimeout;
+  const prevRandom = Math.random;
+  Math.random = function () { return 0; };
+  global.setTimeout = function (fn) { fn(); return 0; };
+  try {
+    const planned = QuizRunner.pronunciationContrastSlides(quiz);
+    assert.strictEqual(planned.length, 1);
+    const root = document.createElement('div');
+    let passed = 0;
+    QuizRunner.run(quiz, root, { onPass: function () { passed += 1; } });
+    assert.ok(statusText(root).indexOf('1/1') !== -1, statusText(root));
+    const text = bodyText(root);
+    assert.ok(text.indexOf('奥に') === -1, text);
+    assert.ok(text.indexOf(OKUNI_TYPE_COMPRESSED) === -1, text);
+    assert.deepStrictEqual(findAll(root, function (node) {
+      return node.className === 'contrast-bin-heading';
+    }).map(function (node) { return node.textContent; }), [OKUNI_BIN_THREE, OKUNI_BIN_FEWER]);
+    const players = audiosOf(root);
+    assert.strictEqual(players.length, 2);
+    players.forEach(function (audio) {
+      assert.strictEqual(audio.playbackRate, 0.25);
+      audio.play = function () { return { catch: function () {} }; };
+    });
+    click(find(root, function (node) { return node.textContent === '提交'; }));
+    assert.strictEqual(feedbackText(root), '分類不對');
+    assert.strictEqual(passed, 0);
+    const labels = { three_sounds: OKUNI_BIN_THREE, fewer_than_three_sounds: OKUNI_BIN_FEWER };
+    const swapped = { three_sounds: OKUNI_BIN_FEWER, fewer_than_three_sounds: OKUNI_BIN_THREE };
+    planned[0].clips.forEach(function (clip) {
+      placeItem(root, clip.label, swapped[clip.correct_bin]);
+    });
+    click(find(root, function (node) { return node.textContent === '提交'; }));
+    assert.strictEqual(feedbackText(root), '分類不對');
+    assert.ok(feedbackText(root).indexOf('正確') === -1);
+    assert.strictEqual(passed, 0);
+    planned[0].clips.forEach(function (clip) {
+      placeItem(root, clip.label, labels[clip.correct_bin]);
+    });
+    const queued = [];
+    global.setTimeout = function (fn, ms) {
+      queued.push({ fn: fn, ms: ms });
+      return queued.length;
+    };
+    click(find(root, function (node) { return node.textContent === '提交'; }));
+    assert.strictEqual(feedbackText(root), SEMAI_SUCCESS);
+    assert.deepStrictEqual(semaiSuccessCodes(feedbackText(root)), [0x7b54, 0x5571, 0xff01, 3]);
+    assert.ok(feedbackText(root).indexOf('到下一題') === -1);
+    assert.strictEqual(passed, 0);
+    assert.strictEqual(queued[0].ms, 400);
+    queued.shift().fn();
+    assert.strictEqual(passed, 1);
   } finally {
     global.setTimeout = prevTimeout;
     Math.random = prevRandom;

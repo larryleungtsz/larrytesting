@@ -1,8 +1,8 @@
 /**
  * The larrytesting copy stays off the live bank. Q31 handwriting_shadowing
  * and Q32 form_familiarity stay on disk and out of the manifest. The practice
- * queue serves two Q33 pronunciation_contrast quizzes: 極く (chunk 1)
- * and 狭い (chunk 2).
+ * queue serves four Q33 pronunciation_contrast quizzes: 極く (chunk 1),
+ * 狭い (chunk 2), 路地の (chunk 3), and 奥に (chunk 4).
  * The ten Q32 form_familiarity JSON files (form-familiarity-goku-v1 through
  * form-familiarity-miotoshiteshimau-v1) and the ten Q31 handwriting_shadowing
  * JSON files stay on disk. Neither objective is in the manifest, so a fresh
@@ -140,7 +140,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     assert.strictEqual(chunk.text, names[i]);
     assert.strictEqual(chunk.already_introduced, true);
   });
-  assert.strictEqual(manifest.quizzes.length, 2);
+  assert.strictEqual(manifest.quizzes.length, 4);
   assert.strictEqual(manifest.quizzes[0].quiz_id, 'pronunciation-contrast-goku-v1');
   assert.strictEqual(manifest.quizzes[0].objective, 'pronunciation_contrast');
   assert.strictEqual(manifest.quizzes[0].kind, 'chunk');
@@ -154,6 +154,22 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
   assert.strictEqual(manifest.quizzes[1].chunk_id, 2);
   assert.strictEqual(manifest.quizzes[1].sentence, sentence);
   assert.strictEqual(manifest.quizzes[1].file, 'data/quizzes/pronunciation-contrast-semai-v1.json');
+  assert.strictEqual(manifest.quizzes[2].quiz_id, 'pronunciation-contrast-rojino-v1');
+  assert.strictEqual(manifest.quizzes[2].objective, 'pronunciation_contrast');
+  assert.strictEqual(manifest.quizzes[2].kind, 'chunk');
+  assert.strictEqual(manifest.quizzes[2].level, 1);
+  assert.strictEqual(manifest.quizzes[2].variant, 1);
+  assert.strictEqual(manifest.quizzes[2].chunk_id, 3);
+  assert.strictEqual(manifest.quizzes[2].sentence, sentence);
+  assert.strictEqual(manifest.quizzes[2].file, 'data/quizzes/pronunciation-contrast-rojino-v1.json');
+  assert.strictEqual(manifest.quizzes[3].quiz_id, 'pronunciation-contrast-okuni-v1');
+  assert.strictEqual(manifest.quizzes[3].objective, 'pronunciation_contrast');
+  assert.strictEqual(manifest.quizzes[3].kind, 'chunk');
+  assert.strictEqual(manifest.quizzes[3].level, 1);
+  assert.strictEqual(manifest.quizzes[3].variant, 1);
+  assert.strictEqual(manifest.quizzes[3].chunk_id, 4);
+  assert.strictEqual(manifest.quizzes[3].sentence, sentence);
+  assert.strictEqual(manifest.quizzes[3].file, 'data/quizzes/pronunciation-contrast-okuni-v1.json');
   assert.strictEqual(manifest.quizzes.filter(function (q) {
     return q.objective === 'form_familiarity';
   }).length, 0);
@@ -236,6 +252,8 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
   }).concat(FORM_IDS.map(function (id) { return id + '.json'; })).concat([
     'pronunciation-contrast-goku-v1.json',
     'pronunciation-contrast-semai-v1.json',
+    'pronunciation-contrast-rojino-v1.json',
+    'pronunciation-contrast-okuni-v1.json',
   ]).sort(byName));
   assert.ok(!fs.existsSync(path.join(root, 'data/fixtures')));
   assert.ok(!fs.existsSync(path.join(root, 'data/audio')));
@@ -294,13 +312,19 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
       skipped: false,
     }).length > 0;
   });
-  assert.strictEqual(due.length, 2);
+  assert.strictEqual(due.length, 4);
   assert.strictEqual(due[0].quiz_id, 'pronunciation-contrast-goku-v1');
   assert.strictEqual(due[0].chunk_id, 1);
   assert.strictEqual(due[0].objective, 'pronunciation_contrast');
   assert.strictEqual(due[1].quiz_id, 'pronunciation-contrast-semai-v1');
   assert.strictEqual(due[1].chunk_id, 2);
   assert.strictEqual(due[1].objective, 'pronunciation_contrast');
+  assert.strictEqual(due[2].quiz_id, 'pronunciation-contrast-rojino-v1');
+  assert.strictEqual(due[2].chunk_id, 3);
+  assert.strictEqual(due[2].objective, 'pronunciation_contrast');
+  assert.strictEqual(due[3].quiz_id, 'pronunciation-contrast-okuni-v1');
+  assert.strictEqual(due[3].chunk_id, 4);
+  assert.strictEqual(due[3].objective, 'pronunciation_contrast');
   due.forEach(function (meta) {
     const quiz = JSON.parse(read(meta.file));
     assert.ok(meta.objective !== 'handwriting_shadowing', meta.quiz_id);
