@@ -442,8 +442,37 @@
   }
 
   /**
+   * Earliest planned chunk label at or before the current stage that this
+   * quiz has not completed. One label only. The current label is due only
+   * when that stage is ready. An earlier missed label is due even while the
+   * current stage is still waiting, so a quiz planned only at T01 still
+   * appears after the chunk has moved on. Passage and sentence timelines
+   * do not use this.
+   */
+  function chunkCatchUpLabel(labels, stageIndex, planned, done, state, now) {
+    let earliest = null;
+    let earliestIndex = Infinity;
+    for (let i = 0; i < planned.length; i++) {
+      const label = planned[i];
+      const idx = labels.indexOf(label);
+      if (idx < 0 || idx > stageIndex) continue;
+      if (done.has(label)) continue;
+      if (idx < earliestIndex) {
+        earliestIndex = idx;
+        earliest = label;
+      }
+    }
+    if (!earliest) return [];
+    if (earliestIndex === stageIndex && !isChunkStageReady(state, now)) return [];
+    return [earliest];
+  }
+
+  /**
    * Due stage labels for one quiz under completion-based unlock.
-   * Only the timeline's current stage can be due (once ready and not yet marked on quiz).
+   * Passage and sentence: only the timeline's current stage can be due
+   * (once ready and not yet marked on that quiz).
+   * Chunk: the current stage, plus catch-up of the earliest uncompleted
+   * planned label at or before that stage. One label, not every miss.
    * Pass admitted=false to suppress chunk dues for a chunk not yet admitted.
    * Pass underChunkGate, or underChunksLeftDense=false, to hide sentence-layer
    * dues until every Keep chunk under that sentence has left dense.
@@ -512,12 +541,8 @@
     const state = chunkState || defaultChunkState();
     const si = state.stageIndex | 0;
     if (si < 0 || si >= labels.length) return [];
-    if (!isChunkStageReady(state, now)) return [];
-    const label = labels[si];
     const planned = (schedule.chunk_schedule || {})[objective] || [];
-    if (!planned.includes(label)) return [];
-    if (done.has(label)) return [];
-    return [label];
+    return chunkCatchUpLabel(labels, si, planned, done, state, now);
   }
 
   function latestDueStage(due) {

@@ -452,6 +452,58 @@ test('same-chunk order puts Q34 before Q33 without moving other kinds, levels, o
   assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261207q34goku') !== -1);
 });
 
+test('chunk catch-up returns one earlier label and does not revive a finished Q33', function () {
+  const schedule = JSON.parse(read('data/schedule.json'));
+  const now = Date.parse('2026-12-07T12:00:00+08:00');
+  const atT1 = {
+    stageIndex: Schedule.T1_STAGE_INDEX,
+    lastCompletedAt: '2020-01-01T00:00:00.000Z',
+  };
+  const waitingAtT2 = {
+    stageIndex: Schedule.T1_STAGE_INDEX + 1,
+    lastCompletedAt: new Date(now).toISOString(),
+  };
+  const readyAtT2 = {
+    stageIndex: Schedule.T1_STAGE_INDEX + 1,
+    lastCompletedAt: '2020-01-01T00:00:00.000Z',
+  };
+  function due(objective, chunkState, completedStages, extra) {
+    return Schedule.dueStages(Object.assign({
+      objective: objective,
+      kind: 'chunk',
+      schedule: schedule,
+      chunkState: chunkState,
+      completedStages: completedStages,
+      now: now,
+      admitted: true,
+      skipped: false,
+    }, extra || {}));
+  }
+  assert.deepStrictEqual(due('yifa_to_spoken_target', { stageIndex: 0, lastCompletedAt: null }, []), ['T01']);
+  assert.deepStrictEqual(due('yifa_to_spoken_target', atT1, []), ['T01']);
+  assert.deepStrictEqual(due('yifa_to_spoken_target', readyAtT2, []), ['T01']);
+  assert.deepStrictEqual(due('yifa_to_spoken_target', atT1, ['T01']), []);
+  assert.deepStrictEqual(due('yifa_to_spoken_target', readyAtT2, ['T01']), []);
+  assert.deepStrictEqual(due('pronunciation_contrast', atT1, ['T01']), []);
+  assert.deepStrictEqual(due('pronunciation_contrast', readyAtT2, ['T01']), []);
+  assert.deepStrictEqual(due('yifa_to_spoken_target', atT1, [], { skipped: true }), []);
+  assert.deepStrictEqual(due('yifa_to_spoken_target', atT1, [], { admitted: false }), []);
+  assert.deepStrictEqual(due('writing_shadowing', atT1, []), ['T01']);
+  assert.deepStrictEqual(due('writing_shadowing', atT1, ['T01']), ['T02']);
+  assert.deepStrictEqual(due('writing_shadowing', atT1, ['T01', 'T02', 'T03']), []);
+  assert.deepStrictEqual(due('writing_shadowing', readyAtT2, ['T01', 'T02', 'T03']), ['T2']);
+  assert.deepStrictEqual(due('writing_shadowing', waitingAtT2, ['T01', 'T02', 'T03']), []);
+  assert.deepStrictEqual(due('writing_shadowing', waitingAtT2, []), ['T01']);
+  assert.deepStrictEqual(Schedule.dueStages({
+    objective: 'sentence_listen_to_l1',
+    kind: 'sentence',
+    schedule: schedule,
+    sentenceUnitState: { stageIndex: 1, lastCompletedAt: '2020-01-01T00:00:00.000Z' },
+    completedStages: [],
+    now: now,
+  }), ['T02']);
+});
+
 test('a browser without a recorder stays on the short name and does not pass', function () {
   installDom();
   global.MediaRecorder = undefined;

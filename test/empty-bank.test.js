@@ -400,6 +400,106 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
   assert.ok(readme.indexOf('js/sync-config.js') !== -1);
 });
 
+test('fresh queue is Q34 then the four Q33s; a chunk past T01 still catches Q34 first', function () {
+  const manifest = JSON.parse(read('data/manifest.json'));
+  const schedule = JSON.parse(read('data/schedule.json'));
+  const now = Date.parse('2026-12-07T12:00:00+08:00');
+  const fresh = { stageIndex: 0, lastCompletedAt: null };
+  const atT1 = {
+    stageIndex: Schedule.T1_STAGE_INDEX,
+    lastCompletedAt: '2020-01-01T00:00:00.000Z',
+  };
+  const waitingAtT1 = {
+    stageIndex: Schedule.T1_STAGE_INDEX,
+    lastCompletedAt: new Date(now).toISOString(),
+  };
+  const atT2 = {
+    stageIndex: Schedule.T1_STAGE_INDEX + 1,
+    lastCompletedAt: '2020-01-01T00:00:00.000Z',
+  };
+  function chunkState(meta, mode) {
+    if (meta.chunk_id !== 1 || mode === 'fresh') return fresh;
+    if (mode === 'waiting') return waitingAtT1;
+    if (mode === 't2') return atT2;
+    return atT1;
+  }
+  function completedFor(meta, mode) {
+    if (mode === 'fresh') return [];
+    if (meta.quiz_id === 'pronunciation-contrast-goku-v1') return ['T01'];
+    if (mode === 'q34done' && meta.quiz_id === 'yifa-to-spoken-target-goku-v1') return ['T01'];
+    return [];
+  }
+  function queue(mode) {
+    const due = manifest.quizzes.filter(function (meta) {
+      return Schedule.dueStages({
+        objective: meta.objective,
+        kind: meta.kind,
+        schedule: schedule,
+        chunkState: chunkState(meta, mode),
+        completedStages: completedFor(meta, mode),
+        now: now,
+        admitted: true,
+        skipped: false,
+      }).length > 0;
+    });
+    due.sort(function (a, b) {
+      return Schedule.compareDueQueueItems({ meta: a }, { meta: b });
+    });
+    return due.map(function (meta) { return meta.quiz_id; });
+  }
+  const freshOrder = [
+    'yifa-to-spoken-target-goku-v1',
+    'pronunciation-contrast-goku-v1',
+    'pronunciation-contrast-semai-v1',
+    'pronunciation-contrast-rojino-v1',
+    'pronunciation-contrast-okuni-v1',
+  ];
+  assert.deepStrictEqual(queue('fresh'), freshOrder);
+  const caughtUp = [
+    'yifa-to-spoken-target-goku-v1',
+    'pronunciation-contrast-semai-v1',
+    'pronunciation-contrast-rojino-v1',
+    'pronunciation-contrast-okuni-v1',
+  ];
+  assert.deepStrictEqual(queue('t1'), caughtUp);
+  assert.deepStrictEqual(queue('waiting'), caughtUp);
+  assert.deepStrictEqual(queue('t2'), caughtUp);
+  const chunk1Due = manifest.quizzes.filter(function (meta) {
+    return meta.chunk_id === 1 && Schedule.dueStages({
+      objective: meta.objective,
+      kind: meta.kind,
+      schedule: schedule,
+      chunkState: atT1,
+      completedStages: meta.quiz_id === 'pronunciation-contrast-goku-v1' ? ['T01'] : [],
+      now: now,
+      admitted: true,
+      skipped: false,
+    }).length > 0;
+  }).sort(function (a, b) {
+    return Schedule.compareDueQueueItems({ meta: a }, { meta: b });
+  });
+  assert.deepStrictEqual(chunk1Due.map(function (meta) { return meta.quiz_id; }), [
+    'yifa-to-spoken-target-goku-v1',
+  ]);
+  assert.deepStrictEqual(Schedule.dueStages({
+    objective: 'yifa_to_spoken_target',
+    kind: 'chunk',
+    schedule: schedule,
+    chunkState: atT1,
+    completedStages: [],
+    now: now,
+    admitted: true,
+  }), ['T01']);
+  const afterCatchUp = queue('q34done');
+  assert.ok(afterCatchUp.indexOf('yifa-to-spoken-target-goku-v1') === -1);
+  assert.ok(afterCatchUp.indexOf('pronunciation-contrast-goku-v1') === -1);
+  assert.deepStrictEqual(afterCatchUp, [
+    'pronunciation-contrast-semai-v1',
+    'pronunciation-contrast-rojino-v1',
+    'pronunciation-contrast-okuni-v1',
+  ]);
+});
+
 test('pages load the blank example config and show the test banner', function () {
   assert.ok(!fs.existsSync(path.join(root, 'js/sync-config.js')));
   const example = read('js/sync-config.example.js');
