@@ -525,6 +525,60 @@
     return due[due.length - 1];
   }
 
+  /**
+   * Explicit same-chunk objective order. When two due quizzes use
+   * objectives that are both in this list, the earlier entry is practiced
+   * first. Q34 yifa_to_spoken_target stays ahead of Q33
+   * pronunciation_contrast. Alphabetical localeCompare would do the
+   * opposite. Objectives outside this list, and a listed objective
+   * compared with an unlisted one, keep localeCompare, so unrelated
+   * objectives stay where they were.
+   */
+  const OBJECTIVE_PRACTICE_ORDER = [
+    'yifa_to_spoken_target',
+    'pronunciation_contrast',
+  ];
+
+  function compareObjectives(a, b) {
+    const left = a || '';
+    const right = b || '';
+    if (left === right) return 0;
+    const ia = OBJECTIVE_PRACTICE_ORDER.indexOf(left);
+    const ib = OBJECTIVE_PRACTICE_ORDER.indexOf(right);
+    if (ia !== -1 && ib !== -1 && ia !== ib) return ia - ib;
+    return String(left).localeCompare(String(right));
+  }
+
+  /**
+   * Due-queue order: kind (chunk, then sentence, then passage), then
+   * level, then chunk_id, then sentence_id, then objective, then quiz_id.
+   * Kind, level, and chunk_id are unchanged. Objective order is
+   * compareObjectives, not a bare localeCompare.
+   */
+  function compareDueQueueItems(a, b) {
+    const rank = (kind) => (kind === 'sentence' ? 1 : kind === 'passage' ? 2 : 0);
+    const ka = rank(a.meta.kind);
+    const kb = rank(b.meta.kind);
+    if (ka !== kb) return ka - kb;
+    if (ka === 0) {
+      const la = a.meta.level ?? 99;
+      const lb = b.meta.level ?? 99;
+      if (la !== lb) return la - lb;
+      const ca = a.meta.chunk_id ?? 0;
+      const cb = b.meta.chunk_id ?? 0;
+      if (ca !== cb) return ca - cb;
+    }
+    if (ka === 1) {
+      const sa = String(a.meta.sentence_id || '');
+      const sb = String(b.meta.sentence_id || '');
+      if (sa !== sb) return sa.localeCompare(sb);
+    }
+    return (
+      compareObjectives(a.meta.objective, b.meta.objective) ||
+      a.meta.quiz_id.localeCompare(b.meta.quiz_id)
+    );
+  }
+
   function formatHKT(ms) {
     return (
       new Date(ms).toLocaleString('zh-HK', {
@@ -572,6 +626,9 @@
     fastForwardVacuousSentenceUnits,
     dueStages,
     latestDueStage,
+    OBJECTIVE_PRACTICE_ORDER,
+    compareObjectives,
+    compareDueQueueItems,
     formatHKT,
     HOUR_MS,
     DAY_MS,

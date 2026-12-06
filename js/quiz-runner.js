@@ -49,6 +49,7 @@
     handwriting_shadowing: '手寫跟讀',
     form_familiarity: '詞形熟悉',
     pronunciation_contrast: '讀音對比',
+    yifa_to_spoken_target: '譯法 → 讀出目標詞',
     youglish_listen: 'YouGlish 聆聽',
   };
 
@@ -91,8 +92,16 @@
     return !!(quiz && quiz.objective === 'form_familiarity');
   }
 
+  /**
+   * Q34 never shows the official Name. The passage sentence contains it,
+   * and so does the chunk text. revealOfficial does not uncover either.
+   */
+  function concealsYifaAnswer(quiz) {
+    return !!(quiz && quiz.objective === 'yifa_to_spoken_target');
+  }
+
   function hidesChunkText(quiz, ctx) {
-    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz);
+    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz);
   }
 
   /**
@@ -106,7 +115,8 @@
       quiz &&
       (quiz.objective === 'input_method' ||
         quiz.objective === 'sounding_to_writing' ||
-        quiz.objective === 'form_familiarity')
+        quiz.objective === 'form_familiarity' ||
+        quiz.objective === 'yifa_to_spoken_target')
     );
   }
 
@@ -1146,6 +1156,7 @@
     if (quiz.objective === 'mother_cloze_usage') slides = clozeSlides(quiz);
     else if (quiz.objective === 'sentence_listen_to_l1') slides = listenToL1Slides(quiz);
     else if (quiz.objective === 'pronunciation_contrast') slides = pronunciationContrastSlides(quiz);
+    else if (quiz.objective === 'yifa_to_spoken_target') slides = yifaToSpokenSlides(quiz);
     else slides = quiz.slides || [];
     var shown = [];
     for (var i = 0; i < slides.length; i++) {
@@ -1239,6 +1250,17 @@
    * @param {{ onPass: Function, onFail?: Function, context?: object }} hooks
    */
   /**
+   * Prefer audio/webm when the browser offers it. Otherwise let
+   * MediaRecorder pick. The recorded mime, not this preference, decides
+   * the file extension for a Q34 download.
+   */
+  function createAudioRecorder(stream) {
+    var mime = '';
+    if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported('audio/webm')) mime = 'audio/webm';
+    return mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+  }
+
+  /**
    * In-session shadow take. The Blob and object URL never leave this closure:
    * nothing is written to progress, timing, or sync snapshots, and the take is
    * not scored.
@@ -1295,9 +1317,7 @@
         chunks = [];
         revoke();
         playback.innerHTML = '';
-        var mime = '';
-        if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported('audio/webm')) mime = 'audio/webm';
-        rec = mime ? new MediaRecorder(nextStream, { mimeType: mime }) : new MediaRecorder(nextStream);
+        rec = createAudioRecorder(nextStream);
         rec.ondataavailable = function (event) {
           if (event.data && event.data.size) chunks.push(event.data);
         };
@@ -1346,6 +1366,252 @@
       }
       revoke();
       playback.innerHTML = '';
+    };
+  }
+
+  /**
+   * Asia/Hong_Kong has no daylight-saving shift. yyyyMMdd-HHmmss from UTC+8.
+   */
+  function formatHktStamp(date) {
+    var ms = date instanceof Date ? date.getTime() : Number(date);
+    if (!isFinite(ms)) ms = Date.now();
+    var hkt = new Date(ms + 8 * 60 * 60 * 1000);
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    return String(hkt.getUTCFullYear()) +
+      pad(hkt.getUTCMonth() + 1) +
+      pad(hkt.getUTCDate()) +
+      '-' +
+      pad(hkt.getUTCHours()) +
+      pad(hkt.getUTCMinutes()) +
+      pad(hkt.getUTCSeconds());
+  }
+
+  /** Extension follows the recorder mime. audio/webm;codecs=opus → webm. */
+  function recordingExtension(mimeType) {
+    var mime = String(mimeType || '').toLowerCase().split(';')[0].trim();
+    if (mime === 'audio/webm' || mime === 'video/webm') return 'webm';
+    if (mime === 'audio/mp4' || mime === 'video/mp4') return 'mp4';
+    if (mime === 'audio/m4a' || mime === 'audio/x-m4a' || mime === 'audio/aac') return 'm4a';
+    if (mime === 'audio/ogg' || mime === 'audio/opus') return 'ogg';
+    if (mime === 'audio/wav' || mime === 'audio/wave' || mime === 'audio/x-wav') return 'wav';
+    if (mime === 'audio/mpeg' || mime === 'audio/mp3') return 'mp3';
+    var sub = mime.indexOf('/') === -1 ? '' : mime.split('/')[1];
+    sub = sub.replace(/^x-/, '').replace(/[^a-z0-9]/g, '');
+    return sub || 'webm';
+  }
+
+  /**
+   * Q34_{chunk_name}_{drawn_yifa_short_name}_{yyyyMMdd-HHmmss}_HKT.{ext}
+   * The name is the download filename only. It is not written into the page.
+   */
+  function yifaRecordingFilename(spec) {
+    spec = spec || {};
+    var qNumber = spec.qNumber || 'Q34';
+    var chunkName = spec.chunkName == null ? '' : String(spec.chunkName);
+    var shortName = spec.shortName == null ? '' : String(spec.shortName);
+    var stamp = formatHktStamp(spec.at || new Date());
+    var ext = spec.ext || recordingExtension(spec.mimeType);
+    return qNumber + '_' + chunkName + '_' + shortName + '_' + stamp + '_HKT.' + ext;
+  }
+
+  function excludedYifaSet(quiz) {
+    var out = {};
+    var list = quiz && Array.isArray(quiz.excluded_yifa) ? quiz.excluded_yifa : [];
+    for (var i = 0; i < list.length; i++) out[String(list[i])] = true;
+    return out;
+  }
+
+  function filterYifaPool(pool, excluded) {
+    var names = [];
+    if (!Array.isArray(pool)) return names;
+    for (var i = 0; i < pool.length; i++) {
+      var name = pool[i] == null ? '' : String(pool[i]);
+      if (!name || excluded[name]) continue;
+      names.push(name);
+    }
+    return names;
+  }
+
+  /** One confirmed sense per draw. A quiz with no senses uses the top-level pool. */
+  function yifaSensePools(quiz) {
+    var senses = quiz && Array.isArray(quiz.confirmed_senses) ? quiz.confirmed_senses : [];
+    var pools = [];
+    for (var i = 0; i < senses.length; i++) {
+      var pool = senses[i] && senses[i].yifa_short_name_pool;
+      if (Array.isArray(pool) && pool.length) pools.push(pool);
+    }
+    if (!pools.length && quiz && Array.isArray(quiz.yifa_short_name_pool)) {
+      pools.push(quiz.yifa_short_name_pool);
+    }
+    return pools;
+  }
+
+  /**
+   * One short name from one confirmed sense. Excluded translations (「好」)
+   * are never drawn. random is Math.random unless a test passes a function.
+   * One sense uses a single random call. Several senses use one call for
+   * the sense, then one for the name.
+   */
+  function drawYifaShortName(quiz, random) {
+    var rand = typeof random === 'function' ? random : Math.random;
+    var excluded = excludedYifaSet(quiz);
+    var pools = yifaSensePools(quiz).map(function (pool) {
+      return filterYifaPool(pool, excluded);
+    }).filter(function (pool) { return pool.length; });
+    if (!pools.length) return '';
+    var senseIndex = pools.length === 1 ? 0 : Math.floor(rand() * pools.length);
+    if (senseIndex < 0 || senseIndex >= pools.length) senseIndex = 0;
+    var names = pools[senseIndex];
+    var nameIndex = Math.floor(rand() * names.length);
+    if (nameIndex < 0 || nameIndex >= names.length) nameIndex = 0;
+    return names[nameIndex];
+  }
+
+  function yifaToSpokenSlides(quiz) {
+    return [{
+      type: 'yifa_prompt_and_record',
+      prompt: drawYifaShortName(quiz),
+      show_name: false,
+      show_name_after_recording: false,
+      autoplay: false,
+      play_audio_on_prompt: false,
+      play_official_chunk_audio_after_recording: false,
+      recording: true,
+      self_check: false,
+      asr: false,
+      scoring: false,
+      check_recording: false,
+    }];
+  }
+
+  /**
+   * Local file download only. The blob is not fetched, posted, or stored.
+   * The anchor has no visible text, so the filename (which contains the
+   * Name) does not appear on the page.
+   */
+  function triggerLocalDownload(blob, filename) {
+    var urlApi = typeof URL !== 'undefined' ? URL : null;
+    if (!urlApi || typeof urlApi.createObjectURL !== 'function') return;
+    if (typeof document === 'undefined' || !document.body || !document.createElement) return;
+    var objectUrl = urlApi.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = objectUrl;
+    a.download = filename;
+    if (a.setAttribute) a.setAttribute('download', filename);
+    a.rel = 'noopener';
+    if (a.style) a.style.display = 'none';
+    document.body.appendChild(a);
+    try {
+      if (typeof a.click === 'function') a.click();
+    } finally {
+      if (typeof a.remove === 'function') a.remove();
+    }
+    setTimeout(function () {
+      try { urlApi.revokeObjectURL(objectUrl); } catch (e) { /* already gone */ }
+    }, 1500);
+  }
+
+  /**
+   * Q34 recorder. Same MediaRecorder start/stop as shadowing. After stop:
+   * download the take, then finish. No replay, no official audio, no Name,
+   * no score, no self-check.
+   */
+  function mountYifaDownloadRecorder(parent, spec) {
+    spec = spec || {};
+    var rec = null;
+    var chunks = [];
+    var stream = null;
+    var disposed = false;
+    var finished = false;
+    var btn = el('button', 'btn btn-primary yifa-record', '開始錄音');
+    btn.type = 'button';
+    var status = null;
+
+    function stopTracks() {
+      if (!stream) return;
+      try {
+        stream.getTracks().forEach(function (track) { track.stop(); });
+      } catch (e) { /* ignore */ }
+      stream = null;
+    }
+
+    function unsupported(msg) {
+      btn.textContent = '開始錄音';
+      if (!status) {
+        status = el('p', 'record-status', msg);
+        parent.appendChild(status);
+      } else {
+        status.textContent = msg;
+      }
+    }
+
+    function finishTake(mimeType) {
+      if (disposed || finished) return;
+      finished = true;
+      var take = chunks.slice();
+      chunks = [];
+      stopTracks();
+      var blob = new Blob(take, { type: mimeType || 'audio/webm' });
+      var filename = yifaRecordingFilename({
+        qNumber: spec.qNumber || 'Q34',
+        chunkName: spec.chunkName,
+        shortName: spec.shortName,
+        at: spec.at || new Date(),
+        mimeType: mimeType,
+      });
+      rec = null;
+      triggerLocalDownload(blob, filename);
+      if (typeof spec.onRecorded === 'function') spec.onRecorded();
+    }
+
+    btn.addEventListener('click', function () {
+      if (disposed || finished) return;
+      if (rec && rec.state === 'recording') {
+        try { rec.stop(); } catch (e1) { unsupported('停唔到錄音。'); }
+        return;
+      }
+      var devices = navigator.mediaDevices;
+      if (!devices || typeof devices.getUserMedia !== 'function' || typeof MediaRecorder === 'undefined') {
+        unsupported('呢個瀏覽器未支援錄音。');
+        return;
+      }
+      devices.getUserMedia({ audio: true }).then(function (nextStream) {
+        if (disposed || finished) {
+          try { nextStream.getTracks().forEach(function (track) { track.stop(); }); } catch (e2) { /* ignore */ }
+          return;
+        }
+        stopTracks();
+        stream = nextStream;
+        chunks = [];
+        rec = createAudioRecorder(nextStream);
+        rec.ondataavailable = function (event) {
+          if (event.data && event.data.size) chunks.push(event.data);
+        };
+        rec.onstop = function () {
+          var mimeType = rec && rec.mimeType ? rec.mimeType : 'audio/webm';
+          finishTake(mimeType);
+        };
+        rec.start();
+        btn.textContent = '停止錄音';
+      }, function () {
+        if (!disposed && !finished) unsupported('未開到咪。');
+      });
+    });
+
+    parent.appendChild(btn);
+
+    return function dispose() {
+      disposed = true;
+      chunks = [];
+      if (rec && rec.state === 'recording') {
+        rec.ondataavailable = null;
+        var stopped = rec;
+        rec = null;
+        stopped.onstop = function () { stopTracks(); };
+        try { stopped.stop(); } catch (e3) { stopTracks(); }
+      } else {
+        stopTracks();
+      }
     };
   }
 
@@ -3764,6 +4030,23 @@
         return;
       }
 
+      if (type === 'yifa_prompt_and_record') {
+        // One drawn short name. No instruction, no audio, no Name, no gloss.
+        var yifaPrompt = slide.prompt != null ? String(slide.prompt) : '';
+        body.appendChild(el('p', 'prompt yifa-prompt', yifaPrompt));
+        var yifaChunk = quiz.chunk && typeof quiz.chunk === 'object' ? quiz.chunk : {};
+        disposeRecorder = mountYifaDownloadRecorder(body, {
+          qNumber: quiz.q_number || 'Q34',
+          chunkName: yifaChunk.name || yifaChunk.text || '',
+          shortName: yifaPrompt,
+          onRecorded: function () {
+            releaseRecorder();
+            if (hooks.onPass) hooks.onPass(quiz);
+          },
+        });
+        return;
+      }
+
       // Unknown slide type: skip with note
       body.appendChild(el('p', 'instruction', '未支援嘅題型：' + type));
       const skip = el('button', 'btn', '跳過');
@@ -3808,6 +4091,11 @@
     gradeOrderText: gradeOrderText,
     orderTextSlideShown: orderTextSlideShown,
     pronunciationContrastSlides: pronunciationContrastSlides,
+    drawYifaShortName: drawYifaShortName,
+    yifaToSpokenSlides: yifaToSpokenSlides,
+    yifaRecordingFilename: yifaRecordingFilename,
+    formatHktStamp: formatHktStamp,
+    recordingExtension: recordingExtension,
     contrastSentencesDiffer: contrastSentencesDiffer,
     gradeContrastClassification: gradeContrastClassification,
     contrastPartialCredit: contrastPartialCredit,

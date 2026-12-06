@@ -72,6 +72,14 @@ header h1 { font-size: 1.35rem; margin: 0; }
 .choices { display: flex; flex-direction: column; gap: 0.4rem; }
 .choice { text-align: left; width: 100%; }
 .prompt, .instruction, .gloss, .example-l1, .writing-target { white-space: pre-wrap; }
+.yifa-prompt {
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  margin: 1.25rem 0 0.75rem;
+}
+.yifa-record { display: block; margin: 0.75rem auto 0; }
+.yifa-record + .record-status { text-align: center; }
 /* Q19 Cloze: one slide — chunk prompt and blanked L1 cards together. Blank is display-only; grading stays exact select_text. */
 .cloze-slide {
   display: flex;

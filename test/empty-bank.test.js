@@ -1,8 +1,9 @@
 /**
  * The larrytesting copy stays off the live bank. Q31 handwriting_shadowing
  * and Q32 form_familiarity stay on disk and out of the manifest. The practice
- * queue serves four Q33 pronunciation_contrast quizzes: 極く (chunk 1),
- * 狭い (chunk 2), 路地の (chunk 3), and 奥に (chunk 4).
+ * queue serves Q34 yifa_to_spoken_target for 極く, then four Q33
+ * pronunciation_contrast quizzes: 極く (chunk 1), 狭い (chunk 2),
+ * 路地の (chunk 3), and 奥に (chunk 4). Q34 is before Q33 on chunk 1.
  * The ten Q32 form_familiarity JSON files (form-familiarity-goku-v1 through
  * form-familiarity-miotoshiteshimau-v1) and the ten Q31 handwriting_shadowing
  * JSON files stay on disk. Neither objective is in the manifest, so a fresh
@@ -140,7 +141,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     assert.strictEqual(chunk.text, names[i]);
     assert.strictEqual(chunk.already_introduced, true);
   });
-  assert.strictEqual(manifest.quizzes.length, 4);
+  assert.strictEqual(manifest.quizzes.length, 5);
   assert.strictEqual(manifest.quizzes[0].quiz_id, 'pronunciation-contrast-goku-v1');
   assert.strictEqual(manifest.quizzes[0].objective, 'pronunciation_contrast');
   assert.strictEqual(manifest.quizzes[0].kind, 'chunk');
@@ -170,6 +171,14 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
   assert.strictEqual(manifest.quizzes[3].chunk_id, 4);
   assert.strictEqual(manifest.quizzes[3].sentence, sentence);
   assert.strictEqual(manifest.quizzes[3].file, 'data/quizzes/pronunciation-contrast-okuni-v1.json');
+  assert.strictEqual(manifest.quizzes[4].quiz_id, 'yifa-to-spoken-target-goku-v1');
+  assert.strictEqual(manifest.quizzes[4].objective, 'yifa_to_spoken_target');
+  assert.strictEqual(manifest.quizzes[4].kind, 'chunk');
+  assert.strictEqual(manifest.quizzes[4].level, 1);
+  assert.strictEqual(manifest.quizzes[4].variant, 1);
+  assert.strictEqual(manifest.quizzes[4].chunk_id, 1);
+  assert.strictEqual(manifest.quizzes[4].sentence, sentence);
+  assert.strictEqual(manifest.quizzes[4].file, 'data/quizzes/yifa-to-spoken-target-goku-v1.json');
   assert.strictEqual(manifest.quizzes.filter(function (q) {
     return q.objective === 'form_familiarity';
   }).length, 0);
@@ -254,6 +263,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     'pronunciation-contrast-semai-v1.json',
     'pronunciation-contrast-rojino-v1.json',
     'pronunciation-contrast-okuni-v1.json',
+    'yifa-to-spoken-target-goku-v1.json',
   ]).sort(byName));
   assert.ok(!fs.existsSync(path.join(root, 'data/fixtures')));
   assert.ok(!fs.existsSync(path.join(root, 'data/audio')));
@@ -266,8 +276,11 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
   assert.deepStrictEqual(schedule.chunk_schedule.handwriting_shadowing, ['T01']);
   assert.deepStrictEqual(schedule.chunk_schedule.form_familiarity, ['T01']);
   assert.deepStrictEqual(schedule.chunk_schedule.pronunciation_contrast, ['T01']);
+  assert.deepStrictEqual(schedule.chunk_schedule.yifa_to_spoken_target, ['T01']);
   assert.ok(!schedule.passage_schedule.pronunciation_contrast);
   assert.ok(!schedule.sentence_schedule.pronunciation_contrast);
+  assert.ok(!schedule.passage_schedule.yifa_to_spoken_target);
+  assert.ok(!schedule.sentence_schedule.yifa_to_spoken_target);
   assert.deepStrictEqual(schedule.chunk_schedule.writing_shadowing, ['T01', 'T02', 'T03', 'T2', 'T6', 'T11', 'T16']);
   assert.deepStrictEqual(schedule.chunk_schedule.writing_to_sounding, ['T01']);
   assert.deepStrictEqual(schedule.chunk_schedule.sounding_to_writing, ['T01']);
@@ -312,7 +325,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
       skipped: false,
     }).length > 0;
   });
-  assert.strictEqual(due.length, 4);
+  assert.strictEqual(due.length, 5);
   assert.strictEqual(due[0].quiz_id, 'pronunciation-contrast-goku-v1');
   assert.strictEqual(due[0].chunk_id, 1);
   assert.strictEqual(due[0].objective, 'pronunciation_contrast');
@@ -325,6 +338,21 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
   assert.strictEqual(due[3].quiz_id, 'pronunciation-contrast-okuni-v1');
   assert.strictEqual(due[3].chunk_id, 4);
   assert.strictEqual(due[3].objective, 'pronunciation_contrast');
+  assert.strictEqual(due[4].quiz_id, 'yifa-to-spoken-target-goku-v1');
+  assert.strictEqual(due[4].chunk_id, 1);
+  assert.strictEqual(due[4].objective, 'yifa_to_spoken_target');
+  const practice = due.slice().sort(function (a, b) {
+    return Schedule.compareDueQueueItems({ meta: a }, { meta: b });
+  });
+  assert.deepStrictEqual(practice.map(function (meta) { return meta.quiz_id; }), [
+    'yifa-to-spoken-target-goku-v1',
+    'pronunciation-contrast-goku-v1',
+    'pronunciation-contrast-semai-v1',
+    'pronunciation-contrast-rojino-v1',
+    'pronunciation-contrast-okuni-v1',
+  ]);
+  assert.ok(Schedule.compareObjectives('yifa_to_spoken_target', 'pronunciation_contrast') < 0);
+  assert.ok('pronunciation_contrast'.localeCompare('yifa_to_spoken_target') < 0);
   due.forEach(function (meta) {
     const quiz = JSON.parse(read(meta.file));
     assert.ok(meta.objective !== 'handwriting_shadowing', meta.quiz_id);
