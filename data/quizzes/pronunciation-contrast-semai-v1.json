@@ -1,0 +1,150 @@
+{
+  "quiz_id": "pronunciation-contrast-semai-v1",
+  "objective": "pronunciation_contrast",
+  "q_number": "Q33",
+  "revision": "classification-one-slide-v1",
+  "not_written_to_chunk_quiz_objectives": true,
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 2,
+    "text": "狭い",
+    "name": "狭い",
+    "lexicon_url": "https://app.notion.com/p/4113b2a729568195b739e623221b64b0"
+  },
+  "confirmed_reading_types": [
+    "3拍",
+    "壓縮"
+  ],
+  "reading_type_pools": {
+    "3拍": {
+      "reading_type": "3拍",
+      "clips": [
+        {
+          "clip_id": "e9er_Ym7KsM-529-semai",
+          "passage_palace_url": "https://app.notion.com/p/42e3b2a7295681c88ca2c7499be7b831",
+          "sentence_name": "ここでは狭いので飛ばす事は出来ませんが",
+          "youtube_video_id": "e9er_Ym7KsM",
+          "file": "e9er_Ym7KsM-529-semai.wav",
+          "sha256": "64c95c24520739dd24a7a0979bd2b30d28ec325bc38579f89f9f6803f47d1e27",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/935be02e1d4cfe72e67a08a340876637d2950a44/audio/youglish-semai/e9er_Ym7KsM-529-semai.wav"
+        },
+        {
+          "clip_id": "arDLkbSzwnM-134-semai",
+          "passage_palace_url": "https://app.notion.com/p/42e3b2a729568194ac24d08c79e38a67",
+          "sentence_name": "どこか狭いスペースを通り抜ける ようにドローンを飛行させると",
+          "youtube_video_id": "arDLkbSzwnM",
+          "file": "arDLkbSzwnM-134-semai.wav",
+          "sha256": "f656ded5f7f11b37da3915426a0fffd1cc4a06c3760c29cedc1a5d6b0add3db7",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/935be02e1d4cfe72e67a08a340876637d2950a44/audio/youglish-semai/arDLkbSzwnM-134-semai.wav"
+        },
+        {
+          "clip_id": "D_tdPf2eTa8-173-semai",
+          "passage_palace_url": "https://app.notion.com/p/42e3b2a729568198b3acd0755f6e54bd",
+          "sentence_name": "家に帰ったら 狭いキッチンで料理をする",
+          "youtube_video_id": "D_tdPf2eTa8",
+          "file": "D_tdPf2eTa8-173-semai.wav",
+          "sha256": "d179e1092614f0e659d151ccde0ca356f2ed54087bb89321b81913aa70a746a6",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/935be02e1d4cfe72e67a08a340876637d2950a44/audio/youglish-semai/D_tdPf2eTa8-173-semai.wav"
+        },
+        {
+          "clip_id": "zwW9qvs2M50-115-semai",
+          "passage_palace_url": "https://app.notion.com/p/42e3b2a7295681ea97b9c983a6f030b1",
+          "sentence_name": "かつて霊園は 砂利道や狭い道で",
+          "youtube_video_id": "zwW9qvs2M50",
+          "file": "zwW9qvs2M50-115-semai.wav",
+          "sha256": "9c9c289da39155d7d5c06e62f911a3bb58efc7bc181dc1eb5b3d9e6ce13cbdcb",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/935be02e1d4cfe72e67a08a340876637d2950a44/audio/youglish-semai/zwW9qvs2M50-115-semai.wav"
+        },
+        {
+          "clip_id": "RwNAbPL7G_A-400-semai",
+          "passage_palace_url": "https://app.notion.com/p/42e3b2a729568144b3e9cfbcc020fc82",
+          "sentence_name": "私が医者の当時 感じていたもの これは狭い正義",
+          "youtube_video_id": "RwNAbPL7G_A",
+          "file": "RwNAbPL7G_A-400-semai.wav",
+          "sha256": "d994d938a2ea228fa17061274063bb8db6efdde86ad34e0f28a0a673ad8d35d3",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/935be02e1d4cfe72e67a08a340876637d2950a44/audio/youglish-semai/RwNAbPL7G_A-400-semai.wav"
+        },
+        {
+          "clip_id": "ZqvQgX5gvoM-605-semai",
+          "passage_palace_url": "https://app.notion.com/p/42e3b2a729568163bdc9f2b9f518c46f",
+          "sentence_name": "それが今は病院でこのような狭い環境で",
+          "youtube_video_id": "ZqvQgX5gvoM",
+          "file": "ZqvQgX5gvoM-605-semai.wav",
+          "sha256": "f77124954f26d8ada19d720b61d4bc4651d76c25aae26d7fb6c778f7f482562c",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/935be02e1d4cfe72e67a08a340876637d2950a44/audio/youglish-semai/ZqvQgX5gvoM-605-semai.wav"
+        }
+      ]
+    },
+    "壓縮": {
+      "reading_type": "壓縮",
+      "clips": [
+        {
+          "clip_id": "O0FxgLshiE4-250-semai",
+          "passage_palace_url": "https://app.notion.com/p/42e3b2a729568146affcfb2b08b2635d",
+          "sentence_name": "歩くところは15cmとか20cmとか そんな砂利道の狭いところ",
+          "youtube_video_id": "O0FxgLshiE4",
+          "file": "O0FxgLshiE4-250-semai.wav",
+          "sha256": "2390d38931726d422030c138a0b2022ef31f6bd60a0c0bbc48fd5f2046c89ca6",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/935be02e1d4cfe72e67a08a340876637d2950a44/audio/youglish-semai/O0FxgLshiE4-250-semai.wav"
+        },
+        {
+          "clip_id": "PaboSgRcAJg-240-semai",
+          "passage_palace_url": "https://app.notion.com/p/42e3b2a72956818ea6bdd23a274a3e23",
+          "sentence_name": "狭い車内でモバイルパソコンは 使えませんでした",
+          "youtube_video_id": "PaboSgRcAJg",
+          "file": "PaboSgRcAJg-240-semai.wav",
+          "sha256": "61287cb02504212190c888c941d2eb440d4ff9994104953944b2b2ceafe84055",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/935be02e1d4cfe72e67a08a340876637d2950a44/audio/youglish-semai/PaboSgRcAJg-240-semai.wav"
+        },
+        {
+          "clip_id": "RwNAbPL7G_A-432-semai",
+          "passage_palace_url": "https://app.notion.com/p/42e3b2a72956816491bbc72eedaf716a",
+          "sentence_name": "それは皆さんが 今お話しした 狭い正義の外から見た時に",
+          "youtube_video_id": "RwNAbPL7G_A",
+          "file": "RwNAbPL7G_A-432-semai.wav",
+          "sha256": "0325c5510342928c7219a65d12e7d2d14b4c45eefc98c5f5bca8100c281d1058",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/935be02e1d4cfe72e67a08a340876637d2950a44/audio/youglish-semai/RwNAbPL7G_A-432-semai.wav"
+        },
+        {
+          "clip_id": "b12CCnWzZbg-128-semai",
+          "passage_palace_url": "https://app.notion.com/p/42e3b2a729568188af6bc86808baed27",
+          "sentence_name": "ですからストライクゾーンが結構狭い感じなんです",
+          "youtube_video_id": "b12CCnWzZbg",
+          "file": "b12CCnWzZbg-128-semai.wav",
+          "sha256": "839d45d5a20b6b1bce98324aa860b0fa433f8f2eb4d29ce0cd0002000b54de2c",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/935be02e1d4cfe72e67a08a340876637d2950a44/audio/youglish-semai/b12CCnWzZbg-128-semai.wav"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "答啱！",
+    "slides": [
+      {
+        "id": "sound_count",
+        "bins": [
+          {
+            "id": "three_sounds",
+            "label": "3個音"
+          },
+          {
+            "id": "fewer_than_three_sounds",
+            "label": "少過3個音"
+          }
+        ]
+      }
+    ],
+    "placements": {
+      "3拍": {
+        "sound_count": "three_sounds"
+      },
+      "壓縮": {
+        "sound_count": "fewer_than_three_sounds"
+      }
+    }
+  }
+}

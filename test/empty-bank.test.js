@@ -1,7 +1,8 @@
 /**
  * The larrytesting copy stays off the live bank. Q31 handwriting_shadowing
  * and Q32 form_familiarity stay on disk and out of the manifest. The practice
- * queue serves Q33 pronunciation_contrast for 極く.
+ * queue serves two Q33 pronunciation_contrast quizzes: 極く (chunk 1)
+ * and 狭い (chunk 2).
  * The ten Q32 form_familiarity JSON files (form-familiarity-goku-v1 through
  * form-familiarity-miotoshiteshimau-v1) and the ten Q31 handwriting_shadowing
  * JSON files stay on disk. Neither objective is in the manifest, so a fresh
@@ -139,12 +140,20 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     assert.strictEqual(chunk.text, names[i]);
     assert.strictEqual(chunk.already_introduced, true);
   });
-  assert.strictEqual(manifest.quizzes.length, 1);
+  assert.strictEqual(manifest.quizzes.length, 2);
   assert.strictEqual(manifest.quizzes[0].quiz_id, 'pronunciation-contrast-goku-v1');
   assert.strictEqual(manifest.quizzes[0].objective, 'pronunciation_contrast');
   assert.strictEqual(manifest.quizzes[0].kind, 'chunk');
   assert.strictEqual(manifest.quizzes[0].chunk_id, 1);
   assert.strictEqual(manifest.quizzes[0].file, 'data/quizzes/pronunciation-contrast-goku-v1.json');
+  assert.strictEqual(manifest.quizzes[1].quiz_id, 'pronunciation-contrast-semai-v1');
+  assert.strictEqual(manifest.quizzes[1].objective, 'pronunciation_contrast');
+  assert.strictEqual(manifest.quizzes[1].kind, 'chunk');
+  assert.strictEqual(manifest.quizzes[1].level, 1);
+  assert.strictEqual(manifest.quizzes[1].variant, 1);
+  assert.strictEqual(manifest.quizzes[1].chunk_id, 2);
+  assert.strictEqual(manifest.quizzes[1].sentence, sentence);
+  assert.strictEqual(manifest.quizzes[1].file, 'data/quizzes/pronunciation-contrast-semai-v1.json');
   assert.strictEqual(manifest.quizzes.filter(function (q) {
     return q.objective === 'form_familiarity';
   }).length, 0);
@@ -226,6 +235,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     return 'handwriting-roji-' + (i + 1) + '-v1.json';
   }).concat(FORM_IDS.map(function (id) { return id + '.json'; })).concat([
     'pronunciation-contrast-goku-v1.json',
+    'pronunciation-contrast-semai-v1.json',
   ]).sort(byName));
   assert.ok(!fs.existsSync(path.join(root, 'data/fixtures')));
   assert.ok(!fs.existsSync(path.join(root, 'data/audio')));
@@ -284,9 +294,13 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
       skipped: false,
     }).length > 0;
   });
-  assert.strictEqual(due.length, 1);
+  assert.strictEqual(due.length, 2);
   assert.strictEqual(due[0].quiz_id, 'pronunciation-contrast-goku-v1');
+  assert.strictEqual(due[0].chunk_id, 1);
   assert.strictEqual(due[0].objective, 'pronunciation_contrast');
+  assert.strictEqual(due[1].quiz_id, 'pronunciation-contrast-semai-v1');
+  assert.strictEqual(due[1].chunk_id, 2);
+  assert.strictEqual(due[1].objective, 'pronunciation_contrast');
   due.forEach(function (meta) {
     const quiz = JSON.parse(read(meta.file));
     assert.ok(meta.objective !== 'handwriting_shadowing', meta.quiz_id);
