@@ -1032,7 +1032,7 @@
    * Clicking 播放 again restarts this clip. This function does not touch
    * any other audio element, and it does not advance the quiz.
    */
-  function mountContrastPlayer(parent, src) {
+  function mountContrastPlayer(parent, src, ordinal) {
     var wrap = el('div', 'audio-wrap contrast-playback');
     var audio = document.createElement('audio');
     audio.controls = false;
@@ -1048,6 +1048,8 @@
     audio.addEventListener('loadedmetadata', applyRate);
     audio.addEventListener('play', applyRate);
     wrap.appendChild(audio);
+    var label = el('p', 'contrast-label', '讀音' + ordinal);
+    wrap.appendChild(label);
     var play = el('button', 'btn contrast-play', '播放');
     play.type = 'button';
     play.addEventListener('click', function () {
@@ -3526,7 +3528,11 @@
       if (type === 'contrast_listen') {
         var contrastClips = slide.clips || [];
         for (var contrastIndex = 0; contrastIndex < contrastClips.length; contrastIndex++) {
-          mountContrastPlayer(body, contrastClips[contrastIndex] && contrastClips[contrastIndex].audio);
+          mountContrastPlayer(
+            body,
+            contrastClips[contrastIndex] && contrastClips[contrastIndex].audio,
+            contrastIndex + 1
+          );
           body.appendChild(el('hr', 'contrast-divider'));
         }
         mountContrastScore(slide);
