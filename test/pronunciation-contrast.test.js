@@ -327,7 +327,13 @@ test('the shipped quiz keeps the commit-pin audio and the two fixed classificati
   assert.strictEqual(new Set(files).size, 4);
   assert.strictEqual(QuizRunner.CONTRAST_SUBMIT_LABEL, '提交');
   assert.strictEqual(QuizRunner.CONTRAST_FAIL_MESSAGE, '分類不對');
+  assert.strictEqual(QuizRunner.CONTRAST_NEXT_MESSAGE, '答啱 到下一題！');
+  assert.strictEqual(QuizRunner.CONTRAST_DONE_MESSAGE, '答啱！');
+  assert.strictEqual(QuizRunner.CONTRAST_NEXT_DELAY_MS, 1000);
+  assert.strictEqual(QuizRunner.CONTRAST_NEXT_MESSAGE.charAt(2), ' ');
   const runner = read('js/quiz-runner.js');
+  assert.ok(runner.indexOf('答啱 到下一題！') !== -1);
+  assert.ok(runner.indexOf('答啱！') !== -1);
   assert.ok(runner.indexOf(BIN_ONE) !== -1);
   assert.ok(runner.indexOf(BIN_TWO) !== -1);
   assert.ok(runner.indexOf(BIN_U) !== -1);
@@ -588,7 +594,23 @@ test('two classification slides share the draw and do not reveal a wrong bin', f
     assert.strictEqual(passed, 0);
     placeItem(root, '讀音1', BIN_ONE);
     placeItem(root, '讀音2', BIN_TWO);
+    const queued = [];
+    global.setTimeout = function (fn, ms) {
+      queued.push({ fn: fn, ms: ms });
+      return queued.length;
+    };
     click(find(root, function (node) { return node.textContent === '提交'; }));
+    assert.strictEqual(feedbackText(root), '答啱 到下一題！');
+    assert.ok(statusText(root).indexOf('1/2') !== -1, statusText(root));
+    assert.strictEqual(passed, 0);
+    assert.strictEqual(queued.length, 1);
+    assert.strictEqual(queued[0].ms, 1000);
+    const submit = find(root, function (node) { return node.textContent === '提交'; });
+    assert.strictEqual(submit.disabled, true);
+    click(submit);
+    assert.strictEqual(queued.length, 1);
+    assert.ok(statusText(root).indexOf('1/2') !== -1);
+    queued.shift().fn();
     assert.strictEqual(passed, 0);
     assert.ok(statusText(root).indexOf('2/2') !== -1, statusText(root));
     assert.deepStrictEqual(findAll(root, function (node) {
@@ -597,16 +619,28 @@ test('two classification slides share the draw and do not reveal a wrong bin', f
     const second = audiosOf(root);
     assert.ok(second[0].src.indexOf('gZfjyzbKscY-gok.wav') !== -1);
     assert.ok(second[1].src.indexOf('2L8dWMX8u3o-goku.wav') !== -1);
+    second.forEach(function (audio) {
+      audio.play = function () { throw new Error('slide 2 must not auto-play'); };
+    });
     placeItem(root, '讀音1', BIN_U);
     placeItem(root, '讀音2', BIN_NO_U);
     click(find(root, function (node) { return node.textContent === '提交'; }));
     assert.strictEqual(feedbackText(root), '分類不對');
+    assert.ok(feedbackText(root).indexOf('正確') === -1);
+    assert.ok(feedbackText(root).indexOf('1個音') === -1);
+    assert.ok(feedbackText(root).indexOf('無烏音') === -1);
     assert.ok(statusText(root).indexOf('2/2') !== -1);
     placeItem(root, '讀音1', BIN_NO_U);
     placeItem(root, '讀音2', BIN_U);
     click(find(root, function (node) { return node.textContent === '提交'; }));
+    assert.strictEqual(feedbackText(root), '答啱！');
+    assert.ok(feedbackText(root).indexOf('正確') === -1);
+    assert.strictEqual(passed, 0);
+    assert.strictEqual(queued.length, 1);
+    assert.strictEqual(queued[0].ms, 400);
+    queued.shift().fn();
     assert.strictEqual(passed, 1);
-    assert.strictEqual(feedbackText(root), '正確！');
+    assert.strictEqual(feedbackText(root), '答啱！');
   } finally {
     global.setTimeout = prevTimeout;
     Math.random = prevRandom;
@@ -641,6 +675,10 @@ test('Q4 0.25 playback still waits for 完成跟讀 and does not auto-advance', 
   try {
     click(find(root, function (node) { return node.textContent === '完成跟讀'; }));
     assert.strictEqual(passed, 1);
+    const q4Feedback = find(root, function (node) {
+      return node.className && node.className.indexOf('quiz-feedback') !== -1;
+    });
+    assert.strictEqual(q4Feedback.textContent, '正確！');
   } finally {
     global.setTimeout = prevTimeout;
   }
