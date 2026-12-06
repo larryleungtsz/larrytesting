@@ -503,6 +503,14 @@ test('a later third confirmed type adds a third player on the same slide', funct
   assert.strictEqual(slides[0].clips.length, 3);
   const ids = slides[0].clips.map(function (row) { return row.clip.youtube_video_id; }).sort();
   assert.deepStrictEqual(ids, ['a', 'b', 'c']);
+  installDom();
+  const root = document.createElement('div');
+  QuizRunner.run(quiz, root, {});
+  const ordinals = findAll(root, function (node) { return node.className === 'contrast-label'; });
+  assert.deepStrictEqual(ordinals.map(function (node) { return node.textContent; }), ['讀音1', '讀音2', '讀音3']);
+  assert.strictEqual(findAll(root, function (node) { return node.tagName === 'HR'; }).length, 3);
+  assert.ok(bodyText(root).indexOf('2拍') === -1);
+  assert.ok(bodyText(root).indexOf('goku') === -1);
 });
 
 test('grading requires both correct options and neither distractor', function () {
@@ -538,6 +546,14 @@ test('one slide stacks both players, dividers, and the question without auto-adv
       'HR:contrast-divider',
     ]);
     assert.strictEqual(sequence[4], 'P:prompt');
+    const ordinals = findAll(root, function (node) { return node.className === 'contrast-label'; });
+    assert.deepStrictEqual(ordinals.map(function (node) { return node.textContent; }), ['讀音1', '讀音2']);
+    ordinals.forEach(function (node, index) {
+      const next = node.parentNode.children[node.parentNode.children.indexOf(node) + 1];
+      assert.strictEqual(next.textContent, '播放');
+      assert.ok(next.className.indexOf('contrast-play') !== -1);
+      assert.strictEqual(node.textContent, '讀音' + (index + 1));
+    });
     const players = audiosOf(root);
     assert.strictEqual(players.length, 2);
     assert.ok(players[0].src.indexOf('gZfjyzbKscY-gok.wav') !== -1, players[0].src);
