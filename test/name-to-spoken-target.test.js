@@ -524,25 +524,68 @@ test('the prompt face is the name only, with one instruction and the shared reco
   assert.ok(/\.yifa-prompt\s*\{[^}]*font-size:\s*2rem/.test(read('css/app.css')));
 });
 
-test('a denied microphone keeps 開始錄音 and shows 未開到咪。', async function () {
+test('a denied microphone keeps 開始錄音 and 未開到咪。, and 跳過 leaves without posting', async function () {
   installDom();
   installRecorder(function () { return Promise.reject(new Error('denied')); });
+  const downloads = [];
+  const calls = [];
+  const origAppend = document.body.appendChild;
+  document.body.appendChild = function (child) {
+    if (child && child.download) downloads.push(child.download);
+    return origAppend.call(this, child);
+  };
+  global.fetch = function (url, init) {
+    calls.push({ url: url, init: init });
+    return Promise.resolve({ ok: true, status: 200 });
+  };
   const quiz = loadQuiz();
   const rootNode = document.createElement('div');
   let passed = 0;
-  QuizRunner.run(quiz, rootNode, { onPass: function () { passed += 1; } });
-  const ui = uiOf(rootNode);
-  click(ui.done);
-  assert.strictEqual(passed, 0);
-  click(ui.record);
-  await flush();
-  assert.strictEqual(passed, 0);
-  assert.strictEqual(ui.status.textContent, '未開到咪。');
-  assert.strictEqual(ui.record.textContent, '開始錄音');
-  assert.strictEqual(ui.record.className, 'btn btn-primary');
-  assert.strictEqual(ui.done.hidden, true);
-  assertNoSavedCopy(ui.status.textContent);
-  assert.ok(!find(rootNode, function (node) { return node.tagName === 'AUDIO'; }));
+  let skipped = 0;
+  const groupJs = read('js/group.js');
+  const onSkip = groupJs.slice(groupJs.indexOf('onSkip()'), groupJs.indexOf('onPracticeHold()'));
+  assert.ok(onSkip.indexOf('leaveQuiz()') !== -1);
+  assert.ok(onSkip.indexOf('afterPass') === -1);
+  assert.ok(onSkip.indexOf('markPassed') === -1);
+  try {
+    QuizRunner.run(quiz, rootNode, {
+      onPass: function () { passed += 1; },
+      onSkip: function () { skipped += 1; },
+    });
+    const ui = uiOf(rootNode);
+    assert.ok(!find(rootNode, function (node) {
+      return node.tagName === 'BUTTON' && node.textContent === '跳過';
+    }));
+    click(ui.done);
+    assert.strictEqual(passed, 0);
+    assert.strictEqual(skipped, 0);
+    click(ui.record);
+    await flush();
+    assert.strictEqual(passed, 0);
+    assert.strictEqual(skipped, 0);
+    assert.strictEqual(ui.status.textContent, '未開到咪。');
+    assert.strictEqual(ui.record.textContent, '開始錄音');
+    assert.strictEqual(ui.record.className, 'btn btn-primary');
+    assert.strictEqual(ui.done.hidden, true);
+    assertNoSavedCopy(ui.status.textContent);
+    assert.ok(!find(rootNode, function (node) { return node.tagName === 'AUDIO'; }));
+    const skip = find(rootNode, function (node) {
+      return node.tagName === 'BUTTON' && node.textContent === '跳過';
+    });
+    assert.ok(skip);
+    assert.notStrictEqual(skip, ui.record);
+    click(skip);
+    await flush();
+    assert.strictEqual(skipped, 1);
+    assert.strictEqual(passed, 0);
+    assert.strictEqual(calls.length, 0);
+    assert.strictEqual(downloads.length, 0);
+    assert.strictEqual(ui.status.textContent, '未開到咪。');
+    assert.strictEqual(ui.record.textContent, '開始錄音');
+  } finally {
+    document.body.appendChild = origAppend;
+    delete global.fetch;
+  }
 });
 
 test('a take stops at 5 seconds; 完成 posts only that take to the Q34 relay', async function () {

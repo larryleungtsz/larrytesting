@@ -1690,7 +1690,9 @@
    * take stays in the 重聽自己 player. Stopping, the auto-stop, and a
    * retake do not download and do not post. Stopping does not leave the
    * slide, play official audio, reveal the Name, or score. The
-   * mic-failure line stays 「未開到咪。」
+   * mic-failure line stays 「未開到咪。」 When the mic cannot be opened,
+   * a 跳過 button appears beside 開始錄音. spec.onSkip leaves the item.
+   * It does not post and does not download.
    */
   function mountYifaRecorder(parent, spec) {
     spec = spec || {};
@@ -1702,10 +1704,13 @@
     var stopRequested = false;
     var limitTimer = null;
     var lastTake = null;
+    var skipBtn = null;
+    var skipped = false;
     var status = el('p', 'record-status', YIFA_IDLE_STATUS);
     var btn = el('button', 'btn btn-primary', '開始錄音');
     btn.type = 'button';
     var playback = el('div', 'record-playback');
+    var box = null;
 
     function setRecordPrimary(primary) {
       btn.className = primary ? 'btn btn-primary' : 'btn';
@@ -1745,10 +1750,29 @@
       stream = null;
     }
 
+    function hideMicSkip() {
+      if (!skipBtn) return;
+      if (skipBtn.remove) skipBtn.remove();
+      skipBtn = null;
+    }
+
+    function showMicSkip() {
+      if (skipBtn || !box) return;
+      skipBtn = el('button', 'btn', '跳過');
+      skipBtn.type = 'button';
+      skipBtn.addEventListener('click', function () {
+        if (disposed || skipped) return;
+        skipped = true;
+        if (typeof spec.onSkip === 'function') spec.onSkip();
+      });
+      box.appendChild(skipBtn);
+    }
+
     function unsupported(msg) {
       status.textContent = msg;
       btn.textContent = '開始錄音';
       if (!lastTake) setRecordPrimary(true);
+      if (msg === '未開到咪。' || msg === '呢個瀏覽器未支援錄音。') showMicSkip();
     }
 
     btn.addEventListener('click', function () {
@@ -1772,6 +1796,7 @@
         chunks = [];
         revoke();
         playback.innerHTML = '';
+        hideMicSkip();
         rec = createAudioRecorder(nextStream);
         rec.ondataavailable = function (event) {
           if (event.data && event.data.size) chunks.push(event.data);
@@ -1825,7 +1850,7 @@
       });
     });
 
-    var box = el('div', 'record-box');
+    box = el('div', 'record-box');
     box.appendChild(status);
     box.appendChild(btn);
     box.appendChild(playback);
@@ -3507,6 +3532,20 @@
         }, 400);
       });
       body.appendChild(submit);
+      // Q33 does not open the microphone. 跳過 is on every classification
+      // page so a learner can leave the whole item. hooks.onSkip advances
+      // the queue and does not mark the quiz passed.
+      var skip = el('button', 'btn contrast-skip', '跳過');
+      skip.type = 'button';
+      skip.addEventListener('click', function () {
+        if (advancing) return;
+        if (!hooks.onSkip) return;
+        advancing = true;
+        submit.disabled = true;
+        skip.disabled = true;
+        hooks.onSkip(quiz);
+      });
+      body.appendChild(skip);
     }
 
     function renderSlide() {
@@ -4350,6 +4389,15 @@
               try { yifaDone.scrollIntoView(false); } catch (e8) { /* ignore */ }
             }
           },
+          onSkip: function () {
+            if (yifaLeft || yifaRecording) return;
+            yifaLeft = true;
+            try {
+              if (typeof global.scrollTo === 'function') global.scrollTo(0, 0);
+            } catch (eSkip) { /* ignore */ }
+            releaseRecorder();
+            if (hooks.onSkip) hooks.onSkip(quiz);
+          },
         });
         body.appendChild(yifaDone);
         return;
@@ -4363,6 +4411,7 @@
         // ones. Stop, the 5s auto-stop, and 再錄一次 do not download or
         // post. 完成 posts the current take, then leaves. A failed post
         // still leaves. 完成 stays hidden until one take has finished.
+        // If the mic cannot be opened, 跳過 leaves without posting.
         var spokenName = slide.prompt != null ? String(slide.prompt) : '';
         var spokenLabel = slide.prompt_label != null ? String(slide.prompt_label) : NAME_SPOKEN_PROMPT_LABEL;
         var spokenInstruction = slide.instruction != null ? String(slide.instruction) : NAME_SPOKEN_INSTRUCTION;
@@ -4406,6 +4455,15 @@
             } catch (e12) {
               try { nameDone.scrollIntoView(false); } catch (e13) { /* ignore */ }
             }
+          },
+          onSkip: function () {
+            if (nameLeft || nameRecording) return;
+            nameLeft = true;
+            try {
+              if (typeof global.scrollTo === 'function') global.scrollTo(0, 0);
+            } catch (eSkip) { /* ignore */ }
+            releaseRecorder();
+            if (hooks.onSkip) hooks.onSkip(quiz);
           },
         });
         body.appendChild(nameDone);

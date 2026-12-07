@@ -2088,6 +2088,53 @@ test('路地の failed submit marks the placed-right card and not the contaminat
   }
 });
 
+test('Q33 has no microphone and 跳過 leaves the item without a pass', function () {
+  installDom();
+  let mediaCalls = 0;
+  Object.defineProperty(global, 'navigator', {
+    configurable: true,
+    writable: true,
+    value: {
+      mediaDevices: {
+        getUserMedia: function () {
+          mediaCalls += 1;
+          return Promise.reject(new Error('denied'));
+        },
+      },
+    },
+  });
+  const quiz = loadQuiz();
+  const root = document.createElement('div');
+  let passed = 0;
+  let skipped = 0;
+  const prevRandom = Math.random;
+  Math.random = function () { return 0; };
+  try {
+    QuizRunner.run(quiz, root, {
+      onPass: function () { passed += 1; },
+      onSkip: function () { skipped += 1; },
+    });
+    assert.ok(statusText(root).indexOf('1/2') !== -1, statusText(root));
+    assert.strictEqual(mediaCalls, 0);
+    assert.ok(!find(root, function (node) { return node.textContent === '開始錄音'; }));
+    assert.ok(!find(root, function (node) { return node.className === 'record-box'; }));
+    const skip = find(root, function (node) {
+      return node.tagName === 'BUTTON' && node.textContent === '跳過';
+    });
+    const submit = find(root, function (node) { return node.textContent === '提交'; });
+    assert.ok(skip);
+    assert.ok(submit);
+    assert.notStrictEqual(skip, submit);
+    click(skip);
+    assert.strictEqual(skipped, 1);
+    assert.strictEqual(passed, 0);
+    assert.strictEqual(mediaCalls, 0);
+    assert.ok(statusText(root).indexOf('1/2') !== -1, statusText(root));
+  } finally {
+    Math.random = prevRandom;
+  }
+});
+
 if (failed.length) {
   console.error(failed.length + ' failed');
   process.exit(1);
