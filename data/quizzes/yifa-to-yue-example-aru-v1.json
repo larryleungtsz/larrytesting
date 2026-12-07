@@ -1,0 +1,535 @@
+{
+  "quiz_id": "yifa-to-yue-example-aru-v1",
+  "objective": "yifa_to_yue_example",
+  "official_objective_id": null,
+  "objective_status": "pending-lock",
+  "objective_note": "官方 objective id 仍未鎖定；唔好捏造官方 objective id。",
+  "objective_key_note": "測試站 runner 用嘅內部 key。唔係官方 objective id。official_objective_id 仍然係 null。",
+  "objective_name": "譯法 → 揀返廣東話例子",
+  "q_number": "Q36",
+  "question_title": "譯法 → 揀返廣東話例子",
+  "question_title_note": "題名已由 Larry（t1665u）改鎖為「譯法 → 揀返廣東話例子」；舊稱「譯法 → 揀返場合」不再使用。",
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 6,
+    "text": "ある",
+    "name": "ある",
+    "lexicon_url": "https://app.notion.com/p/4013b2a7295681cd8108c4b3a4e31651"
+  },
+  "item_spec": {
+    "prompt": "見到已確認譯法短名，揀返呢個譯法啱用嘅廣東話場合。選項用已刪走譯法短名嘅完整粵譯充當情況。",
+    "surface": {
+      "show_yifa_short_only": true,
+      "label_above_short": "譯法",
+      "hide_chunk_name": true,
+      "hide_japanese_example": true,
+      "hide_audio": true
+    },
+    "answer_format": "4選2",
+    "grading": {
+      "require_exactly_two_selections_before_check": true,
+      "pass_requires_both_correct": true,
+      "on_fail_message": "情況不對",
+      "on_fail_allow_retry": true,
+      "on_fail_do_not_reveal_answers": true,
+      "on_pass_go_to_next_page": true
+    },
+    "correct_selection_rule": "從該頁 correct_pool（3 組）於 runtime 隨機抽 2 組做正解；草稿唔鎖死抽邊兩組。",
+    "distractor_rule": "用材料包 suggested_distractors 兩句之 cleaned_yue；必須跨 chunk；遵守互抽／迴避禁令。",
+    "notes": [
+      "唔引入待確認頻率斷言。",
+      "唔需要音檔。",
+      "殘留（見落部分殘句、ある S1「喺」電報體等）已接受，唔自行改寫選項去修好。"
+    ]
+  },
+  "page_order": "randomizable",
+  "page_order_note": "稿內頁序僅為草稿呈現次序，可隨機化；唔係必須固定序。",
+  "pages": [
+    {
+      "sense": "S3",
+      "sense_title": "ある｜S3｜舉行／發生（活動、事件）",
+      "tid": "S3-T2",
+      "yifa_short": "發生",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a72956812f83b6eb5e0a9b7ac8",
+      "qd_flags": [],
+      "common_word_note": null,
+      "correct_pool": [
+        {
+          "id": "S3-T2-E1",
+          "cleaned_yue": "噚晚半夜突然輕微地震，廳盞吊燈輕輕搖咗幾下。",
+          "original_yue": "噚晚半夜突然發生輕微地震，廳盞吊燈輕輕搖咗幾下。",
+          "deletion_note": "刪「發生」，前面時間詞同後果已可成句。"
+        },
+        {
+          "id": "S3-T2-E2",
+          "cleaned_yue": "打風嗰晚舊區短暫停電，好彩半個鐘就整返好。",
+          "original_yue": "打風嗰晚舊區發生短暫停電，好彩半個鐘就整返好。",
+          "deletion_note": "刪「發生」。"
+        },
+        {
+          "id": "S3-T2-E3",
+          "cleaned_yue": "去旅行之前買定保險，萬一中途有乜嘢意外都有保障。",
+          "original_yue": "去旅行之前買定保險，萬一中途發生乜嘢意外都有保障。",
+          "deletion_note": "刪目標「發生」，補回常用「有乜嘢意外」令假設句可讀。此句含「有」，唔拿去給 ある「有」做干擾。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw": 2,
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "草稿保留完整 3 組正解池；正式出題時先隨機抽 2；唔鎖死抽邊兩組。"
+      },
+      "distractors": [
+        {
+          "cleaned_yue": "隔離位同事唔鍾意搞散水宴，最後一日返工執完嘢就走咗。",
+          "original_yue": "隔離位同事唔鍾意搞散水宴，最後一日返工執完嘢就靜雞雞走咗。",
+          "source_chunk": "ひっそりと",
+          "source_sense": "S2",
+          "source_sense_title": "ひっそりと｜S2｜低調唔張揚、唔惹人注目",
+          "source_yifa": "靜雞雞",
+          "source_eid": "S2-T2-E1",
+          "why_distant": "來源係 ひっそりと S2「靜雞雞」同事散水唔搞宴、執完嘢就走，屬離職方式，同地震、打風停電、旅行保險意外都唔似。因 狭い S2「細」E3 改為跳過，不再用「阿婆行唔到遠路」句。"
+        },
+        {
+          "cleaned_yue": "門口貼住告示，提醒客人唔可以隨便影相。",
+          "original_yue": "門口貼住告示，提醒客人喺舖入面唔可以隨便影相。",
+          "source_chunk": "店で",
+          "source_sense": "S1",
+          "source_sense_title": "店で｜S1｜作為動作進行嘅場所",
+          "source_yifa": "喺舖入面",
+          "source_eid": "S1-T3-E3",
+          "why_distant": "來源係 店で S1「喺舖入面」門口告示唔可以隨便影相，屬場地規例，同事故發生距離夠遠。"
+        }
+      ]
+    },
+    {
+      "sense": "S1",
+      "sense_title": "ある｜S1｜存在／位於某處",
+      "tid": "S1-T1",
+      "yifa_short": "喺",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a7295681b1afa6d50240c40866",
+      "qd_flags": [
+        "三組改為只刪「喺」（E1 連失去依附嘅「就」），以逗號並列主語同原文位置語，唔另造謂語。請 QD 確認此刪法是否仍可讀、仍承載所在場面。"
+      ],
+      "common_word_note": "「喺」係常用字，只刪表示所在嘅目標段，原文位置語全部保留，以逗號把主語同位置語並列，唔另造「放咗／面對」等謂語。兩條建議干擾刪走後都不含「喺」。",
+      "correct_pool": [
+        {
+          "id": "S1-T1-E1",
+          "cleaned_yue": "你條車匙，玄關個鞋櫃面，出門唔好又搵唔到。",
+          "original_yue": "你條車匙就喺玄關個鞋櫃面，出門唔好又搵唔到。",
+          "deletion_note": "「喺」係常用字：只刪所在動詞「喺」，連失去依附嘅「就」一齊撤；主語同原文位置語「玄關個鞋櫃面」並列，唔補「放咗」等新謂語。"
+        },
+        {
+          "id": "S1-T1-E2",
+          "cleaned_yue": "間郵局，醫院正門對面，過條馬路就行到。",
+          "original_yue": "間郵局喺醫院正門對面，過條馬路就行到。",
+          "deletion_note": "只刪「喺」；保留原文已有嘅「醫院正門對面」，唔改成「面對」。"
+        },
+        {
+          "id": "S1-T1-E3",
+          "cleaned_yue": "份最新簡報嘅備份，共用雲端個資料夾入面，你直接下載就得。",
+          "original_yue": "份最新簡報嘅備份喺共用雲端個資料夾入面，你直接下載就得。",
+          "deletion_note": "只刪「喺」；保留原文位置語「共用雲端個資料夾入面」，唔補「放咗」。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw": 2,
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "草稿保留完整 3 組正解池；正式出題時先隨機抽 2；唔鎖死抽邊兩組。"
+      },
+      "distractors": [
+        {
+          "cleaned_yue": "佢見隔離組攞獎就酸溜溜。",
+          "original_yue": "佢見隔離組攞獎就酸溜溜，個個都話佢太小器。",
+          "source_chunk": "狭い",
+          "source_sense": "S3",
+          "source_sense_title": "狭い｜S3｜氣量／心胸狹隘",
+          "source_yifa": "小器",
+          "source_eid": "S3-T2-E3",
+          "why_distant": "來源係 狭い S3「小器」見隔離組攞獎酸溜溜，屬性格，同車匙放鞋櫃、郵局對住醫院、雲端備份都唔似。干擾刪走後無「喺」。"
+        },
+        {
+          "cleaned_yue": "打羽毛球對住強手，好快連輸幾分，俾人拉開距離。",
+          "original_yue": "打羽毛球對住強手，一鬆懈就好快連輸幾分，俾人拉開距離。",
+          "source_chunk": "気を抜くと",
+          "source_sense": "S1",
+          "source_sense_title": "気を抜くと｜S1｜放鬆警覺或專注力而招致後果",
+          "source_yifa": "一鬆懈就",
+          "source_eid": "S1-T1-E1",
+          "why_distant": "來源係 気を抜くと S1「一鬆懈就」羽毛球連輸，屬比賽，同物件所在距離夠遠。干擾刪走後無「喺」。"
+        }
+      ]
+    },
+    {
+      "sense": "S3",
+      "sense_title": "ある｜S3｜舉行／發生（活動、事件）",
+      "tid": "S3-T1",
+      "yifa_short": "有",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a72956812f83b6eb5e0a9b7ac8",
+      "qd_flags": [],
+      "common_word_note": "「有」係常用字，只刪舉行／出現義目標段。建議干擾刪走後不含「有」。",
+      "correct_pool": [
+        {
+          "id": "S3-T1-E1",
+          "cleaned_yue": "聽日下晝三點我個牙醫預約，要早半個鐘走。",
+          "original_yue": "聽日下晝三點我有個牙醫預約，要早半個鐘走。",
+          "deletion_note": "只刪舉行／存在動詞「有」。"
+        },
+        {
+          "id": "S3-T1-E2",
+          "cleaned_yue": "下個禮拜一朝早九點全公司年度大會，記住唔好遲到。",
+          "original_yue": "下個禮拜一朝早九點全公司有年度大會，記住唔好遲到。",
+          "deletion_note": "只刪「有」。"
+        },
+        {
+          "id": "S3-T1-E3",
+          "cleaned_yue": "面試完過咗三日，人事部頭先終於電話嚟通知結果。",
+          "original_yue": "面試完過咗三日，人事部頭先終於有電話嚟通知結果。",
+          "deletion_note": "只刪「有」。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw": 2,
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "草稿保留完整 3 組正解池；正式出題時先隨機抽 2；唔鎖死抽邊兩組。"
+      },
+      "distractors": [
+        {
+          "cleaned_yue": "條泥路一直向山谷延伸，行咗大半個鐘都仲未見盡頭。",
+          "original_yue": "條泥路一直向山谷深處延伸，行咗大半個鐘都仲未見盡頭。",
+          "source_chunk": "奥に",
+          "source_sense": "S2",
+          "source_sense_title": "奥に｜S2｜朝向空間內部或更深處移動／延伸（方向終點）",
+          "source_yifa": "向…深處",
+          "source_eid": "S2-T2-E1",
+          "why_distant": "來源係 奥に S2「向…深處」泥路向山谷延伸未見盡頭，刪走後無「有」，屬山路方向，同牙醫預約、年度大會、人事電話都唔似。"
+        },
+        {
+          "cleaned_yue": "公眾假期返寫字樓拎文件，成層樓連冷氣都冇開。",
+          "original_yue": "公眾假期返寫字樓拎文件，成層樓靜英英，連冷氣都冇開。",
+          "source_chunk": "ひっそりと",
+          "source_sense": "S1",
+          "source_sense_title": "ひっそりと｜S1｜安靜無聲、冇人聲動靜",
+          "source_yifa": "靜英英",
+          "source_eid": "S1-T2-E2",
+          "why_distant": "來源係 ひっそりと S1「靜英英」公眾假期寫字樓連冷氣都冇開，刪走後無「有」（「冇」唔等同「有」），屬假期辦公室，同舉行會議／預約距離夠遠。"
+        }
+      ]
+    },
+    {
+      "sense": "S1",
+      "sense_title": "ある｜S1｜存在／位於某處",
+      "tid": "S1-T2",
+      "yifa_short": "有",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a7295681b1afa6d50240c40866",
+      "qd_flags": [],
+      "common_word_note": "「有」係常用字，只刪存在動詞嗰一段。建議干擾均揀刪走後不含「有」嘅句子。",
+      "correct_pool": [
+        {
+          "id": "S1-T2-E1",
+          "cleaned_yue": "屋苑樓下一間廿四小時自助洗衣場，幾夜洗衫都方便。",
+          "original_yue": "屋苑樓下有間廿四小時自助洗衣場，幾夜洗衫都方便。",
+          "deletion_note": "「有」係常用字：只刪存在動詞「有」，留「一間…洗衣場」作場面。"
+        },
+        {
+          "id": "S1-T2-E2",
+          "cleaned_yue": "客廳天花板牆角一條細裂紋，落大雨之前最好搵師傅睇下。",
+          "original_yue": "客廳天花板牆角有條細裂紋，落大雨之前最好搵師傅睇下。",
+          "deletion_note": "只刪存在動詞「有」。"
+        },
+        {
+          "id": "S1-T2-E3",
+          "cleaned_yue": "走廊尾左邊一個走火梯出口，緊急情況可以直接落地下。",
+          "original_yue": "走廊尾左邊有個走火梯出口，有緊急情況可以直接落地下。",
+          "deletion_note": "第一個「有」係目標存在動詞，刪走；第二個「有緊急情況」係假設連接，為免同目標短名互揭，一併改為「緊急情況可以直接落地下」。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw": 2,
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "草稿保留完整 3 組正解池；正式出題時先隨機抽 2；唔鎖死抽邊兩組。"
+      },
+      "distractors": [
+        {
+          "cleaned_yue": "份說明書寫得簡單，睇兩眼就明點樣砌。",
+          "original_yue": "份說明書寫得極簡單，睇兩眼就明點樣砌。",
+          "source_chunk": "極く",
+          "source_sense": "S1",
+          "source_sense_title": "極く｜S1｜程度極高",
+          "source_yifa": "極",
+          "source_eid": "S1-T2-E3",
+          "why_distant": "來源係 極く「極」說明書寫得簡單，刪走後無「有」，屬文件說明，同樓下洗衣場、天花裂紋、走火梯出口都唔似。已避開 店で 舖頭場面，以免同「有間洗衣場」撞店舖存在。"
+        },
+        {
+          "cleaned_yue": "嗰位影帝退休之後搬去郊區過日子，唔再接受訪問。",
+          "original_yue": "嗰位影帝退休之後搬去郊區低調咁過日子，唔再接受訪問。",
+          "source_chunk": "ひっそりと",
+          "source_sense": "S2",
+          "source_sense_title": "ひっそりと｜S2｜低調唔張揚、唔惹人注目",
+          "source_yifa": "低調咁",
+          "source_eid": "S2-T1-E1",
+          "why_distant": "來源係 ひっそりと S2「低調咁」影帝退休，刪走後無「有」，屬人物生活，同某處存在某物距離夠遠。"
+        }
+      ]
+    },
+    {
+      "sense": "S4",
+      "sense_title": "ある｜S4｜達到某個數量／尺度",
+      "tid": "S4-T1",
+      "yifa_short": "有",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a7295681688c1cf1b4a61d8818",
+      "qd_flags": [],
+      "common_word_note": "「有」係常用字，只刪表數量／尺度嗰個「有」。建議干擾刪走後不含「有」。",
+      "correct_pool": [
+        {
+          "id": "S4-T1-E1",
+          "cleaned_yue": "個行李箱塞滿手信之後廿四公斤，啱啱貼住航空公司上限。",
+          "original_yue": "個行李箱塞滿手信之後有廿四公斤，啱啱貼住航空公司上限。",
+          "deletion_note": "只刪表數量嘅目標「有」。"
+        },
+        {
+          "id": "S4-T1-E2",
+          "cleaned_yue": "呢座舊工廈樓底四米高，望落比一般寫字樓開揚好多。",
+          "original_yue": "呢座舊工廈樓底有四米高，望落比一般寫字樓開揚好多。",
+          "deletion_note": "只刪「有」。"
+        },
+        {
+          "id": "S4-T1-E3",
+          "cleaned_yue": "由火車站行去個觀景台兩公里，行過去大概要半個鐘。",
+          "original_yue": "由火車站行去個觀景台有兩公里，行過去大概要半個鐘。",
+          "deletion_note": "只刪「有」。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw": 2,
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "草稿保留完整 3 組正解池；正式出題時先隨機抽 2；唔鎖死抽邊兩組。"
+      },
+      "distractors": [
+        {
+          "cleaned_yue": "隔離位同事唔鍾意搞散水宴，最後一日返工執完嘢就走咗。",
+          "original_yue": "隔離位同事唔鍾意搞散水宴，最後一日返工執完嘢就靜雞雞走咗。",
+          "source_chunk": "ひっそりと",
+          "source_sense": "S2",
+          "source_sense_title": "ひっそりと｜S2｜低調唔張揚、唔惹人注目",
+          "source_yifa": "靜雞雞",
+          "source_eid": "S2-T2-E1",
+          "why_distant": "來源係 ひっそりと S2「靜雞雞」同事散水唔搞宴就走，刪走後無「有」，屬離職方式，同行李箱廿四公斤、樓底四米、路程兩公里都唔似。"
+        },
+        {
+          "cleaned_yue": "間舖個門面普通，但係食物水準真係令人驚喜。",
+          "original_yue": "間舖個門面非常普通，但係食物水準真係令人驚喜。",
+          "source_chunk": "極く",
+          "source_sense": "S1",
+          "source_sense_title": "極く｜S1｜程度極高",
+          "source_yifa": "非常",
+          "source_eid": "S1-T4-E1",
+          "why_distant": "來源係 極く「非常」舖面普通但食物有驚喜，刪走後無「有」；雖然提到舖面，但係食物質素對比，同度量數字場面仍然唔同。若 QD 覺得舖面仍然近「有間舖」存在義，可改用其他無「有」句。"
+        }
+      ]
+    },
+    {
+      "sense": "S2",
+      "sense_title": "ある｜S2｜擁有／具備（條件、資源、特質）",
+      "tid": "S2-T1",
+      "yifa_short": "有",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a7295681dba0edd62e727d3325",
+      "qd_flags": [],
+      "common_word_note": "「有」係常用字，只刪具備義目標段。建議干擾刪走後不含「有」。",
+      "correct_pool": [
+        {
+          "id": "S2-T1-E1",
+          "cleaned_yue": "佢做過五年物流管理，處理跨國清關。",
+          "original_yue": "佢做過五年物流管理，處理跨國清關好有經驗。",
+          "deletion_note": "刪「好有經驗」成段目標述語；前句已可獨立說明資歷場面。"
+        },
+        {
+          "id": "S2-T1-E2",
+          "cleaned_yue": "呢對行山鞋個底啲防滑紋，行濕滑石面穩陣好多。",
+          "original_yue": "呢對行山鞋個底有防滑紋，行濕滑石面穩陣好多。",
+          "deletion_note": "只刪具備動詞「有」，補量詞「啲」令名詞組可讀。"
+        },
+        {
+          "id": "S2-T1-E3",
+          "cleaned_yue": "今次比賽對手好強，但佢練咗大半年。",
+          "original_yue": "今次比賽對手好強，但佢練咗大半年，心入面都幾有把握。",
+          "deletion_note": "刪「心入面都幾有把握」；前面「對手好強但練咗大半年」已可成句。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw": 2,
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "草稿保留完整 3 組正解池；正式出題時先隨機抽 2；唔鎖死抽邊兩組。"
+      },
+      "distractors": [
+        {
+          "cleaned_yue": "舊區石板地落完雨好跣，着平底鞋行要小心啲。",
+          "original_yue": "舊區巷仔嘅石板地落完雨好跣，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_sense": "S1",
+          "source_sense_title": "路地の｜S1｜建築物之間嘅狹窄通道（作修飾／所屬）",
+          "source_yifa": "巷仔嘅",
+          "source_eid": "S1-T1-E1",
+          "why_distant": "來源係 路地の「巷仔嘅」舊區石板地落雨好跣，刪走後無「有」，屬路面狀況，同清關經驗、鞋底防滑、比賽把握都唔似。"
+        },
+        {
+          "cleaned_yue": "成個禮拜日日開會頂到尾，到禮拜五放工，成身痠痛先湧出嚟。",
+          "original_yue": "成個禮拜日日開會頂到尾，到禮拜五放工一放鬆落嚟，成身痠痛先湧出嚟。",
+          "source_chunk": "気を抜くと",
+          "source_sense": "S2",
+          "source_sense_title": "気を抜くと｜S2｜高壓後卸下緊繃狀態而出現身心反應",
+          "source_yifa": "一放鬆落嚟就",
+          "source_eid": "S2-T1-E3",
+          "why_distant": "來源係 気を抜くと S2「一放鬆落嚟就」開完會禮拜五放工先覺痠痛，刪走後無「有」，屬身體反應，同具備條件／特質距離夠遠。"
+        }
+      ]
+    },
+    {
+      "sense": "S2",
+      "sense_title": "ある｜S2｜擁有／具備（條件、資源、特質）",
+      "tid": "S2-T2",
+      "yifa_short": "帶有",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a7295681dba0edd62e727d3325",
+      "qd_flags": [],
+      "common_word_note": null,
+      "correct_pool": [
+        {
+          "id": "S2-T2-E1",
+          "cleaned_yue": "呢張新買嘅實木書枱一陣淡淡嘅杉木香，聞落好舒服。",
+          "original_yue": "呢張新買嘅實木書枱帶有陣淡淡嘅杉木香，聞落好舒服。",
+          "deletion_note": "刪「帶有」，留氣味場面；「一陣…香」可讀。"
+        },
+        {
+          "id": "S2-T2-E2",
+          "cleaned_yue": "呢款非洲單品咖啡豆沖出嚟少少莓果酸味，唔會太苦。",
+          "original_yue": "呢款非洲單品咖啡豆沖出嚟帶有少少莓果酸味，唔會太苦。",
+          "deletion_note": "刪「帶有」；「少少」唔係本譯法，保留。本句唔拿去給 少しでも 做干擾。"
+        },
+        {
+          "id": "S2-T2-E3",
+          "cleaned_yue": "佢嗰句說話表面客氣，聽真啲其實幾分諷刺。",
+          "original_yue": "佢嗰句說話表面客氣，聽真啲其實帶有幾分諷刺。",
+          "deletion_note": "刪「帶有」。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw": 2,
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "草稿保留完整 3 組正解池；正式出題時先隨機抽 2；唔鎖死抽邊兩組。"
+      },
+      "distractors": [
+        {
+          "cleaned_yue": "舊式大廈部𨋢，企四個人再加部買餸車已經郁唔到。",
+          "original_yue": "舊式大廈部𨋢好逼，企四個人再加部買餸車已經郁唔到。",
+          "source_chunk": "狭い",
+          "source_sense": "S1",
+          "source_sense_title": "狭い｜S1｜空間／寬度狹小",
+          "source_yifa": "逼",
+          "source_eid": "S1-T3-E1",
+          "why_distant": "來源係 狭い S1「逼」舊式大廈𨋢企四個人加買餸車，屬擠迫空間，同杉木香、咖啡酸味、說話諷刺都唔似。"
+        },
+        {
+          "cleaned_yue": "工作群組一日彈幾百條訊息，最緊要嗰句改期通知。",
+          "original_yue": "工作群組一日彈幾百條訊息，會唔小心睇漏最緊要嗰句改期通知都唔出奇。",
+          "source_chunk": "見落としてしまう",
+          "source_sense": "S1",
+          "source_sense_title": "見落としてしまう｜S1｜視覺上冇睇到、唔小心睇漏眼前事物",
+          "source_yifa": "會唔小心睇漏",
+          "source_eid": "S1-T1-E3",
+          "why_distant": "來源係 見落としてしまう S1「會唔小心睇漏」工作群組訊息同改期通知，屬通訊場面，同「帶有某特質」距離夠遠。"
+        }
+      ]
+    },
+    {
+      "sense": "S4",
+      "sense_title": "ある｜S4｜達到某個數量／尺度",
+      "tid": "S4-T2",
+      "yifa_short": "去到",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a7295681688c1cf1b4a61d8818",
+      "qd_flags": [],
+      "common_word_note": null,
+      "correct_pool": [
+        {
+          "id": "S4-T2-E1",
+          "cleaned_yue": "成條環島單車徑總長度三十公里，新手踩晒會幾吃力。",
+          "original_yue": "成條環島單車徑總長度去到三十公里，新手踩晒會幾吃力。",
+          "deletion_note": "刪「去到」。"
+        },
+        {
+          "id": "S4-T2-E2",
+          "cleaned_yue": "呢棵古樟樹嘅樹齡據講三百年，成條村細細個已經見到佢。",
+          "original_yue": "呢棵古樟樹嘅樹齡據講去到三百年，成條村細細個已經見到佢。",
+          "deletion_note": "刪「去到」；「細細個」嘅「細」唔係本譯法，保留。"
+        },
+        {
+          "id": "S4-T2-E3",
+          "cleaned_yue": "搬屋嗰張實木餐枱重到嚇親人，成張枱八十公斤。",
+          "original_yue": "搬屋嗰張實木餐枱重到嚇親人，成張枱去到八十公斤。",
+          "deletion_note": "刪「去到」。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw": 2,
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "草稿保留完整 3 組正解池；正式出題時先隨機抽 2；唔鎖死抽邊兩組。"
+      },
+      "distractors": [
+        {
+          "cleaned_yue": "同事唔小心整瀉佢杯水都即刻道咗歉，仲要記仇成個月。",
+          "original_yue": "同事唔小心整瀉佢杯水都即刻道咗歉，仲要記仇成個月，未免太小器。",
+          "source_chunk": "狭い",
+          "source_sense": "S3",
+          "source_sense_title": "狭い｜S3｜氣量／心胸狹隘",
+          "source_yifa": "小器",
+          "source_eid": "S3-T2-E2",
+          "why_distant": "來源係 狭い S3「小器」同事瀉水杯都記仇成個月，屬性格，同單車徑三十公里、樹齡三百年、餐枱八十公斤都唔似。已避開 極く「條路去到後段」（含「去到」）同 奥に 泥路行大半個鐘（路程長度接近）。"
+        },
+        {
+          "cleaned_yue": "間公司只顧住守住舊產品，市場消費習慣已經慢慢轉向。",
+          "original_yue": "間公司只顧住守住舊產品，分分鐘會唔覺意留意唔到市場消費習慣已經慢慢轉向。",
+          "source_chunk": "見落としてしまう",
+          "source_sense": "S2",
+          "source_sense_title": "見落としてしまう｜S2｜認知或觀察上唔小心忽略咗關鍵問題／徵兆",
+          "source_yifa": "會唔覺意留意唔到",
+          "source_eid": "S2-T2-E3",
+          "why_distant": "來源係 見落としてしまう S2「會唔覺意留意唔到」公司守舊產品、市場習慣轉向，屬市場觀察，同度量數字距離夠遠。"
+        }
+      ]
+    }
+  ],
+  "page_count": 8,
+  "skipped_in_this_chunk": [],
+  "runtime_skipped_due_to_incomplete_material": [],
+  "mutual_exclusion_notes": [
+    "極く 同 狭い S1／路地の 唔互抽巷／窄位句（干擾層已跟材料包）。",
+    "気を抜くと S1 同 見落としてしまう 唔互抽。",
+    "店で S2 同 ある S1 唔互抽。",
+    "其他包內 qd_flags／建議迴避一併遵守；唔自行改寫選項。"
+  ],
+  "source_note": "Option text, correct_pool, and distractors are copied from the reviewed Q36 drafts. cleaned_yue and original_yue are unchanged."
+}

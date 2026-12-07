@@ -1,0 +1,297 @@
+{
+  "quiz_id": "yifa-to-yue-example-miotoshiteshimau-v1",
+  "objective": "yifa_to_yue_example",
+  "official_objective_id": null,
+  "objective_status": "pending-lock",
+  "objective_note": "官方 objective id 仍未鎖定；唔好捏造官方 objective id。",
+  "objective_key_note": "測試站 runner 用嘅內部 key。唔係官方 objective id。official_objective_id 仍然係 null。",
+  "objective_name": "譯法 → 揀返廣東話例子",
+  "q_number": "Q36",
+  "question_title": "譯法 → 揀返廣東話例子",
+  "question_title_note": "題名已由 Larry（t1665u）改鎖為「譯法 → 揀返廣東話例子」；舊稱「譯法 → 揀返場合」不再使用。",
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 10,
+    "text": "見落としてしまう",
+    "name": "見落としてしまう",
+    "lexicon_url": "https://app.notion.com/p/4113b2a72956817ea597c2437d7dcac9"
+  },
+  "item_spec": {
+    "prompt": "見到已確認譯法短名，揀返呢個譯法啱用嘅廣東話場合。選項用已刪走譯法短名嘅完整粵譯充當情況。",
+    "surface": {
+      "show_yifa_short_only": true,
+      "label_above_short": "譯法",
+      "hide_chunk_name": true,
+      "hide_japanese_example": true,
+      "hide_audio": true
+    },
+    "answer_format": "4選2",
+    "grading": {
+      "require_exactly_two_selections_before_check": true,
+      "pass_requires_both_correct": true,
+      "on_fail_message": "情況不對",
+      "on_fail_allow_retry": true,
+      "on_fail_do_not_reveal_answers": true,
+      "on_pass_go_to_next_page": true
+    },
+    "correct_selection_rule": "從該頁 correct_pool（3 組）於 runtime 隨機抽 2 組做正解；草稿唔鎖死抽邊兩組。",
+    "distractor_rule": "用材料包 suggested_distractors 兩句之 cleaned_yue；必須跨 chunk；遵守互抽／迴避禁令。",
+    "notes": [
+      "唔引入待確認頻率斷言。",
+      "唔需要音檔。",
+      "殘留（見落部分殘句、ある S1「喺」電報體等）已接受，唔自行改寫選項去修好。"
+    ]
+  },
+  "page_order": "randomizable",
+  "page_order_note": "稿內頁序僅為草稿呈現次序，可隨機化；唔係必須固定序。",
+  "pages": [
+    {
+      "sense": "S1",
+      "sense_title": "見落としてしまう｜S1｜視覺上冇睇到、唔小心睇漏眼前事物",
+      "tid": "S1-T2",
+      "yifa_short": "唔小心走漏眼",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a729568173aaace50f54871adc",
+      "qd_flags": [],
+      "common_word_note": null,
+      "correct_pool": [
+        {
+          "id": "S1-T2-E1",
+          "cleaned_yue": "印刷廠趕住出貨嗰陣，對版對得太急，頁腳有啲細微污漬。",
+          "original_yue": "印刷廠趕住出貨嗰陣，對版對得太急，頁腳有啲細微污漬好易唔小心走漏眼。",
+          "deletion_note": "刪「好易唔小心走漏眼」，留趕貨對版同頁腳污漬。"
+        },
+        {
+          "id": "S1-T2-E2",
+          "cleaned_yue": "臨飛之前執喼執得太倉卒，插喺牆腳個叉電器。",
+          "original_yue": "臨飛之前執喼執得太倉卒，插喺牆腳個叉電器成日會唔小心走漏眼。",
+          "deletion_note": "刪「成日會唔小心走漏眼」。"
+        },
+        {
+          "id": "S1-T2-E3",
+          "cleaned_yue": "做試卷如果唔習慣反去最後一頁背面望多眼，嗰題加分題。",
+          "original_yue": "做試卷如果唔習慣反去最後一頁背面望多眼，嗰題加分題分分鐘會唔小心走漏眼。",
+          "deletion_note": "只刪「分分鐘會唔小心走漏眼」，留「唔習慣反去背面」同加分題呢個對象，唔另造收束謂語。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw": 2,
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "草稿保留完整 3 組正解池；正式出題時先隨機抽 2；唔鎖死抽邊兩組。"
+      },
+      "distractors": [
+        {
+          "cleaned_yue": "雖然大家咁多年冇見，佢始終當你係最好嘅朋友。",
+          "original_yue": "雖然大家咁多年冇見，佢喺心底始終當你係最好嘅朋友。",
+          "source_chunk": "奥に",
+          "source_sense": "S3",
+          "source_sense_title": "奥に｜S3｜心理或抽象層面嘅深處",
+          "source_yifa": "喺心底",
+          "source_eid": "S3-T1-E3",
+          "why_distant": "來源係 奥に S3「喺心底」多年冇見仍當最好朋友，屬情誼，同印刷污漬、執喼叉電器、試卷背面加分題都唔似。已避開 気を抜くと S1。"
+        },
+        {
+          "cleaned_yue": "行幾日長途線之前佢減晒啲裝備，想個背囊輕身。",
+          "original_yue": "行幾日長途線之前佢減晒啲裝備，想個背囊盡量輕身少少。",
+          "source_chunk": "少しでも",
+          "source_sense": "S2",
+          "source_sense_title": "少しでも｜S2｜力求哪怕微少嘅改善或收穫",
+          "source_yifa": "盡量…少少",
+          "source_eid": "S2-T1-E3",
+          "why_distant": "來源係 少しでも S2「盡量…少少」減裝備想背囊輕身，屬行山裝備，同走漏眼場面距離夠遠。"
+        }
+      ]
+    },
+    {
+      "sense": "S2",
+      "sense_title": "見落としてしまう｜S2｜認知或觀察上唔小心忽略咗關鍵問題／徵兆",
+      "tid": "S2-T1",
+      "yifa_short": "會唔覺意忽略",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a72956816f9b4cee9581bd03df",
+      "qd_flags": [],
+      "common_word_note": null,
+      "correct_pool": [
+        {
+          "id": "S2-T1-E1",
+          "cleaned_yue": "做採購預算如果淨係睇眼前報價，長遠保養成本。",
+          "original_yue": "做採購預算如果淨係睇眼前報價，好容易會唔覺意忽略長遠保養成本。",
+          "deletion_note": "只刪「好容易會唔覺意忽略」，留「淨係睇眼前報價」同保養成本呢個會被忽略嘅對象，唔用「未計」頂替。"
+        },
+        {
+          "id": "S2-T1-E2",
+          "cleaned_yue": "團隊趕住出新功能，用戶私隱安全呢類潛在漏洞。",
+          "original_yue": "團隊趕住出新功能，成日會唔覺意忽略用戶私隱安全呢類潛在漏洞。",
+          "deletion_note": "只刪「成日會唔覺意忽略」，留趕出新功能同私隱漏洞呢個對象，唔用「未計」頂替。"
+        },
+        {
+          "id": "S2-T1-E3",
+          "cleaned_yue": "單靠考試分數去評價學生，佢哋真正面對嘅學習困難。",
+          "original_yue": "單靠考試分數去評價學生，就會唔覺意忽略佢哋真正面對嘅學習困難。",
+          "deletion_note": "只刪「就會唔覺意忽略」，留單靠分數評價同學習困難呢個對象。「真正面對」係原文修飾「學習困難」嘅字，唔係另造謂語。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw": 2,
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "草稿保留完整 3 組正解池；正式出題時先隨機抽 2；唔鎖死抽邊兩組。"
+      },
+      "distractors": [
+        {
+          "cleaned_yue": "大馬路塞死晒，司機叫我哋喺前面落車行捷徑過去。",
+          "original_yue": "大馬路塞死晒，司機叫我哋喺前面落車行橫巷嘅捷徑過去。",
+          "source_chunk": "路地の",
+          "source_sense": "S1",
+          "source_sense_title": "路地の｜S1｜建築物之間嘅狹窄通道（作修飾／所屬）",
+          "source_yifa": "橫巷嘅",
+          "source_eid": "S1-T2-E1",
+          "why_distant": "來源係 路地の「橫巷嘅」大馬路塞車、落車行捷徑，屬交通路線，同採購淨睇報價而留下保養成本、趕功能而留下私隱漏洞、單靠分數評價而留下學習困難都唔似。已避開 気を抜くと S1 同 奥に「潛意識偏見」（同「忽略問題」略近）。"
+        },
+        {
+          "cleaned_yue": "呢款非洲單品咖啡豆沖出嚟少少莓果酸味，唔會太苦。",
+          "original_yue": "呢款非洲單品咖啡豆沖出嚟帶有少少莓果酸味，唔會太苦。",
+          "source_chunk": "ある",
+          "source_sense": "S2",
+          "source_sense_title": "ある｜S2｜擁有／具備（條件、資源、特質）",
+          "source_yifa": "帶有",
+          "source_eid": "S2-T2-E2",
+          "why_distant": "來源係 ある S2「帶有」咖啡豆沖出嚟少少莓果酸味，屬味道描寫，同認知上忽略成本／風險／困難距離夠遠。"
+        }
+      ]
+    },
+    {
+      "sense": "S1",
+      "sense_title": "見落としてしまう｜S1｜視覺上冇睇到、唔小心睇漏眼前事物",
+      "tid": "S1-T1",
+      "yifa_short": "會唔小心睇漏",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a729568173aaace50f54871adc",
+      "qd_flags": [],
+      "common_word_note": null,
+      "correct_pool": [
+        {
+          "id": "S1-T1-E1",
+          "cleaned_yue": "份合約啲條款印得密密麻麻，掃得太快。",
+          "original_yue": "份合約啲條款印得密密麻麻，掃得太快就會唔小心睇漏。",
+          "deletion_note": "刪「就會唔小心睇漏」；「掃得太快」接住密密麻麻嘅條款，已可成場面。"
+        },
+        {
+          "id": "S1-T1-E2",
+          "cleaned_yue": "落暴雨嗰陣能見度低，唔熟路嘅司機去到分岔口，個指示牌。",
+          "original_yue": "落暴雨嗰陣能見度低，唔熟路嘅司機去到分岔口好易會唔小心睇漏個指示牌。",
+          "deletion_note": "只刪「好易會唔小心睇漏」，留暴雨、能見度低、分岔口同「個指示牌」呢個會被睇漏嘅對象，唔另造謂語。"
+        },
+        {
+          "id": "S1-T1-E3",
+          "cleaned_yue": "工作群組一日彈幾百條訊息，最緊要嗰句改期通知。",
+          "original_yue": "工作群組一日彈幾百條訊息，會唔小心睇漏最緊要嗰句改期通知都唔出奇。",
+          "deletion_note": "只刪「會唔小心睇漏…都唔出奇」，留訊息密集語境同改期通知呢個對象，唔換新動詞。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw": 2,
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "草稿保留完整 3 組正解池；正式出題時先隨機抽 2；唔鎖死抽邊兩組。"
+      },
+      "distractors": [
+        {
+          "cleaned_yue": "廉航經濟位前後，搭長途機對腳完全伸唔直。",
+          "original_yue": "廉航經濟位前後好逼，搭長途機對腳完全伸唔直。",
+          "source_chunk": "狭い",
+          "source_sense": "S1",
+          "source_sense_title": "狭い｜S1｜空間／寬度狹小",
+          "source_yifa": "逼",
+          "source_eid": "S1-T3-E2",
+          "why_distant": "來源係 狭い S1「逼」廉航經濟位對腳伸唔直，屬機艙擠迫，同密麻合約、暴雨分岔口指示牌、群組改期通知都唔似。已避開 気を抜くと S1，亦避開 極く T1-E1「稍微分心…錯過」、T1-E2「未必留意到招牌」（同「睇漏／錯過／留意唔到」太近）。"
+        },
+        {
+          "cleaned_yue": "如果件貨寄到嚟有爛，退貨運費會全部承擔。",
+          "original_yue": "如果件貨寄到嚟有爛，退貨運費會全部由舖頭承擔。",
+          "source_chunk": "店で",
+          "source_sense": "S3",
+          "source_sense_title": "店で｜S3｜以店舖作為負責或執行主體",
+          "source_yifa": "由舖頭",
+          "source_eid": "S3-T1-E1",
+          "why_distant": "來源係 店で S3「由舖頭」退貨運費全部承擔，屬售後責任，同視覺上睇漏距離夠遠。"
+        }
+      ]
+    },
+    {
+      "sense": "S2",
+      "sense_title": "見落としてしまう｜S2｜認知或觀察上唔小心忽略咗關鍵問題／徵兆",
+      "tid": "S2-T2",
+      "yifa_short": "會唔覺意留意唔到",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a72956816f9b4cee9581bd03df",
+      "qd_flags": [],
+      "common_word_note": null,
+      "correct_pool": [
+        {
+          "id": "S2-T2-E1",
+          "cleaned_yue": "平時返工太忙，屋企人情緒低落嘅微小訊號。",
+          "original_yue": "平時返工太忙，好容易會唔覺意留意唔到屋企人情緒低落嘅微小訊號。",
+          "deletion_note": "只刪「好容易會唔覺意留意唔到」，留返工太忙同屋企人情緒訊號呢個對象，唔用「未計」頂替。"
+        },
+        {
+          "id": "S2-T2-E2",
+          "cleaned_yue": "老人家好少主動喊痛，唔細心問，身體早期嘅警號。",
+          "original_yue": "老人家好少主動喊痛，唔細心問就會唔覺意留意唔到身體早期嘅警號。",
+          "deletion_note": "只刪「就會唔覺意留意唔到」，留「少主動喊痛／唔細心問」同身體警號呢個對象，唔用「未計」頂替。"
+        },
+        {
+          "id": "S2-T2-E3",
+          "cleaned_yue": "間公司只顧住守住舊產品，市場消費習慣已經慢慢轉向。",
+          "original_yue": "間公司只顧住守住舊產品，分分鐘會唔覺意留意唔到市場消費習慣已經慢慢轉向。",
+          "deletion_note": "刪「分分鐘會唔覺意留意唔到」，後段本身已可獨立成句。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw": 2,
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "草稿保留完整 3 組正解池；正式出題時先隨機抽 2；唔鎖死抽邊兩組。"
+      },
+      "distractors": [
+        {
+          "cleaned_yue": "呢科太冷門，畢業之後出路，好多人最後都要轉行。",
+          "original_yue": "呢科太冷門，畢業之後出路好窄，好多人最後都要轉行。",
+          "source_chunk": "狭い",
+          "source_sense": "S2",
+          "source_sense_title": "狭い｜S2｜範圍／界限有限",
+          "source_yifa": "窄",
+          "source_eid": "S2-T1-E2",
+          "why_distant": "來源係 狭い S2「窄」冷門科目好多人轉行，屬出路，同家人情緒訊號、長者身體警號、市場習慣轉向都唔似。"
+        },
+        {
+          "cleaned_yue": "阿媽生日個蛋糕我早三日已經訂定，費事臨時賣晒。",
+          "original_yue": "阿媽生日個蛋糕我早三日已經喺間舖訂定，費事臨時賣晒。",
+          "source_chunk": "店で",
+          "source_sense": "S1",
+          "source_sense_title": "店で｜S1｜作為動作進行嘅場所",
+          "source_yifa": "喺間舖",
+          "source_eid": "S1-T2-E2",
+          "why_distant": "來源係 店で S1「喺間舖」早三日訂定生日蛋糕，屬預訂，同觀察上留意唔到徵兆距離夠遠。"
+        }
+      ]
+    }
+  ],
+  "page_count": 4,
+  "skipped_in_this_chunk": [],
+  "runtime_skipped_due_to_incomplete_material": [],
+  "mutual_exclusion_notes": [
+    "極く 同 狭い S1／路地の 唔互抽巷／窄位句（干擾層已跟材料包）。",
+    "気を抜くと S1 同 見落としてしまう 唔互抽。",
+    "店で S2 同 ある S1 唔互抽。",
+    "其他包內 qd_flags／建議迴避一併遵守；唔自行改寫選項。"
+  ],
+  "source_note": "Option text, correct_pool, and distractors are copied from the reviewed Q36 drafts. cleaned_yue and original_yue are unchanged."
+}

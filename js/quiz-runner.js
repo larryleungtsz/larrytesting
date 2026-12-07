@@ -38,6 +38,13 @@
   var YIFA_MAX_RECORDING_MS = 5000;
   // Q35 step row. The English objective id stays off this line.
   var NAME_SPOKEN_STEP_LABEL = '目標語 → 讀返個詞';
+  // Q36. The official objective id is still pending. This key is the
+  // test-site runner only. The learner-facing title does not show it.
+  var YUE_EXAMPLE_OBJECTIVE = 'yifa_to_yue_example';
+  var YUE_EXAMPLE_STEP_LABEL = '譯法 → 揀返廣東話例子 (Q36)';
+  var YUE_EXAMPLE_SENSE_LABEL = '譯法';
+  var YUE_EXAMPLE_SUBMIT_LABEL = '提交';
+  var YUE_EXAMPLE_FAIL_MESSAGE = '情況不對';
   // Flag plus the short text 日文. The flag is never shown alone.
   var NAME_SPOKEN_PROMPT_LABEL = YIFA_JP_FLAG + ' 日文';
   // One sentence. Pointing emoji is U+261D U+1F3FB (☝🏻). U+FE0F is absent.
@@ -80,6 +87,7 @@
     pronunciation_contrast: '讀音對比',
     name_to_spoken_target: NAME_SPOKEN_STEP_LABEL,
     yifa_to_spoken_target: YIFA_STEP_LABEL,
+    yifa_to_yue_example: YUE_EXAMPLE_STEP_LABEL,
     youglish_listen: 'YouGlish 聆聽',
   };
 
@@ -89,6 +97,7 @@
 
   function objectiveDisplay(quiz) {
     var key = quiz && quiz.objective ? String(quiz.objective) : '';
+    if (key === YUE_EXAMPLE_OBJECTIVE) return YUE_EXAMPLE_STEP_LABEL;
     var named = quiz && (quiz.objective_name || quiz.objective_label || quiz.objective_title);
     if (named != null && String(named).trim()) named = String(named).trim();
     else named = OBJECTIVE_LABELS[key] || '';
@@ -130,8 +139,16 @@
     return !!(quiz && quiz.objective === 'yifa_to_spoken_target');
   }
 
+  /**
+   * Q36 stem is the translation short name. The Japanese chunk name and
+   * the passage sentence stay off the question and off the report.
+   */
+  function concealsYueExample(quiz) {
+    return !!(quiz && quiz.objective === YUE_EXAMPLE_OBJECTIVE);
+  }
+
   function hidesChunkText(quiz, ctx) {
-    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz);
+    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz) || concealsYueExample(quiz);
   }
 
   /**
@@ -147,7 +164,8 @@
         quiz.objective === 'sounding_to_writing' ||
         quiz.objective === 'form_familiarity' ||
         quiz.objective === 'yifa_to_spoken_target' ||
-        quiz.objective === 'name_to_spoken_target')
+        quiz.objective === 'name_to_spoken_target' ||
+        quiz.objective === YUE_EXAMPLE_OBJECTIVE)
     );
   }
 
@@ -1189,6 +1207,7 @@
     else if (quiz.objective === 'pronunciation_contrast') slides = pronunciationContrastSlides(quiz);
     else if (quiz.objective === 'yifa_to_spoken_target') slides = yifaToSpokenSlides(quiz);
     else if (quiz.objective === 'name_to_spoken_target') slides = nameToSpokenSlides(quiz);
+    else if (quiz.objective === YUE_EXAMPLE_OBJECTIVE) slides = yifaToYueExampleSlides(quiz);
     else slides = quiz.slides || [];
     var shown = [];
     for (var i = 0; i < slides.length; i++) {
@@ -1550,6 +1569,60 @@
       scoring: false,
       check_recording: false,
     }];
+  }
+
+  function cleanedYueTexts(list) {
+    var out = [];
+    (list || []).forEach(function (item) {
+      if (!item || item.cleaned_yue == null) return;
+      out.push(String(item.cleaned_yue));
+    });
+    return out;
+  }
+
+  /**
+   * Two cleaned Yue lines from a page pool. The third stays out of the
+   * options. The pair is not stored on the quiz.
+   */
+  function drawYueExamplePair(pool) {
+    return shuffle(cleanedYueTexts(pool)).slice(0, 2);
+  }
+
+  /**
+   * Q36. One page per confirmed translation. Page order is shuffled.
+   * Each page draws two of its three cleaned lines as the answers and
+   * keeps the draft's two distractors. The Japanese chunk name, Japanese
+   * examples, and audio are not placed on the slide.
+   */
+  function yifaToYueExampleSlides(quiz) {
+    var spec = quiz && quiz.item_spec ? quiz.item_spec : {};
+    var grading = spec.grading || {};
+    var prompt = spec.prompt != null ? String(spec.prompt) : '';
+    var failMessage = grading.on_fail_message != null && String(grading.on_fail_message) !== ''
+      ? String(grading.on_fail_message)
+      : YUE_EXAMPLE_FAIL_MESSAGE;
+    var pages = shuffle((quiz && quiz.pages) || []);
+    var slides = [];
+    pages.forEach(function (page) {
+      if (!page) return;
+      var pool = cleanedYueTexts(page.correct_pool);
+      var distractors = cleanedYueTexts(page.distractors);
+      if (pool.length < 2 || distractors.length < 2) return;
+      var drawn = drawYueExamplePair(page.correct_pool);
+      if (drawn.length !== 2) return;
+      slides.push({
+        type: 'yifa_yue_example',
+        yifa_short: page.yifa_short != null ? String(page.yifa_short) : '',
+        label: page.label != null && String(page.label) !== '' ? String(page.label) : YUE_EXAMPLE_SENSE_LABEL,
+        instruction: prompt,
+        correct: drawn,
+        distractors: distractors,
+        fail_message: failMessage,
+        tid: page.tid != null ? String(page.tid) : '',
+        sense: page.sense != null ? String(page.sense) : '',
+      });
+    });
+    return slides;
   }
 
   function bytesToBase64(bytes) {
@@ -2725,6 +2798,7 @@
       var objectiveText = quiz.objective || '';
       if (quiz.objective === 'yifa_to_spoken_target') objectiveText = YIFA_STEP_LABEL;
       else if (quiz.objective === 'name_to_spoken_target') objectiveText = NAME_SPOKEN_STEP_LABEL;
+      else if (quiz.objective === YUE_EXAMPLE_OBJECTIVE) objectiveText = YUE_EXAMPLE_STEP_LABEL;
       status.textContent =
         objectiveText +
         (quiz.level != null ? ' · Level ' + quiz.level : '') +
@@ -3548,6 +3622,61 @@
       body.appendChild(skip);
     }
 
+    /**
+     * Q36. Four cleaned Yue choices. The learner selects, then 提交.
+     * The second selection does not grade. Pass only when the selection
+     * is exactly the two lines drawn for this page. Any other count, or
+     * a wrong line, shows the fail line and stays here. The right lines
+     * are not marked.
+     */
+    function mountYifaYueExample(slide) {
+      var label = slide.label || YUE_EXAMPLE_SENSE_LABEL;
+      body.appendChild(el('p', 'yifa-sense-label', label));
+      body.appendChild(el('p', 'prompt yifa-prompt', slide.yifa_short || ''));
+      if (slide.instruction) body.appendChild(el('p', 'instruction', slide.instruction));
+      var correct = (slide.correct || []).map(function (text) { return String(text); });
+      var correctSet = new Set(correct);
+      var distractors = (slide.distractors || []).map(function (text) { return String(text); });
+      var options = shuffle(correct.concat(distractors));
+      var selected = new Set();
+      var list = el('div', 'choices');
+      var advancing = false;
+      options.forEach(function (opt) {
+        var b = el('button', 'btn choice', opt);
+        b.type = 'button';
+        b.addEventListener('click', function () {
+          if (advancing) return;
+          if (selected.has(opt)) {
+            selected.delete(opt);
+            b.classList.remove('selected');
+          } else {
+            selected.add(opt);
+            b.classList.add('selected');
+          }
+          clearFeedback();
+        });
+        list.appendChild(b);
+      });
+      body.appendChild(list);
+      var submit = el('button', 'btn btn-primary yue-example-submit', YUE_EXAMPLE_SUBMIT_LABEL);
+      submit.type = 'button';
+      submit.addEventListener('click', function () {
+        if (advancing) return;
+        var exact =
+          correctSet.size === 2 &&
+          selected.size === correctSet.size &&
+          Array.from(selected).every(function (item) { return correctSet.has(item); });
+        if (exact) {
+          advancing = true;
+          idx++;
+          renderSlide();
+          return;
+        }
+        showFail(slide.fail_message || YUE_EXAMPLE_FAIL_MESSAGE);
+      });
+      body.appendChild(submit);
+    }
+
     function renderSlide() {
       releaseRecorder();
       if (disposeHighlight) {
@@ -4308,6 +4437,11 @@
         return;
       }
 
+      if (type === 'yifa_yue_example') {
+        mountYifaYueExample(slide);
+        return;
+      }
+
       if (type === 'yifa_prompt_and_record') {
         // The language mark sits above the drawn short name so that name
         // is not read as Japanese. The two-line instruction and the
@@ -4517,6 +4651,13 @@
     drawYifaShortName: drawYifaShortName,
     yifaToSpokenSlides: yifaToSpokenSlides,
     nameToSpokenSlides: nameToSpokenSlides,
+    drawYueExamplePair: drawYueExamplePair,
+    yifaToYueExampleSlides: yifaToYueExampleSlides,
+    YUE_EXAMPLE_OBJECTIVE: YUE_EXAMPLE_OBJECTIVE,
+    YUE_EXAMPLE_STEP_LABEL: YUE_EXAMPLE_STEP_LABEL,
+    YUE_EXAMPLE_SENSE_LABEL: YUE_EXAMPLE_SENSE_LABEL,
+    YUE_EXAMPLE_SUBMIT_LABEL: YUE_EXAMPLE_SUBMIT_LABEL,
+    YUE_EXAMPLE_FAIL_MESSAGE: YUE_EXAMPLE_FAIL_MESSAGE,
     yifaRecordingFilename: yifaRecordingFilename,
     NAME_SPOKEN_STEP_LABEL: NAME_SPOKEN_STEP_LABEL,
     NAME_SPOKEN_PROMPT_LABEL: NAME_SPOKEN_PROMPT_LABEL,
