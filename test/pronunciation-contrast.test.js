@@ -364,7 +364,7 @@ test('the shipped quiz keeps the commit-pin audio and the two fixed classificati
   assert.ok(runner.indexOf("showFail(slide.fail_message || CONTRAST_FAIL_MESSAGE)") !== -1);
   assert.ok(runner.indexOf('握') === -1);
   assert.ok(runner.indexOf('撿') === -1);
-  assert.strictEqual(manifest.quizzes.length, 4);
+  assert.strictEqual(manifest.quizzes.length, 5);
   assert.strictEqual(manifest.quizzes[0].quiz_id, quiz.quiz_id);
   assert.strictEqual(manifest.quizzes[0].objective, 'pronunciation_contrast');
   assert.strictEqual(manifest.quizzes[0].chunk_id, 1);
@@ -811,7 +811,7 @@ test('狭い is the second registered Q33 and matches the reviewed ship audio', 
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 4);
+  assert.strictEqual(manifest.quizzes.length, 5);
   assert.strictEqual(manifest.quizzes[0].quiz_id, 'pronunciation-contrast-goku-v1');
   assert.strictEqual(manifest.quizzes[0].chunk_id, 1);
   assert.strictEqual(manifest.quizzes[1].quiz_id, 'pronunciation-contrast-semai-v1');
@@ -1337,12 +1337,13 @@ test('路地の is the third registered Q33 and keeps the three-bin ship audio',
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 4);
+  assert.strictEqual(manifest.quizzes.length, 5);
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
     'pronunciation-contrast-goku-v1',
     'pronunciation-contrast-semai-v1',
     'pronunciation-contrast-rojino-v1',
     'pronunciation-contrast-okuni-v1',
+    'name-to-spoken-target-goku-v1',
   ]);
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/yifa-to-spoken-target-goku-v1.json')));
   assert.ok(!manifest.quizzes.some(function (meta) {
