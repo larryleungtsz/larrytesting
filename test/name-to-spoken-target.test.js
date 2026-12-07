@@ -5,7 +5,7 @@
  * current take. Stop, auto-stop, and retake do not download or post.
  * The ten quiz JSON files stay on disk. None of them are in the practice
  * manifest, so goku-semai-roji does not serve Q35. Q34 stays unregistered.
- * The four Q33 quizzes stay registered.
+ * The five Q33 quizzes stay registered.
  *   node test/name-to-spoken-target.test.js
  */
 'use strict';
@@ -443,6 +443,7 @@ test('the shipped Q35 quiz keeps the locked name, instruction, and filename', fu
     'pronunciation-contrast-semai-v1',
     'pronunciation-contrast-rojino-v1',
     'pronunciation-contrast-okuni-v1',
+    'pronunciation-contrast-kiwonukuto-v1',
   ]);
   const now = Date.parse('2026-12-07T12:00:00+08:00');
   const fresh = { stageIndex: 0, lastCompletedAt: null };
@@ -473,6 +474,7 @@ test('the shipped Q35 quiz keeps the locked name, instruction, and filename', fu
     'yifa-to-yue-example-misede-v1',
     'yifa-to-yue-example-sukoshidemo-v1',
     'yifa-to-yue-example-kiwonukuto-v1',
+    'pronunciation-contrast-kiwonukuto-v1',
     'yifa-to-yue-example-miotoshiteshimau-v1',
   ]);
   assert.ok(!due.some(function (row) { return row.objective === 'name_to_spoken_target'; }));

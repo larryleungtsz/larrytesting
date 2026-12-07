@@ -19,7 +19,7 @@
       : Promise.resolve();
   const [groupsRes, manifestRes, scheduleRes] = await Promise.all([
     fetch('data/groups.json'),
-    fetch('data/manifest.json?v=20261207q36'),
+    fetch('data/manifest.json?v=20261207q33kiwo'),
     fetch('data/schedule.json?v=20261207q36'),
     syncReady,
   ]);
