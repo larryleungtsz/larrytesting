@@ -8,7 +8,7 @@
   "objective_name": "譯法 → 揀返廣東話例子",
   "q_number": "Q36",
   "question_title": "譯法 → 揀返廣東話例子",
-  "question_title_note": "題名已由 Larry（t1665u）改鎖為「譯法 → 揀返廣東話例子」；舊稱「譯法 → 揀返場合」不再使用。",
+  "question_title_note": "題名已由 Larry（t1665u）改鎖為「譯法 → 揀返廣東話例子」；揀＝U+63C0。舊稱「譯法 → 揀返場合」不再使用。",
   "level": 1,
   "variant": 1,
   "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
@@ -19,7 +19,7 @@
     "lexicon_url": "https://app.notion.com/p/4113b2a7295681daace3d1a56dd787f0"
   },
   "item_spec": {
-    "prompt": "見到已確認譯法短名，揀返呢個譯法啱用嘅廣東話場合。選項用已刪走譯法短名嘅完整粵譯充當情況。",
+    "prompt": "以下邊句例子啱",
     "surface": {
       "show_yifa_short_only": true,
       "label_above_short": "譯法",
@@ -42,7 +42,18 @@
       "唔引入待確認頻率斷言。",
       "唔需要音檔。",
       "殘留（見落部分殘句、ある S1「喺」電報體等）已接受，唔自行改寫選項去修好。"
-    ]
+    ],
+    "learner_facing_prompt": "以下邊句例子啱",
+    "prompt_lock_note": "恰好「以下邊句例子啱」；唔用「邊兩句」；唔用舊場合句。",
+    "option_display_rule": {
+      "field": "display_yue",
+      "basis": "original_yue (aligned 2026-12-08)",
+      "replace": "該句所屬譯法短名 → ____",
+      "matching": "A…B 模版兩邊夾中間；斜號取一邊；括號可選；一Ｘ就須相連；句末，可吸收、；近形保護",
+      "correct_short_source": "page.yifa_short (aligned)",
+      "distractor_short_source": "source_yifa（已對齊短名；相對 005400 接受 3 條 source_yifa 差異，見 INDEX；空白用 source_yifa 按鎖定規則計算，本修訂保留 024443 已按新短名算好嘅 display_yue）",
+      "do_not_show_cleaned_yue_to_learner": true
+    }
   },
   "page_order": "randomizable",
   "page_order_note": "稿內頁序僅為草稿呈現次序，可隨機化；唔係必須固定序。",
@@ -59,21 +70,36 @@
       "correct_pool": [
         {
           "id": "S1-T3-E1",
-          "cleaned_yue": "戲院散場嗰陣，職員打開側門疏導觀眾離開。",
-          "original_yue": "戲院散場嗰陣，職員打開後巷嘅側門疏導觀眾離開。",
-          "deletion_note": "刪「後巷嘅」。"
+          "original_yue": "戲院散場嗰陣，職員打開後巷嘅側門分流觀眾走。",
+          "cleaned_yue": "戲院散場嗰陣，職員打開側門分流觀眾走。",
+          "deletion_note": "刪「後巷嘅」。",
+          "display_yue": "戲院散場嗰陣，職員打開____側門分流觀眾走。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "後巷嘅",
+          "display_note": null
         },
         {
           "id": "S1-T3-E2",
-          "cleaned_yue": "舊工廈外牆畫滿塗鴉，週末唔少後生仔特登過嚟打卡。",
-          "original_yue": "舊工廈後巷嘅外牆畫滿塗鴉，週末唔少後生仔特登過嚟打卡。",
-          "deletion_note": "刪「後巷嘅」。"
+          "original_yue": "舊工廈後巷嘅外牆畫滿塗鴉，週末唔少後生仔特登去打卡。",
+          "cleaned_yue": "舊工廈外牆畫滿塗鴉，週末唔少後生仔特登去打卡。",
+          "deletion_note": "刪「後巷嘅」。",
+          "display_yue": "舊工廈____外牆畫滿塗鴉，週末唔少後生仔特登去打卡。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "後巷嘅",
+          "display_note": null
         },
         {
           "id": "S1-T3-E3",
-          "cleaned_yue": "清潔姐姐每日朝早都會洗刷去水渠，費事積水有陣味。",
-          "original_yue": "清潔姐姐每日朝早都會洗刷後巷嘅去水渠，費事積水有陣味。",
-          "deletion_note": "刪「後巷嘅」。"
+          "original_yue": "清潔工人每日朝早都會洗刷後巷嘅排水渠，費事積水發臭。",
+          "cleaned_yue": "清潔工人每日朝早都會洗刷排水渠，費事積水發臭。",
+          "deletion_note": "刪「後巷嘅」。",
+          "display_yue": "清潔工人每日朝早都會洗刷____排水渠，費事積水發臭。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "後巷嘅",
+          "display_note": null
         }
       ],
       "correct_answers_selection": {
@@ -85,26 +111,39 @@
       },
       "distractors": [
         {
-          "cleaned_yue": "大家有呢種反應其實自然，唔使太過放喺心上。",
-          "original_yue": "大家有呢種反應其實非常自然，唔使太過放喺心上。",
+          "cleaned_yue": "大家會有呢個反應其實自然，唔需要太介意。",
+          "original_yue": "大家會有呢個反應其實非常自然，唔需要太介意。",
           "source_chunk": "極く",
           "source_sense": "S1",
           "source_sense_title": "極く｜S1｜程度極高",
           "source_yifa": "非常",
+          "source_yifa_aligned": "非常",
           "source_eid": "S1-T4-E3",
-          "why_distant": "來源係 極く「非常」大家反應自然，屬情緒反應，同戲院側門、工廈塗鴉、洗去水渠都唔似。揀咗 極く 無巷／無窄位嘅 E3，避開 T1-E1、T3-E1。"
+          "why_distant": "來源係 極く「非常」大家反應自然，屬情緒反應，同戲院側門、工廈塗鴉、洗去水渠都唔似。揀咗 極く 無巷／無窄位嘅 E3，避開 T1-E1、T3-E1。",
+          "display_yue": "大家會有呢個反應其實____自然，唔需要太介意。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "非常",
+          "display_note": null
         },
         {
-          "cleaned_yue": "連續通宵趕完個大展覽，第二朝成個人發燒病倒。",
-          "original_yue": "連續通宵趕完個大展覽，一放鬆落嚟，第二朝成個人就發燒病倒。",
+          "cleaned_yue": "連續通宵趕完個大型展覽，第二朝成個人發燒病倒。",
+          "original_yue": "連續通宵趕完個大型展覽，一放鬆落嚟就第二朝成個人發燒病倒。",
           "source_chunk": "気を抜くと",
           "source_sense": "S2",
           "source_sense_title": "気を抜くと｜S2｜高壓後卸下緊繃狀態而出現身心反應",
           "source_yifa": "一放鬆落嚟就",
+          "source_yifa_aligned": "一放鬆落嚟就",
           "source_eid": "S2-T1-E1",
-          "why_distant": "來源係 気を抜くと S2「一放鬆落嚟就」通宵趕展覽後發燒，屬身體反應，同後巷通道場面距離夠遠。"
+          "why_distant": "來源係 気を抜くと S2「一放鬆落嚟就」通宵趕展覽後發燒，屬身體反應，同後巷通道場面距離夠遠。",
+          "display_yue": "連續通宵趕完個大型展覽，____第二朝成個人發燒病倒。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "一放鬆落嚟就",
+          "display_note": null
         }
-      ]
+      ],
+      "option_display_note": "學習者見 display_yue；cleaned_yue 只作 audit。"
     },
     {
       "sense": "S1",
@@ -120,21 +159,36 @@
       "correct_pool": [
         {
           "id": "S1-T2-E1",
-          "cleaned_yue": "大馬路塞死晒，司機叫我哋喺前面落車行捷徑過去。",
-          "original_yue": "大馬路塞死晒，司機叫我哋喺前面落車行橫巷嘅捷徑過去。",
-          "deletion_note": "刪「橫巷嘅」。"
+          "original_yue": "主街塞死晒，司機叫我哋喺前面落車行橫巷嘅捷徑過去。",
+          "cleaned_yue": "主街塞死晒，司機叫我哋喺前面落車行捷徑過去。",
+          "deletion_note": "刪「橫巷嘅」。",
+          "display_yue": "主街塞死晒，司機叫我哋喺前面落車行____捷徑過去。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "橫巷嘅",
+          "display_note": null
         },
         {
           "id": "S1-T2-E2",
-          "cleaned_yue": "夜晚街燈壞咗兩支，行入去之前要開定電話電筒。",
-          "original_yue": "夜晚橫巷嘅街燈壞咗兩支，行入去之前要開定電話電筒。",
-          "deletion_note": "刪「橫巷嘅」；「行入去」唔係本譯法，保留。"
+          "original_yue": "夜晚橫巷嘅街燈壞咗兩支，行入去之前要開定手機電筒。",
+          "cleaned_yue": "夜晚街燈壞咗兩支，行入去之前要開定手機電筒。",
+          "deletion_note": "刪「橫巷嘅」；「行入去」唔係本譯法，保留。",
+          "display_yue": "夜晚____街燈壞咗兩支，行入去之前要開定手機電筒。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "橫巷嘅",
+          "display_note": null
         },
         {
           "id": "S1-T2-E3",
-          "cleaned_yue": "一到返工時間，兩邊成日泊滿送貨電單車。",
           "original_yue": "一到返工時間，橫巷嘅兩邊成日泊滿送貨電單車。",
-          "deletion_note": "刪「橫巷嘅」；「兩邊」所指略泛，但句子仍可讀。列入待 QD 判斷。"
+          "cleaned_yue": "一到返工時間，兩邊成日泊滿送貨電單車。",
+          "deletion_note": "刪「橫巷嘅」；「兩邊」所指略泛，但句子仍可讀。列入待 QD 判斷。",
+          "display_yue": "一到返工時間，____兩邊成日泊滿送貨電單車。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "橫巷嘅",
+          "display_note": null
         }
       ],
       "correct_answers_selection": {
@@ -146,26 +200,39 @@
       },
       "distractors": [
         {
-          "cleaned_yue": "做採購預算如果淨係睇眼前報價，長遠保養成本。",
-          "original_yue": "做採購預算如果淨係睇眼前報價，好容易會唔覺意忽略長遠保養成本。",
+          "cleaned_yue": "做採購預算如果淨係睇眼前報價，長遠保養成本好容易。",
+          "original_yue": "做採購預算如果淨係睇眼前報價，長遠保養成本好容易會唔覺意忽略。",
           "source_chunk": "見落としてしまう",
           "source_sense": "S2",
           "source_sense_title": "見落としてしまう｜S2｜認知或觀察上唔小心忽略咗關鍵問題／徵兆",
           "source_yifa": "會唔覺意忽略",
+          "source_yifa_aligned": "會唔覺意忽略",
           "source_eid": "S2-T1-E1",
-          "why_distant": "來源係 見落としてしまう S2「會唔覺意忽略」採購淨睇眼前報價、留下長遠保養成本，屬財務判斷，同塞車行捷徑、街燈、泊送貨電單車都唔似。已避開 極く 巷句。"
+          "why_distant": "來源係 見落としてしまう S2「會唔覺意忽略」採購淨睇眼前報價、留下長遠保養成本，屬財務判斷，同塞車行捷徑、街燈、泊送貨電單車都唔似。已避開 極く 巷句。",
+          "display_yue": "做採購預算如果淨係睇眼前報價，長遠保養成本好容易____。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "會唔覺意忽略",
+          "display_note": null
         },
         {
-          "cleaned_yue": "為咗幾蚊雞泊車費都要同朋友計到盡。",
-          "original_yue": "為咗幾蚊雞泊車費都要同朋友計到盡，佢真係好小器。",
+          "cleaned_yue": "為咗幾蚊雞停車費都要同朋友計到足，佢個心真係。",
+          "original_yue": "為咗幾蚊雞停車費都要同朋友計到足，佢個心真係小器。",
           "source_chunk": "狭い",
           "source_sense": "S3",
           "source_sense_title": "狭い｜S3｜氣量／心胸狹隘",
           "source_yifa": "小器",
+          "source_yifa_aligned": "小器",
           "source_eid": "S3-T2-E1",
-          "why_distant": "來源係 狭い S3「小器」為泊車費同朋友計到盡，屬性格，同橫巷交通場面距離夠遠。"
+          "why_distant": "來源係 狭い S3「小器」為泊車費同朋友計到盡，屬性格，同橫巷交通場面距離夠遠。",
+          "display_yue": "為咗幾蚊雞停車費都要同朋友計到足，佢個心真係____。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "小器",
+          "display_note": null
         }
-      ]
+      ],
+      "option_display_note": "學習者見 display_yue；cleaned_yue 只作 audit。"
     },
     {
       "sense": "S1",
@@ -179,21 +246,36 @@
       "correct_pool": [
         {
           "id": "S1-T1-E1",
-          "cleaned_yue": "舊區石板地落完雨好跣，着平底鞋行要小心啲。",
-          "original_yue": "舊區巷仔嘅石板地落完雨好跣，着平底鞋行要小心啲。",
-          "deletion_note": "刪修飾語「巷仔嘅」。"
+          "original_yue": "舊區巷仔嘅石板地落完雨好滑，着平底鞋行要小心啲。",
+          "cleaned_yue": "舊區石板地落完雨好滑，着平底鞋行要小心啲。",
+          "deletion_note": "刪修飾語「巷仔嘅」。",
+          "display_yue": "舊區____石板地落完雨好滑，着平底鞋行要小心啲。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "巷仔嘅",
+          "display_note": null
         },
         {
           "id": "S1-T1-E2",
-          "cleaned_yue": "黃昏行過嗰頭，成日見到流浪貓排排坐喺門檻曬太陽。",
           "original_yue": "黃昏行過嗰頭，成日見到巷仔嘅流浪貓排排坐喺門檻曬太陽。",
-          "deletion_note": "刪「巷仔嘅」。"
+          "cleaned_yue": "黃昏行過嗰頭，成日見到流浪貓排排坐喺門檻曬太陽。",
+          "deletion_note": "刪「巷仔嘅」。",
+          "display_yue": "黃昏行過嗰頭，成日見到____流浪貓排排坐喺門檻曬太陽。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "巷仔嘅",
+          "display_note": null
         },
         {
           "id": "S1-T1-E3",
-          "cleaned_yue": "攝影師好鍾意影舊鐵閘同晾衫竹，覺得最有街坊味道。",
-          "original_yue": "攝影師好鍾意影巷仔嘅舊鐵閘同晾衫竹，覺得最有街坊味道。",
-          "deletion_note": "刪「巷仔嘅」。"
+          "original_yue": "攝影師好鍾意影巷仔嘅舊鐵閘同晾衫竹，覺得最有社區味道。",
+          "cleaned_yue": "攝影師好鍾意影舊鐵閘同晾衫竹，覺得最有社區味道。",
+          "deletion_note": "刪「巷仔嘅」。",
+          "display_yue": "攝影師好鍾意影____舊鐵閘同晾衫竹，覺得最有社區味道。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "巷仔嘅",
+          "display_note": null
         }
       ],
       "correct_answers_selection": {
@@ -205,26 +287,39 @@
       },
       "distractors": [
         {
-          "cleaned_yue": "新買把菜刀好利，切薑絲嗰陣好易𠝹親手指公。",
-          "original_yue": "新買把菜刀好利，切薑絲嗰陣一唔留神就好易𠝹親手指公。",
+          "cleaned_yue": "新買把菜刀開晒鋒好利，切薑絲嗰陣好易𠝹傷手指公。",
+          "original_yue": "新買把菜刀開晒鋒好利，切薑絲嗰陣一唔留神就好易𠝹傷手指公。",
           "source_chunk": "気を抜くと",
           "source_sense": "S1",
           "source_sense_title": "気を抜くと｜S1｜放鬆警覺或專注力而招致後果",
           "source_yifa": "一唔留神就",
+          "source_yifa_aligned": "一唔留神就",
           "source_eid": "S1-T2-E3",
-          "why_distant": "來源係 気を抜くと S1「一唔留神就」利刀切薑絲𠝹親，屬廚房操作，同石板跣、流浪貓、鐵閘晾衫竹都唔似。已避開 極く 巷仔／舊巷句同 狭い S1 窄位句。"
+          "why_distant": "來源係 気を抜くと S1「一唔留神就」利刀切薑絲𠝹親，屬廚房操作，同石板跣、流浪貓、鐵閘晾衫竹都唔似。已避開 極く 巷仔／舊巷句同 狭い S1 窄位句。",
+          "display_yue": "新買把菜刀開晒鋒好利，切薑絲嗰陣____好易𠝹傷手指公。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "一唔留神就",
+          "display_note": null
         },
         {
-          "cleaned_yue": "由火車站行去個觀景台兩公里，行過去大概要半個鐘。",
-          "original_yue": "由火車站行去個觀景台有兩公里，行過去大概要半個鐘。",
+          "cleaned_yue": "由火車站行去個觀景台兩公里路，行過去大概要半個鐘。",
+          "original_yue": "由火車站行去個觀景台有兩公里路，行過去大概要半個鐘。",
           "source_chunk": "ある",
           "source_sense": "S4",
           "source_sense_title": "ある｜S4｜達到某個數量／尺度",
           "source_yifa": "有",
+          "source_yifa_aligned": "有",
           "source_eid": "S4-T1-E3",
-          "why_distant": "來源係 ある S4「有」火車站行去觀景台兩公里，屬路程度量，同巷仔修飾場面距離夠遠。"
+          "why_distant": "來源係 ある S4「有」火車站行去觀景台兩公里，屬路程度量，同巷仔修飾場面距離夠遠。",
+          "display_yue": "由火車站行去個觀景台____兩公里路，行過去大概要半個鐘。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "有",
+          "display_note": null
         }
-      ]
+      ],
+      "option_display_note": "學習者見 display_yue；cleaned_yue 只作 audit。"
     }
   ],
   "page_count": 3,
@@ -246,5 +341,5 @@
     "店で S2 同 ある S1 唔互抽。",
     "其他包內 qd_flags／建議迴避一併遵守；唔自行改寫選項。"
   ],
-  "source_note": "Option text, correct_pool, and distractors are copied from the reviewed Q36 drafts. cleaned_yue and original_yue are unchanged."
+  "source_note": "Learner-facing option text is display_yue from the 20261208-025357 aligned blank drafts (short name replaced by ____). original_yue is the unblanked aligned 粵譯. cleaned_yue stays for audit and is not shown. source_chunk, source_eid, source_yifa, pools, distractors, and skips follow those drafts."
 }

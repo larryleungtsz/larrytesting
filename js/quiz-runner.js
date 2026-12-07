@@ -45,6 +45,8 @@
   var YUE_EXAMPLE_SENSE_LABEL = '譯法';
   var YUE_EXAMPLE_SUBMIT_LABEL = '提交';
   var YUE_EXAMPLE_FAIL_MESSAGE = '情況不對';
+  // Locked in-quiz prompt. 揀 in the title is U+63C0. This line is not 「邊兩句」.
+  var YUE_EXAMPLE_PROMPT = '以下邊句例子啱';
   // Flag plus the short text 日文. The flag is never shown alone.
   var NAME_SPOKEN_PROMPT_LABEL = YIFA_JP_FLAG + ' 日文';
   // One sentence. Pointing emoji is U+261D U+1F3FB (☝🏻). U+FE0F is absent.
@@ -1571,33 +1573,34 @@
     }];
   }
 
-  function cleanedYueTexts(list) {
+  function displayYueTexts(list) {
     var out = [];
     (list || []).forEach(function (item) {
-      if (!item || item.cleaned_yue == null) return;
-      out.push(String(item.cleaned_yue));
+      if (!item || item.display_yue == null || String(item.display_yue) === '') return;
+      out.push(String(item.display_yue));
     });
     return out;
   }
 
   /**
-   * Two cleaned Yue lines from a page pool. The third stays out of the
-   * options. The pair is not stored on the quiz.
+   * Two blanked Yue lines from a page pool. The third stays out of the
+   * options. The pair is not stored on the quiz. Learner text is display_yue
+   * (the short name replaced by ____). cleaned_yue is not shown.
    */
   function drawYueExamplePair(pool) {
-    return shuffle(cleanedYueTexts(pool)).slice(0, 2);
+    return shuffle(displayYueTexts(pool)).slice(0, 2);
   }
 
   /**
    * Q36. One page per confirmed translation. Page order is shuffled.
-   * Each page draws two of its three cleaned lines as the answers and
-   * keeps the draft's two distractors. The Japanese chunk name, Japanese
-   * examples, and audio are not placed on the slide.
+   * Each page draws two of its three display_yue lines as the answers and
+   * keeps the draft's two distractors. The prompt is the locked sentence.
+   * The Japanese chunk name, Japanese examples, and audio are not placed
+   * on the slide.
    */
   function yifaToYueExampleSlides(quiz) {
     var spec = quiz && quiz.item_spec ? quiz.item_spec : {};
     var grading = spec.grading || {};
-    var prompt = spec.prompt != null ? String(spec.prompt) : '';
     var failMessage = grading.on_fail_message != null && String(grading.on_fail_message) !== ''
       ? String(grading.on_fail_message)
       : YUE_EXAMPLE_FAIL_MESSAGE;
@@ -1605,8 +1608,8 @@
     var slides = [];
     pages.forEach(function (page) {
       if (!page) return;
-      var pool = cleanedYueTexts(page.correct_pool);
-      var distractors = cleanedYueTexts(page.distractors);
+      var pool = displayYueTexts(page.correct_pool);
+      var distractors = displayYueTexts(page.distractors);
       if (pool.length < 2 || distractors.length < 2) return;
       var drawn = drawYueExamplePair(page.correct_pool);
       if (drawn.length !== 2) return;
@@ -1614,7 +1617,7 @@
         type: 'yifa_yue_example',
         yifa_short: page.yifa_short != null ? String(page.yifa_short) : '',
         label: page.label != null && String(page.label) !== '' ? String(page.label) : YUE_EXAMPLE_SENSE_LABEL,
-        instruction: prompt,
+        instruction: YUE_EXAMPLE_PROMPT,
         correct: drawn,
         distractors: distractors,
         fail_message: failMessage,
@@ -3623,7 +3626,7 @@
     }
 
     /**
-     * Q36. Four cleaned Yue choices. The learner selects, then 提交.
+     * Q36. Four blanked Yue choices (display_yue). The learner selects, then 提交.
      * The second selection does not grade. Pass only when the selection
      * is exactly the two lines drawn for this page. Any other count, or
      * a wrong line, shows the fail line and stays here. The right lines
@@ -4658,6 +4661,7 @@
     YUE_EXAMPLE_SENSE_LABEL: YUE_EXAMPLE_SENSE_LABEL,
     YUE_EXAMPLE_SUBMIT_LABEL: YUE_EXAMPLE_SUBMIT_LABEL,
     YUE_EXAMPLE_FAIL_MESSAGE: YUE_EXAMPLE_FAIL_MESSAGE,
+    YUE_EXAMPLE_PROMPT: YUE_EXAMPLE_PROMPT,
     yifaRecordingFilename: yifaRecordingFilename,
     NAME_SPOKEN_STEP_LABEL: NAME_SPOKEN_STEP_LABEL,
     NAME_SPOKEN_PROMPT_LABEL: NAME_SPOKEN_PROMPT_LABEL,

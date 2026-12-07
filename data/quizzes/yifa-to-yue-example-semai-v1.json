@@ -8,7 +8,7 @@
   "objective_name": "譯法 → 揀返廣東話例子",
   "q_number": "Q36",
   "question_title": "譯法 → 揀返廣東話例子",
-  "question_title_note": "題名已由 Larry（t1665u）改鎖為「譯法 → 揀返廣東話例子」；舊稱「譯法 → 揀返場合」不再使用。",
+  "question_title_note": "題名已由 Larry（t1665u）改鎖為「譯法 → 揀返廣東話例子」；揀＝U+63C0。舊稱「譯法 → 揀返場合」不再使用。",
   "level": 1,
   "variant": 1,
   "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
@@ -19,7 +19,7 @@
     "lexicon_url": "https://app.notion.com/p/4113b2a729568195b739e623221b64b0"
   },
   "item_spec": {
-    "prompt": "見到已確認譯法短名，揀返呢個譯法啱用嘅廣東話場合。選項用已刪走譯法短名嘅完整粵譯充當情況。",
+    "prompt": "以下邊句例子啱",
     "surface": {
       "show_yifa_short_only": true,
       "label_above_short": "譯法",
@@ -42,7 +42,18 @@
       "唔引入待確認頻率斷言。",
       "唔需要音檔。",
       "殘留（見落部分殘句、ある S1「喺」電報體等）已接受，唔自行改寫選項去修好。"
-    ]
+    ],
+    "learner_facing_prompt": "以下邊句例子啱",
+    "prompt_lock_note": "恰好「以下邊句例子啱」；唔用「邊兩句」；唔用舊場合句。",
+    "option_display_rule": {
+      "field": "display_yue",
+      "basis": "original_yue (aligned 2026-12-08)",
+      "replace": "該句所屬譯法短名 → ____",
+      "matching": "A…B 模版兩邊夾中間；斜號取一邊；括號可選；一Ｘ就須相連；句末，可吸收、；近形保護",
+      "correct_short_source": "page.yifa_short (aligned)",
+      "distractor_short_source": "source_yifa（已對齊短名；相對 005400 接受 3 條 source_yifa 差異，見 INDEX；空白用 source_yifa 按鎖定規則計算，本修訂保留 024443 已按新短名算好嘅 display_yue）",
+      "do_not_show_cleaned_yue_to_learner": true
+    }
   },
   "page_order": "randomizable",
   "page_order_note": "稿內頁序僅為草稿呈現次序，可隨機化；唔係必須固定序。",
@@ -59,21 +70,36 @@
       "correct_pool": [
         {
           "id": "S1-T2-E1",
-          "cleaned_yue": "新租嗰間套房，勝在行去地鐵站只需三分鐘。",
-          "original_yue": "新租嗰間套房雖然細，但勝在行去地鐵站只需三分鐘。",
-          "deletion_note": "刪「雖然細」；「雖然」失去對象一併撤，留「勝在」。"
+          "original_yue": "新租嗰間套房雖然細，但勝在離地鐵站只需行三分鐘。",
+          "cleaned_yue": "新租嗰間套房雖然，但勝在離地鐵站只需行三分鐘。",
+          "deletion_note": "刪「雖然細」；「雖然」失去對象一併撤，留「勝在」。",
+          "display_yue": "新租嗰間套房雖然____，但勝在離地鐵站只需行三分鐘。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "細",
+          "display_note": null
         },
         {
           "id": "S1-T2-E2",
-          "cleaned_yue": "屋企個露台，擺完部洗衣機已經晾唔落幾件衫。",
-          "original_yue": "屋企個露台太細，擺完部洗衣機已經晾唔落幾件衫。",
-          "deletion_note": "刪「太細」。"
+          "original_yue": "屋企個露台太細，放完部洗衣機已經晾唔到幾件衫。",
+          "cleaned_yue": "屋企個露台太，放完部洗衣機已經晾唔到幾件衫。",
+          "deletion_note": "刪「太細」。",
+          "display_yue": "屋企個露台太____，放完部洗衣機已經晾唔到幾件衫。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "細",
+          "display_note": null
         },
         {
           "id": "S1-T2-E3",
-          "cleaned_yue": "呢張電腦枱面，放完兩個芒連擺滑鼠都唔夠位。",
-          "original_yue": "呢張電腦枱面實在太細，放完兩個芒連擺滑鼠都唔夠位。",
-          "deletion_note": "刪「實在太細」。"
+          "original_yue": "呢張電腦枱面實在太細，擺完雙芒連放隻滑鼠都唔夠位。",
+          "cleaned_yue": "呢張電腦枱面實在太，擺完雙芒連放隻滑鼠都唔夠位。",
+          "deletion_note": "刪「實在太細」。",
+          "display_yue": "呢張電腦枱面實在太____，擺完雙芒連放隻滑鼠都唔夠位。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "細",
+          "display_note": null
         }
       ],
       "correct_answers_selection": {
@@ -85,26 +111,39 @@
       },
       "distractors": [
         {
-          "cleaned_yue": "喺手術室出面硬撐咗成晚，聽到醫生話平安無事，佢忍唔住喊咗出嚟。",
-          "original_yue": "喺手術室出面硬撐咗成晚，聽到醫生話平安無事，佢一鬆口氣就忍唔住喊咗出嚟。",
+          "cleaned_yue": "喺手術室出面撐咗成晚，聽到醫生話平安無事，佢忍唔住喊出嚟。",
+          "original_yue": "喺手術室出面撐咗成晚，聽到醫生話平安無事，佢一鬆口氣就忍唔住喊出嚟。",
           "source_chunk": "気を抜くと",
           "source_sense": "S2",
           "source_sense_title": "気を抜くと｜S2｜高壓後卸下緊繃狀態而出現身心反應",
           "source_yifa": "一鬆口氣就",
+          "source_yifa_aligned": "一鬆口氣就",
           "source_eid": "S2-T2-E1",
-          "why_distant": "來源係 気を抜くと S2「一鬆口氣就」手術室外聽到平安就喊，屬情緒釋放，同套房、露台、電腦枱面空間細都唔似。"
+          "why_distant": "來源係 気を抜くと S2「一鬆口氣就」手術室外聽到平安就喊，屬情緒釋放，同套房、露台、電腦枱面空間細都唔似。",
+          "display_yue": "喺手術室出面撐咗成晚，聽到醫生話平安無事，佢____忍唔住喊出嚟。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "一鬆口氣就",
+          "display_note": null
         },
         {
-          "cleaned_yue": "煤氣喉管漏氣都唔可以拖，一定要即刻搵合資格師傅檢查。",
-          "original_yue": "煤氣喉管哪怕漏少少氣都唔可以拖，一定要即刻搵合資格師傅檢查。",
+          "cleaned_yue": "煤氣喉管都唔可以拖，一定要即刻搵合資格師傅檢查。",
+          "original_yue": "煤氣喉管哪怕漏氣少少都唔可以拖，一定要即刻搵合資格師傅檢查。",
           "source_chunk": "少しでも",
           "source_sense": "S1",
           "source_sense_title": "少しでも｜S1｜極低門檻假設（一丁點程度都足以觸發）",
           "source_yifa": "哪怕…少少",
+          "source_yifa_aligned": "哪怕…少少",
           "source_eid": "S1-T3-E1",
-          "why_distant": "來源係 少しでも S1「哪怕…少少」煤氣喉漏氣要即查，屬安全門檻，同居住／枱面空間場面距離夠遠。已避開 極く「細招牌／細微」句。"
+          "why_distant": "來源係 少しでも S1「哪怕…少少」煤氣喉漏氣要即查，屬安全門檻，同居住／枱面空間場面距離夠遠。已避開 極く「細招牌／細微」句。",
+          "display_yue": "煤氣喉管____都唔可以拖，一定要即刻搵合資格師傅檢查。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "哪怕…少少",
+          "display_note": null
         }
-      ]
+      ],
+      "option_display_note": "學習者見 display_yue；cleaned_yue 只作 audit。"
     },
     {
       "sense": "S2",
@@ -118,21 +157,36 @@
       "correct_pool": [
         {
           "id": "S2-T1-E1",
-          "cleaned_yue": "淨係睇眼前賺蝕，佢睇嘢嘅眼界。",
-          "original_yue": "淨係睇眼前賺蝕，佢睇嘢嘅眼界始終窄咗少少。",
-          "deletion_note": "只刪「始終窄咗少少」（「始終／咗少少」修飾目標「窄」）；留「淨係睇眼前賺蝕」同「眼界」，場面仍承載眼界有限。唔把整段眼界述語刪走。"
+          "original_yue": "淨係睇眼前盈利，佢睇問題嘅視野始終窄咗少少。",
+          "cleaned_yue": "淨係睇眼前盈利，佢睇問題嘅視野始終咗少少。",
+          "deletion_note": "只刪「始終窄咗少少」（「始終／咗少少」修飾目標「窄」）；留「淨係睇眼前賺蝕」同「眼界」，場面仍承載眼界有限。唔把整段眼界述語刪走。",
+          "display_yue": "淨係睇眼前盈利，佢睇問題嘅視野始終____咗少少。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "窄",
+          "display_note": null
         },
         {
           "id": "S2-T1-E2",
-          "cleaned_yue": "呢科太冷門，畢業之後出路，好多人最後都要轉行。",
-          "original_yue": "呢科太冷門，畢業之後出路好窄，好多人最後都要轉行。",
-          "deletion_note": "只刪「好窄」，留「出路」同冷門、轉行語境，避免刪得太盡。"
+          "original_yue": "呢個冷門學科畢業之後出路好窄，好多人最後都要轉行。",
+          "cleaned_yue": "呢個冷門學科畢業之後出路好，好多人最後都要轉行。",
+          "deletion_note": "只刪「好窄」，留「出路」同冷門、轉行語境，避免刪得太盡。",
+          "display_yue": "呢個冷門學科畢業之後出路好____，好多人最後都要轉行。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "窄",
+          "display_note": null
         },
         {
           "id": "S2-T1-E3",
-          "cleaned_yue": "份問卷抽樣範圍，未必反映到全港市民點諗。",
-          "original_yue": "份問卷抽樣範圍太窄，未必反映到全港市民點諗。",
-          "deletion_note": "只刪「太窄」，留「抽樣範圍」，避免只剩「抽樣」而令範圍義偏弱。"
+          "original_yue": "份問卷調查嘅抽樣對象太窄，未必反映到全港市民嘅諗法。",
+          "cleaned_yue": "份問卷調查嘅抽樣對象太，未必反映到全港市民嘅諗法。",
+          "deletion_note": "只刪「太窄」，留「抽樣範圍」，避免只剩「抽樣」而令範圍義偏弱。",
+          "display_yue": "份問卷調查嘅抽樣對象太____，未必反映到全港市民嘅諗法。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "窄",
+          "display_note": null
         }
       ],
       "correct_answers_selection": {
@@ -144,14 +198,20 @@
       },
       "distractors": [
         {
-          "cleaned_yue": "放咗暑假之後，成間學校同平時小息嘈到拆天完全兩個樣。",
-          "original_yue": "放咗暑假之後，成間學校靜英英，同平時小息嘈到拆天完全兩個樣。",
+          "cleaned_yue": "放咗暑假之後，成間學校，同平時小息吵到拆天完全唔同。",
+          "original_yue": "放咗暑假之後，成間學校靜英英，同平時小息吵到拆天完全唔同。",
           "source_chunk": "ひっそりと",
           "source_sense": "S1",
           "source_sense_title": "ひっそりと｜S1｜安靜無聲、冇人聲動靜",
           "source_yifa": "靜英英",
+          "source_yifa_aligned": "靜英英",
           "source_eid": "S1-T2-E1",
-          "why_distant": "來源係 ひっそりと S1「靜英英」暑假學校同小息嘈吵對比，屬校園氣氛，同眼界、出路、抽樣範圍都唔似。"
+          "why_distant": "來源係 ひっそりと S1「靜英英」暑假學校同小息嘈吵對比，屬校園氣氛，同眼界、出路、抽樣範圍都唔似。",
+          "display_yue": "放咗暑假之後，成間學校____，同平時小息吵到拆天完全唔同。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "靜英英",
+          "display_note": null
         },
         {
           "cleaned_yue": "成條環島單車徑總長度三十公里，新手踩晒會幾吃力。",
@@ -160,10 +220,17 @@
           "source_sense": "S4",
           "source_sense_title": "ある｜S4｜達到某個數量／尺度",
           "source_yifa": "去到",
+          "source_yifa_aligned": "去到",
           "source_eid": "S4-T2-E1",
-          "why_distant": "來源係 ある S4「去到」環島單車徑三十公里，屬長度度量，同抽象範圍有限距離夠遠。已避開 極く 含「窄／巷」句，以免洩漏目標「窄」。"
+          "why_distant": "來源係 ある S4「去到」環島單車徑三十公里，屬長度度量，同抽象範圍有限距離夠遠。已避開 極く 含「窄／巷」句，以免洩漏目標「窄」。",
+          "display_yue": "成條環島單車徑總長度____三十公里，新手踩晒會幾吃力。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "去到",
+          "display_note": null
         }
-      ]
+      ],
+      "option_display_note": "學習者見 display_yue；cleaned_yue 只作 audit。"
     },
     {
       "sense": "S3",
@@ -177,21 +244,36 @@
       "correct_pool": [
         {
           "id": "S3-T2-E1",
-          "cleaned_yue": "為咗幾蚊雞泊車費都要同朋友計到盡。",
-          "original_yue": "為咗幾蚊雞泊車費都要同朋友計到盡，佢真係好小器。",
-          "deletion_note": "刪句尾「佢真係好小器」，前面已可獨立成句。"
+          "original_yue": "為咗幾蚊雞停車費都要同朋友計到足，佢個心真係小器。",
+          "cleaned_yue": "為咗幾蚊雞停車費都要同朋友計到足，佢個心真係。",
+          "deletion_note": "刪句尾「佢真係好小器」，前面已可獨立成句。",
+          "display_yue": "為咗幾蚊雞停車費都要同朋友計到足，佢個心真係____。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "小器",
+          "display_note": null
         },
         {
           "id": "S3-T2-E2",
-          "cleaned_yue": "同事唔小心整瀉佢杯水都即刻道咗歉，仲要記仇成個月。",
-          "original_yue": "同事唔小心整瀉佢杯水都即刻道咗歉，仲要記仇成個月，未免太小器。",
-          "deletion_note": "刪「未免太小器」。"
+          "original_yue": "同事唔小心打翻佢杯水已經即刻道歉，仲要記仇成個月，心胸未免太小器。",
+          "cleaned_yue": "同事唔小心打翻佢杯水已經即刻道歉，仲要記仇成個月，心胸未免太。",
+          "deletion_note": "刪「未免太小器」。",
+          "display_yue": "同事唔小心打翻佢杯水已經即刻道歉，仲要記仇成個月，心胸未免太____。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "小器",
+          "display_note": null
         },
         {
           "id": "S3-T2-E3",
-          "cleaned_yue": "佢見隔離組攞獎就酸溜溜。",
-          "original_yue": "佢見隔離組攞獎就酸溜溜，個個都話佢太小器。",
-          "deletion_note": "刪「個個都話佢太小器」。"
+          "original_yue": "佢見隔離組攞到獎就酸溜溜，大家都話佢度量太小器。",
+          "cleaned_yue": "佢見隔離組攞到獎就酸溜溜，大家都話佢度量太。",
+          "deletion_note": "刪「個個都話佢太小器」。",
+          "display_yue": "佢見隔離組攞到獎就酸溜溜，大家都話佢度量太____。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "小器",
+          "display_note": null
         }
       ],
       "correct_answers_selection": {
@@ -203,26 +285,39 @@
       },
       "distractors": [
         {
-          "cleaned_yue": "佢份人唔識講多謝，但一直記住你當年幫過佢。",
-          "original_yue": "佢份人唔識講多謝，但喺心底一直記住你當年幫過佢。",
+          "cleaned_yue": "佢份人唔擅長講多謝，但個心一直記住你當年幫過佢。",
+          "original_yue": "佢份人唔擅長講多謝，但個心喺心底一直記住你當年幫過佢。",
           "source_chunk": "奥に",
           "source_sense": "S3",
           "source_sense_title": "奥に｜S3｜心理或抽象層面嘅深處",
           "source_yifa": "喺心底",
+          "source_yifa_aligned": "喺心底",
           "source_eid": "S3-T1-E1",
-          "why_distant": "來源係 奥に S3「喺心底」唔識講多謝但一直記住幫忙，屬內心情誼，同泊車費計較、瀉水記仇、見人攞獎酸溜溜都唔似。已避開 狭い S3「窄」心胸句（同詞本嚟唔用）。"
+          "why_distant": "來源係 奥に S3「喺心底」唔識講多謝但一直記住幫忙，屬內心情誼，同泊車費計較、瀉水記仇、見人攞獎酸溜溜都唔似。已避開 狭い S3「窄」心胸句（同詞本嚟唔用）。",
+          "display_yue": "佢份人唔擅長講多謝，但個心____一直記住你當年幫過佢。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "喺心底",
+          "display_note": null
         },
         {
-          "cleaned_yue": "我整理咗份面試心得，希望幫到今年畢業嘅師弟師妹。",
-          "original_yue": "我整理咗份面試心得，希望幫到今年畢業嘅師弟師妹，幾少都好。",
+          "cleaned_yue": "我整理咗份面試心得，希望可以幫到今年畢業嘅師弟師妹。",
+          "original_yue": "我整理咗份面試心得，希望可以幾少都好幫到今年畢業嘅師弟師妹。",
           "source_chunk": "少しでも",
           "source_sense": "S2",
           "source_sense_title": "少しでも｜S2｜力求哪怕微少嘅改善或收穫",
           "source_yifa": "幾少都好／少少都好",
+          "source_yifa_aligned": "幾少都好／少少都好",
           "source_eid": "S2-T2-E1",
-          "why_distant": "來源係 少しでも S2「幾少都好／少少都好」整理面試心得想幫師弟師妹，屬分享幫助，同小器性格場面距離夠遠。"
+          "why_distant": "來源係 少しでも S2「幾少都好／少少都好」整理面試心得想幫師弟師妹，屬分享幫助，同小器性格場面距離夠遠。",
+          "display_yue": "我整理咗份面試心得，希望可以____幫到今年畢業嘅師弟師妹。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "幾少都好／少少都好",
+          "display_note": null
         }
-      ]
+      ],
+      "option_display_note": "學習者見 display_yue；cleaned_yue 只作 audit。"
     },
     {
       "sense": "S3",
@@ -236,21 +331,36 @@
       "correct_pool": [
         {
           "id": "S3-T1-E1",
-          "cleaned_yue": "佢份人，講句無傷大雅嘅笑話都黑面黑成日。",
-          "original_yue": "佢份人心胸咁窄，講句無傷大雅嘅笑話都黑面黑成日。",
-          "deletion_note": "刪「心胸咁窄」（「咁」修飾目標「窄」）；「心胸」係鎖定搭配，但留低會變成「心胸，講句…」破文，故連「心胸」一齊撤，場面改由「講笑話都黑面」承住。"
+          "original_yue": "佢份人心胸咁窄，開句無傷大雅嘅玩笑都黑面成日。",
+          "cleaned_yue": "佢份人心胸咁，開句無傷大雅嘅玩笑都黑面成日。",
+          "deletion_note": "刪「心胸咁窄」（「咁」修飾目標「窄」）；「心胸」係鎖定搭配，但留低會變成「心胸，講句…」破文，故連「心胸」一齊撤，場面改由「講笑話都黑面」承住。",
+          "display_yue": "佢份人心胸咁____，開句無傷大雅嘅玩笑都黑面成日。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "窄",
+          "display_note": null
         },
         {
           "id": "S3-T1-E2",
-          "cleaned_yue": "做阿頭如果容唔落人提出反對意見，好難帶好條隊。",
-          "original_yue": "做阿頭如果度量太窄，容唔落人提出反對意見，好難帶好條隊。",
-          "deletion_note": "刪「度量太窄」，留「容唔落反對意見」。"
+          "original_yue": "做主管如果度量太窄，容唔落同事提出反對意見，好難帶好團隊。",
+          "cleaned_yue": "做主管如果度量太，容唔落同事提出反對意見，好難帶好團隊。",
+          "deletion_note": "刪「度量太窄」，留「容唔落反對意見」。",
+          "display_yue": "做主管如果度量太____，容唔落同事提出反對意見，好難帶好團隊。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "窄",
+          "display_note": null
         },
         {
           "id": "S3-T1-E3",
-          "cleaned_yue": "以前以為自己好大方，真係蝕咗底先發覺原來自己心胸。",
-          "original_yue": "以前以為自己好大方，真係蝕咗底先發覺原來自己心胸都幾窄。",
-          "deletion_note": "只刪「都幾窄」（「都幾」修飾目標「窄」）；留「以為好大方／蝕咗底」同鎖定搭配「心胸」，唔改成「唔似想像中咁」。"
+          "original_yue": "以前覺得自己好豁達，真係蝕咗底先發覺原來自己心胸都幾窄。",
+          "cleaned_yue": "以前覺得自己好豁達，真係蝕咗底先發覺原來自己心胸都幾。",
+          "deletion_note": "只刪「都幾窄」（「都幾」修飾目標「窄」）；留「以為好大方／蝕咗底」同鎖定搭配「心胸」，唔改成「唔似想像中咁」。",
+          "display_yue": "以前覺得自己好豁達，真係蝕咗底先發覺原來自己心胸都幾____。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "窄",
+          "display_note": null
         }
       ],
       "correct_answers_selection": {
@@ -262,26 +372,39 @@
       },
       "distractors": [
         {
-          "cleaned_yue": "打風嗰晚舊區短暫停電，好彩半個鐘就整返好。",
-          "original_yue": "打風嗰晚舊區發生短暫停電，好彩半個鐘就整返好。",
+          "cleaned_yue": "打風嗰晚舊區短暫停電，好彩半個鐘就恢復返。",
+          "original_yue": "打風嗰晚舊區發生短暫停電，好彩半個鐘就恢復返。",
           "source_chunk": "ある",
           "source_sense": "S3",
           "source_sense_title": "ある｜S3｜舉行／發生（活動、事件）",
           "source_yifa": "發生",
+          "source_yifa_aligned": "發生",
           "source_eid": "S3-T2-E2",
-          "why_distant": "來源係 ある S3「發生」打風舊區停電，屬天氣事故，同心胸／度量／笑話黑面都唔似。已避開同詞「小器」同其他性格句。"
+          "why_distant": "來源係 ある S3「發生」打風舊區停電，屬天氣事故，同心胸／度量／笑話黑面都唔似。已避開同詞「小器」同其他性格句。",
+          "display_yue": "打風嗰晚舊區____短暫停電，好彩半個鐘就恢復返。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "發生",
+          "display_note": null
         },
         {
-          "cleaned_yue": "半夜開始落大雪，成條山村連狗吠聲都聽唔到。",
+          "cleaned_yue": "半夜開始落大雪，成條山村，連狗吠聲都聽唔到。",
           "original_yue": "半夜開始落大雪，成條山村靜靜地，連狗吠聲都聽唔到。",
           "source_chunk": "ひっそりと",
           "source_sense": "S1",
           "source_sense_title": "ひっそりと｜S1｜安靜無聲、冇人聲動靜",
           "source_yifa": "靜靜地",
+          "source_yifa_aligned": "靜靜地",
           "source_eid": "S1-T1-E2",
-          "why_distant": "來源係 ひっそりと S1「靜靜地」半夜山村落雪連狗吠都聽唔到，屬環境安靜，同氣量場面距離夠遠。"
+          "why_distant": "來源係 ひっそりと S1「靜靜地」半夜山村落雪連狗吠都聽唔到，屬環境安靜，同氣量場面距離夠遠。",
+          "display_yue": "半夜開始落大雪，成條山村____，連狗吠聲都聽唔到。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "靜靜地",
+          "display_note": null
         }
-      ]
+      ],
+      "option_display_note": "學習者見 display_yue；cleaned_yue 只作 audit。"
     },
     {
       "sense": "S1",
@@ -295,21 +418,36 @@
       "correct_pool": [
         {
           "id": "S1-T1-E1",
-          "cleaned_yue": "上山頂嗰段石級，兩個人迎面行過都要打側身。",
-          "original_yue": "上山頂嗰段石級好窄，兩個人迎面行過都要打側身。",
-          "deletion_note": "「窄」係常用字：只刪目標「窄」，連修飾佢嘅「好」一齊撤；場面靠「要打側身」承住。"
+          "original_yue": "上山頂嗰段石級好窄，兩個人擦身而過都要側身。",
+          "cleaned_yue": "上山頂嗰段石級好，兩個人擦身而過都要側身。",
+          "deletion_note": "「窄」係常用字：只刪目標「窄」，連修飾佢嘅「好」一齊撤；場面靠「要打側身」承住。",
+          "display_yue": "上山頂嗰段石級好____，兩個人擦身而過都要側身。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "窄",
+          "display_note": null
         },
         {
           "id": "S1-T1-E2",
-          "cleaned_yue": "個停車場入口，七人車轉彎好易刮花度門。",
-          "original_yue": "個停車場入口造得太窄，七人車轉彎好易刮花度門。",
-          "deletion_note": "刪「造得太窄」。"
+          "original_yue": "停車場個入口設計得太窄，七人車轉彎好易刮花車門。",
+          "cleaned_yue": "停車場個入口設計得太，七人車轉彎好易刮花車門。",
+          "deletion_note": "刪「造得太窄」。",
+          "display_yue": "停車場個入口設計得太____，七人車轉彎好易刮花車門。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "窄",
+          "display_note": null
         },
         {
           "id": "S1-T1-E3",
-          "cleaned_yue": "張書枱同幅牆之間條罅，支筆跌咗落去好難拎返出嚟。",
-          "original_yue": "張書枱同幅牆之間條罅咁窄，支筆跌咗落去好難拎返出嚟。",
-          "deletion_note": "刪「咁窄」。"
+          "original_yue": "張書枱同幅牆之間條罅咁窄，跌咗支筆落去好難撈返出嚟。",
+          "cleaned_yue": "張書枱同幅牆之間條罅咁，跌咗支筆落去好難撈返出嚟。",
+          "deletion_note": "刪「咁窄」。",
+          "display_yue": "張書枱同幅牆之間條罅咁____，跌咗支筆落去好難撈返出嚟。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "窄",
+          "display_note": null
         }
       ],
       "correct_answers_selection": {
@@ -321,26 +459,39 @@
       },
       "distractors": [
         {
-          "cleaned_yue": "聽日下晝三點我個牙醫預約，要早半個鐘走。",
-          "original_yue": "聽日下晝三點我有個牙醫預約，要早半個鐘走。",
+          "cleaned_yue": "聽日下晝三點我個牙醫預約，要早半個鐘離開公司。",
+          "original_yue": "聽日下晝三點我有個牙醫預約，要早半個鐘離開公司。",
           "source_chunk": "ある",
           "source_sense": "S3",
           "source_sense_title": "ある｜S3｜舉行／發生（活動、事件）",
           "source_yifa": "有",
+          "source_yifa_aligned": "有",
           "source_eid": "S3-T1-E1",
-          "why_distant": "來源係 ある S3「有」牙醫預約要早走，屬行程安排，同石級、車場入口、枱牆罅都唔似；已避開 極く 窄路／巷句同 路地の。"
+          "why_distant": "來源係 ある S3「有」牙醫預約要早走，屬行程安排，同石級、車場入口、枱牆罅都唔似；已避開 極く 窄路／巷句同 路地の。",
+          "display_yue": "聽日下晝三點我____個牙醫預約，要早半個鐘離開公司。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "有",
+          "display_note": null
         },
         {
-          "cleaned_yue": "嗰位影帝退休之後搬去郊區過日子，唔再接受訪問。",
-          "original_yue": "嗰位影帝退休之後搬去郊區低調咁過日子，唔再接受訪問。",
+          "cleaned_yue": "嗰位影帝退咗休之後搬去郊區過日子，唔再接受訪問。",
+          "original_yue": "嗰位影帝退咗休之後搬去郊區低調咁過日子，唔再接受訪問。",
           "source_chunk": "ひっそりと",
           "source_sense": "S2",
           "source_sense_title": "ひっそりと｜S2｜低調唔張揚、唔惹人注目",
           "source_yifa": "低調咁",
+          "source_yifa_aligned": "低調咁",
           "source_eid": "S2-T1-E1",
-          "why_distant": "來源係 ひっそりと S2「低調咁」影帝退休搬郊區，屬人物生活方式，同空間寬度場面距離夠遠。"
+          "why_distant": "來源係 ひっそりと S2「低調咁」影帝退休搬郊區，屬人物生活方式，同空間寬度場面距離夠遠。",
+          "display_yue": "嗰位影帝退咗休之後搬去郊區____過日子，唔再接受訪問。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "低調咁",
+          "display_note": null
         }
-      ]
+      ],
+      "option_display_note": "學習者見 display_yue；cleaned_yue 只作 audit。"
     },
     {
       "sense": "S1",
@@ -354,21 +505,36 @@
       "correct_pool": [
         {
           "id": "S1-T3-E1",
-          "cleaned_yue": "舊式大廈部𨋢，企四個人再加部買餸車已經郁唔到。",
-          "original_yue": "舊式大廈部𨋢好逼，企四個人再加部買餸車已經郁唔到。",
-          "deletion_note": "刪「好逼」。"
+          "original_yue": "舊式大廈部𨋢好逼，企滿四個人加部買餸車已經郁唔到。",
+          "cleaned_yue": "舊式大廈部𨋢好，企滿四個人加部買餸車已經郁唔到。",
+          "deletion_note": "刪「好逼」。",
+          "display_yue": "舊式大廈部𨋢好____，企滿四個人加部買餸車已經郁唔到。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "逼",
+          "display_note": null
         },
         {
           "id": "S1-T3-E2",
-          "cleaned_yue": "廉航經濟位前後，搭長途機對腳完全伸唔直。",
-          "original_yue": "廉航經濟位前後好逼，搭長途機對腳完全伸唔直。",
-          "deletion_note": "刪「好逼」。"
+          "original_yue": "廉航經濟位前後距離好逼，坐長途機對腳完全伸唔直。",
+          "cleaned_yue": "廉航經濟位前後距離好，坐長途機對腳完全伸唔直。",
+          "deletion_note": "刪「好逼」。",
+          "display_yue": "廉航經濟位前後距離好____，坐長途機對腳完全伸唔直。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "逼",
+          "display_note": null
         },
         {
           "id": "S1-T3-E3",
-          "cleaned_yue": "架細車後座坐三個大人，行長途會坐得好辛苦。",
-          "original_yue": "架細車後座坐三個大人有啲逼，行長途會坐得好辛苦。",
-          "deletion_note": "刪「有啲逼」；「架細車」指車款，唔係本譯法，保留。"
+          "original_yue": "架細車後座坐三個大人有啲逼，行高速公路會坐得好辛苦。",
+          "cleaned_yue": "架細車後座坐三個大人有啲，行高速公路會坐得好辛苦。",
+          "deletion_note": "刪「有啲逼」；「架細車」指車款，唔係本譯法，保留。",
+          "display_yue": "架細車後座坐三個大人有啲____，行高速公路會坐得好辛苦。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "逼",
+          "display_note": null
         }
       ],
       "correct_answers_selection": {
@@ -380,26 +546,39 @@
       },
       "distractors": [
         {
-          "cleaned_yue": "老人家好少主動喊痛，唔細心問，身體早期嘅警號。",
-          "original_yue": "老人家好少主動喊痛，唔細心問就會唔覺意留意唔到身體早期嘅警號。",
+          "cleaned_yue": "老人家好少主動喊痛，身體早期嘅警號如果唔細心問就。",
+          "original_yue": "老人家好少主動喊痛，身體早期嘅警號如果唔細心問就會唔覺意留意唔到。",
           "source_chunk": "見落としてしまう",
           "source_sense": "S2",
           "source_sense_title": "見落としてしまう｜S2｜認知或觀察上唔小心忽略咗關鍵問題／徵兆",
           "source_yifa": "會唔覺意留意唔到",
+          "source_yifa_aligned": "會唔覺意留意唔到",
           "source_eid": "S2-T2-E2",
-          "why_distant": "來源係 見落としてしまう S2「會唔覺意留意唔到」老人家少喊痛同身體警號，屬健康觀察，同𨋢、機位、後座擠迫都唔似。已避開 奥に「巴士車頭逼爆、行入去」句，以免同「逼」撞車。"
+          "why_distant": "來源係 見落としてしまう S2「會唔覺意留意唔到」老人家少喊痛同身體警號，屬健康觀察，同𨋢、機位、後座擠迫都唔似。已避開 奥に「巴士車頭逼爆、行入去」句，以免同「逼」撞車。",
+          "display_yue": "老人家好少主動喊痛，身體早期嘅警號如果唔細心問就____。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "會唔覺意留意唔到",
+          "display_note": null
         },
         {
-          "cleaned_yue": "發現寄錯咗顏色之後，即刻安排速遞上門換貨。",
-          "original_yue": "發現寄錯咗顏色之後，舖頭嗰邊即刻安排速遞上門換貨。",
+          "cleaned_yue": "發現寄錯咗顏色之後，即刻安排咗速遞上門換貨。",
+          "original_yue": "發現寄錯咗顏色之後，舖頭嗰邊即刻安排咗速遞上門換貨。",
           "source_chunk": "店で",
           "source_sense": "S3",
           "source_sense_title": "店で｜S3｜以店舖作為負責或執行主體",
           "source_yifa": "舖頭嗰邊",
+          "source_yifa_aligned": "舖頭嗰邊",
           "source_eid": "S3-T2-E3",
-          "why_distant": "來源係 店で S3「舖頭嗰邊」寄錯顏色即安排換貨，屬售後安排，同乘坐空間擠迫距離夠遠。"
+          "why_distant": "來源係 店で S3「舖頭嗰邊」寄錯顏色即安排換貨，屬售後安排，同乘坐空間擠迫距離夠遠。",
+          "display_yue": "發現寄錯咗顏色之後，____即刻安排咗速遞上門換貨。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "舖頭嗰邊",
+          "display_note": null
         }
-      ]
+      ],
+      "option_display_note": "學習者見 display_yue；cleaned_yue 只作 audit。"
     }
   ],
   "page_count": 6,
@@ -421,5 +600,5 @@
     "店で S2 同 ある S1 唔互抽。",
     "其他包內 qd_flags／建議迴避一併遵守；唔自行改寫選項。"
   ],
-  "source_note": "Option text, correct_pool, and distractors are copied from the reviewed Q36 drafts. cleaned_yue and original_yue are unchanged."
+  "source_note": "Learner-facing option text is display_yue from the 20261208-025357 aligned blank drafts (short name replaced by ____). original_yue is the unblanked aligned 粵譯. cleaned_yue stays for audit and is not shown. source_chunk, source_eid, source_yifa, pools, distractors, and skips follow those drafts."
 }
