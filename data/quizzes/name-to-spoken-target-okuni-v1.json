@@ -1,0 +1,134 @@
+{
+  "quiz_id": "name-to-spoken-target-okuni-v1",
+  "objective": "name_to_spoken_target",
+  "q_number": "Q35",
+  "not_written_to_chunk_quiz_objectives": true,
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 4,
+    "text": "奥に",
+    "name": "奥に",
+    "lexicon_url": "https://app.notion.com/p/4113b2a72956811aa620f1f59068f62e",
+    "lexicon_status": "locked",
+    "spoken_target": "奥に"
+  },
+  "total_pages": 1,
+  "runtime_rules": {
+    "total_pages": 1,
+    "independent_of_q34": true,
+    "independent_of_q4_q7": true,
+    "prompt_shows": "chunk_name_only",
+    "prompt_label": "🇯🇵 日文",
+    "prompt_label_is_flag_plus_short_text": true,
+    "name_display": "large",
+    "instruction": "請讀出上面☝🏻呢個日文",
+    "instruction_codepoints_pointing_emoji": [
+      "U+261D",
+      "U+1F3FB"
+    ],
+    "do_not_show_on_prompt": [
+      "reading",
+      "yifa",
+      "sounding",
+      "exclamation_mark",
+      "hong_kong_flag_label",
+      "official_chunk_audio",
+      "occasions",
+      "examples"
+    ],
+    "autoplay": false,
+    "play_audio_on_prompt": false,
+    "play_official_chunk_audio_after_recording": false,
+    "show_name": true,
+    "show_reading": false,
+    "show_yifa": false,
+    "show_sounding": false,
+    "show_exclamation": false,
+    "show_hk_flag_label": false,
+    "recording": true,
+    "learner_speaks": "chunk.name",
+    "self_check": false,
+    "asr": false,
+    "scoring": false,
+    "check_recording": false,
+    "on_recording_complete": "stay_on_page_replay_and_retake_ok_no_send_no_download_no_feedback_no_official_audio"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "kind": "name_prompt_and_record",
+      "show_name": true,
+      "prompt_content": "chunk_name_only",
+      "prompt_label": "🇯🇵 日文",
+      "name_display": "large",
+      "instruction": "請讀出上面☝🏻呢個日文",
+      "autoplay": false,
+      "play_audio_on_prompt": false,
+      "play_official_chunk_audio_after_recording": false,
+      "show_reading": false,
+      "show_yifa": false,
+      "show_sounding": false,
+      "show_exclamation": false,
+      "show_hk_flag_label": false,
+      "recording": true,
+      "self_check": false,
+      "asr": false,
+      "scoring": false,
+      "check_recording": false,
+      "on_recording_complete": "stay_on_page_replay_and_retake_ok_no_send_no_download_no_feedback_no_official_audio"
+    }
+  ],
+  "recording_ui": {
+    "follows_q34": true,
+    "instruction_copy": "請讀出上面☝🏻呢個日文",
+    "record_button_states": [
+      "開始錄音",
+      "停止錄音",
+      "再錄一次"
+    ],
+    "max_recording_seconds": 5,
+    "auto_stop_counts_as_completed_take": true,
+    "replay_own_recording_label": "重聽自己",
+    "allow_retake": true,
+    "leave_immediately_after_take": false,
+    "complete_button_label": "完成",
+    "complete_visible_only_after_first_take": true,
+    "send_only_on_press_complete": true,
+    "send_the_current_take_only": true,
+    "no_send_on": [
+      "stop_recording",
+      "auto_stop",
+      "retake"
+    ],
+    "local_download": false,
+    "mic_permission_error": "未開到咪。",
+    "do_not_write_will_not_store": true,
+    "verbs_allowed": [
+      "撳",
+      "㩒"
+    ],
+    "verbs_forbidden": [
+      "撲",
+      "擒",
+      "着番"
+    ],
+    "status_idle": "錄完唔會評分。撳「完成」之後會寄去分析。",
+    "status_recording_follows_q34": "錄音中…",
+    "status_after_take": "可以重聽自己。撳「完成」之後會寄去分析，唔會評分。"
+  },
+  "recording_retention": {
+    "phase": "trial",
+    "destination": "relay_on_done_no_local_download",
+    "send_only_on_press_complete": true,
+    "do_not_upload_to_test_site_until_instructed": true,
+    "timezone": "Asia/Hong_Kong",
+    "must_record": [
+      "chunk_name",
+      "recorded_at"
+    ],
+    "filename_pattern": "Q35_{chunk_name}_{yyyyMMdd-HHmmss}_HKT.{ext}",
+    "filename_pattern_note": "已鎖定唔抽譯法。副檔名未鎖定。時間用 Asia/Hong_Kong。"
+  }
+}

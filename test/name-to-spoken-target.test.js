@@ -1,8 +1,9 @@
 /**
- * Q35 name_to_spoken_target for 極く on the test site.
+ * Q35 name_to_spoken_target on the test site.
  * One page. The prompt is the Chunk Lexicon Name. The recorder, 5s cap,
  * status copy, and completion relay are the Q34 ones. 完成 posts the
  * current take. Stop, auto-stop, and retake do not download or post.
+ * 極く stays registered. Nine more Names join the same runner.
  * Q34 stays on disk and out of the practice manifest.
  *   node test/name-to-spoken-target.test.js
  */
@@ -461,9 +462,18 @@ test('the shipped Q35 quiz keeps the locked name, instruction, and filename', fu
   assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), [
     'name-to-spoken-target-goku-v1',
     'pronunciation-contrast-goku-v1',
+    'name-to-spoken-target-semai-v1',
     'pronunciation-contrast-semai-v1',
+    'name-to-spoken-target-rojino-v1',
     'pronunciation-contrast-rojino-v1',
+    'name-to-spoken-target-okuni-v1',
     'pronunciation-contrast-okuni-v1',
+    'name-to-spoken-target-hissorito-v1',
+    'name-to-spoken-target-aru-v1',
+    'name-to-spoken-target-misede-v1',
+    'name-to-spoken-target-sukoshidemo-v1',
+    'name-to-spoken-target-kiwonukuto-v1',
+    'name-to-spoken-target-miotoshiteshimau-v1',
   ]);
   assert.strictEqual(
     QuizRunner.yifaRecordingFilename({
@@ -638,6 +648,101 @@ test('a take stops at 5 seconds; 完成 posts only that take to the Q34 relay', 
     delete global.Sync;
     delete global.fetch;
   }
+});
+
+test('the nine reviewed Names join the same page and the group queue', function () {
+  const items = [
+    { quiz_id: 'name-to-spoken-target-semai-v1', chunkId: 2, name: '狭い', lexicon_url: 'https://app.notion.com/p/4113b2a729568195b739e623221b64b0' },
+    { quiz_id: 'name-to-spoken-target-rojino-v1', chunkId: 3, name: '路地の', lexicon_url: 'https://app.notion.com/p/4113b2a7295681daace3d1a56dd787f0' },
+    { quiz_id: 'name-to-spoken-target-okuni-v1', chunkId: 4, name: '奥に', lexicon_url: 'https://app.notion.com/p/4113b2a72956811aa620f1f59068f62e' },
+    { quiz_id: 'name-to-spoken-target-hissorito-v1', chunkId: 5, name: 'ひっそりと', lexicon_url: 'https://app.notion.com/p/4113b2a72956817d895dfd65c90a82c0' },
+    { quiz_id: 'name-to-spoken-target-aru-v1', chunkId: 6, name: 'ある', lexicon_url: 'https://app.notion.com/p/4013b2a7295681cd8108c4b3a4e31651' },
+    { quiz_id: 'name-to-spoken-target-misede-v1', chunkId: 7, name: '店で', lexicon_url: 'https://app.notion.com/p/4113b2a7295681fc82e7db3a956d5a23' },
+    { quiz_id: 'name-to-spoken-target-sukoshidemo-v1', chunkId: 8, name: '少しでも', lexicon_url: 'https://app.notion.com/p/4113b2a729568100b594fb53133171bd' },
+    { quiz_id: 'name-to-spoken-target-kiwonukuto-v1', chunkId: 9, name: '気を抜くと', lexicon_url: 'https://app.notion.com/p/4113b2a72956813fb844f2a62cf4fb82' },
+    { quiz_id: 'name-to-spoken-target-miotoshiteshimau-v1', chunkId: 10, name: '見落としてしまう', lexicon_url: 'https://app.notion.com/p/4113b2a72956817ea597c2437d7dcac9' },
+  ];
+  const manifest = JSON.parse(read('data/manifest.json'));
+  const groups = JSON.parse(read('data/groups.json'));
+  const goku = loadQuiz();
+  installDom();
+  items.forEach(function (item) {
+    const rel = 'data/quizzes/' + item.quiz_id + '.json';
+    const raw = read(rel);
+    const quiz = JSON.parse(raw);
+    const chunk = groups.groups[0].chunks[item.chunkId - 1];
+    assert.strictEqual(chunk.id, item.chunkId);
+    assert.strictEqual(chunk.text, item.name);
+    assert.strictEqual(quiz.quiz_id, item.quiz_id);
+    assert.strictEqual(quiz.objective, 'name_to_spoken_target');
+    assert.strictEqual(quiz.q_number, 'Q35');
+    assert.strictEqual(quiz.level, 1);
+    assert.strictEqual(quiz.variant, 1);
+    assert.strictEqual(quiz.sentence, SENTENCE);
+    assert.strictEqual(quiz.chunk.id, item.chunkId);
+    assert.strictEqual(quiz.chunk.text, item.name);
+    assert.strictEqual(quiz.chunk.name, item.name);
+    assert.strictEqual(quiz.chunk.spoken_target, item.name);
+    assert.strictEqual(quiz.chunk.lexicon_url, item.lexicon_url);
+    assert.strictEqual(quiz.pages[0].instruction, INSTRUCTION);
+    assert.strictEqual(quiz.pages[0].prompt_label, LABEL);
+    assert.strictEqual(quiz.runtime_rules.instruction, INSTRUCTION);
+    assert.strictEqual(quiz.runtime_rules.prompt_shows, 'chunk_name_only');
+    assert.strictEqual(
+      quiz.recording_retention.filename_pattern,
+      'Q35_{chunk_name}_{yyyyMMdd-HHmmss}_HKT.{ext}'
+    );
+    assert.deepStrictEqual(quiz.runtime_rules, goku.runtime_rules);
+    assert.deepStrictEqual(quiz.pages, goku.pages);
+    assert.deepStrictEqual(quiz.recording_ui, goku.recording_ui);
+    assert.deepStrictEqual(quiz.recording_retention, goku.recording_retention);
+    assert.ok(raw.indexOf('\uFE0F') === -1, item.quiz_id);
+    assert.ok(raw.indexOf('極之') === -1, item.quiz_id);
+    assert.ok(raw.indexOf('極其') === -1, item.quiz_id);
+    assert.ok(!Object.prototype.hasOwnProperty.call(quiz, 'yifa_short_name_pool'));
+    assert.ok(!Object.prototype.hasOwnProperty.call(quiz, 'status'));
+    assert.ok(!Object.prototype.hasOwnProperty.call(quiz, '_notes'));
+    const meta = manifest.quizzes.filter(function (row) { return row.quiz_id === item.quiz_id; });
+    assert.strictEqual(meta.length, 1);
+    assert.strictEqual(meta[0].objective, 'name_to_spoken_target');
+    assert.strictEqual(meta[0].kind, 'chunk');
+    assert.strictEqual(meta[0].chunk_id, item.chunkId);
+    assert.strictEqual(meta[0].file, rel);
+    const rootNode = document.createElement('div');
+    QuizRunner.run(quiz, rootNode, { onPass: function () {} });
+    const ui = uiOf(rootNode);
+    assert.strictEqual(ui.label.textContent, LABEL);
+    assert.strictEqual(ui.prompt.textContent, item.name);
+    assert.strictEqual(ui.prompt.className, 'prompt yifa-prompt');
+    assert.strictEqual(ui.instruction.textContent, INSTRUCTION);
+    assert.deepStrictEqual(codePoints(ui.instruction.textContent), INSTRUCTION_CPS);
+    assert.strictEqual(ui.step.textContent, HEADING + ' · Level 1 · 步驟 1/1');
+    assert.strictEqual(ui.step.textContent.indexOf('name_to_spoken_target'), -1);
+    const page = visibleText(rootNode);
+    assert.ok(page.indexOf(SENTENCE) === -1, item.name);
+    assert.ok(page.indexOf('極く') === -1, item.name);
+    assert.ok(page.indexOf('譯法') === -1, item.name);
+    assert.ok(page.indexOf('諧音') === -1, item.name);
+    assert.ok(page.indexOf(QuizRunner.YIFA_HK_FLAG) === -1, item.name);
+    assert.ok(!find(rootNode, function (node) { return node.tagName === 'AUDIO'; }));
+    assert.ok(!find(rootNode, function (node) { return node.textContent === '！'; }));
+    assert.strictEqual(
+      QuizRunner.yifaRecordingFilename({
+        qNumber: 'Q35',
+        chunkName: item.name,
+        shortName: '極之',
+        nameOnly: true,
+        at: Date.parse('2026-12-07T05:17:00.000Z'),
+        ext: 'webm',
+      }),
+      'Q35_' + item.name + '_20261207-131700_HKT.webm'
+    );
+  });
+  const q35 = manifest.quizzes.filter(function (row) { return row.objective === 'name_to_spoken_target'; });
+  assert.deepStrictEqual(q35.map(function (row) { return row.quiz_id; }), [
+    'name-to-spoken-target-goku-v1',
+  ].concat(items.map(function (item) { return item.quiz_id; })));
+  assert.deepStrictEqual(q35.map(function (row) { return row.chunk_id; }), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
 });
 
 test('a wrong quiz id still lets 完成 pass without posting', async function () {
