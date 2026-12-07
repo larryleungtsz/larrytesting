@@ -65,6 +65,7 @@ header h1 { font-size: 1.35rem; margin: 0; }
   margin: 0.25rem 0.25rem 0.25rem 0;
 }
 .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn[hidden] { display: none !important; }
 .btn-ghost { background: transparent; }
 .btn-ok { background: #1e3d2f; border-color: var(--ok); color: var(--ok); }
 .btn-no { background: #3d1e22; border-color: var(--bad); color: var(--bad); }
@@ -134,9 +135,24 @@ header h1 { font-size: 1.35rem; margin: 0; }
 .yifa-name-reveal {
   margin: 0.35rem 0 0.15rem;
   text-align: center;
-  font-size: 1.8rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.yifa-lang-label {
+  margin-right: 0.35rem;
+  font-weight: 600;
+}
+.yifa-lang-flag {
+  display: inline-block;
+  margin: 0 0.12rem 0 0;
+  vertical-align: middle;
+}
+.yifa-name-writing {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  vertical-align: middle;
 }
 .yifa-name-reveal[hidden] {
   display: none;

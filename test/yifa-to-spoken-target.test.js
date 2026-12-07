@@ -232,8 +232,7 @@ function assertSharedRecorderShape(ui) {
   assert.strictEqual(ui.box.children[1], ui.record);
   assert.strictEqual(ui.box.children[2], ui.playback);
   assert.strictEqual(ui.record.tagName, 'BUTTON');
-  assert.strictEqual(ui.record.className, 'btn');
-  assert.ok(ui.record.className.indexOf('btn-primary') === -1);
+  assert.ok(ui.record.className === 'btn' || ui.record.className === 'btn btn-primary');
   assert.ok(!find(ui.box, function (node) { return hasClass(node, 'yifa-recording-spin'); }));
   assert.ok(!find(ui.box, function (node) { return hasClass(node, 'yifa-recording'); }));
   assert.strictEqual(findAll(ui.box, function (node) { return node.tagName === 'BUTTON'; }).length, 1);
@@ -244,27 +243,44 @@ function assertNoSavedCopy(text) {
   assert.ok(String(text).indexOf('可以照跟讀，然後完成。') === -1, text);
 }
 
+function assertDoneHidden(ui) {
+  assert.ok(ui.done);
+  assert.strictEqual(ui.done.hidden, true);
+  assert.strictEqual(ui.done.className, 'btn btn-primary');
+  assert.strictEqual(ui.done.textContent, '完成');
+  assert.notStrictEqual(ui.done.textContent, '提交');
+  assert.notStrictEqual(ui.done.textContent, '完成跟讀');
+}
+
+function assertDoneShown(ui) {
+  assert.ok(ui.done);
+  assert.strictEqual(ui.done.hidden, false);
+  assert.strictEqual(ui.done.className, 'btn btn-primary');
+  assert.strictEqual(ui.done.textContent, '完成');
+  assert.strictEqual(ui.record.className, 'btn');
+}
+
 function assertIdleRecorder(ui) {
   assertSharedRecorderShape(ui);
   assert.strictEqual(ui.record.textContent, '開始錄音');
+  assert.strictEqual(ui.record.className, 'btn btn-primary');
   assert.strictEqual(ui.status.className, 'record-status');
   assert.strictEqual(ui.status.textContent, '錄完唔會評分。撳「完成」之後會寄去分析。');
   assert.strictEqual(ui.status.textContent, QuizRunner.YIFA_IDLE_STATUS);
   assertNoSavedCopy(ui.status.textContent);
   assert.strictEqual(ui.playback.children.length, 0);
-  assert.ok(ui.done);
-  assert.strictEqual(ui.done.className, 'btn btn-primary');
-  assert.strictEqual(ui.done.textContent, '完成');
-  assert.notStrictEqual(ui.done.textContent, '完成跟讀');
+  assertDoneHidden(ui);
 }
 
 function assertRecordingControls(ui) {
   assertSharedRecorderShape(ui);
   assert.strictEqual(ui.record.textContent, '停止錄音');
+  assert.strictEqual(ui.record.className, 'btn btn-primary');
   assert.strictEqual(ui.status.textContent, '錄音中…');
   assert.strictEqual(ui.status.textContent, QuizRunner.YIFA_RECORDING_STATUS);
   assertNoSavedCopy(ui.status.textContent);
   assert.strictEqual(ui.playback.children.length, 0);
+  assertDoneHidden(ui);
 }
 
 function assertPlayback(ui) {
@@ -283,15 +299,32 @@ function assertPlayback(ui) {
   assert.strictEqual(ui.playback.children[0], hint);
   assert.strictEqual(ui.playback.children[1], audio);
   assert.strictEqual(ui.playback.children.length, 2);
+  assertDoneShown(ui);
 }
 
 function assertPeekClosed(rootNode, ui) {
   assert.strictEqual(ui.reveal.hidden, true);
   assert.strictEqual(ui.reveal.textContent, '');
+  assert.strictEqual(ui.reveal.children.length, 0);
   assert.strictEqual(ui.peek.getAttribute('aria-expanded'), 'false');
-  assert.ok(visibleText(rootNode).indexOf(NAME) === -1, visibleText(rootNode));
+  const page = visibleText(rootNode);
+  assert.ok(page.indexOf(NAME) === -1, page);
+  assert.ok(page.indexOf(QuizRunner.YIFA_JP_FLAG) === -1, page);
   assert.ok(ui.peek.textContent.indexOf(NAME) === -1);
   assert.ok(JSON.stringify(ui.peek.attributes).indexOf(NAME) === -1);
+}
+
+function assertPeekOpen(ui, name) {
+  assert.strictEqual(ui.reveal.hidden, false);
+  assert.strictEqual(ui.reveal.children.length, 3);
+  assert.strictEqual(ui.reveal.children[0].className, 'yifa-lang-label');
+  assert.strictEqual(ui.reveal.children[0].textContent, QuizRunner.YIFA_JP_LABEL);
+  assert.strictEqual(ui.reveal.children[1].className, 'yifa-lang-flag');
+  assert.strictEqual(ui.reveal.children[1].textContent, QuizRunner.YIFA_JP_FLAG);
+  assert.strictEqual(ui.reveal.children[2].className, 'yifa-name-writing');
+  assert.strictEqual(ui.reveal.children[2].textContent, name);
+  assert.notStrictEqual(ui.reveal.children[2], ui.prompt);
+  assert.ok(ui.peek.textContent.indexOf(name) === -1);
 }
 
 function assertNoAudio(rootNode) {
@@ -829,7 +862,7 @@ test('a browser without a recorder stays on the short name and does not pass', f
   try {
     QuizRunner.run(quiz, rootNode, { onPass: function () { passed += 1; } });
     const ui = yifaUi(rootNode);
-    assert.strictEqual(ui.label.textContent, '中文譯法：');
+    assert.strictEqual(ui.label.textContent, QuizRunner.YIFA_SENSE_LABEL);
     assert.strictEqual(ui.prompt.textContent, '極其');
     assert.notStrictEqual(ui.prompt, ui.label);
     assert.strictEqual(ui.step.textContent, HEADING + ' · Level 1 · 步驟 1/1');
@@ -841,7 +874,8 @@ test('a browser without a recorder stays on the short name and does not pass', f
     assert.strictEqual(passed, 0);
     assert.strictEqual(ui.status.textContent, '呢個瀏覽器未支援錄音。');
     assert.strictEqual(ui.record.textContent, '開始錄音');
-    assert.strictEqual(ui.record.className, 'btn');
+    assert.strictEqual(ui.record.className, 'btn btn-primary');
+    assertDoneHidden(ui);
     assertNoSavedCopy(ui.status.textContent);
     click(ui.done);
     assert.strictEqual(passed, 0);
@@ -909,8 +943,8 @@ test('the page shows only the drawn short name, keeps the take for replay, and d
     assert.ok(report.indexOf('好') === -1, report);
     const ui = yifaUi(rootNode);
     assert.ok(ui.prompt);
-    assert.strictEqual(ui.label.textContent, '中文譯法：');
     assert.strictEqual(ui.label.textContent, QuizRunner.YIFA_SENSE_LABEL);
+    assert.strictEqual(ui.label.textContent, QuizRunner.YIFA_HK_FLAG + ' 譯法');
     assert.strictEqual(ui.prompt.textContent, '極之');
     assert.notStrictEqual(ui.prompt.textContent, ui.label.textContent);
     assert.ok(ui.prompt.textContent.indexOf('中文譯法') === -1);
@@ -942,7 +976,9 @@ test('the page shows only the drawn short name, keeps the take for replay, and d
     assert.ok(page.indexOf('好') === -1, page);
     assert.ok(page.indexOf('程度極高') === -1, page);
     assert.ok(page.indexOf('極之') !== -1);
-    assert.ok(page.indexOf('中文譯法：') !== -1);
+    assert.ok(page.indexOf(QuizRunner.YIFA_SENSE_LABEL) !== -1);
+    assert.ok(page.indexOf('中文譯法') === -1, page);
+    assert.ok(page.indexOf(QuizRunner.YIFA_JP_FLAG) === -1, page);
     assert.ok(page.indexOf(INSTRUCTION_LINE_1) !== -1);
     assert.ok(page.indexOf(INSTRUCTION_LINE_2) !== -1);
     assert.ok(page.indexOf('錄低呢個字嘅日文') === -1);
@@ -980,6 +1016,9 @@ test('the page shows only the drawn short name, keeps the take for replay, and d
     await flush();
     assert.strictEqual(passed, 0);
     assertRecordingControls(ui);
+    click(ui.done);
+    assert.strictEqual(passed, 0);
+    assert.strictEqual(ui.done.hidden, true);
     assertNoAudio(rootNode);
     assertPeekClosed(rootNode, ui);
     click(ui.record);
@@ -1046,8 +1085,9 @@ test('the exclamation circle reveals only the chunk Name, and stopping does not 
       'record-box',
       'btn btn-primary',
     ]);
-    assert.strictEqual(body.children[0].textContent, '中文譯法：');
+    assert.strictEqual(body.children[0].textContent, QuizRunner.YIFA_SENSE_LABEL);
     assert.strictEqual(body.children[5].textContent, '完成');
+    assert.strictEqual(body.children[5].hidden, true);
     assert.strictEqual(ui.prompt.textContent, '非常');
     assert.strictEqual(ui.instruction.textContent, QuizRunner.YIFA_RECORD_INSTRUCTION);
     assert.notStrictEqual(ui.reveal.parentNode, ui.row);
@@ -1060,9 +1100,7 @@ test('the exclamation circle reveals only the chunk Name, and stopping does not 
     assert.strictEqual(mediaCalls, 0);
     assert.strictEqual(audioBuilds, 0);
     assert.strictEqual(downloads.length, 0);
-    assert.strictEqual(ui.reveal.hidden, false);
-    assert.strictEqual(ui.reveal.textContent, NAME);
-    assert.strictEqual(ui.reveal.children.length, 0);
+    assertPeekOpen(ui, NAME);
     assert.strictEqual(ui.peek.getAttribute('aria-expanded'), 'true');
     assert.strictEqual(ui.peek.textContent, '！');
     assert.ok(ui.peek.textContent.indexOf('i') === -1);
@@ -1071,6 +1109,8 @@ test('the exclamation circle reveals only the chunk Name, and stopping does not 
     assertNoAudio(rootNode);
     const openPage = visibleText(rootNode);
     assert.ok(openPage.indexOf(NAME) !== -1);
+    assert.ok(openPage.indexOf(QuizRunner.YIFA_JP_FLAG) !== -1, openPage);
+    assert.ok(openPage.indexOf(QuizRunner.YIFA_JP_LABEL) !== -1, openPage);
     assert.ok(openPage.indexOf(SENTENCE) === -1, openPage);
     assert.ok(openPage.indexOf('程度極高') === -1, openPage);
     click(ui.peek);
@@ -1085,7 +1125,7 @@ test('the exclamation circle reveals only the chunk Name, and stopping does not 
     click(ui.peek);
     assert.strictEqual(mediaCalls, 1);
     assert.strictEqual(audioBuilds, 0);
-    assert.strictEqual(ui.reveal.textContent, NAME);
+    assertPeekOpen(ui, NAME);
     assert.strictEqual(passed, 0);
     click(ui.peek);
     assertPeekClosed(rootNode, ui);
@@ -1098,7 +1138,7 @@ test('the exclamation circle reveals only the chunk Name, and stopping does not 
     assert.strictEqual(ui.step.textContent, HEADING + ' · Level 1 · 步驟 1/1');
     assert.ok(ui.step.textContent.indexOf('yifa_to_spoken_target') === -1);
     click(ui.peek);
-    assert.strictEqual(ui.reveal.textContent, NAME);
+    assertPeekOpen(ui, NAME);
     assert.strictEqual(passed, 0);
     assert.strictEqual(mediaCalls, 1);
     assert.strictEqual(audioBuilds, 1);
@@ -1129,7 +1169,7 @@ test('a denied microphone keeps 開始錄音 and shows 未開到咪。', async f
   try {
     QuizRunner.run(quiz, rootNode, { onPass: function () { passed += 1; } });
     const ui = yifaUi(rootNode);
-    assert.strictEqual(ui.label.textContent, '中文譯法：');
+    assert.strictEqual(ui.label.textContent, QuizRunner.YIFA_SENSE_LABEL);
     assert.strictEqual(ui.prompt.textContent, '極');
     assert.ok(ui.prompt.textContent.indexOf('中文譯法') === -1);
     assert.strictEqual(ui.instruction.textContent, INSTRUCTION);
@@ -1143,7 +1183,8 @@ test('a denied microphone keeps 開始錄音 and shows 未開到咪。', async f
     assert.ok(ui.status.textContent.indexOf('可以照跟讀，然後完成。') === -1);
     assertNoSavedCopy(ui.status.textContent);
     assert.strictEqual(ui.record.textContent, '開始錄音');
-    assert.strictEqual(ui.record.className, 'btn');
+    assert.strictEqual(ui.record.className, 'btn btn-primary');
+    assertDoneHidden(ui);
     click(ui.done);
     assert.strictEqual(passed, 0);
     assertPeekClosed(rootNode, ui);
@@ -1514,13 +1555,25 @@ test('the peek stays a circle, Q34 uses the shared recorder, and cache params ch
   assert.ok(/\.yifa-instruction\s*\{[^}]*white-space:\s*pre-line/.test(css), 'instruction keeps the two lines');
   assert.ok(/\.yifa-sense-label\s*\{[^}]*font-size:\s*1\.05rem/.test(css));
   assert.ok(/\.yifa-prompt\s*\{[^}]*font-size:\s*2rem/.test(css));
+  const writingCss = css.match(/\.yifa-name-writing\s*\{([^}]*)\}/);
+  assert.ok(writingCss, 'peeked Japanese has its own size');
+  assert.ok(/font-size:\s*1\.15rem/.test(writingCss[1]));
+  assert.ok(!/font-size:\s*1\.8rem/.test(css));
+  assert.ok(!/font-size:\s*2rem/.test(writingCss[1]));
+  assert.ok(/\.yifa-name-reveal\s*\{[^}]*font-size:\s*1\.05rem/.test(css));
+  assert.ok(/\.btn\[hidden\]\s*\{[^}]*display:\s*none\s*!important/.test(css));
   assert.ok(css.indexOf('yifa-recording-spin') === -1);
   assert.ok(css.indexOf('yifa-recorder') === -1);
   assert.ok(css.indexOf('yifa-instruction-row') !== -1);
   assert.ok(css.indexOf('.record-box') !== -1);
   assert.ok(css.indexOf('.record-status') !== -1);
   assert.ok(css.indexOf('.record-playback') !== -1);
-  assert.strictEqual(QuizRunner.YIFA_SENSE_LABEL, '中文譯法：');
+  assert.deepStrictEqual(codePoints(QuizRunner.YIFA_HK_FLAG), [0x1F1ED, 0x1F1F0]);
+  assert.deepStrictEqual(codePoints(QuizRunner.YIFA_JP_FLAG), [0x1F1EF, 0x1F1F5]);
+  assert.strictEqual(QuizRunner.YIFA_JP_LABEL, '日文');
+  assert.strictEqual(QuizRunner.YIFA_SENSE_LABEL, QuizRunner.YIFA_HK_FLAG + ' 譯法');
+  assert.strictEqual(QuizRunner.YIFA_SENSE_LABEL.indexOf('中文譯法'), -1);
+  assert.strictEqual(runner.indexOf('中文譯法'), -1);
   assert.strictEqual(QuizRunner.YIFA_IDLE_STATUS, '錄完唔會評分。撳「完成」之後會寄去分析。');
   assert.strictEqual(QuizRunner.YIFA_RECORDING_STATUS, '錄音中…');
   assert.strictEqual(QuizRunner.YIFA_AFTER_STATUS, '可以重聽自己。撳「完成」之後會寄去分析，唔會評分。');
@@ -1548,9 +1601,11 @@ test('the peek stays a circle, Q34 uses the shared recorder, and cache params ch
   });
   assert.ok(runner.indexOf('yifa-recording-spin') === -1);
   assert.ok(runner.indexOf("el('button', 'btn', '開始錄音')") !== -1);
+  assert.ok(runner.indexOf("el('button', 'btn btn-primary', '開始錄音')") !== -1);
   assert.ok(runner.indexOf('mountEphemeralRecorder') !== -1);
   const groupHtml = read('group.html');
-  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261210q34send') !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261211q34marks') !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261210q34send') === -1);
   assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261209q34relay') === -1);
   assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261208q34limit') === -1);
   assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261208q34lines') === -1);
@@ -1560,11 +1615,12 @@ test('the peek stays a circle, Q34 uses the shared recorder, and cache params ch
   assert.ok(groupHtml.indexOf('js/sync.js?v=20261209q34relay') !== -1);
   assert.ok(read('index.html').indexOf('js/sync.js?v=20261209q34relay') !== -1);
   assert.ok(read('stats.html').indexOf('js/sync.js?v=20261209q34relay') !== -1);
-  assert.ok(groupHtml.indexOf('css/app.css?v=20261208q34lines') !== -1);
+  assert.ok(groupHtml.indexOf('css/app.css?v=20261211q34marks') !== -1);
+  assert.ok(groupHtml.indexOf('css/app.css?v=20261208q34lines') === -1);
   assert.ok(groupHtml.indexOf('20261208q34done') === -1);
   assert.ok(groupHtml.indexOf('20261207q34peek') === -1);
-  assert.ok(read('index.html').indexOf('css/app.css?v=20261208q34lines') !== -1);
-  assert.ok(read('stats.html').indexOf('css/app.css?v=20261208q34lines') !== -1);
+  assert.ok(read('index.html').indexOf('css/app.css?v=20261211q34marks') !== -1);
+  assert.ok(read('stats.html').indexOf('css/app.css?v=20261211q34marks') !== -1);
   assert.ok(runner.indexOf('譬法') === -1);
   assert.ok(runner.indexOf('譭法') === -1);
   assert.ok(read('js/group.js').indexOf('譬法') === -1);
@@ -1574,6 +1630,10 @@ test('the peek stays a circle, Q34 uses the shared recorder, and cache params ch
     return line.indexOf('yifa-to-spoken-target-goku-v1') !== -1 && line.indexOf('點樣運作') !== -1;
   });
   assert.strictEqual(q34How.length, 1);
+  assert.ok(q34How[0].indexOf(QuizRunner.YIFA_SENSE_LABEL) !== -1);
+  assert.ok(q34How[0].indexOf(QuizRunner.YIFA_JP_FLAG) !== -1);
+  assert.strictEqual(q34How[0].indexOf('中文譯法'), -1);
+  assert.strictEqual(q34How[0].indexOf('擒'), -1);
   assert.ok(q34How[0].indexOf('錄完唔會評分。撳「完成」之後會寄去分析。') !== -1);
   assert.ok(q34How[0].indexOf('可以重聽自己。撳「完成」之後會寄去分析，唔會評分。') !== -1);
   assert.ok(q34How[0].indexOf('https://q34-test-site-relay.larrytesting.workers.dev') !== -1);

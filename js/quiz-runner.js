@@ -17,7 +17,12 @@
   }
 
   var YIFA_STEP_LABEL = '譯法 → 讀出目標詞';
-  var YIFA_SENSE_LABEL = '中文譯法：';
+  // Regional-indicator pairs. Some devices draw these as the letters HK / JP,
+  // so each flag keeps a short text label and is never shown alone.
+  var YIFA_HK_FLAG = '\uD83C\uDDED\uD83C\uDDF0';
+  var YIFA_JP_FLAG = '\uD83C\uDDEF\uD83C\uDDF5';
+  var YIFA_SENSE_LABEL = YIFA_HK_FLAG + ' 譯法';
+  var YIFA_JP_LABEL = '日文';
   // Two lines. Pointing emoji is U+261D U+1F3FB (☝🏻). U+FE0F detaches
   // the light skin tone into a second glyph. Verb is U+3A52, not U+64B3.
   var YIFA_RECORD_INSTRUCTION =
@@ -1598,15 +1603,36 @@
     }
   }
 
+  function clearChildren(node) {
+    if (!node) return;
+    node.textContent = '';
+    while (node.children && node.children.length) node.children[0].remove();
+  }
+
+  /**
+   * Peek line: short label, then the flag immediately beside the chunk
+   * Name. The writing stays a child so it can stay smaller than the
+   * yifa short name. Closing the peek removes the flag and the Name.
+   */
+  function showYifaNamePeek(reveal, name) {
+    clearChildren(reveal);
+    reveal.appendChild(el('span', 'yifa-lang-label', YIFA_JP_LABEL));
+    reveal.appendChild(el('span', 'yifa-lang-flag', YIFA_JP_FLAG));
+    reveal.appendChild(el('span', 'yifa-name-writing', name == null ? '' : String(name)));
+  }
+
   /**
    * Q34 recorder. Same control stack as mountEphemeralRecorder: a status
-   * line, one plain .btn, then a playback area. Button text cycles
-   * 開始錄音 → 停止錄音 → 再錄一次. A finished take stays in the
-   * 重聽自己 player. Each take stops itself at 5 seconds, through the
-   * same stop path as 停止錄音. Stopping, the auto-stop, and a retake
-   * do not download and do not post. Stopping does not leave the slide,
-   * play official audio, reveal the Name, or score. The mic-failure
-   * line stays 「未開到咪。」
+   * line, one .btn, then a playback area. Button text cycles
+   * 開始錄音 → 停止錄音 → 再錄一次. Before a take exists, 開始錄音 is
+   * the primary button. spec.onRecording fires when a take starts,
+   * including a retake, so the slide can hide 完成. Stop and the 5s
+   * auto-stop share one path: the record button becomes a plain .btn
+   * and spec.onRecorded fires so the slide can show 完成. A finished
+   * take stays in the 重聽自己 player. Stopping, the auto-stop, and a
+   * retake do not download and do not post. Stopping does not leave the
+   * slide, play official audio, reveal the Name, or score. The
+   * mic-failure line stays 「未開到咪。」
    */
   function mountYifaRecorder(parent, spec) {
     spec = spec || {};
@@ -1619,9 +1645,13 @@
     var limitTimer = null;
     var lastTake = null;
     var status = el('p', 'record-status', YIFA_IDLE_STATUS);
-    var btn = el('button', 'btn', '開始錄音');
+    var btn = el('button', 'btn btn-primary', '開始錄音');
     btn.type = 'button';
     var playback = el('div', 'record-playback');
+
+    function setRecordPrimary(primary) {
+      btn.className = primary ? 'btn btn-primary' : 'btn';
+    }
 
     function clearLimit() {
       if (limitTimer == null) return;
@@ -1660,6 +1690,7 @@
     function unsupported(msg) {
       status.textContent = msg;
       btn.textContent = '開始錄音';
+      if (!lastTake) setRecordPrimary(true);
     }
 
     btn.addEventListener('click', function () {
@@ -1705,6 +1736,7 @@
           playback.appendChild(audio);
           status.textContent = YIFA_AFTER_STATUS;
           btn.textContent = '再錄一次';
+          setRecordPrimary(false);
           var filename = yifaRecordingFilename({
             qNumber: spec.qNumber || 'Q34',
             chunkName: spec.chunkName,
@@ -1726,7 +1758,9 @@
         clearLimit();
         limitTimer = setTimeout(finishTake, YIFA_MAX_RECORDING_MS);
         btn.textContent = '停止錄音';
+        setRecordPrimary(true);
         status.textContent = YIFA_RECORDING_STATUS;
+        if (typeof spec.onRecording === 'function') spec.onRecording();
       }, function () {
         if (!disposed) unsupported('未開到咪。');
       });
@@ -4176,15 +4210,18 @@
       }
 
       if (type === 'yifa_prompt_and_record') {
-        // The label sits above the drawn short name so that name is not
-        // read as Japanese. The two-line instruction and the exclamation
-        // peek sit under the short name, with the peek after the second
-        // line. Name stays empty until the peek is opened,
-        // and closing it clears the writing again. A finished take stays
-        // in the 重聽自己 player. Stop, the 5s auto-stop, and 再錄一次 do
-        // not download and do not post. 完成 posts the last completed
-        // take, then leaves. A failed post still leaves. 完成 does nothing
-        // until one take is finished.
+        // The language mark sits above the drawn short name so that name
+        // is not read as Japanese. The two-line instruction and the
+        // exclamation peek sit under the short name, with the peek after
+        // the second line. The chunk Name stays empty until the peek is
+        // opened. Opening it shows the JP flag immediately beside that
+        // writing, with the short label 日文. Closing it clears both.
+        // 完成 stays hidden until a take finishes, and hides again while
+        // a retake is recording. A finished take stays in the 重聽自己
+        // player. Stop, the 5s auto-stop, and 再錄一次 do not download
+        // and do not post. 完成 posts the last completed take, then
+        // leaves. A failed post still leaves. 完成 does nothing until
+        // one take is finished, and does nothing while a take is recording.
         var yifaPrompt = slide.prompt != null ? String(slide.prompt) : '';
         body.appendChild(el('p', 'yifa-sense-label', YIFA_SENSE_LABEL));
         body.appendChild(el('p', 'prompt yifa-prompt', yifaPrompt));
@@ -4201,13 +4238,13 @@
         peekBtn.addEventListener('click', function () {
           var open = peekBtn.getAttribute('aria-expanded') === 'true';
           if (open) {
-            reveal.textContent = '';
+            clearChildren(reveal);
             reveal.hidden = true;
             peekBtn.setAttribute('aria-expanded', 'false');
             peekBtn.setAttribute('aria-label', '顯示日文寫法');
             return;
           }
-          reveal.textContent = yifaName;
+          showYifaNamePeek(reveal, yifaName);
           reveal.hidden = false;
           peekBtn.setAttribute('aria-expanded', 'true');
           peekBtn.setAttribute('aria-label', '收起日文寫法');
@@ -4216,11 +4253,13 @@
         body.appendChild(instructionRow);
         body.appendChild(reveal);
         var yifaTakes = 0;
+        var yifaRecording = false;
         var yifaLeft = false;
         var yifaDone = el('button', 'btn btn-primary', YIFA_DONE_LABEL);
         yifaDone.type = 'button';
+        yifaDone.hidden = true;
         yifaDone.addEventListener('click', function () {
-          if (yifaLeft || yifaTakes < 1) return;
+          if (yifaLeft || yifaRecording || yifaTakes < 1) return;
           yifaLeft = true;
           var take = disposeRecorder && typeof disposeRecorder.completedTake === 'function'
             ? disposeRecorder.completedTake()
@@ -4236,8 +4275,14 @@
           qNumber: quiz.q_number || 'Q34',
           chunkName: yifaName,
           shortName: yifaPrompt,
+          onRecording: function () {
+            yifaRecording = true;
+            yifaDone.hidden = true;
+          },
           onRecorded: function () {
+            yifaRecording = false;
             yifaTakes += 1;
+            yifaDone.hidden = false;
             if (!yifaDone || typeof yifaDone.scrollIntoView !== 'function') return;
             try {
               yifaDone.scrollIntoView({ block: 'nearest', inline: 'nearest' });
@@ -4298,6 +4343,9 @@
     yifaToSpokenSlides: yifaToSpokenSlides,
     yifaRecordingFilename: yifaRecordingFilename,
     YIFA_STEP_LABEL: YIFA_STEP_LABEL,
+    YIFA_HK_FLAG: YIFA_HK_FLAG,
+    YIFA_JP_FLAG: YIFA_JP_FLAG,
+    YIFA_JP_LABEL: YIFA_JP_LABEL,
     YIFA_SENSE_LABEL: YIFA_SENSE_LABEL,
     YIFA_RECORD_INSTRUCTION: YIFA_RECORD_INSTRUCTION,
     YIFA_PEEK_MARK: YIFA_PEEK_MARK,
