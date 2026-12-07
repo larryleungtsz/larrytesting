@@ -460,10 +460,20 @@ test('the shipped Q35 quiz keeps the locked name, instruction, and filename', fu
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), [
+    'yifa-to-yue-example-goku-v1',
     'pronunciation-contrast-goku-v1',
+    'yifa-to-yue-example-semai-v1',
     'pronunciation-contrast-semai-v1',
+    'yifa-to-yue-example-rojino-v1',
     'pronunciation-contrast-rojino-v1',
+    'yifa-to-yue-example-okuni-v1',
     'pronunciation-contrast-okuni-v1',
+    'yifa-to-yue-example-hissorito-v1',
+    'yifa-to-yue-example-aru-v1',
+    'yifa-to-yue-example-misede-v1',
+    'yifa-to-yue-example-sukoshidemo-v1',
+    'yifa-to-yue-example-kiwonukuto-v1',
+    'yifa-to-yue-example-miotoshiteshimau-v1',
   ]);
   assert.ok(!due.some(function (row) { return row.objective === 'name_to_spoken_target'; }));
   assert.strictEqual(

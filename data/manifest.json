@@ -40,6 +40,106 @@
       "chunk_id": 4,
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
       "file": "data/quizzes/pronunciation-contrast-okuni-v1.json"
+    },
+    {
+      "quiz_id": "yifa-to-yue-example-goku-v1",
+      "objective": "yifa_to_yue_example",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 1,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/yifa-to-yue-example-goku-v1.json"
+    },
+    {
+      "quiz_id": "yifa-to-yue-example-semai-v1",
+      "objective": "yifa_to_yue_example",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 2,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/yifa-to-yue-example-semai-v1.json"
+    },
+    {
+      "quiz_id": "yifa-to-yue-example-rojino-v1",
+      "objective": "yifa_to_yue_example",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 3,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/yifa-to-yue-example-rojino-v1.json"
+    },
+    {
+      "quiz_id": "yifa-to-yue-example-okuni-v1",
+      "objective": "yifa_to_yue_example",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 4,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/yifa-to-yue-example-okuni-v1.json"
+    },
+    {
+      "quiz_id": "yifa-to-yue-example-hissorito-v1",
+      "objective": "yifa_to_yue_example",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 5,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/yifa-to-yue-example-hissorito-v1.json"
+    },
+    {
+      "quiz_id": "yifa-to-yue-example-aru-v1",
+      "objective": "yifa_to_yue_example",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 6,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/yifa-to-yue-example-aru-v1.json"
+    },
+    {
+      "quiz_id": "yifa-to-yue-example-misede-v1",
+      "objective": "yifa_to_yue_example",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 7,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/yifa-to-yue-example-misede-v1.json"
+    },
+    {
+      "quiz_id": "yifa-to-yue-example-sukoshidemo-v1",
+      "objective": "yifa_to_yue_example",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 8,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/yifa-to-yue-example-sukoshidemo-v1.json"
+    },
+    {
+      "quiz_id": "yifa-to-yue-example-kiwonukuto-v1",
+      "objective": "yifa_to_yue_example",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 9,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/yifa-to-yue-example-kiwonukuto-v1.json"
+    },
+    {
+      "quiz_id": "yifa-to-yue-example-miotoshiteshimau-v1",
+      "objective": "yifa_to_yue_example",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 10,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/yifa-to-yue-example-miotoshiteshimau-v1.json"
     }
   ]
 }

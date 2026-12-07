@@ -1,0 +1,476 @@
+{
+  "quiz_id": "yifa-to-yue-example-misede-v1",
+  "objective": "yifa_to_yue_example",
+  "official_objective_id": null,
+  "objective_status": "pending-lock",
+  "objective_note": "官方 objective id 仍未鎖定；唔好捏造官方 objective id。",
+  "objective_key_note": "測試站 runner 用嘅內部 key。唔係官方 objective id。official_objective_id 仍然係 null。",
+  "objective_name": "譯法 → 揀返廣東話例子",
+  "q_number": "Q36",
+  "question_title": "譯法 → 揀返廣東話例子",
+  "question_title_note": "題名已由 Larry（t1665u）改鎖為「譯法 → 揀返廣東話例子」；舊稱「譯法 → 揀返場合」不再使用。",
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 7,
+    "text": "店で",
+    "name": "店で",
+    "lexicon_url": "https://app.notion.com/p/4113b2a7295681fc82e7db3a956d5a23"
+  },
+  "item_spec": {
+    "prompt": "見到已確認譯法短名，揀返呢個譯法啱用嘅廣東話場合。選項用已刪走譯法短名嘅完整粵譯充當情況。",
+    "surface": {
+      "show_yifa_short_only": true,
+      "label_above_short": "譯法",
+      "hide_chunk_name": true,
+      "hide_japanese_example": true,
+      "hide_audio": true
+    },
+    "answer_format": "4選2",
+    "grading": {
+      "require_exactly_two_selections_before_check": true,
+      "pass_requires_both_correct": true,
+      "on_fail_message": "情況不對",
+      "on_fail_allow_retry": true,
+      "on_fail_do_not_reveal_answers": true,
+      "on_pass_go_to_next_page": true
+    },
+    "correct_selection_rule": "從該頁 correct_pool（3 組）於 runtime 隨機抽 2 組做正解；草稿唔鎖死抽邊兩組。",
+    "distractor_rule": "用材料包 suggested_distractors 兩句之 cleaned_yue；必須跨 chunk；遵守互抽／迴避禁令。",
+    "notes": [
+      "唔引入待確認頻率斷言。",
+      "唔需要音檔。",
+      "殘留（見落部分殘句、ある S1「喺」電報體等）已接受，唔自行改寫選項去修好。"
+    ]
+  },
+  "page_order": "randomizable",
+  "page_order_note": "稿內頁序僅為草稿呈現次序，可隨機化；唔係必須固定序。",
+  "pages": [
+    {
+      "sense": "S3",
+      "sense_title": "店で｜S3｜以店舖作為負責或執行主體",
+      "tid": "S3-T2",
+      "yifa_short": "舖頭嗰邊",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a7295681eb98e3d332e5074475",
+      "qd_flags": [],
+      "common_word_note": null,
+      "correct_pool": [
+        {
+          "id": "S3-T2-E1",
+          "cleaned_yue": "店員話要等查完倉，聽朝先打電話覆我有冇碼。",
+          "original_yue": "店員話要等舖頭嗰邊查完倉，聽朝先打電話覆我有冇碼。",
+          "deletion_note": "刪主體「舖頭嗰邊」；「有冇碼」唔係本譯法，保留。本句唔拿去給 ある「有」做干擾。"
+        },
+        {
+          "id": "S3-T2-E2",
+          "cleaned_yue": "你漏咗把遮唔使急，會暫時幫你keep一個月。",
+          "original_yue": "你漏咗把遮唔使急，舖頭嗰邊會暫時幫你keep一個月。",
+          "deletion_note": "刪「舖頭嗰邊」；主語改由語境承接，仍可讀。"
+        },
+        {
+          "id": "S3-T2-E3",
+          "cleaned_yue": "發現寄錯咗顏色之後，即刻安排速遞上門換貨。",
+          "original_yue": "發現寄錯咗顏色之後，舖頭嗰邊即刻安排速遞上門換貨。",
+          "deletion_note": "刪「舖頭嗰邊」。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw": 2,
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "草稿保留完整 3 組正解池；正式出題時先隨機抽 2；唔鎖死抽邊兩組。"
+      },
+      "distractors": [
+        {
+          "cleaned_yue": "兩個版本之間嘅差別細微，唔擺埋一齊對照好難發現。",
+          "original_yue": "兩個版本之間嘅差別極其細微，唔擺埋一齊對照好難發現。",
+          "source_chunk": "極く",
+          "source_sense": "S1",
+          "source_sense_title": "極く｜S1｜程度極高",
+          "source_yifa": "極其",
+          "source_eid": "S1-T3-E2",
+          "why_distant": "來源係 極く「極其」兩個版本差別細微，屬對照差異，同查倉覆碼、keep 把遮、速遞換色都唔似。揀咗無巷／無窄位嘅 E2。"
+        },
+        {
+          "cleaned_yue": "對緊幾百條報銷單嗰陣，會將上下兩行數睇錯晒。",
+          "original_yue": "對緊幾百條報銷單嗰陣，一分心就會將上下兩行數睇錯晒。",
+          "source_chunk": "気を抜くと",
+          "source_sense": "S1",
+          "source_sense_title": "気を抜くと｜S1｜放鬆警覺或專注力而招致後果",
+          "source_yifa": "一分心就",
+          "source_eid": "S1-T3-E1",
+          "why_distant": "來源係 気を抜くと S1「一分心就」報銷單上下行睇錯，屬文書專注，同舖頭跟進顧客事宜距離夠遠。"
+        }
+      ]
+    },
+    {
+      "sense": "S3",
+      "sense_title": "店で｜S3｜以店舖作為負責或執行主體",
+      "tid": "S3-T1",
+      "yifa_short": "由舖頭",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a7295681eb98e3d332e5074475",
+      "qd_flags": [],
+      "common_word_note": null,
+      "correct_pool": [
+        {
+          "id": "S3-T1-E1",
+          "cleaned_yue": "如果件貨寄到嚟有爛，退貨運費會全部承擔。",
+          "original_yue": "如果件貨寄到嚟有爛，退貨運費會全部由舖頭承擔。",
+          "deletion_note": "刪執行主體「由舖頭」；「有爛」嘅「有」唔係本譯法，保留。本句唔拿去給 ある「有」做干擾。"
+        },
+        {
+          "id": "S3-T1-E2",
+          "cleaned_yue": "保養期內部相機有任何機件故障，都可以直接免費整。",
+          "original_yue": "保養期內部相機有任何機件故障，都可以直接由舖頭免費整。",
+          "deletion_note": "刪「由舖頭」。"
+        },
+        {
+          "id": "S3-T1-E3",
+          "cleaned_yue": "買滿五百蚊，禮盒包裝同心意卡都會準備好，唔使另外加錢。",
+          "original_yue": "買滿五百蚊，禮盒包裝同心意卡都會由舖頭準備好，唔使另外加錢。",
+          "deletion_note": "刪「由舖頭」。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw": 2,
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "草稿保留完整 3 組正解池；正式出題時先隨機抽 2；唔鎖死抽邊兩組。"
+      },
+      "distractors": [
+        {
+          "cleaned_yue": "河邊棵百年老榕樹企喺度，見證晒成區幾十年嘅變化。",
+          "original_yue": "河邊棵百年老榕樹默默咁企喺度，見證晒成區幾十年嘅變化。",
+          "source_chunk": "ひっそりと",
+          "source_sense": "S2",
+          "source_sense_title": "ひっそりと｜S2｜低調唔張揚、唔惹人注目",
+          "source_yifa": "默默咁",
+          "source_eid": "S2-T3-E1",
+          "why_distant": "來源係 ひっそりと S2「默默咁」百年老榕樹企喺度見證變化，屬景物，同退貨運費、保養維修、禮盒包裝由邊個負責都唔似。"
+        },
+        {
+          "cleaned_yue": "做阿頭如果容唔落人提出反對意見，好難帶好條隊。",
+          "original_yue": "做阿頭如果度量太窄，容唔落人提出反對意見，好難帶好條隊。",
+          "source_chunk": "狭い",
+          "source_sense": "S3",
+          "source_sense_title": "狭い｜S3｜氣量／心胸狹隘",
+          "source_yifa": "窄",
+          "source_eid": "S3-T1-E2",
+          "why_distant": "來源係 狭い S3「窄」阿頭容唔落反對意見，屬領導氣量，同舖頭作為執行主體距離夠遠。"
+        }
+      ]
+    },
+    {
+      "sense": "S1",
+      "sense_title": "店で｜S1｜作為動作進行嘅場所",
+      "tid": "S1-T3",
+      "yifa_short": "喺舖入面",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a729568141a0c8cb200aa2c202",
+      "qd_flags": [],
+      "common_word_note": null,
+      "correct_pool": [
+        {
+          "id": "S1-T3-E1",
+          "cleaned_yue": "出面突然落狗屎，我哋唯有避多陣雨先走。",
+          "original_yue": "出面突然落狗屎，我哋唯有喺舖入面避多陣雨先走。",
+          "deletion_note": "刪「喺舖入面」。"
+        },
+        {
+          "id": "S1-T3-E2",
+          "cleaned_yue": "件外套燈光下睇係深藍色，拎去太陽底下睇先知偏灰。",
+          "original_yue": "件外套喺舖入面燈光下睇係深藍色，拎去太陽底下睇先知偏灰。",
+          "deletion_note": "刪「喺舖入面」；「燈光下」對「太陽底下」仍可對比。"
+        },
+        {
+          "id": "S1-T3-E3",
+          "cleaned_yue": "門口貼住告示，提醒客人唔可以隨便影相。",
+          "original_yue": "門口貼住告示，提醒客人喺舖入面唔可以隨便影相。",
+          "deletion_note": "刪「喺舖入面」。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw": 2,
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "草稿保留完整 3 組正解池；正式出題時先隨機抽 2；唔鎖死抽邊兩組。"
+      },
+      "distractors": [
+        {
+          "cleaned_yue": "搬屋嗰張實木餐枱重到嚇親人，成張枱八十公斤。",
+          "original_yue": "搬屋嗰張實木餐枱重到嚇親人，成張枱去到八十公斤。",
+          "source_chunk": "ある",
+          "source_sense": "S4",
+          "source_sense_title": "ある｜S4｜達到某個數量／尺度",
+          "source_yifa": "去到",
+          "source_eid": "S4-T2-E3",
+          "why_distant": "來源係 ある S4「去到」實木餐枱八十公斤，屬重量，同避雨、燈光下睇色、禁止影相都唔似。已避開 奥に「喺…入面」。"
+        },
+        {
+          "cleaned_yue": "做採購預算如果淨係睇眼前報價，長遠保養成本。",
+          "original_yue": "做採購預算如果淨係睇眼前報價，好容易會唔覺意忽略長遠保養成本。",
+          "source_chunk": "見落としてしまう",
+          "source_sense": "S2",
+          "source_sense_title": "見落としてしまう｜S2｜認知或觀察上唔小心忽略咗關鍵問題／徵兆",
+          "source_yifa": "會唔覺意忽略",
+          "source_eid": "S2-T1-E1",
+          "why_distant": "來源係 見落としてしまう S2「會唔覺意忽略」採購淨睇眼前報價、留下長遠保養成本，屬財務，同舖內具體行為距離夠遠。"
+        }
+      ]
+    },
+    {
+      "sense": "S1",
+      "sense_title": "店で｜S1｜作為動作進行嘅場所",
+      "tid": "S1-T2",
+      "yifa_short": "喺間舖",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a729568141a0c8cb200aa2c202",
+      "qd_flags": [],
+      "common_word_note": null,
+      "correct_pool": [
+        {
+          "id": "S1-T2-E1",
+          "cleaned_yue": "我上星期換咗舊電話電，半個鐘就整好，幾快手。",
+          "original_yue": "我上星期喺間舖換咗舊電話電，半個鐘就整好，幾快手。",
+          "deletion_note": "刪「喺間舖」。"
+        },
+        {
+          "id": "S1-T2-E2",
+          "cleaned_yue": "阿媽生日個蛋糕我早三日已經訂定，費事臨時賣晒。",
+          "original_yue": "阿媽生日個蛋糕我早三日已經喺間舖訂定，費事臨時賣晒。",
+          "deletion_note": "刪「喺間舖」。"
+        },
+        {
+          "id": "S1-T2-E3",
+          "cleaned_yue": "佢好鍾意放假同個二手書店老闆傾一個下晝書。",
+          "original_yue": "佢好鍾意放假喺間舖同個二手書店老闆傾一個下晝書。",
+          "deletion_note": "刪「喺間舖」；「二手書店老闆」係傾計對象，保留。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw": 2,
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "草稿保留完整 3 組正解池；正式出題時先隨機抽 2；唔鎖死抽邊兩組。"
+      },
+      "distractors": [
+        {
+          "cleaned_yue": "份問卷抽樣範圍，未必反映到全港市民點諗。",
+          "original_yue": "份問卷抽樣範圍太窄，未必反映到全港市民點諗。",
+          "source_chunk": "狭い",
+          "source_sense": "S2",
+          "source_sense_title": "狭い｜S2｜範圍／界限有限",
+          "source_yifa": "窄",
+          "source_eid": "S2-T1-E3",
+          "why_distant": "來源係 狭い S2「窄」問卷抽樣未必反映全港，屬調查範圍，同換電話電、訂蛋糕、同書店老闆傾書都唔似。"
+        },
+        {
+          "cleaned_yue": "半夜開始落大雪，成條山村連狗吠聲都聽唔到。",
+          "original_yue": "半夜開始落大雪，成條山村靜靜地，連狗吠聲都聽唔到。",
+          "source_chunk": "ひっそりと",
+          "source_sense": "S1",
+          "source_sense_title": "ひっそりと｜S1｜安靜無聲、冇人聲動靜",
+          "source_yifa": "靜靜地",
+          "source_eid": "S1-T1-E2",
+          "why_distant": "來源係 ひっそりと S1「靜靜地」半夜山村落雪連狗吠都聽唔到，屬戶外安靜，同舖內辦事距離夠遠。揀無「喺」嘅 E2，唔用「坐喺湖邊」句。"
+        }
+      ]
+    },
+    {
+      "sense": "S2",
+      "sense_title": "店で｜S2｜說明對象係店舖並接續下文",
+      "tid": "S2-T1",
+      "yifa_short": "係一間…嘅舖，",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a7295681e19441f62382ecb0a2",
+      "qd_flags": [
+        "店で S2（說明對象係舖）同 ある S1（某處存在一間舖）刪短名後都可能仲似「講緊一間舖」。本包已避開互抽；若 QD 認為兩家族仍然太近，請一併限制。"
+      ],
+      "common_word_note": null,
+      "correct_pool": [
+        {
+          "id": "S2-T1-E1",
+          "cleaned_yue": "嗰度專賣二手黑膠唱片，週末成日有發燒友過嚟尋寶。",
+          "original_yue": "嗰度係一間專賣二手黑膠唱片嘅舖，週末成日有發燒友過嚟尋寶。",
+          "deletion_note": "刪判断格局「係一間…嘅舖」，留「專賣二手黑膠唱片」作場面。句中「有」唔係本譯法，保留；本句唔拿去給 ある「有」做干擾。"
+        },
+        {
+          "id": "S2-T1-E2",
+          "cleaned_yue": "呢度由兩公婆打理咗四十幾年，街坊配乜嘢舊零件都搵到。",
+          "original_yue": "呢度係一間由兩公婆打理咗四十幾年嘅老字號五金舖，街坊配乜嘢舊零件都搵到。",
+          "deletion_note": "刪「係一間…嘅老字號五金舖」格局；「老字號五金舖」末字「舖」屬短名一部分，連修飾一齊撤，以免只剩「老字號五金」破文。場面靠「兩公婆打理四十年、配舊零件」承住。"
+        },
+        {
+          "id": "S2-T1-E3",
+          "cleaned_yue": "嗰度全預約制，由度身到起貨大概要等三個禮拜。",
+          "original_yue": "嗰度係一間全預約制嘅手工西裝舖，由度身到起貨大概要等三個禮拜。",
+          "deletion_note": "刪「係一間…手工西裝舖」格局，留預約同度身周期。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw": 2,
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "草稿保留完整 3 組正解池；正式出題時先隨機抽 2；唔鎖死抽邊兩組。"
+      },
+      "distractors": [
+        {
+          "cleaned_yue": "落完嗰段又斜又跣嘅石崖返到平地，先發覺對腳震到行唔郁。",
+          "original_yue": "落完嗰段又斜又跣嘅石崖返到平地，一鬆口氣先發覺對腳震到行唔郁。",
+          "source_chunk": "気を抜くと",
+          "source_sense": "S2",
+          "source_sense_title": "気を抜くと｜S2｜高壓後卸下緊繃狀態而出現身心反應",
+          "source_yifa": "一鬆口氣就",
+          "source_eid": "S2-T2-E2",
+          "why_distant": "來源係 気を抜くと S2「一鬆口氣就」落完石崖返平地先覺腳震，屬高強度後釋放，同介紹黑膠舖、五金舖、西裝舖都唔似。已避開 ある S1「某處有間舖」。"
+        },
+        {
+          "cleaned_yue": "屋企個露台，擺完部洗衣機已經晾唔落幾件衫。",
+          "original_yue": "屋企個露台太細，擺完部洗衣機已經晾唔落幾件衫。",
+          "source_chunk": "狭い",
+          "source_sense": "S1",
+          "source_sense_title": "狭い｜S1｜空間／寬度狹小",
+          "source_yifa": "細",
+          "source_eid": "S1-T2-E2",
+          "why_distant": "來源係 狭い S1「細」露台擺完洗衣機晾唔落衫，屬家居空間，同舖頭定位說明距離夠遠。"
+        }
+      ]
+    },
+    {
+      "sense": "S2",
+      "sense_title": "店で｜S2｜說明對象係店舖並接續下文",
+      "tid": "S2-T2",
+      "yifa_short": "本身係間…舖，",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a7295681e19441f62382ecb0a2",
+      "qd_flags": [],
+      "common_word_note": null,
+      "correct_pool": [
+        {
+          "id": "S2-T2-E1",
+          "cleaned_yue": "嗰度只收現金，過去買之前記得撳定錢。",
+          "original_yue": "嗰度本身係間只收現金嘅舊式麵包舖，過去買之前記得撳定錢。",
+          "deletion_note": "刪「本身係間…舊式麵包舖」格局；「舖」屬短名，連「舊式麵包」一齊撤以免破文，留「只收現金、要撳定錢」。"
+        },
+        {
+          "id": "S2-T2-E2",
+          "cleaned_yue": "嗰度廿四小時營業，半夜趕交功課都可以落去印。",
+          "original_yue": "嗰度本身係間廿四小時營業嘅自助打印舖，半夜趕交功課都可以落去印。",
+          "deletion_note": "刪「本身係間…自助打印舖」，留廿四小時同趕印功課。"
+        },
+        {
+          "id": "S2-T2-E3",
+          "cleaned_yue": "嗰度面積唔大，擺唔落太多大型畫架現貨。",
+          "original_yue": "嗰度本身係間面積唔大嘅社區文具舖，擺唔落太多大型畫架現貨。",
+          "deletion_note": "刪「本身係間…社區文具舖」，留面積同畫架現貨。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw": 2,
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "草稿保留完整 3 組正解池；正式出題時先隨機抽 2；唔鎖死抽邊兩組。"
+      },
+      "distractors": [
+        {
+          "cleaned_yue": "佢笑住話冇事，但眼神明顯收埋咗一絲疲態。",
+          "original_yue": "佢笑住話冇事，但眼神深處明顯收埋咗一絲疲態。",
+          "source_chunk": "奥に",
+          "source_sense": "S3",
+          "source_sense_title": "奥に｜S3｜心理或抽象層面嘅深處",
+          "source_yifa": "喺…深處",
+          "source_eid": "S3-T2-E2",
+          "why_distant": "來源係 奥に S3「喺…深處」笑住話冇事但眼神收埋疲態，屬內在神態，同只收現金、廿四小時打印、文具舖擺唔落畫架都唔似。"
+        },
+        {
+          "cleaned_yue": "急救講求黃金時間，救援遲到都可能影響傷者情況。",
+          "original_yue": "急救講求黃金時間，救援哪怕遲少少都可能影響傷者情況。",
+          "source_chunk": "少しでも",
+          "source_sense": "S1",
+          "source_sense_title": "少しでも｜S1｜極低門檻假設（一丁點程度都足以觸發）",
+          "source_yifa": "哪怕…少少",
+          "source_eid": "S1-T3-E2",
+          "why_distant": "來源係 少しでも S1「哪怕…少少」急救遲都會影響傷者，屬急救時限，同舖頭定位說明距離夠遠。"
+        }
+      ]
+    },
+    {
+      "sense": "S1",
+      "sense_title": "店で｜S1｜作為動作進行嘅場所",
+      "tid": "S1-T1",
+      "yifa_short": "喺舖頭",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a729568141a0c8cb200aa2c202",
+      "qd_flags": [],
+      "common_word_note": null,
+      "correct_pool": [
+        {
+          "id": "S1-T1-E1",
+          "cleaned_yue": "網購落完單可以揀免運費自取，放工順路拎好方便。",
+          "original_yue": "網購落完單可以揀免運費喺舖頭自取，放工順路拎好方便。",
+          "deletion_note": "刪場所「喺舖頭」，留網購自取場面。"
+        },
+        {
+          "id": "S1-T1-E2",
+          "cleaned_yue": "佢讀大學嗰幾年週末都會做兼職，儲落唔少生活費。",
+          "original_yue": "佢讀大學嗰幾年週末都會喺舖頭做兼職，儲落唔少生活費。",
+          "deletion_note": "刪「喺舖頭」。"
+        },
+        {
+          "id": "S1-T1-E3",
+          "cleaned_yue": "波鞋每個牌子尺碼都有少少唔同，最好都係親自試過先買。",
+          "original_yue": "波鞋每個牌子尺碼都有少少唔同，最好都係親自喺舖頭試過先買。",
+          "deletion_note": "刪「喺舖頭」；「有少少」唔係本譯法，保留。本句唔拿去給 少しでも／ある「有」做干擾。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw": 2,
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "草稿保留完整 3 組正解池；正式出題時先隨機抽 2；唔鎖死抽邊兩組。"
+      },
+      "distractors": [
+        {
+          "cleaned_yue": "件事係近期先發生，唔少細節仲未正式對外公佈。",
+          "original_yue": "件事係非常近期先發生，唔少細節仲未正式對外公佈。",
+          "source_chunk": "極く",
+          "source_sense": "S1",
+          "source_sense_title": "極く｜S1｜程度極高",
+          "source_yifa": "非常",
+          "source_eid": "S1-T4-E2",
+          "why_distant": "來源係 極く「非常」件事近期先發生，屬時間近況，同自取網購、週末兼職、親自試鞋都唔似。已避開含「喺」嘅「放喺心上」句，亦避開 ある「有間洗衣場」同 極く 舖面／巷仔收舖句。"
+        },
+        {
+          "cleaned_yue": "新買把菜刀好利，切薑絲嗰陣好易𠝹親手指公。",
+          "original_yue": "新買把菜刀好利，切薑絲嗰陣一唔留神就好易𠝹親手指公。",
+          "source_chunk": "気を抜くと",
+          "source_sense": "S1",
+          "source_sense_title": "気を抜くと｜S1｜放鬆警覺或專注力而招致後果",
+          "source_yifa": "一唔留神就",
+          "source_eid": "S1-T2-E3",
+          "why_distant": "來源係 気を抜くと S1「一唔留神就」利刀切薑絲𠝹親，屬廚房，同舖頭場所動作距離夠遠。揀無「喺」嘅 E3，唔用「企喺度睇火」句。"
+        }
+      ]
+    }
+  ],
+  "page_count": 7,
+  "skipped_in_this_chunk": [],
+  "runtime_skipped_due_to_incomplete_material": [],
+  "mutual_exclusion_notes": [
+    "極く 同 狭い S1／路地の 唔互抽巷／窄位句（干擾層已跟材料包）。",
+    "気を抜くと S1 同 見落としてしまう 唔互抽。",
+    "店で S2 同 ある S1 唔互抽。",
+    "其他包內 qd_flags／建議迴避一併遵守；唔自行改寫選項。"
+  ],
+  "source_note": "Option text, correct_pool, and distractors are copied from the reviewed Q36 drafts. cleaned_yue and original_yue are unchanged."
+}

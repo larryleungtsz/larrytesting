@@ -465,7 +465,7 @@ test('the shipped Q34 quiz keeps the confirmed sense pool and stays off Q15', fu
   );
   assert.ok(raw.indexOf('mother_to_target_language') === -1);
   assert.ok(!Object.prototype.hasOwnProperty.call(quiz, 'slides'));
-  assert.strictEqual(manifest.quizzes.length, 4);
+  assert.strictEqual(manifest.quizzes.length, 14);
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/yifa-to-spoken-target-goku-v1.json')));
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.quiz_id === quiz.quiz_id ||
@@ -580,6 +580,7 @@ test('the relay filename uses the chunk name, the drawn short name, and Hong Kon
 
 test('same-chunk order puts Q34 before Q33 without moving other kinds, levels, or chunks', function () {
   assert.deepStrictEqual(Schedule.OBJECTIVE_PRACTICE_ORDER, [
+    'yifa_to_yue_example',
     'yifa_to_spoken_target',
     'pronunciation_contrast',
   ]);
@@ -641,10 +642,20 @@ test('same-chunk order puts Q34 before Q33 without moving other kinds, levels, o
   const live = manifest.quizzes.map(function (meta) { return item(meta); });
   live.sort(Schedule.compareDueQueueItems);
   assert.deepStrictEqual(live.map(function (row) { return row.meta.quiz_id; }), [
+    'yifa-to-yue-example-goku-v1',
     'pronunciation-contrast-goku-v1',
+    'yifa-to-yue-example-semai-v1',
     'pronunciation-contrast-semai-v1',
+    'yifa-to-yue-example-rojino-v1',
     'pronunciation-contrast-rojino-v1',
+    'yifa-to-yue-example-okuni-v1',
     'pronunciation-contrast-okuni-v1',
+    'yifa-to-yue-example-hissorito-v1',
+    'yifa-to-yue-example-aru-v1',
+    'yifa-to-yue-example-misede-v1',
+    'yifa-to-yue-example-sukoshidemo-v1',
+    'yifa-to-yue-example-kiwonukuto-v1',
+    'yifa-to-yue-example-miotoshiteshimau-v1',
   ]);
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.objective === 'name_to_spoken_target' ||
@@ -657,24 +668,24 @@ test('same-chunk order puts Q34 before Q33 without moving other kinds, levels, o
   const groupJs = read('js/group.js');
   assert.ok(groupJs.indexOf('Schedule.compareDueQueueItems') !== -1);
   assert.ok(groupJs.indexOf("(a.meta.objective || '').localeCompare") === -1);
-  assert.ok(groupJs.indexOf('data/manifest.json?v=20261207q35off') !== -1);
+  assert.ok(groupJs.indexOf('data/manifest.json?v=20261207q36') !== -1);
   assert.ok(groupJs.indexOf('data/manifest.json?v=20261207q35nine') === -1);
   assert.ok(groupJs.indexOf('data/manifest.json?v=20261207q35name') === -1);
   assert.ok(groupJs.indexOf('data/manifest.json?v=20261207q34off') === -1);
   assert.ok(groupJs.indexOf('data/manifest.json?v=20261207q34goku') === -1);
   assert.ok(groupJs.indexOf(HEADING) !== -1);
   assert.ok(groupJs.indexOf("quiz.objective === 'yifa_to_spoken_target'") !== -1);
-  assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261207q35off') !== -1);
+  assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261207q36') !== -1);
   assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261207q35nine') === -1);
   assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261207q35name') === -1);
   assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261207q34off') === -1);
   assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261207q34goku') === -1);
-  assert.ok(read('index.html').indexOf('js/app.js?v=20261207q35off') !== -1);
+  assert.ok(read('index.html').indexOf('js/app.js?v=20261207q36') !== -1);
   assert.ok(read('index.html').indexOf('js/app.js?v=20261207q35nine') === -1);
   assert.ok(read('index.html').indexOf('js/app.js?v=20261207q35name') === -1);
   assert.ok(read('index.html').indexOf('js/app.js?v=20261207q34off') === -1);
   assert.ok(read('index.html').indexOf('js/app.js?v=20261207q34goku') === -1);
-  assert.ok(read('group.html').indexOf('js/group.js?v=20261207q35off') !== -1);
+  assert.ok(read('group.html').indexOf('js/group.js?v=20261207q36') !== -1);
   assert.ok(read('group.html').indexOf('js/group.js?v=20261207q35nine') === -1);
   assert.ok(read('group.html').indexOf('js/group.js?v=20261207q35name') === -1);
   assert.ok(read('group.html').indexOf('js/group.js?v=20261207q34off') === -1);
@@ -763,6 +774,10 @@ test('passing a waiting T01 catch-up does not advance the chunk cursor', functio
           completedStages: ['T01'],
           lastReviewedAt: lastCompletedAt,
         },
+        'yifa-to-yue-example-goku-v1': {
+          completedStages: ['T01'],
+          lastReviewedAt: lastCompletedAt,
+        },
         'name-to-spoken-target-goku-v1': {
           completedStages: ['T01'],
           lastReviewedAt: lastCompletedAt,
@@ -822,7 +837,7 @@ test('passing a waiting T01 catch-up does not advance the chunk cursor', functio
     });
     assert.deepStrictEqual(due, ['T01']);
     // Q34 and Q35 are not in the practice manifest. seed() has already
-    // passed the registered Q33, so chunk 1 has nothing due.
+    // passed the registered Q33 and Q36, so chunk 1 has nothing due.
     // The objective schedule above still returns T01 for the unregistered quiz.
     assert.strictEqual(chunkStillDue(before), false);
     Progress.markPassed('yifa-to-spoken-target-goku-v1', due, nowIso);
@@ -1683,7 +1698,7 @@ test('the peek stays a circle, Q34 uses the shared recorder, and cache params ch
   assert.ok(runner.indexOf("el('button', 'btn btn-primary', '開始錄音')") !== -1);
   assert.ok(runner.indexOf('mountEphemeralRecorder') !== -1);
   const groupHtml = read('group.html');
-  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261207qskip') !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261207q36') !== -1);
   assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261207q35name') === -1);
   assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261211q34marks') === -1);
   assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261210q34send') === -1);
@@ -1734,7 +1749,7 @@ test('the peek stays a circle, Q34 uses the shared recorder, and cache params ch
       meta.objective === 'yifa_to_spoken_target';
   }));
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/yifa-to-spoken-target-goku-v1.json')));
-  assert.strictEqual(manifest.quizzes.length, 4);
+  assert.strictEqual(manifest.quizzes.length, 14);
   assert.ok(q34How[0].indexOf('開始練習唔會載入呢題') !== -1);
 });
 

@@ -19,8 +19,8 @@
       : Promise.resolve();
   const [groupsRes, manifestRes, scheduleRes] = await Promise.all([
     fetch('data/groups.json'),
-    fetch('data/manifest.json?v=20261207q35off'),
-    fetch('data/schedule.json?v=20261207q35name'),
+    fetch('data/manifest.json?v=20261207q36'),
+    fetch('data/schedule.json?v=20261207q36'),
     syncReady,
   ]);
   const groupsData = await groupsRes.json();
@@ -38,6 +38,7 @@
   const FORM_FAMILIARITY_HEADING = '詞形熟悉';
   const YIFA_SPOKEN_HEADING = '譯法 → 讀出目標詞';
   const NAME_SPOKEN_HEADING = '目標語 → 讀返個詞';
+  const YUE_EXAMPLE_HEADING = '譯法 → 揀返廣東話例子 (Q36)';
   // A sounding-only group keeps this heading for the whole practice page.
   // The passage sentence is the Names joined together, so it cannot sit in the h1
   // before the quiz, during it, or after a pass.
@@ -66,6 +67,7 @@
     else if (quiz && quiz.objective === 'form_familiarity') titleEl.textContent = FORM_FAMILIARITY_HEADING;
     else if (quiz && quiz.objective === 'yifa_to_spoken_target') titleEl.textContent = YIFA_SPOKEN_HEADING;
     else if (quiz && quiz.objective === 'name_to_spoken_target') titleEl.textContent = NAME_SPOKEN_HEADING;
+    else if (quiz && quiz.objective === 'yifa_to_yue_example') titleEl.textContent = YUE_EXAMPLE_HEADING;
     else showPassageTitle();
   }
   const nowParam = params.get('now');
@@ -159,7 +161,7 @@
     // L1 → L2 → L3 chunks, then Sentence units, then Passage.
     // Groups with no due Sentence quizzes keep the old chunk-then-passage order.
     // Same kind / level / chunk: explicit objective order, then quiz_id.
-    // Q34 yifa_to_spoken_target is before Q33 pronunciation_contrast.
+    // Q36 yifa_to_yue_example is before Q34, which is before Q33.
     due.sort((a, b) => Schedule.compareDueQueueItems(a, b));
     return due;
   }
@@ -376,6 +378,7 @@
             : '';
       var objectiveLabel = item.meta.objective;
       if (objectiveLabel === 'name_to_spoken_target') objectiveLabel = NAME_SPOKEN_HEADING;
+      else if (objectiveLabel === 'yifa_to_yue_example') objectiveLabel = YUE_EXAMPLE_HEADING;
       li.textContent =
         i +
         1 +
@@ -561,7 +564,8 @@
       firstObjective === 'writing_to_sounding' ||
       firstObjective === 'form_familiarity' ||
       firstObjective === 'yifa_to_spoken_target' ||
-      firstObjective === 'name_to_spoken_target'
+      firstObjective === 'name_to_spoken_target' ||
+      firstObjective === 'yifa_to_yue_example'
     ) {
       showRunningTitle(queue[0].meta);
     }

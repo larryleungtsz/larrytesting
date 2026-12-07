@@ -1,0 +1,250 @@
+{
+  "quiz_id": "yifa-to-yue-example-rojino-v1",
+  "objective": "yifa_to_yue_example",
+  "official_objective_id": null,
+  "objective_status": "pending-lock",
+  "objective_note": "官方 objective id 仍未鎖定；唔好捏造官方 objective id。",
+  "objective_key_note": "測試站 runner 用嘅內部 key。唔係官方 objective id。official_objective_id 仍然係 null。",
+  "objective_name": "譯法 → 揀返廣東話例子",
+  "q_number": "Q36",
+  "question_title": "譯法 → 揀返廣東話例子",
+  "question_title_note": "題名已由 Larry（t1665u）改鎖為「譯法 → 揀返廣東話例子」；舊稱「譯法 → 揀返場合」不再使用。",
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 3,
+    "text": "路地の",
+    "name": "路地の",
+    "lexicon_url": "https://app.notion.com/p/4113b2a7295681daace3d1a56dd787f0"
+  },
+  "item_spec": {
+    "prompt": "見到已確認譯法短名，揀返呢個譯法啱用嘅廣東話場合。選項用已刪走譯法短名嘅完整粵譯充當情況。",
+    "surface": {
+      "show_yifa_short_only": true,
+      "label_above_short": "譯法",
+      "hide_chunk_name": true,
+      "hide_japanese_example": true,
+      "hide_audio": true
+    },
+    "answer_format": "4選2",
+    "grading": {
+      "require_exactly_two_selections_before_check": true,
+      "pass_requires_both_correct": true,
+      "on_fail_message": "情況不對",
+      "on_fail_allow_retry": true,
+      "on_fail_do_not_reveal_answers": true,
+      "on_pass_go_to_next_page": true
+    },
+    "correct_selection_rule": "從該頁 correct_pool（3 組）於 runtime 隨機抽 2 組做正解；草稿唔鎖死抽邊兩組。",
+    "distractor_rule": "用材料包 suggested_distractors 兩句之 cleaned_yue；必須跨 chunk；遵守互抽／迴避禁令。",
+    "notes": [
+      "唔引入待確認頻率斷言。",
+      "唔需要音檔。",
+      "殘留（見落部分殘句、ある S1「喺」電報體等）已接受，唔自行改寫選項去修好。"
+    ]
+  },
+  "page_order": "randomizable",
+  "page_order_note": "稿內頁序僅為草稿呈現次序，可隨機化；唔係必須固定序。",
+  "pages": [
+    {
+      "sense": "S1",
+      "sense_title": "路地の｜S1｜建築物之間嘅狹窄通道（作修飾／所屬）",
+      "tid": "S1-T3",
+      "yifa_short": "後巷嘅",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a7295681f994bee4cdb00d86cb",
+      "qd_flags": [],
+      "common_word_note": null,
+      "correct_pool": [
+        {
+          "id": "S1-T3-E1",
+          "cleaned_yue": "戲院散場嗰陣，職員打開側門疏導觀眾離開。",
+          "original_yue": "戲院散場嗰陣，職員打開後巷嘅側門疏導觀眾離開。",
+          "deletion_note": "刪「後巷嘅」。"
+        },
+        {
+          "id": "S1-T3-E2",
+          "cleaned_yue": "舊工廈外牆畫滿塗鴉，週末唔少後生仔特登過嚟打卡。",
+          "original_yue": "舊工廈後巷嘅外牆畫滿塗鴉，週末唔少後生仔特登過嚟打卡。",
+          "deletion_note": "刪「後巷嘅」。"
+        },
+        {
+          "id": "S1-T3-E3",
+          "cleaned_yue": "清潔姐姐每日朝早都會洗刷去水渠，費事積水有陣味。",
+          "original_yue": "清潔姐姐每日朝早都會洗刷後巷嘅去水渠，費事積水有陣味。",
+          "deletion_note": "刪「後巷嘅」。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw": 2,
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "草稿保留完整 3 組正解池；正式出題時先隨機抽 2；唔鎖死抽邊兩組。"
+      },
+      "distractors": [
+        {
+          "cleaned_yue": "大家有呢種反應其實自然，唔使太過放喺心上。",
+          "original_yue": "大家有呢種反應其實非常自然，唔使太過放喺心上。",
+          "source_chunk": "極く",
+          "source_sense": "S1",
+          "source_sense_title": "極く｜S1｜程度極高",
+          "source_yifa": "非常",
+          "source_eid": "S1-T4-E3",
+          "why_distant": "來源係 極く「非常」大家反應自然，屬情緒反應，同戲院側門、工廈塗鴉、洗去水渠都唔似。揀咗 極く 無巷／無窄位嘅 E3，避開 T1-E1、T3-E1。"
+        },
+        {
+          "cleaned_yue": "連續通宵趕完個大展覽，第二朝成個人發燒病倒。",
+          "original_yue": "連續通宵趕完個大展覽，一放鬆落嚟，第二朝成個人就發燒病倒。",
+          "source_chunk": "気を抜くと",
+          "source_sense": "S2",
+          "source_sense_title": "気を抜くと｜S2｜高壓後卸下緊繃狀態而出現身心反應",
+          "source_yifa": "一放鬆落嚟就",
+          "source_eid": "S2-T1-E1",
+          "why_distant": "來源係 気を抜くと S2「一放鬆落嚟就」通宵趕展覽後發燒，屬身體反應，同後巷通道場面距離夠遠。"
+        }
+      ]
+    },
+    {
+      "sense": "S1",
+      "sense_title": "路地の｜S1｜建築物之間嘅狹窄通道（作修飾／所屬）",
+      "tid": "S1-T2",
+      "yifa_short": "橫巷嘅",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a7295681f994bee4cdb00d86cb",
+      "qd_flags": [
+        "橫巷嘅 E3 刪短名後係「兩邊成日泊滿送貨電單車」，「兩邊」所指略泛，仍可讀；若 QD 覺得太殘，可考慮只抽 E1／E2。"
+      ],
+      "common_word_note": null,
+      "correct_pool": [
+        {
+          "id": "S1-T2-E1",
+          "cleaned_yue": "大馬路塞死晒，司機叫我哋喺前面落車行捷徑過去。",
+          "original_yue": "大馬路塞死晒，司機叫我哋喺前面落車行橫巷嘅捷徑過去。",
+          "deletion_note": "刪「橫巷嘅」。"
+        },
+        {
+          "id": "S1-T2-E2",
+          "cleaned_yue": "夜晚街燈壞咗兩支，行入去之前要開定電話電筒。",
+          "original_yue": "夜晚橫巷嘅街燈壞咗兩支，行入去之前要開定電話電筒。",
+          "deletion_note": "刪「橫巷嘅」；「行入去」唔係本譯法，保留。"
+        },
+        {
+          "id": "S1-T2-E3",
+          "cleaned_yue": "一到返工時間，兩邊成日泊滿送貨電單車。",
+          "original_yue": "一到返工時間，橫巷嘅兩邊成日泊滿送貨電單車。",
+          "deletion_note": "刪「橫巷嘅」；「兩邊」所指略泛，但句子仍可讀。列入待 QD 判斷。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw": 2,
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "草稿保留完整 3 組正解池；正式出題時先隨機抽 2；唔鎖死抽邊兩組。"
+      },
+      "distractors": [
+        {
+          "cleaned_yue": "做採購預算如果淨係睇眼前報價，長遠保養成本。",
+          "original_yue": "做採購預算如果淨係睇眼前報價，好容易會唔覺意忽略長遠保養成本。",
+          "source_chunk": "見落としてしまう",
+          "source_sense": "S2",
+          "source_sense_title": "見落としてしまう｜S2｜認知或觀察上唔小心忽略咗關鍵問題／徵兆",
+          "source_yifa": "會唔覺意忽略",
+          "source_eid": "S2-T1-E1",
+          "why_distant": "來源係 見落としてしまう S2「會唔覺意忽略」採購淨睇眼前報價、留下長遠保養成本，屬財務判斷，同塞車行捷徑、街燈、泊送貨電單車都唔似。已避開 極く 巷句。"
+        },
+        {
+          "cleaned_yue": "為咗幾蚊雞泊車費都要同朋友計到盡。",
+          "original_yue": "為咗幾蚊雞泊車費都要同朋友計到盡，佢真係好小器。",
+          "source_chunk": "狭い",
+          "source_sense": "S3",
+          "source_sense_title": "狭い｜S3｜氣量／心胸狹隘",
+          "source_yifa": "小器",
+          "source_eid": "S3-T2-E1",
+          "why_distant": "來源係 狭い S3「小器」為泊車費同朋友計到盡，屬性格，同橫巷交通場面距離夠遠。"
+        }
+      ]
+    },
+    {
+      "sense": "S1",
+      "sense_title": "路地の｜S1｜建築物之間嘅狹窄通道（作修飾／所屬）",
+      "tid": "S1-T1",
+      "yifa_short": "巷仔嘅",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a7295681f994bee4cdb00d86cb",
+      "qd_flags": [],
+      "common_word_note": null,
+      "correct_pool": [
+        {
+          "id": "S1-T1-E1",
+          "cleaned_yue": "舊區石板地落完雨好跣，着平底鞋行要小心啲。",
+          "original_yue": "舊區巷仔嘅石板地落完雨好跣，着平底鞋行要小心啲。",
+          "deletion_note": "刪修飾語「巷仔嘅」。"
+        },
+        {
+          "id": "S1-T1-E2",
+          "cleaned_yue": "黃昏行過嗰頭，成日見到流浪貓排排坐喺門檻曬太陽。",
+          "original_yue": "黃昏行過嗰頭，成日見到巷仔嘅流浪貓排排坐喺門檻曬太陽。",
+          "deletion_note": "刪「巷仔嘅」。"
+        },
+        {
+          "id": "S1-T1-E3",
+          "cleaned_yue": "攝影師好鍾意影舊鐵閘同晾衫竹，覺得最有街坊味道。",
+          "original_yue": "攝影師好鍾意影巷仔嘅舊鐵閘同晾衫竹，覺得最有街坊味道。",
+          "deletion_note": "刪「巷仔嘅」。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw": 2,
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "草稿保留完整 3 組正解池；正式出題時先隨機抽 2；唔鎖死抽邊兩組。"
+      },
+      "distractors": [
+        {
+          "cleaned_yue": "新買把菜刀好利，切薑絲嗰陣好易𠝹親手指公。",
+          "original_yue": "新買把菜刀好利，切薑絲嗰陣一唔留神就好易𠝹親手指公。",
+          "source_chunk": "気を抜くと",
+          "source_sense": "S1",
+          "source_sense_title": "気を抜くと｜S1｜放鬆警覺或專注力而招致後果",
+          "source_yifa": "一唔留神就",
+          "source_eid": "S1-T2-E3",
+          "why_distant": "來源係 気を抜くと S1「一唔留神就」利刀切薑絲𠝹親，屬廚房操作，同石板跣、流浪貓、鐵閘晾衫竹都唔似。已避開 極く 巷仔／舊巷句同 狭い S1 窄位句。"
+        },
+        {
+          "cleaned_yue": "由火車站行去個觀景台兩公里，行過去大概要半個鐘。",
+          "original_yue": "由火車站行去個觀景台有兩公里，行過去大概要半個鐘。",
+          "source_chunk": "ある",
+          "source_sense": "S4",
+          "source_sense_title": "ある｜S4｜達到某個數量／尺度",
+          "source_yifa": "有",
+          "source_eid": "S4-T1-E3",
+          "why_distant": "來源係 ある S4「有」火車站行去觀景台兩公里，屬路程度量，同巷仔修飾場面距離夠遠。"
+        }
+      ]
+    }
+  ],
+  "page_count": 3,
+  "skipped_in_this_chunk": [
+    {
+      "sense": "S1",
+      "sense_title": "路地の｜S1｜建築物之間嘅狹窄通道（作修飾／所屬）",
+      "tid": "S1-T4",
+      "yifa_short": "巷（省去「嘅」）",
+      "skip_reason": "譯法「巷（省去「嘅」）」三組完整粵譯分別係「巷角」「巷口」「巷尾」。目標短名「巷」嵌喺複合方位詞入面，硬刪會變成「行到角／口擺咗／尾有部」破文；若改寫成「轉角／路口／路尾」等於另造詞，違反唔好硬造例句。故跳過此譯法，唔提供已刪短名句，亦唔配干擾。殘留用字「省去／省」本身唔使改。",
+      "out_of_pages": true,
+      "note": "材料包 status=skipped；本草稿唔出頁。"
+    }
+  ],
+  "runtime_skipped_due_to_incomplete_material": [],
+  "mutual_exclusion_notes": [
+    "極く 同 狭い S1／路地の 唔互抽巷／窄位句（干擾層已跟材料包）。",
+    "気を抜くと S1 同 見落としてしまう 唔互抽。",
+    "店で S2 同 ある S1 唔互抽。",
+    "其他包內 qd_flags／建議迴避一併遵守；唔自行改寫選項。"
+  ],
+  "source_note": "Option text, correct_pool, and distractors are copied from the reviewed Q36 drafts. cleaned_yue and original_yue are unchanged."
+}

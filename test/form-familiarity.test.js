@@ -385,9 +385,10 @@ test('the shipped quiz keeps the gold Name, prompts, passages, and code points',
   assert.ok(chunk1.every(function (q) {
     return q.objective !== 'form_familiarity' && q.objective !== 'handwriting_shadowing';
   }));
-  assert.strictEqual(chunk1.length, 1);
+  assert.strictEqual(chunk1.length, 2);
   assert.deepStrictEqual(chunk1.map(function (q) { return q.quiz_id; }), [
     'pronunciation-contrast-goku-v1',
+    'yifa-to-yue-example-goku-v1',
   ]);
   assert.ok(!manifest.quizzes.some(function (q) {
     return q.objective === 'name_to_spoken_target' ||
@@ -1211,7 +1212,7 @@ test('locked Q32 help copy is in the runner and the demo video is gone', functio
   const html = read('group.html');
   const scripts = html.match(/<script src="[^"]+"><\/script>/g);
   assert.ok(scripts && scripts.length);
-  assert.ok(scripts.some(function (tag) { return tag.indexOf('js/quiz-runner.js?v=20261207qskip') !== -1; }));
+  assert.ok(scripts.some(function (tag) { return tag.indexOf('js/quiz-runner.js?v=20261207q36') !== -1; }));
   assert.ok(html.indexOf('css/app.css?v=20261211q34marks') !== -1);
   assert.ok(html.indexOf('q32help') === -1);
   scripts.forEach(function (tag) {
