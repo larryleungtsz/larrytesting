@@ -1703,7 +1703,8 @@ test('the peek stays a circle, Q34 uses the shared recorder, and cache params ch
   assert.ok(runner.indexOf("el('button', 'btn btn-primary', '開始錄音')") !== -1);
   assert.ok(runner.indexOf('mountEphemeralRecorder') !== -1);
   const groupHtml = read('group.html');
-  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261207q36') !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261208q36blank') !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261207q36') === -1);
   assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261207q35name') === -1);
   assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261211q34marks') === -1);
   assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261210q34send') === -1);

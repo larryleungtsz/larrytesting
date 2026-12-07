@@ -8,7 +8,7 @@
   "objective_name": "譯法 → 揀返廣東話例子",
   "q_number": "Q36",
   "question_title": "譯法 → 揀返廣東話例子",
-  "question_title_note": "題名已由 Larry（t1665u）改鎖為「譯法 → 揀返廣東話例子」；舊稱「譯法 → 揀返場合」不再使用。",
+  "question_title_note": "題名已由 Larry（t1665u）改鎖為「譯法 → 揀返廣東話例子」；揀＝U+63C0。舊稱「譯法 → 揀返場合」不再使用。",
   "level": 1,
   "variant": 1,
   "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
@@ -19,7 +19,7 @@
     "lexicon_url": "https://app.notion.com/p/4113b2a72956817db787d2b54c94a30e"
   },
   "item_spec": {
-    "prompt": "見到已確認譯法短名，揀返呢個譯法啱用嘅廣東話場合。選項用已刪走譯法短名嘅完整粵譯充當情況。",
+    "prompt": "以下邊句例子啱",
     "surface": {
       "show_yifa_short_only": true,
       "label_above_short": "譯法",
@@ -42,7 +42,18 @@
       "唔引入待確認頻率斷言。",
       "唔需要音檔。",
       "殘留（見落部分殘句、ある S1「喺」電報體等）已接受，唔自行改寫選項去修好。"
-    ]
+    ],
+    "learner_facing_prompt": "以下邊句例子啱",
+    "prompt_lock_note": "恰好「以下邊句例子啱」；唔用「邊兩句」；唔用舊場合句。",
+    "option_display_rule": {
+      "field": "display_yue",
+      "basis": "original_yue (aligned 2026-12-08)",
+      "replace": "該句所屬譯法短名 → ____",
+      "matching": "A…B 模版兩邊夾中間；斜號取一邊；括號可選；一Ｘ就須相連；句末，可吸收、；近形保護",
+      "correct_short_source": "page.yifa_short (aligned)",
+      "distractor_short_source": "source_yifa（已對齊短名；相對 005400 接受 3 條 source_yifa 差異，見 INDEX；空白用 source_yifa 按鎖定規則計算，本修訂保留 024443 已按新短名算好嘅 display_yue）",
+      "do_not_show_cleaned_yue_to_learner": true
+    }
   },
   "page_order": "randomizable",
   "page_order_note": "稿內頁序僅為草稿呈現次序，可隨機化；唔係必須固定序。",
@@ -59,21 +70,36 @@
       "correct_pool": [
         {
           "id": "S1-T2-E1",
-          "cleaned_yue": "條路去到後段變得窄，兩個人打對面行過都要側身先過到。",
-          "original_yue": "條路去到後段變得極窄，兩個人打對面行過都要側身先過到。",
-          "deletion_note": "「極」係常用字：只刪修飾「窄」嘅程度副詞「極」，保留「窄」同「去到後段」。"
+          "original_yue": "條路行到後段變得極窄，兩個人迎面行過都要側身。",
+          "cleaned_yue": "條路行到後段變得窄，兩個人迎面行過都要側身。",
+          "deletion_note": "「極」係常用字：只刪修飾「窄」嘅程度副詞「極」，保留「窄」同「去到後段」。",
+          "display_yue": "條路行到後段變得____窄，兩個人迎面行過都要側身。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "極",
+          "display_note": null
         },
         {
           "id": "S1-T2-E2",
-          "cleaned_yue": "願意留低幫手執手尾嘅人少，結果要搵外援頂上。",
-          "original_yue": "願意留低幫手執手尾嘅人極少，結果要搵外援頂上。",
-          "deletion_note": "只刪程度副詞「極」，保留「少」。"
+          "original_yue": "肯留低幫手執手尾嘅人極少，最後要搵外援頂上。",
+          "cleaned_yue": "肯留低幫手執手尾嘅人少，最後要搵外援頂上。",
+          "deletion_note": "只刪程度副詞「極」，保留「少」。",
+          "display_yue": "肯留低幫手執手尾嘅人____少，最後要搵外援頂上。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "極",
+          "display_note": null
         },
         {
           "id": "S1-T2-E3",
-          "cleaned_yue": "份說明書寫得簡單，睇兩眼就明點樣砌。",
-          "original_yue": "份說明書寫得極簡單，睇兩眼就明點樣砌。",
-          "deletion_note": "只刪程度副詞「極」。"
+          "original_yue": "份說明書寫得極簡單，望兩眼就知點裝。",
+          "cleaned_yue": "份說明書寫得簡單，望兩眼就知點裝。",
+          "deletion_note": "只刪程度副詞「極」。",
+          "display_yue": "份說明書寫得____簡單，望兩眼就知點裝。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "極",
+          "display_note": null
         }
       ],
       "correct_answers_selection": {
@@ -85,26 +111,39 @@
       },
       "distractors": [
         {
-          "cleaned_yue": "佢見隔離組攞獎就酸溜溜。",
-          "original_yue": "佢見隔離組攞獎就酸溜溜，個個都話佢太小器。",
+          "cleaned_yue": "佢見隔離組攞到獎就酸溜溜，大家都話佢度量太。",
+          "original_yue": "佢見隔離組攞到獎就酸溜溜，大家都話佢度量太小器。",
           "source_chunk": "狭い",
           "source_sense": "S3",
           "source_sense_title": "狭い｜S3｜氣量／心胸狹隘",
           "source_yifa": "小器",
+          "source_yifa_aligned": "小器",
           "source_eid": "S3-T2-E3",
-          "why_distant": "來源係 狭い S3「小器」見人攞獎酸溜溜，屬性格，同路變窄要側身、人手少、說明書簡單都唔似；已避開 狭い S1 同 路地の。"
+          "why_distant": "來源係 狭い S3「小器」見人攞獎酸溜溜，屬性格，同路變窄要側身、人手少、說明書簡單都唔似；已避開 狭い S1 同 路地の。",
+          "display_yue": "佢見隔離組攞到獎就酸溜溜，大家都話佢度量太____。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "小器",
+          "display_note": null
         },
         {
-          "cleaned_yue": "考完最後一科公開試返到屋企，坐低張梳化即刻瞓着咗。",
-          "original_yue": "考完最後一科公開試返到屋企，一放鬆落嚟，坐低張梳化就即刻瞓着咗。",
+          "cleaned_yue": "考完最後一科公開試返到屋企，坐低喺梳化即刻瞓着咗。",
+          "original_yue": "考完最後一科公開試返到屋企，一放鬆落嚟就坐低喺梳化即刻瞓着咗。",
           "source_chunk": "気を抜くと",
           "source_sense": "S2",
           "source_sense_title": "気を抜くと｜S2｜高壓後卸下緊繃狀態而出現身心反應",
           "source_yifa": "一放鬆落嚟就",
+          "source_yifa_aligned": "一放鬆落嚟就",
           "source_eid": "S2-T1-E2",
-          "why_distant": "來源係 気を抜くと S2「一放鬆落嚟就」考完試返屋企瞓着，屬考後卸力，同程度描寫場面唔同。"
+          "why_distant": "來源係 気を抜くと S2「一放鬆落嚟就」考完試返屋企瞓着，屬考後卸力，同程度描寫場面唔同。",
+          "display_yue": "考完最後一科公開試返到屋企，____坐低喺梳化即刻瞓着咗。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "一放鬆落嚟就",
+          "display_note": null
         }
-      ]
+      ],
+      "option_display_note": "學習者見 display_yue；cleaned_yue 只作 audit。"
     },
     {
       "sense": "S1",
@@ -118,21 +157,36 @@
       "correct_pool": [
         {
           "id": "S1-T4-E1",
-          "cleaned_yue": "間舖個門面普通，但係食物水準真係令人驚喜。",
-          "original_yue": "間舖個門面非常普通，但係食物水準真係令人驚喜。",
-          "deletion_note": "只刪「非常」。"
+          "original_yue": "間舖嘅門面非常普通，但啲出品真係有驚喜。",
+          "cleaned_yue": "間舖嘅門面普通，但啲出品真係有驚喜。",
+          "deletion_note": "只刪「非常」。",
+          "display_yue": "間舖嘅門面____普通，但啲出品真係有驚喜。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "非常",
+          "display_note": null
         },
         {
           "id": "S1-T4-E2",
-          "cleaned_yue": "件事係近期先發生，唔少細節仲未正式對外公佈。",
-          "original_yue": "件事係非常近期先發生，唔少細節仲未正式對外公佈。",
-          "deletion_note": "只刪「非常」；「發生」唔係本譯法，保留。"
+          "original_yue": "件事係非常近期先發生，好多細節仲未對外公佈。",
+          "cleaned_yue": "件事係近期先發生，好多細節仲未對外公佈。",
+          "deletion_note": "只刪「非常」；「發生」唔係本譯法，保留。",
+          "display_yue": "件事係____近期先發生，好多細節仲未對外公佈。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "非常",
+          "display_note": null
         },
         {
           "id": "S1-T4-E3",
-          "cleaned_yue": "大家有呢種反應其實自然，唔使太過放喺心上。",
-          "original_yue": "大家有呢種反應其實非常自然，唔使太過放喺心上。",
-          "deletion_note": "只刪「非常」；句中「有」「喺」唔係目標譯法，保留。"
+          "original_yue": "大家會有呢個反應其實非常自然，唔需要太介意。",
+          "cleaned_yue": "大家會有呢個反應其實自然，唔需要太介意。",
+          "deletion_note": "只刪「非常」；句中「有」「喺」唔係目標譯法，保留。",
+          "display_yue": "大家會有呢個反應其實____自然，唔需要太介意。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "非常",
+          "display_note": null
         }
       ],
       "correct_answers_selection": {
@@ -144,26 +198,39 @@
       },
       "distractors": [
         {
-          "cleaned_yue": "棵老松樹啲根向泥土紮到好實，打十號風球都吹唔冧。",
+          "cleaned_yue": "棵老松樹啲根紮到好實，打十號風球都吹唔冧。",
           "original_yue": "棵老松樹啲根向泥土深處紮到好實，打十號風球都吹唔冧。",
           "source_chunk": "奥に",
           "source_sense": "S2",
           "source_sense_title": "奥に｜S2｜朝向空間內部或更深處移動／延伸（方向終點）",
           "source_yifa": "向…深處",
+          "source_yifa_aligned": "向…深處",
           "source_eid": "S2-T2-E3",
-          "why_distant": "來源係 奥に S2「向…深處」松樹根紮入泥土、打風都吹唔冧，屬自然根系，同門面普通、近期事件、反應自然都唔似。已避開 店で 同 極く 其他舖面句（唔成問題，同詞本嚟唔用）。"
+          "why_distant": "來源係 奥に S2「向…深處」松樹根紮入泥土、打風都吹唔冧，屬自然根系，同門面普通、近期事件、反應自然都唔似。已避開 店で 同 極く 其他舖面句（唔成問題，同詞本嚟唔用）。",
+          "display_yue": "棵老松樹啲根____紮到好實，打十號風球都吹唔冧。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "向…深處",
+          "display_note": null
         },
         {
-          "cleaned_yue": "幾位退休義工每個禮拜日都去山徑執垃圾，堅持咗五年。",
-          "original_yue": "幾位退休義工每個禮拜日都去山徑執垃圾，默默咁堅持咗五年。",
+          "cleaned_yue": "幾位退休義工每逢禮拜日都去山徑執垃圾，堅持咗五年。",
+          "original_yue": "幾位退休義工每逢禮拜日都去山徑執垃圾，默默咁堅持咗五年。",
           "source_chunk": "ひっそりと",
           "source_sense": "S2",
           "source_sense_title": "ひっそりと｜S2｜低調唔張揚、唔惹人注目",
           "source_yifa": "默默咁",
+          "source_yifa_aligned": "默默咁",
           "source_eid": "S2-T3-E3",
-          "why_distant": "來源係 ひっそりと S2「默默咁」退休義工執山徑垃圾，屬長期義工，同舖面／近況／情緒反應距離夠遠。"
+          "why_distant": "來源係 ひっそりと S2「默默咁」退休義工執山徑垃圾，屬長期義工，同舖面／近況／情緒反應距離夠遠。",
+          "display_yue": "幾位退休義工每逢禮拜日都去山徑執垃圾，____堅持咗五年。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "默默咁",
+          "display_note": null
         }
-      ]
+      ],
+      "option_display_note": "學習者見 display_yue；cleaned_yue 只作 audit。"
     },
     {
       "sense": "S1",
@@ -179,21 +246,36 @@
       "correct_pool": [
         {
           "id": "S1-T1-E1",
-          "cleaned_yue": "間舖收埋喺條窄嘅巷仔盡頭，稍微分心行過就會錯過。",
-          "original_yue": "間舖收埋喺條極之窄嘅巷仔盡頭，稍微分心行過就會錯過。",
-          "deletion_note": "只刪程度詞「極之」，保留「窄嘅巷仔」。"
+          "original_yue": "間舖匿喺條極之窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "cleaned_yue": "間舖匿喺條窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "deletion_note": "只刪程度詞「極之」，保留「窄嘅巷仔」。",
+          "display_yue": "間舖匿喺條____窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "極之",
+          "display_note": null
         },
         {
           "id": "S1-T1-E2",
-          "cleaned_yue": "間舖門口淨係掛住塊細嘅招牌，天黑之後未必留意到。",
-          "original_yue": "間舖門口淨係掛住塊極之細嘅招牌，天黑之後未必留意到。",
-          "deletion_note": "只刪「極之」。"
+          "original_yue": "門口得塊極之細嘅招牌，夜晚燈光暗少少都未必望到。",
+          "cleaned_yue": "門口得塊細嘅招牌，夜晚燈光暗少少都未必望到。",
+          "deletion_note": "只刪「極之」。",
+          "display_yue": "門口得塊____細嘅招牌，夜晚燈光暗少少都未必望到。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "極之",
+          "display_note": null
         },
         {
           "id": "S1-T1-E3",
-          "cleaned_yue": "呢類情況喺呢一行其實罕見，唔少老行尊都未見過。",
-          "original_yue": "呢類情況喺呢一行其實極之罕見，唔少老行尊都未見過。",
-          "deletion_note": "只刪「極之」。"
+          "original_yue": "呢種情況喺呢一行其實極之罕見，好多老行尊都未遇過。",
+          "cleaned_yue": "呢種情況喺呢一行其實罕見，好多老行尊都未遇過。",
+          "deletion_note": "只刪「極之」。",
+          "display_yue": "呢種情況喺呢一行其實____罕見，好多老行尊都未遇過。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "極之",
+          "display_note": null
         }
       ],
       "correct_answers_selection": {
@@ -205,14 +287,20 @@
       },
       "distractors": [
         {
-          "cleaned_yue": "為咗幾蚊雞泊車費都要同朋友計到盡。",
-          "original_yue": "為咗幾蚊雞泊車費都要同朋友計到盡，佢真係好小器。",
+          "cleaned_yue": "為咗幾蚊雞停車費都要同朋友計到足，佢個心真係。",
+          "original_yue": "為咗幾蚊雞停車費都要同朋友計到足，佢個心真係小器。",
           "source_chunk": "狭い",
           "source_sense": "S3",
           "source_sense_title": "狭い｜S3｜氣量／心胸狹隘",
           "source_yifa": "小器",
+          "source_yifa_aligned": "小器",
           "source_eid": "S3-T2-E1",
-          "why_distant": "來源係 狭い S3「小器」泊車費同朋友計到盡，屬性格場面，同巷仔收舖、細招牌、行內罕見都唔似；已避開 狭い S1 空間窄位同 路地の 巷句。"
+          "why_distant": "來源係 狭い S3「小器」泊車費同朋友計到盡，屬性格場面，同巷仔收舖、細招牌、行內罕見都唔似；已避開 狭い S1 空間窄位同 路地の 巷句。",
+          "display_yue": "為咗幾蚊雞停車費都要同朋友計到足，佢個心真係____。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "小器",
+          "display_note": null
         },
         {
           "cleaned_yue": "噚晚半夜突然輕微地震，廳盞吊燈輕輕搖咗幾下。",
@@ -221,10 +309,17 @@
           "source_sense": "S3",
           "source_sense_title": "ある｜S3｜舉行／發生（活動、事件）",
           "source_yifa": "發生",
+          "source_yifa_aligned": "發生",
           "source_eid": "S3-T2-E1",
-          "why_distant": "來源係 ある S3「發生」半夜地震同吊燈，屬突發事件，同舖面／巷仔／行業罕見距離夠遠。"
+          "why_distant": "來源係 ある S3「發生」半夜地震同吊燈，屬突發事件，同舖面／巷仔／行業罕見距離夠遠。",
+          "display_yue": "噚晚半夜突然____輕微地震，廳盞吊燈輕輕搖咗幾下。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "發生",
+          "display_note": null
         }
-      ]
+      ],
+      "option_display_note": "學習者見 display_yue；cleaned_yue 只作 audit。"
     },
     {
       "sense": "S1",
@@ -240,21 +335,36 @@
       "correct_pool": [
         {
           "id": "S1-T3-E1",
-          "cleaned_yue": "呢間老字號隱藏喺一條狹窄嘅舊巷之中，外區客平時好難搵到。",
-          "original_yue": "呢間老字號隱藏喺一條極其狹窄嘅舊巷之中，外區客平時好難搵到。",
-          "deletion_note": "只刪「極其」，保留「狹窄嘅舊巷」。"
+          "original_yue": "呢間老字號藏身於一條極其窄嘅舊巷入面，外區客平時搵唔到。",
+          "cleaned_yue": "呢間老字號藏身於一條窄嘅舊巷入面，外區客平時搵唔到。",
+          "deletion_note": "只刪「極其」，保留「狹窄嘅舊巷」。",
+          "display_yue": "呢間老字號藏身於一條____窄嘅舊巷入面，外區客平時搵唔到。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "極其",
+          "display_note": null
         },
         {
           "id": "S1-T3-E2",
-          "cleaned_yue": "兩個版本之間嘅差別細微，唔擺埋一齊對照好難發現。",
-          "original_yue": "兩個版本之間嘅差別極其細微，唔擺埋一齊對照好難發現。",
-          "deletion_note": "只刪「極其」。"
+          "original_yue": "兩個版本之間嘅差別其實極其細微，唔拍埋睇好難察覺。",
+          "cleaned_yue": "兩個版本之間嘅差別其實細微，唔拍埋睇好難察覺。",
+          "deletion_note": "只刪「極其」。",
+          "display_yue": "兩個版本之間嘅差別其實____細微，唔拍埋睇好難察覺。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "極其",
+          "display_note": null
         },
         {
           "id": "S1-T3-E3",
-          "cleaned_yue": "件作品表面結構簡單，實質上背後花咗唔少心機。",
-          "original_yue": "件作品表面結構極其簡單，實質上背後花咗唔少心機。",
-          "deletion_note": "只刪「極其」。"
+          "original_yue": "件作品望落結構極其簡單，但背後落咗唔少工夫。",
+          "cleaned_yue": "件作品望落結構簡單，但背後落咗唔少工夫。",
+          "deletion_note": "只刪「極其」。",
+          "display_yue": "件作品望落結構____簡單，但背後落咗唔少工夫。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "極其",
+          "display_note": null
         }
       ],
       "correct_answers_selection": {
@@ -266,26 +376,39 @@
       },
       "distractors": [
         {
-          "cleaned_yue": "買機票之前我格咗三個網站，都係想張長途機票平啲。",
-          "original_yue": "買機票之前我格咗三個網站，都係想張長途機票盡量平少少。",
+          "cleaned_yue": "買機票之前我格咗三個網站，都係想飛長途機票價。",
+          "original_yue": "買機票之前我格咗三個網站，都係想飛長途機票價盡量平少少。",
           "source_chunk": "少しでも",
           "source_sense": "S2",
           "source_sense_title": "少しでも｜S2｜力求哪怕微少嘅改善或收穫",
           "source_yifa": "盡量…少少",
+          "source_yifa_aligned": "盡量…少少",
           "source_eid": "S2-T1-E2",
-          "why_distant": "來源係 少しでも S2「盡量…少少」格三個網站想機票平啲，屬購物求平，同舊巷老字號、版本差別、作品結構都唔似；已避開 狭い S1 同 路地の。"
+          "why_distant": "來源係 少しでも S2「盡量…少少」格三個網站想機票平啲，屬購物求平，同舊巷老字號、版本差別、作品結構都唔似；已避開 狭い S1 同 路地の。",
+          "display_yue": "買機票之前我格咗三個網站，都係想飛長途機票價____。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "盡量…少少",
+          "display_note": null
         },
         {
-          "cleaned_yue": "如果件貨寄到嚟有爛，退貨運費會全部承擔。",
-          "original_yue": "如果件貨寄到嚟有爛，退貨運費會全部由舖頭承擔。",
+          "cleaned_yue": "如果件貨寄到嚟有損壞，退貨運費會全部承擔。",
+          "original_yue": "如果件貨寄到嚟有損壞，退貨運費會全部由舖頭承擔。",
           "source_chunk": "店で",
           "source_sense": "S3",
           "source_sense_title": "店で｜S3｜以店舖作為負責或執行主體",
           "source_yifa": "由舖頭",
+          "source_yifa_aligned": "由舖頭",
           "source_eid": "S3-T1-E1",
-          "why_distant": "來源係 店で S3「由舖頭」退貨運費承擔，屬售後責任，同狹窄舊巷／細微差別／結構簡單距離夠遠。"
+          "why_distant": "來源係 店で S3「由舖頭」退貨運費承擔，屬售後責任，同狹窄舊巷／細微差別／結構簡單距離夠遠。",
+          "display_yue": "如果件貨寄到嚟有損壞，退貨運費會全部____承擔。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "由舖頭",
+          "display_note": null
         }
-      ]
+      ],
+      "option_display_note": "學習者見 display_yue；cleaned_yue 只作 audit。"
     }
   ],
   "page_count": 4,
@@ -297,5 +420,5 @@
     "店で S2 同 ある S1 唔互抽。",
     "其他包內 qd_flags／建議迴避一併遵守；唔自行改寫選項。"
   ],
-  "source_note": "Option text, correct_pool, and distractors are copied from the reviewed Q36 drafts. cleaned_yue and original_yue are unchanged."
+  "source_note": "Learner-facing option text is display_yue from the 20261208-025357 aligned blank drafts (short name replaced by ____). original_yue is the unblanked aligned 粵譯. cleaned_yue stays for audit and is not shown. source_chunk, source_eid, source_yifa, pools, distractors, and skips follow those drafts."
 }

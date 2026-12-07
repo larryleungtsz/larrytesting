@@ -57,20 +57,20 @@ function read(rel) {
 }
 
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
-const PROMPT = '見到已確認譯法短名，揀返呢個譯法啱用嘅廣東話場合。選項用已刪走譯法短名嘅完整粵譯充當情況。';
+const PROMPT = '以下邊句例子啱';
 const FAIL = '情況不對';
 const TITLE = '譯法 → 揀返廣東話例子 (Q36)';
 const CHUNKS = [
-  ['goku', 1, '極く', 4, '52b49aa5d005e3c6c6cb3c27d965286380bb12396a0dd6a32ead6eb8840b7bc2'],
-  ['semai', 2, '狭い', 6, '165075d0292beafcf14e637c736290585ad7c62a95ce1c060f712b04d46fca2c'],
-  ['rojino', 3, '路地の', 3, '63d89c577a042a61799063023c2435bd1e9e6cfa3ef1686befe8db7907da9918'],
-  ['okuni', 4, '奥に', 7, 'dfe049cf0d2b1b2414426e4d2c63132ee44dd9587181916c41f929c20c025d20'],
-  ['hissorito', 5, 'ひっそりと', 5, '3bfb0f4b5d0c07f3b55ae7a4fb45f6f42103dd964221340fc986a1bcd2d6d69d'],
-  ['aru', 6, 'ある', 8, 'baa272c4f1636fad1d3b02803af007e7e86bf6d9377b4c41be9b912f24d9837f'],
-  ['misede', 7, '店で', 7, 'b0a15edf8913104d7205f0646d19a829a6efb2f3c164ff4e1e43e2b8c1b3e9e0'],
-  ['sukoshidemo', 8, '少しでも', 5, '60b2e7256cc17ee6e59548cb90e06fcff5cf7dc1fe26de9f5fa36c4711474ddc'],
-  ['kiwonukuto', 9, '気を抜くと', 5, '6eeb8c7972854f42f45f6206a3abea234a56ae58de1eb9f7e16df5223cc4dd91'],
-  ['miotoshiteshimau', 10, '見落としてしまう', 4, 'db8f79fe70d52d23f0781cd1136fb0b92886390335bf411813fc833a8e4f27d9'],
+  ['goku', 1, '極く', 4, 'ecb1e56b8faa9233e11522e1b9bb805cb768e14dfa52cd51847ff2e8f1183552'],
+  ['semai', 2, '狭い', 6, '7e7e41ac59c6b9a63d7908096b0ff208cf139d1e863261ffec17943c47bb9205'],
+  ['rojino', 3, '路地の', 3, 'a1a729b83ecf3ac087c35d055799e01a170dcffe523c14774d6c261054faddc1'],
+  ['okuni', 4, '奥に', 7, 'c4a8e76514beb7c7ceec8ec6e7477d62ebd78b5b0d44f6b5119c463f10e3e15f'],
+  ['hissorito', 5, 'ひっそりと', 5, '4555bfdc902c8966d86ad2d6571419357d9e7a8d7282ba784458a67bac6046f0'],
+  ['aru', 6, 'ある', 8, 'a25a9dde032fee39c1c44e503d01572ad538a3612e5ad9819db8cbeac02ef255'],
+  ['misede', 7, '店で', 7, '44350109822a2fd688cbe503bab4e92db6dec2701463ba387d35c602ac0caa7a'],
+  ['sukoshidemo', 8, '少しでも', 5, '4e1a883989584ac956acc2e15cfebd2e11f805142c7959240916dc196aa086d0'],
+  ['kiwonukuto', 9, '気を抜くと', 5, '80e0f2c5a0f6bb1205f225ec8d4ed227576befdc70dd0fa328b30ca6d80f0918'],
+  ['miotoshiteshimau', 10, '見落としてしまう', 4, '1fb68f44a640e3aa01ec1ba0a2743a5ad619e78dd88c031be5931fb1e437c07e'],
 ];
 
 function loadQuiz(roman) {
@@ -80,11 +80,12 @@ function loadQuiz(roman) {
 function optionHash(pages) {
   const lines = [];
   pages.forEach(function (page) {
+    lines.push(page.tid + '\t' + page.yifa_short);
     page.correct_pool.forEach(function (item) {
-      lines.push(item.cleaned_yue + '\t' + item.original_yue);
+      lines.push(item.id + '\t' + item.display_yue + '\t' + item.original_yue);
     });
     page.distractors.forEach(function (item) {
-      lines.push(item.cleaned_yue + '\t' + item.original_yue);
+      lines.push(item.source_chunk + '\t' + item.source_eid + '\t' + item.source_yifa + '\t' + item.display_yue + '\t' + item.original_yue);
     });
   });
   return crypto.createHash('sha256').update(lines.join('\n'), 'utf8').digest('hex');
@@ -229,9 +230,14 @@ test('ten quizzes keep the draft pools, skips, and pending official id', functio
     assert.strictEqual(quiz.objective_status, 'pending-lock');
     assert.strictEqual(quiz.q_number, 'Q36');
     assert.strictEqual(quiz.question_title, '譯法 → 揀返廣東話例子');
+    assert.ok(quiz.question_title.indexOf('\u63c0') !== -1, roman);
+    assert.strictEqual(quiz.question_title.indexOf('\u64bf'), -1, roman);
     assert.strictEqual(quiz.item_spec.prompt, PROMPT);
-    assert.strictEqual(quiz.item_spec.prompt.indexOf('例子'), -1);
-    assert.ok(quiz.item_spec.prompt.indexOf('揀返') !== -1);
+    assert.strictEqual(quiz.item_spec.learner_facing_prompt, PROMPT);
+    assert.strictEqual(quiz.item_spec.prompt.indexOf('邊兩句'), -1);
+    assert.strictEqual(quiz.item_spec.prompt.indexOf('場合'), -1);
+    assert.strictEqual(quiz.item_spec.option_display_rule.field, 'display_yue');
+    assert.strictEqual(quiz.item_spec.option_display_rule.do_not_show_cleaned_yue_to_learner, true);
     assert.strictEqual(quiz.item_spec.grading.on_fail_message, FAIL);
     assert.strictEqual(quiz.page_order, 'randomizable');
     assert.strictEqual(quiz.pages.length, count);
@@ -249,14 +255,26 @@ test('ten quizzes keep the draft pools, skips, and pending official id', functio
       assert.strictEqual(page.correct_answers_selection.locked, false);
       assert.strictEqual(page.correct_answers_selection.draw, 2);
       assert.notStrictEqual(page.yifa_short, '巷（省去「嘅」）');
+      page.correct_pool.concat(page.distractors).forEach(function (item) {
+        assert.strictEqual(String(item.display_yue).split('____').length - 1, 1, page.tid + ' ' + (item.id || item.source_eid));
+        assert.strictEqual(item.blank_occurrences, 1);
+        assert.strictEqual(item.display_yue.indexOf('＿'), -1);
+        assert.notStrictEqual(item.display_yue, item.cleaned_yue);
+        assert.notStrictEqual(item.display_yue, item.original_yue);
+        assert.notStrictEqual(item.cleaned_yue, '');
+        assert.notStrictEqual(item.cleaned_yue, item.original_yue);
+        assert.ok(raw.indexOf(item.display_yue) !== -1);
+        assert.ok(raw.indexOf(item.original_yue) !== -1);
+        assert.ok(raw.indexOf(item.cleaned_yue) !== -1);
+        assert.ok(!/[\u3040-\u30ff]/.test(item.display_yue), item.display_yue);
+        assert.strictEqual(String(item.display_yue).indexOf('\u92ea'), -1);
+        assert.strictEqual(String(item.original_yue).indexOf('\u92ea'), -1);
+        assert.strictEqual(String(page.yifa_short).indexOf('\u92ea'), -1);
+      });
       page.distractors.forEach(function (item) {
         assert.notStrictEqual(item.source_chunk, text, page.tid);
-        assert.notStrictEqual(item.cleaned_yue, item.original_yue);
-      });
-      page.correct_pool.forEach(function (item) {
-        assert.notStrictEqual(item.cleaned_yue, '');
-        assert.ok(raw.indexOf(item.cleaned_yue) !== -1);
-        assert.ok(raw.indexOf(item.original_yue) !== -1);
+        assert.ok(item.source_eid);
+        assert.ok(item.source_yifa);
       });
     });
     const meta = manifest.quizzes.filter(function (item) { return item.quiz_id === quiz.quiz_id; });
@@ -293,24 +311,71 @@ test('ten quizzes keep the draft pools, skips, and pending official id', functio
   assert.strictEqual(QuizRunner.YUE_EXAMPLE_STEP_LABEL, TITLE);
   assert.strictEqual(QuizRunner.YUE_EXAMPLE_SENSE_LABEL, '譯法');
   assert.strictEqual(QuizRunner.YUE_EXAMPLE_FAIL_MESSAGE, FAIL);
+  assert.strictEqual(QuizRunner.YUE_EXAMPLE_PROMPT, PROMPT);
   assert.strictEqual(read('js/quiz-runner.js').indexOf('撿'), -1);
+  assert.strictEqual(read('js/quiz-runner.js').indexOf('\u64bf'), -1);
   assert.ok(read('js/group.js').indexOf(TITLE) !== -1);
-  const gokuCleaned = '條路去到後段變得窄，兩個人打對面行過都要側身先過到。';
-  const gokuOriginal = '條路去到後段變得極窄，兩個人打對面行過都要側身先過到。';
+  const gokuDisplay = '條路行到後段變得____窄，兩個人迎面行過都要側身。';
+  const gokuOriginal = '條路行到後段變得極窄，兩個人迎面行過都要側身。';
+  const oldOriginal = '條路去到後段變得極窄，兩個人打對面行過都要側身先過到。';
   const goku = loadQuiz('goku');
   const kept = goku.pages.some(function (page) {
     return page.correct_pool.some(function (item) {
-      return item.cleaned_yue === gokuCleaned && item.original_yue === gokuOriginal;
+      return item.display_yue === gokuDisplay && item.original_yue === gokuOriginal;
     });
   });
   assert.strictEqual(kept, true);
+  assert.strictEqual(read('data/quizzes/yifa-to-yue-example-goku-v1.json').indexOf(oldOriginal), -1);
+});
+
+test('inherited residuals stay, and the three aligned source_yifa locks are unchanged', function () {
+  const rojino = loadQuiz('rojino');
+  const alley = rojino.pages.filter(function (page) { return page.tid === 'S1-T3'; })[0];
+  const nonAlley = alley.distractors.filter(function (item) {
+    return item.source_chunk === '極く' && item.source_eid === 'S1-T4-E3';
+  })[0];
+  assert.ok(nonAlley);
+  assert.strictEqual(nonAlley.source_yifa, '非常');
+  assert.strictEqual(nonAlley.display_yue, '大家會有呢個反應其實____自然，唔需要太介意。');
+
+  const okuni = loadQuiz('okuni');
+  const inward = okuni.pages.filter(function (page) { return page.tid === 'S2-T2'; })[0];
+  const skippedFine = inward.distractors.filter(function (item) {
+    return item.source_chunk === '狭い' && item.source_eid === 'S2-T2-E2';
+  })[0];
+  assert.ok(skippedFine);
+  assert.strictEqual(skippedFine.source_yifa, '細');
+  assert.strictEqual(skippedFine.display_yue, '本地設計界個圈子其實好____，兜兜轉轉大家總會識得同一個人。');
+
+  const misede = loadQuiz('misede');
+  const shop = misede.pages.filter(function (page) { return page.tid === 'S2-T2'; })[0];
+  const eye = shop.distractors.filter(function (item) { return item.source_eid === 'S3-T2-E2'; })[0];
+  assert.strictEqual(eye.source_chunk, '奥に');
+  assert.strictEqual(eye.source_yifa, '…深處');
+  assert.deepStrictEqual([...eye.source_yifa].map(function (ch) { return ch.codePointAt(0); }), [0x2026, 0x6df1, 0x8655]);
+  assert.strictEqual(eye.display_yue, '佢笑住講冇事，但對眼____明顯藏住一絲疲態。');
+
+  const kiwo = loadQuiz('kiwonukuto');
+  const cavePage = kiwo.pages.filter(function (page) { return page.tid === 'S1-T3'; })[0];
+  const cave = cavePage.distractors.filter(function (item) { return item.source_eid === 'S1-T1-E2'; })[0];
+  assert.strictEqual(cave.source_chunk, '奥に');
+  assert.strictEqual(cave.source_yifa, '…深處');
+  assert.strictEqual(cave.display_yue, '石灰岩洞____長滿鐘乳石，入面氣溫比出面涼成五六度。');
+
+  const tailorPage = kiwo.pages.filter(function (page) { return page.tid === 'S1-T2'; })[0];
+  const tailor = tailorPage.distractors.filter(function (item) { return item.source_eid === 'S2-T1-E3'; })[0];
+  assert.strictEqual(tailor.source_chunk, '店で');
+  assert.strictEqual(tailor.source_yifa, '係一間…舖，');
+  assert.ok([...tailor.source_yifa].some(function (ch) { return ch.codePointAt(0) === 0x8216; }));
+  assert.ok(![...tailor.source_yifa].some(function (ch) { return ch.codePointAt(0) === 0x92ea; }));
+  assert.strictEqual(tailor.display_yue, '嗰度____由度身到起貨大概要等三個禮拜。');
 });
 
 test('each attempt draws two of three and can leave any one of the pool out', function () {
   const quiz = loadQuiz('goku');
   const page = quiz.pages[0];
-  const pool = page.correct_pool.map(function (item) { return item.cleaned_yue; });
-  const distractors = page.distractors.map(function (item) { return item.cleaned_yue; });
+  const pool = page.correct_pool.map(function (item) { return item.display_yue; });
+  const distractors = page.distractors.map(function (item) { return item.display_yue; });
   const leftOut = {};
   for (let n = 0; n < 40; n++) {
     const drawn = QuizRunner.drawYueExamplePair(page.correct_pool);
@@ -343,13 +408,15 @@ test('each attempt draws two of three and can leave any one of the pool out', fu
       assert.strictEqual(slide.fail_message, FAIL);
       assert.strictEqual(slide.correct.length, 2);
       assert.strictEqual(slide.distractors.length, 2);
-      assert.deepStrictEqual(slide.distractors, source.distractors.map(function (item) { return item.cleaned_yue; }));
+      assert.deepStrictEqual(slide.distractors, source.distractors.map(function (item) { return item.display_yue; }));
       const texts = slide.correct.concat(slide.distractors);
       assert.strictEqual(new Set(texts).size, 4);
-      source.correct_pool.forEach(function (item) {
-        if (item.cleaned_yue !== item.original_yue) {
-          assert.ok(texts.indexOf(item.original_yue) === -1);
-        }
+      source.correct_pool.concat(source.distractors).forEach(function (item) {
+        assert.ok(texts.indexOf(item.original_yue) === -1);
+        assert.ok(texts.indexOf(item.cleaned_yue) === -1);
+      });
+      texts.forEach(function (text) {
+        assert.strictEqual(text.split('____').length - 1, 1, text);
       });
       assert.ok(slide.yifa_short.indexOf(quiz.chunk.text) === -1);
       assert.ok(slide.instruction.indexOf(quiz.chunk.text) === -1);
