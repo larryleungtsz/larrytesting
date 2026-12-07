@@ -42,6 +42,16 @@
       "file": "data/quizzes/pronunciation-contrast-okuni-v1.json"
     },
     {
+      "quiz_id": "pronunciation-contrast-kiwonukuto-v1",
+      "objective": "pronunciation_contrast",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 9,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/pronunciation-contrast-kiwonukuto-v1.json"
+    },
+    {
       "quiz_id": "yifa-to-yue-example-goku-v1",
       "objective": "yifa_to_yue_example",
       "kind": "chunk",

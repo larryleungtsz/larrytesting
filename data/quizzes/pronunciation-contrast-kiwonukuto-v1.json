@@ -1,0 +1,105 @@
+{
+  "quiz_id": "pronunciation-contrast-kiwonukuto-v1",
+  "objective": "pronunciation_contrast",
+  "q_number": "Q33",
+  "revision": "classification-one-slide-v1",
+  "not_written_to_chunk_quiz_objectives": true,
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 9,
+    "text": "気を抜くと",
+    "name": "気を抜くと",
+    "lexicon_url": "https://app.notion.com/p/4113b2a72956813fb844f2a62cf4fb82"
+  },
+  "confirmed_reading_types": [
+    "清晰五拍",
+    "快讀壓縮"
+  ],
+  "reading_type_pools": {
+    "清晰五拍": {
+      "reading_type": "清晰五拍",
+      "clips": [
+        {
+          "clip_id": "Z_ZYEW7s0uU-455-kiwonukuto",
+          "passage_palace_url": "https://app.notion.com/p/42f3b2a729568196a5a1e1adbba59b92",
+          "sentence_name": "ちょっと気を抜くとこんなカーブになりやすいので気を付けてみてください。",
+          "youtube_video_id": "Z_ZYEW7s0uU",
+          "file": "Z_ZYEW7s0uU-455-kiwonukuto.wav",
+          "sha256": "b2c2673f67b646cd7e2affd724d482e375687e920ae718282fee8045ad26cd27",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/b329a63ca84bd2e38ec31ab9bbe5058a3b259306/audio/youglish-kiwonukuto/Z_ZYEW7s0uU-455-kiwonukuto.wav"
+        },
+        {
+          "clip_id": "Ho88wqvMyGk-248-kiwonukuto",
+          "passage_palace_url": "https://app.notion.com/p/42f3b2a729568164871bdb6e3638fb86",
+          "sentence_name": "ちょっと気を抜くと　お椀状みたいに どっちかが開いちゃったりするので",
+          "youtube_video_id": "Ho88wqvMyGk",
+          "file": "Ho88wqvMyGk-248-kiwonukuto.wav",
+          "sha256": "098480d3a46d5e08a0f8b56c521fed6327e0368c4cfe6041de4076e972db4301",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/b329a63ca84bd2e38ec31ab9bbe5058a3b259306/audio/youglish-kiwonukuto/Ho88wqvMyGk-248-kiwonukuto.wav"
+        },
+        {
+          "clip_id": "V7_ZH0c9qYo-851-kiwonukuto",
+          "passage_palace_url": "https://app.notion.com/p/42f3b2a72956811982d9e0f2e3d252e8",
+          "sentence_name": "加えて先ほどちょっとでも 気を抜くとこのように申し上げたところでありまして",
+          "youtube_video_id": "V7_ZH0c9qYo",
+          "file": "V7_ZH0c9qYo-851-kiwonukuto.wav",
+          "sha256": "e683c07235ec34a9d1c58e304054c48805292b53456235d41929970e61a92048",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/b329a63ca84bd2e38ec31ab9bbe5058a3b259306/audio/youglish-kiwonukuto/V7_ZH0c9qYo-851-kiwonukuto.wav"
+        }
+      ]
+    },
+    "快讀壓縮": {
+      "reading_type": "快讀壓縮",
+      "clips": [
+        {
+          "clip_id": "hiWplSRkxrQ-116-kiwonukuto",
+          "passage_palace_url": "https://app.notion.com/p/42f3b2a72956812ba470f05bc90216ed",
+          "sentence_name": "一瞬でも気を抜くと全てが水の泡になってしまうのが",
+          "youtube_video_id": "hiWplSRkxrQ",
+          "file": "hiWplSRkxrQ-116-kiwonukuto.wav",
+          "sha256": "224904a72a7a68bc329061da776a1a6ec21df900f1f9ba7b3a46eb44ff45faab",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/b329a63ca84bd2e38ec31ab9bbe5058a3b259306/audio/youglish-kiwonukuto/hiWplSRkxrQ-116-kiwonukuto.wav"
+        },
+        {
+          "clip_id": "a-TsrH5o_tU-313-kiwonukuto",
+          "passage_palace_url": "https://app.notion.com/p/42f3b2a72956819e968ff4b856209012",
+          "sentence_name": "が、気を抜くと良くないと思うので",
+          "youtube_video_id": "a-TsrH5o_tU",
+          "file": "a-TsrH5o_tU-313-kiwonukuto.wav",
+          "sha256": "9ee55fbab01f101343e4ca73a876e55a70c252d7f0829176a674bae6027c0a49",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/b329a63ca84bd2e38ec31ab9bbe5058a3b259306/audio/youglish-kiwonukuto/a-TsrH5o_tU-313-kiwonukuto.wav"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "答啱！",
+    "slides": [
+      {
+        "id": "reading_contrast",
+        "bins": [
+          {
+            "id": "clear_mora",
+            "label": "拍數清楚"
+          },
+          {
+            "id": "dense_reading",
+            "label": "讀得較密"
+          }
+        ]
+      }
+    ],
+    "placements": {
+      "清晰五拍": {
+        "reading_contrast": "clear_mora"
+      },
+      "快讀壓縮": {
+        "reading_contrast": "dense_reading"
+      }
+    }
+  }
+}

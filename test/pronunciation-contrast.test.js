@@ -1,9 +1,10 @@
 /**
  * Q33 pronunciation_contrast on the test site.
- * Four registered Q33 quizzes: pronunciation-contrast-goku-v1 for 極く,
+ * Five registered Q33 quizzes: pronunciation-contrast-goku-v1 for 極く,
  * pronunciation-contrast-semai-v1 for 狭い,
  * pronunciation-contrast-rojino-v1 for 路地の,
- * and pronunciation-contrast-okuni-v1 for 奥に.
+ * pronunciation-contrast-okuni-v1 for 奥に,
+ * and pronunciation-contrast-kiwonukuto-v1 for 気を抜くと.
  * Q34 yifa-to-spoken-target-goku-v1 stays on disk and out of the manifest.
  * Q31 and Q32 stay out.
  *   node test/pronunciation-contrast.test.js
@@ -364,7 +365,7 @@ test('the shipped quiz keeps the commit-pin audio and the two fixed classificati
   assert.ok(runner.indexOf("showFail(slide.fail_message || CONTRAST_FAIL_MESSAGE)") !== -1);
   assert.ok(runner.indexOf('握') === -1);
   assert.ok(runner.indexOf('撿') === -1);
-  assert.strictEqual(manifest.quizzes.length, 14);
+  assert.strictEqual(manifest.quizzes.length, 15);
   assert.strictEqual(manifest.quizzes[0].quiz_id, quiz.quiz_id);
   assert.strictEqual(manifest.quizzes[0].objective, 'pronunciation_contrast');
   assert.strictEqual(manifest.quizzes[0].chunk_id, 1);
@@ -811,7 +812,7 @@ test('狭い is the second registered Q33 and matches the reviewed ship audio', 
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 14);
+  assert.strictEqual(manifest.quizzes.length, 15);
   assert.strictEqual(manifest.quizzes[0].quiz_id, 'pronunciation-contrast-goku-v1');
   assert.strictEqual(manifest.quizzes[0].chunk_id, 1);
   assert.strictEqual(manifest.quizzes[1].quiz_id, 'pronunciation-contrast-semai-v1');
@@ -1337,12 +1338,13 @@ test('路地の is the third registered Q33 and keeps the three-bin ship audio',
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 14);
+  assert.strictEqual(manifest.quizzes.length, 15);
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
     'pronunciation-contrast-goku-v1',
     'pronunciation-contrast-semai-v1',
     'pronunciation-contrast-rojino-v1',
     'pronunciation-contrast-okuni-v1',
+    'pronunciation-contrast-kiwonukuto-v1',
     'yifa-to-yue-example-goku-v1',
     'yifa-to-yue-example-semai-v1',
     'yifa-to-yue-example-rojino-v1',
@@ -1718,6 +1720,286 @@ test('奥に one classification slide fails with 分類不對 and succeeds with 
     assert.strictEqual(feedbackText(root), SEMAI_SUCCESS);
     assert.deepStrictEqual(semaiSuccessCodes(feedbackText(root)), [0x7b54, 0x5571, 0xff01, 3]);
     assert.ok(feedbackText(root).indexOf('到下一題') === -1);
+    assert.strictEqual(passed, 0);
+    assert.strictEqual(queued[0].ms, 400);
+    queued.shift().fn();
+    assert.strictEqual(passed, 1);
+  } finally {
+    global.setTimeout = prevTimeout;
+    Math.random = prevRandom;
+  }
+});
+
+const KIWO_PIN = 'b329a63ca84bd2e38ec31ab9bbe5058a3b259306';
+const KIWO_BIN_CLEAR = '拍數清楚';
+const KIWO_BIN_DENSE = '讀得較密';
+const KIWO_TYPE_CLEAR = '清晰五拍';
+const KIWO_TYPE_DENSE = '快讀壓縮';
+const KIWO_CLIPS = [
+  {
+    type: '清晰五拍',
+    clip_id: 'Z_ZYEW7s0uU-455-kiwonukuto',
+    file: 'Z_ZYEW7s0uU-455-kiwonukuto.wav',
+    sha256: 'b2c2673f67b646cd7e2affd724d482e375687e920ae718282fee8045ad26cd27',
+    youtube_video_id: 'Z_ZYEW7s0uU',
+    sentence_name: 'ちょっと気を抜くとこんなカーブになりやすいので気を付けてみてください。',
+    passage_palace_url: 'https://app.notion.com/p/42f3b2a729568196a5a1e1adbba59b92',
+  },
+  {
+    type: '清晰五拍',
+    clip_id: 'Ho88wqvMyGk-248-kiwonukuto',
+    file: 'Ho88wqvMyGk-248-kiwonukuto.wav',
+    sha256: '098480d3a46d5e08a0f8b56c521fed6327e0368c4cfe6041de4076e972db4301',
+    youtube_video_id: 'Ho88wqvMyGk',
+    sentence_name: 'ちょっと気を抜くと　お椀状みたいに どっちかが開いちゃったりするので',
+    passage_palace_url: 'https://app.notion.com/p/42f3b2a729568164871bdb6e3638fb86',
+  },
+  {
+    type: '清晰五拍',
+    clip_id: 'V7_ZH0c9qYo-851-kiwonukuto',
+    file: 'V7_ZH0c9qYo-851-kiwonukuto.wav',
+    sha256: 'e683c07235ec34a9d1c58e304054c48805292b53456235d41929970e61a92048',
+    youtube_video_id: 'V7_ZH0c9qYo',
+    sentence_name: '加えて先ほどちょっとでも 気を抜くとこのように申し上げたところでありまして',
+    passage_palace_url: 'https://app.notion.com/p/42f3b2a72956811982d9e0f2e3d252e8',
+  },
+  {
+    type: '快讀壓縮',
+    clip_id: 'hiWplSRkxrQ-116-kiwonukuto',
+    file: 'hiWplSRkxrQ-116-kiwonukuto.wav',
+    sha256: '224904a72a7a68bc329061da776a1a6ec21df900f1f9ba7b3a46eb44ff45faab',
+    youtube_video_id: 'hiWplSRkxrQ',
+    sentence_name: '一瞬でも気を抜くと全てが水の泡になってしまうのが',
+    passage_palace_url: 'https://app.notion.com/p/42f3b2a72956812ba470f05bc90216ed',
+  },
+  {
+    type: '快讀壓縮',
+    clip_id: 'a-TsrH5o_tU-313-kiwonukuto',
+    file: 'a-TsrH5o_tU-313-kiwonukuto.wav',
+    sha256: '9ee55fbab01f101343e4ca73a876e55a70c252d7f0829176a674bae6027c0a49',
+    youtube_video_id: 'a-TsrH5o_tU',
+    sentence_name: 'が、気を抜くと良くないと思うので',
+    passage_palace_url: 'https://app.notion.com/p/42f3b2a72956819e968ff4b856209012',
+  },
+];
+
+function loadKiwonukutoQuiz() {
+  return JSON.parse(read('data/quizzes/pronunciation-contrast-kiwonukuto-v1.json'));
+}
+
+function kiwoAudioUrl(file) {
+  return 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/' + KIWO_PIN + '/audio/youglish-kiwonukuto/' + file;
+}
+
+test('気を抜くと is the fifth registered Q33 and keeps the two-pole ship audio', function () {
+  const quiz = loadKiwonukutoQuiz();
+  const raw = read('data/quizzes/pronunciation-contrast-kiwonukuto-v1.json');
+  const manifest = JSON.parse(read('data/manifest.json'));
+  const groups = JSON.parse(read('data/groups.json'));
+  const schedule = JSON.parse(read('data/schedule.json'));
+  assert.strictEqual(manifest.quizzes.length, 15);
+  assert.strictEqual(manifest.quizzes[4].quiz_id, 'pronunciation-contrast-kiwonukuto-v1');
+  assert.strictEqual(manifest.quizzes[4].objective, 'pronunciation_contrast');
+  assert.strictEqual(manifest.quizzes[4].kind, 'chunk');
+  assert.strictEqual(manifest.quizzes[4].level, 1);
+  assert.strictEqual(manifest.quizzes[4].variant, 1);
+  assert.strictEqual(manifest.quizzes[4].chunk_id, 9);
+  assert.strictEqual(manifest.quizzes[4].sentence, SENTENCE);
+  assert.strictEqual(manifest.quizzes[4].file, 'data/quizzes/pronunciation-contrast-kiwonukuto-v1.json');
+  assert.deepStrictEqual(manifest.quizzes.filter(function (meta) {
+    return meta.objective === 'pronunciation_contrast';
+  }).map(function (meta) { return meta.quiz_id; }), [
+    'pronunciation-contrast-goku-v1',
+    'pronunciation-contrast-semai-v1',
+    'pronunciation-contrast-rojino-v1',
+    'pronunciation-contrast-okuni-v1',
+    'pronunciation-contrast-kiwonukuto-v1',
+  ]);
+  const q36Only = {
+    5: 'yifa-to-yue-example-hissorito-v1',
+    6: 'yifa-to-yue-example-aru-v1',
+    7: 'yifa-to-yue-example-misede-v1',
+    8: 'yifa-to-yue-example-sukoshidemo-v1',
+    10: 'yifa-to-yue-example-miotoshiteshimau-v1',
+  };
+  Object.keys(q36Only).forEach(function (chunkId) {
+    const rows = manifest.quizzes.filter(function (meta) { return meta.chunk_id === Number(chunkId); });
+    assert.deepStrictEqual(rows.map(function (meta) { return meta.quiz_id; }), [q36Only[chunkId]]);
+    assert.ok(!rows.some(function (meta) { return meta.objective === 'pronunciation_contrast'; }));
+  });
+  const chunk9 = manifest.quizzes.filter(function (meta) { return meta.chunk_id === 9; });
+  const practice9 = chunk9.slice().sort(function (a, b) {
+    return Schedule.compareDueQueueItems({ meta: a }, { meta: b });
+  });
+  assert.deepStrictEqual(practice9.map(function (meta) { return meta.quiz_id; }), [
+    'yifa-to-yue-example-kiwonukuto-v1',
+    'pronunciation-contrast-kiwonukuto-v1',
+  ]);
+  assert.ok(!manifest.quizzes.some(function (meta) {
+    return meta.objective === 'name_to_spoken_target' ||
+      meta.objective === 'yifa_to_spoken_target' ||
+      meta.objective === 'form_familiarity' ||
+      meta.objective === 'handwriting_shadowing';
+  }));
+  assert.strictEqual(quiz.quiz_id, 'pronunciation-contrast-kiwonukuto-v1');
+  assert.strictEqual(quiz.objective, 'pronunciation_contrast');
+  assert.strictEqual(quiz.q_number, 'Q33');
+  assert.strictEqual(quiz.revision, 'classification-one-slide-v1');
+  assert.strictEqual(quiz.not_written_to_chunk_quiz_objectives, true);
+  assert.strictEqual(quiz.level, 1);
+  assert.strictEqual(quiz.variant, 1);
+  assert.strictEqual(quiz.sentence, SENTENCE);
+  assert.strictEqual(quiz.chunk.id, 9);
+  assert.strictEqual(quiz.chunk.text, '気を抜くと');
+  assert.strictEqual(quiz.chunk.name, '気を抜くと');
+  assert.strictEqual(quiz.chunk.lexicon_url, 'https://app.notion.com/p/4113b2a72956813fb844f2a62cf4fb82');
+  assert.strictEqual(groups.groups[0].chunks[8].id, 9);
+  assert.strictEqual(groups.groups[0].chunks[8].text, '気を抜くと');
+  assert.deepStrictEqual(schedule.chunk_schedule.pronunciation_contrast, ['T01']);
+  assert.deepStrictEqual(quiz.confirmed_reading_types, [KIWO_TYPE_CLEAR, KIWO_TYPE_DENSE]);
+  assert.strictEqual(quiz.classification.submit_label, '提交');
+  assert.strictEqual(quiz.classification.fail_message, '分類不對');
+  assert.strictEqual(quiz.classification.success_message, SEMAI_SUCCESS);
+  assert.deepStrictEqual(semaiSuccessCodes(quiz.classification.success_message), [0x7b54, 0x5571, 0xff01, 3]);
+  assert.strictEqual(quiz.classification.slides.length, 1);
+  assert.strictEqual(quiz.classification.slides[0].id, 'reading_contrast');
+  assert.deepStrictEqual(quiz.classification.slides[0].bins.map(function (bin) { return bin.id; }), [
+    'clear_mora',
+    'dense_reading',
+  ]);
+  assert.deepStrictEqual(quiz.classification.slides[0].bins.map(function (bin) { return bin.label; }), [
+    KIWO_BIN_CLEAR,
+    KIWO_BIN_DENSE,
+  ]);
+  assert.strictEqual(quiz.classification.placements[KIWO_TYPE_CLEAR].reading_contrast, 'clear_mora');
+  assert.strictEqual(quiz.classification.placements[KIWO_TYPE_DENSE].reading_contrast, 'dense_reading');
+  assertContrastShipShape(quiz, raw);
+  KIWO_CLIPS.forEach(function (expected) {
+    const clips = quiz.reading_type_pools[expected.type].clips;
+    const clip = clips.filter(function (row) { return row.file === expected.file; })[0];
+    assert.ok(clip, expected.file);
+    assert.strictEqual(clip.clip_id, expected.clip_id, expected.file);
+    assert.strictEqual(clip.sha256, expected.sha256, expected.file);
+    assert.strictEqual(clip.youtube_video_id, expected.youtube_video_id, expected.file);
+    assert.strictEqual(clip.sentence_name, expected.sentence_name, expected.file);
+    assert.strictEqual(clip.passage_palace_url, expected.passage_palace_url, expected.file);
+    assert.strictEqual(clip.url, kiwoAudioUrl(expected.file), expected.file);
+    assert.ok(clip.url.indexOf('/' + KIWO_PIN + '/') !== -1, clip.url);
+    assert.ok(clip.url.indexOf('/main/') === -1, clip.url);
+  });
+  assert.strictEqual(quiz.reading_type_pools[KIWO_TYPE_CLEAR].clips.length, 3);
+  assert.strictEqual(quiz.reading_type_pools[KIWO_TYPE_DENSE].clips.length, 2);
+  assert.deepStrictEqual(quiz.reading_type_pools[KIWO_TYPE_CLEAR].clips.map(function (clip) { return clip.clip_id; }), [
+    'Z_ZYEW7s0uU-455-kiwonukuto',
+    'Ho88wqvMyGk-248-kiwonukuto',
+    'V7_ZH0c9qYo-851-kiwonukuto',
+  ]);
+  assert.deepStrictEqual(quiz.reading_type_pools[KIWO_TYPE_DENSE].clips.map(function (clip) { return clip.clip_id; }), [
+    'hiWplSRkxrQ-116-kiwonukuto',
+    'a-TsrH5o_tU-313-kiwonukuto',
+  ]);
+  const clip06 = quiz.reading_type_pools[KIWO_TYPE_CLEAR].clips[1];
+  assert.strictEqual(clip06.youtube_video_id, 'Ho88wqvMyGk');
+  assert.notStrictEqual(clip06.youtube_video_id, 'YJlxwa9tmbo');
+  assert.strictEqual(clip06.sentence_name.charCodeAt(9), 0x3000);
+  assert.strictEqual(clip06.sentence_name.charCodeAt(17), 0x20);
+  const clip07 = quiz.reading_type_pools[KIWO_TYPE_CLEAR].clips[2];
+  assert.strictEqual(clip07.sentence_name.charCodeAt(12), 0x20);
+  assert.strictEqual(raw.indexOf('YJlxwa9tmbo'), -1);
+  assert.strictEqual(raw.indexOf('/main/'), -1);
+  assert.ok(raw.indexOf(KIWO_PIN) !== -1);
+  assert.ok(raw.indexOf('答啲') === -1);
+  assert.ok(raw.indexOf('答啵') === -1);
+  assert.ok(raw.indexOf('答嘯') === -1);
+});
+
+test('気を抜くと draws one classification slide and does not shuffle the two bins', function () {
+  const quiz = loadKiwonukutoQuiz();
+  const seenOrders = {};
+  for (let n = 0; n < 40; n++) {
+    const slides = QuizRunner.pronunciationContrastSlides(quiz);
+    assert.strictEqual(slides.length, 1);
+    assert.strictEqual(slides[0].type, 'contrast_classify');
+    assert.strictEqual(slides[0].slide_id, 'reading_contrast');
+    assert.strictEqual(slides[0].shuffle_bins, false);
+    assert.deepStrictEqual(slides[0].bins.map(function (bin) { return bin.label; }), [KIWO_BIN_CLEAR, KIWO_BIN_DENSE]);
+    const playback = slides[0].clips;
+    assert.strictEqual(playback.length, 2);
+    assert.notStrictEqual(playback[0].reading_type, playback[1].reading_type);
+    assert.ok(QuizRunner.contrastSentencesDiffer(playback[0].clip, playback[1].clip));
+    assert.strictEqual(playback[0].label, '讀音1');
+    assert.strictEqual(playback[1].label, '讀音2');
+    playback.forEach(function (row) {
+      assert.strictEqual(row.rate, 0.25);
+      assert.strictEqual(row.replay, true);
+      assert.strictEqual(row.auto_start, false);
+      assert.strictEqual(row.show_name, false);
+      assert.strictEqual(row.audio, row.clip.url);
+      assert.ok(row.audio.indexOf('/' + KIWO_PIN + '/') !== -1);
+      if (row.reading_type === KIWO_TYPE_CLEAR) assert.strictEqual(row.correct_bin, 'clear_mora');
+      else assert.strictEqual(row.correct_bin, 'dense_reading');
+    });
+    seenOrders[playback.map(function (row) { return row.reading_type; }).join('>')] = true;
+  }
+  assert.ok(seenOrders[KIWO_TYPE_CLEAR + '>' + KIWO_TYPE_DENSE]);
+  assert.ok(seenOrders[KIWO_TYPE_DENSE + '>' + KIWO_TYPE_CLEAR]);
+});
+
+test('気を抜くと one classification slide fails with 分類不對 and succeeds with 答啱！', function () {
+  installDom();
+  const quiz = loadKiwonukutoQuiz();
+  const prevTimeout = global.setTimeout;
+  const prevRandom = Math.random;
+  Math.random = function () { return 0; };
+  global.setTimeout = function (fn) { fn(); return 0; };
+  try {
+    const planned = QuizRunner.pronunciationContrastSlides(quiz);
+    assert.strictEqual(planned.length, 1);
+    const root = document.createElement('div');
+    let passed = 0;
+    QuizRunner.run(quiz, root, { onPass: function () { passed += 1; } });
+    assert.ok(statusText(root).indexOf('1/1') !== -1, statusText(root));
+    const text = bodyText(root);
+    assert.ok(text.indexOf('気を抜くと') === -1, text);
+    assert.ok(text.indexOf(KIWO_TYPE_CLEAR) === -1, text);
+    assert.ok(text.indexOf(KIWO_TYPE_DENSE) === -1, text);
+    assert.deepStrictEqual(findAll(root, function (node) {
+      return node.className === 'contrast-bin-heading';
+    }).map(function (node) { return node.textContent; }), [KIWO_BIN_CLEAR, KIWO_BIN_DENSE]);
+    const players = audiosOf(root);
+    assert.strictEqual(players.length, 2);
+    players.forEach(function (audio) {
+      assert.strictEqual(audio.playbackRate, 0.25);
+      assert.strictEqual(audio.controls, false);
+      audio.play = function () { return { catch: function () {} }; };
+    });
+    click(find(root, function (node) { return node.textContent === '提交'; }));
+    assert.strictEqual(feedbackText(root), '分類不對');
+    assert.ok(feedbackText(root).indexOf('正確') === -1);
+    assert.strictEqual(passed, 0);
+    const labels = { clear_mora: KIWO_BIN_CLEAR, dense_reading: KIWO_BIN_DENSE };
+    const swapped = { clear_mora: KIWO_BIN_DENSE, dense_reading: KIWO_BIN_CLEAR };
+    planned[0].clips.forEach(function (clip) {
+      placeItem(root, clip.label, swapped[clip.correct_bin]);
+    });
+    click(find(root, function (node) { return node.textContent === '提交'; }));
+    assert.strictEqual(feedbackText(root), '分類不對');
+    assert.ok(feedbackText(root).indexOf(KIWO_BIN_CLEAR) === -1);
+    assert.ok(feedbackText(root).indexOf(KIWO_BIN_DENSE) === -1);
+    assert.strictEqual(passed, 0);
+    planned[0].clips.forEach(function (clip) {
+      placeItem(root, clip.label, labels[clip.correct_bin]);
+    });
+    const queued = [];
+    global.setTimeout = function (fn, ms) {
+      queued.push({ fn: fn, ms: ms });
+      return queued.length;
+    };
+    click(find(root, function (node) { return node.textContent === '提交'; }));
+    assert.strictEqual(feedbackText(root), SEMAI_SUCCESS);
+    assert.deepStrictEqual(semaiSuccessCodes(feedbackText(root)), [0x7b54, 0x5571, 0xff01, 3]);
+    assert.ok(feedbackText(root).indexOf('到下一題') === -1);
+    assert.strictEqual(feedbackText(root), QuizRunner.CONTRAST_DONE_MESSAGE);
     assert.strictEqual(passed, 0);
     assert.strictEqual(queued[0].ms, 400);
     queued.shift().fn();
