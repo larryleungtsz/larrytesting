@@ -3,8 +3,9 @@
  * One page. The prompt is the Chunk Lexicon Name. The recorder, 5s cap,
  * status copy, and completion relay are the Q34 ones. 完成 posts the
  * current take. Stop, auto-stop, and retake do not download or post.
- * 極く stays registered. Nine more Names join the same runner.
- * Q34 stays on disk and out of the practice manifest.
+ * The ten quiz JSON files stay on disk. None of them are in the practice
+ * manifest, so goku-semai-roji does not serve Q35. Q34 stays unregistered.
+ * The four Q33 quizzes stay registered.
  *   node test/name-to-spoken-target.test.js
  */
 'use strict';
@@ -423,13 +424,12 @@ test('the shipped Q35 quiz keeps the locked name, instruction, and filename', fu
   assert.strictEqual(QuizRunner.NAME_SPOKEN_INSTRUCTION, INSTRUCTION);
   assert.strictEqual(QuizRunner.NAME_SPOKEN_STEP_LABEL, HEADING);
   assert.strictEqual(QuizRunner.NAME_SPOKEN_PROMPT_LABEL, LABEL);
-  const meta = manifest.quizzes.filter(function (row) { return row.quiz_id === quiz.quiz_id; });
-  assert.strictEqual(meta.length, 1);
-  assert.strictEqual(meta[0].objective, 'name_to_spoken_target');
-  assert.strictEqual(meta[0].kind, 'chunk');
-  assert.strictEqual(meta[0].chunk_id, 1);
-  assert.strictEqual(meta[0].sentence, SENTENCE);
-  assert.strictEqual(meta[0].file, 'data/quizzes/name-to-spoken-target-goku-v1.json');
+  assert.ok(fs.existsSync(path.join(root, 'data/quizzes/name-to-spoken-target-goku-v1.json')));
+  assert.ok(!manifest.quizzes.some(function (row) {
+    return row.quiz_id === quiz.quiz_id ||
+      row.objective === 'name_to_spoken_target' ||
+      String(row.quiz_id).indexOf('name-to-spoken-target-') === 0;
+  }));
   assert.ok(!manifest.quizzes.some(function (row) {
     return row.quiz_id === 'yifa-to-spoken-target-goku-v1' || row.objective === 'yifa_to_spoken_target';
   }));
@@ -460,21 +460,12 @@ test('the shipped Q35 quiz keeps the locked name, instruction, and filename', fu
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), [
-    'name-to-spoken-target-goku-v1',
     'pronunciation-contrast-goku-v1',
-    'name-to-spoken-target-semai-v1',
     'pronunciation-contrast-semai-v1',
-    'name-to-spoken-target-rojino-v1',
     'pronunciation-contrast-rojino-v1',
-    'name-to-spoken-target-okuni-v1',
     'pronunciation-contrast-okuni-v1',
-    'name-to-spoken-target-hissorito-v1',
-    'name-to-spoken-target-aru-v1',
-    'name-to-spoken-target-misede-v1',
-    'name-to-spoken-target-sukoshidemo-v1',
-    'name-to-spoken-target-kiwonukuto-v1',
-    'name-to-spoken-target-miotoshiteshimau-v1',
   ]);
+  assert.ok(!due.some(function (row) { return row.objective === 'name_to_spoken_target'; }));
   assert.strictEqual(
     QuizRunner.yifaRecordingFilename({
       qNumber: 'Q35',
@@ -693,7 +684,7 @@ test('a take stops at 5 seconds; 完成 posts only that take to the Q34 relay', 
   }
 });
 
-test('the nine reviewed Names join the same page and the group queue', function () {
+test('the nine reviewed Names stay on disk and off the group queue', function () {
   const items = [
     { quiz_id: 'name-to-spoken-target-semai-v1', chunkId: 2, name: '狭い', lexicon_url: 'https://app.notion.com/p/4113b2a729568195b739e623221b64b0' },
     { quiz_id: 'name-to-spoken-target-rojino-v1', chunkId: 3, name: '路地の', lexicon_url: 'https://app.notion.com/p/4113b2a7295681daace3d1a56dd787f0' },
@@ -745,12 +736,10 @@ test('the nine reviewed Names join the same page and the group queue', function 
     assert.ok(!Object.prototype.hasOwnProperty.call(quiz, 'yifa_short_name_pool'));
     assert.ok(!Object.prototype.hasOwnProperty.call(quiz, 'status'));
     assert.ok(!Object.prototype.hasOwnProperty.call(quiz, '_notes'));
-    const meta = manifest.quizzes.filter(function (row) { return row.quiz_id === item.quiz_id; });
-    assert.strictEqual(meta.length, 1);
-    assert.strictEqual(meta[0].objective, 'name_to_spoken_target');
-    assert.strictEqual(meta[0].kind, 'chunk');
-    assert.strictEqual(meta[0].chunk_id, item.chunkId);
-    assert.strictEqual(meta[0].file, rel);
+    assert.ok(fs.existsSync(path.join(root, rel)));
+    assert.ok(!manifest.quizzes.some(function (row) {
+      return row.quiz_id === item.quiz_id || row.file === rel;
+    }));
     const rootNode = document.createElement('div');
     QuizRunner.run(quiz, rootNode, { onPass: function () {} });
     const ui = uiOf(rootNode);
@@ -781,11 +770,12 @@ test('the nine reviewed Names join the same page and the group queue', function 
       'Q35_' + item.name + '_20261207-131700_HKT.webm'
     );
   });
-  const q35 = manifest.quizzes.filter(function (row) { return row.objective === 'name_to_spoken_target'; });
-  assert.deepStrictEqual(q35.map(function (row) { return row.quiz_id; }), [
-    'name-to-spoken-target-goku-v1',
-  ].concat(items.map(function (item) { return item.quiz_id; })));
-  assert.deepStrictEqual(q35.map(function (row) { return row.chunk_id; }), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  assert.strictEqual(manifest.quizzes.filter(function (row) {
+    return row.objective === 'name_to_spoken_target';
+  }).length, 0);
+  items.forEach(function (item) {
+    assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + item.quiz_id + '.json')));
+  });
 });
 
 test('a wrong quiz id still lets 完成 pass without posting', async function () {

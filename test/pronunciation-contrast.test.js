@@ -364,7 +364,7 @@ test('the shipped quiz keeps the commit-pin audio and the two fixed classificati
   assert.ok(runner.indexOf("showFail(slide.fail_message || CONTRAST_FAIL_MESSAGE)") !== -1);
   assert.ok(runner.indexOf('握') === -1);
   assert.ok(runner.indexOf('撿') === -1);
-  assert.strictEqual(manifest.quizzes.length, 14);
+  assert.strictEqual(manifest.quizzes.length, 4);
   assert.strictEqual(manifest.quizzes[0].quiz_id, quiz.quiz_id);
   assert.strictEqual(manifest.quizzes[0].objective, 'pronunciation_contrast');
   assert.strictEqual(manifest.quizzes[0].chunk_id, 1);
@@ -811,7 +811,7 @@ test('狭い is the second registered Q33 and matches the reviewed ship audio', 
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 14);
+  assert.strictEqual(manifest.quizzes.length, 4);
   assert.strictEqual(manifest.quizzes[0].quiz_id, 'pronunciation-contrast-goku-v1');
   assert.strictEqual(manifest.quizzes[0].chunk_id, 1);
   assert.strictEqual(manifest.quizzes[1].quiz_id, 'pronunciation-contrast-semai-v1');
@@ -1337,23 +1337,18 @@ test('路地の is the third registered Q33 and keeps the three-bin ship audio',
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 14);
+  assert.strictEqual(manifest.quizzes.length, 4);
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
     'pronunciation-contrast-goku-v1',
     'pronunciation-contrast-semai-v1',
     'pronunciation-contrast-rojino-v1',
     'pronunciation-contrast-okuni-v1',
-    'name-to-spoken-target-goku-v1',
-    'name-to-spoken-target-semai-v1',
-    'name-to-spoken-target-rojino-v1',
-    'name-to-spoken-target-okuni-v1',
-    'name-to-spoken-target-hissorito-v1',
-    'name-to-spoken-target-aru-v1',
-    'name-to-spoken-target-misede-v1',
-    'name-to-spoken-target-sukoshidemo-v1',
-    'name-to-spoken-target-kiwonukuto-v1',
-    'name-to-spoken-target-miotoshiteshimau-v1',
   ]);
+  assert.ok(!manifest.quizzes.some(function (meta) {
+    return meta.objective === 'name_to_spoken_target' ||
+      String(meta.quiz_id).indexOf('name-to-spoken-target-') === 0;
+  }));
+  assert.ok(fs.existsSync(path.join(root, 'data/quizzes/name-to-spoken-target-goku-v1.json')));
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/yifa-to-spoken-target-goku-v1.json')));
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.quiz_id === 'yifa-to-spoken-target-goku-v1' ||
