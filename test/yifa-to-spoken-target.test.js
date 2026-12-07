@@ -1193,30 +1193,55 @@ test('the exclamation circle reveals only the chunk Name, and stopping does not 
   }
 });
 
-test('a denied microphone keeps 開始錄音 and shows 未開到咪。', async function () {
+test('a denied microphone keeps 開始錄音 and 未開到咪。, and 跳過 leaves without posting', async function () {
   installDom();
   installRecorder();
   global.navigator.mediaDevices.getUserMedia = function () {
     return Promise.reject(new Error('denied'));
   };
+  const downloads = [];
+  const calls = [];
+  const origAppend = document.body.appendChild;
+  document.body.appendChild = function (child) {
+    if (child && child.download) downloads.push(child.download);
+    return origAppend.call(this, child);
+  };
+  global.fetch = function (url, init) {
+    calls.push({ url: url, init: init });
+    return Promise.resolve({ ok: true, status: 200 });
+  };
   const quiz = loadQuiz();
   const rootNode = document.createElement('div');
   let passed = 0;
+  let skipped = 0;
+  const manifest = JSON.parse(read('data/manifest.json'));
+  assert.ok(!manifest.quizzes.some(function (meta) {
+    return meta.quiz_id === 'yifa-to-spoken-target-goku-v1' ||
+      meta.objective === 'yifa_to_spoken_target';
+  }));
   const prevRandom = Math.random;
   Math.random = function () { return 0.25; };
   try {
-    QuizRunner.run(quiz, rootNode, { onPass: function () { passed += 1; } });
+    QuizRunner.run(quiz, rootNode, {
+      onPass: function () { passed += 1; },
+      onSkip: function () { skipped += 1; },
+    });
     const ui = yifaUi(rootNode);
     assert.strictEqual(ui.label.textContent, QuizRunner.YIFA_SENSE_LABEL);
     assert.strictEqual(ui.prompt.textContent, '極');
     assert.ok(ui.prompt.textContent.indexOf('中文譯法') === -1);
     assert.strictEqual(ui.instruction.textContent, INSTRUCTION);
     assert.deepStrictEqual(ui.instruction.textContent.split('\n'), [INSTRUCTION_LINE_1, INSTRUCTION_LINE_2]);
+    assert.ok(!find(rootNode, function (node) {
+      return node.tagName === 'BUTTON' && node.textContent === '跳過';
+    }));
     click(ui.done);
     assert.strictEqual(passed, 0);
+    assert.strictEqual(skipped, 0);
     click(ui.record);
     await flush();
     assert.strictEqual(passed, 0);
+    assert.strictEqual(skipped, 0);
     assert.strictEqual(ui.status.textContent, '未開到咪。');
     assert.ok(ui.status.textContent.indexOf('可以照跟讀，然後完成。') === -1);
     assertNoSavedCopy(ui.status.textContent);
@@ -1225,11 +1250,29 @@ test('a denied microphone keeps 開始錄音 and shows 未開到咪。', async f
     assertDoneHidden(ui);
     click(ui.done);
     assert.strictEqual(passed, 0);
+    assert.strictEqual(skipped, 0);
     assertPeekClosed(rootNode, ui);
     assert.strictEqual(ui.peek.hidden, false);
     assertNoAudio(rootNode);
+    const skip = find(rootNode, function (node) {
+      return node.tagName === 'BUTTON' && node.textContent === '跳過';
+    });
+    assert.ok(skip);
+    assert.notStrictEqual(skip, ui.record);
+    click(skip);
+    await flush();
+    assert.strictEqual(skipped, 1);
+    assert.strictEqual(passed, 0);
+    assert.strictEqual(calls.length, 0);
+    assert.strictEqual(downloads.length, 0);
+    assertPeekClosed(rootNode, ui);
+    assert.strictEqual(ui.status.textContent, '未開到咪。');
+    const page = visibleText(rootNode);
+    assert.ok(page.indexOf(NAME) === -1, page);
   } finally {
     Math.random = prevRandom;
+    document.body.appendChild = origAppend;
+    delete global.fetch;
   }
 });
 
@@ -1642,7 +1685,8 @@ test('the peek stays a circle, Q34 uses the shared recorder, and cache params ch
   assert.ok(runner.indexOf("el('button', 'btn btn-primary', '開始錄音')") !== -1);
   assert.ok(runner.indexOf('mountEphemeralRecorder') !== -1);
   const groupHtml = read('group.html');
-  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261207q35name') !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261207qskip') !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261207q35name') === -1);
   assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261211q34marks') === -1);
   assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261210q34send') === -1);
   assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261209q34relay') === -1);
