@@ -141,7 +141,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     assert.strictEqual(chunk.text, names[i]);
     assert.strictEqual(chunk.already_introduced, true);
   });
-  assert.strictEqual(manifest.quizzes.length, 4);
+  assert.strictEqual(manifest.quizzes.length, 5);
   assert.strictEqual(manifest.quizzes[0].quiz_id, 'pronunciation-contrast-goku-v1');
   assert.strictEqual(manifest.quizzes[0].objective, 'pronunciation_contrast');
   assert.strictEqual(manifest.quizzes[0].kind, 'chunk');
@@ -171,6 +171,14 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
   assert.strictEqual(manifest.quizzes[3].chunk_id, 4);
   assert.strictEqual(manifest.quizzes[3].sentence, sentence);
   assert.strictEqual(manifest.quizzes[3].file, 'data/quizzes/pronunciation-contrast-okuni-v1.json');
+  assert.strictEqual(manifest.quizzes[4].quiz_id, 'name-to-spoken-target-goku-v1');
+  assert.strictEqual(manifest.quizzes[4].objective, 'name_to_spoken_target');
+  assert.strictEqual(manifest.quizzes[4].kind, 'chunk');
+  assert.strictEqual(manifest.quizzes[4].level, 1);
+  assert.strictEqual(manifest.quizzes[4].variant, 1);
+  assert.strictEqual(manifest.quizzes[4].chunk_id, 1);
+  assert.strictEqual(manifest.quizzes[4].sentence, sentence);
+  assert.strictEqual(manifest.quizzes[4].file, 'data/quizzes/name-to-spoken-target-goku-v1.json');
   const yifaRel = 'data/quizzes/yifa-to-spoken-target-goku-v1.json';
   assert.ok(fs.existsSync(path.join(root, yifaRel)));
   const yifaQuiz = JSON.parse(read(yifaRel));
@@ -265,6 +273,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     'pronunciation-contrast-goku-v1.json',
     'pronunciation-contrast-semai-v1.json',
     'pronunciation-contrast-rojino-v1.json',
+    'name-to-spoken-target-goku-v1.json',
     'pronunciation-contrast-okuni-v1.json',
     'yifa-to-spoken-target-goku-v1.json',
   ]).sort(byName));
@@ -280,10 +289,13 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
   assert.deepStrictEqual(schedule.chunk_schedule.form_familiarity, ['T01']);
   assert.deepStrictEqual(schedule.chunk_schedule.pronunciation_contrast, ['T01']);
   assert.deepStrictEqual(schedule.chunk_schedule.yifa_to_spoken_target, ['T01']);
+  assert.deepStrictEqual(schedule.chunk_schedule.name_to_spoken_target, ['T01']);
   assert.ok(!schedule.passage_schedule.pronunciation_contrast);
   assert.ok(!schedule.sentence_schedule.pronunciation_contrast);
   assert.ok(!schedule.passage_schedule.yifa_to_spoken_target);
   assert.ok(!schedule.sentence_schedule.yifa_to_spoken_target);
+  assert.ok(!schedule.passage_schedule.name_to_spoken_target);
+  assert.ok(!schedule.sentence_schedule.name_to_spoken_target);
   assert.deepStrictEqual(schedule.chunk_schedule.writing_shadowing, ['T01', 'T02', 'T03', 'T2', 'T6', 'T11', 'T16']);
   assert.deepStrictEqual(schedule.chunk_schedule.writing_to_sounding, ['T01']);
   assert.deepStrictEqual(schedule.chunk_schedule.sounding_to_writing, ['T01']);
@@ -328,7 +340,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
       skipped: false,
     }).length > 0;
   });
-  assert.strictEqual(due.length, 4);
+  assert.strictEqual(due.length, 5);
   assert.strictEqual(due[0].quiz_id, 'pronunciation-contrast-goku-v1');
   assert.strictEqual(due[0].chunk_id, 1);
   assert.strictEqual(due[0].objective, 'pronunciation_contrast');
@@ -349,6 +361,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     return Schedule.compareDueQueueItems({ meta: a }, { meta: b });
   });
   assert.deepStrictEqual(practice.map(function (meta) { return meta.quiz_id; }), [
+    'name-to-spoken-target-goku-v1',
     'pronunciation-contrast-goku-v1',
     'pronunciation-contrast-semai-v1',
     'pronunciation-contrast-rojino-v1',
@@ -403,7 +416,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
   assert.ok(readme.indexOf('js/sync-config.js') !== -1);
 });
 
-test('fresh queue is the four Q33s; Q34 stays on disk and out of the manifest', function () {
+test('fresh queue starts with Q35 then the four Q33s; Q34 stays out of the manifest', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
   const now = Date.parse('2026-12-07T12:00:00+08:00');
@@ -450,6 +463,7 @@ test('fresh queue is the four Q33s; Q34 stays on disk and out of the manifest', 
     return due.map(function (meta) { return meta.quiz_id; });
   }
   const freshOrder = [
+    'name-to-spoken-target-goku-v1',
     'pronunciation-contrast-goku-v1',
     'pronunciation-contrast-semai-v1',
     'pronunciation-contrast-rojino-v1',
@@ -457,6 +471,7 @@ test('fresh queue is the four Q33s; Q34 stays on disk and out of the manifest', 
   ];
   assert.deepStrictEqual(queue('fresh'), freshOrder);
   const afterGoku = [
+    'name-to-spoken-target-goku-v1',
     'pronunciation-contrast-semai-v1',
     'pronunciation-contrast-rojino-v1',
     'pronunciation-contrast-okuni-v1',
@@ -476,7 +491,9 @@ test('fresh queue is the four Q33s; Q34 stays on disk and out of the manifest', 
       skipped: false,
     }).length > 0;
   });
-  assert.deepStrictEqual(chunk1Due.map(function (meta) { return meta.quiz_id; }), []);
+  assert.deepStrictEqual(chunk1Due.map(function (meta) { return meta.quiz_id; }), [
+    'name-to-spoken-target-goku-v1',
+  ]);
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/yifa-to-spoken-target-goku-v1.json')));
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.quiz_id === 'yifa-to-spoken-target-goku-v1' ||

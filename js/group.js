@@ -19,8 +19,8 @@
       : Promise.resolve();
   const [groupsRes, manifestRes, scheduleRes] = await Promise.all([
     fetch('data/groups.json'),
-    fetch('data/manifest.json?v=20261207q34off'),
-    fetch('data/schedule.json'),
+    fetch('data/manifest.json?v=20261207q35name'),
+    fetch('data/schedule.json?v=20261207q35name'),
     syncReady,
   ]);
   const groupsData = await groupsRes.json();
@@ -37,6 +37,7 @@
   const WRITING_TO_SOUNDING_HEADING = '詞寫法 → Sounding';
   const FORM_FAMILIARITY_HEADING = '詞形熟悉';
   const YIFA_SPOKEN_HEADING = '譯法 → 讀出目標詞';
+  const NAME_SPOKEN_HEADING = '目標語 → 讀返個詞';
   // A sounding-only group keeps this heading for the whole practice page.
   // The passage sentence is the Names joined together, so it cannot sit in the h1
   // before the quiz, during it, or after a pass.
@@ -52,16 +53,19 @@
   function showRunningTitle(quiz) {
     // The passage title is the full sentence, which contains every official Name.
     // Keep it off the page while an input_method, sounding_to_writing,
-    // form_familiarity, or yifa_to_spoken_target question is on screen.
-    // The heading is the objective label, not 「{Name} - …」.
+    // form_familiarity, yifa_to_spoken_target, or name_to_spoken_target
+    // question is on screen. The heading is the objective label, not 「{Name} - …」.
     // writing_to_sounding uses its own label and must not put the sounding in the h1.
     // Q34's sentence contains the spoken target, so the heading stays the
     // objective label for the whole time that question is on screen.
+    // Q35 shows only the Chunk Name on the prompt, so the full sentence
+    // stays out of the heading while that question is on screen.
     if (quiz && quiz.objective === 'input_method') titleEl.textContent = '輸入法';
     else if (quiz && quiz.objective === 'sounding_to_writing') titleEl.textContent = SOUNDING_HEADING;
     else if (quiz && quiz.objective === 'writing_to_sounding') titleEl.textContent = WRITING_TO_SOUNDING_HEADING;
     else if (quiz && quiz.objective === 'form_familiarity') titleEl.textContent = FORM_FAMILIARITY_HEADING;
     else if (quiz && quiz.objective === 'yifa_to_spoken_target') titleEl.textContent = YIFA_SPOKEN_HEADING;
+    else if (quiz && quiz.objective === 'name_to_spoken_target') titleEl.textContent = NAME_SPOKEN_HEADING;
     else showPassageTitle();
   }
   const nowParam = params.get('now');
@@ -370,6 +374,8 @@
           : item.meta.kind === 'sentence'
             ? ' ' + (item.meta.sentence_id || 'sentence')
             : '';
+      var objectiveLabel = item.meta.objective;
+      if (objectiveLabel === 'name_to_spoken_target') objectiveLabel = NAME_SPOKEN_HEADING;
       li.textContent =
         i +
         1 +
@@ -377,7 +383,7 @@
         (item.meta.level ?? 'S') +
         chunkBit +
         ' ' +
-        item.meta.objective +
+        objectiveLabel +
         ' [' +
         item.dueStages.join(',') +
         ']';
@@ -554,7 +560,8 @@
       firstObjective === 'sounding_to_writing' ||
       firstObjective === 'writing_to_sounding' ||
       firstObjective === 'form_familiarity' ||
-      firstObjective === 'yifa_to_spoken_target'
+      firstObjective === 'yifa_to_spoken_target' ||
+      firstObjective === 'name_to_spoken_target'
     ) {
       showRunningTitle(queue[0].meta);
     }

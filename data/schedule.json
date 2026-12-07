@@ -140,6 +140,9 @@
     "form_familiarity": [
       "T01"
     ],
+    "name_to_spoken_target": [
+      "T01"
+    ],
     "yifa_to_spoken_target": [
       "T01"
     ],

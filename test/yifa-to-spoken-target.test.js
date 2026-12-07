@@ -465,7 +465,7 @@ test('the shipped Q34 quiz keeps the confirmed sense pool and stays off Q15', fu
   );
   assert.ok(raw.indexOf('mother_to_target_language') === -1);
   assert.ok(!Object.prototype.hasOwnProperty.call(quiz, 'slides'));
-  assert.strictEqual(manifest.quizzes.length, 4);
+  assert.strictEqual(manifest.quizzes.length, 5);
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/yifa-to-spoken-target-goku-v1.json')));
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.quiz_id === quiz.quiz_id ||
@@ -641,6 +641,7 @@ test('same-chunk order puts Q34 before Q33 without moving other kinds, levels, o
   const live = manifest.quizzes.map(function (meta) { return item(meta); });
   live.sort(Schedule.compareDueQueueItems);
   assert.deepStrictEqual(live.map(function (row) { return row.meta.quiz_id; }), [
+    'name-to-spoken-target-goku-v1',
     'pronunciation-contrast-goku-v1',
     'pronunciation-contrast-semai-v1',
     'pronunciation-contrast-rojino-v1',
@@ -653,15 +654,19 @@ test('same-chunk order puts Q34 before Q33 without moving other kinds, levels, o
   const groupJs = read('js/group.js');
   assert.ok(groupJs.indexOf('Schedule.compareDueQueueItems') !== -1);
   assert.ok(groupJs.indexOf("(a.meta.objective || '').localeCompare") === -1);
-  assert.ok(groupJs.indexOf('data/manifest.json?v=20261207q34off') !== -1);
+  assert.ok(groupJs.indexOf('data/manifest.json?v=20261207q35name') !== -1);
+  assert.ok(groupJs.indexOf('data/manifest.json?v=20261207q34off') === -1);
   assert.ok(groupJs.indexOf('data/manifest.json?v=20261207q34goku') === -1);
   assert.ok(groupJs.indexOf(HEADING) !== -1);
   assert.ok(groupJs.indexOf("quiz.objective === 'yifa_to_spoken_target'") !== -1);
-  assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261207q34off') !== -1);
+  assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261207q35name') !== -1);
+  assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261207q34off') === -1);
   assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261207q34goku') === -1);
-  assert.ok(read('index.html').indexOf('js/app.js?v=20261207q34off') !== -1);
+  assert.ok(read('index.html').indexOf('js/app.js?v=20261207q35name') !== -1);
+  assert.ok(read('index.html').indexOf('js/app.js?v=20261207q34off') === -1);
   assert.ok(read('index.html').indexOf('js/app.js?v=20261207q34goku') === -1);
-  assert.ok(read('group.html').indexOf('js/group.js?v=20261207q34off') !== -1);
+  assert.ok(read('group.html').indexOf('js/group.js?v=20261207q35name') !== -1);
+  assert.ok(read('group.html').indexOf('js/group.js?v=20261207q34off') === -1);
   assert.ok(read('group.html').indexOf('js/group.js?v=20261207q34wait') === -1);
 });
 
@@ -747,6 +752,10 @@ test('passing a waiting T01 catch-up does not advance the chunk cursor', functio
           completedStages: ['T01'],
           lastReviewedAt: lastCompletedAt,
         },
+        'name-to-spoken-target-goku-v1': {
+          completedStages: ['T01'],
+          lastReviewedAt: lastCompletedAt,
+        },
       },
       chunks: {
         'goku-semai-roji:1': {
@@ -801,8 +810,9 @@ test('passing a waiting T01 catch-up does not advance the chunk cursor', functio
       skipped: false,
     });
     assert.deepStrictEqual(due, ['T01']);
-    // Q34 is no longer in the practice manifest, so a finished Q33 does not
-    // leave chunk 1 due. The objective schedule above still returns T01.
+    // Q34 is not in the practice manifest. Q35 is, and seed() has already
+    // passed it, so a finished Q33 does not by itself leave chunk 1 due.
+    // The objective schedule above still returns T01 for the unregistered quiz.
     assert.strictEqual(chunkStillDue(before), false);
     Progress.markPassed('yifa-to-spoken-target-goku-v1', due, nowIso);
     const marked = Progress.getQuiz('yifa-to-spoken-target-goku-v1');
@@ -835,6 +845,11 @@ test('passing a waiting T01 catch-up does not advance the chunk cursor', functio
   }
 
   const waitingAt = new Date(now - 60 * 1000).toISOString();
+  seed(Schedule.T1_STAGE_INDEX, waitingAt);
+  const held = JSON.parse(global.localStorage.getItem(Progress.KEY));
+  delete held.quizzes['name-to-spoken-target-goku-v1'];
+  global.localStorage.setItem(Progress.KEY, JSON.stringify(held));
+  assert.strictEqual(chunkStillDue(Progress.getChunk(slug, 1)), true);
   [Schedule.T1_STAGE_INDEX, Schedule.T1_STAGE_INDEX + 1].forEach(function (stageIndex) {
     seed(stageIndex, waitingAt);
     const result = passCatchUp();
@@ -1614,7 +1629,8 @@ test('the peek stays a circle, Q34 uses the shared recorder, and cache params ch
   assert.ok(runner.indexOf("el('button', 'btn btn-primary', '開始錄音')") !== -1);
   assert.ok(runner.indexOf('mountEphemeralRecorder') !== -1);
   const groupHtml = read('group.html');
-  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261211q34marks') !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261207q35name') !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261211q34marks') === -1);
   assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261210q34send') === -1);
   assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261209q34relay') === -1);
   assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261208q34limit') === -1);
@@ -1663,7 +1679,7 @@ test('the peek stays a circle, Q34 uses the shared recorder, and cache params ch
       meta.objective === 'yifa_to_spoken_target';
   }));
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/yifa-to-spoken-target-goku-v1.json')));
-  assert.strictEqual(manifest.quizzes.length, 4);
+  assert.strictEqual(manifest.quizzes.length, 5);
   assert.ok(q34How[0].indexOf('開始練習唔會載入呢題') !== -1);
 });
 

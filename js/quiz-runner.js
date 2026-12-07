@@ -36,6 +36,12 @@
   var YIFA_DONE_LABEL = '完成';
   var YIFA_REPLAY_LABEL = '重聽自己';
   var YIFA_MAX_RECORDING_MS = 5000;
+  // Q35 step row. The English objective id stays off this line.
+  var NAME_SPOKEN_STEP_LABEL = '目標語 → 讀返個詞';
+  // Flag plus the short text 日文. The flag is never shown alone.
+  var NAME_SPOKEN_PROMPT_LABEL = YIFA_JP_FLAG + ' 日文';
+  // One sentence. Pointing emoji is U+261D U+1F3FB (☝🏻). U+FE0F is absent.
+  var NAME_SPOKEN_INSTRUCTION = '請讀出上面\u261D\uD83C\uDFFB呢個日文';
   /** Test-site relay only. No secret, no auth header, no other webhook. */
   var Q34_COMPLETION_RELAY_URL = 'https://q34-test-site-relay.larrytesting.workers.dev';
 
@@ -72,6 +78,7 @@
     handwriting_shadowing: '手寫跟讀',
     form_familiarity: '詞形熟悉',
     pronunciation_contrast: '讀音對比',
+    name_to_spoken_target: NAME_SPOKEN_STEP_LABEL,
     yifa_to_spoken_target: YIFA_STEP_LABEL,
     youglish_listen: 'YouGlish 聆聽',
   };
@@ -139,7 +146,8 @@
       (quiz.objective === 'input_method' ||
         quiz.objective === 'sounding_to_writing' ||
         quiz.objective === 'form_familiarity' ||
-        quiz.objective === 'yifa_to_spoken_target')
+        quiz.objective === 'yifa_to_spoken_target' ||
+        quiz.objective === 'name_to_spoken_target')
     );
   }
 
@@ -1180,6 +1188,7 @@
     else if (quiz.objective === 'sentence_listen_to_l1') slides = listenToL1Slides(quiz);
     else if (quiz.objective === 'pronunciation_contrast') slides = pronunciationContrastSlides(quiz);
     else if (quiz.objective === 'yifa_to_spoken_target') slides = yifaToSpokenSlides(quiz);
+    else if (quiz.objective === 'name_to_spoken_target') slides = nameToSpokenSlides(quiz);
     else slides = quiz.slides || [];
     var shown = [];
     for (var i = 0; i < slides.length; i++) {
@@ -1425,6 +1434,8 @@
 
   /**
    * Q34_{chunk_name}_{drawn_yifa_short_name}_{yyyyMMdd-HHmmss}_HKT.{ext}
+   * Q35 sets nameOnly and omits the short name:
+   * Q35_{chunk_name}_{yyyyMMdd-HHmmss}_HKT.{ext}
    * This is the relay filename. It is not written into the page, and the
    * take is not downloaded.
    */
@@ -1432,9 +1443,12 @@
     spec = spec || {};
     var qNumber = spec.qNumber || 'Q34';
     var chunkName = spec.chunkName == null ? '' : String(spec.chunkName);
-    var shortName = spec.shortName == null ? '' : String(spec.shortName);
     var stamp = formatHktStamp(spec.at || new Date());
     var ext = spec.ext || recordingExtension(spec.mimeType);
+    if (spec.nameOnly) {
+      return qNumber + '_' + chunkName + '_' + stamp + '_HKT.' + ext;
+    }
+    var shortName = spec.shortName == null ? '' : String(spec.shortName);
     return qNumber + '_' + chunkName + '_' + shortName + '_' + stamp + '_HKT.' + ext;
   }
 
@@ -1508,6 +1522,36 @@
     }];
   }
 
+  /**
+   * Q35 is one page. The prompt is the Chunk Lexicon Name. The label and
+   * the one-sentence instruction come from the quiz page, which is the
+   * reviewed draft. Nothing here draws a translation or a reading.
+   */
+  function nameToSpokenSlides(quiz) {
+    var chunk = quiz && quiz.chunk && typeof quiz.chunk === 'object' ? quiz.chunk : {};
+    var page = quiz && Array.isArray(quiz.pages) && quiz.pages[0] ? quiz.pages[0] : {};
+    var rules = quiz && quiz.runtime_rules ? quiz.runtime_rules : {};
+    var name = chunk.name || chunk.text || '';
+    return [{
+      type: 'name_prompt_and_record',
+      prompt: name,
+      prompt_label: page.prompt_label || rules.prompt_label || NAME_SPOKEN_PROMPT_LABEL,
+      instruction: page.instruction || rules.instruction || NAME_SPOKEN_INSTRUCTION,
+      show_name: true,
+      show_reading: false,
+      show_yifa: false,
+      show_sounding: false,
+      autoplay: false,
+      play_audio_on_prompt: false,
+      play_official_chunk_audio_after_recording: false,
+      recording: true,
+      self_check: false,
+      asr: false,
+      scoring: false,
+      check_recording: false,
+    }];
+  }
+
   function bytesToBase64(bytes) {
     var alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
     var out = '';
@@ -1565,11 +1609,19 @@
    */
   function postQ34Completion(quiz, take) {
     if (!take || !take.blob) return;
-    if (!quiz || quiz.objective !== 'yifa_to_spoken_target') return;
+    if (!quiz) return;
+    var isQ34 = quiz.objective === 'yifa_to_spoken_target';
+    var isQ35 = quiz.objective === 'name_to_spoken_target';
+    if (!isQ34 && !isQ35) return;
     var quizId = quiz.quiz_id == null ? '' : String(quiz.quiz_id);
-    if (quizId.indexOf('yifa-to-spoken-target-') !== 0) return;
     var filename = take.filename == null ? '' : String(take.filename);
-    if (filename.indexOf('Q34_') !== 0) return;
+    if (isQ34) {
+      if (quizId.indexOf('yifa-to-spoken-target-') !== 0) return;
+      if (filename.indexOf('Q34_') !== 0) return;
+    } else {
+      if (quizId.indexOf('name-to-spoken-target-') !== 0) return;
+      if (filename.indexOf('Q35_') !== 0) return;
+    }
     var relayFetch = global.fetch;
     if (typeof relayFetch !== 'function') return;
     var timeHkt = formatHktStamp(new Date()) + ' HKT';
@@ -1581,11 +1633,17 @@
         var payload = {
           filename: filename,
           chunk: take.chunkName == null ? '' : String(take.chunkName),
-          yifa: take.shortName == null ? '' : String(take.shortName),
           quiz_id: quizId,
           time_hkt: timeHkt,
           audio: audio,
         };
+        if (isQ34) {
+          payload.yifa = take.shortName == null ? '' : String(take.shortName);
+        } else {
+          payload.q_number = quiz.q_number == null ? 'Q35' : String(quiz.q_number);
+          payload.objective = quiz.objective;
+          payload.prompt = take.chunkName == null ? '' : String(take.chunkName);
+        }
         if (mime) payload.mime = mime;
         if (user) payload.user = user;
         return relayFetch(Q34_COMPLETION_RELAY_URL, {
@@ -1741,6 +1799,7 @@
             qNumber: spec.qNumber || 'Q34',
             chunkName: spec.chunkName,
             shortName: spec.shortName,
+            nameOnly: spec.nameOnly === true,
             at: spec.at || new Date(),
             mimeType: mimeType,
           });
@@ -2640,6 +2699,7 @@
     function setStatus() {
       var objectiveText = quiz.objective || '';
       if (quiz.objective === 'yifa_to_spoken_target') objectiveText = YIFA_STEP_LABEL;
+      else if (quiz.objective === 'name_to_spoken_target') objectiveText = NAME_SPOKEN_STEP_LABEL;
       status.textContent =
         objectiveText +
         (quiz.level != null ? ' · Level ' + quiz.level : '') +
@@ -4295,6 +4355,63 @@
         return;
       }
 
+      if (type === 'name_prompt_and_record') {
+        // The label sits above the Chunk Lexicon Name. The Name stays the
+        // large prompt. One instruction sentence follows. There is no peek,
+        // no HK label, no reading, no translation, and no official audio.
+        // The recorder, 5s cap, status copy, and 完成 relay are the Q34
+        // ones. Stop, the 5s auto-stop, and 再錄一次 do not download or
+        // post. 完成 posts the current take, then leaves. A failed post
+        // still leaves. 完成 stays hidden until one take has finished.
+        var spokenName = slide.prompt != null ? String(slide.prompt) : '';
+        var spokenLabel = slide.prompt_label != null ? String(slide.prompt_label) : NAME_SPOKEN_PROMPT_LABEL;
+        var spokenInstruction = slide.instruction != null ? String(slide.instruction) : NAME_SPOKEN_INSTRUCTION;
+        body.appendChild(el('p', 'yifa-sense-label', spokenLabel));
+        body.appendChild(el('p', 'prompt yifa-prompt', spokenName));
+        body.appendChild(el('p', 'yifa-instruction', spokenInstruction));
+        var nameTakes = 0;
+        var nameRecording = false;
+        var nameLeft = false;
+        var nameDone = el('button', 'btn btn-primary', YIFA_DONE_LABEL);
+        nameDone.type = 'button';
+        nameDone.hidden = true;
+        nameDone.addEventListener('click', function () {
+          if (nameLeft || nameRecording || nameTakes < 1) return;
+          nameLeft = true;
+          var take = disposeRecorder && typeof disposeRecorder.completedTake === 'function'
+            ? disposeRecorder.completedTake()
+            : null;
+          try {
+            if (typeof global.scrollTo === 'function') global.scrollTo(0, 0);
+          } catch (e10) { /* ignore */ }
+          releaseRecorder();
+          try { postQ34Completion(quiz, take); } catch (e11) { /* relay must not block 完成 */ }
+          if (hooks.onPass) hooks.onPass(quiz);
+        });
+        disposeRecorder = mountYifaRecorder(body, {
+          qNumber: quiz.q_number || 'Q35',
+          chunkName: spokenName,
+          nameOnly: true,
+          onRecording: function () {
+            nameRecording = true;
+            nameDone.hidden = true;
+          },
+          onRecorded: function () {
+            nameRecording = false;
+            nameTakes += 1;
+            nameDone.hidden = false;
+            if (!nameDone || typeof nameDone.scrollIntoView !== 'function') return;
+            try {
+              nameDone.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            } catch (e12) {
+              try { nameDone.scrollIntoView(false); } catch (e13) { /* ignore */ }
+            }
+          },
+        });
+        body.appendChild(nameDone);
+        return;
+      }
+
       // Unknown slide type: skip with note
       body.appendChild(el('p', 'instruction', '未支援嘅題型：' + type));
       const skip = el('button', 'btn', '跳過');
@@ -4341,7 +4458,11 @@
     pronunciationContrastSlides: pronunciationContrastSlides,
     drawYifaShortName: drawYifaShortName,
     yifaToSpokenSlides: yifaToSpokenSlides,
+    nameToSpokenSlides: nameToSpokenSlides,
     yifaRecordingFilename: yifaRecordingFilename,
+    NAME_SPOKEN_STEP_LABEL: NAME_SPOKEN_STEP_LABEL,
+    NAME_SPOKEN_PROMPT_LABEL: NAME_SPOKEN_PROMPT_LABEL,
+    NAME_SPOKEN_INSTRUCTION: NAME_SPOKEN_INSTRUCTION,
     YIFA_STEP_LABEL: YIFA_STEP_LABEL,
     YIFA_HK_FLAG: YIFA_HK_FLAG,
     YIFA_JP_FLAG: YIFA_JP_FLAG,
