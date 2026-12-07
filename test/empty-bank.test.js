@@ -141,7 +141,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     assert.strictEqual(chunk.text, names[i]);
     assert.strictEqual(chunk.already_introduced, true);
   });
-  assert.strictEqual(manifest.quizzes.length, 5);
+  assert.strictEqual(manifest.quizzes.length, 14);
   assert.strictEqual(manifest.quizzes[0].quiz_id, 'pronunciation-contrast-goku-v1');
   assert.strictEqual(manifest.quizzes[0].objective, 'pronunciation_contrast');
   assert.strictEqual(manifest.quizzes[0].kind, 'chunk');
@@ -274,6 +274,15 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     'pronunciation-contrast-semai-v1.json',
     'pronunciation-contrast-rojino-v1.json',
     'name-to-spoken-target-goku-v1.json',
+    'name-to-spoken-target-semai-v1.json',
+    'name-to-spoken-target-rojino-v1.json',
+    'name-to-spoken-target-okuni-v1.json',
+    'name-to-spoken-target-hissorito-v1.json',
+    'name-to-spoken-target-aru-v1.json',
+    'name-to-spoken-target-misede-v1.json',
+    'name-to-spoken-target-sukoshidemo-v1.json',
+    'name-to-spoken-target-kiwonukuto-v1.json',
+    'name-to-spoken-target-miotoshiteshimau-v1.json',
     'pronunciation-contrast-okuni-v1.json',
     'yifa-to-spoken-target-goku-v1.json',
   ]).sort(byName));
@@ -340,7 +349,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
       skipped: false,
     }).length > 0;
   });
-  assert.strictEqual(due.length, 5);
+  assert.strictEqual(due.length, 14);
   assert.strictEqual(due[0].quiz_id, 'pronunciation-contrast-goku-v1');
   assert.strictEqual(due[0].chunk_id, 1);
   assert.strictEqual(due[0].objective, 'pronunciation_contrast');
@@ -363,9 +372,18 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
   assert.deepStrictEqual(practice.map(function (meta) { return meta.quiz_id; }), [
     'name-to-spoken-target-goku-v1',
     'pronunciation-contrast-goku-v1',
+    'name-to-spoken-target-semai-v1',
     'pronunciation-contrast-semai-v1',
+    'name-to-spoken-target-rojino-v1',
     'pronunciation-contrast-rojino-v1',
+    'name-to-spoken-target-okuni-v1',
     'pronunciation-contrast-okuni-v1',
+    'name-to-spoken-target-hissorito-v1',
+    'name-to-spoken-target-aru-v1',
+    'name-to-spoken-target-misede-v1',
+    'name-to-spoken-target-sukoshidemo-v1',
+    'name-to-spoken-target-kiwonukuto-v1',
+    'name-to-spoken-target-miotoshiteshimau-v1',
   ]);
   assert.ok(Schedule.compareObjectives('yifa_to_spoken_target', 'pronunciation_contrast') < 0);
   assert.ok('pronunciation_contrast'.localeCompare('yifa_to_spoken_target') < 0);
@@ -416,7 +434,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
   assert.ok(readme.indexOf('js/sync-config.js') !== -1);
 });
 
-test('fresh queue starts with Q35 then the four Q33s; Q34 stays out of the manifest', function () {
+test('fresh queue pairs each chunk Q35 before that chunk Q33; Q34 stays out of the manifest', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
   const now = Date.parse('2026-12-07T12:00:00+08:00');
@@ -465,16 +483,34 @@ test('fresh queue starts with Q35 then the four Q33s; Q34 stays out of the manif
   const freshOrder = [
     'name-to-spoken-target-goku-v1',
     'pronunciation-contrast-goku-v1',
+    'name-to-spoken-target-semai-v1',
     'pronunciation-contrast-semai-v1',
+    'name-to-spoken-target-rojino-v1',
     'pronunciation-contrast-rojino-v1',
+    'name-to-spoken-target-okuni-v1',
     'pronunciation-contrast-okuni-v1',
+    'name-to-spoken-target-hissorito-v1',
+    'name-to-spoken-target-aru-v1',
+    'name-to-spoken-target-misede-v1',
+    'name-to-spoken-target-sukoshidemo-v1',
+    'name-to-spoken-target-kiwonukuto-v1',
+    'name-to-spoken-target-miotoshiteshimau-v1',
   ];
   assert.deepStrictEqual(queue('fresh'), freshOrder);
   const afterGoku = [
     'name-to-spoken-target-goku-v1',
+    'name-to-spoken-target-semai-v1',
     'pronunciation-contrast-semai-v1',
+    'name-to-spoken-target-rojino-v1',
     'pronunciation-contrast-rojino-v1',
+    'name-to-spoken-target-okuni-v1',
     'pronunciation-contrast-okuni-v1',
+    'name-to-spoken-target-hissorito-v1',
+    'name-to-spoken-target-aru-v1',
+    'name-to-spoken-target-misede-v1',
+    'name-to-spoken-target-sukoshidemo-v1',
+    'name-to-spoken-target-kiwonukuto-v1',
+    'name-to-spoken-target-miotoshiteshimau-v1',
   ];
   assert.deepStrictEqual(queue('t1'), afterGoku);
   assert.deepStrictEqual(queue('waiting'), afterGoku);
