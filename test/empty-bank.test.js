@@ -1,9 +1,9 @@
 /**
  * The larrytesting copy stays off the live bank. Q31 handwriting_shadowing,
- * Q32 form_familiarity, and Q34 yifa_to_spoken_target stay on disk and out of
- * the manifest. The practice queue serves five Q33 pronunciation_contrast
- * quizzes: 極く (chunk 1), 狭い (chunk 2), 路地の (chunk 3), 奥に (chunk 4),
- * and 気を抜くと (chunk 9). Chunks 5–8 and 10 stay Q36-only.
+ * Q32 form_familiarity, Q33 pronunciation_contrast, and Q34
+ * yifa_to_spoken_target stay on disk and out of the manifest. The practice
+ * queue serves ten Q36 yifa_to_yue_example quizzes and zero
+ * pronunciation_contrast quizzes.
  * The Q34 JSON (yifa-to-spoken-target-goku-v1), the ten Q32 form_familiarity
  * JSON files (form-familiarity-goku-v1 through
  * form-familiarity-miotoshiteshimau-v1), and the ten Q31 handwriting_shadowing
@@ -142,44 +142,29 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     assert.strictEqual(chunk.text, names[i]);
     assert.strictEqual(chunk.already_introduced, true);
   });
-  assert.strictEqual(manifest.quizzes.length, 15);
-  assert.strictEqual(manifest.quizzes[0].quiz_id, 'pronunciation-contrast-goku-v1');
-  assert.strictEqual(manifest.quizzes[0].objective, 'pronunciation_contrast');
+  assert.strictEqual(manifest.quizzes.length, 10);
+  assert.strictEqual(manifest.quizzes[0].quiz_id, 'yifa-to-yue-example-goku-v1');
+  assert.strictEqual(manifest.quizzes[0].objective, 'yifa_to_yue_example');
   assert.strictEqual(manifest.quizzes[0].kind, 'chunk');
   assert.strictEqual(manifest.quizzes[0].chunk_id, 1);
-  assert.strictEqual(manifest.quizzes[0].file, 'data/quizzes/pronunciation-contrast-goku-v1.json');
-  assert.strictEqual(manifest.quizzes[1].quiz_id, 'pronunciation-contrast-semai-v1');
-  assert.strictEqual(manifest.quizzes[1].objective, 'pronunciation_contrast');
-  assert.strictEqual(manifest.quizzes[1].kind, 'chunk');
-  assert.strictEqual(manifest.quizzes[1].level, 1);
-  assert.strictEqual(manifest.quizzes[1].variant, 1);
-  assert.strictEqual(manifest.quizzes[1].chunk_id, 2);
-  assert.strictEqual(manifest.quizzes[1].sentence, sentence);
-  assert.strictEqual(manifest.quizzes[1].file, 'data/quizzes/pronunciation-contrast-semai-v1.json');
-  assert.strictEqual(manifest.quizzes[2].quiz_id, 'pronunciation-contrast-rojino-v1');
-  assert.strictEqual(manifest.quizzes[2].objective, 'pronunciation_contrast');
-  assert.strictEqual(manifest.quizzes[2].kind, 'chunk');
-  assert.strictEqual(manifest.quizzes[2].level, 1);
-  assert.strictEqual(manifest.quizzes[2].variant, 1);
-  assert.strictEqual(manifest.quizzes[2].chunk_id, 3);
-  assert.strictEqual(manifest.quizzes[2].sentence, sentence);
-  assert.strictEqual(manifest.quizzes[2].file, 'data/quizzes/pronunciation-contrast-rojino-v1.json');
-  assert.strictEqual(manifest.quizzes[3].quiz_id, 'pronunciation-contrast-okuni-v1');
-  assert.strictEqual(manifest.quizzes[3].objective, 'pronunciation_contrast');
-  assert.strictEqual(manifest.quizzes[3].kind, 'chunk');
-  assert.strictEqual(manifest.quizzes[3].level, 1);
-  assert.strictEqual(manifest.quizzes[3].variant, 1);
-  assert.strictEqual(manifest.quizzes[3].chunk_id, 4);
-  assert.strictEqual(manifest.quizzes[3].sentence, sentence);
-  assert.strictEqual(manifest.quizzes[3].file, 'data/quizzes/pronunciation-contrast-okuni-v1.json');
-  assert.strictEqual(manifest.quizzes[4].quiz_id, 'pronunciation-contrast-kiwonukuto-v1');
-  assert.strictEqual(manifest.quizzes[4].objective, 'pronunciation_contrast');
-  assert.strictEqual(manifest.quizzes[4].kind, 'chunk');
-  assert.strictEqual(manifest.quizzes[4].level, 1);
-  assert.strictEqual(manifest.quizzes[4].variant, 1);
-  assert.strictEqual(manifest.quizzes[4].chunk_id, 9);
-  assert.strictEqual(manifest.quizzes[4].sentence, sentence);
-  assert.strictEqual(manifest.quizzes[4].file, 'data/quizzes/pronunciation-contrast-kiwonukuto-v1.json');
+  assert.strictEqual(manifest.quizzes[0].file, 'data/quizzes/yifa-to-yue-example-goku-v1.json');
+  const q33Ids = [
+    'pronunciation-contrast-goku-v1',
+    'pronunciation-contrast-semai-v1',
+    'pronunciation-contrast-rojino-v1',
+    'pronunciation-contrast-okuni-v1',
+    'pronunciation-contrast-kiwonukuto-v1',
+  ];
+  q33Ids.forEach(function (id) {
+    const rel = 'data/quizzes/' + id + '.json';
+    assert.ok(fs.existsSync(path.join(root, rel)), id);
+    const contrastQuiz = JSON.parse(read(rel));
+    assert.strictEqual(contrastQuiz.quiz_id, id);
+    assert.strictEqual(contrastQuiz.objective, 'pronunciation_contrast');
+    assert.ok(!manifest.quizzes.some(function (q) {
+      return q.quiz_id === id || q.file === rel || q.objective === 'pronunciation_contrast';
+    }), id);
+  });
   assert.ok(!manifest.quizzes.some(function (q) {
     return q.objective === 'name_to_spoken_target' ||
       String(q.quiz_id).indexOf('name-to-spoken-target-') === 0;
@@ -194,13 +179,15 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
   assert.strictEqual(manifest.quizzes.filter(function (q) {
     return q.objective === 'form_familiarity' ||
       q.objective === 'yifa_to_spoken_target' ||
-      q.objective === 'name_to_spoken_target';
+      q.objective === 'name_to_spoken_target' ||
+      q.objective === 'pronunciation_contrast';
   }).length, 0);
   assert.ok(!manifest.quizzes.some(function (q) {
     return q.objective === 'handwriting_shadowing' ||
       q.objective === 'form_familiarity' ||
       q.objective === 'yifa_to_spoken_target' ||
       q.objective === 'name_to_spoken_target' ||
+      q.objective === 'pronunciation_contrast' ||
       q.quiz_id === 'yifa-to-spoken-target-goku-v1' ||
       q.file === yifaRel ||
       String(q.quiz_id).indexOf('handwriting-roji-') === 0 ||
@@ -369,46 +356,29 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
       skipped: false,
     }).length > 0;
   });
-  assert.strictEqual(due.length, 15);
-  assert.strictEqual(due[0].quiz_id, 'pronunciation-contrast-goku-v1');
-  assert.strictEqual(due[0].chunk_id, 1);
-  assert.strictEqual(due[0].objective, 'pronunciation_contrast');
-  assert.strictEqual(due[1].quiz_id, 'pronunciation-contrast-semai-v1');
-  assert.strictEqual(due[1].chunk_id, 2);
-  assert.strictEqual(due[1].objective, 'pronunciation_contrast');
-  assert.strictEqual(due[2].quiz_id, 'pronunciation-contrast-rojino-v1');
-  assert.strictEqual(due[2].chunk_id, 3);
-  assert.strictEqual(due[2].objective, 'pronunciation_contrast');
-  assert.strictEqual(due[3].quiz_id, 'pronunciation-contrast-okuni-v1');
-  assert.strictEqual(due[3].chunk_id, 4);
-  assert.strictEqual(due[3].objective, 'pronunciation_contrast');
-  assert.strictEqual(due[4].quiz_id, 'pronunciation-contrast-kiwonukuto-v1');
-  assert.strictEqual(due[4].chunk_id, 9);
-  assert.strictEqual(due[4].objective, 'pronunciation_contrast');
-  assert.ok(!due.some(function (meta) {
-    return meta.quiz_id === 'yifa-to-spoken-target-goku-v1' ||
-      meta.objective === 'yifa_to_spoken_target';
-  }));
-  const practice = due.slice().sort(function (a, b) {
-    return Schedule.compareDueQueueItems({ meta: a }, { meta: b });
-  });
-  assert.deepStrictEqual(practice.map(function (meta) { return meta.quiz_id; }), [
+  const q36Ids = [
     'yifa-to-yue-example-goku-v1',
-    'pronunciation-contrast-goku-v1',
     'yifa-to-yue-example-semai-v1',
-    'pronunciation-contrast-semai-v1',
     'yifa-to-yue-example-rojino-v1',
-    'pronunciation-contrast-rojino-v1',
     'yifa-to-yue-example-okuni-v1',
-    'pronunciation-contrast-okuni-v1',
     'yifa-to-yue-example-hissorito-v1',
     'yifa-to-yue-example-aru-v1',
     'yifa-to-yue-example-misede-v1',
     'yifa-to-yue-example-sukoshidemo-v1',
     'yifa-to-yue-example-kiwonukuto-v1',
-    'pronunciation-contrast-kiwonukuto-v1',
     'yifa-to-yue-example-miotoshiteshimau-v1',
-  ]);
+  ];
+  assert.strictEqual(due.length, 10);
+  assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), q36Ids);
+  assert.ok(!due.some(function (meta) {
+    return meta.objective === 'pronunciation_contrast' ||
+      meta.quiz_id === 'yifa-to-spoken-target-goku-v1' ||
+      meta.objective === 'yifa_to_spoken_target';
+  }));
+  const practice = due.slice().sort(function (a, b) {
+    return Schedule.compareDueQueueItems({ meta: a }, { meta: b });
+  });
+  assert.deepStrictEqual(practice.map(function (meta) { return meta.quiz_id; }), q36Ids);
   assert.ok(!practice.some(function (meta) { return meta.objective === 'name_to_spoken_target'; }));
   assert.ok(Schedule.compareObjectives('yifa_to_spoken_target', 'pronunciation_contrast') < 0);
   assert.ok('pronunciation_contrast'.localeCompare('yifa_to_spoken_target') < 0);
@@ -459,7 +429,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
   assert.ok(readme.indexOf('js/sync-config.js') !== -1);
 });
 
-test('fresh queue is ten Q36s plus five Q33s; Q35 and Q34 stay out of the manifest', function () {
+test('fresh queue is ten Q36s; Q33, Q35, and Q34 stay out of the manifest', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
   const now = Date.parse('2026-12-07T12:00:00+08:00');
@@ -507,41 +477,31 @@ test('fresh queue is ten Q36s plus five Q33s; Q35 and Q34 stay out of the manife
   }
   const freshOrder = [
     'yifa-to-yue-example-goku-v1',
-    'pronunciation-contrast-goku-v1',
     'yifa-to-yue-example-semai-v1',
-    'pronunciation-contrast-semai-v1',
     'yifa-to-yue-example-rojino-v1',
-    'pronunciation-contrast-rojino-v1',
     'yifa-to-yue-example-okuni-v1',
-    'pronunciation-contrast-okuni-v1',
     'yifa-to-yue-example-hissorito-v1',
     'yifa-to-yue-example-aru-v1',
     'yifa-to-yue-example-misede-v1',
     'yifa-to-yue-example-sukoshidemo-v1',
     'yifa-to-yue-example-kiwonukuto-v1',
-    'pronunciation-contrast-kiwonukuto-v1',
     'yifa-to-yue-example-miotoshiteshimau-v1',
   ];
   assert.deepStrictEqual(queue('fresh'), freshOrder);
-  const afterGoku = [
-    'yifa-to-yue-example-goku-v1',
-    'yifa-to-yue-example-semai-v1',
+  assert.deepStrictEqual(queue('t1'), freshOrder);
+  assert.deepStrictEqual(queue('waiting'), freshOrder);
+  assert.deepStrictEqual(queue('t2'), freshOrder);
+  [
+    'pronunciation-contrast-goku-v1',
     'pronunciation-contrast-semai-v1',
-    'yifa-to-yue-example-rojino-v1',
     'pronunciation-contrast-rojino-v1',
-    'yifa-to-yue-example-okuni-v1',
     'pronunciation-contrast-okuni-v1',
-    'yifa-to-yue-example-hissorito-v1',
-    'yifa-to-yue-example-aru-v1',
-    'yifa-to-yue-example-misede-v1',
-    'yifa-to-yue-example-sukoshidemo-v1',
-    'yifa-to-yue-example-kiwonukuto-v1',
     'pronunciation-contrast-kiwonukuto-v1',
-    'yifa-to-yue-example-miotoshiteshimau-v1',
-  ];
-  assert.deepStrictEqual(queue('t1'), afterGoku);
-  assert.deepStrictEqual(queue('waiting'), afterGoku);
-  assert.deepStrictEqual(queue('t2'), afterGoku);
+  ].forEach(function (id) {
+    assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
+    assert.ok(queue('fresh').indexOf(id) === -1, id);
+    assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
+  });
   const chunk1Due = manifest.quizzes.filter(function (meta) {
     return meta.chunk_id === 1 && Schedule.dueStages({
       objective: meta.objective,
