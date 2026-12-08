@@ -1,0 +1,547 @@
+/**
+ * Q39 cloze_speak_chunk for 極く on the test site.
+ * One mixed cloze. 完成 passes immediately and plays the chunk audio once.
+ *   node test/cloze-speak-chunk.test.js
+ */
+'use strict';
+
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+
+const root = path.join(__dirname, '..');
+const QuizRunner = require(path.join(root, 'js/quiz-runner.js'));
+const Schedule = require(path.join(root, 'js/schedule.js'));
+
+const failed = [];
+const queue = [];
+
+function test(name, fn) {
+  queue.push({ name: name, fn: fn });
+}
+
+function runQueue() {
+  function next() {
+    if (!queue.length) return Promise.resolve();
+    const item = queue.shift();
+    let result;
+    try {
+      result = item.fn();
+    } catch (err) {
+      failed.push(item.name);
+      console.error('FAIL ' + item.name);
+      console.error(err && err.stack ? err.stack : err);
+      return next();
+    }
+    if (result && typeof result.then === 'function') {
+      return result.then(function () {
+        console.log('ok  ' + item.name);
+        return next();
+      }, function (err) {
+        failed.push(item.name);
+        console.error('FAIL ' + item.name);
+        console.error(err && err.stack ? err.stack : err);
+        return next();
+      });
+    }
+    console.log('ok  ' + item.name);
+    return next();
+  }
+  return next();
+}
+
+function read(rel) {
+  return fs.readFileSync(path.join(root, rel), 'utf8');
+}
+
+const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
+const CLOZE = '係一間喺一條___狭い嘅路地の奥ひっそりとある嘅店、';
+const GLOSS = '係一間喺一條極之窄嘅巷仔盡頭靜靜雞藏住嘅舖，';
+const NAME = '極く';
+const AUDIO = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-goku.mp3';
+const LEXICON = 'https://app.notion.com/p/4113b2a72956817db787d2b54c94a30e';
+const QUIZ_ID = 'q39-cloze-speak-chunk-goku-v1';
+const CACHE = '20261209q39goku';
+const OLD_SOFT = '間舖匿喺條___窄嘅巷仔最入面，行過唔留神就會睇漏。';
+
+function loadQuiz() {
+  return JSON.parse(read('data/quizzes/q39-cloze-speak-chunk-goku-v1.json'));
+}
+
+function installDom() {
+  function Node(tag) {
+    this.tagName = String(tag || 'div').toUpperCase();
+    this.className = '';
+    this.children = [];
+    this.parentNode = null;
+    this.style = {};
+    this.listeners = {};
+    this.attributes = {};
+    this.hidden = false;
+    this.controls = false;
+    this.src = '';
+    this.preload = '';
+    this._text = '';
+    this._plays = 0;
+  }
+  Object.defineProperty(Node.prototype, 'textContent', {
+    get: function () { return this._text; },
+    set: function (v) { this._text = v == null ? '' : String(v); },
+  });
+  Object.defineProperty(Node.prototype, 'innerHTML', {
+    get: function () { return ''; },
+    set: function () {
+      this.children.forEach(function (child) { child.parentNode = null; });
+      this.children = [];
+    },
+  });
+  Node.prototype.setAttribute = function (name, value) {
+    this.attributes[name] = value == null ? '' : String(value);
+  };
+  Node.prototype.getAttribute = function (name) {
+    return Object.prototype.hasOwnProperty.call(this.attributes, name) ? this.attributes[name] : null;
+  };
+  Node.prototype.addEventListener = function (type, fn) {
+    if (!this.listeners[type]) this.listeners[type] = [];
+    this.listeners[type].push(fn);
+  };
+  Node.prototype.appendChild = function (child) {
+    if (child.parentNode && child.parentNode.children) {
+      const old = child.parentNode.children;
+      const at = old.indexOf(child);
+      if (at !== -1) old.splice(at, 1);
+    }
+    child.parentNode = this;
+    this.children.push(child);
+    return child;
+  };
+  Node.prototype.remove = function () {
+    if (!this.parentNode) return;
+    const list = this.parentNode.children;
+    const at = list.indexOf(this);
+    if (at !== -1) list.splice(at, 1);
+    this.parentNode = null;
+  };
+  Node.prototype.click = function () {
+    (this.listeners.click || []).slice().forEach(function (fn) {
+      fn({ type: 'click', preventDefault: function () {} });
+    });
+  };
+  Node.prototype.play = function () {
+    this._plays += 1;
+    return { then: function (ok) { if (ok) ok(); } };
+  };
+  global.document = {
+    createElement: function (tag) { return new Node(tag); },
+    body: new Node('body'),
+  };
+}
+
+function walk(node, fn) {
+  if (!node) return;
+  fn(node);
+  (node.children || []).forEach(function (child) { walk(child, fn); });
+}
+
+function find(rootNode, pred) {
+  let found = null;
+  walk(rootNode, function (node) {
+    if (!found && pred(node)) found = node;
+  });
+  return found;
+}
+
+function findAll(rootNode, pred) {
+  const found = [];
+  walk(rootNode, function (node) {
+    if (pred(node)) found.push(node);
+  });
+  return found;
+}
+
+function visibleText(rootNode) {
+  const parts = [];
+  walk(rootNode, function (node) {
+    if (node._text) parts.push(node._text);
+  });
+  return parts.join('\n');
+}
+
+function click(node) {
+  node.click();
+}
+
+function uiOf(rootNode) {
+  const box = find(rootNode, function (node) { return node.className === 'record-box'; });
+  return {
+    prompt: find(rootNode, function (node) {
+      return String(node.className || '').indexOf('cloze-speak-prompt') !== -1;
+    }),
+    instruction: find(rootNode, function (node) { return node.className === 'yifa-instruction'; }),
+    box: box,
+    status: box ? find(box, function (node) { return node.className === 'record-status'; }) : null,
+    record: box ? find(box, function (node) {
+      return node.tagName === 'BUTTON' && node.textContent !== '完成' && node.textContent !== '跳過';
+    }) : null,
+    done: find(rootNode, function (node) {
+      return node.tagName === 'BUTTON' && node.textContent === '完成';
+    }),
+    skip: find(rootNode, function (node) {
+      return node.tagName === 'BUTTON' && node.textContent === '跳過';
+    }),
+  };
+}
+
+function officialAudios() {
+  return findAll(document.body, function (node) {
+    return node.tagName === 'AUDIO' && node.getAttribute('data-official-chunk-audio') === '1';
+  });
+}
+
+function flush() {
+  return new Promise(function (resolve) { setImmediate(resolve); });
+}
+
+function installRecorder(getUserMedia) {
+  function FakeRecorder(stream, opts) {
+    this.stream = stream;
+    this.mimeType = (opts && opts.mimeType) || '';
+    this.state = 'inactive';
+    this.ondataavailable = null;
+    this.onstop = null;
+  }
+  FakeRecorder.isTypeSupported = function (type) { return type === 'audio/webm'; };
+  FakeRecorder.prototype.start = function () {
+    this.state = 'recording';
+    if (this.mimeType === 'audio/webm') this.mimeType = 'audio/webm;codecs=opus';
+  };
+  FakeRecorder.prototype.stop = function () {
+    this.state = 'inactive';
+    const blob = new Blob(['take'], { type: 'audio/webm' });
+    if (this.ondataavailable) this.ondataavailable({ data: blob });
+    if (this.onstop) this.onstop();
+  };
+  global.MediaRecorder = FakeRecorder;
+  Object.defineProperty(global, 'navigator', {
+    configurable: true,
+    writable: true,
+    value: {
+      mediaDevices: {
+        getUserMedia: getUserMedia || function () {
+          return Promise.resolve({
+            getTracks: function () { return [{ stop: function () {} }]; },
+          });
+        },
+      },
+    },
+  });
+  if (typeof URL.createObjectURL !== 'function') URL.createObjectURL = function () { return 'blob:q39-take'; };
+  if (typeof URL.revokeObjectURL !== 'function') URL.revokeObjectURL = function () {};
+}
+
+function installTimerCapture() {
+  const timers = [];
+  const origSet = global.setTimeout;
+  const origClear = global.clearTimeout;
+  global.setTimeout = function (fn, ms) {
+    timers.push({ fn: fn, ms: ms, cleared: false });
+    return timers.length;
+  };
+  global.clearTimeout = function (id) {
+    const entry = timers[id - 1];
+    if (entry) entry.cleared = true;
+  };
+  return {
+    restore: function () {
+      global.setTimeout = origSet;
+      global.clearTimeout = origClear;
+    },
+    pending: function (ms) {
+      return timers.filter(function (entry) { return entry.ms === ms && !entry.cleared; });
+    },
+  };
+}
+
+test('the official M13 cloze is registered for 極く and the Soft sentence is not', function () {
+  const quiz = loadQuiz();
+  const raw = read('data/quizzes/q39-cloze-speak-chunk-goku-v1.json');
+  const manifest = JSON.parse(read('data/manifest.json'));
+  const schedule = JSON.parse(read('data/schedule.json'));
+  const groups = JSON.parse(read('data/groups.json'));
+  assert.strictEqual(quiz.quiz_id, QUIZ_ID);
+  assert.strictEqual(quiz.objective, 'cloze_speak_chunk');
+  assert.strictEqual(quiz.objective, QuizRunner.CLOZE_SPEAK_OBJECTIVE);
+  assert.strictEqual(quiz.q_number, 'Q39');
+  assert.strictEqual(quiz.not_written_to_chunk_quiz_objectives, true);
+  assert.strictEqual(quiz.level, 1);
+  assert.strictEqual(quiz.variant, 1);
+  assert.strictEqual(quiz.sentence, SENTENCE);
+  assert.strictEqual(quiz.sentence, groups.groups[0].sentence);
+  assert.strictEqual(groups.groups[0].slug, 'goku-semai-roji');
+  assert.strictEqual(quiz.cloze_sentence, CLOZE);
+  assert.strictEqual(quiz.pages[0].cloze_sentence, CLOZE);
+  assert.strictEqual(quiz.spoken_target, NAME);
+  assert.strictEqual(quiz.cantonese_gloss_not_shown, GLOSS);
+  assert.notStrictEqual(quiz.cantonese_gloss_not_shown, quiz.cloze_sentence);
+  assert.ok(quiz.notes.indexOf('Soft') !== -1);
+  assert.ok(quiz.notes.indexOf('に／で') !== -1);
+  assert.ok(quiz.notes.indexOf('ひっそりとある') !== -1);
+  assert.ok(quiz.notes.indexOf('靜靜雞') !== -1);
+  assert.ok(quiz.notes.indexOf('靜雞雞') !== -1);
+  assert.strictEqual(raw.indexOf(OLD_SOFT), -1);
+  assert.strictEqual(quiz.chunk.id, 1);
+  assert.strictEqual(quiz.chunk.name, NAME);
+  assert.strictEqual(quiz.chunk.text, NAME);
+  assert.strictEqual(quiz.chunk.lexicon_url, LEXICON);
+  assert.strictEqual(quiz.chunk.lexicon_status, 'locked');
+  assert.strictEqual(quiz.chunk.audio_url, AUDIO);
+  assert.strictEqual(quiz.runtime_rules.prompt_shows, 'mixed_cloze_sentence_only');
+  assert.strictEqual(quiz.runtime_rules.show_name, false);
+  assert.strictEqual(quiz.runtime_rules.show_yifa, false);
+  assert.strictEqual(quiz.runtime_rules.asr, false);
+  assert.strictEqual(quiz.runtime_rules.scoring, false);
+  assert.strictEqual(quiz.runtime_rules.play_audio_on_prompt, false);
+  assert.strictEqual(quiz.runtime_rules.play_official_chunk_audio_after_recording, false);
+  assert.strictEqual(quiz.runtime_rules.play_official_chunk_audio_on_pass, true);
+  assert.strictEqual(quiz.runtime_rules.instruction, QuizRunner.CLOZE_SPEAK_INSTRUCTION);
+  assert.strictEqual(quiz.recording_ui.max_recording_seconds, 5);
+  assert.strictEqual(quiz.recording_ui.mic_permission_error, '未開到咪。');
+  assert.strictEqual(quiz.recording_ui.complete_button_label, '完成');
+  assert.deepStrictEqual(quiz.recording_ui.record_button_states, ['開始錄音', '停止錄音', '再錄一次']);
+  assert.strictEqual(quiz.recording_retention.filename_pattern, 'Q39_{chunk_name}_{yyyyMMdd-HHmmss}_HKT.{ext}');
+  assert.deepStrictEqual(schedule.chunk_schedule.cloze_speak_chunk, ['T01']);
+  assert.ok(!schedule.passage_schedule.cloze_speak_chunk);
+  assert.ok(!schedule.sentence_schedule.cloze_speak_chunk);
+  const live = manifest.quizzes.map(function (meta) { return meta.quiz_id; });
+  assert.deepStrictEqual(live, [QUIZ_ID, 'pronunciation-contrast-aru-v1']);
+  const row = manifest.quizzes[0];
+  assert.strictEqual(row.objective, 'cloze_speak_chunk');
+  assert.strictEqual(row.kind, 'chunk');
+  assert.strictEqual(row.chunk_id, 1);
+  assert.strictEqual(row.sentence, SENTENCE);
+  assert.strictEqual(row.file, 'data/quizzes/q39-cloze-speak-chunk-goku-v1.json');
+  assert.ok(!manifest.quizzes.some(function (meta) {
+    return meta.quiz_id === 'yifa-to-spoken-target-goku-v1' ||
+      meta.quiz_id === 'name-to-spoken-target-goku-v1' ||
+      meta.objective === 'yifa_to_spoken_target' ||
+      meta.objective === 'name_to_spoken_target';
+  }));
+  const now = Date.parse('2026-12-09T04:00:00.000Z');
+  const fresh = { stageIndex: 0, lastCompletedAt: null };
+  const due = manifest.quizzes.filter(function (meta) {
+    return Schedule.dueStages({
+      objective: meta.objective,
+      kind: meta.kind,
+      schedule: schedule,
+      chunkState: fresh,
+      completedStages: [],
+      now: now,
+      admitted: true,
+      skipped: false,
+    }).length > 0;
+  });
+  due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
+  assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
+    QUIZ_ID,
+    'pronunciation-contrast-aru-v1',
+  ]);
+  const slides = QuizRunner.clozeSpeakSlides(quiz);
+  assert.strictEqual(slides.length, 1);
+  assert.strictEqual(slides[0].type, 'cloze_prompt_and_record');
+  assert.strictEqual(slides[0].prompt, CLOZE);
+  assert.strictEqual(slides[0].show_name, false);
+  assert.strictEqual(slides[0].show_yifa, false);
+  assert.strictEqual(slides[0].play_official_chunk_audio_after_recording, false);
+  assert.strictEqual(slides[0].play_official_chunk_audio_on_pass, true);
+  assert.strictEqual(slides[0].chunk_audio_url, AUDIO);
+  assert.strictEqual(slides[0].asr, false);
+  assert.strictEqual(slides[0].scoring, false);
+  assert.strictEqual(QuizRunner.CLOZE_SPEAK_STEP_LABEL, '比1句 → 讀番句 chunk');
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
+  assert.ok(read('js/app.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
+  assert.ok(read('js/group.js').indexOf("return '?v=" + CACHE + "'") !== -1);
+  assert.ok(read('js/group.js').indexOf("quiz.objective === 'cloze_speak_chunk'") !== -1);
+  const yifa = JSON.parse(read('data/quizzes/yifa-to-spoken-target-goku-v1.json'));
+  const nameQuiz = JSON.parse(read('data/quizzes/name-to-spoken-target-goku-v1.json'));
+  assert.strictEqual(yifa.runtime_rules.play_official_chunk_audio_after_recording, false);
+  assert.strictEqual(nameQuiz.runtime_rules.play_official_chunk_audio_after_recording, false);
+});
+
+test('the prompt is the cloze only, and 完成 passes then plays the chunk audio once', async function () {
+  installDom();
+  installRecorder();
+  const clock = installTimerCapture();
+  const calls = [];
+  global.fetch = function (url, init) {
+    calls.push({ url: url, init: init });
+    return Promise.resolve({ ok: true, status: 200 });
+  };
+  const quiz = loadQuiz();
+  const rootNode = document.createElement('div');
+  let passed = 0;
+  let skipped = 0;
+  try {
+    QuizRunner.run(quiz, rootNode, {
+      onPass: function () { passed += 1; },
+      onSkip: function () { skipped += 1; },
+      context: {
+        groupTitle: SENTENCE,
+        groupSlug: 'goku-semai-roji',
+        kind: 'chunk',
+        chunkId: 1,
+        chunkText: NAME,
+      },
+    });
+    const ui = uiOf(rootNode);
+    const page = visibleText(rootNode);
+    assert.strictEqual(ui.prompt.textContent, CLOZE);
+    assert.strictEqual(ui.instruction.textContent, '請讀出上面空位嘅日文');
+    assert.ok(page.indexOf(CLOZE) !== -1);
+    assert.strictEqual(page.indexOf(NAME), -1);
+    assert.strictEqual(page.indexOf(GLOSS), -1);
+    assert.strictEqual(page.indexOf('靜靜雞'), -1);
+    assert.strictEqual(page.indexOf('極之'), -1);
+    assert.strictEqual(page.indexOf(OLD_SOFT), -1);
+    assert.ok(!find(rootNode, function (node) { return node.className === 'yifa-sense-label'; }));
+    assert.ok(!find(rootNode, function (node) { return String(node.className || '').indexOf('yifa-name-peek') !== -1; }));
+    assert.strictEqual(ui.status.textContent, QuizRunner.YIFA_IDLE_STATUS);
+    assert.strictEqual(ui.record.textContent, '開始錄音');
+    assert.strictEqual(ui.done.hidden, true);
+    assert.strictEqual(officialAudios().length, 0);
+    const report = QuizRunner.formatReport(quiz, {
+      groupTitle: SENTENCE,
+      groupSlug: 'goku-semai-roji',
+      kind: 'chunk',
+      chunkId: 1,
+      chunkText: NAME,
+    });
+    assert.strictEqual(report.indexOf(NAME), -1);
+    assert.strictEqual(report.indexOf(SENTENCE), -1);
+    assert.ok(report.indexOf('比1句 → 讀番句 chunk') !== -1);
+
+    click(ui.done);
+    await flush();
+    assert.strictEqual(passed, 0);
+    assert.strictEqual(calls.length, 0);
+    assert.strictEqual(officialAudios().length, 0);
+
+    click(ui.record);
+    await flush();
+    assert.strictEqual(ui.record.textContent, '停止錄音');
+    assert.strictEqual(ui.status.textContent, QuizRunner.YIFA_RECORDING_STATUS);
+    assert.strictEqual(ui.done.hidden, true);
+    const armed = clock.pending(QuizRunner.YIFA_MAX_RECORDING_MS);
+    assert.strictEqual(armed.length, 1);
+    click(ui.record);
+    assert.strictEqual(armed[0].cleared, true);
+    assert.strictEqual(ui.record.textContent, '再錄一次');
+    assert.strictEqual(ui.done.hidden, false);
+    assert.strictEqual(passed, 0);
+    assert.strictEqual(calls.length, 0);
+    assert.strictEqual(officialAudios().length, 0);
+    const feedback = find(rootNode, function (node) {
+      return node.className && String(node.className).indexOf('quiz-feedback') !== -1;
+    });
+    assert.strictEqual(feedback.textContent, '');
+
+    click(ui.done);
+    assert.strictEqual(passed, 1);
+    assert.strictEqual(skipped, 0);
+    assert.strictEqual(feedback.textContent, '');
+    assert.ok(String(feedback.className).indexOf('bad') === -1);
+    const played = officialAudios();
+    assert.strictEqual(played.length, 1);
+    assert.strictEqual(played[0].src, AUDIO);
+    assert.strictEqual(played[0]._plays, 1);
+    assert.notStrictEqual(played[0].autoplay, true);
+    click(ui.done);
+    assert.strictEqual(passed, 1);
+    assert.strictEqual(officialAudios().length, 1);
+    assert.strictEqual(played[0]._plays, 1);
+    await flush();
+    assert.strictEqual(calls.length, 1);
+    assert.strictEqual(calls[0].url, QuizRunner.Q34_COMPLETION_RELAY_URL);
+    assert.strictEqual(calls[0].init.method, 'POST');
+    const payload = JSON.parse(calls[0].init.body);
+    assert.strictEqual(payload.quiz_id, QUIZ_ID);
+    assert.strictEqual(payload.q_number, 'Q39');
+    assert.strictEqual(payload.objective, 'cloze_speak_chunk');
+    assert.strictEqual(payload.prompt, CLOZE);
+    assert.strictEqual(payload.chunk, NAME);
+    assert.ok(payload.filename.indexOf('Q39_' + NAME + '_') === 0);
+    assert.ok(payload.filename.indexOf('_HKT.webm') !== -1);
+    assert.strictEqual(payload.filename.indexOf('極之'), -1);
+    assert.ok(!Object.prototype.hasOwnProperty.call(payload, 'yifa'));
+    assert.strictEqual(Buffer.from(payload.audio, 'base64').toString(), 'take');
+  } finally {
+    clock.restore();
+    delete global.fetch;
+  }
+});
+
+test('auto-stop and a missing mic do not pass or play the chunk audio', async function () {
+  installDom();
+  installRecorder();
+  const clock = installTimerCapture();
+  const calls = [];
+  global.fetch = function (url, init) {
+    calls.push({ url: url, init: init });
+    return Promise.resolve({ ok: true });
+  };
+  const quiz = loadQuiz();
+  const rootNode = document.createElement('div');
+  let passed = 0;
+  try {
+    QuizRunner.run(quiz, rootNode, { onPass: function () { passed += 1; } });
+    const ui = uiOf(rootNode);
+    click(ui.record);
+    await flush();
+    const armed = clock.pending(5000);
+    assert.strictEqual(armed.length, 1);
+    armed[0].fn();
+    assert.strictEqual(ui.done.hidden, false);
+    assert.strictEqual(ui.record.textContent, '再錄一次');
+    assert.strictEqual(passed, 0);
+    assert.strictEqual(calls.length, 0);
+    assert.strictEqual(officialAudios().length, 0);
+  } finally {
+    clock.restore();
+    delete global.fetch;
+  }
+
+  installDom();
+  installRecorder(function () { return Promise.reject(new Error('denied')); });
+  const denied = document.createElement('div');
+  let skipped = 0;
+  let passedAgain = 0;
+  QuizRunner.run(quiz, denied, {
+    onPass: function () { passedAgain += 1; },
+    onSkip: function () { skipped += 1; },
+  });
+  const deniedUi = uiOf(denied);
+  click(deniedUi.record);
+  await flush();
+  const afterDeny = uiOf(denied);
+  assert.strictEqual(afterDeny.status.textContent, '未開到咪。');
+  assert.ok(afterDeny.skip);
+  assert.strictEqual(passedAgain, 0);
+  assert.strictEqual(officialAudios().length, 0);
+  click(afterDeny.skip);
+  assert.strictEqual(skipped, 1);
+  assert.strictEqual(passedAgain, 0);
+  assert.strictEqual(officialAudios().length, 0);
+});
+
+function finish() {
+  if (failed.length) {
+    console.error(failed.length + ' failed');
+    process.exit(1);
+  }
+  console.log('all cloze-speak-chunk tests passed');
+}
+
+runQueue().then(finish, function (err) {
+  console.error(err && err.stack ? err.stack : err);
+  process.exit(1);
+});

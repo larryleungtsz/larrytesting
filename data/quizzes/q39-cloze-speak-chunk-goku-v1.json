@@ -1,0 +1,106 @@
+{
+  "quiz_id": "q39-cloze-speak-chunk-goku-v1",
+  "objective": "cloze_speak_chunk",
+  "q_number": "Q39",
+  "not_written_to_chunk_quiz_objectives": true,
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "cloze_sentence": "係一間喺一條___狭い嘅路地の奥ひっそりとある嘅店、",
+  "spoken_target": "極く",
+  "notes": "Official M13 / Linux Antigravity cloze. Soft, do not rewrite the cloze text: missing に／で versus the Passage sentence; ひっそりとある is glued; the reference gloss uses 靜靜雞 rather than 靜雞雞. The gloss is not the prompt.",
+  "cantonese_gloss_not_shown": "係一間喺一條極之窄嘅巷仔盡頭靜靜雞藏住嘅舖，",
+  "chunk": {
+    "id": 1,
+    "text": "極く",
+    "name": "極く",
+    "lexicon_url": "https://app.notion.com/p/4113b2a72956817db787d2b54c94a30e",
+    "lexicon_status": "locked",
+    "audio_url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-goku.mp3"
+  },
+  "total_pages": 1,
+  "runtime_rules": {
+    "total_pages": 1,
+    "prompt_shows": "mixed_cloze_sentence_only",
+    "instruction": "請讀出上面空位嘅日文",
+    "do_not_show_on_prompt": [
+      "name",
+      "yifa",
+      "gloss",
+      "official_chunk_audio"
+    ],
+    "autoplay": false,
+    "play_audio_on_prompt": false,
+    "play_official_chunk_audio_after_recording": false,
+    "play_official_chunk_audio_on_pass": true,
+    "show_name": false,
+    "show_name_after_recording": false,
+    "show_yifa": false,
+    "recording": true,
+    "learner_speaks": "chunk.name",
+    "self_check": false,
+    "asr": false,
+    "scoring": false,
+    "check_recording": false,
+    "on_complete": "pass_immediately_then_play_official_chunk_audio_once"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "kind": "cloze_prompt_and_record",
+      "cloze_sentence": "係一間喺一條___狭い嘅路地の奥ひっそりとある嘅店、",
+      "show_name": false,
+      "show_yifa": false,
+      "instruction": "請讀出上面空位嘅日文",
+      "autoplay": false,
+      "play_audio_on_prompt": false,
+      "play_official_chunk_audio_after_recording": false,
+      "play_official_chunk_audio_on_pass": true,
+      "recording": true,
+      "self_check": false,
+      "asr": false,
+      "scoring": false,
+      "check_recording": false
+    }
+  ],
+  "recording_ui": {
+    "follows_q34": true,
+    "instruction_copy": "請讀出上面空位嘅日文",
+    "record_button_states": [
+      "開始錄音",
+      "停止錄音",
+      "再錄一次"
+    ],
+    "max_recording_seconds": 5,
+    "auto_stop_counts_as_completed_take": true,
+    "replay_own_recording_label": "重聽自己",
+    "allow_retake": true,
+    "leave_immediately_after_take": false,
+    "complete_button_label": "完成",
+    "complete_visible_only_after_first_take": true,
+    "send_only_on_press_complete": true,
+    "send_the_current_take_only": true,
+    "no_send_on": [
+      "stop_recording",
+      "auto_stop",
+      "retake"
+    ],
+    "local_download": false,
+    "mic_permission_error": "未開到咪。",
+    "play_official_chunk_audio_on_pass": true,
+    "status_idle": "錄完唔會評分。撳「完成」之後會寄去分析。",
+    "status_recording_follows_q34": "錄音中…",
+    "status_after_take": "可以重聽自己。撳「完成」之後會寄去分析，唔會評分。"
+  },
+  "recording_retention": {
+    "phase": "trial",
+    "destination": "relay_on_done_no_local_download",
+    "send_only_on_press_complete": true,
+    "timezone": "Asia/Hong_Kong",
+    "must_record": [
+      "chunk_name",
+      "recorded_at"
+    ],
+    "filename_pattern": "Q39_{chunk_name}_{yyyyMMdd-HHmmss}_HKT.{ext}"
+  }
+}

@@ -19,8 +19,8 @@
       : Promise.resolve();
   const [groupsRes, manifestRes, scheduleRes] = await Promise.all([
     fetch('data/groups.json'),
-    fetch('data/manifest.json?v=20261209q38off'),
-    fetch('data/schedule.json?v=20261209q38off'),
+    fetch('data/manifest.json?v=20261209q39goku'),
+    fetch('data/schedule.json?v=20261209q39goku'),
     syncReady,
   ]);
   const groupsData = await groupsRes.json();
@@ -38,6 +38,7 @@
   const FORM_FAMILIARITY_HEADING = '詞形熟悉';
   const YIFA_SPOKEN_HEADING = '譯法 → 讀出目標詞';
   const NAME_SPOKEN_HEADING = '目標語 → 讀返個詞';
+  const CLOZE_SPEAK_HEADING = '比1句 → 讀番句 chunk';
   const YUE_EXAMPLE_HEADING = '譯法 → 揀返廣東話例子 (Q36)';
   const MIXED_PICK_HEADING = '譯法 → 揀返日廣混合句';
   const MIXED_CLASSIFY_HEADING = '廣日混合句 → 分類去唔同譯法';
@@ -57,8 +58,9 @@
   function showRunningTitle(quiz) {
     // The passage title is the full sentence, which contains every official Name.
     // Keep it off the page while an input_method, sounding_to_writing,
-    // form_familiarity, yifa_to_spoken_target, or name_to_spoken_target
-    // question is on screen. The heading is the objective label, not 「{Name} - …」.
+    // form_familiarity, yifa_to_spoken_target, name_to_spoken_target, or
+    // cloze_speak_chunk question is on screen. The heading is the objective
+    // label, not 「{Name} - …」.
     // writing_to_sounding uses its own label and must not put the sounding in the h1.
     // Q34's sentence contains the spoken target, so the heading stays the
     // objective label for the whole time that question is on screen.
@@ -70,6 +72,7 @@
     else if (quiz && quiz.objective === 'form_familiarity') titleEl.textContent = FORM_FAMILIARITY_HEADING;
     else if (quiz && quiz.objective === 'yifa_to_spoken_target') titleEl.textContent = YIFA_SPOKEN_HEADING;
     else if (quiz && quiz.objective === 'name_to_spoken_target') titleEl.textContent = NAME_SPOKEN_HEADING;
+    else if (quiz && quiz.objective === 'cloze_speak_chunk') titleEl.textContent = CLOZE_SPEAK_HEADING;
     else if (quiz && quiz.objective === 'yifa_to_yue_example') titleEl.textContent = YUE_EXAMPLE_HEADING;
     else if (quiz && quiz.objective === 'yifa_to_mixed_sentence_pick') titleEl.textContent = MIXED_PICK_HEADING;
     else if (quiz && quiz.objective === 'mixed_sentence_to_yifa_classification') titleEl.textContent = MIXED_CLASSIFY_HEADING;
@@ -387,6 +390,7 @@
             : '';
       var objectiveLabel = item.meta.objective;
       if (objectiveLabel === 'name_to_spoken_target') objectiveLabel = NAME_SPOKEN_HEADING;
+      else if (objectiveLabel === 'cloze_speak_chunk') objectiveLabel = CLOZE_SPEAK_HEADING;
       else if (objectiveLabel === 'yifa_to_yue_example') objectiveLabel = YUE_EXAMPLE_HEADING;
       else if (objectiveLabel === 'yifa_to_mixed_sentence_pick') objectiveLabel = MIXED_PICK_HEADING;
       else if (objectiveLabel === 'mixed_sentence_to_yifa_classification') objectiveLabel = MIXED_CLASSIFY_HEADING;
@@ -463,9 +467,10 @@
   function quizCacheQuery(meta) {
     const file = meta && meta.file ? String(meta.file) : '';
     if (file.indexOf('yifa-to-yue-example-') !== -1) return '?v=20261208q36blank4';
-    if (file.indexOf('q37-') !== -1 && file.indexOf('mixed-pick') !== -1) return '?v=20261209q38off';
+    if (file.indexOf('q37-') !== -1 && file.indexOf('mixed-pick') !== -1) return '?v=20261209q39goku';
     if (file.indexOf('q37-') !== -1 && file.indexOf('mixed-classify') !== -1) return '?v=20261208q37off';
-    if (file.indexOf('q38-') !== -1) return '?v=20261209q38off';
+    if (file.indexOf('q38-') !== -1) return '?v=20261209q39goku';
+    if (file.indexOf('q39-cloze-speak-chunk-') !== -1) return '?v=20261209q39goku';
     return '';
   }
 
@@ -589,6 +594,7 @@
       firstObjective === 'form_familiarity' ||
       firstObjective === 'yifa_to_spoken_target' ||
       firstObjective === 'name_to_spoken_target' ||
+      firstObjective === 'cloze_speak_chunk' ||
       firstObjective === 'yifa_to_yue_example' ||
       firstObjective === 'yifa_to_mixed_sentence_pick' ||
       firstObjective === 'yifa_grid_memory_palace'

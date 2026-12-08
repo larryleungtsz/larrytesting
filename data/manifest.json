@@ -2,6 +2,16 @@
   "generated_at": null,
   "quizzes": [
     {
+      "quiz_id": "q39-cloze-speak-chunk-goku-v1",
+      "objective": "cloze_speak_chunk",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 1,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q39-cloze-speak-chunk-goku-v1.json"
+    },
+    {
       "quiz_id": "pronunciation-contrast-aru-v1",
       "objective": "pronunciation_contrast",
       "kind": "chunk",

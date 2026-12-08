@@ -69,6 +69,11 @@
   var PALACE_STORAGE_KEY = 'website-manager-q38-palace-v1-test';
   var PALACE_COLOR_DEFAULT = '#E53935';
   var PALACE_ADVANCE_MS = 400;
+  // Q39. Official objective id is still pending. This key is the test-site
+  // runner only. The prompt is one mixed cloze. The chunk Name stays off it.
+  var CLOZE_SPEAK_OBJECTIVE = 'cloze_speak_chunk';
+  var CLOZE_SPEAK_STEP_LABEL = '比1句 → 讀番句 chunk';
+  var CLOZE_SPEAK_INSTRUCTION = '請讀出上面空位嘅日文';
   // Flag plus the short text 日文. The flag is never shown alone.
   var NAME_SPOKEN_PROMPT_LABEL = YIFA_JP_FLAG + ' 日文';
   // One sentence. Pointing emoji is U+261D U+1F3FB (☝🏻). U+FE0F is absent.
@@ -113,6 +118,7 @@
     yifa_to_mixed_sentence_pick: MIXED_PICK_STEP_LABEL,
     name_to_spoken_target: NAME_SPOKEN_STEP_LABEL,
     yifa_to_spoken_target: YIFA_STEP_LABEL,
+    cloze_speak_chunk: CLOZE_SPEAK_STEP_LABEL,
     yifa_to_yue_example: YUE_EXAMPLE_STEP_LABEL,
     yifa_grid_memory_palace: PALACE_STEP_LABEL,
     youglish_listen: 'YouGlish 聆聽',
@@ -127,6 +133,7 @@
     if (key === YUE_EXAMPLE_OBJECTIVE) return YUE_EXAMPLE_STEP_LABEL;
     if (key === MIXED_PICK_OBJECTIVE) return MIXED_PICK_STEP_LABEL;
     if (key === PALACE_OBJECTIVE) return PALACE_STEP_LABEL;
+    if (key === CLOZE_SPEAK_OBJECTIVE) return CLOZE_SPEAK_STEP_LABEL;
     var named = quiz && (quiz.objective_name || quiz.objective_label || quiz.objective_title);
     if (named != null && String(named).trim()) named = String(named).trim();
     else named = OBJECTIVE_LABELS[key] || '';
@@ -169,6 +176,14 @@
   }
 
   /**
+   * Q39's answer is the chunk Name. The passage sentence contains that
+   * Name, and so does the chunk text. The prompt is the cloze only.
+   */
+  function concealsClozeSpeak(quiz) {
+    return !!(quiz && quiz.objective === CLOZE_SPEAK_OBJECTIVE);
+  }
+
+  /**
    * Q36 stem is the translation short name. The Japanese chunk name and
    * the passage sentence stay off the question and off the report.
    */
@@ -187,7 +202,7 @@
   }
 
   function hidesChunkText(quiz, ctx) {
-    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz) || concealsYueExample(quiz) || concealsMixedPick(quiz);
+    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz) || concealsClozeSpeak(quiz) || concealsYueExample(quiz) || concealsMixedPick(quiz);
   }
 
   /**
@@ -204,6 +219,7 @@
         quiz.objective === 'form_familiarity' ||
         quiz.objective === 'yifa_to_spoken_target' ||
         quiz.objective === 'name_to_spoken_target' ||
+        quiz.objective === CLOZE_SPEAK_OBJECTIVE ||
         quiz.objective === YUE_EXAMPLE_OBJECTIVE ||
         quiz.objective === MIXED_PICK_OBJECTIVE ||
         quiz.objective === PALACE_OBJECTIVE)
@@ -1726,6 +1742,7 @@
     else if (quiz.objective === MIXED_CLASSIFY_OBJECTIVE) slides = mixedSentenceClassifySlides(quiz);
     else if (quiz.objective === 'yifa_to_spoken_target') slides = yifaToSpokenSlides(quiz);
     else if (quiz.objective === 'name_to_spoken_target') slides = nameToSpokenSlides(quiz);
+    else if (quiz.objective === CLOZE_SPEAK_OBJECTIVE) slides = clozeSpeakSlides(quiz);
     else if (quiz.objective === YUE_EXAMPLE_OBJECTIVE) slides = yifaToYueExampleSlides(quiz);
     else if (quiz.objective === MIXED_PICK_OBJECTIVE) slides = yifaToMixedPickSlides(quiz);
     else if (quiz.objective === PALACE_OBJECTIVE) slides = yifaGridPalaceSlides(quiz);
@@ -2092,6 +2109,41 @@
     }];
   }
 
+  /**
+   * Q39 is one page. The prompt is the mixed cloze, blank and all.
+   * The chunk Name, the translation, and the gloss stay off the slide.
+   * Official chunk audio waits until 完成.
+   */
+  function clozeSpeakSlides(quiz) {
+    var chunk = quiz && quiz.chunk && typeof quiz.chunk === 'object' ? quiz.chunk : {};
+    var page = quiz && Array.isArray(quiz.pages) && quiz.pages[0] ? quiz.pages[0] : {};
+    var rules = quiz && quiz.runtime_rules ? quiz.runtime_rules : {};
+    var cloze = '';
+    if (quiz && quiz.cloze_sentence != null && String(quiz.cloze_sentence) !== '') cloze = String(quiz.cloze_sentence);
+    else if (page.cloze_sentence != null && String(page.cloze_sentence) !== '') cloze = String(page.cloze_sentence);
+    var audioUrl = '';
+    if (chunk.audio_url != null && String(chunk.audio_url) !== '') audioUrl = String(chunk.audio_url);
+    else if (quiz && quiz.chunk_audio_url != null && String(quiz.chunk_audio_url) !== '') audioUrl = String(quiz.chunk_audio_url);
+    var playOnPass = rules.play_official_chunk_audio_on_pass !== false && page.play_official_chunk_audio_on_pass !== false;
+    return [{
+      type: 'cloze_prompt_and_record',
+      prompt: cloze,
+      instruction: page.instruction || rules.instruction || CLOZE_SPEAK_INSTRUCTION,
+      show_name: false,
+      show_yifa: false,
+      autoplay: false,
+      play_audio_on_prompt: false,
+      play_official_chunk_audio_after_recording: false,
+      play_official_chunk_audio_on_pass: playOnPass,
+      chunk_audio_url: audioUrl,
+      recording: true,
+      self_check: false,
+      asr: false,
+      scoring: false,
+      check_recording: false,
+    }];
+  }
+
   function displayYueTexts(list) {
     var out = [];
     (list || []).forEach(function (item) {
@@ -2405,6 +2457,28 @@
   }
 
   /**
+   * One play of the official chunk file. The element sits on document.body
+   * so leaving the slide does not stop it. Stop, auto-stop, retake, and
+   * 跳過 do not call this.
+   */
+  function playChunkAudioOnce(url) {
+    var src = url == null ? '' : String(url);
+    if (!src || typeof document === 'undefined' || typeof document.createElement !== 'function') return null;
+    var audio = document.createElement('audio');
+    audio.src = src;
+    audio.preload = 'auto';
+    audio.setAttribute('data-official-chunk-audio', '1');
+    if (document.body && typeof document.body.appendChild === 'function') document.body.appendChild(audio);
+    try {
+      if (typeof audio.play === 'function') {
+        var started = audio.play();
+        if (started && typeof started.then === 'function') started.then(function () {}, function () {});
+      }
+    } catch (err) { /* a blocked play still counts as the one attempt */ }
+    return audio;
+  }
+
+  /**
    * Fire-and-forget POST of the take used for 完成. Stop, the 5s auto-stop,
    * and 再錄一次 do not call this. A network or HTTP failure is ignored so
    * the quiz still passes. The response body is never read or shown.
@@ -2414,12 +2488,16 @@
     if (!quiz) return;
     var isQ34 = quiz.objective === 'yifa_to_spoken_target';
     var isQ35 = quiz.objective === 'name_to_spoken_target';
-    if (!isQ34 && !isQ35) return;
+    var isQ39 = quiz.objective === CLOZE_SPEAK_OBJECTIVE;
+    if (!isQ34 && !isQ35 && !isQ39) return;
     var quizId = quiz.quiz_id == null ? '' : String(quiz.quiz_id);
     var filename = take.filename == null ? '' : String(take.filename);
     if (isQ34) {
       if (quizId.indexOf('yifa-to-spoken-target-') !== 0) return;
       if (filename.indexOf('Q34_') !== 0) return;
+    } else if (isQ39) {
+      if (quizId.indexOf('q39-cloze-speak-chunk-') !== 0) return;
+      if (filename.indexOf('Q39_') !== 0) return;
     } else {
       if (quizId.indexOf('name-to-spoken-target-') !== 0) return;
       if (filename.indexOf('Q35_') !== 0) return;
@@ -2441,6 +2519,10 @@
         };
         if (isQ34) {
           payload.yifa = take.shortName == null ? '' : String(take.shortName);
+        } else if (isQ39) {
+          payload.q_number = quiz.q_number == null ? 'Q39' : String(quiz.q_number);
+          payload.objective = quiz.objective;
+          payload.prompt = take.prompt == null ? '' : String(take.prompt);
         } else {
           payload.q_number = quiz.q_number == null ? 'Q35' : String(quiz.q_number);
           payload.objective = quiz.objective;
@@ -2636,6 +2718,7 @@
             filename: filename,
             chunkName: spec.chunkName == null ? '' : String(spec.chunkName),
             shortName: spec.shortName == null ? '' : String(spec.shortName),
+            prompt: spec.prompt == null ? '' : String(spec.prompt),
           };
           if (typeof spec.onRecorded === 'function') spec.onRecorded();
         };
@@ -3527,6 +3610,7 @@
       var objectiveText = quiz.objective || '';
       if (quiz.objective === 'yifa_to_spoken_target') objectiveText = YIFA_STEP_LABEL;
       else if (quiz.objective === 'name_to_spoken_target') objectiveText = NAME_SPOKEN_STEP_LABEL;
+      else if (quiz.objective === CLOZE_SPEAK_OBJECTIVE) objectiveText = CLOZE_SPEAK_STEP_LABEL;
       else if (quiz.objective === YUE_EXAMPLE_OBJECTIVE) objectiveText = YUE_EXAMPLE_STEP_LABEL;
       else if (quiz.objective === MIXED_PICK_OBJECTIVE) objectiveText = MIXED_PICK_STEP_LABEL;
       else if (quiz.objective === MIXED_CLASSIFY_OBJECTIVE) objectiveText = MIXED_CLASSIFY_STEP_LABEL;
@@ -5427,6 +5511,75 @@
         return;
       }
 
+      if (type === 'cloze_prompt_and_record') {
+        // The mixed cloze is the only prompt. The chunk Name, the
+        // translation, and the gloss stay off this slide. The recorder,
+        // 5s cap, status copy, mic skip, and 完成 relay follow Q34.
+        // Stop, the 5s auto-stop, and 再錄一次 do not download, post, or
+        // play the official chunk file. 完成 posts the current take,
+        // passes immediately, then plays that file once.
+        var clozeText = slide.prompt != null ? String(slide.prompt) : '';
+        var clozeInstruction = slide.instruction != null ? String(slide.instruction) : CLOZE_SPEAK_INSTRUCTION;
+        var clozeChunk = quiz.chunk && typeof quiz.chunk === 'object' ? quiz.chunk : {};
+        var clozeName = clozeChunk.name || clozeChunk.text || '';
+        body.appendChild(el('p', 'prompt cloze-speak-prompt', clozeText));
+        body.appendChild(el('p', 'yifa-instruction', clozeInstruction));
+        var clozeTakes = 0;
+        var clozeRecording = false;
+        var clozeLeft = false;
+        var clozeDone = el('button', 'btn btn-primary', YIFA_DONE_LABEL);
+        clozeDone.type = 'button';
+        clozeDone.hidden = true;
+        clozeDone.addEventListener('click', function () {
+          if (clozeLeft || clozeRecording || clozeTakes < 1) return;
+          clozeLeft = true;
+          var take = disposeRecorder && typeof disposeRecorder.completedTake === 'function'
+            ? disposeRecorder.completedTake()
+            : null;
+          try {
+            if (typeof global.scrollTo === 'function') global.scrollTo(0, 0);
+          } catch (e14) { /* ignore */ }
+          releaseRecorder();
+          try { postQ34Completion(quiz, take); } catch (e15) { /* relay must not block 完成 */ }
+          if (slide.play_official_chunk_audio_on_pass !== false && slide.chunk_audio_url) {
+            try { playChunkAudioOnce(slide.chunk_audio_url); } catch (e16) { /* audio must not block 完成 */ }
+          }
+          if (hooks.onPass) hooks.onPass(quiz);
+        });
+        disposeRecorder = mountYifaRecorder(body, {
+          qNumber: quiz.q_number || 'Q39',
+          chunkName: clozeName,
+          nameOnly: true,
+          prompt: clozeText,
+          onRecording: function () {
+            clozeRecording = true;
+            clozeDone.hidden = true;
+          },
+          onRecorded: function () {
+            clozeRecording = false;
+            clozeTakes += 1;
+            clozeDone.hidden = false;
+            if (!clozeDone || typeof clozeDone.scrollIntoView !== 'function') return;
+            try {
+              clozeDone.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            } catch (e17) {
+              try { clozeDone.scrollIntoView(false); } catch (e18) { /* ignore */ }
+            }
+          },
+          onSkip: function () {
+            if (clozeLeft || clozeRecording) return;
+            clozeLeft = true;
+            try {
+              if (typeof global.scrollTo === 'function') global.scrollTo(0, 0);
+            } catch (eSkip) { /* ignore */ }
+            releaseRecorder();
+            if (hooks.onSkip) hooks.onSkip(quiz);
+          },
+        });
+        body.appendChild(clozeDone);
+        return;
+      }
+
       // Unknown slide type: skip with note
       body.appendChild(el('p', 'instruction', '未支援嘅題型：' + type));
       const skip = el('button', 'btn', '跳過');
@@ -5478,6 +5631,10 @@
     drawYifaShortName: drawYifaShortName,
     yifaToSpokenSlides: yifaToSpokenSlides,
     nameToSpokenSlides: nameToSpokenSlides,
+    clozeSpeakSlides: clozeSpeakSlides,
+    CLOZE_SPEAK_OBJECTIVE: CLOZE_SPEAK_OBJECTIVE,
+    CLOZE_SPEAK_STEP_LABEL: CLOZE_SPEAK_STEP_LABEL,
+    CLOZE_SPEAK_INSTRUCTION: CLOZE_SPEAK_INSTRUCTION,
     drawYueExamplePair: drawYueExamplePair,
     drawYueExamplePage: drawYueExamplePage,
     gradeYueExampleSelection: gradeYueExampleSelection,
