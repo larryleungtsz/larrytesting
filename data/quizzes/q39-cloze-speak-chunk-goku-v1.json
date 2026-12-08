@@ -8,7 +8,7 @@
   "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
   "cloze_sentence": "係一間喺一條___窄嘅巷仔盡頭靜靜雞藏住嘅舖，",
   "spoken_target": "極く",
-  "notes": "Soft pilot. Derived from the M13/AG Cantonese gloss by blanking 極之. 靜靜雞 vs 靜雞雞 accepted Soft for now; do not rewrite 靜靜雞 to 靜雞雞. The gloss itself is not the prompt. The shown sentence is pure Cantonese with a blank; the learner speaks the Japanese chunk into the blank. Status lines about scoring or sending the take for analysis stay off this screen. Relay on 完成 still runs.",
+  "notes": "Soft pilot. Derived from the M13/AG Cantonese gloss by blanking 極之. 靜靜雞 vs 靜雞雞 accepted Soft for now; do not rewrite 靜靜雞 to 靜雞雞. The gloss itself is not the prompt. The shown sentence is pure Cantonese with a blank; the learner speaks the Japanese chunk into the blank. Status lines about scoring or sending the take for analysis stay off this screen. Relay on 完成 still runs. After 完成 the slide stays up: the official chunk audio plays, and 聽番 replays that file until 下一題. The chunk Name stays off the slide.",
   "cantonese_gloss_not_shown": "係一間喺一條極之窄嘅巷仔盡頭靜靜雞藏住嘅舖，",
   "chunk": {
     "id": 1,
@@ -42,7 +42,7 @@
     "asr": false,
     "scoring": false,
     "check_recording": false,
-    "on_complete": "pass_immediately_then_play_official_chunk_audio_once"
+    "on_complete": "pass_immediately_then_play_official_chunk_audio_and_keep_replay"
   },
   "pages": [
     {
@@ -88,6 +88,8 @@
     "local_download": false,
     "mic_permission_error": "未開到咪。",
     "play_official_chunk_audio_on_pass": true,
+    "official_replay_label": "聽番",
+    "continue_label": "下一題",
     "status_idle": "",
     "status_recording_follows_q34": "錄音中…",
     "status_after_take": ""
