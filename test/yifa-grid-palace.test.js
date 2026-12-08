@@ -189,7 +189,7 @@ test('極く palace is registered beside ある and keeps the fixed grid', funct
   assert.strictEqual(quiz.s1.prompt, QuizRunner.PALACE_PROMPT);
   assert.strictEqual(quiz.s1.fail_message, QuizRunner.PALACE_FAIL_MESSAGE);
   assert.strictEqual(quiz.color, '#E53935');
-  assert.strictEqual(quiz.layout_seed, 20261209);
+  assert.strictEqual(quiz.layout_seed, 2026120918);
   assert.strictEqual(quiz.grid.cols, 3);
   assert.strictEqual(quiz.grid.rows, 5);
   assert.strictEqual(quiz.fixed_grid_layout.length, 15);
@@ -205,7 +205,7 @@ test('極く palace is registered beside ある and keeps the fixed grid', funct
   const own = quiz.fixed_grid_layout.filter(function (cell) { return cell.role === 'own_yifa'; });
   assert.deepStrictEqual(own.map(function (cell) {
     return cell.cell_index + ':' + cell.yifa_short + ':' + cell.unlock_index;
-  }), ['0:極之:2', '1:極其:1', '2:非常:4', '3:極:3']);
+  }), ['1:極其:1', '5:極之:2', '9:極:3', '14:非常:4']);
   assert.strictEqual(quiz.distractor_pool.length, 52);
   const ownShorts = QuizRunner.palaceOwnShorts(quiz);
   quiz.distractor_pool.forEach(function (item) {
@@ -244,7 +244,9 @@ test('極く palace is registered beside ある and keeps the fixed grid', funct
   assert.ok(groupJs.indexOf("item.meta.objective === 'yifa_grid_memory_palace') return;") !== -1);
   assert.ok(groupJs.indexOf('Progress.markPassed(item.meta.quiz_id, item.dueStages, nowIso)') !== -1);
   assert.ok(groupJs.indexOf(QuizRunner.PALACE_STEP_LABEL) !== -1);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261209q38goku') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261209q38scatter') !== -1);
+  assert.ok(read('group.html').indexOf('css/app.css?v=20261209q38scatter') !== -1);
+  assert.ok(/\.palace-cell \{[^}]*font-size:\s*1\.25rem/.test(read('css/app.css')));
   assert.strictEqual(QuizRunner.PALACE_STORAGE_KEY, 'website-manager-q38-palace-v1-test');
 });
 
