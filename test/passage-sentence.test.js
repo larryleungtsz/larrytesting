@@ -377,17 +377,17 @@ test('manifest has no sentence-layer quizzes; a fresh sentence unit is still due
   assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'yifa_to_yue_example'; }));
   assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'mixed_sentence_to_yifa_classification'; }));
   assert.deepStrictEqual(manifest.quizzes.map(function (q) { return q.quiz_id; }), [
-    'q37-goku-mixed-pick-v1',
-    'q37-semai-mixed-pick-v1',
-    'q37-rojino-mixed-pick-v1',
-    'q37-okuni-mixed-pick-v1',
-    'q37-hissorito-mixed-pick-v1',
-    'q37-aru-mixed-pick-v1',
+    'q37-goku-mixed-pick-v2',
+    'q37-semai-mixed-pick-v2',
+    'q37-rojino-mixed-pick-v2',
+    'q37-okuni-mixed-pick-v2',
+    'q37-hissorito-mixed-pick-v2',
+    'q37-aru-mixed-pick-v2',
     'pronunciation-contrast-aru-v1',
-    'q37-misede-mixed-pick-v1',
-    'q37-sukoshidemo-mixed-pick-v1',
-    'q37-kiwonukuto-mixed-pick-v1',
-    'q37-miotoshiteshimau-mixed-pick-v1',
+    'q37-misede-mixed-pick-v2',
+    'q37-sukoshidemo-mixed-pick-v2',
+    'q37-kiwonukuto-mixed-pick-v2',
+    'q37-miotoshiteshimau-mixed-pick-v2',
   ]);
   [
     'q37-goku-mixed-classify-v1',

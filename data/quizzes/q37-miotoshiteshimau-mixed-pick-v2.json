@@ -1,5 +1,5 @@
 {
-  "quiz_id": "q37-miotoshiteshimau-mixed-pick-v1",
+  "quiz_id": "q37-miotoshiteshimau-mixed-pick-v2",
   "objective": "yifa_to_mixed_sentence_pick",
   "official_objective_id": null,
   "objective_status": "pending-lock",
@@ -9,6 +9,10 @@
   "q_number": "Q37",
   "question_title": "譯法 → 揀返日廣混合句",
   "question_title_note": "題名鎖為「譯法 → 揀返日廣混合句」；揀＝U+63C0。",
+  "title": "譯法 → 揀返日廣混合句",
+  "instruction": "以下邊個正確",
+  "prompt": "以下邊個正確",
+  "learner_facing_prompt": "以下邊個正確",
   "level": 1,
   "variant": 1,
   "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
@@ -20,16 +24,18 @@
     "lexicon_url": "https://app.notion.com/p/4113b2a72956817ea597c2437d7dcac9"
   },
   "item_spec": {
-    "prompt": "以下邊句例子啱",
+    "prompt": "以下邊個正確",
     "surface": {
-      "show_yifa_short_only": true,
-      "label_above_short": "譯法",
+      "show_yifa_short_only": false,
+      "label_above_short": null,
       "hide_chunk_name": true,
       "hide_japanese_example_aside_from_mixed": true,
       "hide_full_cantonese": true,
       "hide_audio": true,
       "options_are_jp_yue_mixed_sentences": true,
-      "target_jp_word_kept_verbatim_in_options": true
+      "target_jp_word_kept_verbatim_in_options": true,
+      "show_yifa_short": false,
+      "prompt_only": "以下邊個正確"
     },
     "answer_format": "4 選項；正解數 runtime random 1–3（從正解池 3 條抽 k）；干擾抽 (4−k) 湊滿 4",
     "grading": {
@@ -42,12 +48,13 @@
       "on_pass_go_to_next_page": true
     },
     "correct_selection_rule": "從該頁 correct_pool（3 條混合句）於 runtime 隨機抽 k∈{1,2,3} 做正解；草稿唔鎖死 k／抽邊條。",
-    "distractor_rule": "用該頁 distractor_pool（AG 同 tid 4 條）於 runtime 抽 (4−k) 湊滿總選項 4；只用 AG 池，唔自造。",
+    "distractor_rule": "用該頁 distractor_pool（hardswap 池同 (chunk,tid) 條目先頭 4 條 D1–D4）於 runtime 抽 (4−k) 湊滿總選項 4；唔自造、唔執文法。",
     "notes": [
       "舊 Q37 classify／兩格分類規格作廢；本檔係 pick 規格。",
+      "v2 新鎖：題面／說明只寫「以下邊個正確」；唔出示譯法短名（yifa_short 只作編輯／核對欄）。",
       "唔用完整粵譯做選項；唔 blank。",
       "ひっそりと S2-T2-E3 正解用 sentence_without_note。",
-      "干擾 soft 項照用（QD PASS with soft）；唔自行洗 soft。"
+      "干擾＝hardswap D1–D4（QD gate PASS with soft：硬換後文法／搭配唔通屬預期，唔執；同 chunk 各 tid 頭 4 條干擾相同屬預期）。"
     ]
   },
   "page_order": "follow_inventory_tid_order",
@@ -63,12 +70,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a729568173aaace50f54871adc",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "會唔小心睇漏",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -93,23 +102,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "傾社區規劃嗰陣如果淨係計樓價升幅，街坊日常出行方唔方便呢個層面好容易見落としてしまう。",
-          "why_wrong": "講政策規劃嘅抽象層面，屬 S2-T1「會唔覺意忽略」，唔係視覺上睇漏眼前事物。"
+          "mixed_sentence": "間舖匿喺條見落としてしまう窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "見落としてしまう"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "大家傾偈淨係顧住講自己嘅嘢，新同事漸漸插唔到嘴嘅尷尬氣氛就會見落としてしまう。",
-          "why_wrong": "講人際互動同氣氛變化，屬 S2-T2「會唔覺意留意唔到」，唔係視覺上「睇漏」。"
+          "mixed_sentence": "上山頂嗰段石級好見落としてしまう，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "見落としてしまう"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "佢唔想幫手整理倉存，所以主管派落嚟嘅任務佢每次都專登見落としてしまう。",
-          "why_wrong": "「專登」係刻意無視，同「會唔小心睇漏」嘅無心語氣完全衝突。"
+          "mixed_sentence": "舊區見落としてしまう石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "見落としてしまう"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "搭長途巴士嗰陣戴住耳機聽歌，結果連車廂報站廣播都見落としてしまう。",
-          "why_wrong": "報站廣播屬聽覺漏聽（應為聽漏），唔係視覺上睇漏，用法錯配。"
+          "mixed_sentence": "嗰片樹林見落としてしまう有個天然石潭，識路嘅行山友先會搵到。",
+          "source_chunk": "奥に",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "奥に",
+            "to": "見落としてしまう"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -130,7 +167,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -151,7 +188,8 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     },
     {
       "sense": "S1",
@@ -162,12 +200,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a729568173aaace50f54871adc",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "唔小心走漏眼",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -192,23 +232,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "搞大型戶外音樂節如果淨係顧住請嘉賓，散場人流疏導呢類後勤安排好易見落としてしまう。",
-          "why_wrong": "講活動統籌嘅抽象環節，屬 S2-T1「會唔覺意忽略」，唔係眼前事物走漏眼。"
+          "mixed_sentence": "間舖匿喺條見落としてしまう窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "見落としてしまう"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "長期喺同一個圈子打滾，自己講嘢語氣越嚟越急躁呢個習慣好易見落としてしまう。",
-          "why_wrong": "講察覺唔到自己語氣同習慣變化，屬 S2-T2「會唔覺意留意唔到」，唔係視覺走漏眼。"
+          "mixed_sentence": "上山頂嗰段石級好見落としてしまう，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "見落としてしまう"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "佢自恃資歷深厚，對剛入行嘅後輩成日擺出一副見落としてしまう嘅高傲態度。",
-          "why_wrong": "語境係高傲咁睇唔起人（誤同見下す混淆），唔係「唔小心走漏眼」。"
+          "mixed_sentence": "舊區見落としてしまう石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "見落としてしまう"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "為咗準時散會，主持事先安排好縮短流程，有計劃咁將幾項雜務討論見落としてしまう。",
-          "why_wrong": "「事先安排好、有計劃」屬刻意省略，同「唔小心走漏眼」嘅無心過失矛盾。"
+          "mixed_sentence": "嗰片樹林見落としてしまう有個天然石潭，識路嘅行山友先會搵到。",
+          "source_chunk": "奥に",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "奥に",
+            "to": "見落としてしまう"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -229,7 +297,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -250,7 +318,8 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     },
     {
       "sense": "S2",
@@ -261,12 +330,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a72956816f9b4cee9581bd03df",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "會唔覺意忽略",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -291,23 +362,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "本食譜用極細隻字印咗份量換算表，煮緊飯匆忙掃一眼就見落としてしまう。",
-          "why_wrong": "講字細同掃得快導致視覺漏睇，屬 S1-T1「會唔小心睇漏」，唔係認知層面忽略。"
+          "mixed_sentence": "間舖匿喺條見落としてしまう窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "見落としてしまう"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "幫隻貓梳毛嗰陣如果唔撥開底層毛髮逐吋檢查，藏喺皮膚表面嘅細粒牛蜱好易見落としてしまう。",
-          "why_wrong": "講實物檢查時視覺上漏咗細小異物，屬 S1-T2「唔小心走漏眼」，唔係認知忽略。"
+          "mixed_sentence": "上山頂嗰段石級好見落としてしまう，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "見落としてしまう"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "明知樓下鄰居反映過好多次冷氣機滴水，業主依然擺明車馬將件事見落としてしまう。",
-          "why_wrong": "「明知、擺明車馬」屬刻意漠視，同「會唔覺意忽略」嘅非刻意語氣不符。"
+          "mixed_sentence": "舊區見落としてしまう石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "見落としてしまう"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "呢排日程排得太密，連上個月約好同舊同學食飯嘅日子都見落としてしまう。",
-          "why_wrong": "唔記得約好嘅飯局屬記憶遺忘（應為忘れてしまう），唔係「會唔覺意忽略」。"
+          "mixed_sentence": "嗰片樹林見落としてしまう有個天然石潭，識路嘅行山友先會搵到。",
+          "source_chunk": "奥に",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "奥に",
+            "to": "見落としてしまう"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -328,7 +427,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -349,7 +448,8 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     },
     {
       "sense": "S2",
@@ -360,12 +460,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a72956816f9b4cee9581bd03df",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "會唔覺意留意唔到",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -390,23 +492,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "睇傢俬組裝說明書嗰陣一目十行，中間兩行螺絲編號好易見落としてしまう。",
-          "why_wrong": "講一目十行睇說明書漏睇字句，屬 S1-T1「會唔小心睇漏」，唔係察覺唔到徵兆。"
+          "mixed_sentence": "間舖匿喺條見落としてしまう窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "見落としてしまう"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "安排馬拉松備戰課表如果淨係一味加跑量，跑手關節恢復所需嘅休息日好容易見落としてしまう。",
-          "why_wrong": "講規劃課表時忽略必要因素，更屬 S2-T1「會唔覺意忽略」，唔係「留意唔到」微細徵兆。"
+          "mixed_sentence": "上山頂嗰段石級好見落としてしまう，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "見落としてしまう"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "佢根本唔認同呢套新守則，所以開工嗰陣每次都刻意將安全提示見落としてしまう。",
-          "why_wrong": "「刻意」係有心違規無視，同「會唔覺意留意唔到」嘅無心語氣完全相反。"
+          "mixed_sentence": "舊區見落としてしまう石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "見落としてしまう"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "行山落斜嗰陣個背囊拉鍊冇拉實，部相機隨時喺半路見落としてしまう。",
-          "why_wrong": "講物件由背囊跌出嚟（誤同落とす混淆），唔係「會唔覺意留意唔到」，用法錯配。"
+          "mixed_sentence": "嗰片樹林見落としてしまう有個天然石潭，識路嘅行山友先會搵到。",
+          "source_chunk": "奥に",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "奥に",
+            "to": "見落としてしまう"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -427,7 +557,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -448,9 +578,13 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     }
   ],
+  "supersedes_quiz_id": "q37-miotoshiteshimau-mixed-pick-v1",
+  "revision": "v2",
+  "revision_note": "v2（2026-12-08）：題面改「以下邊個正確」、唔再出示譯法短名；干擾改用 hardswap 池 D1–D4（取代舊 AG 錯譯法干擾）。正解池（M13）不變。",
   "not_written_to_notion": true,
   "not_written_to_official_cqo": true,
   "not_written_to_lucid": true,

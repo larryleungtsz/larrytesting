@@ -57,7 +57,8 @@
   var MIXED_PICK_STEP_LABEL = '譯法 → 揀返日廣混合句';
   var MIXED_PICK_SENSE_LABEL = '譯法';
   var MIXED_PICK_FAIL_MESSAGE = '情況不對';
-  var MIXED_PICK_PROMPT = '以下邊句例子啱';
+  // Locked learner prompt. The type title stays above. The short name does not.
+  var MIXED_PICK_PROMPT = '以下邊個正確';
   // Flag plus the short text 日文. The flag is never shown alone.
   var NAME_SPOKEN_PROMPT_LABEL = YIFA_JP_FLAG + ' 日文';
   // One sentence. Pointing emoji is U+261D U+1F3FB (☝🏻). U+FE0F is absent.
@@ -164,8 +165,8 @@
   }
 
   /**
-   * Q37 pick stem is the translation short name. The Japanese chunk name
-   * and the passage sentence stay off the question and off the report.
+   * Q37 pick does not show the translation short name. The Japanese chunk
+   * name and the passage sentence stay off the question and off the report.
    * The mixed-sentence options keep the target word; that is the choice
    * text, not the chunk heading.
    */
@@ -1866,10 +1867,40 @@
   }
 
   /**
+   * v2 hides the short name when the page or the item spec says so.
+   * A page with neither flag still shows the short name.
+   */
+  function mixedPickHidesShort(page, spec) {
+    var surface = page && page.learner_surface ? page.learner_surface : {};
+    var itemSurface = spec && spec.surface ? spec.surface : {};
+    if (surface.hide_yifa_short === true) return true;
+    if (surface.show_yifa_short === false) return true;
+    if (surface.show_yifa_short_only === false) return true;
+    if (itemSurface.hide_yifa_short === true) return true;
+    if (itemSurface.show_yifa_short === false) return true;
+    if (itemSurface.show_yifa_short_only === false) return true;
+    return false;
+  }
+
+  /** Learner line is the locked prompt. The short name is not this line. */
+  function mixedPickInstruction(quiz, page) {
+    var surface = page && page.learner_surface ? page.learner_surface : {};
+    if (surface.prompt_only != null && String(surface.prompt_only) !== '') return String(surface.prompt_only);
+    var spec = quiz && quiz.item_spec ? quiz.item_spec : {};
+    if (spec.prompt != null && String(spec.prompt) !== '') return String(spec.prompt);
+    if (quiz && quiz.learner_facing_prompt != null && String(quiz.learner_facing_prompt) !== '') {
+      return String(quiz.learner_facing_prompt);
+    }
+    if (quiz && quiz.prompt != null && String(quiz.prompt) !== '') return String(quiz.prompt);
+    if (quiz && quiz.instruction != null && String(quiz.instruction) !== '') return String(quiz.instruction);
+    return MIXED_PICK_PROMPT;
+  }
+
+  /**
    * Q37 pick. One page per 譯法, in the draft's inventory order.
    * Each page draws k∈{1,2,3} mixed sentences and (4−k) distractors.
-   * The stem is the short name only. Chunk name, full Cantonese, and
-   * audio are not placed on the slide.
+   * The learner sees the prompt only. The short name stays off the slide.
+   * Chunk name, full Cantonese, and audio are not placed on the slide.
    */
   function yifaToMixedPickSlides(quiz) {
     var spec = quiz && quiz.item_spec ? quiz.item_spec : {};
@@ -1883,15 +1914,22 @@
       if (!page) return;
       var drawn = drawMixedPickPage(page);
       if (!drawn || drawn.correct.length + drawn.distractors.length !== 4) return;
-      var shortName = page.yifa_short != null ? String(page.yifa_short) : '';
-      if (page.learner_surface && page.learner_surface.yifa_short != null && String(page.learner_surface.yifa_short) !== '') {
-        shortName = String(page.learner_surface.yifa_short);
+      var hideShort = mixedPickHidesShort(page, spec);
+      var shortName = '';
+      if (!hideShort) {
+        shortName = page.yifa_short != null ? String(page.yifa_short) : '';
+        if (page.learner_surface && page.learner_surface.yifa_short != null && String(page.learner_surface.yifa_short) !== '') {
+          shortName = String(page.learner_surface.yifa_short);
+        }
       }
       slides.push({
         type: 'yifa_mixed_pick',
         yifa_short: shortName,
-        label: page.label != null && String(page.label) !== '' ? String(page.label) : MIXED_PICK_SENSE_LABEL,
-        instruction: MIXED_PICK_PROMPT,
+        show_yifa_short: !hideShort,
+        label: hideShort
+          ? ''
+          : (page.label != null && String(page.label) !== '' ? String(page.label) : MIXED_PICK_SENSE_LABEL),
+        instruction: mixedPickInstruction(quiz, page),
         correct: drawn.correct,
         distractors: drawn.distractors,
         draw_k: drawn.k,
@@ -3923,9 +3961,13 @@
      * fail line and stays here. The right lines are not marked.
      */
     function mountYifaYueExample(slide) {
-      var label = slide.label || YUE_EXAMPLE_SENSE_LABEL;
-      body.appendChild(el('p', 'yifa-sense-label', label));
-      body.appendChild(el('p', 'prompt yifa-prompt', slide.yifa_short || ''));
+      // Q37 v2 sets show_yifa_short false: prompt only, no short-name stem.
+      // Q36 leaves the flag unset and still shows 譯法 plus the short name.
+      if (slide.show_yifa_short !== false) {
+        var label = slide.label || YUE_EXAMPLE_SENSE_LABEL;
+        body.appendChild(el('p', 'yifa-sense-label', label));
+        body.appendChild(el('p', 'prompt yifa-prompt', slide.yifa_short || ''));
+      }
       if (slide.instruction) body.appendChild(el('p', 'instruction', slide.instruction));
       var correct = (slide.correct || []).map(function (text) { return String(text); });
       var distractors = (slide.distractors || []).map(function (text) { return String(text); });

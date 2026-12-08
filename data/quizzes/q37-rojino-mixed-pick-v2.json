@@ -1,5 +1,5 @@
 {
-  "quiz_id": "q37-rojino-mixed-pick-v1",
+  "quiz_id": "q37-rojino-mixed-pick-v2",
   "objective": "yifa_to_mixed_sentence_pick",
   "official_objective_id": null,
   "objective_status": "pending-lock",
@@ -9,6 +9,10 @@
   "q_number": "Q37",
   "question_title": "譯法 → 揀返日廣混合句",
   "question_title_note": "題名鎖為「譯法 → 揀返日廣混合句」；揀＝U+63C0。",
+  "title": "譯法 → 揀返日廣混合句",
+  "instruction": "以下邊個正確",
+  "prompt": "以下邊個正確",
+  "learner_facing_prompt": "以下邊個正確",
   "level": 1,
   "variant": 1,
   "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
@@ -20,16 +24,18 @@
     "lexicon_url": "https://app.notion.com/p/4113b2a7295681daace3d1a56dd787f0"
   },
   "item_spec": {
-    "prompt": "以下邊句例子啱",
+    "prompt": "以下邊個正確",
     "surface": {
-      "show_yifa_short_only": true,
-      "label_above_short": "譯法",
+      "show_yifa_short_only": false,
+      "label_above_short": null,
       "hide_chunk_name": true,
       "hide_japanese_example_aside_from_mixed": true,
       "hide_full_cantonese": true,
       "hide_audio": true,
       "options_are_jp_yue_mixed_sentences": true,
-      "target_jp_word_kept_verbatim_in_options": true
+      "target_jp_word_kept_verbatim_in_options": true,
+      "show_yifa_short": false,
+      "prompt_only": "以下邊個正確"
     },
     "answer_format": "4 選項；正解數 runtime random 1–3（從正解池 3 條抽 k）；干擾抽 (4−k) 湊滿 4",
     "grading": {
@@ -42,12 +48,13 @@
       "on_pass_go_to_next_page": true
     },
     "correct_selection_rule": "從該頁 correct_pool（3 條混合句）於 runtime 隨機抽 k∈{1,2,3} 做正解；草稿唔鎖死 k／抽邊條。",
-    "distractor_rule": "用該頁 distractor_pool（AG 同 tid 4 條）於 runtime 抽 (4−k) 湊滿總選項 4；只用 AG 池，唔自造。",
+    "distractor_rule": "用該頁 distractor_pool（hardswap 池同 (chunk,tid) 條目先頭 4 條 D1–D4）於 runtime 抽 (4−k) 湊滿總選項 4；唔自造、唔執文法。",
     "notes": [
       "舊 Q37 classify／兩格分類規格作廢；本檔係 pick 規格。",
+      "v2 新鎖：題面／說明只寫「以下邊個正確」；唔出示譯法短名（yifa_short 只作編輯／核對欄）。",
       "唔用完整粵譯做選項；唔 blank。",
       "ひっそりと S2-T2-E3 正解用 sentence_without_note。",
-      "干擾 soft 項照用（QD PASS with soft）；唔自行洗 soft。"
+      "干擾＝hardswap D1–D4（QD gate PASS with soft：硬換後文法／搭配唔通屬預期，唔執；同 chunk 各 tid 頭 4 條干擾相同屬預期）。"
     ]
   },
   "page_order": "follow_inventory_tid_order",
@@ -63,12 +70,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a7295681f994bee4cdb00d86cb",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "巷仔嘅",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -93,23 +102,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "大牌檔收檔之後，夥計將幾大袋廚餘搬去路地の垃圾收集點疊好。",
-          "why_wrong": "食肆堆放廚餘同垃圾收集點屬大廈背後雜務空間，語境更似「後巷嘅」而非「巷仔嘅」。"
+          "mixed_sentence": "間舖匿喺條路地の窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "路地の"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "午飯時間商場停車場爆滿，唔少車主會兜去路地の咪錶位泊低架車。",
-          "why_wrong": "設有咪錶位畀私家車兜入去泊車屬主路分出嘅行車側路，語境更似「橫巷嘅」而非「巷仔嘅」。"
+          "mixed_sentence": "上山頂嗰段石級好路地の，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "路地の"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "警方拉起封鎖線圍住路地の頭尾，暫時唔畀途人行近調查範圍。",
-          "why_wrong": "配「頭尾」慣用緊湊省「嘅」說法，而且警方封鎖語氣偏正式，更似「巷（省去「嘅」）」而非「巷仔嘅」。"
+          "mixed_sentence": "嗰片樹林路地の有個天然石潭，識路嘅行山友先會搵到。",
+          "source_chunk": "奥に",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "奥に",
+            "to": "路地の"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "大型購物商場入面裝修得好豪華，路地の玻璃櫥窗擺滿名牌手袋。",
-          "why_wrong": "講緊大型商場室內通道同豪華櫥窗，同建築物之間狹窄社區小路語義錯配，唔啱譯作「巷仔嘅」。"
+          "mixed_sentence": "清早六點個公園冇乜人，佢坐喺湖邊張長櫈路地の睇咗陣書。",
+          "source_chunk": "ひっそりと",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "ひっそりと",
+            "to": "路地の"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -130,7 +167,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -151,7 +188,8 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     },
     {
       "sense": "S1",
@@ -162,12 +200,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a7295681f994bee4cdb00d86cb",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "橫巷嘅",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -192,23 +232,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "細個成日同表哥喺路地の榕樹頭下面打波子，諗起都覺得好懷念。",
-          "why_wrong": "充滿童年懷舊同鄰里親切感，語氣明顯更似「巷仔嘅」而非功能性較強嘅「橫巷嘅」。"
+          "mixed_sentence": "間舖匿喺條路地の窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "路地の"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "食環署人員巡查嗰陣，發現餐廳員工將成堆發泡膠箱塞滿路地の走火通道。",
-          "why_wrong": "餐廳後方堆積發泡膠箱同走火通道屬建築物背面雜物區，語境更似「後巷嘅」而非「橫巷嘅」。"
+          "mixed_sentence": "上山頂嗰段石級好路地の，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "路地の"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "村入面行到路地の尾有座土地公神位，初一十五唔少長輩去上香。",
-          "why_wrong": "「尾」配方位稱呼慣用「巷尾」省去「嘅」，譯作「橫巷嘅尾」既唔自然亦唔符合村內神位語境。"
+          "mixed_sentence": "嗰片樹林路地の有個天然石潭，識路嘅行山友先會搵到。",
+          "source_chunk": "奥に",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "奥に",
+            "to": "路地の"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "呢條跨海大橋全長十幾公里，行車嗰陣可以飽覽路地の無敵海景。",
-          "why_wrong": "跨海大橋開揚海景屬於大型幹道而非大廈之間狹窄通道，語義錯配，唔啱譯作「橫巷嘅」。"
+          "mixed_sentence": "清早六點個公園冇乜人，佢坐喺湖邊張長櫈路地の睇咗陣書。",
+          "source_chunk": "ひっそりと",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "ひっそりと",
+            "to": "路地の"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -229,7 +297,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -250,7 +318,8 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     },
     {
       "sense": "S1",
@@ -261,12 +330,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a7295681f994bee4cdb00d86cb",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "後巷嘅",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -291,23 +362,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "每逢農曆新年前夕，鄰居都會喺路地の簷篷下面掛滿紅燈籠增添氣氛。",
-          "why_wrong": "街坊掛紅燈籠賀年屬於溫馨社區日常場景，語氣更似「巷仔嘅」而非大廈背後嘅「後巷嘅」。"
+          "mixed_sentence": "間舖匿喺條路地の窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "路地の"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "運輸署打算將呢段路地の行車方向改成北行，幫附近大道疏導車流。",
-          "why_wrong": "改動行車方向嚟疏導大道車流屬主路旁行車側路語境，明顯更似「橫巷嘅」而非「後巷嘅」。"
+          "mixed_sentence": "上山頂嗰段石級好路地の，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "路地の"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "間糖水舖開喺路地の口當眼位置，每晚九點幾已經大排長龍。",
-          "why_wrong": "接「口」慣用省「嘅」嘅「巷口」，譯作「後巷嘅口」唔通順，且當眼舖位亦唔符合「後巷嘅」語境。"
+          "mixed_sentence": "嗰片樹林路地の有個天然石潭，識路嘅行山友先會搵到。",
+          "source_chunk": "奥に",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "奥に",
+            "to": "路地の"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "假日好多家庭帶埋帳篷嚟郊野公園野餐，喺路地の草地上面放風箏。",
-          "why_wrong": "郊野公園開揚草地野餐放風箏同建築物之間狹窄後部通道完全無關，語義錯配，唔啱譯作「後巷嘅」。"
+          "mixed_sentence": "清早六點個公園冇乜人，佢坐喺湖邊張長櫈路地の睇咗陣書。",
+          "source_chunk": "ひっそりと",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "ひっそりと",
+            "to": "路地の"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -328,7 +427,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -349,7 +448,8 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     },
     {
       "sense": "S1",
@@ -360,12 +460,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a7295681f994bee4cdb00d86cb",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "巷（省去「嘅」）",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -390,23 +492,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "呢幾間手作咖啡店藏身喺舊唐樓之間，好多人鍾意感受路地の慢活氣氛。",
-          "why_wrong": "修飾抽象名詞「慢活氣氛」必須保留「嘅」，省去會語法唔通，語氣亦更似「巷仔嘅」。"
+          "mixed_sentence": "間舖匿喺條路地の窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "路地の"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "條防火門長期畀人用磚頭頂住，路地の濃烈油煙味直接攻入大廈大堂。",
-          "why_wrong": "後面係帶形容詞嘅「濃烈油煙味」，省去「嘅」唔通順，且油煙同防火門語境更似「後巷嘅」。"
+          "mixed_sentence": "上山頂嗰段石級好路地の，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "路地の"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "為咗配合馬拉松封路安排，路地の臨時上落客區會喺今朝六點起暫停使用。",
-          "why_wrong": "修飾「臨時上落客區」唔適合省去「嘅」，加上配合封路嘅行車側路語境更似「橫巷嘅」。"
+          "mixed_sentence": "嗰片樹林路地の有個天然石潭，識路嘅行山友先會搵到。",
+          "source_chunk": "奥に",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "奥に",
+            "to": "路地の"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "食完晚飯之後，好多街坊鍾意去海濱長廊行下，坐喺路地の木長凳吹海風。",
-          "why_wrong": "「木長凳」前面省去「嘅」語法唔通順，而且海濱長廊開揚海邊環境同建築物間狹窄通道語義錯配。"
+          "mixed_sentence": "清早六點個公園冇乜人，佢坐喺湖邊張長櫈路地の睇咗陣書。",
+          "source_chunk": "ひっそりと",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "ひっそりと",
+            "to": "路地の"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -427,7 +557,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -448,9 +578,13 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     }
   ],
+  "supersedes_quiz_id": "q37-rojino-mixed-pick-v1",
+  "revision": "v2",
+  "revision_note": "v2（2026-12-08）：題面改「以下邊個正確」、唔再出示譯法短名；干擾改用 hardswap 池 D1–D4（取代舊 AG 錯譯法干擾）。正解池（M13）不變。",
   "not_written_to_notion": true,
   "not_written_to_official_cqo": true,
   "not_written_to_lucid": true,

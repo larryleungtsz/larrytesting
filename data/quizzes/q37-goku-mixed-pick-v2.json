@@ -1,5 +1,5 @@
 {
-  "quiz_id": "q37-goku-mixed-pick-v1",
+  "quiz_id": "q37-goku-mixed-pick-v2",
   "objective": "yifa_to_mixed_sentence_pick",
   "official_objective_id": null,
   "objective_status": "pending-lock",
@@ -9,6 +9,10 @@
   "q_number": "Q37",
   "question_title": "譯法 → 揀返日廣混合句",
   "question_title_note": "題名鎖為「譯法 → 揀返日廣混合句」；揀＝U+63C0。",
+  "title": "譯法 → 揀返日廣混合句",
+  "instruction": "以下邊個正確",
+  "prompt": "以下邊個正確",
+  "learner_facing_prompt": "以下邊個正確",
   "level": 1,
   "variant": 1,
   "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
@@ -20,16 +24,18 @@
     "lexicon_url": "https://app.notion.com/p/4113b2a72956817db787d2b54c94a30e"
   },
   "item_spec": {
-    "prompt": "以下邊句例子啱",
+    "prompt": "以下邊個正確",
     "surface": {
-      "show_yifa_short_only": true,
-      "label_above_short": "譯法",
+      "show_yifa_short_only": false,
+      "label_above_short": null,
       "hide_chunk_name": true,
       "hide_japanese_example_aside_from_mixed": true,
       "hide_full_cantonese": true,
       "hide_audio": true,
       "options_are_jp_yue_mixed_sentences": true,
-      "target_jp_word_kept_verbatim_in_options": true
+      "target_jp_word_kept_verbatim_in_options": true,
+      "show_yifa_short": false,
+      "prompt_only": "以下邊個正確"
     },
     "answer_format": "4 選項；正解數 runtime random 1–3（從正解池 3 條抽 k）；干擾抽 (4−k) 湊滿 4",
     "grading": {
@@ -42,12 +48,13 @@
       "on_pass_go_to_next_page": true
     },
     "correct_selection_rule": "從該頁 correct_pool（3 條混合句）於 runtime 隨機抽 k∈{1,2,3} 做正解；草稿唔鎖死 k／抽邊條。",
-    "distractor_rule": "用該頁 distractor_pool（AG 同 tid 4 條）於 runtime 抽 (4−k) 湊滿總選項 4；只用 AG 池，唔自造。",
+    "distractor_rule": "用該頁 distractor_pool（hardswap 池同 (chunk,tid) 條目先頭 4 條 D1–D4）於 runtime 抽 (4−k) 湊滿總選項 4；唔自造、唔執文法。",
     "notes": [
       "舊 Q37 classify／兩格分類規格作廢；本檔係 pick 規格。",
+      "v2 新鎖：題面／說明只寫「以下邊個正確」；唔出示譯法短名（yifa_short 只作編輯／核對欄）。",
       "唔用完整粵譯做選項；唔 blank。",
       "ひっそりと S2-T2-E3 正解用 sentence_without_note。",
-      "干擾 soft 項照用（QD PASS with soft）；唔自行洗 soft。"
+      "干擾＝hardswap D1–D4（QD gate PASS with soft：硬換後文法／搭配唔通屬預期，唔執；同 chunk 各 tid 頭 4 條干擾相同屬預期）。"
     ]
   },
   "page_order": "follow_inventory_tid_order",
@@ -63,12 +70,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42e3b2a7295681c88e6df8b1d25289ba",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "極之",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -93,23 +102,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "呢類手造黑膠唱盤而家只得返極く少數喺市面流通，好難搵齊零件。",
-          "why_wrong": "修飾「少數」固定講「極少數」（屬 S1-T2「極」），代入「極之少數」唔自然。"
+          "mixed_sentence": "上山頂嗰段石級好極く，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "極く"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "今次多得街坊同義工出手幫手，我哋全體成員真係極く感謝。",
-          "why_wrong": "致謝客套語習慣用「非常感謝」（屬 S1-T4「非常」），粵語唔會講「極之感謝」。"
+          "mixed_sentence": "舊區極く石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "極く"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "佢靠自己摸索，喺極く短時間內已經砌好晒成套木架。",
-          "why_wrong": "修飾「短時間內」屬緊湊定語「極短時間」（屬 S1-T2「極」），用「極之」顯得累贅生硬。"
+          "mixed_sentence": "嗰片樹林極く有個天然石潭，識路嘅行山友先會搵到。",
+          "source_chunk": "奥に",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "奥に",
+            "to": "極く"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "個展覽逢星期三都係極く免費開放畀市民入場，唔需要預先預約。",
-          "why_wrong": "「免費」係非分級嘅絕對屬性，唔受程度副詞修飾，配「極之」屬語義錯配。"
+          "mixed_sentence": "清早六點個公園冇乜人，佢坐喺湖邊張長櫈極く睇咗陣書。",
+          "source_chunk": "ひっそりと",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "ひっそりと",
+            "to": "極く"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -130,7 +167,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -151,7 +188,8 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     },
     {
       "sense": "S1",
@@ -162,12 +200,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42e3b2a7295681c88e6df8b1d25289ba",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "極",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -192,23 +232,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "我哋社區中心極く歡迎各位帶埋屋企人嚟參加周末嘅手作市集。",
-          "why_wrong": "禮貌歡迎語習慣用「非常歡迎」（屬 S1-T4「非常」），唔會講「極歡迎」。"
+          "mixed_sentence": "上山頂嗰段石級好極く，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "極く"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "佢對公司今次改動更表嘅安排極く唔滿意，成朝都冇出聲。",
-          "why_wrong": "單音節「極」唔可以直接駁粵語否定詞「唔滿意」，呢度應屬 S1-T1「極之」或 S1-T4「非常」。"
+          "mixed_sentence": "舊區極く石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "極く"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "呢宗陳年舊案嘅來龍去脈極く錯綜複雜，單靠幾份口供好難釐清。",
-          "why_wrong": "四字書面成語配單字「極」韻律拗口，語氣同語體更似 S1-T3「極其」。"
+          "mixed_sentence": "嗰片樹林極く有個天然石潭，識路嘅行山友先會搵到。",
+          "source_chunk": "奥に",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "奥に",
+            "to": "極く"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "部冷氣機啱啱極く熄咗機，成間會議室即刻焗晒。",
-          "why_wrong": "「熄咗機」係即時發生嘅具體動作結果，無程度可分，配「極」屬詞性同語義錯配。"
+          "mixed_sentence": "清早六點個公園冇乜人，佢坐喺湖邊張長櫈極く睇咗陣書。",
+          "source_chunk": "ひっそりと",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "ひっそりと",
+            "to": "極く"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -229,7 +297,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -250,7 +318,8 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     },
     {
       "sense": "S1",
@@ -261,12 +330,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42e3b2a7295681c88e6df8b1d25289ba",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "極其",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -291,23 +362,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "街口間燒味檔嘅午市雙拼飯極く抵食，返工時間成日排長龍。",
-          "why_wrong": "「抵食」係地道粵語口語詞，配書面味濃嘅「極其」語域格格不入，更似 S1-T1「極之」或 S1-T4「非常」。"
+          "mixed_sentence": "上山頂嗰段石級好極く，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "極く"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "對於今次送錯外賣搞到大家久等，我哋店方真係極く抱歉。",
-          "why_wrong": "日常道歉客套語習慣用「非常抱歉」（屬 S1-T4「非常」），用「極其」語氣過重且唔自然。"
+          "mixed_sentence": "舊區極く石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "極く"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "佢為咗避開繁忙時間，今朝極く早就已經出門搭頭班地鐵。",
-          "why_wrong": "修飾單音節詞「早」習慣講「極早」（屬 S1-T2「極」），講「極其早」顯得生硬拗口。"
+          "mixed_sentence": "嗰片樹林極く有個天然石潭，識路嘅行山友先會搵到。",
+          "source_chunk": "奥に",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "奥に",
+            "to": "極く"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "呢款限量版波鞋開賣十分鐘就已經極く賣晒，後尾嚟嘅客全部摸門釘。",
-          "why_wrong": "「賣晒」係非分級嘅完成狀態，唔可以用程度副詞「極其」修飾，屬語義同詞性錯配。"
+          "mixed_sentence": "清早六點個公園冇乜人，佢坐喺湖邊張長櫈極く睇咗陣書。",
+          "source_chunk": "ひっそりと",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "ひっそりと",
+            "to": "極く"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -328,7 +427,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -349,7 +448,8 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     },
     {
       "sense": "S1",
@@ -360,12 +460,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42e3b2a7295681c88e6df8b1d25289ba",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "非常",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -390,23 +492,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "而家正值極く時期，管理層決定暫時收緊所有部門嘅額外開支。",
-          "why_wrong": "呢度係「非常時期」（意指不尋常、緊急），並非本義項「程度極高」嘅「非常」，屬同形異義錯配。"
+          "mixed_sentence": "上山頂嗰段石級好極く，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "極く"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "你哋趕得切喺打風前加固好晒啲棚架，真係好極く喇。",
-          "why_wrong": "「非常」唔可以放喺形容詞後面做補語，「好極喇」呢個結構只屬 S1-T2「極」嘅用法。"
+          "mixed_sentence": "舊區極く石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "極く"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "成個屋苑得極く少部分高層單位望到海景，其餘全部對住內園。",
-          "why_wrong": "修飾「少部分」固定講緊湊定語「極少部分」（屬 S1-T2「極」），代入「非常少部分」唔自然。"
+          "mixed_sentence": "嗰片樹林極く有個天然石潭，識路嘅行山友先會搵到。",
+          "source_chunk": "奥に",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "奥に",
+            "to": "極く"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "呢兩部手機嘅機身尺寸極く一樣，個保護殼可以兩邊互換嚟用。",
-          "why_wrong": "「一樣」係絕對對等概念，唔可以配程度副詞「非常」，屬語義錯配。"
+          "mixed_sentence": "清早六點個公園冇乜人，佢坐喺湖邊張長櫈極く睇咗陣書。",
+          "source_chunk": "ひっそりと",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "ひっそりと",
+            "to": "極く"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -427,7 +557,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -448,9 +578,13 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     }
   ],
+  "supersedes_quiz_id": "q37-goku-mixed-pick-v1",
+  "revision": "v2",
+  "revision_note": "v2（2026-12-08）：題面改「以下邊個正確」、唔再出示譯法短名；干擾改用 hardswap 池 D1–D4（取代舊 AG 錯譯法干擾）。正解池（M13）不變。",
   "not_written_to_notion": true,
   "not_written_to_official_cqo": true,
   "not_written_to_lucid": true,
