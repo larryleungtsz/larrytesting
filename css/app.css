@@ -432,12 +432,22 @@ header h1 { font-size: 1.35rem; margin: 0; }
   touch-action: manipulation;
   white-space: nowrap;
 }
+.contrast-mixed-sentence {
+  margin: 0;
+  flex: 1 1 100%;
+  min-width: 0;
+  line-height: 1.55;
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+.contrast-card-text { cursor: pointer; }
 .contrast-bins {
   display: flex;
   flex-wrap: nowrap;
   gap: 0.6rem;
   margin: 0.35rem 0 0.75rem;
 }
+.contrast-bins-text { flex-wrap: wrap; }
 .contrast-bin {
   flex: 1 1 0;
   min-width: 0;
@@ -446,6 +456,7 @@ header h1 { font-size: 1.35rem; margin: 0; }
   min-height: 5.5rem;
   padding: 0.55rem;
 }
+.contrast-bins-text .contrast-bin { flex: 1 1 16rem; }
 .contrast-bin-heading {
   margin: 0 0 0.45rem;
   font-size: 1.05rem;

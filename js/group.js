@@ -19,8 +19,8 @@
       : Promise.resolve();
   const [groupsRes, manifestRes, scheduleRes] = await Promise.all([
     fetch('data/groups.json'),
-    fetch('data/manifest.json?v=20261208aruq33'),
-    fetch('data/schedule.json?v=20261207q36'),
+    fetch('data/manifest.json?v=20261208q37goku'),
+    fetch('data/schedule.json?v=20261208q37goku'),
     syncReady,
   ]);
   const groupsData = await groupsRes.json();
@@ -39,6 +39,7 @@
   const YIFA_SPOKEN_HEADING = '譯法 → 讀出目標詞';
   const NAME_SPOKEN_HEADING = '目標語 → 讀返個詞';
   const YUE_EXAMPLE_HEADING = '譯法 → 揀返廣東話例子 (Q36)';
+  const MIXED_CLASSIFY_HEADING = '廣日混合句 → 分類去唔同譯法';
   // A sounding-only group keeps this heading for the whole practice page.
   // The passage sentence is the Names joined together, so it cannot sit in the h1
   // before the quiz, during it, or after a pass.
@@ -68,6 +69,7 @@
     else if (quiz && quiz.objective === 'yifa_to_spoken_target') titleEl.textContent = YIFA_SPOKEN_HEADING;
     else if (quiz && quiz.objective === 'name_to_spoken_target') titleEl.textContent = NAME_SPOKEN_HEADING;
     else if (quiz && quiz.objective === 'yifa_to_yue_example') titleEl.textContent = YUE_EXAMPLE_HEADING;
+    else if (quiz && quiz.objective === 'mixed_sentence_to_yifa_classification') titleEl.textContent = MIXED_CLASSIFY_HEADING;
     else showPassageTitle();
   }
   const nowParam = params.get('now');
@@ -161,7 +163,9 @@
     // L1 → L2 → L3 chunks, then Sentence units, then Passage.
     // Groups with no due Sentence quizzes keep the old chunk-then-passage order.
     // Same kind / level / chunk: explicit objective order, then quiz_id.
-    // Q36 yifa_to_yue_example is before Q34, which is before Q33.
+    // Q37 mixed_sentence_to_yifa_classification is before Q36, which is
+    // before Q34, which is before Q33. Chunk id still comes first, so
+    // 極く (chunk 1) is reached before ある (chunk 6).
     due.sort((a, b) => Schedule.compareDueQueueItems(a, b));
     return due;
   }
@@ -379,6 +383,7 @@
       var objectiveLabel = item.meta.objective;
       if (objectiveLabel === 'name_to_spoken_target') objectiveLabel = NAME_SPOKEN_HEADING;
       else if (objectiveLabel === 'yifa_to_yue_example') objectiveLabel = YUE_EXAMPLE_HEADING;
+      else if (objectiveLabel === 'mixed_sentence_to_yifa_classification') objectiveLabel = MIXED_CLASSIFY_HEADING;
       li.textContent =
         i +
         1 +
@@ -448,6 +453,7 @@
   function quizCacheQuery(meta) {
     const file = meta && meta.file ? String(meta.file) : '';
     if (file.indexOf('yifa-to-yue-example-') !== -1) return '?v=20261208q36blank4';
+    if (file.indexOf('q37-goku-mixed-classify-') !== -1) return '?v=20261208q37mixed';
     return '';
   }
 

@@ -42,6 +42,9 @@
   // test-site runner only. The learner-facing title does not show it.
   var YUE_EXAMPLE_OBJECTIVE = 'yifa_to_yue_example';
   var YUE_EXAMPLE_STEP_LABEL = '譯法 → 揀返廣東話例子 (Q36)';
+  var MIXED_CLASSIFY_OBJECTIVE = 'mixed_sentence_to_yifa_classification';
+  var MIXED_CLASSIFY_STEP_LABEL = '廣日混合句 → 分類去唔同譯法';
+  var MIXED_CLASSIFY_INSTRUCTION = '以下混合句分去啱嘅譯法';
   var YUE_EXAMPLE_SENSE_LABEL = '譯法';
   var YUE_EXAMPLE_SUBMIT_LABEL = '提交';
   var YUE_EXAMPLE_FAIL_MESSAGE = '情況不對';
@@ -87,6 +90,7 @@
     handwriting_shadowing: '手寫跟讀',
     form_familiarity: '詞形熟悉',
     pronunciation_contrast: '讀音對比',
+    mixed_sentence_to_yifa_classification: MIXED_CLASSIFY_STEP_LABEL,
     name_to_spoken_target: NAME_SPOKEN_STEP_LABEL,
     yifa_to_spoken_target: YIFA_STEP_LABEL,
     yifa_to_yue_example: YUE_EXAMPLE_STEP_LABEL,
@@ -1157,6 +1161,84 @@
   }
 
   /**
+   * Q37 mixed_sentence_to_yifa_classification. One classification slide.
+   * Cards are the draft's mixed sentences, with 極く left in the text.
+   * Bin order stays as written (left = passage-group 極其). Item order
+   * shuffles unless shuffle_item_order is false. No audio and no mic.
+   */
+  function mixedSentenceClassifySlides(quiz) {
+    var classify = quiz && quiz.classification;
+    var specSlides = classify && Array.isArray(classify.slides) ? classify.slides : [];
+    var submitLabel = classify && classify.submit_label
+      ? String(classify.submit_label)
+      : CONTRAST_SUBMIT_LABEL;
+    var failMessage = classify && classify.fail_message
+      ? String(classify.fail_message)
+      : CONTRAST_FAIL_MESSAGE;
+    var successMessage = classify && classify.success_message
+      ? String(classify.success_message)
+      : '';
+    var shuffleItems = !classify || classify.shuffle_item_order !== false;
+    var slides = [];
+    for (var s = 0; s < specSlides.length; s++) {
+      var slide = specSlides[s] || {};
+      var bins = [];
+      var sourceBins = Array.isArray(slide.bins) ? slide.bins : [];
+      for (var b = 0; b < sourceBins.length; b++) {
+        var bin = sourceBins[b] || {};
+        if (bin.id == null || bin.label == null) continue;
+        bins.push({ id: String(bin.id), label: String(bin.label) });
+      }
+      var sourceItems = Array.isArray(slide.items) ? slide.items : [];
+      var items = [];
+      for (var i = 0; i < sourceItems.length; i++) {
+        var item = sourceItems[i] || {};
+        var sentence = item.mixed_sentence != null ? String(item.mixed_sentence) : '';
+        var correct = item.correct_bin != null ? String(item.correct_bin) : '';
+        if (!sentence || !correct) continue;
+        items.push({
+          item_id: item.item_id != null ? String(item.item_id) : '',
+          mixed_sentence: sentence,
+          correct_bin: correct,
+        });
+      }
+      if (shuffleItems) items = shuffle(items);
+      if (!bins.length || !items.length) continue;
+      var cards = [];
+      for (var t = 0; t < items.length; t++) {
+        cards.push({
+          ordinal: t + 1,
+          mixed_sentence: items[t].mixed_sentence,
+          stimulus_type: 'jyut_jp_mixed_sentence',
+          correct_bin: items[t].correct_bin,
+          item_id: items[t].item_id,
+        });
+      }
+      var instruction = slide.instruction != null && String(slide.instruction) !== ''
+        ? String(slide.instruction)
+        : (quiz && quiz.instruction != null && String(quiz.instruction) !== ''
+          ? String(quiz.instruction)
+          : MIXED_CLASSIFY_INSTRUCTION);
+      slides.push({
+        type: 'contrast_classify',
+        slide_id: slide.id != null ? String(slide.id) : 'slide_' + s,
+        instruction: instruction,
+        bins: bins,
+        clips: cards,
+        scoring: true,
+        submit_label: submitLabel,
+        fail_message: failMessage,
+        success_message: successMessage,
+        recording: false,
+        check_recording: false,
+        auto_advance_after_audio: false,
+        shuffle_bins: false,
+      });
+    }
+    return slides;
+  }
+
+  /**
    * One Q33 player. Starts only from its own 播放 button, at 0.25×.
    * Clicking 播放 again restarts this clip. This function does not touch
    * any other audio element, and it does not advance the quiz.
@@ -1207,6 +1289,7 @@
     if (quiz.objective === 'mother_cloze_usage') slides = clozeSlides(quiz);
     else if (quiz.objective === 'sentence_listen_to_l1') slides = listenToL1Slides(quiz);
     else if (quiz.objective === 'pronunciation_contrast') slides = pronunciationContrastSlides(quiz);
+    else if (quiz.objective === MIXED_CLASSIFY_OBJECTIVE) slides = mixedSentenceClassifySlides(quiz);
     else if (quiz.objective === 'yifa_to_spoken_target') slides = yifaToSpokenSlides(quiz);
     else if (quiz.objective === 'name_to_spoken_target') slides = nameToSpokenSlides(quiz);
     else if (quiz.objective === YUE_EXAMPLE_OBJECTIVE) slides = yifaToYueExampleSlides(quiz);
@@ -2905,6 +2988,7 @@
       if (quiz.objective === 'yifa_to_spoken_target') objectiveText = YIFA_STEP_LABEL;
       else if (quiz.objective === 'name_to_spoken_target') objectiveText = NAME_SPOKEN_STEP_LABEL;
       else if (quiz.objective === YUE_EXAMPLE_OBJECTIVE) objectiveText = YUE_EXAMPLE_STEP_LABEL;
+      else if (quiz.objective === MIXED_CLASSIFY_OBJECTIVE) objectiveText = MIXED_CLASSIFY_STEP_LABEL;
       status.textContent =
         objectiveText +
         (quiz.level != null ? ' · Level ' + quiz.level : '') +
@@ -3519,6 +3603,13 @@
       var binById = {};
       var contrastMarks = [];
       var dragState = null;
+      var textCards = false;
+      for (var c = 0; c < clips.length; c++) {
+        if (clips[c] && clips[c].mixed_sentence) textCards = true;
+      }
+      if (textCards && slide.instruction) {
+        body.appendChild(el('p', 'instruction', String(slide.instruction)));
+      }
       var pool = el('div', 'contrast-pool');
       body.appendChild(pool);
 
@@ -3598,7 +3689,12 @@
         var ordinal = String(clip.ordinal);
         var card = el('div', 'contrast-card');
         card.setAttribute('data-ordinal', ordinal);
-        mountContrastPlayer(card, clip.audio, clip.ordinal);
+        if (clip.mixed_sentence) {
+          card.classList.add('contrast-card-text');
+          card.appendChild(el('p', 'contrast-mixed-sentence', String(clip.mixed_sentence)));
+        } else {
+          mountContrastPlayer(card, clip.audio, clip.ordinal);
+        }
         cardByOrdinal[ordinal] = card;
         pool.appendChild(card);
 
@@ -3661,7 +3757,7 @@
         });
       });
 
-      var binsWrap = el('div', 'contrast-bins');
+      var binsWrap = el('div', textCards ? 'contrast-bins contrast-bins-text' : 'contrast-bins');
       bins.forEach(function (binSpec) {
         var bin = el('section', 'contrast-bin');
         bin.setAttribute('data-bin', binSpec.id);
@@ -3697,7 +3793,8 @@
         submit.disabled = true;
         var next = slides[idx + 1];
         var moreClassify = !!(next && next.type === 'contrast_classify');
-        feedback.textContent = moreClassify ? CONTRAST_NEXT_MESSAGE : CONTRAST_DONE_MESSAGE;
+        var doneMessage = slide.success_message ? String(slide.success_message) : CONTRAST_DONE_MESSAGE;
+        feedback.textContent = moreClassify ? CONTRAST_NEXT_MESSAGE : doneMessage;
         feedback.className = 'quiz-feedback ok';
         if (moreClassify) {
           setTimeout(function () {
@@ -4749,6 +4846,10 @@
     gradeOrderText: gradeOrderText,
     orderTextSlideShown: orderTextSlideShown,
     pronunciationContrastSlides: pronunciationContrastSlides,
+    mixedSentenceClassifySlides: mixedSentenceClassifySlides,
+    MIXED_CLASSIFY_OBJECTIVE: MIXED_CLASSIFY_OBJECTIVE,
+    MIXED_CLASSIFY_STEP_LABEL: MIXED_CLASSIFY_STEP_LABEL,
+    MIXED_CLASSIFY_INSTRUCTION: MIXED_CLASSIFY_INSTRUCTION,
     drawYifaShortName: drawYifaShortName,
     yifaToSpokenSlides: yifaToSpokenSlides,
     nameToSpokenSlides: nameToSpokenSlides,
