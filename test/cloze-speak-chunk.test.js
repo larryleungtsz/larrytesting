@@ -1,6 +1,7 @@
 /**
  * Q39 cloze_speak_chunk for 極く on the test site.
- * One pure Cantonese cloze. 完成 passes immediately and plays the chunk audio once.
+ * One pure Cantonese cloze. 完成 passes immediately, plays the chunk audio,
+ * and keeps 聽番 on the slide until 下一題.
  *   node test/cloze-speak-chunk.test.js
  */
 'use strict';
@@ -62,7 +63,7 @@ const NAME = '極く';
 const AUDIO = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-goku.mp3';
 const LEXICON = 'https://app.notion.com/p/4113b2a72956817db787d2b54c94a30e';
 const QUIZ_ID = 'q39-cloze-speak-chunk-goku-v1';
-const CACHE = '20261209q39yue';
+const CACHE = '20261209q39replay';
 const OLD_SOFT = '間舖匿喺條___窄嘅巷仔最入面，行過唔留神就會睇漏。';
 const IDLE_STATUS = '錄完唔會評分。撳「完成」之後會寄去分析。';
 const AFTER_STATUS = '可以重聽自己。撳「完成」之後會寄去分析，唔會評分。';
@@ -195,9 +196,30 @@ function uiOf(rootNode) {
   };
 }
 
-function officialAudios() {
-  return findAll(document.body, function (node) {
-    return node.tagName === 'AUDIO' && node.getAttribute('data-official-chunk-audio') === '1';
+function officialAudios(rootNode) {
+  const scopes = [];
+  if (rootNode) scopes.push(rootNode);
+  if (global.document && document.body) scopes.push(document.body);
+  const found = [];
+  scopes.forEach(function (scope) {
+    findAll(scope, function (node) {
+      return node.tagName === 'AUDIO' && node.getAttribute('data-official-chunk-audio') === '1';
+    }).forEach(function (node) {
+      if (found.indexOf(node) === -1) found.push(node);
+    });
+  });
+  return found;
+}
+
+function replayWrapOf(rootNode) {
+  return find(rootNode, function (node) {
+    return String(node.className || '').indexOf('cloze-official-replay') !== -1;
+  });
+}
+
+function buttonText(rootNode, text) {
+  return find(rootNode, function (node) {
+    return node.tagName === 'BUTTON' && node.textContent === text;
   });
 }
 
@@ -319,6 +341,9 @@ test('the pure Cantonese cloze is registered for 極く', function () {
   assert.strictEqual(quiz.recording_ui.max_recording_seconds, 5);
   assert.strictEqual(quiz.recording_ui.mic_permission_error, '未開到咪。');
   assert.strictEqual(quiz.recording_ui.complete_button_label, '完成');
+  assert.strictEqual(quiz.recording_ui.official_replay_label, QuizRunner.CLOZE_REPLAY_LABEL);
+  assert.strictEqual(quiz.recording_ui.continue_label, QuizRunner.CLOZE_NEXT_LABEL);
+  assert.strictEqual(quiz.runtime_rules.on_complete, 'pass_immediately_then_play_official_chunk_audio_and_keep_replay');
   assert.strictEqual(quiz.recording_ui.status_idle, '');
   assert.strictEqual(quiz.recording_ui.status_after_take, '');
   assert.strictEqual(quiz.recording_ui.status_recording_follows_q34, '錄音中…');
@@ -377,13 +402,24 @@ test('the pure Cantonese cloze is registered for 極く', function () {
   assert.ok(read('js/app.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
   assert.ok(read('js/group.js').indexOf("return '?v=" + CACHE + "'") !== -1);
   assert.ok(read('js/group.js').indexOf("quiz.objective === 'cloze_speak_chunk'") !== -1);
+  const groupJs = read('js/group.js');
+  const onPassStart = groupJs.indexOf('onPass()');
+  const onSkipStart = groupJs.indexOf('onSkip()');
+  const onPassBlock = groupJs.slice(onPassStart, onSkipStart);
+  const stayAt = onPassBlock.indexOf("item.meta.objective === 'cloze_speak_chunk'");
+  const leaveAt = onPassBlock.indexOf('leaveQuiz()');
+  assert.ok(stayAt !== -1);
+  assert.ok(leaveAt !== -1);
+  assert.ok(stayAt < leaveAt);
+  assert.ok(onPassBlock.indexOf('onLeave()') !== -1);
+  assert.ok(onPassBlock.indexOf('onLeave()') > stayAt);
   const yifa = JSON.parse(read('data/quizzes/yifa-to-spoken-target-goku-v1.json'));
   const nameQuiz = JSON.parse(read('data/quizzes/name-to-spoken-target-goku-v1.json'));
   assert.strictEqual(yifa.runtime_rules.play_official_chunk_audio_after_recording, false);
   assert.strictEqual(nameQuiz.runtime_rules.play_official_chunk_audio_after_recording, false);
 });
 
-test('the prompt is the cloze only, and 完成 passes then plays the chunk audio once', async function () {
+test('the prompt is the cloze only, and 完成 passes, plays, and keeps 聽番', async function () {
   installDom();
   installRecorder();
   const clock = installTimerCapture();
@@ -396,10 +432,12 @@ test('the prompt is the cloze only, and 完成 passes then plays the chunk audio
   const rootNode = document.createElement('div');
   let passed = 0;
   let skipped = 0;
+  let left = 0;
   try {
     QuizRunner.run(quiz, rootNode, {
       onPass: function () { passed += 1; },
       onSkip: function () { skipped += 1; },
+      onLeave: function () { left += 1; },
       context: {
         groupTitle: SENTENCE,
         groupSlug: 'goku-semai-roji',
@@ -433,6 +471,13 @@ test('the prompt is the cloze only, and 完成 passes then plays the chunk audio
     assert.strictEqual(ui.status.hidden, true);
     assert.strictEqual(ui.record.textContent, '開始錄音');
     assert.strictEqual(ui.done.hidden, true);
+    const parked = officialAudios(rootNode);
+    assert.strictEqual(parked.length, 1);
+    assert.strictEqual(parked[0]._plays, 0);
+    assert.strictEqual(parked[0].src, AUDIO);
+    assert.strictEqual(replayWrapOf(rootNode).hidden, true);
+    assert.strictEqual(buttonText(rootNode, '聽番').textContent, '聽番');
+    assert.strictEqual(buttonText(rootNode, '下一題').hidden, true);
     assert.strictEqual(officialAudios().length, 0);
     const report = QuizRunner.formatReport(quiz, {
       groupTitle: SENTENCE,
@@ -449,7 +494,8 @@ test('the prompt is the cloze only, and 完成 passes then plays the chunk audio
     await flush();
     assert.strictEqual(passed, 0);
     assert.strictEqual(calls.length, 0);
-    assert.strictEqual(officialAudios().length, 0);
+    assert.strictEqual(officialAudios(rootNode)[0]._plays, 0);
+    assert.strictEqual(replayWrapOf(rootNode).hidden, true);
 
     click(ui.record);
     await flush();
@@ -471,7 +517,9 @@ test('the prompt is the cloze only, and 完成 passes then plays the chunk audio
     assert.strictEqual(ui.done.hidden, false);
     assert.strictEqual(passed, 0);
     assert.strictEqual(calls.length, 0);
-    assert.strictEqual(officialAudios().length, 0);
+    assert.strictEqual(officialAudios(rootNode)[0]._plays, 0);
+    assert.strictEqual(replayWrapOf(rootNode).hidden, true);
+    assert.strictEqual(buttonText(rootNode, '下一題').hidden, true);
     const feedback = find(rootNode, function (node) {
       return node.className && String(node.className).indexOf('quiz-feedback') !== -1;
     });
@@ -479,18 +527,40 @@ test('the prompt is the cloze only, and 完成 passes then plays the chunk audio
 
     click(ui.done);
     assert.strictEqual(passed, 1);
+    assert.strictEqual(left, 0);
     assert.strictEqual(skipped, 0);
     assert.strictEqual(feedback.textContent, '');
     assert.ok(String(feedback.className).indexOf('bad') === -1);
-    const played = officialAudios();
+    const played = officialAudios(rootNode);
     assert.strictEqual(played.length, 1);
     assert.strictEqual(played[0].src, AUDIO);
     assert.strictEqual(played[0]._plays, 1);
+    assert.strictEqual(played[0].controls, true);
     assert.notStrictEqual(played[0].autoplay, true);
+    assert.strictEqual(played[0].getAttribute('aria-label'), '聽番');
+    assert.strictEqual(replayWrapOf(rootNode).hidden, false);
+    assert.strictEqual(buttonText(rootNode, '下一題').hidden, false);
+    assert.strictEqual(ui.done.hidden, true);
+    assert.strictEqual(ui.box.hidden, true);
+    assert.strictEqual(visibleText(rootNode).indexOf(NAME), -1);
+    assert.strictEqual(visibleText(rootNode).indexOf(IDLE_STATUS), -1);
+    assert.strictEqual(visibleText(rootNode).indexOf(AFTER_STATUS), -1);
+    assert.strictEqual(visibleText(rootNode).indexOf('寄去分析'), -1);
+    played[0].currentTime = 4;
+    click(buttonText(rootNode, '聽番'));
+    assert.strictEqual(played[0].currentTime, 0);
+    assert.strictEqual(played[0]._plays, 2);
+    assert.strictEqual(passed, 1);
+    assert.strictEqual(left, 0);
     click(ui.done);
     assert.strictEqual(passed, 1);
-    assert.strictEqual(officialAudios().length, 1);
-    assert.strictEqual(played[0]._plays, 1);
+    assert.strictEqual(officialAudios(rootNode).length, 1);
+    assert.strictEqual(played[0]._plays, 2);
+    click(buttonText(rootNode, '下一題'));
+    assert.strictEqual(left, 1);
+    assert.strictEqual(passed, 1);
+    click(buttonText(rootNode, '下一題'));
+    assert.strictEqual(left, 1);
     await flush();
     assert.strictEqual(calls.length, 1);
     assert.strictEqual(calls[0].url, QuizRunner.Q34_COMPLETION_RELAY_URL);
@@ -536,7 +606,8 @@ test('auto-stop and a missing mic do not pass or play the chunk audio', async fu
     assert.strictEqual(ui.record.textContent, '再錄一次');
     assert.strictEqual(passed, 0);
     assert.strictEqual(calls.length, 0);
-    assert.strictEqual(officialAudios().length, 0);
+    assert.strictEqual(officialAudios(rootNode)[0]._plays, 0);
+    assert.strictEqual(replayWrapOf(rootNode).hidden, true);
   } finally {
     clock.restore();
     delete global.fetch;
@@ -559,11 +630,45 @@ test('auto-stop and a missing mic do not pass or play the chunk audio', async fu
   assert.strictEqual(afterDeny.status.hidden, false);
   assert.ok(afterDeny.skip);
   assert.strictEqual(passedAgain, 0);
-  assert.strictEqual(officialAudios().length, 0);
+  assert.strictEqual(officialAudios(denied)[0]._plays, 0);
+  assert.strictEqual(replayWrapOf(denied).hidden, true);
   click(afterDeny.skip);
   assert.strictEqual(skipped, 1);
   assert.strictEqual(passedAgain, 0);
-  assert.strictEqual(officialAudios().length, 0);
+  assert.strictEqual(officialAudios(denied)[0]._plays, 0);
+  assert.strictEqual(replayWrapOf(denied).hidden, true);
+});
+
+test('a blocked first play still leaves 聽番, and the next tap plays', async function () {
+  installDom();
+  installRecorder();
+  const quiz = loadQuiz();
+  const rootNode = document.createElement('div');
+  let passed = 0;
+  QuizRunner.run(quiz, rootNode, { onPass: function () { passed += 1; } });
+  const audio = officialAudios(rootNode)[0];
+  let attempts = 0;
+  audio.play = function () {
+    attempts += 1;
+    if (attempts === 1) throw new Error('NotAllowedError');
+    audio._plays += 1;
+    return { then: function (ok) { if (ok) ok(); } };
+  };
+  const ui = uiOf(rootNode);
+  click(ui.record);
+  await flush();
+  click(ui.record);
+  click(ui.done);
+  assert.strictEqual(passed, 1);
+  assert.strictEqual(attempts, 1);
+  assert.strictEqual(audio._plays, 0);
+  assert.strictEqual(replayWrapOf(rootNode).hidden, false);
+  assert.strictEqual(buttonText(rootNode, '聽番').hidden, false);
+  assert.strictEqual(visibleText(rootNode).indexOf(NAME), -1);
+  click(buttonText(rootNode, '聽番'));
+  assert.strictEqual(attempts, 2);
+  assert.strictEqual(audio._plays, 1);
+  assert.strictEqual(passed, 1);
 });
 
 function finish() {

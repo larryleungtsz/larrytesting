@@ -75,6 +75,10 @@
   var CLOZE_SPEAK_OBJECTIVE = 'cloze_speak_chunk';
   var CLOZE_SPEAK_STEP_LABEL = '比1句 → 讀番句 chunk';
   var CLOZE_SPEAK_INSTRUCTION = '請讀出上面空位嘅日文';
+  // After 完成 the slide stays. 聽番 restarts the official chunk file.
+  // 下一題 is the leave control; the pass itself already happened.
+  var CLOZE_REPLAY_LABEL = '聽番';
+  var CLOZE_NEXT_LABEL = '下一題';
   // Flag plus the short text 日文. The flag is never shown alone.
   var NAME_SPOKEN_PROMPT_LABEL = YIFA_JP_FLAG + ' 日文';
   // One sentence. Pointing emoji is U+261D U+1F3FB (☝🏻). U+FE0F is absent.
@@ -2114,7 +2118,7 @@
    * Q39 is one page. The prompt is the pure Cantonese cloze, blank and all.
    * No Japanese orthography stays in that sentence. The chunk Name, the
    * translation, and the full gloss stay off the slide. Official chunk
-   * audio waits until 完成.
+   * audio waits until 完成, then stays on the slide for 聽番.
    */
   function clozeSpeakSlides(quiz) {
     var chunk = quiz && quiz.chunk && typeof quiz.chunk === 'object' ? quiz.chunk : {};
@@ -2459,25 +2463,19 @@
   }
 
   /**
-   * One play of the official chunk file. The element sits on document.body
-   * so leaving the slide does not stop it. Stop, auto-stop, retake, and
-   * 跳過 do not call this.
+   * Restart the official chunk file from the beginning. Q39 calls this
+   * from the 完成 tap and again from 聽番. The element stays on the slide.
+   * Stop, auto-stop, retake, and 跳過 do not call this. A blocked play()
+   * (mobile Safari can reject a one-shot play) leaves 聽番 in place.
    */
-  function playChunkAudioOnce(url) {
-    var src = url == null ? '' : String(url);
-    if (!src || typeof document === 'undefined' || typeof document.createElement !== 'function') return null;
-    var audio = document.createElement('audio');
-    audio.src = src;
-    audio.preload = 'auto';
-    audio.setAttribute('data-official-chunk-audio', '1');
-    if (document.body && typeof document.body.appendChild === 'function') document.body.appendChild(audio);
+  function replayOfficialChunk(audio) {
+    if (!audio) return;
+    try { audio.currentTime = 0; } catch (err) { /* a fresh element starts at 0 */ }
     try {
-      if (typeof audio.play === 'function') {
-        var started = audio.play();
-        if (started && typeof started.then === 'function') started.then(function () {}, function () {});
-      }
-    } catch (err) { /* a blocked play still counts as the one attempt */ }
-    return audio;
+      if (typeof audio.play !== 'function') return;
+      var started = audio.play();
+      if (started && typeof started.then === 'function') started.then(function () {}, function () {});
+    } catch (err2) { /* 聽番 stays so the learner can tap again */ }
   }
 
   /**
@@ -2767,6 +2765,7 @@
       playback.innerHTML = '';
     }
     dispose.completedTake = function () { return lastTake; };
+    dispose.box = box;
     return dispose;
   }
 
@@ -5526,35 +5525,89 @@
         // 5s cap, mic skip, and 完成 relay follow Q34. The gray status lines
         // about 評分 and 寄去分析 stay off this slide. Stop, the 5s auto-stop,
         // and 再錄一次 do not download, post, or play the official chunk
-        // file. 完成 posts the current take, passes immediately, then plays
-        // that file once.
+        // file. 完成 posts the current take and passes immediately, then
+        // plays that file. The slide stays up: 聽番 replays it. 下一題 leaves.
         var clozeText = slide.prompt != null ? String(slide.prompt) : '';
         var clozeInstruction = slide.instruction != null ? String(slide.instruction) : CLOZE_SPEAK_INSTRUCTION;
         var clozeChunk = quiz.chunk && typeof quiz.chunk === 'object' ? quiz.chunk : {};
         var clozeName = clozeChunk.name || clozeChunk.text || '';
+        var clozeUi = quiz.recording_ui && typeof quiz.recording_ui === 'object' ? quiz.recording_ui : {};
+        var replayLabel = clozeUi.official_replay_label ? String(clozeUi.official_replay_label) : CLOZE_REPLAY_LABEL;
+        var nextLabel = clozeUi.continue_label ? String(clozeUi.continue_label) : CLOZE_NEXT_LABEL;
+        var canReplay = slide.play_official_chunk_audio_on_pass !== false && !!slide.chunk_audio_url;
         body.appendChild(el('p', 'prompt cloze-speak-prompt', clozeText));
         body.appendChild(el('p', 'yifa-instruction', clozeInstruction));
+        var officialAudio = null;
+        var replayWrap = null;
+        var replayBtn = null;
+        if (canReplay) {
+          officialAudio = document.createElement('audio');
+          officialAudio.controls = true;
+          officialAudio.preload = 'auto';
+          officialAudio.autoplay = false;
+          officialAudio.loop = false;
+          officialAudio.src = slide.chunk_audio_url;
+          officialAudio.setAttribute('data-official-chunk-audio', '1');
+          officialAudio.setAttribute('aria-label', replayLabel);
+          try { officialAudio.playsInline = true; } catch (eInline) { /* ignore */ }
+          try { officialAudio.setAttribute('playsinline', ''); } catch (eInlineAttr) { /* ignore */ }
+          replayWrap = el('div', 'cloze-official-replay');
+          replayWrap.hidden = true;
+          replayBtn = el('button', 'btn cloze-replay', replayLabel);
+          replayBtn.type = 'button';
+          replayBtn.addEventListener('click', function () {
+            replayOfficialChunk(officialAudio);
+          });
+          replayWrap.appendChild(replayBtn);
+          replayWrap.appendChild(officialAudio);
+          if (typeof officialAudio.load === 'function') {
+            try { officialAudio.load(); } catch (eLoad) { /* playback still starts from 完成 or 聽番 */ }
+          }
+        }
         var clozeTakes = 0;
         var clozeRecording = false;
+        var clozePassed = false;
         var clozeLeft = false;
         var clozeDone = el('button', 'btn btn-primary', YIFA_DONE_LABEL);
         clozeDone.type = 'button';
         clozeDone.hidden = true;
+        var clozeNext = el('button', 'btn btn-primary cloze-next', nextLabel);
+        clozeNext.type = 'button';
+        clozeNext.hidden = true;
         clozeDone.addEventListener('click', function () {
-          if (clozeLeft || clozeRecording || clozeTakes < 1) return;
-          clozeLeft = true;
+          if (clozePassed || clozeLeft || clozeRecording || clozeTakes < 1) return;
+          clozePassed = true;
           var take = disposeRecorder && typeof disposeRecorder.completedTake === 'function'
             ? disposeRecorder.completedTake()
             : null;
+          clozeDone.hidden = true;
+          if (disposeRecorder && disposeRecorder.box) disposeRecorder.box.hidden = true;
+          if (replayWrap) replayWrap.hidden = false;
+          clozeNext.hidden = false;
+          if (canReplay && officialAudio) {
+            try { replayOfficialChunk(officialAudio); } catch (e16) { /* 聽番 stays if play() is blocked */ }
+          }
+          if (replayBtn && typeof replayBtn.scrollIntoView === 'function') {
+            try {
+              replayBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            } catch (e17) {
+              try { replayBtn.scrollIntoView(false); } catch (e18) { /* ignore */ }
+            }
+          }
+          releaseRecorder();
+          try { postQ34Completion(quiz, take); } catch (e15) { /* relay must not block 完成 */ }
+          if (hooks.onPass) hooks.onPass(quiz);
+        });
+        clozeNext.addEventListener('click', function () {
+          if (!clozePassed || clozeLeft) return;
+          clozeLeft = true;
+          if (officialAudio && typeof officialAudio.pause === 'function') {
+            try { officialAudio.pause(); } catch (ePause) { /* ignore */ }
+          }
           try {
             if (typeof global.scrollTo === 'function') global.scrollTo(0, 0);
           } catch (e14) { /* ignore */ }
-          releaseRecorder();
-          try { postQ34Completion(quiz, take); } catch (e15) { /* relay must not block 完成 */ }
-          if (slide.play_official_chunk_audio_on_pass !== false && slide.chunk_audio_url) {
-            try { playChunkAudioOnce(slide.chunk_audio_url); } catch (e16) { /* audio must not block 完成 */ }
-          }
-          if (hooks.onPass) hooks.onPass(quiz);
+          if (typeof hooks.onLeave === 'function') hooks.onLeave(quiz);
         });
         disposeRecorder = mountYifaRecorder(body, {
           qNumber: quiz.q_number || 'Q39',
@@ -5573,12 +5626,12 @@
             if (!clozeDone || typeof clozeDone.scrollIntoView !== 'function') return;
             try {
               clozeDone.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-            } catch (e17) {
-              try { clozeDone.scrollIntoView(false); } catch (e18) { /* ignore */ }
+            } catch (e19) {
+              try { clozeDone.scrollIntoView(false); } catch (e20) { /* ignore */ }
             }
           },
           onSkip: function () {
-            if (clozeLeft || clozeRecording) return;
+            if (clozePassed || clozeLeft || clozeRecording) return;
             clozeLeft = true;
             try {
               if (typeof global.scrollTo === 'function') global.scrollTo(0, 0);
@@ -5588,6 +5641,8 @@
           },
         });
         body.appendChild(clozeDone);
+        if (replayWrap) body.appendChild(replayWrap);
+        body.appendChild(clozeNext);
         return;
       }
 
@@ -5646,6 +5701,8 @@
     CLOZE_SPEAK_OBJECTIVE: CLOZE_SPEAK_OBJECTIVE,
     CLOZE_SPEAK_STEP_LABEL: CLOZE_SPEAK_STEP_LABEL,
     CLOZE_SPEAK_INSTRUCTION: CLOZE_SPEAK_INSTRUCTION,
+    CLOZE_REPLAY_LABEL: CLOZE_REPLAY_LABEL,
+    CLOZE_NEXT_LABEL: CLOZE_NEXT_LABEL,
     drawYueExamplePair: drawYueExamplePair,
     drawYueExamplePage: drawYueExamplePage,
     gradeYueExampleSelection: gradeYueExampleSelection,
