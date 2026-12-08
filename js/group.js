@@ -19,8 +19,8 @@
       : Promise.resolve();
   const [groupsRes, manifestRes, scheduleRes] = await Promise.all([
     fetch('data/groups.json'),
-    fetch('data/manifest.json?v=20261208q37pickv2'),
-    fetch('data/schedule.json?v=20261208q37pickv2'),
+    fetch('data/manifest.json?v=20261208q37pickoff'),
+    fetch('data/schedule.json?v=20261208q37pickoff'),
     syncReady,
   ]);
   const groupsData = await groupsRes.json();
@@ -457,7 +457,7 @@
   function quizCacheQuery(meta) {
     const file = meta && meta.file ? String(meta.file) : '';
     if (file.indexOf('yifa-to-yue-example-') !== -1) return '?v=20261208q36blank4';
-    if (file.indexOf('q37-') !== -1 && file.indexOf('mixed-pick') !== -1) return '?v=20261208q37pickv2';
+    if (file.indexOf('q37-') !== -1 && file.indexOf('mixed-pick') !== -1) return '?v=20261208q37pickoff';
     if (file.indexOf('q37-') !== -1 && file.indexOf('mixed-classify') !== -1) return '?v=20261208q37off';
     return '';
   }

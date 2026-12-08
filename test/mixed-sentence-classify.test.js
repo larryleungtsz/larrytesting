@@ -1,8 +1,10 @@
 /**
  * Q37 mixed_sentence_to_yifa_classification.
  * The ten quiz JSON files stay on disk. None of them are in the practice
- * manifest, so goku-semai-roji does not serve Q37. The schedule still
- * lists mixed_sentence_to_yifa_classification at chunk T01.
+ * manifest, so goku-semai-roji does not serve Q37 classify. The ten
+ * yifa_to_mixed_sentence_pick quizzes also stay on disk and out of the
+ * manifest. The schedule still lists mixed_sentence_to_yifa_classification
+ * at chunk T01.
  * pronunciation-contrast-aru-v1 stays on the practice manifest.
  *   node test/mixed-sentence-classify.test.js
  */
@@ -362,17 +364,7 @@ test('the shipped Q37 quiz keeps the draft draw and stays off the hidden Cantone
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), [
-    'q37-goku-mixed-pick-v2',
-    'q37-semai-mixed-pick-v2',
-    'q37-rojino-mixed-pick-v2',
-    'q37-okuni-mixed-pick-v2',
-    'q37-hissorito-mixed-pick-v2',
-    'q37-aru-mixed-pick-v2',
     'pronunciation-contrast-aru-v1',
-    'q37-misede-mixed-pick-v2',
-    'q37-sukoshidemo-mixed-pick-v2',
-    'q37-kiwonukuto-mixed-pick-v2',
-    'q37-miotoshiteshimau-mixed-pick-v2',
   ]);
   [
     'q37-goku-mixed-classify-v1',
@@ -390,6 +382,25 @@ test('the shipped Q37 quiz keeps the draft draw and stays off the hidden Cantone
     assert.ok(!due.some(function (row) { return row.quiz_id === id; }), id);
     assert.ok(!manifest.quizzes.some(function (row) { return row.quiz_id === id; }), id);
   });
+  [
+    'q37-goku-mixed-pick-v2',
+    'q37-semai-mixed-pick-v2',
+    'q37-rojino-mixed-pick-v2',
+    'q37-okuni-mixed-pick-v2',
+    'q37-hissorito-mixed-pick-v2',
+    'q37-aru-mixed-pick-v2',
+    'q37-misede-mixed-pick-v2',
+    'q37-sukoshidemo-mixed-pick-v2',
+    'q37-kiwonukuto-mixed-pick-v2',
+    'q37-miotoshiteshimau-mixed-pick-v2',
+  ].forEach(function (id) {
+    assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
+    assert.ok(!due.some(function (row) { return row.quiz_id === id; }), id);
+    assert.ok(!manifest.quizzes.some(function (row) { return row.quiz_id === id; }), id);
+  });
+  assert.ok(!manifest.quizzes.some(function (row) {
+    return row.objective === 'yifa_to_mixed_sentence_pick';
+  }));
 });
 
 test('bins stay 極其 then 極之 and cards are the three mixed sentences', function () {

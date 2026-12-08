@@ -1,6 +1,6 @@
 /**
  * Q37 譯法 → 揀返日廣混合句 on the test site.
- * Ten chunk quizzes, 56 pages, registered on goku-semai-roji.
+ * Ten chunk quizzes, 56 pages, stay on disk and out of goku-semai-roji.
  * The official objective id stays null. Each page draws k in {1, 2, 3}
  * mixed sentences and (4-k) hard-swap distractors at runtime.
  * v2 prompt is 「以下邊個正確」. The short name stays off the learner stem.
@@ -60,7 +60,7 @@ function read(rel) {
 
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const PROMPT = '以下邊個正確';
-const CACHE = '20261208q37pickv2';
+const CACHE = '20261208q37pickoff';
 const FAIL = '情況不對';
 const TITLE = '譯法 → 揀返日廣混合句';
 const CHUNKS = [
@@ -76,7 +76,7 @@ const CHUNKS = [
   ['miotoshiteshimau', 10, '見落としてしまう', 4, '880e53bf1a393c13aa3a42c2b43e033671b1fbd83132207c56aacd5a690a4030'],
 ];
 const PICK_IDS = CHUNKS.map(function (row) { return 'q37-' + row[0] + '-mixed-pick-v2'; });
-const PRACTICE_IDS = PICK_IDS.slice(0, 6).concat(['pronunciation-contrast-aru-v1']).concat(PICK_IDS.slice(6));
+const PRACTICE_IDS = ['pronunciation-contrast-aru-v1'];
 const CLASSIFY_IDS = CHUNKS.map(function (row) { return 'q37-' + row[0] + '-mixed-classify-v1'; });
 
 function loadQuiz(roman) {
@@ -229,7 +229,7 @@ function statusText(rootNode) {
   return node ? node.textContent : '';
 }
 
-test('ten pick quizzes keep the draft pools and register on the practice group', function () {
+test('ten pick quizzes keep the draft pools and stay off the practice group', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
   let pages = 0;
@@ -319,23 +319,29 @@ test('ten pick quizzes keep the draft pools and register on the practice group',
       });
     });
     const rel = 'data/quizzes/' + quiz.quiz_id + '.json';
+    assert.ok(fs.existsSync(path.join(root, rel)), roman);
     const meta = manifest.quizzes.filter(function (item) { return item.quiz_id === quiz.quiz_id; });
-    assert.strictEqual(meta.length, 1, roman);
-    assert.strictEqual(meta[0].objective, 'yifa_to_mixed_sentence_pick');
-    assert.strictEqual(meta[0].kind, 'chunk');
-    assert.strictEqual(meta[0].chunk_id, id);
-    assert.strictEqual(meta[0].sentence, SENTENCE);
-    assert.strictEqual(meta[0].file, rel);
+    assert.strictEqual(meta.length, 0, roman);
+    assert.ok(!manifest.quizzes.some(function (item) {
+      return item.quiz_id === quiz.quiz_id ||
+        item.file === rel ||
+        item.objective === 'yifa_to_mixed_sentence_pick';
+    }), roman);
   });
   assert.strictEqual(pages, 56);
-  assert.strictEqual(manifest.quizzes.length, 11);
+  assert.strictEqual(manifest.quizzes.length, 1);
   assert.deepStrictEqual(manifest.quizzes.map(function (item) { return item.quiz_id; }), PRACTICE_IDS);
+  PICK_IDS.forEach(function (pickId) {
+    assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + pickId + '.json')), pickId);
+    assert.ok(!manifest.quizzes.some(function (item) { return item.quiz_id === pickId; }), pickId);
+  });
   CLASSIFY_IDS.forEach(function (id) {
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
     assert.ok(!manifest.quizzes.some(function (item) { return item.quiz_id === id; }), id);
   });
   assert.ok(!manifest.quizzes.some(function (item) {
-    return item.objective === 'mixed_sentence_to_yifa_classification' ||
+    return item.objective === 'yifa_to_mixed_sentence_pick' ||
+      item.objective === 'mixed_sentence_to_yifa_classification' ||
       item.objective === 'yifa_to_yue_example' ||
       item.objective === 'yifa_to_spoken_target' ||
       item.objective === 'name_to_spoken_target' ||
@@ -573,7 +579,7 @@ test('each drawn k passes only the exact correct set, and the last page finishes
   }, Promise.resolve());
 });
 
-test('a fresh practice queue is the ten pick quizzes plus ある Q33', function () {
+test('a fresh practice queue is only ある Q33; the ten pick quizzes stay off', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
   const now = Date.parse('2026-12-08T12:00:00+08:00');
@@ -594,6 +600,12 @@ test('a fresh practice queue is the ten pick quizzes plus ある Q33', function 
     return Schedule.compareDueQueueItems({ meta: a }, { meta: b });
   });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), PRACTICE_IDS);
+  PICK_IDS.forEach(function (id) {
+    assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
+    assert.ok(!due.some(function (meta) { return meta.quiz_id === id; }), id);
+    assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
+  });
+  assert.ok(!due.some(function (meta) { return meta.objective === 'yifa_to_mixed_sentence_pick'; }));
 });
 
 function finish() {
