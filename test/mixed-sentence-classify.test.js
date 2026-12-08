@@ -1,8 +1,9 @@
 /**
  * Q37 mixed_sentence_to_yifa_classification.
- * q37-goku-mixed-classify-v1 stays on chunk 1. Nine more live quizzes
- * cover chunks 2–10. ある pronunciation-contrast-aru-v1 stays on the
- * practice manifest and is practiced after the ある Q37.
+ * The ten quiz JSON files stay on disk. None of them are in the practice
+ * manifest, so goku-semai-roji does not serve Q37. The schedule still
+ * lists mixed_sentence_to_yifa_classification at chunk T01.
+ * pronunciation-contrast-aru-v1 stays on the practice manifest.
  *   node test/mixed-sentence-classify.test.js
  */
 'use strict';
@@ -315,14 +316,12 @@ test('the shipped Q37 quiz keeps the draft draw and stays off the hidden Cantone
     assert.strictEqual(raw.indexOf(line), -1, line);
   });
   const meta = manifest.quizzes.filter(function (row) { return row.quiz_id === quiz.quiz_id; });
-  assert.strictEqual(meta.length, 1);
-  assert.strictEqual(meta[0].objective, 'mixed_sentence_to_yifa_classification');
-  assert.strictEqual(meta[0].kind, 'chunk');
-  assert.strictEqual(meta[0].level, 1);
-  assert.strictEqual(meta[0].variant, 1);
-  assert.strictEqual(meta[0].chunk_id, 1);
-  assert.strictEqual(meta[0].sentence, SENTENCE);
-  assert.strictEqual(meta[0].file, 'data/quizzes/q37-goku-mixed-classify-v1.json');
+  assert.strictEqual(meta.length, 0);
+  assert.ok(!manifest.quizzes.some(function (row) {
+    return row.quiz_id === quiz.quiz_id ||
+      row.file === 'data/quizzes/q37-goku-mixed-classify-v1.json' ||
+      row.objective === 'mixed_sentence_to_yifa_classification';
+  }));
   const aru = manifest.quizzes.filter(function (row) { return row.quiz_id === 'pronunciation-contrast-aru-v1'; });
   assert.strictEqual(aru.length, 1);
   assert.strictEqual(aru[0].objective, 'pronunciation_contrast');
@@ -338,6 +337,16 @@ test('the shipped Q37 quiz keeps the draft draw and stays off the hidden Cantone
   assert.ok(Schedule.compareObjectives('mixed_sentence_to_yifa_classification', 'pronunciation_contrast') < 0);
   const now = Date.parse('2026-12-08T12:00:00+08:00');
   const fresh = { stageIndex: 0, lastCompletedAt: null };
+  assert.deepStrictEqual(Schedule.dueStages({
+    objective: 'mixed_sentence_to_yifa_classification',
+    kind: 'chunk',
+    schedule: schedule,
+    chunkState: fresh,
+    completedStages: [],
+    now: now,
+    admitted: true,
+    skipped: false,
+  }), ['T01']);
   const due = manifest.quizzes.filter(function (row) {
     return Schedule.dueStages({
       objective: row.objective,
@@ -352,18 +361,24 @@ test('the shipped Q37 quiz keeps the draft draw and stays off the hidden Cantone
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), [
+    'pronunciation-contrast-aru-v1',
+  ]);
+  [
     'q37-goku-mixed-classify-v1',
     'q37-semai-mixed-classify-v1',
     'q37-rojino-mixed-classify-v1',
     'q37-okuni-mixed-classify-v1',
     'q37-hissorito-mixed-classify-v1',
     'q37-aru-mixed-classify-v1',
-    'pronunciation-contrast-aru-v1',
     'q37-misede-mixed-classify-v1',
     'q37-sukoshidemo-mixed-classify-v1',
     'q37-kiwonukuto-mixed-classify-v1',
     'q37-miotoshiteshimau-mixed-classify-v1',
-  ]);
+  ].forEach(function (id) {
+    assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
+    assert.ok(!due.some(function (row) { return row.quiz_id === id; }), id);
+    assert.ok(!manifest.quizzes.some(function (row) { return row.quiz_id === id; }), id);
+  });
 });
 
 test('bins stay 極其 then 極之 and cards are the three mixed sentences', function () {
@@ -615,8 +630,8 @@ const NINE = [
 test('the other nine Q37 quizzes keep the draft draw, left passage-group bin, and hidden Cantonese', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const goku = manifest.quizzes.filter(function (row) { return row.quiz_id === 'q37-goku-mixed-classify-v1'; });
-  assert.strictEqual(goku.length, 1);
-  assert.strictEqual(goku[0].chunk_id, 1);
+  assert.strictEqual(goku.length, 0);
+  assert.ok(fs.existsSync(path.join(root, 'data/quizzes/q37-goku-mixed-classify-v1.json')));
   NINE.forEach(function (spec) {
     const rel = 'data/quizzes/' + spec.quiz_id + '.json';
     const raw = read(rel);
@@ -655,14 +670,12 @@ test('the other nine Q37 quizzes keep the draft draw, left passage-group bin, an
     assert.strictEqual(raw.indexOf('"status"'), -1);
     assert.strictEqual(raw.indexOf(spec.hidden), -1, spec.hidden);
     const meta = manifest.quizzes.filter(function (row) { return row.quiz_id === spec.quiz_id; });
-    assert.strictEqual(meta.length, 1);
-    assert.strictEqual(meta[0].objective, 'mixed_sentence_to_yifa_classification');
-    assert.strictEqual(meta[0].kind, 'chunk');
-    assert.strictEqual(meta[0].level, 1);
-    assert.strictEqual(meta[0].variant, 1);
-    assert.strictEqual(meta[0].chunk_id, spec.chunk_id);
-    assert.strictEqual(meta[0].sentence, SENTENCE);
-    assert.strictEqual(meta[0].file, rel);
+    assert.strictEqual(meta.length, 0);
+    assert.ok(!manifest.quizzes.some(function (row) {
+      return row.quiz_id === spec.quiz_id ||
+        row.file === rel ||
+        row.objective === 'mixed_sentence_to_yifa_classification';
+    }));
     const prev = Math.random;
     Math.random = function () { return 0; };
     try {
