@@ -1,0 +1,856 @@
+{
+  "quiz_id": "q37-aru-mixed-pick-v1",
+  "objective": "yifa_to_mixed_sentence_pick",
+  "official_objective_id": null,
+  "objective_status": "pending-lock",
+  "objective_note": "官方 objective id 仍未鎖定；草稿暫用 yifa_to_mixed_sentence_pick；唔好捏造官方 id。",
+  "objective_key_note": "測試站 runner 用嘅內部 key。唔係官方 objective id。official_objective_id 仍然係 null。",
+  "objective_name": "譯法 → 揀返日廣混合句",
+  "q_number": "Q37",
+  "question_title": "譯法 → 揀返日廣混合句",
+  "question_title_note": "題名鎖為「譯法 → 揀返日廣混合句」；揀＝U+63C0。",
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 6,
+    "text": "ある",
+    "name": "ある",
+    "roman": "aru",
+    "lexicon_url": "https://app.notion.com/p/4013b2a7295681cd8108c4b3a4e31651"
+  },
+  "item_spec": {
+    "prompt": "以下邊句例子啱",
+    "surface": {
+      "show_yifa_short_only": true,
+      "label_above_short": "譯法",
+      "hide_chunk_name": true,
+      "hide_japanese_example_aside_from_mixed": true,
+      "hide_full_cantonese": true,
+      "hide_audio": true,
+      "options_are_jp_yue_mixed_sentences": true,
+      "target_jp_word_kept_verbatim_in_options": true
+    },
+    "answer_format": "4 選項；正解數 runtime random 1–3（從正解池 3 條抽 k）；干擾抽 (4−k) 湊滿 4",
+    "grading": {
+      "require_fixed_selection_count_before_check": false,
+      "pass_requires_all_drawn_correct_and_no_distractors": true,
+      "pass_note": "提交後須啱晒該次抽出嘅全部正解，且唔好揀干擾，先過關",
+      "on_fail_message": "情況不對",
+      "on_fail_allow_retry": true,
+      "on_fail_do_not_reveal_answers": true,
+      "on_pass_go_to_next_page": true
+    },
+    "correct_selection_rule": "從該頁 correct_pool（3 條混合句）於 runtime 隨機抽 k∈{1,2,3} 做正解；草稿唔鎖死 k／抽邊條。",
+    "distractor_rule": "用該頁 distractor_pool（AG 同 tid 4 條）於 runtime 抽 (4−k) 湊滿總選項 4；只用 AG 池，唔自造。",
+    "notes": [
+      "舊 Q37 classify／兩格分類規格作廢；本檔係 pick 規格。",
+      "唔用完整粵譯做選項；唔 blank。",
+      "ひっそりと S2-T2-E3 正解用 sentence_without_note。",
+      "干擾 soft 項照用（QD PASS with soft）；唔自行洗 soft。"
+    ]
+  },
+  "page_order": "follow_inventory_tid_order",
+  "page_order_note": "pages 順序跟 inventory 該 chunk 嘅 tid 序；runtime 可另議是否 randomize。",
+  "page_count": 8,
+  "pages": [
+    {
+      "sense": "S1",
+      "sense_label": "存在／位於某處",
+      "sense_title": "ある｜S1｜存在／位於某處",
+      "tid": "S1-T1",
+      "yifa_short": "喺",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a7295681b1afa6d50240c40866",
+      "learner_surface": {
+        "show_yifa_short_only": true,
+        "yifa_short": "喺",
+        "hide_chunk_name": true,
+        "hide_full_cantonese": true,
+        "hide_audio": true,
+        "options_are_mixed_sentences": true
+      },
+      "correct_pool": [
+        {
+          "id": "S1-T1-E1",
+          "mixed_sentence": "你條車匙就ある玄關個鞋櫃面，出門唔好又搵唔到。",
+          "paired_yue": "你條車匙就喺玄關個鞋櫃面，出門唔好又搵唔到。",
+          "source_field": "text"
+        },
+        {
+          "id": "S1-T1-E2",
+          "mixed_sentence": "間郵政局ある醫院正門對面，過條馬路就行到。",
+          "paired_yue": "間郵政局喺醫院正門對面，過條馬路就行到。",
+          "source_field": "text"
+        },
+        {
+          "id": "S1-T1-E3",
+          "mixed_sentence": "份最新簡報嘅備份檔ある共用雲端個資料夾入面，你直接下載就得。",
+          "paired_yue": "份最新簡報嘅備份檔喺共用雲端個資料夾入面，你直接下載就得。",
+          "source_field": "text"
+        }
+      ],
+      "distractor_pool": [
+        {
+          "id": "D1",
+          "mixed_sentence": "呢款新出嘅平板電腦ある防藍光護眼模式，睇耐啲電子書都唔易眼攰。",
+          "why_wrong": "講緊產品具備某項功能，屬「有（擁有）」而唔係位於某處。"
+        },
+        {
+          "id": "D2",
+          "mixed_sentence": "禮拜六下晝社區禮堂ある一場免費陶藝班，想學嘅街坊可以提早報名。",
+          "why_wrong": "講緊場地舉行活動，屬「有（舉行／發生）」而唔係物件「喺」邊度。"
+        },
+        {
+          "id": "D3",
+          "mixed_sentence": "呢條新起嘅行車隧道全長ある六公里，揸車穿過去幾分鐘就搞掂。",
+          "why_wrong": "講緊隧道嘅長度尺度，屬「有（數量／尺度）」而唔係表示位置。"
+        },
+        {
+          "id": "D4",
+          "mixed_sentence": "呢樽陳年花雕酒一開蓋就ある陣濃郁嘅梅子香，拎嚟蒸大閘蟹一流。",
+          "why_wrong": "形容酒散發某種香氣，屬「帶有」而唔係表示所在地點。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw_min": 1,
+        "draw_max": 3,
+        "draw_range": [
+          1,
+          2,
+          3
+        ],
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+      },
+      "draw_rules": {
+        "total_options": 4,
+        "correct_k": "random_1_to_3",
+        "distractors_count": "4_minus_k",
+        "shuffle_options": true,
+        "distractor_source": "ag_pool_only_same_tid"
+      },
+      "grading": {
+        "require_fixed_selection_count_before_check": false,
+        "pass_requires_all_drawn_correct_and_no_distractors": true,
+        "on_fail_message": "情況不對",
+        "on_fail_allow_retry": true,
+        "on_fail_do_not_reveal_answers": true,
+        "on_pass_go_to_next_page": true
+      },
+      "demo_draw_example_not_locked": {
+        "k": 2,
+        "note": "僅示範；runtime 須重抽",
+        "correct_ids": [
+          "S1-T1-E1",
+          "S1-T1-E2"
+        ],
+        "distractor_ids": [
+          "D1",
+          "D2"
+        ]
+      }
+    },
+    {
+      "sense": "S1",
+      "sense_label": "存在／位於某處",
+      "sense_title": "ある｜S1｜存在／位於某處",
+      "tid": "S1-T2",
+      "yifa_short": "有（存在）",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a7295681b1afa6d50240c40866",
+      "learner_surface": {
+        "show_yifa_short_only": true,
+        "yifa_short": "有（存在）",
+        "hide_chunk_name": true,
+        "hide_full_cantonese": true,
+        "hide_audio": true,
+        "options_are_mixed_sentences": true
+      },
+      "correct_pool": [
+        {
+          "id": "S1-T2-E1",
+          "mixed_sentence": "屋苑樓下ある一間廿四小時自助洗衣場，幾夜洗衫都方便。",
+          "paired_yue": "屋苑樓下有一間廿四小時自助洗衣場，幾夜洗衫都方便。",
+          "source_field": "text"
+        },
+        {
+          "id": "S1-T2-E2",
+          "mixed_sentence": "客廳天花板牆角ある條細裂紋，落大雨之前最好搵師傅睇下。",
+          "paired_yue": "客廳天花板牆角有條細裂紋，落大雨之前最好搵師傅睇下。",
+          "source_field": "text"
+        },
+        {
+          "id": "S1-T2-E3",
+          "mixed_sentence": "走廊尾左邊ある個走火梯出口，緊急情況可以直接落去地下。",
+          "paired_yue": "走廊尾左邊有個走火梯出口，緊急情況可以直接落去地下。",
+          "source_field": "text"
+        }
+      ],
+      "distractor_pool": [
+        {
+          "id": "D1",
+          "mixed_sentence": "你本護照明明ある書房最頂嗰格抽屜，頭先我幫你執嘢嗰陣先見到。",
+          "why_wrong": "講特定物件位於邊個位置，應用「喺」而唔係存在句「有（存在）」。"
+        },
+        {
+          "id": "D2",
+          "mixed_sentence": "阿明做開舞台音響，對調較現場混音好ある心得，問佢意見實冇錯。",
+          "why_wrong": "講人具備專業心得，屬「有（擁有）」而唔係某處存在實物。"
+        },
+        {
+          "id": "D3",
+          "mixed_sentence": "呢排天氣忽冷忽熱特別易ある突發過敏，出街記得袋定支藥膏穩陣啲。",
+          "why_wrong": "講身體出現突發狀況，屬「發生」而唔係空間上存在某樣嘢。"
+        },
+        {
+          "id": "D4",
+          "mixed_sentence": "呢幅清代手繡掛畫嘅市場估價已經ある五十萬，拍賣當日分分鐘再搶高。",
+          "why_wrong": "講估價達到某個金額尺度，屬「去到」而唔係存在於某處。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw_min": 1,
+        "draw_max": 3,
+        "draw_range": [
+          1,
+          2,
+          3
+        ],
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+      },
+      "draw_rules": {
+        "total_options": 4,
+        "correct_k": "random_1_to_3",
+        "distractors_count": "4_minus_k",
+        "shuffle_options": true,
+        "distractor_source": "ag_pool_only_same_tid"
+      },
+      "grading": {
+        "require_fixed_selection_count_before_check": false,
+        "pass_requires_all_drawn_correct_and_no_distractors": true,
+        "on_fail_message": "情況不對",
+        "on_fail_allow_retry": true,
+        "on_fail_do_not_reveal_answers": true,
+        "on_pass_go_to_next_page": true
+      },
+      "demo_draw_example_not_locked": {
+        "k": 2,
+        "note": "僅示範；runtime 須重抽",
+        "correct_ids": [
+          "S1-T2-E1",
+          "S1-T2-E2"
+        ],
+        "distractor_ids": [
+          "D1",
+          "D2"
+        ]
+      }
+    },
+    {
+      "sense": "S2",
+      "sense_label": "擁有／具備（條件、資源、特質）",
+      "sense_title": "ある｜S2｜擁有／具備（條件、資源、特質）",
+      "tid": "S2-T1",
+      "yifa_short": "有（擁有）",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a7295681dba0edd62e727d3325",
+      "learner_surface": {
+        "show_yifa_short_only": true,
+        "yifa_short": "有（擁有）",
+        "hide_chunk_name": true,
+        "hide_full_cantonese": true,
+        "hide_audio": true,
+        "options_are_mixed_sentences": true
+      },
+      "correct_pool": [
+        {
+          "id": "S2-T1-E1",
+          "mixed_sentence": "佢做過五年物流管理，對處理跨國清關好ある經驗。",
+          "paired_yue": "佢做過五年物流管理，對處理跨國清關好有經驗。",
+          "source_field": "text"
+        },
+        {
+          "id": "S2-T1-E2",
+          "mixed_sentence": "呢對行山鞋鞋底ある防滑紋，行濕滑石面穩陣好多。",
+          "paired_yue": "呢對行山鞋鞋底有防滑紋，行濕滑石面穩陣好多。",
+          "source_field": "text"
+        },
+        {
+          "id": "S2-T1-E3",
+          "mixed_sentence": "今次比賽對手好強，但佢練習咗大半年，心裡面都幾ある把握。",
+          "paired_yue": "今次比賽對手好強，但佢練習咗大半年，心裡面都幾有把握。",
+          "source_field": "text"
+        }
+      ],
+      "distractor_pool": [
+        {
+          "id": "D1",
+          "mixed_sentence": "把裁縫較剪一直ある睡房衣櫃側邊個掛袋，你想剪線頭直接拎就得。",
+          "why_wrong": "講物件擺放嘅具體位置，屬「喺」而唔係擁有條件或特質。"
+        },
+        {
+          "id": "D2",
+          "mixed_sentence": "公園噴水池對面ある個免費飲水機，跑完步可以直接斟水飲。",
+          "why_wrong": "講某個地點附近設有設施，屬空間「有（存在）」而唔係擁有特質或條件。"
+        },
+        {
+          "id": "D3",
+          "mixed_sentence": "下個禮拜五晚大會堂ある一場慈善合唱演奏，啲飛聽講早幾日已經賣晒。",
+          "why_wrong": "講場地舉行公開活動，屬「有（舉行／發生）」而唔係具備某種條件。"
+        },
+        {
+          "id": "D4",
+          "mixed_sentence": "由渡輪碼頭坐快船過去外島嘅航程ある四十五分鐘，暈船浪記得食定藥。",
+          "why_wrong": "講航程嘅時間長度，屬「有（數量／尺度）」而唔係擁有資源或特質。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw_min": 1,
+        "draw_max": 3,
+        "draw_range": [
+          1,
+          2,
+          3
+        ],
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+      },
+      "draw_rules": {
+        "total_options": 4,
+        "correct_k": "random_1_to_3",
+        "distractors_count": "4_minus_k",
+        "shuffle_options": true,
+        "distractor_source": "ag_pool_only_same_tid"
+      },
+      "grading": {
+        "require_fixed_selection_count_before_check": false,
+        "pass_requires_all_drawn_correct_and_no_distractors": true,
+        "on_fail_message": "情況不對",
+        "on_fail_allow_retry": true,
+        "on_fail_do_not_reveal_answers": true,
+        "on_pass_go_to_next_page": true
+      },
+      "demo_draw_example_not_locked": {
+        "k": 2,
+        "note": "僅示範；runtime 須重抽",
+        "correct_ids": [
+          "S2-T1-E1",
+          "S2-T1-E2"
+        ],
+        "distractor_ids": [
+          "D1",
+          "D2"
+        ]
+      }
+    },
+    {
+      "sense": "S2",
+      "sense_label": "擁有／具備（條件、資源、特質）",
+      "sense_title": "ある｜S2｜擁有／具備（條件、資源、特質）",
+      "tid": "S2-T2",
+      "yifa_short": "帶有",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a7295681dba0edd62e727d3325",
+      "learner_surface": {
+        "show_yifa_short_only": true,
+        "yifa_short": "帶有",
+        "hide_chunk_name": true,
+        "hide_full_cantonese": true,
+        "hide_audio": true,
+        "options_are_mixed_sentences": true
+      },
+      "correct_pool": [
+        {
+          "id": "S2-T2-E1",
+          "mixed_sentence": "呢張新買嘅實木書枱ある陣淡淡嘅杉木香，聞落好舒服。",
+          "paired_yue": "呢張新買嘅實木書枱帶有陣淡淡嘅杉木香，聞落好舒服。",
+          "source_field": "text"
+        },
+        {
+          "id": "S2-T2-E2",
+          "mixed_sentence": "呢款非洲單品咖啡豆沖出嚟ある少少莓果酸味，唔會太苦。",
+          "paired_yue": "呢款非洲單品咖啡豆沖出嚟帶有少少莓果酸味，唔會太苦。",
+          "source_field": "text"
+        },
+        {
+          "id": "S2-T2-E3",
+          "mixed_sentence": "佢講嗰句說話表面客氣，聽真啲其實ある幾分諷刺。",
+          "paired_yue": "佢講嗰句說話表面客氣，聽真啲其實帶有幾分諷刺。",
+          "source_field": "text"
+        }
+      ],
+      "distractor_pool": [
+        {
+          "id": "D1",
+          "mixed_sentence": "佢考齊三個國際註冊工程師牌，喺行內相當ある資歷，大公司爭住請佢。",
+          "why_wrong": "講具備專業資格同資歷，屬「有（擁有）」而唔係語氣或氣味嘅「帶有」。"
+        },
+        {
+          "id": "D2",
+          "mixed_sentence": "份簽妥嘅租舖合約就ある客廳矮茶几個透明膠套入面，你直接拎走就得。",
+          "why_wrong": "講文件擺放嘅位置，屬「喺」而唔係形容特質氣息嘅「帶有」。"
+        },
+        {
+          "id": "D3",
+          "mixed_sentence": "今晚八點半我同幾個中學同學ある聚餐，應該十一點左右先搭車返屋企。",
+          "why_wrong": "講約定咗嘅聚會活動，屬「有（舉行／發生）」而唔係「帶有」。"
+        },
+        {
+          "id": "D4",
+          "mixed_sentence": "呢部商用冷凍櫃嘅內部容量ある五百公升，成間茶餐廳嘅凍肉都塞得落。",
+          "why_wrong": "講電器嘅容量數值，屬「有（數量／尺度）」而唔係形容細微氣質嘅「帶有」。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw_min": 1,
+        "draw_max": 3,
+        "draw_range": [
+          1,
+          2,
+          3
+        ],
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+      },
+      "draw_rules": {
+        "total_options": 4,
+        "correct_k": "random_1_to_3",
+        "distractors_count": "4_minus_k",
+        "shuffle_options": true,
+        "distractor_source": "ag_pool_only_same_tid"
+      },
+      "grading": {
+        "require_fixed_selection_count_before_check": false,
+        "pass_requires_all_drawn_correct_and_no_distractors": true,
+        "on_fail_message": "情況不對",
+        "on_fail_allow_retry": true,
+        "on_fail_do_not_reveal_answers": true,
+        "on_pass_go_to_next_page": true
+      },
+      "demo_draw_example_not_locked": {
+        "k": 2,
+        "note": "僅示範；runtime 須重抽",
+        "correct_ids": [
+          "S2-T2-E1",
+          "S2-T2-E2"
+        ],
+        "distractor_ids": [
+          "D1",
+          "D2"
+        ]
+      }
+    },
+    {
+      "sense": "S3",
+      "sense_label": "舉行／發生（活動、事件）",
+      "sense_title": "ある｜S3｜舉行／發生（活動、事件）",
+      "tid": "S3-T1",
+      "yifa_short": "有（舉行／發生）",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a72956812f83b6eb5e0a9b7ac8",
+      "learner_surface": {
+        "show_yifa_short_only": true,
+        "yifa_short": "有（舉行／發生）",
+        "hide_chunk_name": true,
+        "hide_full_cantonese": true,
+        "hide_audio": true,
+        "options_are_mixed_sentences": true
+      },
+      "correct_pool": [
+        {
+          "id": "S3-T1-E1",
+          "mixed_sentence": "聽日下晝三點我ある個牙醫預約，要早半個鐘離開公司。",
+          "paired_yue": "聽日下晝三點我有個牙醫預約，要早半個鐘離開公司。",
+          "source_field": "text"
+        },
+        {
+          "id": "S3-T1-E2",
+          "mixed_sentence": "下個禮拜一朝早九點全公司ある年度大會，記住唔好遲到。",
+          "paired_yue": "下個禮拜一朝早九點全公司有年度大會，記住唔好遲到。",
+          "source_field": "text"
+        },
+        {
+          "id": "S3-T1-E3",
+          "mixed_sentence": "面試完過咗三日，人事部頭先終於ある電話嚟通知結果。",
+          "paired_yue": "面試完過咗三日，人事部頭先終於有電話嚟通知結果。",
+          "source_field": "text"
+        }
+      ],
+      "distractor_pool": [
+        {
+          "id": "D1",
+          "mixed_sentence": "間專科獸醫診所ある商場地庫停車場出口隔籬，揸車帶隻貓去最方便。",
+          "why_wrong": "講診所位於某個地點，屬「喺」而唔係舉行活動或事件。"
+        },
+        {
+          "id": "D2",
+          "mixed_sentence": "呢煲慢火炆牛腩嘅醬汁ある陣微微嘅陳皮回甘，配白飯食真係一流。",
+          "why_wrong": "形容食物醬汁嘅味道層次，屬「帶有」而唔係活動或事件發生。"
+        },
+        {
+          "id": "D3",
+          "mixed_sentence": "條跨海懸索橋兩座主塔高度ある兩百米，大霧天氣連塔頂都睇唔清楚。",
+          "why_wrong": "講建築物嘅高度數值，屬「有（數量／尺度）」而唔係舉行活動。"
+        },
+        {
+          "id": "D4",
+          "mixed_sentence": "呢位新晉導演處理鏡頭節奏好明快，喺講故事方面相當ある天分。",
+          "why_wrong": "講人具備創作天分，屬「有（擁有）」而唔係舉行或發生某件事。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw_min": 1,
+        "draw_max": 3,
+        "draw_range": [
+          1,
+          2,
+          3
+        ],
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+      },
+      "draw_rules": {
+        "total_options": 4,
+        "correct_k": "random_1_to_3",
+        "distractors_count": "4_minus_k",
+        "shuffle_options": true,
+        "distractor_source": "ag_pool_only_same_tid"
+      },
+      "grading": {
+        "require_fixed_selection_count_before_check": false,
+        "pass_requires_all_drawn_correct_and_no_distractors": true,
+        "on_fail_message": "情況不對",
+        "on_fail_allow_retry": true,
+        "on_fail_do_not_reveal_answers": true,
+        "on_pass_go_to_next_page": true
+      },
+      "demo_draw_example_not_locked": {
+        "k": 2,
+        "note": "僅示範；runtime 須重抽",
+        "correct_ids": [
+          "S3-T1-E1",
+          "S3-T1-E2"
+        ],
+        "distractor_ids": [
+          "D1",
+          "D2"
+        ]
+      }
+    },
+    {
+      "sense": "S3",
+      "sense_label": "舉行／發生（活動、事件）",
+      "sense_title": "ある｜S3｜舉行／發生（活動、事件）",
+      "tid": "S3-T2",
+      "yifa_short": "發生",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a72956812f83b6eb5e0a9b7ac8",
+      "learner_surface": {
+        "show_yifa_short_only": true,
+        "yifa_short": "發生",
+        "hide_chunk_name": true,
+        "hide_full_cantonese": true,
+        "hide_audio": true,
+        "options_are_mixed_sentences": true
+      },
+      "correct_pool": [
+        {
+          "id": "S3-T2-E1",
+          "mixed_sentence": "噚晚半夜突然ある輕微地震，廳盞吊燈輕輕搖咗幾下。",
+          "paired_yue": "噚晚半夜突然發生輕微地震，廳盞吊燈輕輕搖咗幾下。",
+          "source_field": "text"
+        },
+        {
+          "id": "S3-T2-E2",
+          "mixed_sentence": "打風嗰晚舊區ある短暫停電，好彩半個鐘就恢復返。",
+          "paired_yue": "打風嗰晚舊區發生短暫停電，好彩半個鐘就恢復返。",
+          "source_field": "text"
+        },
+        {
+          "id": "S3-T2-E3",
+          "mixed_sentence": "出發去旅行之前買定保險，萬一中途ある乜嘢突發事故都有保障。",
+          "paired_yue": "出發去旅行之前買定保險，萬一中途發生乜嘢突發事故都有保障。",
+          "source_field": "text"
+        }
+      ],
+      "distractor_pool": [
+        {
+          "id": "D1",
+          "mixed_sentence": "下個月中學校操場ある秋季親子運動日，家長記得準時交回條幫仔女報名。",
+          "why_wrong": "預早安排好嘅常規活動應用「有（舉行／發生）」，用「發生」語感唔自然。"
+        },
+        {
+          "id": "D2",
+          "mixed_sentence": "圖書館正門石級側邊ある一個自助還書箱，夜晚閉館之後都可以照還書。",
+          "why_wrong": "講某處擺放咗實體設施，屬「有（存在）」而唔係突發事件「發生」。"
+        },
+        {
+          "id": "D3",
+          "mixed_sentence": "呢張人體工學電腦椅腰部位置ある承托軟墊，坐足成日做嘢都唔易腰痛。",
+          "why_wrong": "講傢俬具備護腰設計，屬「有（擁有）」而唔係事件「發生」。"
+        },
+        {
+          "id": "D4",
+          "mixed_sentence": "呢條跨區巴士線由總站去尾站總共ある四十二個站，成程坐晒要兩個鐘。",
+          "why_wrong": "講巴士路線嘅站數規模，屬「有（數量／尺度）」而唔係「發生」。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw_min": 1,
+        "draw_max": 3,
+        "draw_range": [
+          1,
+          2,
+          3
+        ],
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+      },
+      "draw_rules": {
+        "total_options": 4,
+        "correct_k": "random_1_to_3",
+        "distractors_count": "4_minus_k",
+        "shuffle_options": true,
+        "distractor_source": "ag_pool_only_same_tid"
+      },
+      "grading": {
+        "require_fixed_selection_count_before_check": false,
+        "pass_requires_all_drawn_correct_and_no_distractors": true,
+        "on_fail_message": "情況不對",
+        "on_fail_allow_retry": true,
+        "on_fail_do_not_reveal_answers": true,
+        "on_pass_go_to_next_page": true
+      },
+      "demo_draw_example_not_locked": {
+        "k": 2,
+        "note": "僅示範；runtime 須重抽",
+        "correct_ids": [
+          "S3-T2-E1",
+          "S3-T2-E2"
+        ],
+        "distractor_ids": [
+          "D1",
+          "D2"
+        ]
+      }
+    },
+    {
+      "sense": "S4",
+      "sense_label": "達到某個數量／尺度",
+      "sense_title": "ある｜S4｜達到某個數量／尺度",
+      "tid": "S4-T1",
+      "yifa_short": "有（數量／尺度）",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a7295681688c1cf1b4a61d8818",
+      "learner_surface": {
+        "show_yifa_short_only": true,
+        "yifa_short": "有（數量／尺度）",
+        "hide_chunk_name": true,
+        "hide_full_cantonese": true,
+        "hide_audio": true,
+        "options_are_mixed_sentences": true
+      },
+      "correct_pool": [
+        {
+          "id": "S4-T1-E1",
+          "mixed_sentence": "個行李箱塞滿手信之後ある廿四公斤，啱啱貼近航空公司上限。",
+          "paired_yue": "個行李箱塞滿手信之後有廿四公斤，啱啱貼近航空公司上限。",
+          "source_field": "text"
+        },
+        {
+          "id": "S4-T1-E2",
+          "mixed_sentence": "呢座舊式工廈樓底ある四米高，感覺比一般寫字樓開揚好多。",
+          "paired_yue": "呢座舊式工廈樓底有四米高，感覺比一般寫字樓開揚好多。",
+          "source_field": "text"
+        },
+        {
+          "id": "S4-T1-E3",
+          "mixed_sentence": "由火車站行去個觀景台ある兩公里路，行過去大概要半個鐘。",
+          "paired_yue": "由火車站行去個觀景台有兩公里路，行過去大概要半個鐘。",
+          "source_field": "text"
+        }
+      ],
+      "distractor_pool": [
+        {
+          "id": "D1",
+          "mixed_sentence": "你網購嗰箱日本蜜瓜已經ある大堂管理處個貨架，放工順路可以拎返上去。",
+          "why_wrong": "講貨物放置喺某個地點，屬「喺」而唔係表示數量或尺度。"
+        },
+        {
+          "id": "D2",
+          "mixed_sentence": "呢間細規模軟件工作室嘅研發團隊好ある創意，推出嘅工具次次都大賣。",
+          "why_wrong": "講團隊具備創意呢種抽象特質，屬「有（擁有）」而唔係數值尺度。"
+        },
+        {
+          "id": "D3",
+          "mixed_sentence": "尋晚落完特大暴雨之後，山腰條郊遊徑ある小型山泥傾瀉，當局已經暫時封路。",
+          "why_wrong": "講自然災害突然出現，屬「發生」而唔係達到某個數量或尺度。"
+        },
+        {
+          "id": "D4",
+          "mixed_sentence": "呢支手工滾珠精油搽上手ある陣清涼嘅薄荷香，夏天拎出街用特別醒神。",
+          "why_wrong": "形容產品氣味特質，屬「帶有」而唔係講數量或尺度。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw_min": 1,
+        "draw_max": 3,
+        "draw_range": [
+          1,
+          2,
+          3
+        ],
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+      },
+      "draw_rules": {
+        "total_options": 4,
+        "correct_k": "random_1_to_3",
+        "distractors_count": "4_minus_k",
+        "shuffle_options": true,
+        "distractor_source": "ag_pool_only_same_tid"
+      },
+      "grading": {
+        "require_fixed_selection_count_before_check": false,
+        "pass_requires_all_drawn_correct_and_no_distractors": true,
+        "on_fail_message": "情況不對",
+        "on_fail_allow_retry": true,
+        "on_fail_do_not_reveal_answers": true,
+        "on_pass_go_to_next_page": true
+      },
+      "demo_draw_example_not_locked": {
+        "k": 2,
+        "note": "僅示範；runtime 須重抽",
+        "correct_ids": [
+          "S4-T1-E1",
+          "S4-T1-E2"
+        ],
+        "distractor_ids": [
+          "D1",
+          "D2"
+        ]
+      }
+    },
+    {
+      "sense": "S4",
+      "sense_label": "達到某個數量／尺度",
+      "sense_title": "ある｜S4｜達到某個數量／尺度",
+      "tid": "S4-T2",
+      "yifa_short": "去到",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a7295681688c1cf1b4a61d8818",
+      "learner_surface": {
+        "show_yifa_short_only": true,
+        "yifa_short": "去到",
+        "hide_chunk_name": true,
+        "hide_full_cantonese": true,
+        "hide_audio": true,
+        "options_are_mixed_sentences": true
+      },
+      "correct_pool": [
+        {
+          "id": "S4-T2-E1",
+          "mixed_sentence": "成條環島單車徑總長度ある三十公里，新手踩晒會幾吃力。",
+          "paired_yue": "成條環島單車徑總長度去到三十公里，新手踩晒會幾吃力。",
+          "source_field": "text"
+        },
+        {
+          "id": "S4-T2-E2",
+          "mixed_sentence": "呢棵古樟樹嘅樹齡據講ある三百年，成條村細細個已經見到佢。",
+          "paired_yue": "呢棵古樟樹嘅樹齡據講去到三百年，成條村細細個已經見到佢。",
+          "source_field": "text"
+        },
+        {
+          "id": "S4-T2-E3",
+          "mixed_sentence": "搬屋嗰張實木餐枱重到嚇親人，成張枱ある八十公斤。",
+          "paired_yue": "搬屋嗰張實木餐枱重到嚇親人，成張枱去到八十公斤。",
+          "source_field": "text"
+        }
+      ],
+      "distractor_pool": [
+        {
+          "id": "D1",
+          "mixed_sentence": "幢舊唐樓天台牆邊ある個生鏽鐵水箱，法團話下個月會搵工程隊拆走佢。",
+          "why_wrong": "講天台某處存在一個實體物件，屬「有（存在）」而唔係數量「去到」。"
+        },
+        {
+          "id": "D2",
+          "mixed_sentence": "呢個防水旅行背囊入面ある獨立手提電腦隔層，出差帶齊裝備都好整齊。",
+          "why_wrong": "講背囊具備某種間隔設計，屬「有（擁有）」而唔係尺度「去到」。"
+        },
+        {
+          "id": "D3",
+          "mixed_sentence": "下個禮拜三夜晚文化中心劇院ある粵劇新秀專場，我已經幫阿媽買咗兩張飛。",
+          "why_wrong": "講場地舉行演出活動，屬「有（舉行／發生）」而唔係數量「去到」。"
+        },
+        {
+          "id": "D4",
+          "mixed_sentence": "隻限量版機械錶嘅原裝保用證ある銀行保險箱入面，平時唔會隨便拎出嚟。",
+          "why_wrong": "講物件存放嘅確實地點，屬「喺」而唔係表示尺度「去到」。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw_min": 1,
+        "draw_max": 3,
+        "draw_range": [
+          1,
+          2,
+          3
+        ],
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+      },
+      "draw_rules": {
+        "total_options": 4,
+        "correct_k": "random_1_to_3",
+        "distractors_count": "4_minus_k",
+        "shuffle_options": true,
+        "distractor_source": "ag_pool_only_same_tid"
+      },
+      "grading": {
+        "require_fixed_selection_count_before_check": false,
+        "pass_requires_all_drawn_correct_and_no_distractors": true,
+        "on_fail_message": "情況不對",
+        "on_fail_allow_retry": true,
+        "on_fail_do_not_reveal_answers": true,
+        "on_pass_go_to_next_page": true
+      },
+      "demo_draw_example_not_locked": {
+        "k": 2,
+        "note": "僅示範；runtime 須重抽",
+        "correct_ids": [
+          "S4-T2-E1",
+          "S4-T2-E2"
+        ],
+        "distractor_ids": [
+          "D1",
+          "D2"
+        ]
+      }
+    }
+  ],
+  "not_written_to_notion": true,
+  "not_written_to_official_cqo": true,
+  "not_written_to_lucid": true,
+  "not_written_to_memory": true,
+  "not_written_to_stack": true,
+  "not_published_prod_site": true
+}

@@ -71,7 +71,7 @@ header h1 { font-size: 1.35rem; margin: 0; }
 .btn-no { background: #3d1e22; border-color: var(--bad); color: var(--bad); }
 .btn.selected { outline: 2px solid var(--accent); }
 .choices { display: flex; flex-direction: column; gap: 0.4rem; }
-.choice { text-align: left; width: 100%; }
+.choice { text-align: left; width: 100%; white-space: normal; }
 .prompt, .instruction, .gloss, .example-l1, .writing-target { white-space: pre-wrap; }
 .yifa-sense-label {
   margin: 1.25rem 0 0.15rem;

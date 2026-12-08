@@ -1,0 +1,761 @@
+{
+  "quiz_id": "q37-semai-mixed-pick-v1",
+  "objective": "yifa_to_mixed_sentence_pick",
+  "official_objective_id": null,
+  "objective_status": "pending-lock",
+  "objective_note": "官方 objective id 仍未鎖定；草稿暫用 yifa_to_mixed_sentence_pick；唔好捏造官方 id。",
+  "objective_key_note": "測試站 runner 用嘅內部 key。唔係官方 objective id。official_objective_id 仍然係 null。",
+  "objective_name": "譯法 → 揀返日廣混合句",
+  "q_number": "Q37",
+  "question_title": "譯法 → 揀返日廣混合句",
+  "question_title_note": "題名鎖為「譯法 → 揀返日廣混合句」；揀＝U+63C0。",
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 2,
+    "text": "狭い",
+    "name": "狭い",
+    "roman": "semai",
+    "lexicon_url": "https://app.notion.com/p/4113b2a729568195b739e623221b64b0"
+  },
+  "item_spec": {
+    "prompt": "以下邊句例子啱",
+    "surface": {
+      "show_yifa_short_only": true,
+      "label_above_short": "譯法",
+      "hide_chunk_name": true,
+      "hide_japanese_example_aside_from_mixed": true,
+      "hide_full_cantonese": true,
+      "hide_audio": true,
+      "options_are_jp_yue_mixed_sentences": true,
+      "target_jp_word_kept_verbatim_in_options": true
+    },
+    "answer_format": "4 選項；正解數 runtime random 1–3（從正解池 3 條抽 k）；干擾抽 (4−k) 湊滿 4",
+    "grading": {
+      "require_fixed_selection_count_before_check": false,
+      "pass_requires_all_drawn_correct_and_no_distractors": true,
+      "pass_note": "提交後須啱晒該次抽出嘅全部正解，且唔好揀干擾，先過關",
+      "on_fail_message": "情況不對",
+      "on_fail_allow_retry": true,
+      "on_fail_do_not_reveal_answers": true,
+      "on_pass_go_to_next_page": true
+    },
+    "correct_selection_rule": "從該頁 correct_pool（3 條混合句）於 runtime 隨機抽 k∈{1,2,3} 做正解；草稿唔鎖死 k／抽邊條。",
+    "distractor_rule": "用該頁 distractor_pool（AG 同 tid 4 條）於 runtime 抽 (4−k) 湊滿總選項 4；只用 AG 池，唔自造。",
+    "notes": [
+      "舊 Q37 classify／兩格分類規格作廢；本檔係 pick 規格。",
+      "唔用完整粵譯做選項；唔 blank。",
+      "ひっそりと S2-T2-E3 正解用 sentence_without_note。",
+      "干擾 soft 項照用（QD PASS with soft）；唔自行洗 soft。"
+    ]
+  },
+  "page_order": "follow_inventory_tid_order",
+  "page_order_note": "pages 順序跟 inventory 該 chunk 嘅 tid 序；runtime 可另議是否 randomize。",
+  "page_count": 7,
+  "pages": [
+    {
+      "sense": "S1",
+      "sense_label": "空間／寬度狹小",
+      "sense_title": "狭い｜S1｜空間／寬度狹小",
+      "tid": "S1-T1",
+      "yifa_short": "窄（空間）",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a729568195b4f2cf9bdcd39f95",
+      "learner_surface": {
+        "show_yifa_short_only": true,
+        "yifa_short": "窄（空間）",
+        "hide_chunk_name": true,
+        "hide_full_cantonese": true,
+        "hide_audio": true,
+        "options_are_mixed_sentences": true
+      },
+      "correct_pool": [
+        {
+          "id": "S1-T1-E1",
+          "mixed_sentence": "上山頂嗰段石級好狭い，兩個人擦身而過都要側身。",
+          "paired_yue": "上山頂嗰段石級好窄，兩個人擦身而過都要側身。",
+          "source_field": "text"
+        },
+        {
+          "id": "S1-T1-E2",
+          "mixed_sentence": "停車場個入口設計得太狭い，七人車轉彎好易刮花車門。",
+          "paired_yue": "停車場個入口設計得太窄，七人車轉彎好易刮花車門。",
+          "source_field": "text"
+        },
+        {
+          "id": "S1-T1-E3",
+          "mixed_sentence": "張書枱同幅牆之間條罅咁狭い，跌咗支筆落去好難撈返出嚟。",
+          "paired_yue": "張書枱同幅牆之間條罅咁窄，跌咗支筆落去好難撈返出嚟。",
+          "source_field": "text"
+        }
+      ],
+      "distractor_pool": [
+        {
+          "id": "D1",
+          "mixed_sentence": "間精品酒店嘅雙人房出奇地狭い，打開兩個大行李喼就已經遮晒成塊地毯。",
+          "why_wrong": "講酒店房整體面積唔夠大，屬 S1-T2「細」而非空間寬度「窄」。"
+        },
+        {
+          "id": "D2",
+          "mixed_sentence": "呢張優惠券嘅適用商戶類別好狭い，淨係得幾間指定連鎖藥房用得。",
+          "why_wrong": "講優惠券適用範圍受限，屬 S2-T1「窄（範圍）」而非物理空間。"
+        },
+        {
+          "id": "D3",
+          "mixed_sentence": "佢聽唔入任何唔同立場嘅講法，份人嘅胸襟實在太狭い。",
+          "why_wrong": "講胸襟容唔落異見，屬 S3-T1「窄（心胸）」而非空間寬度。"
+        },
+        {
+          "id": "D4",
+          "mixed_sentence": "今次交功課嘅限期實在太狭い，由派題目到截稿得返半日時間。",
+          "why_wrong": "時間期限應用「短」或「趕」，唔會用「狭い」形容物理寬度。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw_min": 1,
+        "draw_max": 3,
+        "draw_range": [
+          1,
+          2,
+          3
+        ],
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+      },
+      "draw_rules": {
+        "total_options": 4,
+        "correct_k": "random_1_to_3",
+        "distractors_count": "4_minus_k",
+        "shuffle_options": true,
+        "distractor_source": "ag_pool_only_same_tid"
+      },
+      "grading": {
+        "require_fixed_selection_count_before_check": false,
+        "pass_requires_all_drawn_correct_and_no_distractors": true,
+        "on_fail_message": "情況不對",
+        "on_fail_allow_retry": true,
+        "on_fail_do_not_reveal_answers": true,
+        "on_pass_go_to_next_page": true
+      },
+      "demo_draw_example_not_locked": {
+        "k": 2,
+        "note": "僅示範；runtime 須重抽",
+        "correct_ids": [
+          "S1-T1-E1",
+          "S1-T1-E2"
+        ],
+        "distractor_ids": [
+          "D1",
+          "D2"
+        ]
+      }
+    },
+    {
+      "sense": "S1",
+      "sense_label": "空間／寬度狹小",
+      "sense_title": "狭い｜S1｜空間／寬度狹小",
+      "tid": "S1-T2",
+      "yifa_short": "細",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a729568195b4f2cf9bdcd39f95",
+      "learner_surface": {
+        "show_yifa_short_only": true,
+        "yifa_short": "細",
+        "hide_chunk_name": true,
+        "hide_full_cantonese": true,
+        "hide_audio": true,
+        "options_are_mixed_sentences": true
+      },
+      "correct_pool": [
+        {
+          "id": "S1-T2-E1",
+          "mixed_sentence": "新租嗰間套房雖然狭い，但勝在離地鐵站只需行三分鐘。",
+          "paired_yue": "新租嗰間套房雖然細，但勝在離地鐵站只需行三分鐘。",
+          "source_field": "text"
+        },
+        {
+          "id": "S1-T2-E2",
+          "mixed_sentence": "屋企個露台太狭い，放完部洗衣機已經晾唔到幾件衫。",
+          "paired_yue": "屋企個露台太細，放完部洗衣機已經晾唔到幾件衫。",
+          "source_field": "text"
+        },
+        {
+          "id": "S1-T2-E3",
+          "mixed_sentence": "呢張電腦枱面實在太狭い，擺完雙芒連放隻滑鼠都唔夠位。",
+          "paired_yue": "呢張電腦枱面實在太細，擺完雙芒連放隻滑鼠都唔夠位。",
+          "source_field": "text"
+        }
+      ],
+      "distractor_pool": [
+        {
+          "id": "D1",
+          "mixed_sentence": "村口條木橋橋面太狭い，推部單車過橋都要好留神先唔會跌落河。",
+          "why_wrong": "講橋面寬度不足，粵語講「窄」而唔係「細」，屬 S1-T1。"
+        },
+        {
+          "id": "D2",
+          "mixed_sentence": "收工繁忙時間班地鐵車廂好狭い，大家膊頭貼膊頭，連拎部電話出嚟都好論盡。",
+          "why_wrong": "講繁忙時間車廂人多擠擁，屬 S1-T3「逼」而非空間面積「細」。"
+        },
+        {
+          "id": "D3",
+          "mixed_sentence": "借咗佢支原子筆用一陣都要即刻催住還，做人唔使咁狭い啩。",
+          "why_wrong": "講為人計較唔大方，屬 S3-T2「小器」而非空間面積「細」。"
+        },
+        {
+          "id": "D4",
+          "mixed_sentence": "你講嘢把聲咁狭い，坐喺會議室最後一排根本聽唔清楚你講乜。",
+          "why_wrong": "「狭い」唔可以形容聲量細，屬誤將粵語「細聲」直套落目標詞。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw_min": 1,
+        "draw_max": 3,
+        "draw_range": [
+          1,
+          2,
+          3
+        ],
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+      },
+      "draw_rules": {
+        "total_options": 4,
+        "correct_k": "random_1_to_3",
+        "distractors_count": "4_minus_k",
+        "shuffle_options": true,
+        "distractor_source": "ag_pool_only_same_tid"
+      },
+      "grading": {
+        "require_fixed_selection_count_before_check": false,
+        "pass_requires_all_drawn_correct_and_no_distractors": true,
+        "on_fail_message": "情況不對",
+        "on_fail_allow_retry": true,
+        "on_fail_do_not_reveal_answers": true,
+        "on_pass_go_to_next_page": true
+      },
+      "author_note": "短名「細」撞名；本頁屬 S1／狭い｜S1｜空間／寬度狹小。學習者題面仍只出示短名「細」，組卷／核對靠 sense／page_title 區分。",
+      "page_title_note": "狭い｜S1｜空間／寬度狹小",
+      "demo_draw_example_not_locked": {
+        "k": 2,
+        "note": "僅示範；runtime 須重抽",
+        "correct_ids": [
+          "S1-T2-E1",
+          "S1-T2-E2"
+        ],
+        "distractor_ids": [
+          "D1",
+          "D2"
+        ]
+      }
+    },
+    {
+      "sense": "S1",
+      "sense_label": "空間／寬度狹小",
+      "sense_title": "狭い｜S1｜空間／寬度狹小",
+      "tid": "S1-T3",
+      "yifa_short": "逼",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a729568195b4f2cf9bdcd39f95",
+      "learner_surface": {
+        "show_yifa_short_only": true,
+        "yifa_short": "逼",
+        "hide_chunk_name": true,
+        "hide_full_cantonese": true,
+        "hide_audio": true,
+        "options_are_mixed_sentences": true
+      },
+      "correct_pool": [
+        {
+          "id": "S1-T3-E1",
+          "mixed_sentence": "舊式大廈部𨋢好狭い，企滿四個人加部買餸車已經郁唔到。",
+          "paired_yue": "舊式大廈部𨋢好逼，企滿四個人加部買餸車已經郁唔到。",
+          "source_field": "text"
+        },
+        {
+          "id": "S1-T3-E2",
+          "mixed_sentence": "廉航經濟位前後距離好狭い，坐長途機對腳完全伸唔直。",
+          "paired_yue": "廉航經濟位前後距離好逼，坐長途機對腳完全伸唔直。",
+          "source_field": "text"
+        },
+        {
+          "id": "S1-T3-E3",
+          "mixed_sentence": "架細車後座坐三個大人有啲狭い，行高速公路會坐得好辛苦。",
+          "paired_yue": "架細車後座坐三個大人有啲逼，行高速公路會坐得好辛苦。",
+          "source_field": "text"
+        }
+      ],
+      "distractor_pool": [
+        {
+          "id": "D1",
+          "mixed_sentence": "信箱個投遞口開得太狭い，厚少少嘅雜誌根本塞唔入去。",
+          "why_wrong": "講信箱開口寬度不足，屬 S1-T1「窄（空間）」而非擠擁嘅「逼」。"
+        },
+        {
+          "id": "D2",
+          "mixed_sentence": "佢篇碩士論文揀嘅研究題材太狭い，搵勻成個圖書館都冇幾份參考文獻。",
+          "why_wrong": "講論文選題覆蓋面有限，屬 S2-T1「窄（範圍）」而非空間「逼」。"
+        },
+        {
+          "id": "D3",
+          "mixed_sentence": "見唔慣人哋生活方式同自己唔一樣就出口批評，眼光同胸襟都實在太狭い。",
+          "why_wrong": "講對人哋生活方式欠缺包容，屬 S3-T1「窄（心胸）」而非空間「逼」。"
+        },
+        {
+          "id": "D4",
+          "mixed_sentence": "老闆日日打電話催進度，將我哋成組人嘅交貨期壓到好狭い。",
+          "why_wrong": "「狭い」唔可以形容死線緊迫，屬誤將粵語「時間好逼」直套落目標詞。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw_min": 1,
+        "draw_max": 3,
+        "draw_range": [
+          1,
+          2,
+          3
+        ],
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+      },
+      "draw_rules": {
+        "total_options": 4,
+        "correct_k": "random_1_to_3",
+        "distractors_count": "4_minus_k",
+        "shuffle_options": true,
+        "distractor_source": "ag_pool_only_same_tid"
+      },
+      "grading": {
+        "require_fixed_selection_count_before_check": false,
+        "pass_requires_all_drawn_correct_and_no_distractors": true,
+        "on_fail_message": "情況不對",
+        "on_fail_allow_retry": true,
+        "on_fail_do_not_reveal_answers": true,
+        "on_pass_go_to_next_page": true
+      },
+      "demo_draw_example_not_locked": {
+        "k": 2,
+        "note": "僅示範；runtime 須重抽",
+        "correct_ids": [
+          "S1-T3-E1",
+          "S1-T3-E2"
+        ],
+        "distractor_ids": [
+          "D1",
+          "D2"
+        ]
+      }
+    },
+    {
+      "sense": "S2",
+      "sense_label": "範圍／界限有限",
+      "sense_title": "狭い｜S2｜範圍／界限有限",
+      "tid": "S2-T1",
+      "yifa_short": "窄（範圍）",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a729568134a0e5d050c07307ec",
+      "learner_surface": {
+        "show_yifa_short_only": true,
+        "yifa_short": "窄（範圍）",
+        "hide_chunk_name": true,
+        "hide_full_cantonese": true,
+        "hide_audio": true,
+        "options_are_mixed_sentences": true
+      },
+      "correct_pool": [
+        {
+          "id": "S2-T1-E1",
+          "mixed_sentence": "淨係睇眼前盈利，佢睇問題嘅視野始終狭い咗少少。",
+          "paired_yue": "淨係睇眼前盈利，佢睇問題嘅視野始終窄咗少少。",
+          "source_field": "text"
+        },
+        {
+          "id": "S2-T1-E2",
+          "mixed_sentence": "呢個冷門學科畢業之後出路好狭い，好多人最後都要轉行。",
+          "paired_yue": "呢個冷門學科畢業之後出路好窄，好多人最後都要轉行。",
+          "source_field": "text"
+        },
+        {
+          "id": "S2-T1-E3",
+          "mixed_sentence": "份問卷調查嘅抽樣對象太狭い，未必反映到全港市民嘅諗法。",
+          "paired_yue": "份問卷調查嘅抽樣對象太窄，未必反映到全港市民嘅諗法。",
+          "source_field": "text"
+        }
+      ],
+      "distractor_pool": [
+        {
+          "id": "D1",
+          "mixed_sentence": "條鄉郊行山徑本身好狭い，隔離就係懸崖，落雨嗰陣行上去特別牙煙。",
+          "why_wrong": "講行山徑路面實體寬度不足，屬 S1-T1「窄（空間）」而非抽象範圍。"
+        },
+        {
+          "id": "D2",
+          "mixed_sentence": "新搬入去嘅工作室地方太狭い，連開會都要輪流分兩批人入房。",
+          "why_wrong": "講工作室實體面積唔夠大，屬 S1-T2「細」而非抽象範圍。"
+        },
+        {
+          "id": "D3",
+          "mixed_sentence": "請同事食散水餅都要逐個計住有冇幫過自己先肯派，佢份人真係好狭い。",
+          "why_wrong": "講待人處事計較唔大方，屬 S3-T2「小器」而非範圍界限。"
+        },
+        {
+          "id": "D4",
+          "mixed_sentence": "我尋晚瞓覺嘅時間好狭い，瞓咗唔夠四個鐘就要起身趕早機。",
+          "why_wrong": "形容睡眠時數不足應用「短」或「少」，唔會用「狭い」講範圍。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw_min": 1,
+        "draw_max": 3,
+        "draw_range": [
+          1,
+          2,
+          3
+        ],
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+      },
+      "draw_rules": {
+        "total_options": 4,
+        "correct_k": "random_1_to_3",
+        "distractors_count": "4_minus_k",
+        "shuffle_options": true,
+        "distractor_source": "ag_pool_only_same_tid"
+      },
+      "grading": {
+        "require_fixed_selection_count_before_check": false,
+        "pass_requires_all_drawn_correct_and_no_distractors": true,
+        "on_fail_message": "情況不對",
+        "on_fail_allow_retry": true,
+        "on_fail_do_not_reveal_answers": true,
+        "on_pass_go_to_next_page": true
+      },
+      "demo_draw_example_not_locked": {
+        "k": 2,
+        "note": "僅示範；runtime 須重抽",
+        "correct_ids": [
+          "S2-T1-E1",
+          "S2-T1-E2"
+        ],
+        "distractor_ids": [
+          "D1",
+          "D2"
+        ]
+      }
+    },
+    {
+      "sense": "S2",
+      "sense_label": "範圍／界限有限",
+      "sense_title": "狭い｜S2｜範圍／界限有限",
+      "tid": "S2-T2",
+      "yifa_short": "細",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a729568134a0e5d050c07307ec",
+      "learner_surface": {
+        "show_yifa_short_only": true,
+        "yifa_short": "細",
+        "hide_chunk_name": true,
+        "hide_full_cantonese": true,
+        "hide_audio": true,
+        "options_are_mixed_sentences": true
+      },
+      "correct_pool": [
+        {
+          "id": "S2-T2-E1",
+          "mixed_sentence": "轉咗做遙距工作之後，我嘅社交圈子比以前狭い咗好多。",
+          "paired_yue": "轉咗做遙距工作之後，我嘅社交圈子比以前細咗好多。",
+          "source_field": "text"
+        },
+        {
+          "id": "S2-T2-E2",
+          "mixed_sentence": "本地設計界個圈子其實好狭い，兜兜轉轉大家總會識得同一個人。",
+          "paired_yue": "本地設計界個圈子其實好細，兜兜轉轉大家總會識得同一個人。",
+          "source_field": "text"
+        },
+        {
+          "id": "S2-T2-E3",
+          "mixed_sentence": "阿婆近年行得唔遠，日常活動範圍越嚟越狭い。",
+          "paired_yue": "阿婆近年行得唔遠，日常活動範圍越嚟越細。",
+          "source_field": "text"
+        }
+      ],
+      "distractor_pool": [
+        {
+          "id": "D1",
+          "mixed_sentence": "屋苑個室外泳池造得好狭い，游幾下手就已經摸到對面池邊。",
+          "why_wrong": "講泳池實體空間面積細，屬 S1-T2 物理空間而非 S2-T2 抽象範圍。"
+        },
+        {
+          "id": "D2",
+          "mixed_sentence": "間茶餐廳嘅四人卡位好狭い，四個成年人著住厚褸坐落去連攞筷子都撞到手踭。",
+          "why_wrong": "講卡位座位擠擁難郁動，屬 S1-T3「逼」而非抽象範圍「細」。"
+        },
+        {
+          "id": "D3",
+          "mixed_sentence": "少少誤會就要同認識十幾年嘅舊同學反面，佢個心胸真係太狭い。",
+          "why_wrong": "講唔能夠包容誤會，屬 S3-T1「窄（心胸）」而非交際或活動範圍。"
+        },
+        {
+          "id": "D4",
+          "mixed_sentence": "佢個仔今年先得三歲，年紀仲咁狭い，邊識得自己搭校巴返學。",
+          "why_wrong": "「狭い」唔可以形容年紀輕，屬誤將粵語「年紀細」直套落目標詞。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw_min": 1,
+        "draw_max": 3,
+        "draw_range": [
+          1,
+          2,
+          3
+        ],
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+      },
+      "draw_rules": {
+        "total_options": 4,
+        "correct_k": "random_1_to_3",
+        "distractors_count": "4_minus_k",
+        "shuffle_options": true,
+        "distractor_source": "ag_pool_only_same_tid"
+      },
+      "grading": {
+        "require_fixed_selection_count_before_check": false,
+        "pass_requires_all_drawn_correct_and_no_distractors": true,
+        "on_fail_message": "情況不對",
+        "on_fail_allow_retry": true,
+        "on_fail_do_not_reveal_answers": true,
+        "on_pass_go_to_next_page": true
+      },
+      "author_note": "短名「細」撞名；本頁屬 S2／狭い｜S2｜範圍／界限有限。學習者題面仍只出示短名「細」，組卷／核對靠 sense／page_title 區分。",
+      "page_title_note": "狭い｜S2｜範圍／界限有限",
+      "demo_draw_example_not_locked": {
+        "k": 2,
+        "note": "僅示範；runtime 須重抽",
+        "correct_ids": [
+          "S2-T2-E1",
+          "S2-T2-E2"
+        ],
+        "distractor_ids": [
+          "D1",
+          "D2"
+        ]
+      }
+    },
+    {
+      "sense": "S3",
+      "sense_label": "氣量／心胸狹隘",
+      "sense_title": "狭い｜S3｜氣量／心胸狹隘",
+      "tid": "S3-T1",
+      "yifa_short": "窄（心胸）",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a7295681bda0d8e59ecd7b3457",
+      "learner_surface": {
+        "show_yifa_short_only": true,
+        "yifa_short": "窄（心胸）",
+        "hide_chunk_name": true,
+        "hide_full_cantonese": true,
+        "hide_audio": true,
+        "options_are_mixed_sentences": true
+      },
+      "correct_pool": [
+        {
+          "id": "S3-T1-E1",
+          "mixed_sentence": "佢份人心胸咁狭い，開句無傷大雅嘅玩笑都黑面成日。",
+          "paired_yue": "佢份人心胸咁窄，開句無傷大雅嘅玩笑都黑面成日。",
+          "source_field": "text"
+        },
+        {
+          "id": "S3-T1-E2",
+          "mixed_sentence": "做主管如果度量太狭い，容唔落同事提出反對意見，好難帶好團隊。",
+          "paired_yue": "做主管如果度量太窄，容唔落同事提出反對意見，好難帶好團隊。",
+          "source_field": "text"
+        },
+        {
+          "id": "S3-T1-E3",
+          "mixed_sentence": "以前覺得自己好豁達，真係蝕咗底先發覺原來自己心胸都幾狭い。",
+          "paired_yue": "以前覺得自己好豁達，真係蝕咗底先發覺原來自己心胸都幾窄。",
+          "source_field": "text"
+        }
+      ],
+      "distractor_pool": [
+        {
+          "id": "D1",
+          "mixed_sentence": "件外套兩邊衫袖剪裁得太狭い，入面着多件冷衫就連手臂都彎唔到。",
+          "why_wrong": "講衫袖剪裁寬度唔夠，屬 S1-T1「窄（空間）」而非心胸氣量。"
+        },
+        {
+          "id": "D2",
+          "mixed_sentence": "份獎學金嘅申請資格寫到太狭い，全校合乎要求嘅學生計埋都唔夠五個。",
+          "why_wrong": "講獎學金申請門檻同資格受限，屬 S2-T1「窄（範圍）」而非心胸。"
+        },
+        {
+          "id": "D3",
+          "mixed_sentence": "粵劇黑膠唱片嘅收藏市場喺香港越嚟越狭い，依家肯高價收購嘅舖頭買少見少。",
+          "why_wrong": "講收藏市場規模萎縮，屬 S2-T2「細（範圍）」而非個人心胸。"
+        },
+        {
+          "id": "D4",
+          "mixed_sentence": "臨上台演講之前佢成個人緊張到心情好狭い，連講稿第一句都唔記得。",
+          "why_wrong": "緊張怯場唔會用「心情狭い」形容，屬心理狀態語義錯配。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw_min": 1,
+        "draw_max": 3,
+        "draw_range": [
+          1,
+          2,
+          3
+        ],
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+      },
+      "draw_rules": {
+        "total_options": 4,
+        "correct_k": "random_1_to_3",
+        "distractors_count": "4_minus_k",
+        "shuffle_options": true,
+        "distractor_source": "ag_pool_only_same_tid"
+      },
+      "grading": {
+        "require_fixed_selection_count_before_check": false,
+        "pass_requires_all_drawn_correct_and_no_distractors": true,
+        "on_fail_message": "情況不對",
+        "on_fail_allow_retry": true,
+        "on_fail_do_not_reveal_answers": true,
+        "on_pass_go_to_next_page": true
+      },
+      "demo_draw_example_not_locked": {
+        "k": 2,
+        "note": "僅示範；runtime 須重抽",
+        "correct_ids": [
+          "S3-T1-E1",
+          "S3-T1-E2"
+        ],
+        "distractor_ids": [
+          "D1",
+          "D2"
+        ]
+      }
+    },
+    {
+      "sense": "S3",
+      "sense_label": "氣量／心胸狹隘",
+      "sense_title": "狭い｜S3｜氣量／心胸狹隘",
+      "tid": "S3-T2",
+      "yifa_short": "小器",
+      "label": "譯法",
+      "page_url_source": "https://app.notion.com/p/42f3b2a7295681bda0d8e59ecd7b3457",
+      "learner_surface": {
+        "show_yifa_short_only": true,
+        "yifa_short": "小器",
+        "hide_chunk_name": true,
+        "hide_full_cantonese": true,
+        "hide_audio": true,
+        "options_are_mixed_sentences": true
+      },
+      "correct_pool": [
+        {
+          "id": "S3-T2-E1",
+          "mixed_sentence": "為咗幾蚊雞停車費都要同朋友計到足，佢個心真係狭い。",
+          "paired_yue": "為咗幾蚊雞停車費都要同朋友計到足，佢個心真係小器。",
+          "source_field": "text"
+        },
+        {
+          "id": "S3-T2-E2",
+          "mixed_sentence": "同事唔小心打翻佢杯水已經即刻道歉，仲要記仇成個月，心胸未免太狭い。",
+          "paired_yue": "同事唔小心打翻佢杯水已經即刻道歉，仲要記仇成個月，心胸未免太小器。",
+          "source_field": "text"
+        },
+        {
+          "id": "S3-T2-E3",
+          "mixed_sentence": "佢見隔離組攞到獎就酸溜溜，大家都話佢度量太狭い。",
+          "paired_yue": "佢見隔離組攞到獎就酸溜溜，大家都話佢度量太小器。",
+          "source_field": "text"
+        }
+      ],
+      "distractor_pool": [
+        {
+          "id": "D1",
+          "mixed_sentence": "間舊式茶樓嘅廚房實在太狭い，兩個師傅同時炒餸都轉唔切身。",
+          "why_wrong": "講廚房實體空間唔夠大，屬 S1-T2「細」而非為人「小器」。"
+        },
+        {
+          "id": "D2",
+          "mixed_sentence": "年宵開鑼嗰晚花市入面好狭い，人頭湧湧行咗半個鐘先向前移到十幾步。",
+          "why_wrong": "講花市人潮擠擁難行，屬 S1-T3「逼」而非性格「小器」。"
+        },
+        {
+          "id": "D3",
+          "mixed_sentence": "呢間餐廳素食餐牌嘅選擇好狭い，睇勻成頁紙都得兩款沙律揀。",
+          "why_wrong": "講餐牌菜式選擇有限，屬 S2-T1「窄（範圍）」而非為人「小器」。"
+        },
+        {
+          "id": "D4",
+          "mixed_sentence": "呢個品牌嘅入門級耳機定價好狭い，學生哥儲兩個月零用錢就買得起。",
+          "why_wrong": "形容價錢平或定價低唔會用「狭い」，語義搭配錯誤。"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw_min": 1,
+        "draw_max": 3,
+        "draw_range": [
+          1,
+          2,
+          3
+        ],
+        "from_pool_size": 3,
+        "locked": false,
+        "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+      },
+      "draw_rules": {
+        "total_options": 4,
+        "correct_k": "random_1_to_3",
+        "distractors_count": "4_minus_k",
+        "shuffle_options": true,
+        "distractor_source": "ag_pool_only_same_tid"
+      },
+      "grading": {
+        "require_fixed_selection_count_before_check": false,
+        "pass_requires_all_drawn_correct_and_no_distractors": true,
+        "on_fail_message": "情況不對",
+        "on_fail_allow_retry": true,
+        "on_fail_do_not_reveal_answers": true,
+        "on_pass_go_to_next_page": true
+      },
+      "demo_draw_example_not_locked": {
+        "k": 2,
+        "note": "僅示範；runtime 須重抽",
+        "correct_ids": [
+          "S3-T2-E1",
+          "S3-T2-E2"
+        ],
+        "distractor_ids": [
+          "D1",
+          "D2"
+        ]
+      }
+    }
+  ],
+  "not_written_to_notion": true,
+  "not_written_to_official_cqo": true,
+  "not_written_to_lucid": true,
+  "not_written_to_memory": true,
+  "not_written_to_stack": true,
+  "not_published_prod_site": true
+}

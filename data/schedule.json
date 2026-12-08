@@ -146,6 +146,9 @@
     "yifa_to_spoken_target": [
       "T01"
     ],
+    "yifa_to_mixed_sentence_pick": [
+      "T01"
+    ],
     "yifa_to_yue_example": [
       "T01"
     ],
