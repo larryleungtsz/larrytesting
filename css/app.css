@@ -112,20 +112,38 @@ header h1 { font-size: 1.35rem; margin: 0; }
   line-height: 1.55;
   white-space: pre-wrap;
 }
-.cloze-official-replay {
+.cloze-record-box .record-playback:empty {
+  margin: 0;
+}
+.cloze-record-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.45rem;
+}
+.cloze-record-actions .btn {
+  flex: 1 1 0;
+  margin: 0;
+  min-height: 44px;
+}
+.cloze-after-submit {
+  display: flex;
+  gap: 0.5rem;
   margin-top: 0.85rem;
 }
-.cloze-official-replay[hidden] { display: none !important; }
-.cloze-official-replay .cloze-replay,
-.cloze-next {
-  display: block;
-  width: 100%;
-  margin-right: 0;
+.cloze-after-submit[hidden] { display: none !important; }
+.cloze-after-submit .btn {
+  flex: 1 1 0;
+  margin: 0;
+  min-height: 44px;
 }
-.cloze-official-replay audio {
-  display: block;
-  width: 100%;
-  margin-top: 0.45rem;
+.cloze-after-submit .cloze-next {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #062117;
+  font-weight: 700;
+}
+.cloze-after-submit audio {
+  display: none !important;
 }
 .yifa-instruction-row {
   margin: 0 0 0.35rem;

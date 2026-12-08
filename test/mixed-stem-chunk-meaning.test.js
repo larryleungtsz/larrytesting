@@ -59,7 +59,7 @@ const STEM = '係一間靜靜地開喺一條極く窄嘅橫巷最入面嘅舖頭
 const PROMPT = '以上日文部分嘅意思係咩？';
 const CORRECT = '極之';
 const QUIZ_ID = 'q40-goku-mixed-chunk-meaning-v1';
-const CACHE = '20261209q40goku';
+const CACHE = '20261209q39hear';
 const FAIL = '情況不對';
 const PAIRED = '係一間靜靜地開喺一條極之窄嘅橫巷最入面嘅舖頭，';
 
