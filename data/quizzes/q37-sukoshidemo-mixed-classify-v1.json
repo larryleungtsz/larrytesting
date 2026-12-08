@@ -1,0 +1,60 @@
+{
+  "quiz_id": "q37-sukoshidemo-mixed-classify-v1",
+  "objective": "mixed_sentence_to_yifa_classification",
+  "q_number": "Q37",
+  "title": "廣日混合句 → 分類去唔同譯法",
+  "instruction": "以下混合句分去啱嘅譯法",
+  "revision": "q37-two-bin-mixed-classify-v1",
+  "not_written_to_chunk_quiz_objectives": true,
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 8,
+    "text": "少しでも",
+    "name": "少しでも",
+    "lexicon_url": "https://app.notion.com/p/4113b2a729568100b594fb53133171bd"
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "啱",
+    "retry_allowed": true,
+    "reveal_correct_bin_on_fail": false,
+    "shuffle_bins": false,
+    "shuffle_item_order": true,
+    "slides": [
+      {
+        "id": "mixed_sentence_yifa",
+        "page": 1,
+        "instruction": "以下混合句分去啱嘅譯法",
+        "bins": [
+          {
+            "id": "yifa_ziyiu_siusiu",
+            "label": "只要…少少"
+          },
+          {
+            "id": "yifa_napaa_siusiu",
+            "label": "哪怕…少少"
+          }
+        ],
+        "items": [
+          {
+            "item_id": "S1-T1-E2",
+            "stimulus_type": "jyut_jp_mixed_sentence",
+            "mixed_sentence": "過數輸入戶口號碼，少しでも打錯就會轉帳失敗甚至過錯俾人。",
+            "target_writing": "少しでも",
+            "correct_bin": "yifa_ziyiu_siusiu"
+          },
+          {
+            "item_id": "S1-T3-E3",
+            "stimulus_type": "jyut_jp_mixed_sentence",
+            "mixed_sentence": "只要仲有希望，少しでも有機會康復，屋企人都會陪佢試到底。",
+            "target_writing": "少しでも",
+            "correct_bin": "yifa_napaa_siusiu"
+          }
+        ]
+      }
+    ]
+  }
+}

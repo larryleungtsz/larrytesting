@@ -1,0 +1,60 @@
+{
+  "quiz_id": "q37-hissorito-mixed-classify-v1",
+  "objective": "mixed_sentence_to_yifa_classification",
+  "q_number": "Q37",
+  "title": "廣日混合句 → 分類去唔同譯法",
+  "instruction": "以下混合句分去啱嘅譯法",
+  "revision": "q37-two-bin-mixed-classify-v1",
+  "not_written_to_chunk_quiz_objectives": true,
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 5,
+    "text": "ひっそりと",
+    "name": "ひっそりと",
+    "lexicon_url": "https://app.notion.com/p/4113b2a72956817d895dfd65c90a82c0"
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "啱",
+    "retry_allowed": true,
+    "reveal_correct_bin_on_fail": false,
+    "shuffle_bins": false,
+    "shuffle_item_order": true,
+    "slides": [
+      {
+        "id": "mixed_sentence_yifa",
+        "page": 1,
+        "instruction": "以下混合句分去啱嘅譯法",
+        "bins": [
+          {
+            "id": "yifa_zingzingdei",
+            "label": "靜靜地"
+          },
+          {
+            "id": "yifa_zingjingjing",
+            "label": "靜英英"
+          }
+        ],
+        "items": [
+          {
+            "item_id": "S1-T2-E1",
+            "stimulus_type": "jyut_jp_mixed_sentence",
+            "mixed_sentence": "放咗暑假之後，成間學校ひっそりと，同平時小息吵到拆天完全唔同。",
+            "target_writing": "ひっそりと",
+            "correct_bin": "yifa_zingjingjing"
+          },
+          {
+            "item_id": "S1-T1-E2",
+            "stimulus_type": "jyut_jp_mixed_sentence",
+            "mixed_sentence": "半夜開始落大雪，成條山村ひっそりと，連狗吠聲都聽唔到。",
+            "target_writing": "ひっそりと",
+            "correct_bin": "yifa_zingzingdei"
+          }
+        ]
+      }
+    ]
+  }
+}

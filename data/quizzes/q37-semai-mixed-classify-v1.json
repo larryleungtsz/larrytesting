@@ -1,0 +1,74 @@
+{
+  "quiz_id": "q37-semai-mixed-classify-v1",
+  "objective": "mixed_sentence_to_yifa_classification",
+  "q_number": "Q37",
+  "title": "廣日混合句 → 分類去唔同譯法",
+  "instruction": "以下混合句分去啱嘅譯法",
+  "revision": "q37-two-bin-mixed-classify-v1",
+  "not_written_to_chunk_quiz_objectives": true,
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 2,
+    "text": "狭い",
+    "name": "狭い",
+    "lexicon_url": "https://app.notion.com/p/4113b2a729568195b739e623221b64b0"
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "啱",
+    "retry_allowed": true,
+    "reveal_correct_bin_on_fail": false,
+    "shuffle_bins": false,
+    "shuffle_item_order": true,
+    "slides": [
+      {
+        "id": "mixed_sentence_yifa",
+        "page": 1,
+        "instruction": "以下混合句分去啱嘅譯法",
+        "bins": [
+          {
+            "id": "yifa_zaak_space",
+            "label": "窄（空間）"
+          },
+          {
+            "id": "yifa_bik",
+            "label": "逼"
+          }
+        ],
+        "items": [
+          {
+            "item_id": "S1-T3-E3",
+            "stimulus_type": "jyut_jp_mixed_sentence",
+            "mixed_sentence": "架細車後座坐三個大人有啲狭い，行高速公路會坐得好辛苦。",
+            "target_writing": "狭い",
+            "correct_bin": "yifa_bik"
+          },
+          {
+            "item_id": "S1-T3-E2",
+            "stimulus_type": "jyut_jp_mixed_sentence",
+            "mixed_sentence": "廉航經濟位前後距離好狭い，坐長途機對腳完全伸唔直。",
+            "target_writing": "狭い",
+            "correct_bin": "yifa_bik"
+          },
+          {
+            "item_id": "S1-T1-E3",
+            "stimulus_type": "jyut_jp_mixed_sentence",
+            "mixed_sentence": "張書枱同幅牆之間條罅咁狭い，跌咗支筆落去好難撈返出嚟。",
+            "target_writing": "狭い",
+            "correct_bin": "yifa_zaak_space"
+          },
+          {
+            "item_id": "S1-T3-E1",
+            "stimulus_type": "jyut_jp_mixed_sentence",
+            "mixed_sentence": "舊式大廈部𨋢好狭い，企滿四個人加部買餸車已經郁唔到。",
+            "target_writing": "狭い",
+            "correct_bin": "yifa_bik"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,7 +1,8 @@
 /**
- * Q37 mixed_sentence_to_yifa_classification for 極く.
- * One live quiz, q37-goku-mixed-classify-v1, chunk 1.
- * ある pronunciation-contrast-aru-v1 stays on the practice manifest.
+ * Q37 mixed_sentence_to_yifa_classification.
+ * q37-goku-mixed-classify-v1 stays on chunk 1. Nine more live quizzes
+ * cover chunks 2–10. ある pronunciation-contrast-aru-v1 stays on the
+ * practice manifest and is practiced after the ある Q37.
  *   node test/mixed-sentence-classify.test.js
  */
 'use strict';
@@ -352,7 +353,16 @@ test('the shipped Q37 quiz keeps the draft draw and stays off the hidden Cantone
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), [
     'q37-goku-mixed-classify-v1',
+    'q37-semai-mixed-classify-v1',
+    'q37-rojino-mixed-classify-v1',
+    'q37-okuni-mixed-classify-v1',
+    'q37-hissorito-mixed-classify-v1',
+    'q37-aru-mixed-classify-v1',
     'pronunciation-contrast-aru-v1',
+    'q37-misede-mixed-classify-v1',
+    'q37-sukoshidemo-mixed-classify-v1',
+    'q37-kiwonukuto-mixed-classify-v1',
+    'q37-miotoshiteshimau-mixed-classify-v1',
   ]);
 });
 
@@ -490,6 +500,246 @@ test('跳過 leaves the quiz without a pass and without opening a microphone', f
   assert.strictEqual(skipped, 1);
   assert.strictEqual(passed, 0);
   assert.strictEqual(mic, 0);
+});
+
+const NINE = [
+  {
+    quiz_id: 'q37-semai-mixed-classify-v1',
+    chunk_id: 2,
+    text: '狭い',
+    bins: [['yifa_zaak_space', '窄（空間）'], ['yifa_bik', '逼']],
+    hidden: '架細車後座坐三個大人有啲逼，行高速公路會坐得好辛苦。',
+    items: [
+      ['S1-T3-E3', 'yifa_bik', '架細車後座坐三個大人有啲狭い，行高速公路會坐得好辛苦。'],
+      ['S1-T3-E2', 'yifa_bik', '廉航經濟位前後距離好狭い，坐長途機對腳完全伸唔直。'],
+      ['S1-T1-E3', 'yifa_zaak_space', '張書枱同幅牆之間條罅咁狭い，跌咗支筆落去好難撈返出嚟。'],
+      ['S1-T3-E1', 'yifa_bik', '舊式大廈部𨋢好狭い，企滿四個人加部買餸車已經郁唔到。'],
+    ],
+  },
+  {
+    quiz_id: 'q37-rojino-mixed-classify-v1',
+    chunk_id: 3,
+    text: '路地の',
+    bins: [['yifa_hongzai_ge', '巷仔嘅'], ['yifa_waanghong_ge', '橫巷嘅']],
+    hidden: '一到返工時間，橫巷嘅兩邊成日泊滿送貨電單車。',
+    items: [
+      ['S1-T2-E3', 'yifa_waanghong_ge', '一到返工時間，路地の兩邊成日泊滿送貨電單車。'],
+      ['S1-T2-E2', 'yifa_waanghong_ge', '夜晚路地の街燈壞咗兩支，行入去之前要開定手機電筒。'],
+      ['S1-T2-E1', 'yifa_waanghong_ge', '主街塞死晒，司機叫我哋喺前面落車行路地の捷徑過去。'],
+      ['S1-T1-E3', 'yifa_hongzai_ge', '攝影師好鍾意影路地の舊鐵閘同晾衫竹，覺得最有社區味道。'],
+    ],
+  },
+  {
+    quiz_id: 'q37-okuni-mixed-classify-v1',
+    chunk_id: 4,
+    text: '奥に',
+    bins: [['yifa_zeoi_yap_min', '…最入面'], ['yifa_yap_min', '…入面']],
+    hidden: '超市凍櫃最入面嗰排鮮奶，到期日通常比前面嗰排遲幾日。',
+    items: [
+      ['S1-T2-E1', 'yifa_zeoi_yap_min', '超市凍櫃奥に嗰排鮮奶，到期日通常比前面嗰排遲幾日。'],
+      ['S1-T3-E2', 'yifa_yap_min', '佢話隻右耳奥に隱隱作痛，決定下晝去睇耳鼻喉科。'],
+      ['S1-T3-E3', 'yifa_yap_min', '張書枱抽屜奥に卡住咗把間尺，搞到成個櫃桶拉唔實。'],
+    ],
+  },
+  {
+    quiz_id: 'q37-hissorito-mixed-classify-v1',
+    chunk_id: 5,
+    text: 'ひっそりと',
+    bins: [['yifa_zingzingdei', '靜靜地'], ['yifa_zingjingjing', '靜英英']],
+    hidden: '放咗暑假之後，成間學校靜英英，同平時小息吵到拆天完全唔同。',
+    items: [
+      ['S1-T2-E1', 'yifa_zingjingjing', '放咗暑假之後，成間學校ひっそりと，同平時小息吵到拆天完全唔同。'],
+      ['S1-T1-E2', 'yifa_zingzingdei', '半夜開始落大雪，成條山村ひっそりと，連狗吠聲都聽唔到。'],
+    ],
+  },
+  {
+    quiz_id: 'q37-aru-mixed-classify-v1',
+    chunk_id: 6,
+    text: 'ある',
+    bins: [['yifa_jau_existence', '有（存在）'], ['yifa_hai', '喺']],
+    hidden: '間郵政局喺醫院正門對面，過條馬路就行到。',
+    items: [
+      ['S1-T1-E2', 'yifa_hai', '間郵政局ある醫院正門對面，過條馬路就行到。'],
+      ['S1-T2-E1', 'yifa_jau_existence', '屋苑樓下ある一間廿四小時自助洗衣場，幾夜洗衫都方便。'],
+    ],
+  },
+  {
+    quiz_id: 'q37-misede-mixed-classify-v1',
+    chunk_id: 7,
+    text: '店で',
+    bins: [['yifa_hai_gaan_pou', '喺間舖'], ['yifa_hai_pou_tau', '喺舖頭']],
+    hidden: '我上星期喺間舖換咗塊手機電池，半個鐘就整好，幾快手。',
+    items: [
+      ['S1-T2-E1', 'yifa_hai_gaan_pou', '我上星期店で換咗塊手機電池，半個鐘就整好，幾快手。'],
+      ['S1-T1-E2', 'yifa_hai_pou_tau', '佢讀大學嗰幾年週末都會店で做兼職，儲咗唔少生活費。'],
+    ],
+  },
+  {
+    quiz_id: 'q37-sukoshidemo-mixed-classify-v1',
+    chunk_id: 8,
+    text: '少しでも',
+    bins: [['yifa_ziyiu_siusiu', '只要…少少'], ['yifa_napaa_siusiu', '哪怕…少少']],
+    hidden: '只要仲有希望，哪怕有機會康復少少，屋企人都會陪佢試到底。',
+    items: [
+      ['S1-T1-E2', 'yifa_ziyiu_siusiu', '過數輸入戶口號碼，少しでも打錯就會轉帳失敗甚至過錯俾人。'],
+      ['S1-T3-E3', 'yifa_napaa_siusiu', '只要仲有希望，少しでも有機會康復，屋企人都會陪佢試到底。'],
+    ],
+  },
+  {
+    quiz_id: 'q37-kiwonukuto-mixed-classify-v1',
+    chunk_id: 9,
+    text: '気を抜くと',
+    bins: [['yifa_jat_sunghaai', '一鬆懈就'], ['yifa_jat_m_lausan', '一唔留神就']],
+    hidden: '新買把菜刀開晒鋒好利，切薑絲嗰陣一唔留神就好易𠝹傷手指公。',
+    items: [
+      ['S1-T2-E3', 'yifa_jat_m_lausan', '新買把菜刀開晒鋒好利，切薑絲嗰陣気を抜くと好易𠝹傷手指公。'],
+      ['S1-T1-E2', 'yifa_jat_sunghaai', '考專業牌照範圍咁廣，溫書期間気を抜くと進度會即刻落後。'],
+      ['S1-T2-E2', 'yifa_jat_m_lausan', '落大雨夜晚揸車行山路，気を抜くと架車好易踩過隔離行車線。'],
+      ['S1-T1-E1', 'yifa_jat_sunghaai', '打羽毛球對住強手，気を抜くと好快連輸幾分俾對手拉開距離。'],
+    ],
+  },
+  {
+    quiz_id: 'q37-miotoshiteshimau-mixed-classify-v1',
+    chunk_id: 10,
+    text: '見落としてしまう',
+    bins: [['yifa_wui_m_siusam_tailau', '會唔小心睇漏'], ['yifa_m_siusam_zaulau_ngaan', '唔小心走漏眼']],
+    hidden: '臨飛之前執喼執得太倉卒，插喺牆腳插座個叉電器成日唔小心走漏眼。',
+    items: [
+      ['S1-T2-E2', 'yifa_m_siusam_zaulau_ngaan', '臨飛之前執喼執得太倉卒，插喺牆腳插座個叉電器成日見落としてしまう。'],
+      ['S1-T1-E3', 'yifa_wui_m_siusam_tailau', '工作群組一日彈幾百條訊息，最緊要嗰句改期通知見落としてしまう都唔出奇。'],
+      ['S1-T2-E1', 'yifa_m_siusam_zaulau_ngaan', '印刷廠趕住出貨嗰陣，對版對得太急，頁腳有細微污漬都好易見落としてしまう。'],
+    ],
+  },
+];
+
+test('the other nine Q37 quizzes keep the draft draw, left passage-group bin, and hidden Cantonese', function () {
+  const manifest = JSON.parse(read('data/manifest.json'));
+  const goku = manifest.quizzes.filter(function (row) { return row.quiz_id === 'q37-goku-mixed-classify-v1'; });
+  assert.strictEqual(goku.length, 1);
+  assert.strictEqual(goku[0].chunk_id, 1);
+  NINE.forEach(function (spec) {
+    const rel = 'data/quizzes/' + spec.quiz_id + '.json';
+    const raw = read(rel);
+    const quiz = JSON.parse(raw);
+    assert.strictEqual(quiz.quiz_id, spec.quiz_id);
+    assert.strictEqual(quiz.objective, 'mixed_sentence_to_yifa_classification');
+    assert.strictEqual(quiz.q_number, 'Q37');
+    assert.strictEqual(quiz.title, TITLE);
+    assert.strictEqual(quiz.instruction, INSTRUCTION);
+    assert.strictEqual(quiz.level, 1);
+    assert.strictEqual(quiz.variant, 1);
+    assert.strictEqual(quiz.sentence, SENTENCE);
+    assert.strictEqual(quiz.chunk.id, spec.chunk_id);
+    assert.strictEqual(quiz.chunk.text, spec.text);
+    assert.strictEqual(quiz.chunk.name, spec.text);
+    assert.strictEqual(quiz.classification.shuffle_bins, false);
+    assert.strictEqual(quiz.classification.retry_allowed, true);
+    assert.strictEqual(quiz.classification.reveal_correct_bin_on_fail, false);
+    assert.strictEqual(quiz.classification.fail_message, '分類不對');
+    assert.strictEqual(quiz.classification.success_message, '啱');
+    assert.strictEqual(quiz.classification.submit_label, '提交');
+    assert.strictEqual(quiz.classification.slides.length, 1);
+    const slide = quiz.classification.slides[0];
+    assert.deepStrictEqual(slide.bins.map(function (bin) { return [bin.id, bin.label]; }), spec.bins);
+    assert.deepStrictEqual(slide.items.map(function (item) {
+      return [item.item_id, item.correct_bin, item.mixed_sentence];
+    }), spec.items);
+    slide.items.forEach(function (item) {
+      assert.strictEqual(item.stimulus_type, 'jyut_jp_mixed_sentence');
+      assert.strictEqual(item.target_writing, spec.text);
+      assert.ok(item.mixed_sentence.indexOf(spec.text) !== -1, item.item_id);
+      assert.ok(!Object.prototype.hasOwnProperty.call(item, 'full_cantonese_not_shown'));
+    });
+    assert.strictEqual(raw.indexOf('full_cantonese_not_shown'), -1);
+    assert.strictEqual(raw.indexOf('"_notes"'), -1);
+    assert.strictEqual(raw.indexOf('"status"'), -1);
+    assert.strictEqual(raw.indexOf(spec.hidden), -1, spec.hidden);
+    const meta = manifest.quizzes.filter(function (row) { return row.quiz_id === spec.quiz_id; });
+    assert.strictEqual(meta.length, 1);
+    assert.strictEqual(meta[0].objective, 'mixed_sentence_to_yifa_classification');
+    assert.strictEqual(meta[0].kind, 'chunk');
+    assert.strictEqual(meta[0].level, 1);
+    assert.strictEqual(meta[0].variant, 1);
+    assert.strictEqual(meta[0].chunk_id, spec.chunk_id);
+    assert.strictEqual(meta[0].sentence, SENTENCE);
+    assert.strictEqual(meta[0].file, rel);
+    const prev = Math.random;
+    Math.random = function () { return 0; };
+    try {
+      const slides = QuizRunner.mixedSentenceClassifySlides(quiz);
+      assert.strictEqual(slides.length, 1);
+      assert.strictEqual(slides[0].shuffle_bins, false);
+      assert.strictEqual(slides[0].recording, false);
+      assert.strictEqual(slides[0].success_message, '啱');
+      assert.strictEqual(slides[0].fail_message, '分類不對');
+      assert.deepStrictEqual(slides[0].bins.map(function (bin) { return bin.label; }), spec.bins.map(function (bin) {
+        return bin[1];
+      }));
+      const sentences = slides[0].clips.map(function (clip) { return clip.mixed_sentence; }).slice().sort();
+      assert.deepStrictEqual(sentences, spec.items.map(function (item) { return item[2]; }).slice().sort());
+      slides[0].clips.forEach(function (clip) {
+        assert.ok(!clip.audio);
+        assert.ok(!clip.full_cantonese_not_shown);
+        assert.strictEqual(clip.stimulus_type, 'jyut_jp_mixed_sentence');
+      });
+    } finally {
+      Math.random = prev;
+    }
+  });
+  const sukoshi = JSON.parse(read('data/quizzes/q37-sukoshidemo-mixed-classify-v1.json'));
+  const kept = sukoshi.classification.slides[0].items.filter(function (item) {
+    return item.mixed_sentence.indexOf('只要仲有希望') === 0;
+  });
+  assert.strictEqual(kept.length, 1);
+  assert.strictEqual(kept[0].correct_bin, 'yifa_napaa_siusiu');
+  assert.strictEqual(kept[0].item_id, 'S1-T3-E3');
+});
+
+test('狭い text bins stay 窄（空間） then 逼 and a full pass shows 啱', function () {
+  installDom();
+  const calls = [];
+  installNavigator(function () { calls.push('mic'); });
+  const quiz = JSON.parse(read('data/quizzes/q37-semai-mixed-classify-v1.json'));
+  const prevTimeout = global.setTimeout;
+  const prevRandom = Math.random;
+  Math.random = function () { return 0; };
+  const queued = [];
+  global.setTimeout = function (fn, ms) {
+    queued.push({ fn: fn, ms: ms });
+    return queued.length;
+  };
+  const zaak = '張書枱同幅牆之間條罅咁狭い，跌咗支筆落去好難撈返出嚟。';
+  const bik = [
+    '架細車後座坐三個大人有啲狭い，行高速公路會坐得好辛苦。',
+    '廉航經濟位前後距離好狭い，坐長途機對腳完全伸唔直。',
+    '舊式大廈部𨋢好狭い，企滿四個人加部買餸車已經郁唔到。',
+  ];
+  try {
+    const root = document.createElement('div');
+    let passed = 0;
+    QuizRunner.run(quiz, root, { onPass: function () { passed += 1; } });
+    assert.deepStrictEqual(findAll(root, function (node) {
+      return node.className === 'contrast-bin-heading';
+    }).map(function (node) { return node.textContent; }), ['窄（空間）', '逼']);
+    assert.strictEqual(findAll(root, function (node) { return node.tagName === 'AUDIO'; }).length, 0);
+    const text = bodyText(root);
+    assert.ok(text.indexOf(zaak) !== -1);
+    bik.forEach(function (line) { assert.ok(text.indexOf(line) !== -1, line); });
+    assert.strictEqual(text.indexOf('架細車後座坐三個大人有啲逼，行高速公路會坐得好辛苦。'), -1);
+    submit(root);
+    assert.strictEqual(feedbackText(root), '分類不對');
+    place(root, zaak, '窄（空間）');
+    bik.forEach(function (line) { place(root, line, '逼'); });
+    submit(root);
+    assert.strictEqual(feedbackText(root), '啱');
+    assert.strictEqual(passed, 0);
+    queued.shift().fn();
+    assert.strictEqual(passed, 1);
+    assert.strictEqual(calls.length, 0);
+  } finally {
+    global.setTimeout = prevTimeout;
+    Math.random = prevRandom;
+  }
 });
 
 function finish() {

@@ -1,0 +1,74 @@
+{
+  "quiz_id": "q37-kiwonukuto-mixed-classify-v1",
+  "objective": "mixed_sentence_to_yifa_classification",
+  "q_number": "Q37",
+  "title": "廣日混合句 → 分類去唔同譯法",
+  "instruction": "以下混合句分去啱嘅譯法",
+  "revision": "q37-two-bin-mixed-classify-v1",
+  "not_written_to_chunk_quiz_objectives": true,
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 9,
+    "text": "気を抜くと",
+    "name": "気を抜くと",
+    "lexicon_url": "https://app.notion.com/p/4113b2a72956813fb844f2a62cf4fb82"
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "啱",
+    "retry_allowed": true,
+    "reveal_correct_bin_on_fail": false,
+    "shuffle_bins": false,
+    "shuffle_item_order": true,
+    "slides": [
+      {
+        "id": "mixed_sentence_yifa",
+        "page": 1,
+        "instruction": "以下混合句分去啱嘅譯法",
+        "bins": [
+          {
+            "id": "yifa_jat_sunghaai",
+            "label": "一鬆懈就"
+          },
+          {
+            "id": "yifa_jat_m_lausan",
+            "label": "一唔留神就"
+          }
+        ],
+        "items": [
+          {
+            "item_id": "S1-T2-E3",
+            "stimulus_type": "jyut_jp_mixed_sentence",
+            "mixed_sentence": "新買把菜刀開晒鋒好利，切薑絲嗰陣気を抜くと好易𠝹傷手指公。",
+            "target_writing": "気を抜くと",
+            "correct_bin": "yifa_jat_m_lausan"
+          },
+          {
+            "item_id": "S1-T1-E2",
+            "stimulus_type": "jyut_jp_mixed_sentence",
+            "mixed_sentence": "考專業牌照範圍咁廣，溫書期間気を抜くと進度會即刻落後。",
+            "target_writing": "気を抜くと",
+            "correct_bin": "yifa_jat_sunghaai"
+          },
+          {
+            "item_id": "S1-T2-E2",
+            "stimulus_type": "jyut_jp_mixed_sentence",
+            "mixed_sentence": "落大雨夜晚揸車行山路，気を抜くと架車好易踩過隔離行車線。",
+            "target_writing": "気を抜くと",
+            "correct_bin": "yifa_jat_m_lausan"
+          },
+          {
+            "item_id": "S1-T1-E1",
+            "stimulus_type": "jyut_jp_mixed_sentence",
+            "mixed_sentence": "打羽毛球對住強手，気を抜くと好快連輸幾分俾對手拉開距離。",
+            "target_writing": "気を抜くと",
+            "correct_bin": "yifa_jat_sunghaai"
+          }
+        ]
+      }
+    ]
+  }
+}

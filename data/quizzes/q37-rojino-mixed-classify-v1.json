@@ -1,0 +1,74 @@
+{
+  "quiz_id": "q37-rojino-mixed-classify-v1",
+  "objective": "mixed_sentence_to_yifa_classification",
+  "q_number": "Q37",
+  "title": "廣日混合句 → 分類去唔同譯法",
+  "instruction": "以下混合句分去啱嘅譯法",
+  "revision": "q37-two-bin-mixed-classify-v1",
+  "not_written_to_chunk_quiz_objectives": true,
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 3,
+    "text": "路地の",
+    "name": "路地の",
+    "lexicon_url": "https://app.notion.com/p/4113b2a7295681daace3d1a56dd787f0"
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "啱",
+    "retry_allowed": true,
+    "reveal_correct_bin_on_fail": false,
+    "shuffle_bins": false,
+    "shuffle_item_order": true,
+    "slides": [
+      {
+        "id": "mixed_sentence_yifa",
+        "page": 1,
+        "instruction": "以下混合句分去啱嘅譯法",
+        "bins": [
+          {
+            "id": "yifa_hongzai_ge",
+            "label": "巷仔嘅"
+          },
+          {
+            "id": "yifa_waanghong_ge",
+            "label": "橫巷嘅"
+          }
+        ],
+        "items": [
+          {
+            "item_id": "S1-T2-E3",
+            "stimulus_type": "jyut_jp_mixed_sentence",
+            "mixed_sentence": "一到返工時間，路地の兩邊成日泊滿送貨電單車。",
+            "target_writing": "路地の",
+            "correct_bin": "yifa_waanghong_ge"
+          },
+          {
+            "item_id": "S1-T2-E2",
+            "stimulus_type": "jyut_jp_mixed_sentence",
+            "mixed_sentence": "夜晚路地の街燈壞咗兩支，行入去之前要開定手機電筒。",
+            "target_writing": "路地の",
+            "correct_bin": "yifa_waanghong_ge"
+          },
+          {
+            "item_id": "S1-T2-E1",
+            "stimulus_type": "jyut_jp_mixed_sentence",
+            "mixed_sentence": "主街塞死晒，司機叫我哋喺前面落車行路地の捷徑過去。",
+            "target_writing": "路地の",
+            "correct_bin": "yifa_waanghong_ge"
+          },
+          {
+            "item_id": "S1-T1-E3",
+            "stimulus_type": "jyut_jp_mixed_sentence",
+            "mixed_sentence": "攝影師好鍾意影路地の舊鐵閘同晾衫竹，覺得最有社區味道。",
+            "target_writing": "路地の",
+            "correct_bin": "yifa_hongzai_ge"
+          }
+        ]
+      }
+    ]
+  }
+}

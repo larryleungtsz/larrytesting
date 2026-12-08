@@ -1,0 +1,67 @@
+{
+  "quiz_id": "q37-okuni-mixed-classify-v1",
+  "objective": "mixed_sentence_to_yifa_classification",
+  "q_number": "Q37",
+  "title": "廣日混合句 → 分類去唔同譯法",
+  "instruction": "以下混合句分去啱嘅譯法",
+  "revision": "q37-two-bin-mixed-classify-v1",
+  "not_written_to_chunk_quiz_objectives": true,
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 4,
+    "text": "奥に",
+    "name": "奥に",
+    "lexicon_url": "https://app.notion.com/p/4113b2a72956811aa620f1f59068f62e"
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "啱",
+    "retry_allowed": true,
+    "reveal_correct_bin_on_fail": false,
+    "shuffle_bins": false,
+    "shuffle_item_order": true,
+    "slides": [
+      {
+        "id": "mixed_sentence_yifa",
+        "page": 1,
+        "instruction": "以下混合句分去啱嘅譯法",
+        "bins": [
+          {
+            "id": "yifa_zeoi_yap_min",
+            "label": "…最入面"
+          },
+          {
+            "id": "yifa_yap_min",
+            "label": "…入面"
+          }
+        ],
+        "items": [
+          {
+            "item_id": "S1-T2-E1",
+            "stimulus_type": "jyut_jp_mixed_sentence",
+            "mixed_sentence": "超市凍櫃奥に嗰排鮮奶，到期日通常比前面嗰排遲幾日。",
+            "target_writing": "奥に",
+            "correct_bin": "yifa_zeoi_yap_min"
+          },
+          {
+            "item_id": "S1-T3-E2",
+            "stimulus_type": "jyut_jp_mixed_sentence",
+            "mixed_sentence": "佢話隻右耳奥に隱隱作痛，決定下晝去睇耳鼻喉科。",
+            "target_writing": "奥に",
+            "correct_bin": "yifa_yap_min"
+          },
+          {
+            "item_id": "S1-T3-E3",
+            "stimulus_type": "jyut_jp_mixed_sentence",
+            "mixed_sentence": "張書枱抽屜奥に卡住咗把間尺，搞到成個櫃桶拉唔實。",
+            "target_writing": "奥に",
+            "correct_bin": "yifa_yap_min"
+          }
+        ]
+      }
+    ]
+  }
+}
