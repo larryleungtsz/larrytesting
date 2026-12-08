@@ -1,0 +1,396 @@
+/**
+ * Q40 mixed_stem_to_chunk_meaning for 極く on the test site.
+ * Mixed stem, highlighted 極く, one correct short name, three distractors.
+ *   node test/mixed-stem-chunk-meaning.test.js
+ */
+'use strict';
+
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+
+const root = path.join(__dirname, '..');
+const QuizRunner = require(path.join(root, 'js/quiz-runner.js'));
+const Schedule = require(path.join(root, 'js/schedule.js'));
+
+const failed = [];
+const queue = [];
+
+function test(name, fn) {
+  queue.push({ name: name, fn: fn });
+}
+
+function runQueue() {
+  function next() {
+    if (!queue.length) return Promise.resolve();
+    const item = queue.shift();
+    let result;
+    try {
+      result = item.fn();
+    } catch (err) {
+      failed.push(item.name);
+      console.error('FAIL ' + item.name);
+      console.error(err && err.stack ? err.stack : err);
+      return next();
+    }
+    if (result && typeof result.then === 'function') {
+      return result.then(function () {
+        console.log('ok  ' + item.name);
+        return next();
+      }, function (err) {
+        failed.push(item.name);
+        console.error('FAIL ' + item.name);
+        console.error(err && err.stack ? err.stack : err);
+        return next();
+      });
+    }
+    console.log('ok  ' + item.name);
+    return next();
+  }
+  return next();
+}
+
+function read(rel) {
+  return fs.readFileSync(path.join(root, rel), 'utf8');
+}
+
+const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
+const STEM = '係一間靜靜地開喺一條極く窄嘅橫巷最入面嘅舖頭、';
+const PROMPT = '以上日文部分嘅意思係咩？';
+const CORRECT = '極之';
+const QUIZ_ID = 'q40-goku-mixed-chunk-meaning-v1';
+const CACHE = '20261209q40goku';
+const FAIL = '情況不對';
+const PAIRED = '係一間靜靜地開喺一條極之窄嘅橫巷最入面嘅舖頭，';
+
+function loadQuiz() {
+  return JSON.parse(read('data/quizzes/q40-goku-mixed-chunk-meaning-v1.json'));
+}
+
+function installDom() {
+  function ClassList(node) {
+    this.node = node;
+  }
+  ClassList.prototype._parts = function () {
+    return String(this.node.className || '').split(/\s+/).filter(Boolean);
+  };
+  ClassList.prototype.add = function (name) {
+    const parts = this._parts();
+    if (parts.indexOf(name) === -1) parts.push(name);
+    this.node.className = parts.join(' ');
+  };
+  ClassList.prototype.remove = function (name) {
+    this.node.className = this._parts().filter(function (part) { return part !== name; }).join(' ');
+  };
+  ClassList.prototype.contains = function (name) {
+    return this._parts().indexOf(name) !== -1;
+  };
+  function Node(tag) {
+    this.tagName = String(tag || 'div').toUpperCase();
+    this.className = '';
+    this.classList = new ClassList(this);
+    this.children = [];
+    this.parentNode = null;
+    this.hidden = false;
+    this.attributes = {};
+    this.listeners = {};
+    this._text = '';
+  }
+  Object.defineProperty(Node.prototype, 'textContent', {
+    get: function () { return this._text; },
+    set: function (v) { this._text = v == null ? '' : String(v); },
+  });
+  Object.defineProperty(Node.prototype, 'innerHTML', {
+    get: function () { return ''; },
+    set: function () {
+      this.children.forEach(function (child) { child.parentNode = null; });
+      this.children = [];
+    },
+  });
+  Node.prototype.setAttribute = function (name, value) {
+    this.attributes[name] = value == null ? '' : String(value);
+  };
+  Node.prototype.getAttribute = function (name) {
+    return Object.prototype.hasOwnProperty.call(this.attributes, name) ? this.attributes[name] : null;
+  };
+  Node.prototype.addEventListener = function (type, fn) {
+    if (!this.listeners[type]) this.listeners[type] = [];
+    this.listeners[type].push(fn);
+  };
+  Node.prototype.appendChild = function (child) {
+    if (child.parentNode && child.parentNode.children) {
+      const old = child.parentNode.children;
+      const at = old.indexOf(child);
+      if (at !== -1) old.splice(at, 1);
+    }
+    child.parentNode = this;
+    this.children.push(child);
+    return child;
+  };
+  Node.prototype.click = function () {
+    (this.listeners.click || []).slice().forEach(function (fn) {
+      fn({ type: 'click', preventDefault: function () {} });
+    });
+  };
+  global.document = {
+    createElement: function (tag) { return new Node(tag); },
+    body: new Node('body'),
+  };
+}
+
+function walk(node, fn) {
+  if (!node) return;
+  fn(node);
+  (node.children || []).forEach(function (child) { walk(child, fn); });
+}
+
+function find(rootNode, pred) {
+  let found = null;
+  walk(rootNode, function (node) {
+    if (!found && pred(node)) found = node;
+  });
+  return found;
+}
+
+function findAll(rootNode, pred) {
+  const found = [];
+  walk(rootNode, function (node) {
+    if (pred(node)) found.push(node);
+  });
+  return found;
+}
+
+function wait(ms) {
+  return new Promise(function (resolve) { setTimeout(resolve, ms); });
+}
+
+test('極く Q40 is registered on the test site under Soft locks', function () {
+  const quiz = loadQuiz();
+  const manifest = JSON.parse(read('data/manifest.json'));
+  const schedule = JSON.parse(read('data/schedule.json'));
+  const groups = JSON.parse(read('data/groups.json'));
+  assert.strictEqual(quiz.quiz_id, QUIZ_ID);
+  assert.strictEqual(quiz.objective, 'mixed_stem_to_chunk_meaning');
+  assert.strictEqual(quiz.objective, QuizRunner.MIXED_STEM_OBJECTIVE);
+  assert.strictEqual(quiz.official_objective_id, null);
+  assert.strictEqual(quiz.q_number, 'Q40');
+  assert.strictEqual(quiz.not_written_to_chunk_quiz_objectives, true);
+  assert.strictEqual(quiz.soft_test_site_only, true);
+  assert.strictEqual(quiz.not_written_to_notion, true);
+  assert.strictEqual(quiz.not_written_to_official_cqo, true);
+  assert.strictEqual(quiz.not_written_to_lucid, true);
+  assert.strictEqual(quiz.not_written_to_memory, true);
+  assert.strictEqual(quiz.not_written_to_stack, true);
+  assert.strictEqual(quiz.not_published_prod_site, true);
+  assert.strictEqual(quiz.level, 1);
+  assert.strictEqual(quiz.variant, 1);
+  assert.strictEqual(quiz.chunk.id, 1);
+  assert.strictEqual(quiz.chunk.text, '極く');
+  assert.strictEqual(quiz.sentence, SENTENCE);
+  assert.strictEqual(quiz.sentence, groups.groups[0].sentence);
+  assert.strictEqual(groups.groups[0].slug, 'goku-semai-roji');
+  assert.strictEqual(quiz.stem.mixed_sentence, STEM);
+  assert.strictEqual(STEM.slice(10, 12), '極く');
+  assert.strictEqual(quiz.stem.highlight_spans[0].text, '極く');
+  assert.strictEqual(quiz.stem.highlight_spans[0].start, 10);
+  assert.strictEqual(quiz.stem.highlight_spans[0].end, 12);
+  assert.strictEqual(quiz.learner_facing_prompt, PROMPT);
+  assert.strictEqual(quiz.prompt, PROMPT);
+  assert.strictEqual(quiz.instruction, PROMPT);
+  assert.strictEqual(quiz.correct_answer.yifa_short, CORRECT);
+  assert.strictEqual(quiz.correct_answer.tid, 'S1-T1');
+  assert.strictEqual(quiz.correct_answer.source, 'passage_occasion');
+  assert.strictEqual(quiz.runtime_rules.on_fail_message, FAIL);
+  assert.strictEqual(quiz.runtime_rules.on_fail_allow_retry, true);
+  assert.strictEqual(quiz.runtime_rules.on_fail_do_not_reveal_answers, true);
+  assert.strictEqual(quiz.runtime_rules.correct_count, 1);
+  assert.strictEqual(quiz.runtime_rules.distractor_count, 3);
+  assert.strictEqual(quiz.runtime_rules.option_count, 4);
+  assert.strictEqual(quiz.demo_distractors_locked, false);
+  assert.deepStrictEqual(quiz.demo_distractors.map(function (item) { return item.yifa_short; }), [
+    '（所）叫嘅嘢／訂購內容',
+    '稱呼',
+    '諗好',
+  ]);
+  assert.strictEqual(quiz.distractor_pool.length, 29);
+  assert.strictEqual(quiz.pool_counts.total_drawable, 29);
+  assert.strictEqual(quiz.pool_counts.unique_short_surfaces, 27);
+  assert.strictEqual(quiz.pool_counts.shortfall, 0);
+  assert.strictEqual(quiz.pool_counts.same_group_drawable, 0);
+  const surfaces = {};
+  quiz.distractor_pool.forEach(function (item) {
+    assert.notStrictEqual(item.passage_group, 'goku_roji', item.id);
+    assert.strictEqual(item.notion_review_status, '已確認', item.id);
+    assert.notStrictEqual(item.yifa_short, CORRECT, item.id);
+    assert.notStrictEqual(item.yifa_short, '極', item.id);
+    assert.notStrictEqual(item.yifa_short, '極其', item.id);
+    assert.notStrictEqual(item.yifa_short, '非常', item.id);
+    assert.notStrictEqual(item.yifa_short, '細', item.id);
+    surfaces[item.yifa_short] = (surfaces[item.yifa_short] || 0) + 1;
+  });
+  assert.strictEqual(Object.keys(surfaces).length, 27);
+  assert.strictEqual(surfaces['叫'], 2);
+  assert.strictEqual(surfaces['請'], 2);
+  assert.ok(quiz.notes.indexOf('Soft') !== -1);
+  assert.ok(quiz.notes.indexOf('not_written_to_chunk_quiz_objectives') !== -1);
+  assert.strictEqual(JSON.stringify(quiz).indexOf(PAIRED), -1);
+  assert.deepStrictEqual(schedule.chunk_schedule.mixed_stem_to_chunk_meaning, ['T01']);
+  assert.ok(!schedule.passage_schedule.mixed_stem_to_chunk_meaning);
+  assert.ok(!schedule.sentence_schedule.mixed_stem_to_chunk_meaning);
+  const row = manifest.quizzes.filter(function (meta) { return meta.quiz_id === QUIZ_ID; })[0];
+  assert.strictEqual(row.objective, 'mixed_stem_to_chunk_meaning');
+  assert.strictEqual(row.kind, 'chunk');
+  assert.strictEqual(row.chunk_id, 1);
+  assert.strictEqual(row.file, 'data/quizzes/q40-goku-mixed-chunk-meaning-v1.json');
+  assert.strictEqual(manifest.quizzes[0].quiz_id, 'q39-cloze-speak-chunk-goku-v1');
+  assert.strictEqual(manifest.quizzes[1].quiz_id, QUIZ_ID);
+  const now = Date.parse('2026-12-09T04:00:00.000Z');
+  const fresh = { stageIndex: 0, lastCompletedAt: null };
+  const due = manifest.quizzes.filter(function (meta) {
+    return Schedule.dueStages({
+      objective: meta.objective,
+      kind: meta.kind,
+      schedule: schedule,
+      chunkState: fresh,
+      completedStages: [],
+      now: now,
+      admitted: true,
+      skipped: false,
+    }).length > 0;
+  });
+  due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
+  const ids = due.map(function (meta) { return meta.quiz_id; });
+  assert.strictEqual(ids[0], 'q39-cloze-speak-chunk-goku-v1');
+  assert.strictEqual(ids[1], QUIZ_ID);
+  assert.strictEqual(ids[2], 'q39-cloze-speak-chunk-semai-v1');
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261209q39rest9') === -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261209q39ans') === -1);
+  assert.ok(read('index.html').indexOf('js/app.js?v=' + CACHE) !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
+  assert.ok(read('js/group.js').indexOf("q40-goku-mixed-chunk-meaning-") !== -1);
+  assert.ok(read('js/group.js').indexOf("quiz.objective === 'mixed_stem_to_chunk_meaning'") !== -1);
+  assert.ok(read('css/app.css').indexOf('.mixed-stem-mark') !== -1);
+  assert.strictEqual(QuizRunner.MIXED_STEM_STEP_LABEL, '日廣混合體 → 目標chunk意思');
+  assert.strictEqual(QuizRunner.MIXED_STEM_PROMPT, PROMPT);
+  assert.strictEqual(QuizRunner.MIXED_STEM_FAIL_MESSAGE, FAIL);
+});
+
+test('highlight offsets mark 極く and distractors keep distinct short names', function () {
+  const quiz = loadQuiz();
+  const parts = QuizRunner.mixedStemHighlightParts(STEM, quiz.stem.highlight_spans[0]);
+  assert.strictEqual(parts.before + parts.mark + parts.after, STEM);
+  assert.strictEqual(parts.mark, '極く');
+  assert.strictEqual(parts.before.slice(-1), '條');
+  assert.strictEqual(parts.after.slice(0, 1), '窄');
+  const seenSeats = {};
+  const seenTriples = {};
+  const seenShorts = {};
+  for (var i = 0; i < 40; i++) {
+    const slides = QuizRunner.mixedStemToChunkMeaningSlides(quiz);
+    assert.strictEqual(slides.length, 1);
+    const slide = slides[0];
+    assert.strictEqual(slide.type, 'mixed_stem_chunk_meaning');
+    assert.strictEqual(slide.stem, STEM);
+    assert.strictEqual(slide.instruction, PROMPT);
+    assert.strictEqual(slide.correct, CORRECT);
+    assert.strictEqual(slide.reveal_answers, false);
+    assert.strictEqual(slide.distractors.length, 3);
+    assert.strictEqual(slide.options.length, 4);
+    const unique = {};
+    slide.distractors.forEach(function (text) {
+      assert.notStrictEqual(text, CORRECT);
+      assert.ok(quiz.distractor_pool.some(function (item) { return item.yifa_short === text; }), text);
+      unique[text] = true;
+      seenShorts[text] = true;
+    });
+    assert.strictEqual(Object.keys(unique).length, 3);
+    assert.strictEqual(slide.options.filter(function (text) { return text === CORRECT; }).length, 1);
+    seenSeats[slide.options.indexOf(CORRECT)] = true;
+    seenTriples[slide.distractors.slice().sort().join('\n')] = true;
+  }
+  assert.ok(Object.keys(seenSeats).length > 1);
+  assert.ok(Object.keys(seenTriples).length > 1);
+  assert.ok(Object.keys(seenShorts).length > 3);
+  const dupes = [
+    { yifa_short: '叫' },
+    { yifa_short: '叫' },
+    { yifa_short: '請' },
+    { yifa_short: '稱呼' },
+  ];
+  for (var n = 0; n < 20; n++) {
+    const picked = QuizRunner.sampleMixedStemDistractors(dupes, 3).map(function (item) {
+      return item.yifa_short;
+    });
+    assert.strictEqual(picked.length, 3);
+    assert.strictEqual(new Set(picked).size, 3);
+    assert.strictEqual(picked.filter(function (text) { return text === '叫'; }).length, 1);
+  }
+  assert.strictEqual(QuizRunner.gradeMixedStemSelection('', CORRECT), false);
+  assert.strictEqual(QuizRunner.gradeMixedStemSelection('稱呼', CORRECT), false);
+  assert.strictEqual(QuizRunner.gradeMixedStemSelection(CORRECT, CORRECT), true);
+});
+
+test('a wrong choice shows 情況不對 and does not reveal the answer', async function () {
+  installDom();
+  const quiz = loadQuiz();
+  const rootNode = document.createElement('div');
+  let passed = 0;
+  QuizRunner.run(quiz, rootNode, {
+    onPass: function () { passed += 1; },
+    context: {
+      groupTitle: SENTENCE,
+      groupSlug: 'goku-semai-roji',
+      kind: 'chunk',
+      chunkId: 1,
+      chunkText: '極く',
+    },
+  });
+  const mark = find(rootNode, function (node) {
+    return String(node.className || '').indexOf('mixed-stem-mark') !== -1;
+  });
+  const instruction = find(rootNode, function (node) { return node.className === 'instruction'; });
+  const choices = findAll(rootNode, function (node) {
+    return node.tagName === 'BUTTON' && String(node.className || '').indexOf('choice') !== -1;
+  });
+  const submit = find(rootNode, function (node) {
+    return node.tagName === 'BUTTON' && node.textContent === '提交';
+  });
+  const feedback = find(rootNode, function (node) { return node.className === 'quiz-feedback'; });
+  assert.strictEqual(mark.textContent, '極く');
+  assert.strictEqual(mark.getAttribute('data-highlight'), '極く');
+  assert.strictEqual(instruction.textContent, PROMPT);
+  assert.strictEqual(choices.length, 4);
+  const labels = choices.map(function (node) { return node.textContent; });
+  assert.strictEqual(labels.filter(function (text) { return text === CORRECT; }).length, 1);
+  assert.strictEqual(new Set(labels).size, 4);
+  const page = labels.join('\n') + '\n' + mark.textContent + '\n' + instruction.textContent;
+  assert.strictEqual(page.indexOf(PAIRED), -1);
+  assert.ok(page.indexOf('極く') !== -1);
+  submit.click();
+  assert.strictEqual(passed, 0);
+  assert.strictEqual(feedback.textContent, FAIL);
+  const wrong = choices.filter(function (node) { return node.textContent !== CORRECT; })[0];
+  wrong.click();
+  submit.click();
+  assert.strictEqual(passed, 0);
+  assert.strictEqual(feedback.textContent, FAIL);
+  choices.forEach(function (node) {
+    assert.strictEqual(String(node.className).indexOf('correct'), -1, node.textContent);
+    assert.strictEqual(node.getAttribute('data-correct'), null);
+  });
+  assert.ok(wrong.classList.contains('selected'));
+  const right = choices.filter(function (node) { return node.textContent === CORRECT; })[0];
+  assert.strictEqual(right.classList.contains('selected'), false);
+  right.click();
+  submit.click();
+  await wait(500);
+  assert.strictEqual(passed, 1);
+});
+
+runQueue().then(function () {
+  if (failed.length) {
+    console.error(failed.length + ' failed');
+    process.exit(1);
+  }
+});
