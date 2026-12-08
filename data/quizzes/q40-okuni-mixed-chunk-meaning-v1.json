@@ -1,0 +1,416 @@
+{
+  "quiz_id": "q40-okuni-mixed-chunk-meaning-v1",
+  "objective": "mixed_stem_to_chunk_meaning",
+  "official_objective_id": null,
+  "objective_status": "pending-lock",
+  "objective_note": "官方 objective id 仍未鎖定；草稿暫用 mixed_stem_to_chunk_meaning；唔好捏造官方 id。",
+  "objective_key_note": "測試站 runner 用嘅內部 key。唔係官方 objective id。official_objective_id 仍然係 null。",
+  "objective_name": "日廣混合體 → 目標chunk意思",
+  "q_number": "Q40",
+  "question_title": "日廣混合體 → 目標chunk意思",
+  "title": "日廣混合體 → 目標chunk意思",
+  "instruction": "以上日文部分嘅意思係咩？",
+  "prompt": "以上日文部分嘅意思係咩？",
+  "learner_facing_prompt": "以上日文部分嘅意思係咩？",
+  "not_written_to_chunk_quiz_objectives": true,
+  "not_written_to_notion": true,
+  "not_written_to_official_cqo": true,
+  "not_written_to_lucid": true,
+  "not_written_to_memory": true,
+  "not_written_to_stack": true,
+  "not_published_prod_site": true,
+  "soft_test_site_only": true,
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 4,
+    "text": "奥に",
+    "name": "奥に",
+    "roman": "okuni",
+    "lexicon_url": "https://app.notion.com/p/4113b2a72956811aa620f1f59068f62e"
+  },
+  "drafted_at": "2026-12-09 06:55:34 Asia/Hong_Kong",
+  "notes": "Soft test-site pilot. Stem is the draft sentence, copied verbatim. Highlight 奥に at python char offsets 16–18. One correct short name …最入面 (S1-T2 passage occasion). Three distractors are sampled at runtime from distractor_pool (29 cross-group Notion 已確認 shorts, 27 unique surfaces). 叫 and 請 each occur on two tids; the draw prefers distinct visible short names. Correct seat is random. Wrong answer shows 情況不對, allows retry, and does not reveal the answer. Demo distractors are an unlocked seed, not fixed seats. Same passage group goku_roji is excluded, including the 細 S1-T2 anomaly. not_written_to_chunk_quiz_objectives is true.",
+  "stem": {
+    "mixed_sentence": "係一間靜靜地開喺一條極之窄嘅橫巷奥に嘅舖頭、",
+    "highlight_spans": [
+      {
+        "text": "奥に",
+        "start": 16,
+        "end": 18,
+        "index_unit": "python_char_offset",
+        "required": true
+      }
+    ],
+    "verbatim_locked": true
+  },
+  "correct_answer": {
+    "yifa_short": "…最入面",
+    "tid": "S1-T2",
+    "sense": "S1",
+    "sense_label": "物理空間嘅深處／靠內位置（靜態所在）",
+    "source": "passage_occasion"
+  },
+  "runtime_rules": {
+    "option_count": 4,
+    "correct_count": 1,
+    "distractor_count": 3,
+    "correct_seat": "runtime_random",
+    "distractor_sample": "distinct_short_surfaces_from_pool",
+    "prefer_distinct_short_surfaces": true,
+    "on_fail_message": "情況不對",
+    "on_fail_allow_retry": true,
+    "on_fail_do_not_reveal_answers": true
+  },
+  "demo_distractors_locked": false,
+  "demo_distractors": [
+    {
+      "id": "D1",
+      "pool_id": "X22",
+      "yifa_short": "稱呼",
+      "source_chunk": "お呼び",
+      "source_tid": "S3-T1",
+      "locked": false
+    },
+    {
+      "id": "D2",
+      "pool_id": "X24",
+      "yifa_short": "請",
+      "source_chunk": "ください",
+      "source_tid": "S1-T1",
+      "locked": false
+    },
+    {
+      "id": "D3",
+      "pool_id": "X03",
+      "yifa_short": "點餐",
+      "source_chunk": "ご注文",
+      "source_tid": "S1-T3",
+      "locked": false
+    }
+  ],
+  "pool_counts": {
+    "same_group_drawable": 0,
+    "cross_group_count": 29,
+    "total_drawable": 29,
+    "unique_short_surfaces": 27,
+    "distractors_needed": 3,
+    "shortfall": 0
+  },
+  "distractor_pool": [
+    {
+      "id": "X01",
+      "yifa_short": "落單",
+      "source_chunk": "ご注文",
+      "source_sense": "S1",
+      "source_tid": "S1-T1",
+      "passage_group": "other",
+      "notion_review_status": "已確認",
+      "source_page_url": "https://app.notion.com/p/4243b2a729568199b4dde93ea3c1665b"
+    },
+    {
+      "id": "X02",
+      "yifa_short": "叫（嘢食）",
+      "source_chunk": "ご注文",
+      "source_sense": "S1",
+      "source_tid": "S1-T2",
+      "passage_group": "other",
+      "notion_review_status": "已確認",
+      "source_page_url": "https://app.notion.com/p/4243b2a729568199b4dde93ea3c1665b"
+    },
+    {
+      "id": "X03",
+      "yifa_short": "點餐",
+      "source_chunk": "ご注文",
+      "source_sense": "S1",
+      "source_tid": "S1-T3",
+      "passage_group": "other",
+      "notion_review_status": "已確認",
+      "source_page_url": "https://app.notion.com/p/4243b2a729568199b4dde93ea3c1665b"
+    },
+    {
+      "id": "X04",
+      "yifa_short": "訂購",
+      "source_chunk": "ご注文",
+      "source_sense": "S1",
+      "source_tid": "S1-T4",
+      "passage_group": "other",
+      "notion_review_status": "已確認",
+      "source_page_url": "https://app.notion.com/p/4243b2a729568199b4dde93ea3c1665b"
+    },
+    {
+      "id": "X05",
+      "yifa_short": "訂單",
+      "source_chunk": "ご注文",
+      "source_sense": "S2",
+      "source_tid": "S2-T1",
+      "passage_group": "other",
+      "notion_review_status": "已確認",
+      "source_page_url": "https://app.notion.com/p/4243b2a72956812c891ac7eaca34e5e4"
+    },
+    {
+      "id": "X06",
+      "yifa_short": "（所）叫嘅嘢／訂購內容",
+      "source_chunk": "ご注文",
+      "source_sense": "S2",
+      "source_tid": "S2-T2",
+      "passage_group": "other",
+      "notion_review_status": "已確認",
+      "source_page_url": "https://app.notion.com/p/4243b2a72956812c891ac7eaca34e5e4"
+    },
+    {
+      "id": "X07",
+      "yifa_short": "諗好",
+      "source_chunk": "お決まりに",
+      "source_sense": "S1",
+      "source_tid": "S1-T1",
+      "passage_group": "other",
+      "notion_review_status": "已確認",
+      "source_page_url": "https://app.notion.com/p/4243b2a7295681a3b9fef87c472fde7e"
+    },
+    {
+      "id": "X08",
+      "yifa_short": "揀定",
+      "source_chunk": "お決まりに",
+      "source_sense": "S1",
+      "source_tid": "S1-T2",
+      "passage_group": "other",
+      "notion_review_status": "已確認",
+      "source_page_url": "https://app.notion.com/p/4243b2a7295681a3b9fef87c472fde7e"
+    },
+    {
+      "id": "X09",
+      "yifa_short": "決定好",
+      "source_chunk": "お決まりに",
+      "source_sense": "S1",
+      "source_tid": "S1-T3",
+      "passage_group": "other",
+      "notion_review_status": "已確認",
+      "source_page_url": "https://app.notion.com/p/4243b2a7295681a3b9fef87c472fde7e"
+    },
+    {
+      "id": "X10",
+      "yifa_short": "變成…嘅話",
+      "source_chunk": "なりましたら",
+      "source_sense": "S1",
+      "source_tid": "S1-T1",
+      "passage_group": "other",
+      "notion_review_status": "已確認",
+      "source_page_url": "https://app.notion.com/p/4303b2a7295681e5921ae33bd0cc469b"
+    },
+    {
+      "id": "X11",
+      "yifa_short": "變咗…嘅話",
+      "source_chunk": "なりましたら",
+      "source_sense": "S1",
+      "source_tid": "S1-T2",
+      "passage_group": "other",
+      "notion_review_status": "已確認",
+      "source_page_url": "https://app.notion.com/p/4303b2a7295681e5921ae33bd0cc469b"
+    },
+    {
+      "id": "X12",
+      "yifa_short": "成為…嘅話",
+      "source_chunk": "なりましたら",
+      "source_sense": "S1",
+      "source_tid": "S1-T3",
+      "passage_group": "other",
+      "notion_review_status": "已確認",
+      "source_page_url": "https://app.notion.com/p/4303b2a7295681e5921ae33bd0cc469b"
+    },
+    {
+      "id": "X13",
+      "yifa_short": "變…之後／變…嘅時候",
+      "source_chunk": "なりましたら",
+      "source_sense": "S1",
+      "source_tid": "S1-T4",
+      "passage_group": "other",
+      "notion_review_status": "已確認",
+      "source_page_url": "https://app.notion.com/p/4303b2a7295681e5921ae33bd0cc469b"
+    },
+    {
+      "id": "X14",
+      "yifa_short": "一到",
+      "source_chunk": "なりましたら",
+      "source_sense": "S2",
+      "source_tid": "S2-T1",
+      "passage_group": "other",
+      "notion_review_status": "已確認",
+      "source_page_url": "https://app.notion.com/p/4303b2a7295681c9a3c7decf8d4ca409"
+    },
+    {
+      "id": "X15",
+      "yifa_short": "到咗…嘅話",
+      "source_chunk": "なりましたら",
+      "source_sense": "S2",
+      "source_tid": "S2-T2",
+      "passage_group": "other",
+      "notion_review_status": "已確認",
+      "source_page_url": "https://app.notion.com/p/4303b2a7295681c9a3c7decf8d4ca409"
+    },
+    {
+      "id": "X16",
+      "yifa_short": "去到…嘅話",
+      "source_chunk": "なりましたら",
+      "source_sense": "S2",
+      "source_tid": "S2-T3",
+      "passage_group": "other",
+      "notion_review_status": "已確認",
+      "source_page_url": "https://app.notion.com/p/4303b2a7295681c9a3c7decf8d4ca409"
+    },
+    {
+      "id": "X17",
+      "yifa_short": "叫",
+      "source_chunk": "お呼び",
+      "source_sense": "S1",
+      "source_tid": "S1-T1",
+      "passage_group": "other",
+      "notion_review_status": "已確認",
+      "source_page_url": "https://app.notion.com/p/4303b2a72956810480e3f2d3848cd78c"
+    },
+    {
+      "id": "X18",
+      "yifa_short": "搵",
+      "source_chunk": "お呼び",
+      "source_sense": "S1",
+      "source_tid": "S1-T2",
+      "passage_group": "other",
+      "notion_review_status": "已確認",
+      "source_page_url": "https://app.notion.com/p/4303b2a72956810480e3f2d3848cd78c"
+    },
+    {
+      "id": "X19",
+      "yifa_short": "傳召／召喚",
+      "source_chunk": "お呼び",
+      "source_sense": "S1",
+      "source_tid": "S1-T3",
+      "passage_group": "other",
+      "notion_review_status": "已確認",
+      "source_page_url": "https://app.notion.com/p/4303b2a72956810480e3f2d3848cd78c"
+    },
+    {
+      "id": "X20",
+      "yifa_short": "請",
+      "source_chunk": "お呼び",
+      "source_sense": "S2",
+      "source_tid": "S2-T1",
+      "passage_group": "other",
+      "notion_review_status": "已確認",
+      "source_page_url": "https://app.notion.com/p/4303b2a7295681f3af1ce98c74ebcd76"
+    },
+    {
+      "id": "X21",
+      "yifa_short": "邀請",
+      "source_chunk": "お呼び",
+      "source_sense": "S2",
+      "source_tid": "S2-T2",
+      "passage_group": "other",
+      "notion_review_status": "已確認",
+      "source_page_url": "https://app.notion.com/p/4303b2a7295681f3af1ce98c74ebcd76"
+    },
+    {
+      "id": "X22",
+      "yifa_short": "稱呼",
+      "source_chunk": "お呼び",
+      "source_sense": "S3",
+      "source_tid": "S3-T1",
+      "passage_group": "other",
+      "notion_review_status": "已確認",
+      "source_page_url": "https://app.notion.com/p/4303b2a72956818cb59bce8c7c335fe1"
+    },
+    {
+      "id": "X23",
+      "yifa_short": "叫",
+      "source_chunk": "お呼び",
+      "source_sense": "S3",
+      "source_tid": "S3-T2",
+      "passage_group": "other",
+      "notion_review_status": "已確認",
+      "source_page_url": "https://app.notion.com/p/4303b2a72956818cb59bce8c7c335fe1"
+    },
+    {
+      "id": "X24",
+      "yifa_short": "請",
+      "source_chunk": "ください",
+      "source_sense": "S1",
+      "source_tid": "S1-T1",
+      "passage_group": "other",
+      "notion_review_status": "已確認",
+      "source_page_url": "https://app.notion.com/p/4303b2a7295681878254cbd8e96d1642"
+    },
+    {
+      "id": "X25",
+      "yifa_short": "唔該",
+      "source_chunk": "ください",
+      "source_sense": "S1",
+      "source_tid": "S1-T2",
+      "passage_group": "other",
+      "notion_review_status": "已確認",
+      "source_page_url": "https://app.notion.com/p/4303b2a7295681878254cbd8e96d1642"
+    },
+    {
+      "id": "X26",
+      "yifa_short": "麻煩（你）",
+      "source_chunk": "ください",
+      "source_sense": "S1",
+      "source_tid": "S1-T3",
+      "passage_group": "other",
+      "notion_review_status": "已確認",
+      "source_page_url": "https://app.notion.com/p/4303b2a7295681878254cbd8e96d1642"
+    },
+    {
+      "id": "X27",
+      "yifa_short": "畀…我",
+      "source_chunk": "ください",
+      "source_sense": "S2",
+      "source_tid": "S2-T1",
+      "passage_group": "other",
+      "notion_review_status": "已確認",
+      "source_page_url": "https://app.notion.com/p/4303b2a72956816b910bd118e3de40da"
+    },
+    {
+      "id": "X28",
+      "yifa_short": "唔該畀…我",
+      "source_chunk": "ください",
+      "source_sense": "S2",
+      "source_tid": "S2-T2",
+      "passage_group": "other",
+      "notion_review_status": "已確認",
+      "source_page_url": "https://app.notion.com/p/4303b2a72956816b910bd118e3de40da"
+    },
+    {
+      "id": "X29",
+      "yifa_short": "要",
+      "source_chunk": "ください",
+      "source_sense": "S2",
+      "source_tid": "S2-T3",
+      "passage_group": "other",
+      "notion_review_status": "已確認",
+      "source_page_url": "https://app.notion.com/p/4303b2a72956816b910bd118e3de40da"
+    }
+  ],
+  "page_count": 1,
+  "pages": [
+    {
+      "page": 1,
+      "stem": {
+        "mixed_sentence": "係一間靜靜地開喺一條極之窄嘅橫巷奥に嘅舖頭、",
+        "highlight_spans": [
+          {
+            "text": "奥に",
+            "start": 16,
+            "end": 18,
+            "index_unit": "python_char_offset",
+            "required": true
+          }
+        ]
+      },
+      "instruction": "以上日文部分嘅意思係咩？",
+      "correct_answer": {
+        "yifa_short": "…最入面",
+        "tid": "S1-T2"
+      }
+    }
+  ]
+}
