@@ -86,6 +86,14 @@ header h1 { font-size: 1.35rem; margin: 0; }
   text-align: center;
   margin: 0.15rem 0 0.35rem;
 }
+.cloze-speak-prompt {
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-align: center;
+  margin: 0.75rem 0 0.5rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
 .yifa-instruction-row {
   margin: 0 0 0.35rem;
   text-align: center;

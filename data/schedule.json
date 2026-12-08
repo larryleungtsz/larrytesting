@@ -155,6 +155,9 @@
     "mixed_sentence_to_yifa_classification": [
       "T01"
     ],
+    "cloze_speak_chunk": [
+      "T01"
+    ],
     "pronunciation_contrast": [
       "T01"
     ],
