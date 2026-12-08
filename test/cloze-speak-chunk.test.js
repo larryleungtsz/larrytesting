@@ -1,5 +1,5 @@
 /**
- * Q39 cloze_speak_chunk for 極く on the test site.
+ * Q39 cloze_speak_chunk stays on disk and off the practice queue.
  * One pure Cantonese cloze. 提交 passes immediately and does not play.
  * 聽正確答案 plays the chunk audio, becomes 再聽, and shows a green 下一題.
  *   node test/cloze-speak-chunk.test.js
@@ -63,7 +63,7 @@ const NAME = '極く';
 const AUDIO = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-goku.mp3';
 const LEXICON = 'https://app.notion.com/p/4113b2a72956817db787d2b54c94a30e';
 const QUIZ_ID = 'q39-cloze-speak-chunk-goku-v1';
-const CACHE = '20261209q39hear';
+const CACHE = '20261209q39off';
 const OLD_SOFT = '間舖匿喺條___窄嘅巷仔最入面，行過唔留神就會睇漏。';
 const IDLE_STATUS = '錄完唔會評分。撳「完成」之後會寄去分析。';
 const AFTER_STATUS = '可以重聽自己。撳「完成」之後會寄去分析，唔會評分。';
@@ -313,7 +313,7 @@ function installTimerCapture() {
   };
 }
 
-test('the pure Cantonese cloze is registered for 極く', function () {
+test('the pure Cantonese cloze stays on disk and off the practice queue for 極く', function () {
   const quiz = loadQuiz();
   const raw = read('data/quizzes/q39-cloze-speak-chunk-goku-v1.json');
   const manifest = JSON.parse(read('data/manifest.json'));
@@ -386,25 +386,13 @@ test('the pure Cantonese cloze is registered for 極く', function () {
   assert.ok(!schedule.sentence_schedule.cloze_speak_chunk);
   const live = manifest.quizzes.map(function (meta) { return meta.quiz_id; });
   assert.deepStrictEqual(live, [
-    QUIZ_ID,
     'q40-goku-mixed-chunk-meaning-v1',
-    'q39-cloze-speak-chunk-semai-v1',
-    'q39-cloze-speak-chunk-rojino-v1',
-    'q39-cloze-speak-chunk-okuni-v1',
-    'q39-cloze-speak-chunk-hissorito-v1',
-    'q39-cloze-speak-chunk-aru-v1',
-    'q39-cloze-speak-chunk-misede-v1',
-    'q39-cloze-speak-chunk-sukoshidemo-v1',
-    'q39-cloze-speak-chunk-kiwonukuto-v1',
-    'q39-cloze-speak-chunk-miotoshiteshimau-v1',
     'pronunciation-contrast-aru-v1',
   ]);
-  const row = manifest.quizzes[0];
-  assert.strictEqual(row.objective, 'cloze_speak_chunk');
-  assert.strictEqual(row.kind, 'chunk');
-  assert.strictEqual(row.chunk_id, 1);
-  assert.strictEqual(row.sentence, SENTENCE);
-  assert.strictEqual(row.file, 'data/quizzes/q39-cloze-speak-chunk-goku-v1.json');
+  assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + QUIZ_ID + '.json')));
+  assert.ok(!manifest.quizzes.some(function (meta) {
+    return meta.quiz_id === QUIZ_ID || meta.objective === 'cloze_speak_chunk';
+  }));
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.quiz_id === 'yifa-to-spoken-target-goku-v1' ||
       meta.quiz_id === 'name-to-spoken-target-goku-v1' ||
@@ -413,6 +401,16 @@ test('the pure Cantonese cloze is registered for 極く', function () {
   }));
   const now = Date.parse('2026-12-09T04:00:00.000Z');
   const fresh = { stageIndex: 0, lastCompletedAt: null };
+  assert.deepStrictEqual(Schedule.dueStages({
+    objective: 'cloze_speak_chunk',
+    kind: 'chunk',
+    schedule: schedule,
+    chunkState: fresh,
+    completedStages: [],
+    now: now,
+    admitted: true,
+    skipped: false,
+  }), ['T01']);
   const due = manifest.quizzes.filter(function (meta) {
     return Schedule.dueStages({
       objective: meta.objective,
@@ -427,18 +425,8 @@ test('the pure Cantonese cloze is registered for 極く', function () {
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
-    QUIZ_ID,
     'q40-goku-mixed-chunk-meaning-v1',
-    'q39-cloze-speak-chunk-semai-v1',
-    'q39-cloze-speak-chunk-rojino-v1',
-    'q39-cloze-speak-chunk-okuni-v1',
-    'q39-cloze-speak-chunk-hissorito-v1',
-    'q39-cloze-speak-chunk-aru-v1',
     'pronunciation-contrast-aru-v1',
-    'q39-cloze-speak-chunk-misede-v1',
-    'q39-cloze-speak-chunk-sukoshidemo-v1',
-    'q39-cloze-speak-chunk-kiwonukuto-v1',
-    'q39-cloze-speak-chunk-miotoshiteshimau-v1',
   ]);
   const slides = QuizRunner.clozeSpeakSlides(quiz);
   assert.strictEqual(slides.length, 1);
@@ -456,6 +444,11 @@ test('the pure Cantonese cloze is registered for 極く', function () {
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
   assert.ok(read('js/app.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
   assert.ok(read('js/group.js').indexOf("return '?v=" + CACHE + "'") !== -1);
+  ['group.html', 'index.html', 'stats.html', 'js/app.js', 'js/group.js'].forEach(function (rel) {
+    const src = read(rel);
+    assert.ok(src.indexOf(CACHE) !== -1, rel);
+    assert.ok(src.indexOf('20261209q39hear') === -1, rel);
+  });
   const q39How = read('README.md').split('\n').filter(function (line) {
     return line.indexOf('q39-cloze-speak-chunk-goku-v1') !== -1 && line.indexOf('點樣運作') !== -1;
   });
@@ -466,6 +459,12 @@ test('the pure Cantonese cloze is registered for 極く', function () {
   assert.ok(q39How[0].indexOf('並排') !== -1);
   assert.ok(q39How[0].indexOf('唔會自動播') !== -1);
   assert.ok(q39How[0].indexOf('Soft t1848u') !== -1);
+  assert.ok(q39How[0].indexOf('暫時下架') !== -1);
+  assert.ok(q39How[0].indexOf('Soft t1849u') !== -1);
+  assert.ok(q39How[0].indexOf('落架') !== -1);
+  assert.ok(q39How[0].indexOf('開始練習唔會載入') !== -1);
+  assert.ok(q39How[0].indexOf('時間表唔會自己發明題目') !== -1);
+  assert.ok(q39How[0].indexOf('「非常好」') !== -1);
   assert.strictEqual(q39How[0].indexOf('聽番'), -1);
   assert.ok(q39How[0].indexOf(CACHE) !== -1);
   const css = read('css/app.css');
@@ -884,7 +883,7 @@ const REST = [
   },
 ];
 
-test('the remaining nine pure Cantonese clozes stay registered and unfixed', function () {
+test('the remaining nine pure Cantonese clozes stay on disk, off the manifest, and unfixed', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
   const gokuRaw = read('data/quizzes/q39-cloze-speak-chunk-goku-v1.json');
@@ -947,13 +946,9 @@ test('the remaining nine pure Cantonese clozes stay registered and unfixed', fun
     assert.strictEqual(quiz.recording_ui.continue_label, '下一題');
     assert.ok(quiz.notes.indexOf('Soft t1848u') !== -1);
     assert.strictEqual(quiz.recording_retention.filename_pattern, 'Q39_{chunk_name}_{yyyyMMdd-HHmmss}_HKT.{ext}');
+    assert.ok(fs.existsSync(path.join(root, rel)));
     const meta = manifest.quizzes.filter(function (item) { return item.quiz_id === quizId; });
-    assert.strictEqual(meta.length, 1);
-    assert.strictEqual(meta[0].objective, 'cloze_speak_chunk');
-    assert.strictEqual(meta[0].kind, 'chunk');
-    assert.strictEqual(meta[0].chunk_id, row.id);
-    assert.strictEqual(meta[0].sentence, SENTENCE);
-    assert.strictEqual(meta[0].file, rel);
+    assert.strictEqual(meta.length, 0);
     const slides = QuizRunner.clozeSpeakSlides(quiz);
     assert.strictEqual(slides.length, 1);
     assert.strictEqual(slides[0].prompt, row.cloze);
