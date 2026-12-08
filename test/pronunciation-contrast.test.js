@@ -367,10 +367,12 @@ test('the shipped quiz keeps the commit-pin audio and the two fixed classificati
   assert.ok(runner.indexOf("showFail(slide.fail_message || CONTRAST_FAIL_MESSAGE)") !== -1);
   assert.ok(runner.indexOf('握') === -1);
   assert.ok(runner.indexOf('撿') === -1);
-  assert.strictEqual(manifest.quizzes.length, 10);
-  assert.strictEqual(manifest.quizzes[0].quiz_id, 'yifa-to-yue-example-goku-v1');
-  assert.strictEqual(manifest.quizzes[0].objective, 'yifa_to_yue_example');
-  assert.strictEqual(manifest.quizzes[0].sentence, groups.groups[0].sentence);
+  assert.strictEqual(manifest.quizzes.length, 0);
+  assert.ok(fs.existsSync(path.join(root, 'data/quizzes/yifa-to-yue-example-goku-v1.json')));
+  assert.ok(!manifest.quizzes.some(function (meta) {
+    return meta.quiz_id === 'yifa-to-yue-example-goku-v1' ||
+      meta.objective === 'yifa_to_yue_example';
+  }));
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/pronunciation-contrast-goku-v1.json')));
   [
     'pronunciation-contrast-goku-v1',
@@ -812,7 +814,7 @@ test('狭い stays on disk and matches the reviewed ship audio', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 10);
+  assert.strictEqual(manifest.quizzes.length, 0);
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/pronunciation-contrast-semai-v1.json')));
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.quiz_id === 'pronunciation-contrast-semai-v1' ||
@@ -1334,8 +1336,9 @@ test('路地の stays on disk and keeps the three-bin ship audio', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 10);
-  assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
+  assert.strictEqual(manifest.quizzes.length, 0);
+  assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), []);
+  [
     'yifa-to-yue-example-goku-v1',
     'yifa-to-yue-example-semai-v1',
     'yifa-to-yue-example-rojino-v1',
@@ -1346,7 +1349,10 @@ test('路地の stays on disk and keeps the three-bin ship audio', function () {
     'yifa-to-yue-example-sukoshidemo-v1',
     'yifa-to-yue-example-kiwonukuto-v1',
     'yifa-to-yue-example-miotoshiteshimau-v1',
-  ]);
+  ].forEach(function (id) {
+    assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
+    assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
+  });
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/pronunciation-contrast-rojino-v1.json')));
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.quiz_id === 'pronunciation-contrast-rojino-v1' ||
@@ -1784,7 +1790,7 @@ test('気を抜くと stays on disk and keeps the two-pole ship audio', function
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 10);
+  assert.strictEqual(manifest.quizzes.length, 0);
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/pronunciation-contrast-kiwonukuto-v1.json')));
   assert.deepStrictEqual(manifest.quizzes.filter(function (meta) {
     return meta.objective === 'pronunciation_contrast';
@@ -1799,22 +1805,11 @@ test('気を抜くと stays on disk and keeps the two-pole ship audio', function
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
     assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
   });
-  const q36Only = {
-    1: 'yifa-to-yue-example-goku-v1',
-    2: 'yifa-to-yue-example-semai-v1',
-    3: 'yifa-to-yue-example-rojino-v1',
-    4: 'yifa-to-yue-example-okuni-v1',
-    5: 'yifa-to-yue-example-hissorito-v1',
-    6: 'yifa-to-yue-example-aru-v1',
-    7: 'yifa-to-yue-example-misede-v1',
-    8: 'yifa-to-yue-example-sukoshidemo-v1',
-    9: 'yifa-to-yue-example-kiwonukuto-v1',
-    10: 'yifa-to-yue-example-miotoshiteshimau-v1',
-  };
-  Object.keys(q36Only).forEach(function (chunkId) {
-    const rows = manifest.quizzes.filter(function (meta) { return meta.chunk_id === Number(chunkId); });
-    assert.deepStrictEqual(rows.map(function (meta) { return meta.quiz_id; }), [q36Only[chunkId]]);
+  [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].forEach(function (chunkId) {
+    const rows = manifest.quizzes.filter(function (meta) { return meta.chunk_id === chunkId; });
+    assert.deepStrictEqual(rows.map(function (meta) { return meta.quiz_id; }), []);
     assert.ok(!rows.some(function (meta) { return meta.objective === 'pronunciation_contrast'; }));
+    assert.ok(!rows.some(function (meta) { return meta.objective === 'yifa_to_yue_example'; }));
   });
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.objective === 'name_to_spoken_target' ||

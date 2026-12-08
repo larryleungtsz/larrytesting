@@ -5,7 +5,8 @@
  * current take. Stop, auto-stop, and retake do not download or post.
  * The ten quiz JSON files stay on disk. None of them are in the practice
  * manifest, so goku-semai-roji does not serve Q35. Q34 stays unregistered.
- * The five Q33 quizzes stay on disk and out of the manifest.
+ * The five Q33 quizzes and the ten Q36 quizzes stay on disk and out of
+ * the manifest. The practice group serves zero quizzes.
  *   node test/name-to-spoken-target.test.js
  */
 'use strict';
@@ -465,7 +466,8 @@ test('the shipped Q35 quiz keeps the locked name, instruction, and filename', fu
     }).length > 0;
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
-  assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), [
+  assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), []);
+  [
     'yifa-to-yue-example-goku-v1',
     'yifa-to-yue-example-semai-v1',
     'yifa-to-yue-example-rojino-v1',
@@ -476,7 +478,11 @@ test('the shipped Q35 quiz keeps the locked name, instruction, and filename', fu
     'yifa-to-yue-example-sukoshidemo-v1',
     'yifa-to-yue-example-kiwonukuto-v1',
     'yifa-to-yue-example-miotoshiteshimau-v1',
-  ]);
+  ].forEach(function (id) {
+    assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
+    assert.ok(!manifest.quizzes.some(function (row) { return row.quiz_id === id; }), id);
+    assert.ok(!due.some(function (row) { return row.quiz_id === id; }), id);
+  });
   assert.ok(!due.some(function (row) { return row.objective === 'name_to_spoken_target'; }));
   assert.strictEqual(
     QuizRunner.yifaRecordingFilename({
