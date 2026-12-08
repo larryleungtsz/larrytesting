@@ -59,7 +59,7 @@ const STEM = '係一間靜靜地開喺一條極く窄嘅橫巷最入面嘅舖頭
 const PROMPT = '以上日文部分嘅意思係咩？';
 const CORRECT = '極之';
 const QUIZ_ID = 'q40-goku-mixed-chunk-meaning-v1';
-const CACHE = '20261209q39hear';
+const CACHE = '20261209q39off';
 const FAIL = '情況不對';
 const PAIRED = '係一間靜靜地開喺一條極之窄嘅橫巷最入面嘅舖頭，';
 
@@ -242,8 +242,9 @@ test('極く Q40 is registered on the test site under Soft locks', function () {
   assert.strictEqual(row.kind, 'chunk');
   assert.strictEqual(row.chunk_id, 1);
   assert.strictEqual(row.file, 'data/quizzes/q40-goku-mixed-chunk-meaning-v1.json');
-  assert.strictEqual(manifest.quizzes[0].quiz_id, 'q39-cloze-speak-chunk-goku-v1');
-  assert.strictEqual(manifest.quizzes[1].quiz_id, QUIZ_ID);
+  assert.strictEqual(manifest.quizzes[0].quiz_id, QUIZ_ID);
+  assert.strictEqual(manifest.quizzes[1].quiz_id, 'pronunciation-contrast-aru-v1');
+  assert.ok(!manifest.quizzes.some(function (meta) { return meta.objective === 'cloze_speak_chunk'; }));
   const now = Date.parse('2026-12-09T04:00:00.000Z');
   const fresh = { stageIndex: 0, lastCompletedAt: null };
   const due = manifest.quizzes.filter(function (meta) {
@@ -260,9 +261,7 @@ test('極く Q40 is registered on the test site under Soft locks', function () {
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   const ids = due.map(function (meta) { return meta.quiz_id; });
-  assert.strictEqual(ids[0], 'q39-cloze-speak-chunk-goku-v1');
-  assert.strictEqual(ids[1], QUIZ_ID);
-  assert.strictEqual(ids[2], 'q39-cloze-speak-chunk-semai-v1');
+  assert.deepStrictEqual(ids, [QUIZ_ID, 'pronunciation-contrast-aru-v1']);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261209q39rest9') === -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261209q39ans') === -1);

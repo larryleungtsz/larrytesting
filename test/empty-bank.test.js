@@ -3,8 +3,9 @@
  * Q32 form_familiarity, Q34 yifa_to_spoken_target, Q36
  * yifa_to_yue_example, Q37 yifa_to_mixed_sentence_pick, and Q37
  * mixed_sentence_to_yifa_classification stay on disk and out of the
- * manifest. The practice queue serves pronunciation-contrast-aru-v1
- * for ある. The five
+ * manifest. The practice queue serves q40-goku-mixed-chunk-meaning-v1
+ * and pronunciation-contrast-aru-v1 for ある. The ten Q39
+ * cloze_speak_chunk JSON files stay on disk and out of the manifest. The five
  * earlier pronunciation_contrast drafts stay on disk and out of the manifest.
  * The Q34 JSON (yifa-to-spoken-target-goku-v1), the ten Q32 form_familiarity
  * JSON files (form-familiarity-goku-v1 through
@@ -144,7 +145,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     assert.strictEqual(chunk.text, names[i]);
     assert.strictEqual(chunk.already_introduced, true);
   });
-  assert.strictEqual(manifest.quizzes.length, 12);
+  assert.strictEqual(manifest.quizzes.length, 2);
   const aruLive = manifest.quizzes.filter(function (q) {
     return q.quiz_id === 'pronunciation-contrast-aru-v1';
   })[0];
@@ -484,19 +485,9 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
       skipped: false,
     }).length > 0;
   });
-  assert.strictEqual(due.length, 12);
+  assert.strictEqual(due.length, 2);
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
-    'q39-cloze-speak-chunk-goku-v1',
     'q40-goku-mixed-chunk-meaning-v1',
-    'q39-cloze-speak-chunk-semai-v1',
-    'q39-cloze-speak-chunk-rojino-v1',
-    'q39-cloze-speak-chunk-okuni-v1',
-    'q39-cloze-speak-chunk-hissorito-v1',
-    'q39-cloze-speak-chunk-aru-v1',
-    'q39-cloze-speak-chunk-misede-v1',
-    'q39-cloze-speak-chunk-sukoshidemo-v1',
-    'q39-cloze-speak-chunk-kiwonukuto-v1',
-    'q39-cloze-speak-chunk-miotoshiteshimau-v1',
     'pronunciation-contrast-aru-v1',
   ]);
   q36Ids.forEach(function (id) {
@@ -516,18 +507,8 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     return Schedule.compareDueQueueItems({ meta: a }, { meta: b });
   });
   assert.deepStrictEqual(practice.map(function (meta) { return meta.quiz_id; }), [
-    'q39-cloze-speak-chunk-goku-v1',
     'q40-goku-mixed-chunk-meaning-v1',
-    'q39-cloze-speak-chunk-semai-v1',
-    'q39-cloze-speak-chunk-rojino-v1',
-    'q39-cloze-speak-chunk-okuni-v1',
-    'q39-cloze-speak-chunk-hissorito-v1',
-    'q39-cloze-speak-chunk-aru-v1',
     'pronunciation-contrast-aru-v1',
-    'q39-cloze-speak-chunk-misede-v1',
-    'q39-cloze-speak-chunk-sukoshidemo-v1',
-    'q39-cloze-speak-chunk-kiwonukuto-v1',
-    'q39-cloze-speak-chunk-miotoshiteshimau-v1',
   ]);
   assert.ok(!practice.some(function (meta) { return meta.objective === 'name_to_spoken_target'; }));
   assert.ok(Schedule.compareObjectives('yifa_to_spoken_target', 'pronunciation_contrast') < 0);
@@ -579,7 +560,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
   assert.ok(readme.indexOf('js/sync-config.js') !== -1);
 });
 
-test('fresh queue is ある Q33; Q38 palace, Q37 pick, classify, Q36, the other Q33s, Q35, and Q34 stay out', function () {
+test('fresh queue is Q40 then ある Q33; Q39, Q38 palace, Q37 pick, classify, Q36, the other Q33s, Q35, and Q34 stay out', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
   const now = Date.parse('2026-12-07T12:00:00+08:00');
@@ -626,18 +607,8 @@ test('fresh queue is ある Q33; Q38 palace, Q37 pick, classify, Q36, the other 
     return due.map(function (meta) { return meta.quiz_id; });
   }
   const liveQueue = [
-    'q39-cloze-speak-chunk-goku-v1',
     'q40-goku-mixed-chunk-meaning-v1',
-    'q39-cloze-speak-chunk-semai-v1',
-    'q39-cloze-speak-chunk-rojino-v1',
-    'q39-cloze-speak-chunk-okuni-v1',
-    'q39-cloze-speak-chunk-hissorito-v1',
-    'q39-cloze-speak-chunk-aru-v1',
     'pronunciation-contrast-aru-v1',
-    'q39-cloze-speak-chunk-misede-v1',
-    'q39-cloze-speak-chunk-sukoshidemo-v1',
-    'q39-cloze-speak-chunk-kiwonukuto-v1',
-    'q39-cloze-speak-chunk-miotoshiteshimau-v1',
   ];
   assert.deepStrictEqual(queue('fresh'), liveQueue);
   assert.deepStrictEqual(queue('t1'), liveQueue);
@@ -745,9 +716,35 @@ test('fresh queue is ある Q33; Q38 palace, Q37 pick, classify, Q36, the other 
     }).length > 0;
   });
   assert.deepStrictEqual(chunk1Due.map(function (meta) { return meta.quiz_id; }), [
-    'q39-cloze-speak-chunk-goku-v1',
     'q40-goku-mixed-chunk-meaning-v1',
   ]);
+  [
+    'q39-cloze-speak-chunk-goku-v1',
+    'q39-cloze-speak-chunk-semai-v1',
+    'q39-cloze-speak-chunk-rojino-v1',
+    'q39-cloze-speak-chunk-okuni-v1',
+    'q39-cloze-speak-chunk-hissorito-v1',
+    'q39-cloze-speak-chunk-aru-v1',
+    'q39-cloze-speak-chunk-misede-v1',
+    'q39-cloze-speak-chunk-sukoshidemo-v1',
+    'q39-cloze-speak-chunk-kiwonukuto-v1',
+    'q39-cloze-speak-chunk-miotoshiteshimau-v1',
+  ].forEach(function (id) {
+    assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
+    assert.ok(queue('fresh').indexOf(id) === -1, id);
+    assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
+  });
+  assert.ok(!manifest.quizzes.some(function (meta) { return meta.objective === 'cloze_speak_chunk'; }));
+  assert.deepStrictEqual(schedule.chunk_schedule.cloze_speak_chunk, ['T01']);
+  assert.deepStrictEqual(Schedule.dueStages({
+    objective: 'cloze_speak_chunk',
+    kind: 'chunk',
+    schedule: schedule,
+    chunkState: fresh,
+    completedStages: [],
+    now: now,
+    admitted: true,
+  }), ['T01']);
   [
     'q38-goku-yifa-grid-palace-v1',
     'q38-semai-yifa-grid-palace-v1',
