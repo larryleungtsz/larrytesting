@@ -327,7 +327,8 @@ test('ten quizzes keep the draft pools, skips, and pending official id', functio
   assert.strictEqual(QuizRunner.YUE_EXAMPLE_FAIL_MESSAGE, FAIL);
   assert.strictEqual(QuizRunner.YUE_EXAMPLE_PROMPT, PROMPT);
   const groupHtml = read('group.html');
-  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261208q36blank4') !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261208q37mixed') !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261208q36blank4') === -1);
   assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261208q36blank3') === -1);
   assert.ok(read('js/group.js').indexOf('?v=20261208q36blank4') !== -1);
   assert.ok(read('js/group.js').indexOf('fetch(item.meta.file + quizCacheQuery(item.meta))') !== -1);

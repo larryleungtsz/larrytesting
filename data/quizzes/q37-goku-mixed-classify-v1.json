@@ -1,0 +1,67 @@
+{
+  "quiz_id": "q37-goku-mixed-classify-v1",
+  "objective": "mixed_sentence_to_yifa_classification",
+  "q_number": "Q37",
+  "title": "廣日混合句 → 分類去唔同譯法",
+  "instruction": "以下混合句分去啱嘅譯法",
+  "revision": "q37-two-bin-mixed-classify-v1",
+  "not_written_to_chunk_quiz_objectives": true,
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 1,
+    "text": "極く",
+    "name": "極く",
+    "lexicon_url": "https://app.notion.com/p/4113b2a72956817db787d2b54c94a30e"
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "啱",
+    "retry_allowed": true,
+    "reveal_correct_bin_on_fail": false,
+    "shuffle_bins": false,
+    "shuffle_item_order": true,
+    "slides": [
+      {
+        "id": "mixed_sentence_yifa",
+        "page": 1,
+        "instruction": "以下混合句分去啱嘅譯法",
+        "bins": [
+          {
+            "id": "yifa_gik_kei",
+            "label": "極其"
+          },
+          {
+            "id": "yifa_gik_ji",
+            "label": "極之"
+          }
+        ],
+        "items": [
+          {
+            "item_id": "S1-T1-E3",
+            "stimulus_type": "jyut_jp_mixed_sentence",
+            "mixed_sentence": "呢種情況喺呢一行其實極く罕見，好多老行尊都未遇過。",
+            "target_writing": "極く",
+            "correct_bin": "yifa_gik_ji"
+          },
+          {
+            "item_id": "S1-T1-E2",
+            "stimulus_type": "jyut_jp_mixed_sentence",
+            "mixed_sentence": "門口得塊極く細嘅招牌，夜晚燈光暗少少都未必望到。",
+            "target_writing": "極く",
+            "correct_bin": "yifa_gik_ji"
+          },
+          {
+            "item_id": "S1-T3-E2",
+            "stimulus_type": "jyut_jp_mixed_sentence",
+            "mixed_sentence": "兩個版本之間嘅差別其實極く細微，唔拍埋睇好難察覺。",
+            "target_writing": "極く",
+            "correct_bin": "yifa_gik_kei"
+          }
+        ]
+      }
+    ]
+  }
+}

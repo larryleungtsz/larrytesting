@@ -10,6 +10,16 @@
       "chunk_id": 6,
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
       "file": "data/quizzes/pronunciation-contrast-aru-v1.json"
+    },
+    {
+      "quiz_id": "q37-goku-mixed-classify-v1",
+      "objective": "mixed_sentence_to_yifa_classification",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 1,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q37-goku-mixed-classify-v1.json"
     }
   ]
 }
