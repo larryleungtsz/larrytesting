@@ -1,0 +1,96 @@
+{
+  "quiz_id": "pronunciation-contrast-aru-v1",
+  "objective": "pronunciation_contrast",
+  "q_number": "Q33",
+  "revision": "classification-one-slide-v1",
+  "not_written_to_chunk_quiz_objectives": true,
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 6,
+    "text": "ある",
+    "name": "ある",
+    "lexicon_url": "https://app.notion.com/p/4013b2a7295681cd8108c4b3a4e31651"
+  },
+  "confirmed_reading_types": [
+    "標準兩拍飽滿",
+    "兩拍較緊"
+  ],
+  "reading_type_pools": {
+    "標準兩拍飽滿": {
+      "reading_type": "標準兩拍飽滿",
+      "clips": [
+        {
+          "clip_id": "s1VcJLdrygw-1203-aru",
+          "passage_palace_url": "https://app.notion.com/p/4303b2a72956816fbbf4ddb5b86415cf",
+          "sentence_name": "皆さんの心の中にある 何かのスイッチを探しあてて",
+          "youtube_video_id": "s1VcJLdrygw",
+          "file": "s1VcJLdrygw-1203-aru.wav",
+          "sha256": "4d6ce6842975b4c7f60637b516b2b74a330c21a7553778a236f56cac6edc4f51",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/0bb30653268267ea70cc605d39c391bfc2ab2d16/audio/youglish-aru/s1VcJLdrygw-1203-aru.wav"
+        },
+        {
+          "clip_id": "JysrbxSFsAY-31-aru",
+          "passage_palace_url": "https://app.notion.com/p/4303b2a72956818bbbc4dce9936ee120",
+          "sentence_name": "建築っていうのは お金のある人のために",
+          "youtube_video_id": "JysrbxSFsAY",
+          "file": "JysrbxSFsAY-31-aru.wav",
+          "sha256": "bbbe7fda404ba09876e4694f7a7a5e56890e892280751777c732ae137afc96c3",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/0bb30653268267ea70cc605d39c391bfc2ab2d16/audio/youglish-aru/JysrbxSFsAY-31-aru.wav"
+        }
+      ]
+    },
+    "兩拍較緊": {
+      "reading_type": "兩拍較緊",
+      "clips": [
+        {
+          "clip_id": "6rTt0Ak4nuA-731-aru",
+          "passage_palace_url": "https://app.notion.com/p/4303b2a7295681dcb94bf887492c03b7",
+          "sentence_name": "一つはここにある1998年から始めた",
+          "youtube_video_id": "6rTt0Ak4nuA",
+          "file": "6rTt0Ak4nuA-731-aru.wav",
+          "sha256": "d2373a0ccda54662258491bf99e1a8fa1505aff331a8ad7991e6d3189a5edc2e",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/0bb30653268267ea70cc605d39c391bfc2ab2d16/audio/youglish-aru/6rTt0Ak4nuA-731-aru.wav"
+        },
+        {
+          "clip_id": "ylEimFz8KOo-179-aru",
+          "passage_palace_url": "https://app.notion.com/p/4303b2a72956812ea8ccc8c97c65fb18",
+          "sentence_name": "たまたま 神戸に落語教室がある というのを知りました",
+          "youtube_video_id": "ylEimFz8KOo",
+          "file": "ylEimFz8KOo-179-aru.wav",
+          "sha256": "150b12b434bc37c82c5abb73010f2fc7f2380c29fd2dd7bfd321abb62acbf138",
+          "url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/0bb30653268267ea70cc605d39c391bfc2ab2d16/audio/youglish-aru/ylEimFz8KOo-179-aru.wav"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "答啱！",
+    "slides": [
+      {
+        "id": "reading_contrast",
+        "bins": [
+          {
+            "id": "full_mora",
+            "label": "拍數飽滿"
+          },
+          {
+            "id": "tight_reading",
+            "label": "讀得較緊"
+          }
+        ]
+      }
+    ],
+    "placements": {
+      "標準兩拍飽滿": {
+        "reading_contrast": "full_mora"
+      },
+      "兩拍較緊": {
+        "reading_contrast": "tight_reading"
+      }
+    }
+  }
+}
