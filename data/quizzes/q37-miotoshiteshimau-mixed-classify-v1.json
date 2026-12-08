@@ -1,0 +1,67 @@
+{
+  "quiz_id": "q37-miotoshiteshimau-mixed-classify-v1",
+  "objective": "mixed_sentence_to_yifa_classification",
+  "q_number": "Q37",
+  "title": "廣日混合句 → 分類去唔同譯法",
+  "instruction": "以下混合句分去啱嘅譯法",
+  "revision": "q37-two-bin-mixed-classify-v1",
+  "not_written_to_chunk_quiz_objectives": true,
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 10,
+    "text": "見落としてしまう",
+    "name": "見落としてしまう",
+    "lexicon_url": "https://app.notion.com/p/4113b2a72956817ea597c2437d7dcac9"
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "啱",
+    "retry_allowed": true,
+    "reveal_correct_bin_on_fail": false,
+    "shuffle_bins": false,
+    "shuffle_item_order": true,
+    "slides": [
+      {
+        "id": "mixed_sentence_yifa",
+        "page": 1,
+        "instruction": "以下混合句分去啱嘅譯法",
+        "bins": [
+          {
+            "id": "yifa_wui_m_siusam_tailau",
+            "label": "會唔小心睇漏"
+          },
+          {
+            "id": "yifa_m_siusam_zaulau_ngaan",
+            "label": "唔小心走漏眼"
+          }
+        ],
+        "items": [
+          {
+            "item_id": "S1-T2-E2",
+            "stimulus_type": "jyut_jp_mixed_sentence",
+            "mixed_sentence": "臨飛之前執喼執得太倉卒，插喺牆腳插座個叉電器成日見落としてしまう。",
+            "target_writing": "見落としてしまう",
+            "correct_bin": "yifa_m_siusam_zaulau_ngaan"
+          },
+          {
+            "item_id": "S1-T1-E3",
+            "stimulus_type": "jyut_jp_mixed_sentence",
+            "mixed_sentence": "工作群組一日彈幾百條訊息，最緊要嗰句改期通知見落としてしまう都唔出奇。",
+            "target_writing": "見落としてしまう",
+            "correct_bin": "yifa_wui_m_siusam_tailau"
+          },
+          {
+            "item_id": "S1-T2-E1",
+            "stimulus_type": "jyut_jp_mixed_sentence",
+            "mixed_sentence": "印刷廠趕住出貨嗰陣，對版對得太急，頁腳有細微污漬都好易見落としてしまう。",
+            "target_writing": "見落としてしまう",
+            "correct_bin": "yifa_m_siusam_zaulau_ngaan"
+          }
+        ]
+      }
+    ]
+  }
+}

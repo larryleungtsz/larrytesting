@@ -1,0 +1,60 @@
+{
+  "quiz_id": "q37-aru-mixed-classify-v1",
+  "objective": "mixed_sentence_to_yifa_classification",
+  "q_number": "Q37",
+  "title": "廣日混合句 → 分類去唔同譯法",
+  "instruction": "以下混合句分去啱嘅譯法",
+  "revision": "q37-two-bin-mixed-classify-v1",
+  "not_written_to_chunk_quiz_objectives": true,
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 6,
+    "text": "ある",
+    "name": "ある",
+    "lexicon_url": "https://app.notion.com/p/4013b2a7295681cd8108c4b3a4e31651"
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "啱",
+    "retry_allowed": true,
+    "reveal_correct_bin_on_fail": false,
+    "shuffle_bins": false,
+    "shuffle_item_order": true,
+    "slides": [
+      {
+        "id": "mixed_sentence_yifa",
+        "page": 1,
+        "instruction": "以下混合句分去啱嘅譯法",
+        "bins": [
+          {
+            "id": "yifa_jau_existence",
+            "label": "有（存在）"
+          },
+          {
+            "id": "yifa_hai",
+            "label": "喺"
+          }
+        ],
+        "items": [
+          {
+            "item_id": "S1-T1-E2",
+            "stimulus_type": "jyut_jp_mixed_sentence",
+            "mixed_sentence": "間郵政局ある醫院正門對面，過條馬路就行到。",
+            "target_writing": "ある",
+            "correct_bin": "yifa_hai"
+          },
+          {
+            "item_id": "S1-T2-E1",
+            "stimulus_type": "jyut_jp_mixed_sentence",
+            "mixed_sentence": "屋苑樓下ある一間廿四小時自助洗衣場，幾夜洗衫都方便。",
+            "target_writing": "ある",
+            "correct_bin": "yifa_jau_existence"
+          }
+        ]
+      }
+    ]
+  }
+}

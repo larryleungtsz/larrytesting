@@ -368,7 +368,7 @@ test('the shipped quiz keeps the commit-pin audio and the two fixed classificati
   assert.ok(runner.indexOf("showFail(slide.fail_message || CONTRAST_FAIL_MESSAGE)") !== -1);
   assert.ok(runner.indexOf('握') === -1);
   assert.ok(runner.indexOf('撿') === -1);
-  assert.strictEqual(manifest.quizzes.length, 2);
+  assert.strictEqual(manifest.quizzes.length, 11);
   assert.strictEqual(manifest.quizzes[0].quiz_id, 'pronunciation-contrast-aru-v1');
   assert.strictEqual(manifest.quizzes[0].objective, 'pronunciation_contrast');
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/yifa-to-yue-example-goku-v1.json')));
@@ -817,7 +817,7 @@ test('狭い stays on disk and matches the reviewed ship audio', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 2);
+  assert.strictEqual(manifest.quizzes.length, 11);
   assert.strictEqual(manifest.quizzes[0].quiz_id, 'pronunciation-contrast-aru-v1');
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/pronunciation-contrast-semai-v1.json')));
   assert.ok(!manifest.quizzes.some(function (meta) {
@@ -1339,10 +1339,19 @@ test('路地の stays on disk and keeps the three-bin ship audio', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 2);
+  assert.strictEqual(manifest.quizzes.length, 11);
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
     'pronunciation-contrast-aru-v1',
     'q37-goku-mixed-classify-v1',
+    'q37-semai-mixed-classify-v1',
+    'q37-rojino-mixed-classify-v1',
+    'q37-okuni-mixed-classify-v1',
+    'q37-hissorito-mixed-classify-v1',
+    'q37-aru-mixed-classify-v1',
+    'q37-misede-mixed-classify-v1',
+    'q37-sukoshidemo-mixed-classify-v1',
+    'q37-kiwonukuto-mixed-classify-v1',
+    'q37-miotoshiteshimau-mixed-classify-v1',
   ]);
   [
     'yifa-to-yue-example-goku-v1',
@@ -1794,7 +1803,7 @@ test('気を抜くと stays on disk and keeps the two-pole ship audio', function
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 2);
+  assert.strictEqual(manifest.quizzes.length, 11);
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/pronunciation-contrast-kiwonukuto-v1.json')));
   assert.deepStrictEqual(manifest.quizzes.filter(function (meta) {
     return meta.objective === 'pronunciation_contrast';
@@ -1811,11 +1820,21 @@ test('気を抜くと stays on disk and keeps the two-pole ship audio', function
   });
   [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].forEach(function (chunkId) {
     const rows = manifest.quizzes.filter(function (meta) { return meta.chunk_id === chunkId; });
+    const q37ByChunk = {
+      1: 'q37-goku-mixed-classify-v1',
+      2: 'q37-semai-mixed-classify-v1',
+      3: 'q37-rojino-mixed-classify-v1',
+      4: 'q37-okuni-mixed-classify-v1',
+      5: 'q37-hissorito-mixed-classify-v1',
+      6: 'q37-aru-mixed-classify-v1',
+      7: 'q37-misede-mixed-classify-v1',
+      8: 'q37-sukoshidemo-mixed-classify-v1',
+      9: 'q37-kiwonukuto-mixed-classify-v1',
+      10: 'q37-miotoshiteshimau-mixed-classify-v1',
+    };
     assert.deepStrictEqual(rows.map(function (meta) { return meta.quiz_id; }), chunkId === 6
-      ? ['pronunciation-contrast-aru-v1']
-      : chunkId === 1
-        ? ['q37-goku-mixed-classify-v1']
-        : []);
+      ? ['pronunciation-contrast-aru-v1', q37ByChunk[6]]
+      : [q37ByChunk[chunkId]]);
     if (chunkId === 6) {
       assert.ok(rows.some(function (meta) { return meta.objective === 'pronunciation_contrast'; }));
     } else {
@@ -2056,7 +2075,7 @@ test('ある is the only practice-queue Q33 and keeps the four pinned clips', fu
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 2);
+  assert.strictEqual(manifest.quizzes.length, 11);
   assert.strictEqual(manifest.quizzes[0].quiz_id, 'pronunciation-contrast-aru-v1');
   assert.strictEqual(manifest.quizzes[0].objective, 'pronunciation_contrast');
   assert.strictEqual(manifest.quizzes[0].kind, 'chunk');
