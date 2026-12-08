@@ -75,9 +75,9 @@
   var CLOZE_SPEAK_OBJECTIVE = 'cloze_speak_chunk';
   var CLOZE_SPEAK_STEP_LABEL = '比1句 → 讀番句 chunk';
   var CLOZE_SPEAK_INSTRUCTION = '請讀出上面空位嘅日文';
-  // After 完成 the slide stays. 聽番 restarts the official chunk file.
+  // After 完成 the slide stays. 正確答案 restarts the official chunk file.
   // 下一題 is the leave control; the pass itself already happened.
-  var CLOZE_REPLAY_LABEL = '聽番';
+  var CLOZE_REPLAY_LABEL = '正確答案';
   var CLOZE_NEXT_LABEL = '下一題';
   // Flag plus the short text 日文. The flag is never shown alone.
   var NAME_SPOKEN_PROMPT_LABEL = YIFA_JP_FLAG + ' 日文';
@@ -2118,7 +2118,7 @@
    * Q39 is one page. The prompt is the pure Cantonese cloze, blank and all.
    * No Japanese orthography stays in that sentence. The chunk Name, the
    * translation, and the full gloss stay off the slide. Official chunk
-   * audio waits until 完成, then stays on the slide for 聽番.
+   * audio waits until 完成, then stays on the slide for 正確答案.
    */
   function clozeSpeakSlides(quiz) {
     var chunk = quiz && quiz.chunk && typeof quiz.chunk === 'object' ? quiz.chunk : {};
@@ -2464,9 +2464,9 @@
 
   /**
    * Restart the official chunk file from the beginning. Q39 calls this
-   * from the 完成 tap and again from 聽番. The element stays on the slide.
+   * from the 完成 tap and again from 正確答案. The element stays on the slide.
    * Stop, auto-stop, retake, and 跳過 do not call this. A blocked play()
-   * (mobile Safari can reject a one-shot play) leaves 聽番 in place.
+   * (mobile Safari can reject a one-shot play) leaves 正確答案 in place.
    */
   function replayOfficialChunk(audio) {
     if (!audio) return;
@@ -2475,7 +2475,7 @@
       if (typeof audio.play !== 'function') return;
       var started = audio.play();
       if (started && typeof started.then === 'function') started.then(function () {}, function () {});
-    } catch (err2) { /* 聽番 stays so the learner can tap again */ }
+    } catch (err2) { /* 正確答案 stays so the learner can tap again */ }
   }
 
   /**
@@ -5526,7 +5526,7 @@
         // about 評分 and 寄去分析 stay off this slide. Stop, the 5s auto-stop,
         // and 再錄一次 do not download, post, or play the official chunk
         // file. 完成 posts the current take and passes immediately, then
-        // plays that file. The slide stays up: 聽番 replays it. 下一題 leaves.
+        // plays that file. The slide stays up: 正確答案 replays it. 下一題 leaves.
         var clozeText = slide.prompt != null ? String(slide.prompt) : '';
         var clozeInstruction = slide.instruction != null ? String(slide.instruction) : CLOZE_SPEAK_INSTRUCTION;
         var clozeChunk = quiz.chunk && typeof quiz.chunk === 'object' ? quiz.chunk : {};
@@ -5561,7 +5561,7 @@
           replayWrap.appendChild(replayBtn);
           replayWrap.appendChild(officialAudio);
           if (typeof officialAudio.load === 'function') {
-            try { officialAudio.load(); } catch (eLoad) { /* playback still starts from 完成 or 聽番 */ }
+            try { officialAudio.load(); } catch (eLoad) { /* playback still starts from 完成 or 正確答案 */ }
           }
         }
         var clozeTakes = 0;
@@ -5585,7 +5585,7 @@
           if (replayWrap) replayWrap.hidden = false;
           clozeNext.hidden = false;
           if (canReplay && officialAudio) {
-            try { replayOfficialChunk(officialAudio); } catch (e16) { /* 聽番 stays if play() is blocked */ }
+            try { replayOfficialChunk(officialAudio); } catch (e16) { /* 正確答案 stays if play() is blocked */ }
           }
           if (replayBtn && typeof replayBtn.scrollIntoView === 'function') {
             try {
