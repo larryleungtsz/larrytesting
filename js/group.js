@@ -445,6 +445,12 @@
     }
   }
 
+  function quizCacheQuery(meta) {
+    const file = meta && meta.file ? String(meta.file) : '';
+    if (file.indexOf('yifa-to-yue-example-') !== -1) return '?v=20261208q36blank4';
+    return '';
+  }
+
   async function nextQuiz() {
     doneEl.hidden = true;
     runnerEl.hidden = false;
@@ -468,7 +474,7 @@
     }
     const item = queue[0];
     if (activeSession && !item.fixture) activeSession.startQuiz(item.meta);
-    const quiz = item.quiz || await (await fetch(item.meta.file)).json();
+    const quiz = item.quiz || await (await fetch(item.meta.file + quizCacheQuery(item.meta))).json();
     showRunningTitle(quiz);
     const chunk = item.meta.kind === 'chunk' ? chunkMeta(item.meta.chunk_id) : null;
     const sentenceRow =

@@ -39,7 +39,7 @@
       "on_pass_go_to_next_page": true
     },
     "correct_selection_rule": "從該頁 correct_pool（3 組）於 runtime 隨機抽 k∈{1,2,3} 組做正解；草稿唔鎖死 k／抽邊組。",
-    "distractor_rule": "用該頁 distractor_pool（≥3 組，必須跨 chunk）於 runtime 抽 (4−k) 組湊滿總選項 4；遵守互抽／迴避禁令。learner 顯示用 display_yue／original_yue，唔用 cleaned_yue。",
+    "distractor_rule": "用該頁 distractor_pool（≥3 組，必須跨 chunk）於 runtime 抽 (4−k) 組湊滿總選項 4；遵守互抽／迴避禁令。learner 顯示用 display_yue／original_yue，唔用 cleaned_yue。干擾嘅 ____ 數必須同該頁正解一樣（1 或 2）；唔同數嘅句唔入池。湊唔夠 3 句同數跨 chunk 干擾就唔出頁。",
     "notes": [
       "唔引入待確認頻率斷言。",
       "唔需要音檔。",
@@ -139,26 +139,6 @@
           "display_note": null
         },
         {
-          "cleaned_yue": "行多日長途線之前佢精簡晒裝備，想個背囊輕身。",
-          "original_yue": "行多日長途線之前佢精簡晒裝備，想個背囊盡量輕身少少。",
-          "source_chunk": "少しでも",
-          "source_sense": "S2",
-          "source_sense_title": "少しでも｜S2｜力求哪怕微少嘅改善或收穫",
-          "source_yifa": "盡量…少少",
-          "source_yifa_aligned": "盡量…少少",
-          "source_eid": "S2-T1-E3",
-          "source_tid": "S2-T1",
-          "why_distant": "來源係 少しでも S2「盡量…少少」減裝備想背囊輕身，屬行山裝備，同走漏眼場面距離夠遠。",
-          "display_yue": "行多日長途線之前佢精簡晒裝備，想個背囊____輕身____。",
-          "display_status": "ok",
-          "blank_occurrences": 2,
-          "blank_short": "盡量…少少",
-          "blank_match_short": "盡量…少少",
-          "blank_mode": "two_blank_AB",
-          "from_skeleton_025357": true,
-          "display_note": null
-        },
-        {
           "cleaned_yue": "如果件貨寄到嚟有損壞，退貨運費會全部承擔。",
           "original_yue": "如果件貨寄到嚟有損壞，退貨運費會全部由舖頭承擔。",
           "source_chunk": "店で",
@@ -174,6 +154,26 @@
           "blank_occurrences": 1,
           "blank_short": "由舖頭",
           "blank_match_short": "由舖頭",
+          "blank_mode": "literal",
+          "display_note": null,
+          "from_skeleton_025357": false
+        },
+        {
+          "cleaned_yue": "網購落完單可以揀免運費自取，放工順路拎好方便。",
+          "original_yue": "網購落完單可以揀免運費喺舖頭自取，放工順路拎好方便。",
+          "source_chunk": "店で",
+          "source_sense": "S1",
+          "source_sense_title": "店で｜S1｜作為動作進行嘅場所",
+          "source_yifa": "喺舖頭",
+          "source_yifa_aligned": "喺舖頭",
+          "source_eid": "S1-T1-E1",
+          "source_tid": "S1-T1",
+          "why_distant": "空白數對齊：來源係 店で S1-T1「喺舖頭」，用佢自己嘅短名換成 1 個 ____，唔用本頁短名。",
+          "display_yue": "網購落完單可以揀免運費____自取，放工順路拎好方便。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "喺舖頭",
+          "blank_match_short": "喺舖頭",
           "blank_mode": "literal",
           "display_note": null,
           "from_skeleton_025357": false
@@ -203,26 +203,6 @@
           "display_note": null
         },
         {
-          "cleaned_yue": "行多日長途線之前佢精簡晒裝備，想個背囊輕身。",
-          "original_yue": "行多日長途線之前佢精簡晒裝備，想個背囊盡量輕身少少。",
-          "source_chunk": "少しでも",
-          "source_sense": "S2",
-          "source_sense_title": "少しでも｜S2｜力求哪怕微少嘅改善或收穫",
-          "source_yifa": "盡量…少少",
-          "source_yifa_aligned": "盡量…少少",
-          "source_eid": "S2-T1-E3",
-          "source_tid": "S2-T1",
-          "why_distant": "來源係 少しでも S2「盡量…少少」減裝備想背囊輕身，屬行山裝備，同走漏眼場面距離夠遠。",
-          "display_yue": "行多日長途線之前佢精簡晒裝備，想個背囊____輕身____。",
-          "display_status": "ok",
-          "blank_occurrences": 2,
-          "blank_short": "盡量…少少",
-          "blank_match_short": "盡量…少少",
-          "blank_mode": "two_blank_AB",
-          "from_skeleton_025357": true,
-          "display_note": null
-        },
-        {
           "cleaned_yue": "如果件貨寄到嚟有損壞，退貨運費會全部承擔。",
           "original_yue": "如果件貨寄到嚟有損壞，退貨運費會全部由舖頭承擔。",
           "source_chunk": "店で",
@@ -238,6 +218,26 @@
           "blank_occurrences": 1,
           "blank_short": "由舖頭",
           "blank_match_short": "由舖頭",
+          "blank_mode": "literal",
+          "display_note": null,
+          "from_skeleton_025357": false
+        },
+        {
+          "cleaned_yue": "網購落完單可以揀免運費自取，放工順路拎好方便。",
+          "original_yue": "網購落完單可以揀免運費喺舖頭自取，放工順路拎好方便。",
+          "source_chunk": "店で",
+          "source_sense": "S1",
+          "source_sense_title": "店で｜S1｜作為動作進行嘅場所",
+          "source_yifa": "喺舖頭",
+          "source_yifa_aligned": "喺舖頭",
+          "source_eid": "S1-T1-E1",
+          "source_tid": "S1-T1",
+          "why_distant": "空白數對齊：來源係 店で S1-T1「喺舖頭」，用佢自己嘅短名換成 1 個 ____，唔用本頁短名。",
+          "display_yue": "網購落完單可以揀免運費____自取，放工順路拎好方便。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "喺舖頭",
+          "blank_match_short": "喺舖頭",
           "blank_mode": "literal",
           "display_note": null,
           "from_skeleton_025357": false
@@ -844,5 +844,5 @@
     "其他包內 qd_flags／建議迴避一併遵守；唔自行改寫選項。"
   ],
   "draft_stamp": "20261208-134108",
-  "source_note": "Learner-facing option text is display_yue from the 20261208-134108 blank-v2 drafts (short name replaced by ____, including two blanks when both sides of an A…B short appear). original_yue is the unblanked aligned 粵譯. cleaned_yue stays for audit and is not shown. Runtime draws k∈{1,2,3} from each page correct_pool and (4−k) from distractor_pool. Paren short names, pools, skips, and the 奥に S1-T2 distractor replacement follow those drafts."
+  "source_note": "Learner-facing option text is display_yue from the 20261208-134108 blank-v2 drafts (short name replaced by ____, including two blanks when both sides of an A…B short appear). original_yue is the unblanked aligned 粵譯. cleaned_yue stays for audit and is not shown. Runtime draws k∈{1,2,3} from each page correct_pool and (4−k) from distractor_pool. Paren short names, pools, skips, and the 奥に S1-T2 distractor replacement follow those drafts. Same-page options share one ____ count. Distractors are other chunks' lines blanked on their own short name, and only lines with that same count stay in the pool. A page without three same-count cross-chunk distractors stays out."
 }
