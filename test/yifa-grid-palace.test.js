@@ -1,6 +1,6 @@
 /**
- * Q38 譯法格 → Memory Palace for 極く on the test site.
- * One quiz is registered beside pronunciation-contrast-aru-v1.
+ * Q38 譯法格 → Memory Palace for the 路地／極く group.
+ * Ten chunk quizzes are registered beside pronunciation-contrast-aru-v1.
  *   node test/yifa-grid-palace.test.js
  */
 'use strict';
@@ -230,7 +230,19 @@ test('極く palace is registered beside ある and keeps the fixed grid', funct
     });
   });
   const ids = manifest.quizzes.map(function (meta) { return meta.quiz_id; });
-  assert.deepStrictEqual(ids, [QUIZ_ID, 'pronunciation-contrast-aru-v1']);
+  assert.deepStrictEqual(ids, [
+    QUIZ_ID,
+    'q38-semai-yifa-grid-palace-v1',
+    'q38-rojino-yifa-grid-palace-v1',
+    'q38-okuni-yifa-grid-palace-v1',
+    'q38-hissorito-yifa-grid-palace-v1',
+    'q38-aru-yifa-grid-palace-v1',
+    'q38-misede-yifa-grid-palace-v1',
+    'q38-sukoshidemo-yifa-grid-palace-v1',
+    'q38-kiwonukuto-yifa-grid-palace-v1',
+    'q38-miotoshiteshimau-yifa-grid-palace-v1',
+    'pronunciation-contrast-aru-v1',
+  ]);
   const meta = manifest.quizzes[0];
   assert.strictEqual(meta.objective, 'yifa_grid_memory_palace');
   assert.strictEqual(meta.chunk_id, 1);
@@ -244,8 +256,8 @@ test('極く palace is registered beside ある and keeps the fixed grid', funct
   assert.ok(groupJs.indexOf("item.meta.objective === 'yifa_grid_memory_palace') return;") !== -1);
   assert.ok(groupJs.indexOf('Progress.markPassed(item.meta.quiz_id, item.dueStages, nowIso)') !== -1);
   assert.ok(groupJs.indexOf(QuizRunner.PALACE_STEP_LABEL) !== -1);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261209q38scatter') !== -1);
-  assert.ok(read('group.html').indexOf('css/app.css?v=20261209q38scatter') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261209q38rest') !== -1);
+  assert.ok(read('group.html').indexOf('css/app.css?v=20261209q38rest') !== -1);
   assert.ok(/\.palace-cell \{[^}]*font-size:\s*1\.25rem/.test(read('css/app.css')));
   assert.strictEqual(QuizRunner.PALACE_STORAGE_KEY, 'website-manager-q38-palace-v1-test');
 });
@@ -488,6 +500,257 @@ test('after every 譯法 is locked, S1 is display-only and still offers one revi
   assert.strictEqual(instruction.length, 1);
   assert.strictEqual(passed, 0);
   assert.deepStrictEqual(savedPasses(), passes);
+});
+
+const REMAINING = [
+  {
+    quiz_id: 'q38-semai-yifa-grid-palace-v1',
+    chunk_id: 2,
+    text: '狭い',
+    color: '#1E88E5',
+    seed: 2026120901,
+    unlock1: '窄（空間）',
+    stub: 'S2-T2',
+    fingerprint: ['1:窄（空間）:1', '3:窄（心胸）:6', '4:細:2', '8:逼:3', '10:窄（範圍）:4', '12:細:5', '14:小器:7'],
+  },
+  {
+    quiz_id: 'q38-rojino-yifa-grid-palace-v1',
+    chunk_id: 3,
+    text: '路地の',
+    color: '#43A047',
+    seed: 2026120902,
+    unlock1: '巷仔嘅',
+    stub: 'S1-T4',
+    fingerprint: ['2:巷仔嘅:1', '5:橫巷嘅:2', '9:後巷嘅:3', '13:巷（省去「嘅」）:4'],
+  },
+  {
+    quiz_id: 'q38-okuni-yifa-grid-palace-v1',
+    chunk_id: 4,
+    text: '奥に',
+    color: '#8E24AA',
+    seed: 2026120903,
+    unlock1: '…最入面',
+    stub: '',
+    fingerprint: ['0:…最入面:1', '2:向…深處:5', '5:…入面:2', '7:…深處（地方）:3', '9:喺心底:6', '11:入去（最入面）:4', '14:…深處（心理）:7'],
+  },
+  {
+    quiz_id: 'q38-hissorito-yifa-grid-palace-v1',
+    chunk_id: 5,
+    text: 'ひっそりと',
+    color: '#00897B',
+    seed: 2026120904,
+    unlock1: '靜靜地',
+    stub: '',
+    fingerprint: ['1:靜靜地:1', '6:靜英英:2', '8:低調咁:3', '11:靜雞雞:4', '14:默默咁:5'],
+  },
+  {
+    quiz_id: 'q38-aru-yifa-grid-palace-v1',
+    chunk_id: 6,
+    text: 'ある',
+    color: '#FB8C00',
+    seed: 2026120905,
+    unlock1: '有（存在）',
+    stub: '',
+    fingerprint: ['1:有（存在）:1', '3:喺:2', '4:有（數量／尺度）:7', '6:有（擁有）:3', '8:帶有:4', '10:有（舉行／發生）:5', '12:發生:6', '14:去到:8'],
+  },
+  {
+    quiz_id: 'q38-misede-yifa-grid-palace-v1',
+    chunk_id: 7,
+    text: '店で',
+    color: '#6D4C41',
+    seed: 2026120906,
+    unlock1: '喺間舖',
+    stub: '',
+    fingerprint: ['0:由舖頭:6', '2:喺間舖:1', '4:喺舖頭:2', '7:喺舖入面:3', '9:係一間…舖，:4', '11:本身係間…舖，:5', '14:舖頭嗰邊:7'],
+  },
+  {
+    quiz_id: 'q38-sukoshidemo-yifa-grid-palace-v1',
+    chunk_id: 8,
+    text: '少しでも',
+    color: '#D81B60',
+    seed: 2026120907,
+    unlock1: '只要…少少',
+    stub: '',
+    fingerprint: ['0:只要…少少:1', '5:就算…一啲啲（都）:2', '9:哪怕…少少:3', '12:盡量…少少:4', '14:幾少都好／少少都好:5'],
+  },
+  {
+    quiz_id: 'q38-kiwonukuto-yifa-grid-palace-v1',
+    chunk_id: 9,
+    text: '気を抜くと',
+    color: '#00ACC1',
+    seed: 2026120908,
+    unlock1: '一鬆懈就',
+    stub: '',
+    fingerprint: ['1:一鬆懈就:1', '5:一唔留神就:2', '8:一分心就:3', '11:一放鬆落嚟就:4', '13:一鬆口氣就:5'],
+  },
+  {
+    quiz_id: 'q38-miotoshiteshimau-yifa-grid-palace-v1',
+    chunk_id: 10,
+    text: '見落としてしまう',
+    color: '#3949AB',
+    seed: 2026120909,
+    unlock1: '會唔小心睇漏',
+    stub: '',
+    fingerprint: ['2:會唔小心睇漏:1', '6:唔小心走漏眼:2', '10:會唔覺意忽略:3', '14:會唔覺意留意唔到:4'],
+  },
+];
+
+function loadById(quizId) {
+  return JSON.parse(read('data/quizzes/' + quizId + '.json'));
+}
+
+function passesUpTo(quiz, tid, done) {
+  const passes = {};
+  let reached = false;
+  quiz.unlock_order.forEach(function (row) {
+    if (row.tid === tid) reached = true;
+    passes[row.tid] = !reached ? 3 : (row.tid === tid ? done : 0);
+  });
+  return passes;
+}
+
+test('the other nine palace quizzes keep color, seed, seats, and locked gloss #1', function () {
+  installStorage();
+  const manifest = JSON.parse(read('data/manifest.json'));
+  const colors = { '#E53935': true };
+  REMAINING.forEach(function (spec) {
+    const quiz = loadById(spec.quiz_id);
+    const meta = manifest.quizzes.filter(function (item) { return item.quiz_id === spec.quiz_id; })[0];
+    assert.ok(meta, spec.quiz_id);
+    assert.strictEqual(meta.objective, 'yifa_grid_memory_palace');
+    assert.strictEqual(meta.chunk_id, spec.chunk_id);
+    assert.strictEqual(meta.file, 'data/quizzes/' + spec.quiz_id + '.json');
+    assert.strictEqual(quiz.quiz_id, spec.quiz_id);
+    assert.strictEqual(quiz.objective, QuizRunner.PALACE_OBJECTIVE);
+    assert.strictEqual(quiz.official_objective_id, null);
+    assert.strictEqual(quiz.color, spec.color);
+    assert.strictEqual(typeof quiz.color, 'string');
+    assert.ok(!colors[quiz.color], quiz.color);
+    colors[quiz.color] = true;
+    assert.strictEqual(quiz.layout_seed, spec.seed);
+    assert.strictEqual(quiz.chunk.id, spec.chunk_id);
+    assert.strictEqual(quiz.chunk.text, spec.text);
+    assert.strictEqual(quiz.sentence, SENTENCE);
+    assert.strictEqual(quiz.unlock_order[0].order_status, 'locked');
+    assert.strictEqual(quiz.unlock_order[0].yifa_short, spec.unlock1);
+    quiz.unlock_order.slice(1).forEach(function (row) {
+      assert.strictEqual(row.order_status, 'draft_needs_confirm', spec.quiz_id + ' ' + row.tid);
+    });
+    const own = quiz.fixed_grid_layout.filter(function (cell) { return cell.role === 'own_yifa'; });
+    assert.deepStrictEqual(own.map(function (cell) {
+      return cell.cell_index + ':' + cell.yifa_short + ':' + cell.unlock_index;
+    }), spec.fingerprint);
+    const ownShorts = QuizRunner.palaceOwnShorts(quiz);
+    quiz.distractor_pool.forEach(function (item) {
+      assert.notStrictEqual(item.chunk, spec.text, item.yifa_short);
+      assert.ok(ownShorts.indexOf(item.yifa_short) === -1, spec.quiz_id + ' ' + item.yifa_short);
+    });
+    const notes = (quiz.soft_notes || []).join('\n');
+    assert.ok(notes.indexOf('draft_needs_confirm') !== -1, spec.quiz_id);
+    assert.ok(notes.indexOf('色表未建') !== -1, spec.quiz_id);
+    assert.ok(notes.indexOf(String(spec.seed)) !== -1, spec.quiz_id);
+    assert.ok(notes.indexOf('下一題') !== -1, spec.quiz_id);
+    quiz.unlock_order.forEach(function (row) {
+      const pack = quiz.embeds[row.tid];
+      assert.ok(pack, row.tid);
+      assert.strictEqual(pack.q37.learner_surface.show_yifa_short, false);
+      assert.ok(pack.q37.correct_pool.length >= 3, row.tid);
+      if (spec.stub && row.tid === spec.stub) {
+        assert.strictEqual(pack.q36.q36_page_available, false);
+        assert.strictEqual(pack.q36.correct_pool.length, 0);
+        assert.strictEqual(pack.q36.distractor_pool.length, 0);
+        assert.strictEqual(QuizRunner.palaceQ36Available(quiz, row.tid), false);
+        assert.ok(notes.indexOf(row.tid) !== -1);
+      } else {
+        assert.notStrictEqual(pack.q36.q36_page_available, false);
+        assert.strictEqual(QuizRunner.palaceQ36Available(quiz, row.tid), true);
+        assert.ok(pack.q36.correct_pool.length >= 3, row.tid);
+      }
+    });
+    const fresh = QuizRunner.buildPalaceRun(quiz);
+    assert.strictEqual(fresh.tid, quiz.unlock_order[0].tid);
+    assert.deepStrictEqual(fresh.slides.map(function (slide) { return slide.type; }), [
+      'yifa_grid_palace',
+      'yifa_yue_example',
+    ]);
+    assert.strictEqual(fresh.slides[0].color, spec.color);
+    assert.strictEqual(fresh.slides[0].target, spec.text);
+  });
+  ORDER.forEach(function (tid) {
+    assert.strictEqual(QuizRunner.palaceQ36Available(loadQuiz(), tid), true);
+  });
+});
+
+test('Q36 stubs skip paths 1 and 2 and a lone S1 still unlocks', function () {
+  const cases = REMAINING.filter(function (spec) { return spec.stub; });
+  assert.strictEqual(cases.length, 2);
+  cases.forEach(function (spec) {
+    installStorage();
+    const quiz = loadById(spec.quiz_id);
+    [0, 1, 2].forEach(function (done) {
+      QuizRunner.writePalaceState(quiz, { passes: passesUpTo(quiz, spec.stub, done) });
+      const run = QuizRunner.buildPalaceRun(quiz);
+      assert.strictEqual(run.mode, 'unlock', spec.quiz_id);
+      assert.strictEqual(run.tid, spec.stub);
+      assert.strictEqual(run.passNumber, done + 1);
+      const types = run.slides.map(function (slide) { return slide.type; });
+      assert.ok(types.indexOf('yifa_yue_example') === -1, spec.quiz_id + ' ' + types.join(','));
+      if (done === 0) assert.deepStrictEqual(types, ['yifa_grid_palace']);
+      else assert.deepStrictEqual(types, ['yifa_grid_palace', 'yifa_mixed_pick']);
+      run.slides.forEach(function (slide) {
+        if (slide.type !== 'yifa_grid_palace') assert.strictEqual(slide.tid, spec.stub);
+      });
+    });
+    const locked = {};
+    quiz.unlock_order.forEach(function (row) { locked[row.tid] = 3; });
+    QuizRunner.writePalaceState(quiz, { passes: locked });
+    const order = quiz.unlock_order.map(function (row) { return row.tid; });
+    const stubIndex = order.indexOf(spec.stub);
+    const seq = [(stubIndex + 0.01) / order.length, 0.1];
+    let call = 0;
+    const previousRandom = Math.random;
+    Math.random = function () {
+      const value = call < seq.length ? seq[call] : 0.2;
+      call += 1;
+      return value;
+    };
+    const review = QuizRunner.buildPalaceRun(quiz);
+    Math.random = previousRandom;
+    assert.strictEqual(review.mode, 'review', spec.quiz_id);
+    assert.strictEqual(review.tid, spec.stub);
+    assert.strictEqual(review.slides[1].type, 'yifa_mixed_pick');
+    assert.strictEqual(review.slides.map(function (slide) { return slide.type; }).indexOf('yifa_yue_example'), -1);
+  });
+
+  installStorage();
+  installDom();
+  const quiz = loadById('q38-semai-yifa-grid-palace-v1');
+  QuizRunner.writePalaceState(quiz, { passes: passesUpTo(quiz, 'S2-T2', 0) });
+  const rootNode = document.createElement('div');
+  let passed = 0;
+  QuizRunner.run(quiz, rootNode, { onPass: function () { passed += 1; } });
+  assert.strictEqual(findAll(rootNode, function (node) {
+    return node.textContent === '以下邊句例子啱';
+  }).length, 0);
+  assert.strictEqual(byRole(rootNode, 'current').length, 1);
+  assert.strictEqual(byRole(rootNode, 'current')[0].textContent, '細');
+  byRole(rootNode, 'current')[0].click();
+  return new Promise(function (resolve) {
+    setTimeout(function () {
+      assert.strictEqual(passed, 1);
+      const bag = JSON.parse(global.localStorage.getItem(QuizRunner.PALACE_STORAGE_KEY));
+      assert.strictEqual(bag[quiz.quiz_id].passes['S2-T2'], 1);
+      assert.strictEqual(bag[quiz.quiz_id].passes['S1-T1'], 3);
+      const again = QuizRunner.buildPalaceRun(quiz);
+      assert.strictEqual(again.tid, 'S2-T2');
+      assert.strictEqual(again.passNumber, 2);
+      assert.deepStrictEqual(again.slides.map(function (slide) { return slide.type; }), [
+        'yifa_grid_palace',
+        'yifa_mixed_pick',
+      ]);
+      resolve();
+    }, QuizRunner.PALACE_ADVANCE_MS * 2 + 80);
+  });
 });
 
 function finish() {

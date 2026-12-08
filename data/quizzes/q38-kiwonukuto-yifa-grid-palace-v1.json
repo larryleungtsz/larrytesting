@@ -1,0 +1,979 @@
+{
+  "quiz_id": "q38-kiwonukuto-yifa-grid-palace-v1",
+  "objective": "yifa_grid_memory_palace",
+  "official_objective_id": null,
+  "objective_status": "pending-lock",
+  "objective_note": "官方 objective id 未鎖；測試站暫用 yifa_grid_memory_palace；唔好捏造官方 id。",
+  "objective_key_note": "測試站 runner 用嘅內部 key。唔係官方 objective id。official_objective_id 仍然係 null。",
+  "objective_name": "譯法格 → Memory Palace",
+  "q_number": "Q38",
+  "question_title": "譯法格 → Memory Palace",
+  "title": "譯法格 → Memory Palace",
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 9,
+    "text": "気を抜くと",
+    "name": "気を抜くと",
+    "roman": "kiwonukuto"
+  },
+  "color": "#00ACC1",
+  "layout_seed": 2026120908,
+  "grid": {
+    "cols": 3,
+    "rows": 5,
+    "cell_count": 15
+  },
+  "s1": {
+    "target": "気を抜くと",
+    "prompt": "以下邊個係啱嘅譯法？",
+    "fail_message": "情況不對"
+  },
+  "passes_required": 3,
+  "pass_paths": [
+    [
+      "s1",
+      "q36"
+    ],
+    [
+      "s1",
+      "q36",
+      "q37"
+    ],
+    [
+      "s1",
+      "q37"
+    ]
+  ],
+  "unlock_order": [
+    {
+      "unlock_index": 1,
+      "tid": "S1-T1",
+      "yifa_short": "一鬆懈就",
+      "order_status": "locked"
+    },
+    {
+      "unlock_index": 2,
+      "tid": "S1-T2",
+      "yifa_short": "一唔留神就",
+      "order_status": "draft_needs_confirm"
+    },
+    {
+      "unlock_index": 3,
+      "tid": "S1-T3",
+      "yifa_short": "一分心就",
+      "order_status": "draft_needs_confirm"
+    },
+    {
+      "unlock_index": 4,
+      "tid": "S2-T1",
+      "yifa_short": "一放鬆落嚟就",
+      "order_status": "draft_needs_confirm"
+    },
+    {
+      "unlock_index": 5,
+      "tid": "S2-T2",
+      "yifa_short": "一鬆口氣就",
+      "order_status": "draft_needs_confirm"
+    }
+  ],
+  "fixed_grid_layout": [
+    {
+      "cell_index": 0,
+      "row": 1,
+      "col": 1,
+      "role": "distractor_slot"
+    },
+    {
+      "cell_index": 1,
+      "row": 1,
+      "col": 2,
+      "role": "own_yifa",
+      "unlock_index": 1,
+      "tid": "S1-T1",
+      "yifa_short": "一鬆懈就"
+    },
+    {
+      "cell_index": 2,
+      "row": 1,
+      "col": 3,
+      "role": "distractor_slot"
+    },
+    {
+      "cell_index": 3,
+      "row": 2,
+      "col": 1,
+      "role": "distractor_slot"
+    },
+    {
+      "cell_index": 4,
+      "row": 2,
+      "col": 2,
+      "role": "distractor_slot"
+    },
+    {
+      "cell_index": 5,
+      "row": 2,
+      "col": 3,
+      "role": "own_yifa",
+      "unlock_index": 2,
+      "tid": "S1-T2",
+      "yifa_short": "一唔留神就"
+    },
+    {
+      "cell_index": 6,
+      "row": 3,
+      "col": 1,
+      "role": "distractor_slot"
+    },
+    {
+      "cell_index": 7,
+      "row": 3,
+      "col": 2,
+      "role": "distractor_slot"
+    },
+    {
+      "cell_index": 8,
+      "row": 3,
+      "col": 3,
+      "role": "own_yifa",
+      "unlock_index": 3,
+      "tid": "S1-T3",
+      "yifa_short": "一分心就"
+    },
+    {
+      "cell_index": 9,
+      "row": 4,
+      "col": 1,
+      "role": "distractor_slot"
+    },
+    {
+      "cell_index": 10,
+      "row": 4,
+      "col": 2,
+      "role": "distractor_slot"
+    },
+    {
+      "cell_index": 11,
+      "row": 4,
+      "col": 3,
+      "role": "own_yifa",
+      "unlock_index": 4,
+      "tid": "S2-T1",
+      "yifa_short": "一放鬆落嚟就"
+    },
+    {
+      "cell_index": 12,
+      "row": 5,
+      "col": 1,
+      "role": "distractor_slot"
+    },
+    {
+      "cell_index": 13,
+      "row": 5,
+      "col": 2,
+      "role": "own_yifa",
+      "unlock_index": 5,
+      "tid": "S2-T2",
+      "yifa_short": "一鬆口氣就"
+    },
+    {
+      "cell_index": 14,
+      "row": 5,
+      "col": 3,
+      "role": "distractor_slot"
+    }
+  ],
+  "distractor_pool": [
+    {
+      "chunk": "極く",
+      "tid": "S1-T1",
+      "yifa_short": "極之"
+    },
+    {
+      "chunk": "極く",
+      "tid": "S1-T2",
+      "yifa_short": "極"
+    },
+    {
+      "chunk": "極く",
+      "tid": "S1-T3",
+      "yifa_short": "極其"
+    },
+    {
+      "chunk": "極く",
+      "tid": "S1-T4",
+      "yifa_short": "非常"
+    },
+    {
+      "chunk": "狭い",
+      "tid": "S1-T1",
+      "yifa_short": "窄（空間）"
+    },
+    {
+      "chunk": "狭い",
+      "tid": "S1-T2",
+      "yifa_short": "細"
+    },
+    {
+      "chunk": "狭い",
+      "tid": "S1-T3",
+      "yifa_short": "逼"
+    },
+    {
+      "chunk": "狭い",
+      "tid": "S2-T1",
+      "yifa_short": "窄（範圍）"
+    },
+    {
+      "chunk": "狭い",
+      "tid": "S2-T2",
+      "yifa_short": "細"
+    },
+    {
+      "chunk": "狭い",
+      "tid": "S3-T1",
+      "yifa_short": "窄（心胸）"
+    },
+    {
+      "chunk": "狭い",
+      "tid": "S3-T2",
+      "yifa_short": "小器"
+    },
+    {
+      "chunk": "路地の",
+      "tid": "S1-T1",
+      "yifa_short": "巷仔嘅"
+    },
+    {
+      "chunk": "路地の",
+      "tid": "S1-T2",
+      "yifa_short": "橫巷嘅"
+    },
+    {
+      "chunk": "路地の",
+      "tid": "S1-T3",
+      "yifa_short": "後巷嘅"
+    },
+    {
+      "chunk": "路地の",
+      "tid": "S1-T4",
+      "yifa_short": "巷（省去「嘅」）"
+    },
+    {
+      "chunk": "奥に",
+      "tid": "S1-T1",
+      "yifa_short": "…深處（地方）"
+    },
+    {
+      "chunk": "奥に",
+      "tid": "S1-T2",
+      "yifa_short": "…最入面"
+    },
+    {
+      "chunk": "奥に",
+      "tid": "S1-T3",
+      "yifa_short": "…入面"
+    },
+    {
+      "chunk": "奥に",
+      "tid": "S2-T1",
+      "yifa_short": "入去（最入面）"
+    },
+    {
+      "chunk": "奥に",
+      "tid": "S2-T2",
+      "yifa_short": "向…深處"
+    },
+    {
+      "chunk": "奥に",
+      "tid": "S3-T1",
+      "yifa_short": "喺心底"
+    },
+    {
+      "chunk": "奥に",
+      "tid": "S3-T2",
+      "yifa_short": "…深處（心理）"
+    },
+    {
+      "chunk": "ひっそりと",
+      "tid": "S1-T1",
+      "yifa_short": "靜靜地"
+    },
+    {
+      "chunk": "ひっそりと",
+      "tid": "S1-T2",
+      "yifa_short": "靜英英"
+    },
+    {
+      "chunk": "ひっそりと",
+      "tid": "S2-T1",
+      "yifa_short": "低調咁"
+    },
+    {
+      "chunk": "ひっそりと",
+      "tid": "S2-T2",
+      "yifa_short": "靜雞雞"
+    },
+    {
+      "chunk": "ひっそりと",
+      "tid": "S2-T3",
+      "yifa_short": "默默咁"
+    },
+    {
+      "chunk": "ある",
+      "tid": "S1-T1",
+      "yifa_short": "喺"
+    },
+    {
+      "chunk": "ある",
+      "tid": "S1-T2",
+      "yifa_short": "有（存在）"
+    },
+    {
+      "chunk": "ある",
+      "tid": "S2-T1",
+      "yifa_short": "有（擁有）"
+    },
+    {
+      "chunk": "ある",
+      "tid": "S2-T2",
+      "yifa_short": "帶有"
+    },
+    {
+      "chunk": "ある",
+      "tid": "S3-T1",
+      "yifa_short": "有（舉行／發生）"
+    },
+    {
+      "chunk": "ある",
+      "tid": "S3-T2",
+      "yifa_short": "發生"
+    },
+    {
+      "chunk": "ある",
+      "tid": "S4-T1",
+      "yifa_short": "有（數量／尺度）"
+    },
+    {
+      "chunk": "ある",
+      "tid": "S4-T2",
+      "yifa_short": "去到"
+    },
+    {
+      "chunk": "店で",
+      "tid": "S1-T1",
+      "yifa_short": "喺舖頭"
+    },
+    {
+      "chunk": "店で",
+      "tid": "S1-T2",
+      "yifa_short": "喺間舖"
+    },
+    {
+      "chunk": "店で",
+      "tid": "S1-T3",
+      "yifa_short": "喺舖入面"
+    },
+    {
+      "chunk": "店で",
+      "tid": "S2-T1",
+      "yifa_short": "係一間…舖，"
+    },
+    {
+      "chunk": "店で",
+      "tid": "S2-T2",
+      "yifa_short": "本身係間…舖，"
+    },
+    {
+      "chunk": "店で",
+      "tid": "S3-T1",
+      "yifa_short": "由舖頭"
+    },
+    {
+      "chunk": "店で",
+      "tid": "S3-T2",
+      "yifa_short": "舖頭嗰邊"
+    },
+    {
+      "chunk": "少しでも",
+      "tid": "S1-T1",
+      "yifa_short": "只要…少少"
+    },
+    {
+      "chunk": "少しでも",
+      "tid": "S1-T2",
+      "yifa_short": "就算…一啲啲（都）"
+    },
+    {
+      "chunk": "少しでも",
+      "tid": "S1-T3",
+      "yifa_short": "哪怕…少少"
+    },
+    {
+      "chunk": "少しでも",
+      "tid": "S2-T1",
+      "yifa_short": "盡量…少少"
+    },
+    {
+      "chunk": "少しでも",
+      "tid": "S2-T2",
+      "yifa_short": "幾少都好／少少都好"
+    },
+    {
+      "chunk": "見落としてしまう",
+      "tid": "S1-T1",
+      "yifa_short": "會唔小心睇漏"
+    },
+    {
+      "chunk": "見落としてしまう",
+      "tid": "S1-T2",
+      "yifa_short": "唔小心走漏眼"
+    },
+    {
+      "chunk": "見落としてしまう",
+      "tid": "S2-T1",
+      "yifa_short": "會唔覺意忽略"
+    },
+    {
+      "chunk": "見落としてしまう",
+      "tid": "S2-T2",
+      "yifa_short": "會唔覺意留意唔到"
+    }
+  ],
+  "embeds": {
+    "S1-T1": {
+      "tid": "S1-T1",
+      "yifa_short": "一鬆懈就",
+      "q36": {
+        "tid": "S1-T1",
+        "yifa_short": "一鬆懈就",
+        "label": "譯法",
+        "correct_pool": [
+          {
+            "id": "S1-T1-E1",
+            "display_yue": "打羽毛球對住強手，____好快連輸幾分俾對手拉開距離。"
+          },
+          {
+            "id": "S1-T1-E2",
+            "display_yue": "考專業牌照範圍咁廣，溫書期間____進度會即刻落後。"
+          },
+          {
+            "id": "S1-T1-E3",
+            "display_yue": "做物理治療復健要靠每日堅持，____隻腳嘅肌力又會退步。"
+          }
+        ],
+        "distractor_pool": [
+          {
+            "id": null,
+            "display_yue": "攝影師好鍾意影____舊鐵閘同晾衫竹，覺得最有社區味道。"
+          },
+          {
+            "id": null,
+            "display_yue": "呢對行山鞋鞋底____防滑紋，行濕滑石面穩陣好多。"
+          },
+          {
+            "id": null,
+            "display_yue": "店員話要等____查完倉存，聽朝先打電話覆我有冇碼。"
+          }
+        ],
+        "correct_answers_selection": {
+          "method": "runtime_random_draw",
+          "draw_min": 1,
+          "draw_max": 3,
+          "draw_range": [
+            1,
+            2,
+            3
+          ],
+          "from_pool_size": 3,
+          "locked": false,
+          "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+        }
+      },
+      "q37": {
+        "tid": "S1-T1",
+        "yifa_short": "一鬆懈就",
+        "learner_surface": {
+          "show_yifa_short": false,
+          "hide_yifa_short": true,
+          "show_yifa_short_only": false,
+          "prompt_only": "以下邊個正確"
+        },
+        "correct_pool": [
+          {
+            "id": "S1-T1-E1",
+            "mixed_sentence": "打羽毛球對住強手，気を抜くと好快連輸幾分俾對手拉開距離。"
+          },
+          {
+            "id": "S1-T1-E2",
+            "mixed_sentence": "考專業牌照範圍咁廣，溫書期間気を抜くと進度會即刻落後。"
+          },
+          {
+            "id": "S1-T1-E3",
+            "mixed_sentence": "做物理治療復健要靠每日堅持，気を抜くと隻腳嘅肌力又會退步。"
+          }
+        ],
+        "distractor_pool": [
+          {
+            "id": "D1",
+            "mixed_sentence": "間舖匿喺條気を抜くと窄嘅巷仔最入面，行過唔留神就會睇漏。"
+          },
+          {
+            "id": "D2",
+            "mixed_sentence": "上山頂嗰段石級好気を抜くと，兩個人擦身而過都要側身。"
+          },
+          {
+            "id": "D3",
+            "mixed_sentence": "舊區気を抜くと石板地落完雨好滑，着平底鞋行要小心啲。"
+          },
+          {
+            "id": "D4",
+            "mixed_sentence": "嗰片樹林気を抜くと有個天然石潭，識路嘅行山友先會搵到。"
+          }
+        ],
+        "correct_answers_selection": {
+          "method": "runtime_random_draw",
+          "draw_min": 1,
+          "draw_max": 3,
+          "draw_range": [
+            1,
+            2,
+            3
+          ],
+          "from_pool_size": 3,
+          "locked": false,
+          "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+        }
+      }
+    },
+    "S1-T2": {
+      "tid": "S1-T2",
+      "yifa_short": "一唔留神就",
+      "q36": {
+        "tid": "S1-T2",
+        "yifa_short": "一唔留神就",
+        "label": "譯法",
+        "correct_pool": [
+          {
+            "id": "S1-T2-E1",
+            "display_yue": "煲鮮奶要全程企喺爐頭睇火，____啲奶會滾瀉晒成個爐面。"
+          },
+          {
+            "id": "S1-T2-E2",
+            "display_yue": "落大雨夜晚揸車行山路，____架車好易踩過隔離行車線。"
+          },
+          {
+            "id": "S1-T2-E3",
+            "display_yue": "新買把菜刀開晒鋒好利，切薑絲嗰陣____好易𠝹傷手指公。"
+          }
+        ],
+        "distractor_pool": [
+          {
+            "id": null,
+            "display_yue": "為咗幾蚊雞停車費都要同朋友計到足，佢個心真係____。"
+          },
+          {
+            "id": null,
+            "display_yue": "嗰度____採用全預約制嘅手工西裝____由度身到起貨大概要等三個禮拜。"
+          },
+          {
+            "id": null,
+            "display_yue": "架巴士車頭逼爆，司機嗌乘客再行多兩步企____，等後面啲人上車。"
+          }
+        ],
+        "correct_answers_selection": {
+          "method": "runtime_random_draw",
+          "draw_min": 1,
+          "draw_max": 3,
+          "draw_range": [
+            1,
+            2,
+            3
+          ],
+          "from_pool_size": 3,
+          "locked": false,
+          "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+        }
+      },
+      "q37": {
+        "tid": "S1-T2",
+        "yifa_short": "一唔留神就",
+        "learner_surface": {
+          "show_yifa_short": false,
+          "hide_yifa_short": true,
+          "show_yifa_short_only": false,
+          "prompt_only": "以下邊個正確"
+        },
+        "correct_pool": [
+          {
+            "id": "S1-T2-E1",
+            "mixed_sentence": "煲鮮奶要全程企喺爐頭睇火，気を抜くと啲奶會滾瀉晒成個爐面。"
+          },
+          {
+            "id": "S1-T2-E2",
+            "mixed_sentence": "落大雨夜晚揸車行山路，気を抜くと架車好易踩過隔離行車線。"
+          },
+          {
+            "id": "S1-T2-E3",
+            "mixed_sentence": "新買把菜刀開晒鋒好利，切薑絲嗰陣気を抜くと好易𠝹傷手指公。"
+          }
+        ],
+        "distractor_pool": [
+          {
+            "id": "D1",
+            "mixed_sentence": "間舖匿喺條気を抜くと窄嘅巷仔最入面，行過唔留神就會睇漏。"
+          },
+          {
+            "id": "D2",
+            "mixed_sentence": "上山頂嗰段石級好気を抜くと，兩個人擦身而過都要側身。"
+          },
+          {
+            "id": "D3",
+            "mixed_sentence": "舊區気を抜くと石板地落完雨好滑，着平底鞋行要小心啲。"
+          },
+          {
+            "id": "D4",
+            "mixed_sentence": "嗰片樹林気を抜くと有個天然石潭，識路嘅行山友先會搵到。"
+          }
+        ],
+        "correct_answers_selection": {
+          "method": "runtime_random_draw",
+          "draw_min": 1,
+          "draw_max": 3,
+          "draw_range": [
+            1,
+            2,
+            3
+          ],
+          "from_pool_size": 3,
+          "locked": false,
+          "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+        }
+      }
+    },
+    "S1-T3": {
+      "tid": "S1-T3",
+      "yifa_short": "一分心就",
+      "q36": {
+        "tid": "S1-T3",
+        "yifa_short": "一分心就",
+        "label": "譯法",
+        "correct_pool": [
+          {
+            "id": "S1-T3-E1",
+            "display_yue": "核對幾百條報銷單據嗰陣，____上下兩行數字會對錯晒。"
+          },
+          {
+            "id": "S1-T3-E2",
+            "display_yue": "彈嗰段快板鋼琴曲要雙手配合得好密，____成段節奏會亂晒。"
+          },
+          {
+            "id": "S1-T3-E3",
+            "display_yue": "砌精密模型要對準每粒細件編號，____會黐錯左右方向。"
+          }
+        ],
+        "distractor_pool": [
+          {
+            "id": null,
+            "display_yue": "件事係____近期先發生，好多細節仲未對外公佈。"
+          },
+          {
+            "id": null,
+            "display_yue": "石灰岩洞____長滿鐘乳石，入面氣溫比出面涼成五六度。"
+          },
+          {
+            "id": null,
+            "display_yue": "我上星期____換咗塊手機電池，半個鐘就整好，幾快手。"
+          }
+        ],
+        "correct_answers_selection": {
+          "method": "runtime_random_draw",
+          "draw_min": 1,
+          "draw_max": 3,
+          "draw_range": [
+            1,
+            2,
+            3
+          ],
+          "from_pool_size": 3,
+          "locked": false,
+          "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+        }
+      },
+      "q37": {
+        "tid": "S1-T3",
+        "yifa_short": "一分心就",
+        "learner_surface": {
+          "show_yifa_short": false,
+          "hide_yifa_short": true,
+          "show_yifa_short_only": false,
+          "prompt_only": "以下邊個正確"
+        },
+        "correct_pool": [
+          {
+            "id": "S1-T3-E1",
+            "mixed_sentence": "核對幾百條報銷單據嗰陣，気を抜くと上下兩行數字會對錯晒。"
+          },
+          {
+            "id": "S1-T3-E2",
+            "mixed_sentence": "彈嗰段快板鋼琴曲要雙手配合得好密，気を抜くと成段節奏會亂晒。"
+          },
+          {
+            "id": "S1-T3-E3",
+            "mixed_sentence": "砌精密模型要對準每粒細件編號，気を抜くと會黐錯左右方向。"
+          }
+        ],
+        "distractor_pool": [
+          {
+            "id": "D1",
+            "mixed_sentence": "間舖匿喺條気を抜くと窄嘅巷仔最入面，行過唔留神就會睇漏。"
+          },
+          {
+            "id": "D2",
+            "mixed_sentence": "上山頂嗰段石級好気を抜くと，兩個人擦身而過都要側身。"
+          },
+          {
+            "id": "D3",
+            "mixed_sentence": "舊區気を抜くと石板地落完雨好滑，着平底鞋行要小心啲。"
+          },
+          {
+            "id": "D4",
+            "mixed_sentence": "嗰片樹林気を抜くと有個天然石潭，識路嘅行山友先會搵到。"
+          }
+        ],
+        "correct_answers_selection": {
+          "method": "runtime_random_draw",
+          "draw_min": 1,
+          "draw_max": 3,
+          "draw_range": [
+            1,
+            2,
+            3
+          ],
+          "from_pool_size": 3,
+          "locked": false,
+          "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+        }
+      }
+    },
+    "S2-T1": {
+      "tid": "S2-T1",
+      "yifa_short": "一放鬆落嚟就",
+      "q36": {
+        "tid": "S2-T1",
+        "yifa_short": "一放鬆落嚟就",
+        "label": "譯法",
+        "correct_pool": [
+          {
+            "id": "S2-T1-E1",
+            "display_yue": "連續通宵趕完個大型展覽，____第二朝成個人發燒病倒。"
+          },
+          {
+            "id": "S2-T1-E2",
+            "display_yue": "考完最後一科公開試返到屋企，____坐低喺梳化即刻瞓着咗。"
+          },
+          {
+            "id": "S2-T1-E3",
+            "display_yue": "成個禮拜日日開會頂到尾，到禮拜五放工____成身痠痛先湧出嚟。"
+          }
+        ],
+        "distractor_pool": [
+          {
+            "id": null,
+            "display_yue": "平時返工太忙，屋企人情緒低落嘅微小訊號好容易____。"
+          },
+          {
+            "id": null,
+            "display_yue": "舊工廈____外牆畫滿塗鴉，週末唔少後生仔特登去打卡。"
+          },
+          {
+            "id": null,
+            "display_yue": "半夜開始落大雪，成條山村____，連狗吠聲都聽唔到。"
+          }
+        ],
+        "correct_answers_selection": {
+          "method": "runtime_random_draw",
+          "draw_min": 1,
+          "draw_max": 3,
+          "draw_range": [
+            1,
+            2,
+            3
+          ],
+          "from_pool_size": 3,
+          "locked": false,
+          "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+        }
+      },
+      "q37": {
+        "tid": "S2-T1",
+        "yifa_short": "一放鬆落嚟就",
+        "learner_surface": {
+          "show_yifa_short": false,
+          "hide_yifa_short": true,
+          "show_yifa_short_only": false,
+          "prompt_only": "以下邊個正確"
+        },
+        "correct_pool": [
+          {
+            "id": "S2-T1-E1",
+            "mixed_sentence": "連續通宵趕完個大型展覽，気を抜くと第二朝成個人發燒病倒。"
+          },
+          {
+            "id": "S2-T1-E2",
+            "mixed_sentence": "考完最後一科公開試返到屋企，気を抜くと坐低喺梳化即刻瞓着咗。"
+          },
+          {
+            "id": "S2-T1-E3",
+            "mixed_sentence": "成個禮拜日日開會頂到尾，到禮拜五放工気を抜くと成身痠痛先湧出嚟。"
+          }
+        ],
+        "distractor_pool": [
+          {
+            "id": "D1",
+            "mixed_sentence": "間舖匿喺條気を抜くと窄嘅巷仔最入面，行過唔留神就會睇漏。"
+          },
+          {
+            "id": "D2",
+            "mixed_sentence": "上山頂嗰段石級好気を抜くと，兩個人擦身而過都要側身。"
+          },
+          {
+            "id": "D3",
+            "mixed_sentence": "舊區気を抜くと石板地落完雨好滑，着平底鞋行要小心啲。"
+          },
+          {
+            "id": "D4",
+            "mixed_sentence": "嗰片樹林気を抜くと有個天然石潭，識路嘅行山友先會搵到。"
+          }
+        ],
+        "correct_answers_selection": {
+          "method": "runtime_random_draw",
+          "draw_min": 1,
+          "draw_max": 3,
+          "draw_range": [
+            1,
+            2,
+            3
+          ],
+          "from_pool_size": 3,
+          "locked": false,
+          "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+        }
+      }
+    },
+    "S2-T2": {
+      "tid": "S2-T2",
+      "yifa_short": "一鬆口氣就",
+      "q36": {
+        "tid": "S2-T2",
+        "yifa_short": "一鬆口氣就",
+        "label": "譯法",
+        "correct_pool": [
+          {
+            "id": "S2-T2-E1",
+            "display_yue": "喺手術室出面撐咗成晚，聽到醫生話平安無事，佢____忍唔住喊出嚟。"
+          },
+          {
+            "id": "S2-T2-E2",
+            "display_yue": "落完嗰段又斜又滑嘅石崖返到平地，____先發覺對腳震到行唔郁。"
+          },
+          {
+            "id": "S2-T2-E3",
+            "display_yue": "上台演講嗰陣靠意志力頂住，落返後台____成背脊先覺得凍晒。"
+          }
+        ],
+        "distractor_pool": [
+          {
+            "id": null,
+            "display_yue": "個行李箱塞滿手信之後____廿四公斤，啱啱貼近航空公司上限。"
+          },
+          {
+            "id": null,
+            "display_yue": "放咗暑假之後，成間學校____，同平時小息吵到拆天完全唔同。"
+          },
+          {
+            "id": null,
+            "display_yue": "條路行到後段變得____窄，兩個人迎面行過都要側身。"
+          }
+        ],
+        "correct_answers_selection": {
+          "method": "runtime_random_draw",
+          "draw_min": 1,
+          "draw_max": 3,
+          "draw_range": [
+            1,
+            2,
+            3
+          ],
+          "from_pool_size": 3,
+          "locked": false,
+          "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+        }
+      },
+      "q37": {
+        "tid": "S2-T2",
+        "yifa_short": "一鬆口氣就",
+        "learner_surface": {
+          "show_yifa_short": false,
+          "hide_yifa_short": true,
+          "show_yifa_short_only": false,
+          "prompt_only": "以下邊個正確"
+        },
+        "correct_pool": [
+          {
+            "id": "S2-T2-E1",
+            "mixed_sentence": "喺手術室出面撐咗成晚，聽到醫生話平安無事，佢気を抜くと忍唔住喊出嚟。"
+          },
+          {
+            "id": "S2-T2-E2",
+            "mixed_sentence": "落完嗰段又斜又滑嘅石崖返到平地，気を抜くと先發覺對腳震到行唔郁。"
+          },
+          {
+            "id": "S2-T2-E3",
+            "mixed_sentence": "上台演講嗰陣靠意志力頂住，落返後台気を抜くと成背脊先覺得凍晒。"
+          }
+        ],
+        "distractor_pool": [
+          {
+            "id": "D1",
+            "mixed_sentence": "間舖匿喺條気を抜くと窄嘅巷仔最入面，行過唔留神就會睇漏。"
+          },
+          {
+            "id": "D2",
+            "mixed_sentence": "上山頂嗰段石級好気を抜くと，兩個人擦身而過都要側身。"
+          },
+          {
+            "id": "D3",
+            "mixed_sentence": "舊區気を抜くと石板地落完雨好滑，着平底鞋行要小心啲。"
+          },
+          {
+            "id": "D4",
+            "mixed_sentence": "嗰片樹林気を抜くと有個天然石潭，識路嘅行山友先會搵到。"
+          }
+        ],
+        "correct_answers_selection": {
+          "method": "runtime_random_draw",
+          "draw_min": 1,
+          "draw_max": 3,
+          "draw_range": [
+            1,
+            2,
+            3
+          ],
+          "from_pool_size": 3,
+          "locked": false,
+          "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+        }
+      }
+    }
+  },
+  "source_draft_quiz_id": "q38-kiwonukuto-yifa-grid-palace-v1-draft",
+  "soft_notes": [
+    "解鎖序第2–5（一唔留神就／一分心就／一放鬆落嚟就／一鬆口氣就）未硬鎖（draft_needs_confirm）；測試站沿用草稿序。#1 一鬆懈就 已鎖。",
+    "色 #00ACC1 係草稿青，色表未建。",
+    "layout_seed 2026120908 沿用草稿並上站，fixed_grid_layout 唔再抽。",
+    "全鎖之後 S1 用「下一題」先入隨機複習，唔會自動跳。"
+  ]
+}

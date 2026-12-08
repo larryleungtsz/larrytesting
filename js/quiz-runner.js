@@ -1486,10 +1486,23 @@
     return row.map(function (step) { return String(step); });
   }
 
+  /**
+   * Q36 blank-v2 skipped a few 譯法 (empty page, q36_page_available false).
+   * Those tids are not a broken draw: paths ①② leave Q36 out and continue.
+   */
+  function palaceQ36Available(quiz, tid) {
+    var pack = quiz && quiz.embeds ? quiz.embeds[String(tid)] : null;
+    var page = pack && pack.q36;
+    if (!page || typeof page !== 'object') return false;
+    if (page.q36_page_available === false) return false;
+    return true;
+  }
+
   function palaceEmbedSlide(quiz, tid, kind) {
     var pack = quiz && quiz.embeds ? quiz.embeds[tid] : null;
     if (!pack) return null;
     if (kind === 'q36') {
+      if (!palaceQ36Available(quiz, tid)) return null;
       var page = pack.q36;
       var drawn = drawYueExamplePage(page);
       if (!drawn || drawn.correct.length + drawn.distractors.length !== 4) return null;
@@ -1650,8 +1663,13 @@
       var pick = order.length ? order[Math.floor(Math.random() * order.length)] : null;
       tid = pick && pick.tid ? String(pick.tid) : '';
       var kind = Math.random() < 0.5 ? 'q36' : 'q37';
+      if (kind === 'q36' && tid && !palaceQ36Available(quiz, tid)) kind = 'q37';
       var embed = tid ? palaceEmbedSlide(quiz, tid, kind) : null;
-      if (!embed && tid) embed = palaceEmbedSlide(quiz, tid, kind === 'q36' ? 'q37' : 'q36');
+      if (!embed && tid) {
+        var other = kind === 'q36' ? 'q37' : 'q36';
+        if (other === 'q36' && !palaceQ36Available(quiz, tid)) other = '';
+        if (other) embed = palaceEmbedSlide(quiz, tid, other);
+      }
       slides.push(s1);
       if (embed) slides.push(embed);
       return {
@@ -1670,6 +1688,7 @@
         slides.push(s1);
         return;
       }
+      if (step === 'q36' && !palaceQ36Available(quiz, tid)) return;
       var next = palaceEmbedSlide(quiz, tid, step);
       if (next) slides.push(next);
     });
@@ -5488,6 +5507,7 @@
     palaceOwnShorts: palaceOwnShorts,
     palaceDistractorLabels: palaceDistractorLabels,
     samplePalaceDistractors: samplePalaceDistractors,
+    palaceQ36Available: palaceQ36Available,
     buildPalaceRun: buildPalaceRun,
     yifaGridPalaceSlides: yifaGridPalaceSlides,
     yifaRecordingFilename: yifaRecordingFilename,

@@ -12,6 +12,96 @@
       "file": "data/quizzes/q38-goku-yifa-grid-palace-v1.json"
     },
     {
+      "quiz_id": "q38-semai-yifa-grid-palace-v1",
+      "objective": "yifa_grid_memory_palace",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 2,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q38-semai-yifa-grid-palace-v1.json"
+    },
+    {
+      "quiz_id": "q38-rojino-yifa-grid-palace-v1",
+      "objective": "yifa_grid_memory_palace",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 3,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q38-rojino-yifa-grid-palace-v1.json"
+    },
+    {
+      "quiz_id": "q38-okuni-yifa-grid-palace-v1",
+      "objective": "yifa_grid_memory_palace",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 4,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q38-okuni-yifa-grid-palace-v1.json"
+    },
+    {
+      "quiz_id": "q38-hissorito-yifa-grid-palace-v1",
+      "objective": "yifa_grid_memory_palace",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 5,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q38-hissorito-yifa-grid-palace-v1.json"
+    },
+    {
+      "quiz_id": "q38-aru-yifa-grid-palace-v1",
+      "objective": "yifa_grid_memory_palace",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 6,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q38-aru-yifa-grid-palace-v1.json"
+    },
+    {
+      "quiz_id": "q38-misede-yifa-grid-palace-v1",
+      "objective": "yifa_grid_memory_palace",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 7,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q38-misede-yifa-grid-palace-v1.json"
+    },
+    {
+      "quiz_id": "q38-sukoshidemo-yifa-grid-palace-v1",
+      "objective": "yifa_grid_memory_palace",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 8,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q38-sukoshidemo-yifa-grid-palace-v1.json"
+    },
+    {
+      "quiz_id": "q38-kiwonukuto-yifa-grid-palace-v1",
+      "objective": "yifa_grid_memory_palace",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 9,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q38-kiwonukuto-yifa-grid-palace-v1.json"
+    },
+    {
+      "quiz_id": "q38-miotoshiteshimau-yifa-grid-palace-v1",
+      "objective": "yifa_grid_memory_palace",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 10,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q38-miotoshiteshimau-yifa-grid-palace-v1.json"
+    },
+    {
       "quiz_id": "pronunciation-contrast-aru-v1",
       "objective": "pronunciation_contrast",
       "kind": "chunk",

@@ -365,7 +365,16 @@ test('the shipped Q37 quiz keeps the draft draw and stays off the hidden Cantone
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), [
     'q38-goku-yifa-grid-palace-v1',
+    'q38-semai-yifa-grid-palace-v1',
+    'q38-rojino-yifa-grid-palace-v1',
+    'q38-okuni-yifa-grid-palace-v1',
+    'q38-hissorito-yifa-grid-palace-v1',
     'pronunciation-contrast-aru-v1',
+    'q38-aru-yifa-grid-palace-v1',
+    'q38-misede-yifa-grid-palace-v1',
+    'q38-sukoshidemo-yifa-grid-palace-v1',
+    'q38-kiwonukuto-yifa-grid-palace-v1',
+    'q38-miotoshiteshimau-yifa-grid-palace-v1',
   ]);
   [
     'q37-goku-mixed-classify-v1',

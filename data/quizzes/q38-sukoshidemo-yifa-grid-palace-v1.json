@@ -1,0 +1,980 @@
+{
+  "quiz_id": "q38-sukoshidemo-yifa-grid-palace-v1",
+  "objective": "yifa_grid_memory_palace",
+  "official_objective_id": null,
+  "objective_status": "pending-lock",
+  "objective_note": "官方 objective id 未鎖；測試站暫用 yifa_grid_memory_palace；唔好捏造官方 id。",
+  "objective_key_note": "測試站 runner 用嘅內部 key。唔係官方 objective id。official_objective_id 仍然係 null。",
+  "objective_name": "譯法格 → Memory Palace",
+  "q_number": "Q38",
+  "question_title": "譯法格 → Memory Palace",
+  "title": "譯法格 → Memory Palace",
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 8,
+    "text": "少しでも",
+    "name": "少しでも",
+    "roman": "sukoshidemo"
+  },
+  "color": "#D81B60",
+  "layout_seed": 2026120907,
+  "grid": {
+    "cols": 3,
+    "rows": 5,
+    "cell_count": 15
+  },
+  "s1": {
+    "target": "少しでも",
+    "prompt": "以下邊個係啱嘅譯法？",
+    "fail_message": "情況不對"
+  },
+  "passes_required": 3,
+  "pass_paths": [
+    [
+      "s1",
+      "q36"
+    ],
+    [
+      "s1",
+      "q36",
+      "q37"
+    ],
+    [
+      "s1",
+      "q37"
+    ]
+  ],
+  "unlock_order": [
+    {
+      "unlock_index": 1,
+      "tid": "S1-T1",
+      "yifa_short": "只要…少少",
+      "order_status": "locked"
+    },
+    {
+      "unlock_index": 2,
+      "tid": "S1-T2",
+      "yifa_short": "就算…一啲啲（都）",
+      "order_status": "draft_needs_confirm"
+    },
+    {
+      "unlock_index": 3,
+      "tid": "S1-T3",
+      "yifa_short": "哪怕…少少",
+      "order_status": "draft_needs_confirm"
+    },
+    {
+      "unlock_index": 4,
+      "tid": "S2-T1",
+      "yifa_short": "盡量…少少",
+      "order_status": "draft_needs_confirm"
+    },
+    {
+      "unlock_index": 5,
+      "tid": "S2-T2",
+      "yifa_short": "幾少都好／少少都好",
+      "order_status": "draft_needs_confirm"
+    }
+  ],
+  "fixed_grid_layout": [
+    {
+      "cell_index": 0,
+      "row": 1,
+      "col": 1,
+      "role": "own_yifa",
+      "unlock_index": 1,
+      "tid": "S1-T1",
+      "yifa_short": "只要…少少"
+    },
+    {
+      "cell_index": 1,
+      "row": 1,
+      "col": 2,
+      "role": "distractor_slot"
+    },
+    {
+      "cell_index": 2,
+      "row": 1,
+      "col": 3,
+      "role": "distractor_slot"
+    },
+    {
+      "cell_index": 3,
+      "row": 2,
+      "col": 1,
+      "role": "distractor_slot"
+    },
+    {
+      "cell_index": 4,
+      "row": 2,
+      "col": 2,
+      "role": "distractor_slot"
+    },
+    {
+      "cell_index": 5,
+      "row": 2,
+      "col": 3,
+      "role": "own_yifa",
+      "unlock_index": 2,
+      "tid": "S1-T2",
+      "yifa_short": "就算…一啲啲（都）"
+    },
+    {
+      "cell_index": 6,
+      "row": 3,
+      "col": 1,
+      "role": "distractor_slot"
+    },
+    {
+      "cell_index": 7,
+      "row": 3,
+      "col": 2,
+      "role": "distractor_slot"
+    },
+    {
+      "cell_index": 8,
+      "row": 3,
+      "col": 3,
+      "role": "distractor_slot"
+    },
+    {
+      "cell_index": 9,
+      "row": 4,
+      "col": 1,
+      "role": "own_yifa",
+      "unlock_index": 3,
+      "tid": "S1-T3",
+      "yifa_short": "哪怕…少少"
+    },
+    {
+      "cell_index": 10,
+      "row": 4,
+      "col": 2,
+      "role": "distractor_slot"
+    },
+    {
+      "cell_index": 11,
+      "row": 4,
+      "col": 3,
+      "role": "distractor_slot"
+    },
+    {
+      "cell_index": 12,
+      "row": 5,
+      "col": 1,
+      "role": "own_yifa",
+      "unlock_index": 4,
+      "tid": "S2-T1",
+      "yifa_short": "盡量…少少"
+    },
+    {
+      "cell_index": 13,
+      "row": 5,
+      "col": 2,
+      "role": "distractor_slot"
+    },
+    {
+      "cell_index": 14,
+      "row": 5,
+      "col": 3,
+      "role": "own_yifa",
+      "unlock_index": 5,
+      "tid": "S2-T2",
+      "yifa_short": "幾少都好／少少都好"
+    }
+  ],
+  "distractor_pool": [
+    {
+      "chunk": "極く",
+      "tid": "S1-T1",
+      "yifa_short": "極之"
+    },
+    {
+      "chunk": "極く",
+      "tid": "S1-T2",
+      "yifa_short": "極"
+    },
+    {
+      "chunk": "極く",
+      "tid": "S1-T3",
+      "yifa_short": "極其"
+    },
+    {
+      "chunk": "極く",
+      "tid": "S1-T4",
+      "yifa_short": "非常"
+    },
+    {
+      "chunk": "狭い",
+      "tid": "S1-T1",
+      "yifa_short": "窄（空間）"
+    },
+    {
+      "chunk": "狭い",
+      "tid": "S1-T2",
+      "yifa_short": "細"
+    },
+    {
+      "chunk": "狭い",
+      "tid": "S1-T3",
+      "yifa_short": "逼"
+    },
+    {
+      "chunk": "狭い",
+      "tid": "S2-T1",
+      "yifa_short": "窄（範圍）"
+    },
+    {
+      "chunk": "狭い",
+      "tid": "S2-T2",
+      "yifa_short": "細"
+    },
+    {
+      "chunk": "狭い",
+      "tid": "S3-T1",
+      "yifa_short": "窄（心胸）"
+    },
+    {
+      "chunk": "狭い",
+      "tid": "S3-T2",
+      "yifa_short": "小器"
+    },
+    {
+      "chunk": "路地の",
+      "tid": "S1-T1",
+      "yifa_short": "巷仔嘅"
+    },
+    {
+      "chunk": "路地の",
+      "tid": "S1-T2",
+      "yifa_short": "橫巷嘅"
+    },
+    {
+      "chunk": "路地の",
+      "tid": "S1-T3",
+      "yifa_short": "後巷嘅"
+    },
+    {
+      "chunk": "路地の",
+      "tid": "S1-T4",
+      "yifa_short": "巷（省去「嘅」）"
+    },
+    {
+      "chunk": "奥に",
+      "tid": "S1-T1",
+      "yifa_short": "…深處（地方）"
+    },
+    {
+      "chunk": "奥に",
+      "tid": "S1-T2",
+      "yifa_short": "…最入面"
+    },
+    {
+      "chunk": "奥に",
+      "tid": "S1-T3",
+      "yifa_short": "…入面"
+    },
+    {
+      "chunk": "奥に",
+      "tid": "S2-T1",
+      "yifa_short": "入去（最入面）"
+    },
+    {
+      "chunk": "奥に",
+      "tid": "S2-T2",
+      "yifa_short": "向…深處"
+    },
+    {
+      "chunk": "奥に",
+      "tid": "S3-T1",
+      "yifa_short": "喺心底"
+    },
+    {
+      "chunk": "奥に",
+      "tid": "S3-T2",
+      "yifa_short": "…深處（心理）"
+    },
+    {
+      "chunk": "ひっそりと",
+      "tid": "S1-T1",
+      "yifa_short": "靜靜地"
+    },
+    {
+      "chunk": "ひっそりと",
+      "tid": "S1-T2",
+      "yifa_short": "靜英英"
+    },
+    {
+      "chunk": "ひっそりと",
+      "tid": "S2-T1",
+      "yifa_short": "低調咁"
+    },
+    {
+      "chunk": "ひっそりと",
+      "tid": "S2-T2",
+      "yifa_short": "靜雞雞"
+    },
+    {
+      "chunk": "ひっそりと",
+      "tid": "S2-T3",
+      "yifa_short": "默默咁"
+    },
+    {
+      "chunk": "ある",
+      "tid": "S1-T1",
+      "yifa_short": "喺"
+    },
+    {
+      "chunk": "ある",
+      "tid": "S1-T2",
+      "yifa_short": "有（存在）"
+    },
+    {
+      "chunk": "ある",
+      "tid": "S2-T1",
+      "yifa_short": "有（擁有）"
+    },
+    {
+      "chunk": "ある",
+      "tid": "S2-T2",
+      "yifa_short": "帶有"
+    },
+    {
+      "chunk": "ある",
+      "tid": "S3-T1",
+      "yifa_short": "有（舉行／發生）"
+    },
+    {
+      "chunk": "ある",
+      "tid": "S3-T2",
+      "yifa_short": "發生"
+    },
+    {
+      "chunk": "ある",
+      "tid": "S4-T1",
+      "yifa_short": "有（數量／尺度）"
+    },
+    {
+      "chunk": "ある",
+      "tid": "S4-T2",
+      "yifa_short": "去到"
+    },
+    {
+      "chunk": "店で",
+      "tid": "S1-T1",
+      "yifa_short": "喺舖頭"
+    },
+    {
+      "chunk": "店で",
+      "tid": "S1-T2",
+      "yifa_short": "喺間舖"
+    },
+    {
+      "chunk": "店で",
+      "tid": "S1-T3",
+      "yifa_short": "喺舖入面"
+    },
+    {
+      "chunk": "店で",
+      "tid": "S2-T1",
+      "yifa_short": "係一間…舖，"
+    },
+    {
+      "chunk": "店で",
+      "tid": "S2-T2",
+      "yifa_short": "本身係間…舖，"
+    },
+    {
+      "chunk": "店で",
+      "tid": "S3-T1",
+      "yifa_short": "由舖頭"
+    },
+    {
+      "chunk": "店で",
+      "tid": "S3-T2",
+      "yifa_short": "舖頭嗰邊"
+    },
+    {
+      "chunk": "気を抜くと",
+      "tid": "S1-T1",
+      "yifa_short": "一鬆懈就"
+    },
+    {
+      "chunk": "気を抜くと",
+      "tid": "S1-T2",
+      "yifa_short": "一唔留神就"
+    },
+    {
+      "chunk": "気を抜くと",
+      "tid": "S1-T3",
+      "yifa_short": "一分心就"
+    },
+    {
+      "chunk": "気を抜くと",
+      "tid": "S2-T1",
+      "yifa_short": "一放鬆落嚟就"
+    },
+    {
+      "chunk": "気を抜くと",
+      "tid": "S2-T2",
+      "yifa_short": "一鬆口氣就"
+    },
+    {
+      "chunk": "見落としてしまう",
+      "tid": "S1-T1",
+      "yifa_short": "會唔小心睇漏"
+    },
+    {
+      "chunk": "見落としてしまう",
+      "tid": "S1-T2",
+      "yifa_short": "唔小心走漏眼"
+    },
+    {
+      "chunk": "見落としてしまう",
+      "tid": "S2-T1",
+      "yifa_short": "會唔覺意忽略"
+    },
+    {
+      "chunk": "見落としてしまう",
+      "tid": "S2-T2",
+      "yifa_short": "會唔覺意留意唔到"
+    }
+  ],
+  "embeds": {
+    "S1-T1": {
+      "tid": "S1-T1",
+      "yifa_short": "只要…少少",
+      "q36": {
+        "tid": "S1-T1",
+        "yifa_short": "只要…少少",
+        "label": "譯法",
+        "correct_pool": [
+          {
+            "id": "S1-T1-E1",
+            "display_yue": "行山嗰陣覺得頭暈，____唔舒服____都要即刻停低唞下。"
+          },
+          {
+            "id": "S1-T1-E2",
+            "display_yue": "過數輸入戶口號碼，____打錯____就會轉帳失敗甚至過錯俾人。"
+          },
+          {
+            "id": "S1-T1-E3",
+            "display_yue": "今個週末你____得閒____，就過嚟屋企飲啖湯啦。"
+          }
+        ],
+        "distractor_pool": [
+          {
+            "id": null,
+            "display_yue": "嗰度____只收現金嘅舊式麵包____去買之前記得撳定銀紙。"
+          },
+          {
+            "id": null,
+            "display_yue": "嗰度____廿四小時營業嘅自助打印____半夜趕唔切交功課都可以落去印。"
+          },
+          {
+            "id": null,
+            "display_yue": "嗰度____面積唔大嘅社區文具____擺唔落太多大型畫架現貨。"
+          }
+        ],
+        "correct_answers_selection": {
+          "method": "runtime_random_draw",
+          "draw_min": 1,
+          "draw_max": 3,
+          "draw_range": [
+            1,
+            2,
+            3
+          ],
+          "from_pool_size": 3,
+          "locked": false,
+          "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+        }
+      },
+      "q37": {
+        "tid": "S1-T1",
+        "yifa_short": "只要…少少",
+        "learner_surface": {
+          "show_yifa_short": false,
+          "hide_yifa_short": true,
+          "show_yifa_short_only": false,
+          "prompt_only": "以下邊個正確"
+        },
+        "correct_pool": [
+          {
+            "id": "S1-T1-E1",
+            "mixed_sentence": "行山嗰陣覺得頭暈，少しでも唔舒服都要即刻停低唞下。"
+          },
+          {
+            "id": "S1-T1-E2",
+            "mixed_sentence": "過數輸入戶口號碼，少しでも打錯就會轉帳失敗甚至過錯俾人。"
+          },
+          {
+            "id": "S1-T1-E3",
+            "mixed_sentence": "今個週末你少しでも得閒，就過嚟屋企飲啖湯啦。"
+          }
+        ],
+        "distractor_pool": [
+          {
+            "id": "D1",
+            "mixed_sentence": "間舖匿喺條少しでも窄嘅巷仔最入面，行過唔留神就會睇漏。"
+          },
+          {
+            "id": "D2",
+            "mixed_sentence": "上山頂嗰段石級好少しでも，兩個人擦身而過都要側身。"
+          },
+          {
+            "id": "D3",
+            "mixed_sentence": "舊區少しでも石板地落完雨好滑，着平底鞋行要小心啲。"
+          },
+          {
+            "id": "D4",
+            "mixed_sentence": "嗰片樹林少しでも有個天然石潭，識路嘅行山友先會搵到。"
+          }
+        ],
+        "correct_answers_selection": {
+          "method": "runtime_random_draw",
+          "draw_min": 1,
+          "draw_max": 3,
+          "draw_range": [
+            1,
+            2,
+            3
+          ],
+          "from_pool_size": 3,
+          "locked": false,
+          "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+        }
+      }
+    },
+    "S1-T2": {
+      "tid": "S1-T2",
+      "yifa_short": "就算…一啲啲（都）",
+      "q36": {
+        "tid": "S1-T2",
+        "yifa_short": "就算…一啲啲（都）",
+        "label": "譯法",
+        "correct_pool": [
+          {
+            "id": "S1-T2-E1",
+            "display_yue": "影夜景長曝光嗰陣，個腳架____郁到____，張相就會鬆郁矇。"
+          },
+          {
+            "id": "S1-T2-E2",
+            "display_yue": "沖呢種綠茶水溫好講究，滾水____過熱____，啖茶就會變苦。"
+          },
+          {
+            "id": "S1-T2-E3",
+            "display_yue": "個項目個預算已經拉到好緊，報價____超標____都未必批到。"
+          }
+        ],
+        "distractor_pool": [
+          {
+            "id": null,
+            "display_yue": "條泥路一直____山谷____延伸，行咗大半個鐘都仲未見盡頭。"
+          },
+          {
+            "id": null,
+            "display_yue": "考古隊拎住探射燈，小心翼翼____地穴____推進。"
+          },
+          {
+            "id": null,
+            "display_yue": "棵老松樹啲根____泥土____紮到好實，打十號風球都吹唔冧。"
+          }
+        ],
+        "correct_answers_selection": {
+          "method": "runtime_random_draw",
+          "draw_min": 1,
+          "draw_max": 3,
+          "draw_range": [
+            1,
+            2,
+            3
+          ],
+          "from_pool_size": 3,
+          "locked": false,
+          "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+        }
+      },
+      "q37": {
+        "tid": "S1-T2",
+        "yifa_short": "就算…一啲啲（都）",
+        "learner_surface": {
+          "show_yifa_short": false,
+          "hide_yifa_short": true,
+          "show_yifa_short_only": false,
+          "prompt_only": "以下邊個正確"
+        },
+        "correct_pool": [
+          {
+            "id": "S1-T2-E1",
+            "mixed_sentence": "影夜景長曝光嗰陣，個腳架少しでも郁到，張相就會鬆郁矇。"
+          },
+          {
+            "id": "S1-T2-E2",
+            "mixed_sentence": "沖呢種綠茶水溫好講究，滾水少しでも過熱，啖茶就會變苦。"
+          },
+          {
+            "id": "S1-T2-E3",
+            "mixed_sentence": "個項目個預算已經拉到好緊，報價少しでも超標都未必批到。"
+          }
+        ],
+        "distractor_pool": [
+          {
+            "id": "D1",
+            "mixed_sentence": "間舖匿喺條少しでも窄嘅巷仔最入面，行過唔留神就會睇漏。"
+          },
+          {
+            "id": "D2",
+            "mixed_sentence": "上山頂嗰段石級好少しでも，兩個人擦身而過都要側身。"
+          },
+          {
+            "id": "D3",
+            "mixed_sentence": "舊區少しでも石板地落完雨好滑，着平底鞋行要小心啲。"
+          },
+          {
+            "id": "D4",
+            "mixed_sentence": "嗰片樹林少しでも有個天然石潭，識路嘅行山友先會搵到。"
+          }
+        ],
+        "correct_answers_selection": {
+          "method": "runtime_random_draw",
+          "draw_min": 1,
+          "draw_max": 3,
+          "draw_range": [
+            1,
+            2,
+            3
+          ],
+          "from_pool_size": 3,
+          "locked": false,
+          "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+        }
+      }
+    },
+    "S1-T3": {
+      "tid": "S1-T3",
+      "yifa_short": "哪怕…少少",
+      "q36": {
+        "tid": "S1-T3",
+        "yifa_short": "哪怕…少少",
+        "label": "譯法",
+        "correct_pool": [
+          {
+            "id": "S1-T3-E1",
+            "display_yue": "煤氣喉管____漏氣____都唔可以拖，一定要即刻搵合資格師傅檢查。"
+          },
+          {
+            "id": "S1-T3-E2",
+            "display_yue": "急救講求黃金時間，救援____延誤____都可能影響傷者情況。"
+          },
+          {
+            "id": "S1-T3-E3",
+            "display_yue": "只要仲有希望，____有機會康復____，屋企人都會陪佢試到底。"
+          }
+        ],
+        "distractor_pool": [
+          {
+            "id": null,
+            "display_yue": "嗰度____面積唔大嘅社區文具____擺唔落太多大型畫架現貨。"
+          },
+          {
+            "id": null,
+            "display_yue": "條泥路一直____山谷____延伸，行咗大半個鐘都仲未見盡頭。"
+          },
+          {
+            "id": null,
+            "display_yue": "考古隊拎住探射燈，小心翼翼____地穴____推進。"
+          }
+        ],
+        "correct_answers_selection": {
+          "method": "runtime_random_draw",
+          "draw_min": 1,
+          "draw_max": 3,
+          "draw_range": [
+            1,
+            2,
+            3
+          ],
+          "from_pool_size": 3,
+          "locked": false,
+          "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+        }
+      },
+      "q37": {
+        "tid": "S1-T3",
+        "yifa_short": "哪怕…少少",
+        "learner_surface": {
+          "show_yifa_short": false,
+          "hide_yifa_short": true,
+          "show_yifa_short_only": false,
+          "prompt_only": "以下邊個正確"
+        },
+        "correct_pool": [
+          {
+            "id": "S1-T3-E1",
+            "mixed_sentence": "煤氣喉管少しでも漏氣都唔可以拖，一定要即刻搵合資格師傅檢查。"
+          },
+          {
+            "id": "S1-T3-E2",
+            "mixed_sentence": "急救講求黃金時間，救援少しでも延誤都可能影響傷者情況。"
+          },
+          {
+            "id": "S1-T3-E3",
+            "mixed_sentence": "只要仲有希望，少しでも有機會康復，屋企人都會陪佢試到底。"
+          }
+        ],
+        "distractor_pool": [
+          {
+            "id": "D1",
+            "mixed_sentence": "間舖匿喺條少しでも窄嘅巷仔最入面，行過唔留神就會睇漏。"
+          },
+          {
+            "id": "D2",
+            "mixed_sentence": "上山頂嗰段石級好少しでも，兩個人擦身而過都要側身。"
+          },
+          {
+            "id": "D3",
+            "mixed_sentence": "舊區少しでも石板地落完雨好滑，着平底鞋行要小心啲。"
+          },
+          {
+            "id": "D4",
+            "mixed_sentence": "嗰片樹林少しでも有個天然石潭，識路嘅行山友先會搵到。"
+          }
+        ],
+        "correct_answers_selection": {
+          "method": "runtime_random_draw",
+          "draw_min": 1,
+          "draw_max": 3,
+          "draw_range": [
+            1,
+            2,
+            3
+          ],
+          "from_pool_size": 3,
+          "locked": false,
+          "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+        }
+      }
+    },
+    "S2-T1": {
+      "tid": "S2-T1",
+      "yifa_short": "盡量…少少",
+      "q36": {
+        "tid": "S2-T1",
+        "yifa_short": "盡量…少少",
+        "label": "譯法",
+        "correct_pool": [
+          {
+            "id": "S2-T1-E1",
+            "display_yue": "佢特登早半個鐘出門，想避開塞車，____早返到公司____。"
+          },
+          {
+            "id": "S2-T1-E2",
+            "display_yue": "買機票之前我格咗三個網站，都係想飛長途機票價____平____。"
+          },
+          {
+            "id": "S2-T1-E3",
+            "display_yue": "行多日長途線之前佢精簡晒裝備，想個背囊____輕身____。"
+          }
+        ],
+        "distractor_pool": [
+          {
+            "id": null,
+            "display_yue": "嗰度____專賣二手黑膠唱片嘅____週末成日有發燒友過嚟尋寶。"
+          },
+          {
+            "id": null,
+            "display_yue": "呢度____由兩公婆打理咗四十幾年嘅老字號五金____街坊配乜嘢舊零件都搵到。"
+          },
+          {
+            "id": null,
+            "display_yue": "嗰度____採用全預約制嘅手工西裝____由度身到起貨大概要等三個禮拜。"
+          }
+        ],
+        "correct_answers_selection": {
+          "method": "runtime_random_draw",
+          "draw_min": 1,
+          "draw_max": 3,
+          "draw_range": [
+            1,
+            2,
+            3
+          ],
+          "from_pool_size": 3,
+          "locked": false,
+          "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+        }
+      },
+      "q37": {
+        "tid": "S2-T1",
+        "yifa_short": "盡量…少少",
+        "learner_surface": {
+          "show_yifa_short": false,
+          "hide_yifa_short": true,
+          "show_yifa_short_only": false,
+          "prompt_only": "以下邊個正確"
+        },
+        "correct_pool": [
+          {
+            "id": "S2-T1-E1",
+            "mixed_sentence": "佢特登早半個鐘出門，想避開塞車，少しでも早返到公司。"
+          },
+          {
+            "id": "S2-T1-E2",
+            "mixed_sentence": "買機票之前我格咗三個網站，都係想飛長途機票價少しでも平。"
+          },
+          {
+            "id": "S2-T1-E3",
+            "mixed_sentence": "行多日長途線之前佢精簡晒裝備，想個背囊少しでも輕身。"
+          }
+        ],
+        "distractor_pool": [
+          {
+            "id": "D1",
+            "mixed_sentence": "間舖匿喺條少しでも窄嘅巷仔最入面，行過唔留神就會睇漏。"
+          },
+          {
+            "id": "D2",
+            "mixed_sentence": "上山頂嗰段石級好少しでも，兩個人擦身而過都要側身。"
+          },
+          {
+            "id": "D3",
+            "mixed_sentence": "舊區少しでも石板地落完雨好滑，着平底鞋行要小心啲。"
+          },
+          {
+            "id": "D4",
+            "mixed_sentence": "嗰片樹林少しでも有個天然石潭，識路嘅行山友先會搵到。"
+          }
+        ],
+        "correct_answers_selection": {
+          "method": "runtime_random_draw",
+          "draw_min": 1,
+          "draw_max": 3,
+          "draw_range": [
+            1,
+            2,
+            3
+          ],
+          "from_pool_size": 3,
+          "locked": false,
+          "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+        }
+      }
+    },
+    "S2-T2": {
+      "tid": "S2-T2",
+      "yifa_short": "幾少都好／少少都好",
+      "q36": {
+        "tid": "S2-T2",
+        "yifa_short": "幾少都好／少少都好",
+        "label": "譯法",
+        "correct_pool": [
+          {
+            "id": "S2-T2-E1",
+            "display_yue": "我整理咗份面試心得，希望可以____幫到今年畢業嘅師弟師妹。"
+          },
+          {
+            "id": "S2-T2-E2",
+            "display_yue": "坐凌晨機好難瞓得着，但合埋眼____唞下，落機都會精神啲。"
+          },
+          {
+            "id": "S2-T2-E3",
+            "display_yue": "每個月出糧撥一筆錢入儲蓄戶口，____儲起，積少成多。"
+          }
+        ],
+        "distractor_pool": [
+          {
+            "id": null,
+            "display_yue": "以前覺得自己好豁達，真係蝕咗底先發覺原來自己心胸都幾____。"
+          },
+          {
+            "id": null,
+            "display_yue": "出面突然落狗屎，我哋唯有留多陣____避下先走。"
+          },
+          {
+            "id": null,
+            "display_yue": "保養期內部相機有任何機件故障，都可以直接____免費維修。"
+          }
+        ],
+        "correct_answers_selection": {
+          "method": "runtime_random_draw",
+          "draw_min": 1,
+          "draw_max": 3,
+          "draw_range": [
+            1,
+            2,
+            3
+          ],
+          "from_pool_size": 3,
+          "locked": false,
+          "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+        }
+      },
+      "q37": {
+        "tid": "S2-T2",
+        "yifa_short": "幾少都好／少少都好",
+        "learner_surface": {
+          "show_yifa_short": false,
+          "hide_yifa_short": true,
+          "show_yifa_short_only": false,
+          "prompt_only": "以下邊個正確"
+        },
+        "correct_pool": [
+          {
+            "id": "S2-T2-E1",
+            "mixed_sentence": "我整理咗份面試心得，希望可以少しでも幫到今年畢業嘅師弟師妹。"
+          },
+          {
+            "id": "S2-T2-E2",
+            "mixed_sentence": "坐凌晨機好難瞓得着，但合埋眼少しでも唞下，落機都會精神啲。"
+          },
+          {
+            "id": "S2-T2-E3",
+            "mixed_sentence": "每個月出糧撥一筆錢入儲蓄戶口，少しでも儲起，積少成多。"
+          }
+        ],
+        "distractor_pool": [
+          {
+            "id": "D1",
+            "mixed_sentence": "間舖匿喺條少しでも窄嘅巷仔最入面，行過唔留神就會睇漏。"
+          },
+          {
+            "id": "D2",
+            "mixed_sentence": "上山頂嗰段石級好少しでも，兩個人擦身而過都要側身。"
+          },
+          {
+            "id": "D3",
+            "mixed_sentence": "舊區少しでも石板地落完雨好滑，着平底鞋行要小心啲。"
+          },
+          {
+            "id": "D4",
+            "mixed_sentence": "嗰片樹林少しでも有個天然石潭，識路嘅行山友先會搵到。"
+          }
+        ],
+        "correct_answers_selection": {
+          "method": "runtime_random_draw",
+          "draw_min": 1,
+          "draw_max": 3,
+          "draw_range": [
+            1,
+            2,
+            3
+          ],
+          "from_pool_size": 3,
+          "locked": false,
+          "note": "runtime 隨機 k∈{1,2,3}；唔鎖死 k／邊組"
+        }
+      }
+    }
+  },
+  "source_draft_quiz_id": "q38-sukoshidemo-yifa-grid-palace-v1-draft",
+  "soft_notes": [
+    "解鎖序第2–5（就算…一啲啲（都）／哪怕…少少／盡量…少少／幾少都好／少少都好）未硬鎖（draft_needs_confirm）；測試站沿用草稿序。#1 只要…少少 已鎖。",
+    "色 #D81B60 係草稿粉，色表未建。",
+    "layout_seed 2026120907 沿用草稿並上站，fixed_grid_layout 唔再抽。",
+    "全鎖之後 S1 用「下一題」先入隨機複習，唔會自動跳。",
+    "Q36 干擾池對唔齊 ____ 數、runtime 畫唔出嘅頁（S1-T1、S1-T2、S1-T3、S2-T1）改用現役 blank-v2 同數干擾，唔另造例句。"
+  ]
+}

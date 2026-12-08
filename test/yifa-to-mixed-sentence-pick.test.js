@@ -60,7 +60,7 @@ function read(rel) {
 
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const PROMPT = '以下邊個正確';
-const CACHE = '20261209q38scatter';
+const CACHE = '20261209q38rest';
 const FAIL = '情況不對';
 const TITLE = '譯法 → 揀返日廣混合句';
 const CHUNKS = [
@@ -76,7 +76,32 @@ const CHUNKS = [
   ['miotoshiteshimau', 10, '見落としてしまう', 4, '880e53bf1a393c13aa3a42c2b43e033671b1fbd83132207c56aacd5a690a4030'],
 ];
 const PICK_IDS = CHUNKS.map(function (row) { return 'q37-' + row[0] + '-mixed-pick-v2'; });
-const PRACTICE_IDS = ['q38-goku-yifa-grid-palace-v1', 'pronunciation-contrast-aru-v1'];
+const MANIFEST_IDS = [
+  'q38-goku-yifa-grid-palace-v1',
+  'q38-semai-yifa-grid-palace-v1',
+  'q38-rojino-yifa-grid-palace-v1',
+  'q38-okuni-yifa-grid-palace-v1',
+  'q38-hissorito-yifa-grid-palace-v1',
+  'q38-aru-yifa-grid-palace-v1',
+  'q38-misede-yifa-grid-palace-v1',
+  'q38-sukoshidemo-yifa-grid-palace-v1',
+  'q38-kiwonukuto-yifa-grid-palace-v1',
+  'q38-miotoshiteshimau-yifa-grid-palace-v1',
+  'pronunciation-contrast-aru-v1',
+];
+const PRACTICE_IDS = [
+  'q38-goku-yifa-grid-palace-v1',
+  'q38-semai-yifa-grid-palace-v1',
+  'q38-rojino-yifa-grid-palace-v1',
+  'q38-okuni-yifa-grid-palace-v1',
+  'q38-hissorito-yifa-grid-palace-v1',
+  'pronunciation-contrast-aru-v1',
+  'q38-aru-yifa-grid-palace-v1',
+  'q38-misede-yifa-grid-palace-v1',
+  'q38-sukoshidemo-yifa-grid-palace-v1',
+  'q38-kiwonukuto-yifa-grid-palace-v1',
+  'q38-miotoshiteshimau-yifa-grid-palace-v1',
+];
 const CLASSIFY_IDS = CHUNKS.map(function (row) { return 'q37-' + row[0] + '-mixed-classify-v1'; });
 
 function loadQuiz(roman) {
@@ -329,8 +354,8 @@ test('ten pick quizzes keep the draft pools and stay off the practice group', fu
     }), roman);
   });
   assert.strictEqual(pages, 56);
-  assert.strictEqual(manifest.quizzes.length, 2);
-  assert.deepStrictEqual(manifest.quizzes.map(function (item) { return item.quiz_id; }), PRACTICE_IDS);
+  assert.strictEqual(manifest.quizzes.length, 11);
+  assert.deepStrictEqual(manifest.quizzes.map(function (item) { return item.quiz_id; }), MANIFEST_IDS);
   PICK_IDS.forEach(function (pickId) {
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + pickId + '.json')), pickId);
     assert.ok(!manifest.quizzes.some(function (item) { return item.quiz_id === pickId; }), pickId);
