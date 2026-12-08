@@ -59,6 +59,16 @@
   var MIXED_PICK_FAIL_MESSAGE = '情況不對';
   // Locked learner prompt. The type title stays above. The short name does not.
   var MIXED_PICK_PROMPT = '以下邊個正確';
+  // Q38. Official objective id is still pending. This key is the test-site
+  // runner only. One visit is one pass (or one review). Unlock progress
+  // stays in its own localStorage key so the next visit continues.
+  var PALACE_OBJECTIVE = 'yifa_grid_memory_palace';
+  var PALACE_STEP_LABEL = '譯法格 → Memory Palace';
+  var PALACE_PROMPT = '以下邊個係啱嘅譯法？';
+  var PALACE_FAIL_MESSAGE = '情況不對';
+  var PALACE_STORAGE_KEY = 'website-manager-q38-palace-v1-test';
+  var PALACE_COLOR_DEFAULT = '#E53935';
+  var PALACE_ADVANCE_MS = 400;
   // Flag plus the short text 日文. The flag is never shown alone.
   var NAME_SPOKEN_PROMPT_LABEL = YIFA_JP_FLAG + ' 日文';
   // One sentence. Pointing emoji is U+261D U+1F3FB (☝🏻). U+FE0F is absent.
@@ -104,6 +114,7 @@
     name_to_spoken_target: NAME_SPOKEN_STEP_LABEL,
     yifa_to_spoken_target: YIFA_STEP_LABEL,
     yifa_to_yue_example: YUE_EXAMPLE_STEP_LABEL,
+    yifa_grid_memory_palace: PALACE_STEP_LABEL,
     youglish_listen: 'YouGlish 聆聽',
   };
 
@@ -115,6 +126,7 @@
     var key = quiz && quiz.objective ? String(quiz.objective) : '';
     if (key === YUE_EXAMPLE_OBJECTIVE) return YUE_EXAMPLE_STEP_LABEL;
     if (key === MIXED_PICK_OBJECTIVE) return MIXED_PICK_STEP_LABEL;
+    if (key === PALACE_OBJECTIVE) return PALACE_STEP_LABEL;
     var named = quiz && (quiz.objective_name || quiz.objective_label || quiz.objective_title);
     if (named != null && String(named).trim()) named = String(named).trim();
     else named = OBJECTIVE_LABELS[key] || '';
@@ -193,7 +205,8 @@
         quiz.objective === 'yifa_to_spoken_target' ||
         quiz.objective === 'name_to_spoken_target' ||
         quiz.objective === YUE_EXAMPLE_OBJECTIVE ||
-        quiz.objective === MIXED_PICK_OBJECTIVE)
+        quiz.objective === MIXED_PICK_OBJECTIVE ||
+        quiz.objective === PALACE_OBJECTIVE)
     );
   }
 
@@ -1305,6 +1318,386 @@
     return audio;
   }
 
+  /**
+   * Q38 unlock state. Separate from SRS so one pass does not retire the
+   * quiz. Keyed by quiz_id inside one test-site localStorage entry.
+   */
+  function palaceMemory() {
+    if (!global.__q38PalaceMemory) {
+      var mem = {};
+      global.__q38PalaceMemory = {
+        getItem: function (key) {
+          return Object.prototype.hasOwnProperty.call(mem, key) ? mem[key] : null;
+        },
+        setItem: function (key, value) { mem[key] = String(value); },
+        removeItem: function (key) { delete mem[key]; },
+      };
+    }
+    return global.__q38PalaceMemory;
+  }
+
+  function palaceStorage() {
+    try {
+      var ls = global.localStorage;
+      if (ls && typeof ls.getItem === 'function' && typeof ls.setItem === 'function') return ls;
+    } catch (err) { /* private mode */ }
+    return palaceMemory();
+  }
+
+  function readPalaceBag() {
+    try {
+      var raw = palaceStorage().getItem(PALACE_STORAGE_KEY);
+      if (!raw) return {};
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object') return {};
+      return parsed;
+    } catch (err) {
+      return {};
+    }
+  }
+
+  function writePalaceBag(bag) {
+    try {
+      palaceStorage().setItem(PALACE_STORAGE_KEY, JSON.stringify(bag));
+    } catch (err) { /* quota or private mode */ }
+  }
+
+  function palaceRequired(quiz) {
+    var n = Number(quiz && quiz.passes_required);
+    if (!isFinite(n) || n < 1) return 3;
+    return Math.floor(n);
+  }
+
+  function palaceBlankPasses(quiz) {
+    var passes = {};
+    (quiz && quiz.unlock_order || []).forEach(function (row) {
+      if (row && row.tid) passes[String(row.tid)] = 0;
+    });
+    return passes;
+  }
+
+  function readPalaceState(quiz) {
+    var bag = readPalaceBag();
+    var saved = quiz && bag[quiz.quiz_id];
+    var passes = palaceBlankPasses(quiz);
+    var raw = saved && saved.passes && typeof saved.passes === 'object' ? saved.passes : {};
+    var cap = palaceRequired(quiz);
+    Object.keys(passes).forEach(function (tid) {
+      var n = Number(raw[tid]);
+      if (!isFinite(n) || n < 0) n = 0;
+      n = Math.floor(n);
+      if (n > cap) n = cap;
+      passes[tid] = n;
+    });
+    return {
+      passes: passes,
+      layout_seed: quiz && quiz.layout_seed != null ? quiz.layout_seed : null,
+    };
+  }
+
+  function writePalaceState(quiz, state) {
+    if (!quiz || !quiz.quiz_id) return;
+    var bag = readPalaceBag();
+    bag[quiz.quiz_id] = {
+      passes: state && state.passes ? state.passes : palaceBlankPasses(quiz),
+      layout_seed: quiz.layout_seed != null ? quiz.layout_seed : null,
+    };
+    writePalaceBag(bag);
+  }
+
+  function palaceOwnShorts(quiz) {
+    var seen = [];
+    function add(text) {
+      if (text == null || String(text) === '') return;
+      var label = String(text);
+      if (seen.indexOf(label) === -1) seen.push(label);
+    }
+    (quiz && quiz.unlock_order || []).forEach(function (row) {
+      if (row) add(row.yifa_short);
+    });
+    (quiz && quiz.fixed_grid_layout || []).forEach(function (cell) {
+      if (cell && cell.role === 'own_yifa') add(cell.yifa_short);
+    });
+    return seen;
+  }
+
+  /** Other chunks' 譯法 shorts. This chunk's shorts never enter the pool. */
+  function palaceDistractorLabels(quiz) {
+    var own = {};
+    palaceOwnShorts(quiz).forEach(function (label) { own[label] = true; });
+    var ownChunk = '';
+    if (quiz && quiz.chunk) ownChunk = String(quiz.chunk.text || quiz.chunk.name || '');
+    var labels = [];
+    (quiz && quiz.distractor_pool || []).forEach(function (item) {
+      var label = typeof item === 'string' ? item : (item && item.yifa_short);
+      if (label == null || String(label) === '') return;
+      label = String(label);
+      if (own[label]) return;
+      var chunk = item && item.chunk != null ? String(item.chunk) : '';
+      if (chunk && ownChunk && chunk === ownChunk) return;
+      labels.push(label);
+    });
+    return labels;
+  }
+
+  /**
+   * Fill distractor seats. A long pool is drawn without replacement.
+   * A short pool may repeat so every seat still has a label.
+   */
+  function samplePalaceDistractors(pool, count) {
+    var labels = (pool || []).slice();
+    var n = count | 0;
+    if (n <= 0) return [];
+    if (!labels.length) return [];
+    var shuffled = shuffle(labels);
+    if (shuffled.length >= n) return shuffled.slice(0, n);
+    var out = shuffled.slice();
+    while (out.length < n) {
+      out.push(shuffled[Math.floor(Math.random() * shuffled.length)]);
+    }
+    return out;
+  }
+
+  function palaceCurrentRow(quiz, state) {
+    var cap = palaceRequired(quiz);
+    var order = quiz && quiz.unlock_order || [];
+    for (var i = 0; i < order.length; i++) {
+      var row = order[i];
+      if (!row || !row.tid) continue;
+      if ((state.passes[String(row.tid)] || 0) < cap) return row;
+    }
+    return null;
+  }
+
+  function palaceAllLocked(quiz, state) {
+    var order = quiz && quiz.unlock_order || [];
+    if (!order.length) return false;
+    return palaceCurrentRow(quiz, state) == null;
+  }
+
+  function palacePathSteps(quiz, done) {
+    var paths = Array.isArray(quiz && quiz.pass_paths) ? quiz.pass_paths : [];
+    var fallback = [['s1', 'q36'], ['s1', 'q36', 'q37'], ['s1', 'q37']];
+    var use = paths.length ? paths : fallback;
+    var idx = done | 0;
+    if (idx < 0) idx = 0;
+    if (idx >= use.length) idx = use.length - 1;
+    var row = use[idx] || fallback[Math.min(idx, fallback.length - 1)] || fallback[0];
+    return row.map(function (step) { return String(step); });
+  }
+
+  function palaceEmbedSlide(quiz, tid, kind) {
+    var pack = quiz && quiz.embeds ? quiz.embeds[tid] : null;
+    if (!pack) return null;
+    if (kind === 'q36') {
+      var page = pack.q36;
+      var drawn = drawYueExamplePage(page);
+      if (!drawn || drawn.correct.length + drawn.distractors.length !== 4) return null;
+      return {
+        type: 'yifa_yue_example',
+        yifa_short: pack.yifa_short != null ? String(pack.yifa_short) : '',
+        show_yifa_short: true,
+        label: '譯法',
+        instruction: YUE_EXAMPLE_PROMPT,
+        correct: drawn.correct,
+        distractors: drawn.distractors,
+        draw_k: drawn.k,
+        fail_message: YUE_EXAMPLE_FAIL_MESSAGE,
+        tid: String(tid),
+      };
+    }
+    if (kind === 'q37') {
+      var page37 = pack.q37;
+      var drawn37 = drawMixedPickPage(page37);
+      if (!drawn37 || drawn37.correct.length + drawn37.distractors.length !== 4) return null;
+      return {
+        type: 'yifa_mixed_pick',
+        yifa_short: '',
+        show_yifa_short: false,
+        label: '',
+        instruction: MIXED_PICK_PROMPT,
+        correct: drawn37.correct,
+        distractors: drawn37.distractors,
+        draw_k: drawn37.k,
+        fail_message: MIXED_PICK_FAIL_MESSAGE,
+        tid: String(tid),
+      };
+    }
+    return null;
+  }
+
+  function palaceGridCells(quiz, state, review) {
+    var cap = palaceRequired(quiz);
+    var current = review ? null : palaceCurrentRow(quiz, state);
+    var currentTid = current && current.tid ? String(current.tid) : '';
+    var slots = (quiz.fixed_grid_layout || []).slice().sort(function (a, b) {
+      return (a.cell_index | 0) - (b.cell_index | 0);
+    });
+    var distractorCount = 0;
+    slots.forEach(function (slot) {
+      if (slot && slot.role === 'distractor_slot') distractorCount++;
+    });
+    var labels = review ? [] : samplePalaceDistractors(palaceDistractorLabels(quiz), distractorCount);
+    var drawn = 0;
+    var cells = [];
+    slots.forEach(function (slot) {
+      if (!slot) return;
+      var index = slot.cell_index | 0;
+      if (slot.role === 'own_yifa') {
+        var tid = slot.tid != null ? String(slot.tid) : '';
+        var text = slot.yifa_short != null ? String(slot.yifa_short) : '';
+        var passes = state.passes[tid] || 0;
+        var locked = passes >= cap;
+        if (review || locked) {
+          cells.push({
+            index: index,
+            text: text,
+            role: 'locked',
+            pressable: false,
+            colored: true,
+            tid: tid,
+          });
+          return;
+        }
+        if (tid && tid === currentTid) {
+          cells.push({
+            index: index,
+            text: text,
+            role: 'current',
+            pressable: true,
+            colored: false,
+            tid: tid,
+          });
+          return;
+        }
+        cells.push({
+          index: index,
+          text: '',
+          role: 'reserved',
+          pressable: false,
+          colored: false,
+          tid: tid,
+        });
+        return;
+      }
+      if (review) {
+        cells.push({
+          index: index,
+          text: '',
+          role: 'blank',
+          pressable: false,
+          colored: false,
+          tid: '',
+        });
+        return;
+      }
+      var label = labels[drawn] != null ? String(labels[drawn]) : '';
+      drawn++;
+      cells.push({
+        index: index,
+        text: label,
+        role: 'distractor',
+        pressable: true,
+        colored: false,
+        tid: '',
+      });
+    });
+    return cells;
+  }
+
+  function palaceS1Slide(quiz, cells, review) {
+    var s1 = quiz && quiz.s1 ? quiz.s1 : {};
+    var target = s1.target != null ? String(s1.target) : '';
+    if (!target && quiz && quiz.chunk && quiz.chunk.text) target = String(quiz.chunk.text);
+    var prompt = s1.prompt != null && String(s1.prompt) !== '' ? String(s1.prompt) : PALACE_PROMPT;
+    var fail = s1.fail_message != null && String(s1.fail_message) !== ''
+      ? String(s1.fail_message)
+      : PALACE_FAIL_MESSAGE;
+    var correctIndex = null;
+    if (!review) {
+      cells.forEach(function (cell) {
+        if (cell && cell.role === 'current') correctIndex = cell.index;
+      });
+    }
+    return {
+      type: 'yifa_grid_palace',
+      target: target,
+      prompt: prompt,
+      color: quiz && quiz.color != null && String(quiz.color) !== '' ? String(quiz.color) : PALACE_COLOR_DEFAULT,
+      cols: quiz && quiz.grid && quiz.grid.cols ? quiz.grid.cols : 3,
+      rows: quiz && quiz.grid && quiz.grid.rows ? quiz.grid.rows : 5,
+      cells: cells,
+      correct_index: correctIndex,
+      review: !!review,
+      fail_message: fail,
+    };
+  }
+
+  /**
+   * One visit. Unlock: the current 譯法's next pass path.
+   * All locked: S1 shows only this chunk's colored cells, then one
+   * random locked 譯法 as Q36 or Q37. Distractors are drawn once per S1.
+   */
+  function buildPalaceRun(quiz) {
+    var state = readPalaceState(quiz);
+    var review = palaceAllLocked(quiz, state);
+    var cells = palaceGridCells(quiz, state, review);
+    var s1 = palaceS1Slide(quiz, cells, review);
+    var slides = [];
+    var tid = '';
+    if (review) {
+      var order = quiz.unlock_order || [];
+      var pick = order.length ? order[Math.floor(Math.random() * order.length)] : null;
+      tid = pick && pick.tid ? String(pick.tid) : '';
+      var kind = Math.random() < 0.5 ? 'q36' : 'q37';
+      var embed = tid ? palaceEmbedSlide(quiz, tid, kind) : null;
+      if (!embed && tid) embed = palaceEmbedSlide(quiz, tid, kind === 'q36' ? 'q37' : 'q36');
+      slides.push(s1);
+      if (embed) slides.push(embed);
+      return {
+        slides: slides,
+        mode: 'review',
+        tid: tid,
+        passNumber: null,
+        commit: function () {},
+      };
+    }
+    var row = palaceCurrentRow(quiz, state);
+    tid = row && row.tid ? String(row.tid) : '';
+    var done = state.passes[tid] || 0;
+    palacePathSteps(quiz, done).forEach(function (step) {
+      if (step === 's1') {
+        slides.push(s1);
+        return;
+      }
+      var next = palaceEmbedSlide(quiz, tid, step);
+      if (next) slides.push(next);
+    });
+    if (!slides.length) slides.push(s1);
+    return {
+      slides: slides,
+      mode: 'unlock',
+      tid: tid,
+      passNumber: done + 1,
+      commit: function () { commitPalacePass(quiz, tid); },
+    };
+  }
+
+  function commitPalacePass(quiz, tid) {
+    if (!quiz || !tid) return;
+    var state = readPalaceState(quiz);
+    var cap = palaceRequired(quiz);
+    var n = state.passes[tid] || 0;
+    if (n < cap) state.passes[tid] = n + 1;
+    writePalaceState(quiz, state);
+  }
+
+  function yifaGridPalaceSlides(quiz) {
+    var run = buildPalaceRun(quiz);
+    quiz._palaceCommit = run.commit;
+    return run.slides;
+  }
+
   function prepareSlides(quiz) {
     if (!quiz) return [];
     var slides;
@@ -1316,6 +1709,7 @@
     else if (quiz.objective === 'name_to_spoken_target') slides = nameToSpokenSlides(quiz);
     else if (quiz.objective === YUE_EXAMPLE_OBJECTIVE) slides = yifaToYueExampleSlides(quiz);
     else if (quiz.objective === MIXED_PICK_OBJECTIVE) slides = yifaToMixedPickSlides(quiz);
+    else if (quiz.objective === PALACE_OBJECTIVE) slides = yifaGridPalaceSlides(quiz);
     else slides = quiz.slides || [];
     var shown = [];
     for (var i = 0; i < slides.length; i++) {
@@ -3117,6 +3511,7 @@
       else if (quiz.objective === YUE_EXAMPLE_OBJECTIVE) objectiveText = YUE_EXAMPLE_STEP_LABEL;
       else if (quiz.objective === MIXED_PICK_OBJECTIVE) objectiveText = MIXED_PICK_STEP_LABEL;
       else if (quiz.objective === MIXED_CLASSIFY_OBJECTIVE) objectiveText = MIXED_CLASSIFY_STEP_LABEL;
+      else if (quiz.objective === PALACE_OBJECTIVE) objectiveText = PALACE_STEP_LABEL;
       status.textContent =
         objectiveText +
         (quiz.level != null ? ' · Level ' + quiz.level : '') +
@@ -3128,6 +3523,11 @@
 
     function finishPass(delayMs) {
       dismissFormDemo();
+      if (typeof quiz._palaceCommit === 'function') {
+        var commitPalace = quiz._palaceCommit;
+        quiz._palaceCommit = null;
+        try { commitPalace(); } catch (errPalace) { /* progress must not block the queue */ }
+      }
       feedback.textContent = '正確！';
       feedback.className = 'quiz-feedback ok';
       var wait = delayMs == null ? 400 : delayMs;
@@ -3954,6 +4354,75 @@
     }
 
     /**
+     * Q38 S1. A 3×5 grid. The current 譯法 is pressable and uncolored until
+     * the correct tap. A wrong tap stays on this grid, says 情況不對, and
+     * does not mark the answer. Locked cells stay colored and are not
+     * buttons. After every 譯法 is locked, the grid is display-only and
+     * 「下一題」opens the review embed.
+     */
+    function mountPalaceGrid(slide) {
+      body.appendChild(el('p', 'prompt palace-target', slide.target || ''));
+      body.appendChild(el('p', 'instruction', slide.prompt || PALACE_PROMPT));
+      var grid = el('div', 'palace-grid');
+      var cols = slide.cols || 3;
+      grid.style.gridTemplateColumns = 'repeat(' + cols + ', minmax(0, 1fr))';
+      var advancing = false;
+      (slide.cells || []).forEach(function (cell) {
+        var pressable = !!(cell && cell.pressable);
+        var node = el(pressable ? 'button' : 'div', 'palace-cell', cell && cell.text ? cell.text : '');
+        if (pressable) {
+          node.type = 'button';
+          node.classList.add('pressable');
+        }
+        if (cell && cell.role) node.setAttribute('data-role', cell.role);
+        if (cell && cell.index != null) node.setAttribute('data-cell-index', String(cell.index));
+        if (!cell || !cell.text) node.classList.add('empty');
+        if (cell && cell.colored) {
+          node.classList.add('colored');
+          if (slide.color) {
+            node.style.background = slide.color;
+            node.style.borderColor = slide.color;
+            node.style.color = '#fff';
+          }
+        }
+        if (pressable) {
+          node.addEventListener('click', function () {
+            if (advancing) return;
+            if (cell.index === slide.correct_index) {
+              advancing = true;
+              node.classList.add('colored');
+              if (slide.color) {
+                node.style.background = slide.color;
+                node.style.borderColor = slide.color;
+                node.style.color = '#fff';
+              }
+              clearFeedback();
+              setTimeout(function () {
+                idx++;
+                renderSlide();
+              }, PALACE_ADVANCE_MS);
+              return;
+            }
+            showFail(slide.fail_message || PALACE_FAIL_MESSAGE);
+          });
+        }
+        grid.appendChild(node);
+      });
+      body.appendChild(grid);
+      if (slide.review) {
+        var next = el('button', 'btn btn-primary palace-next', '下一題');
+        next.type = 'button';
+        next.addEventListener('click', function () {
+          if (advancing) return;
+          advancing = true;
+          idx++;
+          renderSlide();
+        });
+        body.appendChild(next);
+      }
+    }
+
+    /**
      * Q36. Four blanked Yue choices (display_yue). The learner selects, then 提交.
      * Choosing a line does not grade. Pass only when every line drawn as
      * correct this time is selected and no distractor is. k is 1, 2, or 3,
@@ -4772,6 +5241,11 @@
         return;
       }
 
+      if (type === 'yifa_grid_palace') {
+        mountPalaceGrid(slide);
+        return;
+      }
+
       if (type === 'yifa_prompt_and_record') {
         // The language mark sits above the drawn short name so that name
         // is not read as Japanese. The two-line instruction and the
@@ -5002,6 +5476,20 @@
     YUE_EXAMPLE_SUBMIT_LABEL: YUE_EXAMPLE_SUBMIT_LABEL,
     YUE_EXAMPLE_FAIL_MESSAGE: YUE_EXAMPLE_FAIL_MESSAGE,
     YUE_EXAMPLE_PROMPT: YUE_EXAMPLE_PROMPT,
+    PALACE_OBJECTIVE: PALACE_OBJECTIVE,
+    PALACE_STEP_LABEL: PALACE_STEP_LABEL,
+    PALACE_PROMPT: PALACE_PROMPT,
+    PALACE_FAIL_MESSAGE: PALACE_FAIL_MESSAGE,
+    PALACE_STORAGE_KEY: PALACE_STORAGE_KEY,
+    PALACE_COLOR_DEFAULT: PALACE_COLOR_DEFAULT,
+    PALACE_ADVANCE_MS: PALACE_ADVANCE_MS,
+    readPalaceState: readPalaceState,
+    writePalaceState: writePalaceState,
+    palaceOwnShorts: palaceOwnShorts,
+    palaceDistractorLabels: palaceDistractorLabels,
+    samplePalaceDistractors: samplePalaceDistractors,
+    buildPalaceRun: buildPalaceRun,
+    yifaGridPalaceSlides: yifaGridPalaceSlides,
     yifaRecordingFilename: yifaRecordingFilename,
     NAME_SPOKEN_STEP_LABEL: NAME_SPOKEN_STEP_LABEL,
     NAME_SPOKEN_PROMPT_LABEL: NAME_SPOKEN_PROMPT_LABEL,

@@ -469,6 +469,7 @@ test('the shipped Q35 quiz keeps the locked name, instruction, and filename', fu
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), [
+    'q38-goku-yifa-grid-palace-v1',
     'pronunciation-contrast-aru-v1',
   ]);
   [
