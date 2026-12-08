@@ -364,15 +364,17 @@ test('legacy progress.sentences migrates on load and advance keeps the mirror', 
 test('manifest has no sentence-layer quizzes; a fresh sentence unit is still due at T01', function () {
   const now = Date.parse('2026-11-03T00:00:00.000Z');
   const fresh = { stageIndex: 0, lastCompletedAt: null };
-  assert.strictEqual(manifest.quizzes.length, 0);
+  assert.strictEqual(manifest.quizzes.length, 1);
   const liveObjectives = {};
   manifest.quizzes.forEach(function (q) {
     liveObjectives[q.objective] = true;
     assert.strictEqual(q.kind, 'chunk');
   });
-  assert.deepStrictEqual(Object.keys(liveObjectives).sort(), []);
+  assert.deepStrictEqual(Object.keys(liveObjectives).sort(), ['pronunciation_contrast']);
   assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'yifa_to_yue_example'; }));
-  assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'pronunciation_contrast'; }));
+  assert.deepStrictEqual(manifest.quizzes.map(function (q) { return q.quiz_id; }), [
+    'pronunciation-contrast-aru-v1',
+  ]);
   assert.ok(!manifest.quizzes.some(function (q) {
     return q.objective === 'name_to_spoken_target' ||
       String(q.quiz_id).indexOf('name-to-spoken-target-') === 0;

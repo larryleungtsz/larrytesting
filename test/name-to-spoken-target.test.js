@@ -5,8 +5,9 @@
  * current take. Stop, auto-stop, and retake do not download or post.
  * The ten quiz JSON files stay on disk. None of them are in the practice
  * manifest, so goku-semai-roji does not serve Q35. Q34 stays unregistered.
- * The five Q33 quizzes and the ten Q36 quizzes stay on disk and out of
- * the manifest. The practice group serves zero quizzes.
+ * Five earlier Q33 quizzes and the ten Q36 quizzes stay on disk and out
+ * of the manifest. The practice group serves one Q33:
+ * pronunciation-contrast-aru-v1 for ある.
  *   node test/name-to-spoken-target.test.js
  */
 'use strict';
@@ -438,9 +439,9 @@ test('the shipped Q35 quiz keeps the locked name, instruction, and filename', fu
   assert.ok(!schedule.passage_schedule.name_to_spoken_target);
   assert.ok(!schedule.sentence_schedule.name_to_spoken_target);
   assert.deepStrictEqual(schedule.chunk_schedule.yifa_to_spoken_target, ['T01']);
-  assert.strictEqual(manifest.quizzes.filter(function (row) {
+  assert.deepStrictEqual(manifest.quizzes.filter(function (row) {
     return row.objective === 'pronunciation_contrast';
-  }).length, 0);
+  }).map(function (row) { return row.quiz_id; }), ['pronunciation-contrast-aru-v1']);
   [
     'pronunciation-contrast-goku-v1',
     'pronunciation-contrast-semai-v1',
@@ -466,7 +467,9 @@ test('the shipped Q35 quiz keeps the locked name, instruction, and filename', fu
     }).length > 0;
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
-  assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), []);
+  assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), [
+    'pronunciation-contrast-aru-v1',
+  ]);
   [
     'yifa-to-yue-example-goku-v1',
     'yifa-to-yue-example-semai-v1',

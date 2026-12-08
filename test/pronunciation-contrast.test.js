@@ -1,12 +1,13 @@
 /**
  * Q33 pronunciation_contrast on the test site.
- * Five Q33 drafts stay on disk and out of the practice manifest:
+ * The practice group serves one Q33: pronunciation-contrast-aru-v1 for ある.
+ * Five earlier Q33 drafts stay on disk and out of the practice manifest:
  * pronunciation-contrast-goku-v1 for 極く,
  * pronunciation-contrast-semai-v1 for 狭い,
  * pronunciation-contrast-rojino-v1 for 路地の,
  * pronunciation-contrast-okuni-v1 for 奥に,
  * and pronunciation-contrast-kiwonukuto-v1 for 気を抜くと.
- * The practice group serves zero pronunciation_contrast quizzes.
+ * Q36 stays on disk and out of the manifest.
  * Q34 yifa-to-spoken-target-goku-v1 stays on disk and out of the manifest.
  * Q31 and Q32 stay out.
  *   node test/pronunciation-contrast.test.js
@@ -367,7 +368,9 @@ test('the shipped quiz keeps the commit-pin audio and the two fixed classificati
   assert.ok(runner.indexOf("showFail(slide.fail_message || CONTRAST_FAIL_MESSAGE)") !== -1);
   assert.ok(runner.indexOf('握') === -1);
   assert.ok(runner.indexOf('撿') === -1);
-  assert.strictEqual(manifest.quizzes.length, 0);
+  assert.strictEqual(manifest.quizzes.length, 1);
+  assert.strictEqual(manifest.quizzes[0].quiz_id, 'pronunciation-contrast-aru-v1');
+  assert.strictEqual(manifest.quizzes[0].objective, 'pronunciation_contrast');
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/yifa-to-yue-example-goku-v1.json')));
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.quiz_id === 'yifa-to-yue-example-goku-v1' ||
@@ -384,7 +387,7 @@ test('the shipped quiz keeps the commit-pin audio and the two fixed classificati
     const rel = 'data/quizzes/' + id + '.json';
     assert.ok(fs.existsSync(path.join(root, rel)), id);
     assert.ok(!manifest.quizzes.some(function (meta) {
-      return meta.quiz_id === id || meta.file === rel || meta.objective === 'pronunciation_contrast';
+      return meta.quiz_id === id || meta.file === rel;
     }), id);
   });
   assert.ok(!manifest.quizzes.some(function (meta) {
@@ -814,12 +817,12 @@ test('狭い stays on disk and matches the reviewed ship audio', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 0);
+  assert.strictEqual(manifest.quizzes.length, 1);
+  assert.strictEqual(manifest.quizzes[0].quiz_id, 'pronunciation-contrast-aru-v1');
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/pronunciation-contrast-semai-v1.json')));
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.quiz_id === 'pronunciation-contrast-semai-v1' ||
-      meta.file === 'data/quizzes/pronunciation-contrast-semai-v1.json' ||
-      meta.objective === 'pronunciation_contrast';
+      meta.file === 'data/quizzes/pronunciation-contrast-semai-v1.json';
   }));
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.objective === 'handwriting_shadowing' ||
@@ -1336,8 +1339,10 @@ test('路地の stays on disk and keeps the three-bin ship audio', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 0);
-  assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), []);
+  assert.strictEqual(manifest.quizzes.length, 1);
+  assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
+    'pronunciation-contrast-aru-v1',
+  ]);
   [
     'yifa-to-yue-example-goku-v1',
     'yifa-to-yue-example-semai-v1',
@@ -1355,8 +1360,7 @@ test('路地の stays on disk and keeps the three-bin ship audio', function () {
   });
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/pronunciation-contrast-rojino-v1.json')));
   assert.ok(!manifest.quizzes.some(function (meta) {
-    return meta.quiz_id === 'pronunciation-contrast-rojino-v1' ||
-      meta.objective === 'pronunciation_contrast';
+    return meta.quiz_id === 'pronunciation-contrast-rojino-v1';
   }));
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.objective === 'name_to_spoken_target' ||
@@ -1557,8 +1561,7 @@ test('奥に stays on disk and keeps the leading filename characters', function 
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/pronunciation-contrast-okuni-v1.json')));
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.quiz_id === 'pronunciation-contrast-okuni-v1' ||
-      meta.file === 'data/quizzes/pronunciation-contrast-okuni-v1.json' ||
-      meta.objective === 'pronunciation_contrast';
+      meta.file === 'data/quizzes/pronunciation-contrast-okuni-v1.json';
   }));
   assert.strictEqual(quiz.quiz_id, 'pronunciation-contrast-okuni-v1');
   assert.strictEqual(quiz.objective, 'pronunciation_contrast');
@@ -1790,11 +1793,11 @@ test('気を抜くと stays on disk and keeps the two-pole ship audio', function
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 0);
+  assert.strictEqual(manifest.quizzes.length, 1);
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/pronunciation-contrast-kiwonukuto-v1.json')));
   assert.deepStrictEqual(manifest.quizzes.filter(function (meta) {
     return meta.objective === 'pronunciation_contrast';
-  }).map(function (meta) { return meta.quiz_id; }), []);
+  }).map(function (meta) { return meta.quiz_id; }), ['pronunciation-contrast-aru-v1']);
   [
     'pronunciation-contrast-goku-v1',
     'pronunciation-contrast-semai-v1',
@@ -1807,8 +1810,12 @@ test('気を抜くと stays on disk and keeps the two-pole ship audio', function
   });
   [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].forEach(function (chunkId) {
     const rows = manifest.quizzes.filter(function (meta) { return meta.chunk_id === chunkId; });
-    assert.deepStrictEqual(rows.map(function (meta) { return meta.quiz_id; }), []);
-    assert.ok(!rows.some(function (meta) { return meta.objective === 'pronunciation_contrast'; }));
+    assert.deepStrictEqual(rows.map(function (meta) { return meta.quiz_id; }), chunkId === 6 ? ['pronunciation-contrast-aru-v1'] : []);
+    if (chunkId === 6) {
+      assert.ok(rows.some(function (meta) { return meta.objective === 'pronunciation_contrast'; }));
+    } else {
+      assert.ok(!rows.some(function (meta) { return meta.objective === 'pronunciation_contrast'; }));
+    }
     assert.ok(!rows.some(function (meta) { return meta.objective === 'yifa_to_yue_example'; }));
   });
   assert.ok(!manifest.quizzes.some(function (meta) {
@@ -1962,6 +1969,266 @@ test('気を抜くと one classification slide fails with 分類不對 and succe
     assert.strictEqual(feedbackText(root), '分類不對');
     assert.ok(feedbackText(root).indexOf(KIWO_BIN_CLEAR) === -1);
     assert.ok(feedbackText(root).indexOf(KIWO_BIN_DENSE) === -1);
+    assert.strictEqual(passed, 0);
+    planned[0].clips.forEach(function (clip) {
+      placeItem(root, clip.label, labels[clip.correct_bin]);
+    });
+    const queued = [];
+    global.setTimeout = function (fn, ms) {
+      queued.push({ fn: fn, ms: ms });
+      return queued.length;
+    };
+    click(find(root, function (node) { return node.textContent === '提交'; }));
+    assert.strictEqual(feedbackText(root), SEMAI_SUCCESS);
+    assert.deepStrictEqual(semaiSuccessCodes(feedbackText(root)), [0x7b54, 0x5571, 0xff01, 3]);
+    assert.ok(feedbackText(root).indexOf('到下一題') === -1);
+    assert.strictEqual(feedbackText(root), QuizRunner.CONTRAST_DONE_MESSAGE);
+    assert.strictEqual(passed, 0);
+    assert.strictEqual(queued[0].ms, 400);
+    queued.shift().fn();
+    assert.strictEqual(passed, 1);
+  } finally {
+    global.setTimeout = prevTimeout;
+    Math.random = prevRandom;
+  }
+});
+
+const ARU_PIN = '0bb30653268267ea70cc605d39c391bfc2ab2d16';
+const ARU_BIN_FULL = '拍數飽滿';
+const ARU_BIN_TIGHT = '讀得較緊';
+const ARU_TYPE_FULL = '標準兩拍飽滿';
+const ARU_TYPE_TIGHT = '兩拍較緊';
+const ARU_CLIPS = [
+  {
+    type: '標準兩拍飽滿',
+    clip_id: 's1VcJLdrygw-1203-aru',
+    file: 's1VcJLdrygw-1203-aru.wav',
+    sha256: '4d6ce6842975b4c7f60637b516b2b74a330c21a7553778a236f56cac6edc4f51',
+    youtube_video_id: 's1VcJLdrygw',
+    sentence_name: '皆さんの心の中にある 何かのスイッチを探しあてて',
+    passage_palace_url: 'https://app.notion.com/p/4303b2a72956816fbbf4ddb5b86415cf',
+  },
+  {
+    type: '標準兩拍飽滿',
+    clip_id: 'JysrbxSFsAY-31-aru',
+    file: 'JysrbxSFsAY-31-aru.wav',
+    sha256: 'bbbe7fda404ba09876e4694f7a7a5e56890e892280751777c732ae137afc96c3',
+    youtube_video_id: 'JysrbxSFsAY',
+    sentence_name: '建築っていうのは お金のある人のために',
+    passage_palace_url: 'https://app.notion.com/p/4303b2a72956818bbbc4dce9936ee120',
+  },
+  {
+    type: '兩拍較緊',
+    clip_id: '6rTt0Ak4nuA-731-aru',
+    file: '6rTt0Ak4nuA-731-aru.wav',
+    sha256: 'd2373a0ccda54662258491bf99e1a8fa1505aff331a8ad7991e6d3189a5edc2e',
+    youtube_video_id: '6rTt0Ak4nuA',
+    sentence_name: '一つはここにある1998年から始めた',
+    passage_palace_url: 'https://app.notion.com/p/4303b2a7295681dcb94bf887492c03b7',
+  },
+  {
+    type: '兩拍較緊',
+    clip_id: 'ylEimFz8KOo-179-aru',
+    file: 'ylEimFz8KOo-179-aru.wav',
+    sha256: '150b12b434bc37c82c5abb73010f2fc7f2380c29fd2dd7bfd321abb62acbf138',
+    youtube_video_id: 'ylEimFz8KOo',
+    sentence_name: 'たまたま 神戸に落語教室がある というのを知りました',
+    passage_palace_url: 'https://app.notion.com/p/4303b2a72956812ea8ccc8c97c65fb18',
+  },
+];
+
+function loadAruQuiz() {
+  return JSON.parse(read('data/quizzes/pronunciation-contrast-aru-v1.json'));
+}
+
+function aruAudioUrl(file) {
+  return 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/' + ARU_PIN + '/audio/youglish-aru/' + file;
+}
+
+test('ある is the only practice-queue Q33 and keeps the four pinned clips', function () {
+  const quiz = loadAruQuiz();
+  const raw = read('data/quizzes/pronunciation-contrast-aru-v1.json');
+  const manifest = JSON.parse(read('data/manifest.json'));
+  const groups = JSON.parse(read('data/groups.json'));
+  const schedule = JSON.parse(read('data/schedule.json'));
+  assert.strictEqual(manifest.quizzes.length, 1);
+  assert.strictEqual(manifest.quizzes[0].quiz_id, 'pronunciation-contrast-aru-v1');
+  assert.strictEqual(manifest.quizzes[0].objective, 'pronunciation_contrast');
+  assert.strictEqual(manifest.quizzes[0].kind, 'chunk');
+  assert.strictEqual(manifest.quizzes[0].level, 1);
+  assert.strictEqual(manifest.quizzes[0].variant, 1);
+  assert.strictEqual(manifest.quizzes[0].chunk_id, 6);
+  assert.strictEqual(manifest.quizzes[0].sentence, SENTENCE);
+  assert.strictEqual(manifest.quizzes[0].file, 'data/quizzes/pronunciation-contrast-aru-v1.json');
+  [
+    'pronunciation-contrast-goku-v1',
+    'pronunciation-contrast-semai-v1',
+    'pronunciation-contrast-rojino-v1',
+    'pronunciation-contrast-okuni-v1',
+    'pronunciation-contrast-kiwonukuto-v1',
+  ].forEach(function (id) {
+    assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
+    assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
+  });
+  [
+    'yifa-to-yue-example-goku-v1',
+    'yifa-to-yue-example-semai-v1',
+    'yifa-to-yue-example-rojino-v1',
+    'yifa-to-yue-example-okuni-v1',
+    'yifa-to-yue-example-hissorito-v1',
+    'yifa-to-yue-example-aru-v1',
+    'yifa-to-yue-example-misede-v1',
+    'yifa-to-yue-example-sukoshidemo-v1',
+    'yifa-to-yue-example-kiwonukuto-v1',
+    'yifa-to-yue-example-miotoshiteshimau-v1',
+  ].forEach(function (id) {
+    assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
+    assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
+  });
+  assert.ok(!manifest.quizzes.some(function (meta) {
+    return meta.objective === 'yifa_to_yue_example' ||
+      meta.objective === 'name_to_spoken_target' ||
+      meta.objective === 'yifa_to_spoken_target' ||
+      meta.objective === 'form_familiarity' ||
+      meta.objective === 'handwriting_shadowing';
+  }));
+  assert.strictEqual(quiz.quiz_id, 'pronunciation-contrast-aru-v1');
+  assert.strictEqual(quiz.objective, 'pronunciation_contrast');
+  assert.strictEqual(quiz.q_number, 'Q33');
+  assert.strictEqual(quiz.revision, 'classification-one-slide-v1');
+  assert.strictEqual(quiz.not_written_to_chunk_quiz_objectives, true);
+  assert.strictEqual(quiz.level, 1);
+  assert.strictEqual(quiz.variant, 1);
+  assert.strictEqual(quiz.sentence, SENTENCE);
+  assert.strictEqual(quiz.chunk.id, 6);
+  assert.strictEqual(quiz.chunk.text, 'ある');
+  assert.strictEqual(quiz.chunk.name, 'ある');
+  assert.strictEqual(quiz.chunk.lexicon_url, 'https://app.notion.com/p/4013b2a7295681cd8108c4b3a4e31651');
+  assert.strictEqual(groups.groups[0].chunks[5].id, 6);
+  assert.strictEqual(groups.groups[0].chunks[5].text, 'ある');
+  assert.deepStrictEqual(schedule.chunk_schedule.pronunciation_contrast, ['T01']);
+  assert.deepStrictEqual(quiz.confirmed_reading_types, [ARU_TYPE_FULL, ARU_TYPE_TIGHT]);
+  assert.strictEqual(quiz.classification.submit_label, '提交');
+  assert.strictEqual(quiz.classification.fail_message, '分類不對');
+  assert.strictEqual(quiz.classification.success_message, SEMAI_SUCCESS);
+  assert.deepStrictEqual(semaiSuccessCodes(quiz.classification.success_message), [0x7b54, 0x5571, 0xff01, 3]);
+  assert.ok(!Object.prototype.hasOwnProperty.call(quiz.classification, 'success_message_non_last_slide'));
+  assert.strictEqual(quiz.classification.slides.length, 1);
+  assert.strictEqual(quiz.classification.slides[0].id, 'reading_contrast');
+  assert.ok(!Object.prototype.hasOwnProperty.call(quiz.classification.slides[0], 'shuffle_bins'));
+  assert.deepStrictEqual(quiz.classification.slides[0].bins.map(function (bin) { return bin.id; }), [
+    'full_mora',
+    'tight_reading',
+  ]);
+  assert.deepStrictEqual(quiz.classification.slides[0].bins.map(function (bin) { return bin.label; }), [
+    ARU_BIN_FULL,
+    ARU_BIN_TIGHT,
+  ]);
+  assert.strictEqual(quiz.classification.placements[ARU_TYPE_FULL].reading_contrast, 'full_mora');
+  assert.strictEqual(quiz.classification.placements[ARU_TYPE_TIGHT].reading_contrast, 'tight_reading');
+  assertContrastShipShape(quiz, raw);
+  ARU_CLIPS.forEach(function (expected) {
+    const clips = quiz.reading_type_pools[expected.type].clips;
+    const clip = clips.filter(function (row) { return row.file === expected.file; })[0];
+    assert.ok(clip, expected.file);
+    assert.strictEqual(clip.clip_id, expected.clip_id, expected.file);
+    assert.strictEqual(clip.sha256, expected.sha256, expected.file);
+    assert.strictEqual(clip.youtube_video_id, expected.youtube_video_id, expected.file);
+    assert.strictEqual(clip.sentence_name, expected.sentence_name, expected.file);
+    assert.strictEqual(clip.passage_palace_url, expected.passage_palace_url, expected.file);
+    assert.strictEqual(clip.url, aruAudioUrl(expected.file), expected.file);
+    assert.ok(clip.url.indexOf('/' + ARU_PIN + '/') !== -1, clip.url);
+    assert.ok(clip.url.indexOf('/main/') === -1, clip.url);
+  });
+  assert.strictEqual(quiz.reading_type_pools[ARU_TYPE_FULL].clips.length, 2);
+  assert.strictEqual(quiz.reading_type_pools[ARU_TYPE_TIGHT].clips.length, 2);
+  assert.deepStrictEqual(quiz.reading_type_pools[ARU_TYPE_FULL].clips.map(function (clip) { return clip.clip_id; }), [
+    's1VcJLdrygw-1203-aru',
+    'JysrbxSFsAY-31-aru',
+  ]);
+  assert.deepStrictEqual(quiz.reading_type_pools[ARU_TYPE_TIGHT].clips.map(function (clip) { return clip.clip_id; }), [
+    '6rTt0Ak4nuA-731-aru',
+    'ylEimFz8KOo-179-aru',
+  ]);
+  assert.strictEqual(raw.indexOf('/main/'), -1);
+  assert.ok(raw.indexOf(ARU_PIN) !== -1);
+  assert.ok(raw.indexOf('答啲') === -1);
+  assert.ok(raw.indexOf('draft_meta') === -1);
+  assert.ok(raw.indexOf('success_message_non_last_slide') === -1);
+});
+
+test('ある draws one classification slide and does not shuffle the two bins', function () {
+  const quiz = loadAruQuiz();
+  const seenOrders = {};
+  for (let n = 0; n < 40; n++) {
+    const slides = QuizRunner.pronunciationContrastSlides(quiz);
+    assert.strictEqual(slides.length, 1);
+    assert.strictEqual(slides[0].type, 'contrast_classify');
+    assert.strictEqual(slides[0].slide_id, 'reading_contrast');
+    assert.strictEqual(slides[0].shuffle_bins, false);
+    assert.deepStrictEqual(slides[0].bins.map(function (bin) { return bin.label; }), [ARU_BIN_FULL, ARU_BIN_TIGHT]);
+    const playback = slides[0].clips;
+    assert.strictEqual(playback.length, 2);
+    assert.notStrictEqual(playback[0].reading_type, playback[1].reading_type);
+    assert.ok(QuizRunner.contrastSentencesDiffer(playback[0].clip, playback[1].clip));
+    assert.strictEqual(playback[0].label, '讀音1');
+    assert.strictEqual(playback[1].label, '讀音2');
+    playback.forEach(function (row) {
+      assert.strictEqual(row.rate, 0.25);
+      assert.strictEqual(row.replay, true);
+      assert.strictEqual(row.auto_start, false);
+      assert.strictEqual(row.show_name, false);
+      assert.strictEqual(row.audio, row.clip.url);
+      assert.ok(row.audio.indexOf('/' + ARU_PIN + '/') !== -1);
+      if (row.reading_type === ARU_TYPE_FULL) assert.strictEqual(row.correct_bin, 'full_mora');
+      else assert.strictEqual(row.correct_bin, 'tight_reading');
+    });
+    seenOrders[playback.map(function (row) { return row.reading_type; }).join('>')] = true;
+  }
+  assert.ok(seenOrders[ARU_TYPE_FULL + '>' + ARU_TYPE_TIGHT]);
+  assert.ok(seenOrders[ARU_TYPE_TIGHT + '>' + ARU_TYPE_FULL]);
+});
+
+test('ある one classification slide fails with 分類不對 and succeeds with 答啱！', function () {
+  installDom();
+  const quiz = loadAruQuiz();
+  const prevTimeout = global.setTimeout;
+  const prevRandom = Math.random;
+  Math.random = function () { return 0; };
+  global.setTimeout = function (fn) { fn(); return 0; };
+  try {
+    const planned = QuizRunner.pronunciationContrastSlides(quiz);
+    assert.strictEqual(planned.length, 1);
+    const root = document.createElement('div');
+    let passed = 0;
+    QuizRunner.run(quiz, root, { onPass: function () { passed += 1; } });
+    assert.ok(statusText(root).indexOf('1/1') !== -1, statusText(root));
+    const text = bodyText(root);
+    assert.ok(text.indexOf(ARU_TYPE_FULL) === -1, text);
+    assert.ok(text.indexOf(ARU_TYPE_TIGHT) === -1, text);
+    assert.deepStrictEqual(findAll(root, function (node) {
+      return node.className === 'contrast-bin-heading';
+    }).map(function (node) { return node.textContent; }), [ARU_BIN_FULL, ARU_BIN_TIGHT]);
+    const players = audiosOf(root);
+    assert.strictEqual(players.length, 2);
+    players.forEach(function (audio) {
+      assert.strictEqual(audio.playbackRate, 0.25);
+      assert.strictEqual(audio.controls, false);
+      audio.play = function () { return { catch: function () {} }; };
+    });
+    click(find(root, function (node) { return node.textContent === '提交'; }));
+    assert.strictEqual(feedbackText(root), '分類不對');
+    assert.ok(feedbackText(root).indexOf('正確') === -1);
+    assert.strictEqual(passed, 0);
+    const labels = { full_mora: ARU_BIN_FULL, tight_reading: ARU_BIN_TIGHT };
+    const swapped = { full_mora: ARU_BIN_TIGHT, tight_reading: ARU_BIN_FULL };
+    planned[0].clips.forEach(function (clip) {
+      placeItem(root, clip.label, swapped[clip.correct_bin]);
+    });
+    click(find(root, function (node) { return node.textContent === '提交'; }));
+    assert.strictEqual(feedbackText(root), '分類不對');
+    assert.ok(feedbackText(root).indexOf(ARU_BIN_FULL) === -1);
+    assert.ok(feedbackText(root).indexOf(ARU_BIN_TIGHT) === -1);
     assert.strictEqual(passed, 0);
     planned[0].clips.forEach(function (clip) {
       placeItem(root, clip.label, labels[clip.correct_bin]);
