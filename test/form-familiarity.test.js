@@ -385,10 +385,13 @@ test('the shipped quiz keeps the gold Name, prompts, passages, and code points',
   assert.ok(chunk1.every(function (q) {
     return q.objective !== 'form_familiarity' && q.objective !== 'handwriting_shadowing';
   }));
-  assert.strictEqual(chunk1.length, 1);
-  assert.deepStrictEqual(chunk1.map(function (q) { return q.quiz_id; }), [
-    'q37-goku-mixed-classify-v1',
-  ]);
+  assert.strictEqual(chunk1.length, 0);
+  assert.deepStrictEqual(chunk1.map(function (q) { return q.quiz_id; }), []);
+  assert.ok(fs.existsSync(path.join(root, 'data/quizzes/q37-goku-mixed-classify-v1.json')));
+  assert.ok(!manifest.quizzes.some(function (q) {
+    return q.quiz_id === 'q37-goku-mixed-classify-v1' ||
+      q.objective === 'mixed_sentence_to_yifa_classification';
+  }));
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/yifa-to-yue-example-goku-v1.json')));
   assert.ok(!manifest.quizzes.some(function (q) {
     return q.quiz_id === 'yifa-to-yue-example-goku-v1' ||

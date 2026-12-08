@@ -1,10 +1,9 @@
 /**
  * The larrytesting copy stays off the live bank. Q31 handwriting_shadowing,
- * Q32 form_familiarity, Q34 yifa_to_spoken_target, and Q36
- * yifa_to_yue_example stay on disk and out of the manifest. The practice
- * queue serves ten Q37 mixed-sentence quizzes, 極く through
- * 見落としてしまう, with pronunciation-contrast-aru-v1 for ある
- * after the ある Q37. The five
+ * Q32 form_familiarity, Q34 yifa_to_spoken_target, Q36
+ * yifa_to_yue_example, and Q37 mixed_sentence_to_yifa_classification stay
+ * on disk and out of the manifest. The practice queue serves
+ * pronunciation-contrast-aru-v1 for ある. The five
  * earlier pronunciation_contrast drafts stay on disk and out of the manifest.
  * The Q34 JSON (yifa-to-spoken-target-goku-v1), the ten Q32 form_familiarity
  * JSON files (form-familiarity-goku-v1 through
@@ -144,7 +143,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     assert.strictEqual(chunk.text, names[i]);
     assert.strictEqual(chunk.already_introduced, true);
   });
-  assert.strictEqual(manifest.quizzes.length, 11);
+  assert.strictEqual(manifest.quizzes.length, 1);
   assert.strictEqual(manifest.quizzes[0].quiz_id, 'pronunciation-contrast-aru-v1');
   assert.strictEqual(manifest.quizzes[0].objective, 'pronunciation_contrast');
   assert.strictEqual(manifest.quizzes[0].kind, 'chunk');
@@ -173,6 +172,28 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     assert.strictEqual(yueQuiz.objective, 'yifa_to_yue_example');
     assert.ok(!manifest.quizzes.some(function (q) {
       return q.quiz_id === id || q.file === rel || q.objective === 'yifa_to_yue_example';
+    }), id);
+  });
+  const q37Ids = [
+    'q37-goku-mixed-classify-v1',
+    'q37-semai-mixed-classify-v1',
+    'q37-rojino-mixed-classify-v1',
+    'q37-okuni-mixed-classify-v1',
+    'q37-hissorito-mixed-classify-v1',
+    'q37-aru-mixed-classify-v1',
+    'q37-misede-mixed-classify-v1',
+    'q37-sukoshidemo-mixed-classify-v1',
+    'q37-kiwonukuto-mixed-classify-v1',
+    'q37-miotoshiteshimau-mixed-classify-v1',
+  ];
+  q37Ids.forEach(function (id) {
+    const rel = 'data/quizzes/' + id + '.json';
+    assert.ok(fs.existsSync(path.join(root, rel)), id);
+    const mixedQuiz = JSON.parse(read(rel));
+    assert.strictEqual(mixedQuiz.quiz_id, id);
+    assert.strictEqual(mixedQuiz.objective, 'mixed_sentence_to_yifa_classification');
+    assert.ok(!manifest.quizzes.some(function (q) {
+      return q.quiz_id === id || q.file === rel || q.objective === 'mixed_sentence_to_yifa_classification';
     }), id);
   });
   const q33Ids = [
@@ -210,7 +231,8 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     return q.objective === 'form_familiarity' ||
       q.objective === 'yifa_to_spoken_target' ||
       q.objective === 'name_to_spoken_target' ||
-      q.objective === 'yifa_to_yue_example';
+      q.objective === 'yifa_to_yue_example' ||
+      q.objective === 'mixed_sentence_to_yifa_classification';
   }).length, 0);
   assert.ok(!manifest.quizzes.some(function (q) {
     return q.objective === 'handwriting_shadowing' ||
@@ -218,6 +240,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
       q.objective === 'yifa_to_spoken_target' ||
       q.objective === 'name_to_spoken_target' ||
       q.objective === 'yifa_to_yue_example' ||
+      q.objective === 'mixed_sentence_to_yifa_classification' ||
       q.quiz_id === 'yifa-to-spoken-target-goku-v1' ||
       q.file === yifaRel ||
       String(q.quiz_id).indexOf('handwriting-roji-') === 0 ||
@@ -350,6 +373,9 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
   assert.deepStrictEqual(schedule.chunk_schedule.yifa_to_yue_example, ['T01']);
   assert.ok(!schedule.passage_schedule.yifa_to_yue_example);
   assert.ok(!schedule.sentence_schedule.yifa_to_yue_example);
+  assert.deepStrictEqual(schedule.chunk_schedule.mixed_sentence_to_yifa_classification, ['T01']);
+  assert.ok(!schedule.passage_schedule.mixed_sentence_to_yifa_classification);
+  assert.ok(!schedule.sentence_schedule.mixed_sentence_to_yifa_classification);
   assert.ok(!schedule.passage_schedule.pronunciation_contrast);
   assert.ok(!schedule.sentence_schedule.pronunciation_contrast);
   assert.ok(!schedule.passage_schedule.yifa_to_spoken_target);
@@ -400,25 +426,16 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
       skipped: false,
     }).length > 0;
   });
-  assert.strictEqual(due.length, 11);
+  assert.strictEqual(due.length, 1);
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
     'pronunciation-contrast-aru-v1',
-    'q37-goku-mixed-classify-v1',
-    'q37-semai-mixed-classify-v1',
-    'q37-rojino-mixed-classify-v1',
-    'q37-okuni-mixed-classify-v1',
-    'q37-hissorito-mixed-classify-v1',
-    'q37-aru-mixed-classify-v1',
-    'q37-misede-mixed-classify-v1',
-    'q37-sukoshidemo-mixed-classify-v1',
-    'q37-kiwonukuto-mixed-classify-v1',
-    'q37-miotoshiteshimau-mixed-classify-v1',
   ]);
   q36Ids.forEach(function (id) {
     assert.ok(due.every(function (meta) { return meta.quiz_id !== id; }), id);
   });
   assert.ok(!due.some(function (meta) {
     return meta.objective === 'yifa_to_yue_example' ||
+      meta.objective === 'mixed_sentence_to_yifa_classification' ||
       meta.quiz_id === 'yifa-to-spoken-target-goku-v1' ||
       meta.objective === 'yifa_to_spoken_target';
   }));
@@ -429,17 +446,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     return Schedule.compareDueQueueItems({ meta: a }, { meta: b });
   });
   assert.deepStrictEqual(practice.map(function (meta) { return meta.quiz_id; }), [
-    'q37-goku-mixed-classify-v1',
-    'q37-semai-mixed-classify-v1',
-    'q37-rojino-mixed-classify-v1',
-    'q37-okuni-mixed-classify-v1',
-    'q37-hissorito-mixed-classify-v1',
-    'q37-aru-mixed-classify-v1',
     'pronunciation-contrast-aru-v1',
-    'q37-misede-mixed-classify-v1',
-    'q37-sukoshidemo-mixed-classify-v1',
-    'q37-kiwonukuto-mixed-classify-v1',
-    'q37-miotoshiteshimau-mixed-classify-v1',
   ]);
   assert.ok(!practice.some(function (meta) { return meta.objective === 'name_to_spoken_target'; }));
   assert.ok(Schedule.compareObjectives('yifa_to_spoken_target', 'pronunciation_contrast') < 0);
@@ -491,7 +498,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
   assert.ok(readme.indexOf('js/sync-config.js') !== -1);
 });
 
-test('fresh queue is ten Q37 quizzes, with ある Q33 after the ある Q37; Q36, the other Q33s, Q35, and Q34 stay out', function () {
+test('fresh queue is only ある Q33; Q37, Q36, the other Q33s, Q35, and Q34 stay out', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
   const now = Date.parse('2026-12-07T12:00:00+08:00');
@@ -537,23 +544,11 @@ test('fresh queue is ten Q37 quizzes, with ある Q33 after the ある Q37; Q36,
     });
     return due.map(function (meta) { return meta.quiz_id; });
   }
-  const tenQ37ThenAru = [
-    'q37-goku-mixed-classify-v1',
-    'q37-semai-mixed-classify-v1',
-    'q37-rojino-mixed-classify-v1',
-    'q37-okuni-mixed-classify-v1',
-    'q37-hissorito-mixed-classify-v1',
-    'q37-aru-mixed-classify-v1',
-    'pronunciation-contrast-aru-v1',
-    'q37-misede-mixed-classify-v1',
-    'q37-sukoshidemo-mixed-classify-v1',
-    'q37-kiwonukuto-mixed-classify-v1',
-    'q37-miotoshiteshimau-mixed-classify-v1',
-  ];
-  assert.deepStrictEqual(queue('fresh'), tenQ37ThenAru);
-  assert.deepStrictEqual(queue('t1'), tenQ37ThenAru);
-  assert.deepStrictEqual(queue('waiting'), tenQ37ThenAru);
-  assert.deepStrictEqual(queue('t2'), tenQ37ThenAru);
+  const onlyAru = ['pronunciation-contrast-aru-v1'];
+  assert.deepStrictEqual(queue('fresh'), onlyAru);
+  assert.deepStrictEqual(queue('t1'), onlyAru);
+  assert.deepStrictEqual(queue('waiting'), onlyAru);
+  assert.deepStrictEqual(queue('t2'), onlyAru);
   [
     'yifa-to-yue-example-goku-v1',
     'yifa-to-yue-example-semai-v1',
@@ -573,6 +568,32 @@ test('fresh queue is ten Q37 quizzes, with ある Q33 after the ある Q37; Q36,
   assert.deepStrictEqual(schedule.chunk_schedule.yifa_to_yue_example, ['T01']);
   assert.deepStrictEqual(Schedule.dueStages({
     objective: 'yifa_to_yue_example',
+    kind: 'chunk',
+    schedule: schedule,
+    chunkState: fresh,
+    completedStages: [],
+    now: now,
+    admitted: true,
+  }), ['T01']);
+  [
+    'q37-goku-mixed-classify-v1',
+    'q37-semai-mixed-classify-v1',
+    'q37-rojino-mixed-classify-v1',
+    'q37-okuni-mixed-classify-v1',
+    'q37-hissorito-mixed-classify-v1',
+    'q37-aru-mixed-classify-v1',
+    'q37-misede-mixed-classify-v1',
+    'q37-sukoshidemo-mixed-classify-v1',
+    'q37-kiwonukuto-mixed-classify-v1',
+    'q37-miotoshiteshimau-mixed-classify-v1',
+  ].forEach(function (id) {
+    assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
+    assert.ok(queue('fresh').indexOf(id) === -1, id);
+    assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
+  });
+  assert.deepStrictEqual(schedule.chunk_schedule.mixed_sentence_to_yifa_classification, ['T01']);
+  assert.deepStrictEqual(Schedule.dueStages({
+    objective: 'mixed_sentence_to_yifa_classification',
     kind: 'chunk',
     schedule: schedule,
     chunkState: fresh,
@@ -603,9 +624,7 @@ test('fresh queue is ten Q37 quizzes, with ある Q33 after the ある Q37; Q36,
       skipped: false,
     }).length > 0;
   });
-  assert.deepStrictEqual(chunk1Due.map(function (meta) { return meta.quiz_id; }), [
-    'q37-goku-mixed-classify-v1',
-  ]);
+  assert.deepStrictEqual(chunk1Due.map(function (meta) { return meta.quiz_id; }), []);
   ['goku', 'semai', 'rojino', 'okuni', 'hissorito', 'aru', 'misede', 'sukoshidemo', 'kiwonukuto', 'miotoshiteshimau'].forEach(function (slug) {
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/name-to-spoken-target-' + slug + '-v1.json')));
   });
