@@ -63,7 +63,7 @@ const NAME = '極く';
 const AUDIO = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-goku.mp3';
 const LEXICON = 'https://app.notion.com/p/4113b2a72956817db787d2b54c94a30e';
 const QUIZ_ID = 'q39-cloze-speak-chunk-goku-v1';
-const CACHE = '20261209q39replay';
+const CACHE = '20261209q39rest9';
 const OLD_SOFT = '間舖匿喺條___窄嘅巷仔最入面，行過唔留神就會睇漏。';
 const IDLE_STATUS = '錄完唔會評分。撳「完成」之後會寄去分析。';
 const AFTER_STATUS = '可以重聽自己。撳「完成」之後會寄去分析，唔會評分。';
@@ -353,7 +353,19 @@ test('the pure Cantonese cloze is registered for 極く', function () {
   assert.ok(!schedule.passage_schedule.cloze_speak_chunk);
   assert.ok(!schedule.sentence_schedule.cloze_speak_chunk);
   const live = manifest.quizzes.map(function (meta) { return meta.quiz_id; });
-  assert.deepStrictEqual(live, [QUIZ_ID, 'pronunciation-contrast-aru-v1']);
+  assert.deepStrictEqual(live, [
+    QUIZ_ID,
+    'q39-cloze-speak-chunk-semai-v1',
+    'q39-cloze-speak-chunk-rojino-v1',
+    'q39-cloze-speak-chunk-okuni-v1',
+    'q39-cloze-speak-chunk-hissorito-v1',
+    'q39-cloze-speak-chunk-aru-v1',
+    'q39-cloze-speak-chunk-misede-v1',
+    'q39-cloze-speak-chunk-sukoshidemo-v1',
+    'q39-cloze-speak-chunk-kiwonukuto-v1',
+    'q39-cloze-speak-chunk-miotoshiteshimau-v1',
+    'pronunciation-contrast-aru-v1',
+  ]);
   const row = manifest.quizzes[0];
   assert.strictEqual(row.objective, 'cloze_speak_chunk');
   assert.strictEqual(row.kind, 'chunk');
@@ -383,7 +395,16 @@ test('the pure Cantonese cloze is registered for 極く', function () {
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
     QUIZ_ID,
+    'q39-cloze-speak-chunk-semai-v1',
+    'q39-cloze-speak-chunk-rojino-v1',
+    'q39-cloze-speak-chunk-okuni-v1',
+    'q39-cloze-speak-chunk-hissorito-v1',
+    'q39-cloze-speak-chunk-aru-v1',
     'pronunciation-contrast-aru-v1',
+    'q39-cloze-speak-chunk-misede-v1',
+    'q39-cloze-speak-chunk-sukoshidemo-v1',
+    'q39-cloze-speak-chunk-kiwonukuto-v1',
+    'q39-cloze-speak-chunk-miotoshiteshimau-v1',
   ]);
   const slides = QuizRunner.clozeSpeakSlides(quiz);
   assert.strictEqual(slides.length, 1);
@@ -669,6 +690,249 @@ test('a blocked first play still leaves 聽番, and the next tap plays', async f
   assert.strictEqual(attempts, 2);
   assert.strictEqual(audio._plays, 1);
   assert.strictEqual(passed, 1);
+});
+
+const REST = [
+  {
+    slug: 'semai',
+    id: 2,
+    name: '狭い',
+    blanked: '窄',
+    cloze: '係一間喺一條極之___嘅巷仔盡頭靜靜雞藏住嘅舖，',
+    gloss: '係一間喺一條極之窄嘅巷仔盡頭靜靜雞藏住嘅舖，',
+    audio: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-semai.mp3',
+    lexicon: 'https://app.notion.com/p/4113b2a729568195b739e623221b64b0',
+  },
+  {
+    slug: 'rojino',
+    id: 3,
+    name: '路地の',
+    blanked: '巷仔',
+    cloze: '係一間喺一條極之窄嘅___盡頭靜靜雞藏住嘅舖，',
+    gloss: '係一間喺一條極之窄嘅巷仔盡頭靜靜雞藏住嘅舖，',
+    audio: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-rojino.mp3',
+    lexicon: 'https://app.notion.com/p/4113b2a7295681daace3d1a56dd787f0',
+  },
+  {
+    slug: 'okuni',
+    id: 4,
+    name: '奥に',
+    blanked: '盡頭',
+    cloze: '係一間喺一條極之窄嘅巷仔___靜靜雞藏住嘅舖，',
+    gloss: '係一間喺一條極之窄嘅巷仔盡頭靜靜雞藏住嘅舖，',
+    audio: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-okuni.mp3',
+    lexicon: 'https://app.notion.com/p/4113b2a72956811aa620f1f59068f62e',
+  },
+  {
+    slug: 'hissorito',
+    id: 5,
+    name: 'ひっそりと',
+    blanked: '靜靜雞',
+    cloze: '係一間喺一條極之窄嘅巷仔盡頭___藏住嘅舖，',
+    gloss: '係一間喺一條極之窄嘅巷仔盡頭靜靜雞藏住嘅舖，',
+    audio: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/4bc4cf9c58f31df39548b5b584c66c11145a3578/audio/chunk-hissorito.mp3',
+    lexicon: 'https://app.notion.com/p/4113b2a72956817d895dfd65c90a82c0',
+  },
+  {
+    slug: 'aru',
+    id: 6,
+    name: 'ある',
+    blanked: '藏住',
+    cloze: '係一間喺一條極之窄嘅巷仔盡頭靜靜雞___嘅舖，',
+    gloss: '係一間喺一條極之窄嘅巷仔盡頭靜靜雞藏住嘅舖，',
+    audio: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/audio/chunk-aru.mp3',
+    lexicon: 'https://app.notion.com/p/4013b2a7295681cd8108c4b3a4e31651',
+  },
+  {
+    slug: 'misede',
+    id: 7,
+    name: '店で',
+    blanked: '舖',
+    cloze: '係一間喺一條極之窄嘅巷仔盡頭靜靜雞藏住嘅___，',
+    gloss: '係一間喺一條極之窄嘅巷仔盡頭靜靜雞藏住嘅舖，',
+    audio: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/audio/chunk-misede.mp3',
+    lexicon: 'https://app.notion.com/p/4113b2a7295681fc82e7db3a956d5a23',
+  },
+  {
+    slug: 'sukoshidemo',
+    id: 8,
+    name: '少しでも',
+    blanked: '有少少',
+    cloze: '只要___唔留神，就會睇漏眼。',
+    gloss: '只要有少少唔留神，就會睇漏眼。',
+    audio: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-sukoshidemo.mp3',
+    lexicon: 'https://app.notion.com/p/4113b2a729568100b594fb53133171bd',
+  },
+  {
+    slug: 'kiwonukuto',
+    id: 9,
+    name: '気を抜くと',
+    blanked: '唔留神',
+    cloze: '只要有少少___，就會睇漏眼。',
+    gloss: '只要有少少唔留神，就會睇漏眼。',
+    audio: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-kiwonukuto.mp3',
+    lexicon: 'https://app.notion.com/p/4113b2a72956813fb844f2a62cf4fb82',
+  },
+  {
+    slug: 'miotoshiteshimau',
+    id: 10,
+    name: '見落としてしまう',
+    blanked: '睇漏眼',
+    cloze: '只要有少少唔留神，就會___。',
+    gloss: '只要有少少唔留神，就會睇漏眼。',
+    audio: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-miotoshiteshimau.mp3',
+    lexicon: 'https://app.notion.com/p/4113b2a72956817ea597c2437d7dcac9',
+  },
+];
+
+test('the remaining nine pure Cantonese clozes stay registered and unfixed', function () {
+  const manifest = JSON.parse(read('data/manifest.json'));
+  const schedule = JSON.parse(read('data/schedule.json'));
+  const gokuRaw = read('data/quizzes/q39-cloze-speak-chunk-goku-v1.json');
+  assert.ok(gokuRaw.indexOf('係一間喺一條___窄嘅巷仔盡頭靜靜雞藏住嘅舖，') !== -1);
+  assert.deepStrictEqual(schedule.chunk_schedule.cloze_speak_chunk, ['T01']);
+  assert.ok(!schedule.passage_schedule.cloze_speak_chunk);
+  assert.ok(!schedule.sentence_schedule.cloze_speak_chunk);
+  assert.ok(!manifest.quizzes.some(function (meta) { return meta.objective === 'yifa_grid_memory_palace'; }));
+  REST.forEach(function (row) {
+    const quizId = 'q39-cloze-speak-chunk-' + row.slug + '-v1';
+    const rel = 'data/quizzes/' + quizId + '.json';
+    const raw = read(rel);
+    const quiz = JSON.parse(raw);
+    assert.strictEqual(quiz.quiz_id, quizId);
+    assert.strictEqual(quiz.objective, 'cloze_speak_chunk');
+    assert.strictEqual(quiz.q_number, 'Q39');
+    assert.strictEqual(quiz.not_written_to_chunk_quiz_objectives, true);
+    assert.strictEqual(quiz.sentence, SENTENCE);
+    assert.strictEqual(quiz.cloze_sentence, row.cloze);
+    assert.strictEqual(quiz.pages[0].cloze_sentence, row.cloze);
+    assert.strictEqual(quiz.gloss ? quiz.gloss : quiz.cantonese_gloss_not_shown, row.gloss);
+    assert.strictEqual(row.gloss.replace(row.blanked, '___'), row.cloze);
+    assert.strictEqual(quiz.cloze_sentence.indexOf('___'), quiz.cloze_sentence.lastIndexOf('___'));
+    assert.strictEqual(/[\u3040-\u30ff]/.test(quiz.cloze_sentence), false);
+    assert.strictEqual(quiz.cloze_sentence.indexOf(row.name), -1);
+    assert.strictEqual(quiz.spoken_target, row.name);
+    assert.notStrictEqual(quiz.cantonese_gloss_not_shown, quiz.cloze_sentence);
+    assert.ok(quiz.notes.indexOf('Soft accepted') !== -1);
+    assert.ok(quiz.notes.indexOf('t1833u') !== -1);
+    assert.ok(quiz.notes.indexOf('M13') !== -1);
+    assert.ok(quiz.notes.indexOf('靜靜雞') !== -1);
+    assert.ok(quiz.notes.indexOf('靜雞雞') !== -1);
+    assert.ok(quiz.notes.indexOf('do not rewrite') !== -1);
+    assert.ok(quiz.notes.indexOf('巷仔') !== -1);
+    assert.ok(quiz.notes.indexOf('有少少') !== -1);
+    assert.ok(quiz.notes.indexOf('舖') !== -1);
+    assert.ok(quiz.notes.indexOf(row.blanked) !== -1);
+    assert.strictEqual(raw.indexOf(OLD_SOFT), -1);
+    assert.strictEqual(raw.indexOf(OLD_MIXED), -1);
+    assert.strictEqual(raw.indexOf('日廣混合'), -1);
+    assert.strictEqual(raw.indexOf(IDLE_STATUS), -1);
+    assert.strictEqual(raw.indexOf(AFTER_STATUS), -1);
+    assert.strictEqual(quiz.chunk.id, row.id);
+    assert.strictEqual(quiz.chunk.name, row.name);
+    assert.strictEqual(quiz.chunk.text, row.name);
+    assert.strictEqual(quiz.chunk.lexicon_url, row.lexicon);
+    assert.strictEqual(quiz.chunk.lexicon_status, 'locked');
+    assert.strictEqual(quiz.chunk.audio_url, row.audio);
+    assert.strictEqual(quiz.runtime_rules.prompt_shows, 'yue_cloze_sentence_only');
+    assert.strictEqual(quiz.runtime_rules.instruction, '請讀出上面空位嘅日文');
+    assert.strictEqual(quiz.runtime_rules.on_complete, 'pass_immediately_then_play_official_chunk_audio_and_keep_replay');
+    assert.strictEqual(quiz.runtime_rules.play_official_chunk_audio_on_pass, true);
+    assert.strictEqual(quiz.runtime_rules.play_official_chunk_audio_after_recording, false);
+    assert.strictEqual(quiz.recording_ui.status_idle, '');
+    assert.strictEqual(quiz.recording_ui.status_after_take, '');
+    assert.strictEqual(quiz.recording_ui.official_replay_label, '聽番');
+    assert.strictEqual(quiz.recording_ui.continue_label, '下一題');
+    assert.strictEqual(quiz.recording_retention.filename_pattern, 'Q39_{chunk_name}_{yyyyMMdd-HHmmss}_HKT.{ext}');
+    const meta = manifest.quizzes.filter(function (item) { return item.quiz_id === quizId; });
+    assert.strictEqual(meta.length, 1);
+    assert.strictEqual(meta[0].objective, 'cloze_speak_chunk');
+    assert.strictEqual(meta[0].kind, 'chunk');
+    assert.strictEqual(meta[0].chunk_id, row.id);
+    assert.strictEqual(meta[0].sentence, SENTENCE);
+    assert.strictEqual(meta[0].file, rel);
+    const slides = QuizRunner.clozeSpeakSlides(quiz);
+    assert.strictEqual(slides.length, 1);
+    assert.strictEqual(slides[0].prompt, row.cloze);
+    assert.strictEqual(slides[0].chunk_audio_url, row.audio);
+    assert.strictEqual(slides[0].show_name, false);
+  });
+  const rojino = REST.filter(function (row) { return row.slug === 'rojino'; })[0];
+  assert.ok(rojino.cloze.indexOf('嘅___') !== -1);
+  REST.filter(function (row) { return row.id >= 8; }).forEach(function (row) {
+    assert.strictEqual(row.cloze.indexOf('舖'), -1, row.slug);
+  });
+  const semai = REST.filter(function (row) { return row.slug === 'sukoshidemo'; })[0];
+  assert.strictEqual(semai.gloss.replace('有少少', '___'), semai.cloze);
+});
+
+test('狭い 完成 plays chunk-semai and keeps 聽番 with 下一題', async function () {
+  installDom();
+  installRecorder();
+  const row = REST[0];
+  const quiz = JSON.parse(read('data/quizzes/q39-cloze-speak-chunk-semai-v1.json'));
+  const calls = [];
+  global.fetch = function (url, init) {
+    calls.push({ url: url, init: init });
+    return Promise.resolve({ ok: true, status: 200 });
+  };
+  const rootNode = document.createElement('div');
+  let passed = 0;
+  let left = 0;
+  try {
+    QuizRunner.run(quiz, rootNode, {
+      onPass: function () { passed += 1; },
+      onLeave: function () { left += 1; },
+      context: {
+        groupTitle: SENTENCE,
+        groupSlug: 'goku-semai-roji',
+        kind: 'chunk',
+        chunkId: 2,
+        chunkText: row.name,
+      },
+    });
+    const ui = uiOf(rootNode);
+    assert.strictEqual(ui.prompt.textContent, row.cloze);
+    assert.strictEqual(ui.instruction.textContent, '請讀出上面空位嘅日文');
+    assert.strictEqual(/[\u3040-\u30ff]/.test(ui.prompt.textContent), false);
+    assert.strictEqual(visibleText(rootNode).indexOf(row.name), -1);
+    assert.strictEqual(visibleText(rootNode).indexOf(row.gloss), -1);
+    assert.strictEqual(visibleText(rootNode).indexOf('窄'), -1);
+    assert.strictEqual(replayWrapOf(rootNode).hidden, true);
+    assert.strictEqual(buttonText(rootNode, '聽番').hidden, false);
+    assert.strictEqual(buttonText(rootNode, '下一題').hidden, true);
+    assert.strictEqual(officialAudios(rootNode)[0].src, row.audio);
+    assert.strictEqual(officialAudios(rootNode)[0]._plays, 0);
+    click(ui.record);
+    await flush();
+    click(ui.record);
+    click(ui.done);
+    assert.strictEqual(passed, 1);
+    assert.strictEqual(left, 0);
+    const played = officialAudios(rootNode);
+    assert.strictEqual(played.length, 1);
+    assert.strictEqual(played[0].src, row.audio);
+    assert.strictEqual(played[0]._plays, 1);
+    assert.strictEqual(replayWrapOf(rootNode).hidden, false);
+    assert.strictEqual(buttonText(rootNode, '聽番').hidden, false);
+    assert.strictEqual(buttonText(rootNode, '下一題').hidden, false);
+    assert.strictEqual(visibleText(rootNode).indexOf(row.name), -1);
+    click(buttonText(rootNode, '聽番'));
+    assert.strictEqual(played[0]._plays, 2);
+    assert.strictEqual(left, 0);
+    click(buttonText(rootNode, '下一題'));
+    assert.strictEqual(left, 1);
+    await flush();
+    assert.strictEqual(calls.length, 1);
+    const payload = JSON.parse(calls[0].init.body);
+    assert.strictEqual(payload.quiz_id, 'q39-cloze-speak-chunk-semai-v1');
+    assert.strictEqual(payload.prompt, row.cloze);
+    assert.strictEqual(payload.chunk, '狭い');
+    assert.ok(payload.filename.indexOf('Q39_狭い_') === 0);
+    assert.ok(payload.filename.indexOf('_HKT.webm') !== -1);
+  } finally {
+    delete global.fetch;
+  }
 });
 
 function finish() {

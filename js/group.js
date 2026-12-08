@@ -19,8 +19,8 @@
       : Promise.resolve();
   const [groupsRes, manifestRes, scheduleRes] = await Promise.all([
     fetch('data/groups.json'),
-    fetch('data/manifest.json?v=20261209q39replay'),
-    fetch('data/schedule.json?v=20261209q39replay'),
+    fetch('data/manifest.json?v=20261209q39rest9'),
+    fetch('data/schedule.json?v=20261209q39rest9'),
     syncReady,
   ]);
   const groupsData = await groupsRes.json();
@@ -467,10 +467,10 @@
   function quizCacheQuery(meta) {
     const file = meta && meta.file ? String(meta.file) : '';
     if (file.indexOf('yifa-to-yue-example-') !== -1) return '?v=20261208q36blank4';
-    if (file.indexOf('q37-') !== -1 && file.indexOf('mixed-pick') !== -1) return '?v=20261209q39replay';
+    if (file.indexOf('q37-') !== -1 && file.indexOf('mixed-pick') !== -1) return '?v=20261209q39rest9';
     if (file.indexOf('q37-') !== -1 && file.indexOf('mixed-classify') !== -1) return '?v=20261208q37off';
-    if (file.indexOf('q38-') !== -1) return '?v=20261209q39replay';
-    if (file.indexOf('q39-cloze-speak-chunk-') !== -1) return '?v=20261209q39replay';
+    if (file.indexOf('q38-') !== -1) return '?v=20261209q39rest9';
+    if (file.indexOf('q39-cloze-speak-chunk-') !== -1) return '?v=20261209q39rest9';
     return '';
   }
 
