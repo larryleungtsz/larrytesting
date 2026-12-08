@@ -6,9 +6,9 @@
   "level": 1,
   "variant": 1,
   "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
-  "cloze_sentence": "係一間喺一條___狭い嘅路地の奥ひっそりとある嘅店、",
+  "cloze_sentence": "係一間喺一條___窄嘅巷仔盡頭靜靜雞藏住嘅舖，",
   "spoken_target": "極く",
-  "notes": "Official M13 / Linux Antigravity cloze. Soft, do not rewrite the cloze text: missing に／で versus the Passage sentence; ひっそりとある is glued; the reference gloss uses 靜靜雞 rather than 靜雞雞. The gloss is not the prompt.",
+  "notes": "Soft pilot. Derived from the M13/AG Cantonese gloss by blanking 極之. 靜靜雞 vs 靜雞雞 accepted Soft for now; do not rewrite 靜靜雞 to 靜雞雞. The gloss itself is not the prompt. The shown sentence is pure Cantonese with a blank; the learner speaks the Japanese chunk into the blank. Status lines about scoring or sending the take for analysis stay off this screen. Relay on 完成 still runs.",
   "cantonese_gloss_not_shown": "係一間喺一條極之窄嘅巷仔盡頭靜靜雞藏住嘅舖，",
   "chunk": {
     "id": 1,
@@ -21,7 +21,7 @@
   "total_pages": 1,
   "runtime_rules": {
     "total_pages": 1,
-    "prompt_shows": "mixed_cloze_sentence_only",
+    "prompt_shows": "yue_cloze_sentence_only",
     "instruction": "請讀出上面空位嘅日文",
     "do_not_show_on_prompt": [
       "name",
@@ -48,7 +48,7 @@
     {
       "page": 1,
       "kind": "cloze_prompt_and_record",
-      "cloze_sentence": "係一間喺一條___狭い嘅路地の奥ひっそりとある嘅店、",
+      "cloze_sentence": "係一間喺一條___窄嘅巷仔盡頭靜靜雞藏住嘅舖，",
       "show_name": false,
       "show_yifa": false,
       "instruction": "請讀出上面空位嘅日文",
@@ -88,9 +88,9 @@
     "local_download": false,
     "mic_permission_error": "未開到咪。",
     "play_official_chunk_audio_on_pass": true,
-    "status_idle": "錄完唔會評分。撳「完成」之後會寄去分析。",
+    "status_idle": "",
     "status_recording_follows_q34": "錄音中…",
-    "status_after_take": "可以重聽自己。撳「完成」之後會寄去分析，唔會評分。"
+    "status_after_take": ""
   },
   "recording_retention": {
     "phase": "trial",
