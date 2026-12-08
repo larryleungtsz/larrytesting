@@ -8,7 +8,7 @@
   "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
   "cloze_sentence": "係一間喺一條極之窄嘅巷仔盡頭靜靜雞藏住嘅___，",
   "spoken_target": "店で",
-  "notes": "Soft accepted M13/AG pure-Cantonese cloze (t1833u). Derived from the M13/AG Cantonese gloss by blanking 舖. 靜靜雞 vs 靜雞雞 accepted Soft; do not rewrite 靜靜雞 to 靜雞雞. 路地の blank is 「巷仔」; 「嘅」 stays before the blank. 少しでも blank is 「有少少」. Sentence-2 clozes do not name 「舖」; Soft accepted. The gloss itself is not the prompt. The shown sentence is pure Cantonese with a blank; the learner speaks the Japanese chunk into the blank. Status lines about scoring or sending the take for analysis stay off this screen. Relay on 完成 still runs. After 完成 the slide stays up: the official chunk audio plays, and 聽番 replays that file until 下一題. The chunk Name stays off the slide.",
+  "notes": "Soft accepted M13/AG pure-Cantonese cloze (t1833u). Derived from the M13/AG Cantonese gloss by blanking 舖. 靜靜雞 vs 靜雞雞 accepted Soft; do not rewrite 靜靜雞 to 靜雞雞. 路地の blank is 「巷仔」; 「嘅」 stays before the blank. 少しでも blank is 「有少少」. Sentence-2 clozes do not name 「舖」; Soft accepted. The gloss itself is not the prompt. The shown sentence is pure Cantonese with a blank; the learner speaks the Japanese chunk into the blank. Status lines about scoring or sending the take for analysis stay off this screen. Relay on 完成 still runs. After 完成 the slide stays up: the official chunk audio plays, and 正確答案 replays that file until 下一題. The chunk Name stays off the slide.",
   "cantonese_gloss_not_shown": "係一間喺一條極之窄嘅巷仔盡頭靜靜雞藏住嘅舖，",
   "chunk": {
     "id": 7,
@@ -88,7 +88,7 @@
     "local_download": false,
     "mic_permission_error": "未開到咪。",
     "play_official_chunk_audio_on_pass": true,
-    "official_replay_label": "聽番",
+    "official_replay_label": "正確答案",
     "continue_label": "下一題",
     "status_idle": "",
     "status_recording_follows_q34": "錄音中…",

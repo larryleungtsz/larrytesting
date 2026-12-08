@@ -19,8 +19,8 @@
       : Promise.resolve();
   const [groupsRes, manifestRes, scheduleRes] = await Promise.all([
     fetch('data/groups.json'),
-    fetch('data/manifest.json?v=20261209q39rest9'),
-    fetch('data/schedule.json?v=20261209q39rest9'),
+    fetch('data/manifest.json?v=20261209q39ans'),
+    fetch('data/schedule.json?v=20261209q39ans'),
     syncReady,
   ]);
   const groupsData = await groupsRes.json();
@@ -467,10 +467,10 @@
   function quizCacheQuery(meta) {
     const file = meta && meta.file ? String(meta.file) : '';
     if (file.indexOf('yifa-to-yue-example-') !== -1) return '?v=20261208q36blank4';
-    if (file.indexOf('q37-') !== -1 && file.indexOf('mixed-pick') !== -1) return '?v=20261209q39rest9';
+    if (file.indexOf('q37-') !== -1 && file.indexOf('mixed-pick') !== -1) return '?v=20261209q39ans';
     if (file.indexOf('q37-') !== -1 && file.indexOf('mixed-classify') !== -1) return '?v=20261208q37off';
-    if (file.indexOf('q38-') !== -1) return '?v=20261209q39rest9';
-    if (file.indexOf('q39-cloze-speak-chunk-') !== -1) return '?v=20261209q39rest9';
+    if (file.indexOf('q38-') !== -1) return '?v=20261209q39ans';
+    if (file.indexOf('q39-cloze-speak-chunk-') !== -1) return '?v=20261209q39ans';
     return '';
   }
 
@@ -525,7 +525,7 @@
       onPass() {
         if (activeSession && !item.fixture) activeSession.endQuiz(item.meta);
         if (!item.fixture) afterPass(item);
-        // Q39 passes on 完成, then stays so 聽番 can replay the chunk.
+        // Q39 passes on 完成, then stays so 正確答案 can replay the chunk.
         // Leaving here used to drop the only player. 下一題 calls onLeave.
         if (item.meta && item.meta.objective === 'cloze_speak_chunk') return;
         leaveQuiz();
