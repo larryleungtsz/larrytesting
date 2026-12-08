@@ -465,7 +465,7 @@ test('the shipped Q34 quiz keeps the confirmed sense pool and stays off Q15', fu
   );
   assert.ok(raw.indexOf('mother_to_target_language') === -1);
   assert.ok(!Object.prototype.hasOwnProperty.call(quiz, 'slides'));
-  assert.strictEqual(manifest.quizzes.length, 10);
+  assert.strictEqual(manifest.quizzes.length, 0);
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/yifa-to-spoken-target-goku-v1.json')));
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.quiz_id === quiz.quiz_id ||
@@ -641,7 +641,8 @@ test('same-chunk order puts Q34 before Q33 without moving other kinds, levels, o
   const manifest = JSON.parse(read('data/manifest.json'));
   const live = manifest.quizzes.map(function (meta) { return item(meta); });
   live.sort(Schedule.compareDueQueueItems);
-  assert.deepStrictEqual(live.map(function (row) { return row.meta.quiz_id; }), [
+  assert.deepStrictEqual(live.map(function (row) { return row.meta.quiz_id; }), []);
+  [
     'yifa-to-yue-example-goku-v1',
     'yifa-to-yue-example-semai-v1',
     'yifa-to-yue-example-rojino-v1',
@@ -652,9 +653,13 @@ test('same-chunk order puts Q34 before Q33 without moving other kinds, levels, o
     'yifa-to-yue-example-sukoshidemo-v1',
     'yifa-to-yue-example-kiwonukuto-v1',
     'yifa-to-yue-example-miotoshiteshimau-v1',
-  ]);
+  ].forEach(function (id) {
+    assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
+    assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
+  });
   assert.ok(!manifest.quizzes.some(function (meta) {
-    return meta.objective === 'pronunciation_contrast' ||
+    return meta.objective === 'yifa_to_yue_example' ||
+      meta.objective === 'pronunciation_contrast' ||
       String(meta.quiz_id).indexOf('pronunciation-contrast-') === 0;
   }));
   assert.ok(!manifest.quizzes.some(function (meta) {
@@ -668,7 +673,8 @@ test('same-chunk order puts Q34 before Q33 without moving other kinds, levels, o
   const groupJs = read('js/group.js');
   assert.ok(groupJs.indexOf('Schedule.compareDueQueueItems') !== -1);
   assert.ok(groupJs.indexOf("(a.meta.objective || '').localeCompare") === -1);
-  assert.ok(groupJs.indexOf('data/manifest.json?v=20261208q33off') !== -1);
+  assert.ok(groupJs.indexOf('data/manifest.json?v=20261208q36off') !== -1);
+  assert.ok(groupJs.indexOf('data/manifest.json?v=20261208q33off') === -1);
   assert.ok(groupJs.indexOf('data/manifest.json?v=20261207q33kiwo') === -1);
   assert.ok(groupJs.indexOf('data/manifest.json?v=20261207q36') === -1);
   assert.ok(groupJs.indexOf('data/manifest.json?v=20261207q35nine') === -1);
@@ -677,21 +683,24 @@ test('same-chunk order puts Q34 before Q33 without moving other kinds, levels, o
   assert.ok(groupJs.indexOf('data/manifest.json?v=20261207q34goku') === -1);
   assert.ok(groupJs.indexOf(HEADING) !== -1);
   assert.ok(groupJs.indexOf("quiz.objective === 'yifa_to_spoken_target'") !== -1);
-  assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261208q33off') !== -1);
+  assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261208q36off') !== -1);
+  assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261208q33off') === -1);
   assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261207q33kiwo') === -1);
   assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261207q36') === -1);
   assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261207q35nine') === -1);
   assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261207q35name') === -1);
   assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261207q34off') === -1);
   assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261207q34goku') === -1);
-  assert.ok(read('index.html').indexOf('js/app.js?v=20261208q33off') !== -1);
+  assert.ok(read('index.html').indexOf('js/app.js?v=20261208q36off') !== -1);
+  assert.ok(read('index.html').indexOf('js/app.js?v=20261208q33off') === -1);
   assert.ok(read('index.html').indexOf('js/app.js?v=20261207q33kiwo') === -1);
   assert.ok(read('index.html').indexOf('js/app.js?v=20261207q36') === -1);
   assert.ok(read('index.html').indexOf('js/app.js?v=20261207q35nine') === -1);
   assert.ok(read('index.html').indexOf('js/app.js?v=20261207q35name') === -1);
   assert.ok(read('index.html').indexOf('js/app.js?v=20261207q34off') === -1);
   assert.ok(read('index.html').indexOf('js/app.js?v=20261207q34goku') === -1);
-  assert.ok(read('group.html').indexOf('js/group.js?v=20261208q33off') !== -1);
+  assert.ok(read('group.html').indexOf('js/group.js?v=20261208q36off') !== -1);
+  assert.ok(read('group.html').indexOf('js/group.js?v=20261208q33off') === -1);
   assert.ok(read('group.html').indexOf('js/group.js?v=20261207q33kiwo') === -1);
   assert.ok(read('group.html').indexOf('js/group.js?v=20261207q36') === -1);
   assert.ok(read('group.html').indexOf('js/group.js?v=20261207q35nine') === -1);
@@ -844,9 +853,9 @@ test('passing a waiting T01 catch-up does not advance the chunk cursor', functio
       skipped: false,
     });
     assert.deepStrictEqual(due, ['T01']);
-    // Q33, Q34, and Q35 are not in the practice manifest. seed() has already
-    // passed the registered Q36, so chunk 1 has nothing due.
-    // The objective schedule above still returns T01 for the unregistered quiz.
+    // Q33, Q34, Q35, and Q36 are not in the practice manifest, so chunk 1
+    // has nothing due. The objective schedule above still returns T01 for
+    // the unregistered quiz.
     assert.strictEqual(chunkStillDue(before), false);
     Progress.markPassed('yifa-to-spoken-target-goku-v1', due, nowIso);
     const marked = Progress.getQuiz('yifa-to-spoken-target-goku-v1');
@@ -1758,8 +1767,9 @@ test('the peek stays a circle, Q34 uses the shared recorder, and cache params ch
       meta.objective === 'yifa_to_spoken_target';
   }));
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/yifa-to-spoken-target-goku-v1.json')));
-  assert.strictEqual(manifest.quizzes.length, 10);
+  assert.strictEqual(manifest.quizzes.length, 0);
   assert.ok(!manifest.quizzes.some(function (meta) { return meta.objective === 'pronunciation_contrast'; }));
+  assert.ok(!manifest.quizzes.some(function (meta) { return meta.objective === 'yifa_to_yue_example'; }));
   assert.ok(q34How[0].indexOf('開始練習唔會載入呢題') !== -1);
 });
 

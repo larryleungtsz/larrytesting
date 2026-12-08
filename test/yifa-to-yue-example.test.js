@@ -1,6 +1,6 @@
 /**
  * Q36 譯法 → 揀返廣東話例子 on the test site.
- * Ten chunk quizzes, 54 pages, registered on goku-semai-roji.
+ * Ten chunk quizzes, 54 pages, stay on disk and out of goku-semai-roji.
  * The official objective id stays null. Each page draws k in {1, 2, 3}
  * correct answers and (4-k) distractors at runtime.
  *   node test/yifa-to-yue-example.test.js
@@ -288,12 +288,15 @@ test('ten quizzes keep the draft pools, skips, and pending official id', functio
         assert.ok(item.source_yifa);
       });
     });
+    const rel = 'data/quizzes/' + quiz.quiz_id + '.json';
+    assert.ok(fs.existsSync(path.join(root, rel)));
     const meta = manifest.quizzes.filter(function (item) { return item.quiz_id === quiz.quiz_id; });
-    assert.strictEqual(meta.length, 1);
-    assert.strictEqual(meta[0].objective, 'yifa_to_yue_example');
-    assert.strictEqual(meta[0].kind, 'chunk');
-    assert.strictEqual(meta[0].chunk_id, id);
-    assert.strictEqual(meta[0].file, 'data/quizzes/' + quiz.quiz_id + '.json');
+    assert.strictEqual(meta.length, 0);
+    assert.ok(!manifest.quizzes.some(function (item) {
+      return item.quiz_id === quiz.quiz_id ||
+        item.file === rel ||
+        item.objective === 'yifa_to_yue_example';
+    }));
   });
   assert.strictEqual(pages, 54);
   const semai = loadQuiz('semai');
