@@ -19,8 +19,8 @@
       : Promise.resolve();
   const [groupsRes, manifestRes, scheduleRes] = await Promise.all([
     fetch('data/groups.json'),
-    fetch('data/manifest.json?v=20261208q37pickoff'),
-    fetch('data/schedule.json?v=20261208q37pickoff'),
+    fetch('data/manifest.json?v=20261209q38goku'),
+    fetch('data/schedule.json?v=20261209q38goku'),
     syncReady,
   ]);
   const groupsData = await groupsRes.json();
@@ -41,6 +41,7 @@
   const YUE_EXAMPLE_HEADING = '譯法 → 揀返廣東話例子 (Q36)';
   const MIXED_PICK_HEADING = '譯法 → 揀返日廣混合句';
   const MIXED_CLASSIFY_HEADING = '廣日混合句 → 分類去唔同譯法';
+  const PALACE_HEADING = '譯法格 → Memory Palace';
   // A sounding-only group keeps this heading for the whole practice page.
   // The passage sentence is the Names joined together, so it cannot sit in the h1
   // before the quiz, during it, or after a pass.
@@ -72,6 +73,7 @@
     else if (quiz && quiz.objective === 'yifa_to_yue_example') titleEl.textContent = YUE_EXAMPLE_HEADING;
     else if (quiz && quiz.objective === 'yifa_to_mixed_sentence_pick') titleEl.textContent = MIXED_PICK_HEADING;
     else if (quiz && quiz.objective === 'mixed_sentence_to_yifa_classification') titleEl.textContent = MIXED_CLASSIFY_HEADING;
+    else if (quiz && quiz.objective === 'yifa_grid_memory_palace') titleEl.textContent = PALACE_HEADING;
     else showPassageTitle();
   }
   const nowParam = params.get('now');
@@ -388,6 +390,7 @@
       else if (objectiveLabel === 'yifa_to_yue_example') objectiveLabel = YUE_EXAMPLE_HEADING;
       else if (objectiveLabel === 'yifa_to_mixed_sentence_pick') objectiveLabel = MIXED_PICK_HEADING;
       else if (objectiveLabel === 'mixed_sentence_to_yifa_classification') objectiveLabel = MIXED_CLASSIFY_HEADING;
+      else if (objectiveLabel === 'yifa_grid_memory_palace') objectiveLabel = PALACE_HEADING;
       li.textContent =
         i +
         1 +
@@ -431,6 +434,9 @@
 
   function afterPass(item) {
     if (item.fixture) return;
+    // Q38 keeps its own unlock record. One clear does not retire the quiz:
+    // the next visit continues, and a finished palace stays due as review.
+    if (item.meta && item.meta.objective === 'yifa_grid_memory_palace') return;
     Progress.markPassed(item.meta.quiz_id, item.dueStages, nowIso);
 
     if (item.meta.kind === 'chunk') {
@@ -457,8 +463,9 @@
   function quizCacheQuery(meta) {
     const file = meta && meta.file ? String(meta.file) : '';
     if (file.indexOf('yifa-to-yue-example-') !== -1) return '?v=20261208q36blank4';
-    if (file.indexOf('q37-') !== -1 && file.indexOf('mixed-pick') !== -1) return '?v=20261208q37pickoff';
+    if (file.indexOf('q37-') !== -1 && file.indexOf('mixed-pick') !== -1) return '?v=20261209q38goku';
     if (file.indexOf('q37-') !== -1 && file.indexOf('mixed-classify') !== -1) return '?v=20261208q37off';
+    if (file.indexOf('q38-') !== -1) return '?v=20261209q38goku';
     return '';
   }
 
@@ -583,7 +590,8 @@
       firstObjective === 'yifa_to_spoken_target' ||
       firstObjective === 'name_to_spoken_target' ||
       firstObjective === 'yifa_to_yue_example' ||
-      firstObjective === 'yifa_to_mixed_sentence_pick'
+      firstObjective === 'yifa_to_mixed_sentence_pick' ||
+      firstObjective === 'yifa_grid_memory_palace'
     ) {
       showRunningTitle(queue[0].meta);
     }
