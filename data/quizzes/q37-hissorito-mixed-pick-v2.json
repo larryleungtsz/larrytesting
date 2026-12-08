@@ -1,5 +1,5 @@
 {
-  "quiz_id": "q37-hissorito-mixed-pick-v1",
+  "quiz_id": "q37-hissorito-mixed-pick-v2",
   "objective": "yifa_to_mixed_sentence_pick",
   "official_objective_id": null,
   "objective_status": "pending-lock",
@@ -9,6 +9,10 @@
   "q_number": "Q37",
   "question_title": "譯法 → 揀返日廣混合句",
   "question_title_note": "題名鎖為「譯法 → 揀返日廣混合句」；揀＝U+63C0。",
+  "title": "譯法 → 揀返日廣混合句",
+  "instruction": "以下邊個正確",
+  "prompt": "以下邊個正確",
+  "learner_facing_prompt": "以下邊個正確",
   "level": 1,
   "variant": 1,
   "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
@@ -20,16 +24,18 @@
     "lexicon_url": "https://app.notion.com/p/4113b2a72956817d895dfd65c90a82c0"
   },
   "item_spec": {
-    "prompt": "以下邊句例子啱",
+    "prompt": "以下邊個正確",
     "surface": {
-      "show_yifa_short_only": true,
-      "label_above_short": "譯法",
+      "show_yifa_short_only": false,
+      "label_above_short": null,
       "hide_chunk_name": true,
       "hide_japanese_example_aside_from_mixed": true,
       "hide_full_cantonese": true,
       "hide_audio": true,
       "options_are_jp_yue_mixed_sentences": true,
-      "target_jp_word_kept_verbatim_in_options": true
+      "target_jp_word_kept_verbatim_in_options": true,
+      "show_yifa_short": false,
+      "prompt_only": "以下邊個正確"
     },
     "answer_format": "4 選項；正解數 runtime random 1–3（從正解池 3 條抽 k）；干擾抽 (4−k) 湊滿 4",
     "grading": {
@@ -42,12 +48,13 @@
       "on_pass_go_to_next_page": true
     },
     "correct_selection_rule": "從該頁 correct_pool（3 條混合句）於 runtime 隨機抽 k∈{1,2,3} 做正解；草稿唔鎖死 k／抽邊條。",
-    "distractor_rule": "用該頁 distractor_pool（AG 同 tid 4 條）於 runtime 抽 (4−k) 湊滿總選項 4；只用 AG 池，唔自造。",
+    "distractor_rule": "用該頁 distractor_pool（hardswap 池同 (chunk,tid) 條目先頭 4 條 D1–D4）於 runtime 抽 (4−k) 湊滿總選項 4；唔自造、唔執文法。",
     "notes": [
       "舊 Q37 classify／兩格分類規格作廢；本檔係 pick 規格。",
+      "v2 新鎖：題面／說明只寫「以下邊個正確」；唔出示譯法短名（yifa_short 只作編輯／核對欄）。",
       "唔用完整粵譯做選項；唔 blank。",
       "ひっそりと S2-T2-E3 正解用 sentence_without_note。",
-      "干擾 soft 項照用（QD PASS with soft）；唔自行洗 soft。"
+      "干擾＝hardswap D1–D4（QD gate PASS with soft：硬換後文法／搭配唔通屬預期，唔執；同 chunk 各 tid 頭 4 條干擾相同屬預期）。"
     ]
   },
   "page_order": "follow_inventory_tid_order",
@@ -63,12 +70,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a72956816f9783cfa6b143d3a1",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "靜靜地",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -93,23 +102,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "舊戲院結業搬空之後，成個大堂ひっそりと，行入去望住啲空凳真係有啲心寒。",
-          "why_wrong": "形容荒廢空蕩帶點冷清嘅大堂狀態，語感係「靜英英」而唔係「靜靜地」。"
+          "mixed_sentence": "間舖匿喺條ひっそりと窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "ひっそりと"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "嗰位老花王廿幾年如一日ひっそりと打理療養院個後花園，從來唔會喺人前邀功。",
-          "why_wrong": "強調長年不求回報嘅付出同堅持，屬於「默默咁」而唔係形容冇聲嘅「靜靜地」。"
+          "mixed_sentence": "上山頂嗰段石級好ひっそりと，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "ひっそりと"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "呢個奢華鐘錶品牌今年改咗路線，唔再請明星剪綵，轉為ひっそりと做熟客生意。",
-          "why_wrong": "講品牌唔張揚、唔做大龍鳳嘅經營作風，係「低調咁」而唔係無聲嘅「靜靜地」。"
+          "mixed_sentence": "舊區ひっそりと石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "ひっそりと"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "演唱會安哥嗰陣全場過萬個歌迷一齊舉起燈牌，ひっそりと大叫偶像個名。",
-          "why_wrong": "萬人演唱會大叫偶像個名係喧鬧場面，同「ひっそりと／靜靜地」語義完全矛盾。"
+          "mixed_sentence": "嗰片樹林ひっそりと有個天然石潭，識路嘅行山友先會搵到。",
+          "source_chunk": "奥に",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "奥に",
+            "to": "ひっそりと"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -130,7 +167,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -151,7 +188,8 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     },
     {
       "sense": "S1",
@@ -162,12 +200,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a72956816f9783cfa6b143d3a1",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "靜英英",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -192,23 +232,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "佢怕嘈醒啱啱瞓着嘅細路，喺書房開盞細枱燈ひっそりと改緊份報告。",
-          "why_wrong": "修飾「改報告」呢個個人動作，粵語應用副詞「靜靜地」，唔可以用狀態詞「靜英英」。"
+          "mixed_sentence": "間舖匿喺條ひっそりと窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "ひっそりと"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "見班親戚掛住打麻雀冇人留意，佢放低隻茶杯就ひっそりと閃咗出廳睇波。",
-          "why_wrong": "形容趁人唔留意偷偷走開，語境同句法都係「靜雞雞」，唔啱形容環境空寂嘅「靜英英」。"
+          "mixed_sentence": "上山頂嗰段石級好ひっそりと，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "ひっそりと"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "間老字號茶樓裝修完重開，冇請醒獅舞龍，揀咗個平日朝早ひっそりと開門營業。",
-          "why_wrong": "修飾茶樓唔大肆宣傳就重開營業，係「低調咁」，「靜英英」唔可以修飾呢類商業動作。"
+          "mixed_sentence": "舊區ひっそりと石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "ひっそりと"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "年三十晚維園年宵市場人山人海，檔口嗌價聲此起彼落，成個場ひっそりと。",
-          "why_wrong": "年宵市場人聲鼎沸、嗌價不斷，同「ひっそりと／靜英英」形容空寂無聲完全相反。"
+          "mixed_sentence": "嗰片樹林ひっそりと有個天然石潭，識路嘅行山友先會搵到。",
+          "source_chunk": "奥に",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "奥に",
+            "to": "ひっそりと"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -229,7 +297,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -250,7 +318,8 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     },
     {
       "sense": "S2",
@@ -261,12 +330,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a72956817d8de4f755b2f1afff",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "低調咁",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -291,23 +362,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "落大雨出唔到街，佢沖咗杯熱奶茶坐喺窗邊，ひっそりと聽住出面啲雨聲。",
-          "why_wrong": "形容獨自喺窗邊安靜聽雨，屬於環境同心境嘅「靜靜地」，唔關唔張揚嘅「低調咁」事。"
+          "mixed_sentence": "間舖匿喺條ひっそりと窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "ひっそりと"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "凌晨三點幾行過條舊式屋邨走廊，戶戶都熄晒燈，成條走廊ひっそりと。",
-          "why_wrong": "形容深夜屋邨走廊無人無聲嘅冷清狀態，係「靜英英」而唔係處事作風嘅「低調咁」。"
+          "mixed_sentence": "上山頂嗰段石級好ひっそりと，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "ひっそりと"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "隻流浪貓見舖頭冇客，沿住牆邊行入嚟ひっそりと伏喺貨架底瞓覺。",
-          "why_wrong": "講流浪貓唔驚動人咁匿埋瞓覺，語感係「靜雞雞」或「靜靜地」，唔會用形容處事唔張揚嘅「低調咁」。"
+          "mixed_sentence": "舊區ひっそりと石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "ひっそりと"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "間主題樂園新園區開幕嗰日，既請咗銅管樂隊巡遊又全程放禮炮，場面ひっそりと。",
-          "why_wrong": "樂隊巡遊兼放禮炮係大肆張揚嘅排場，同「ひっそりと／低調咁」完全背道而馳。"
+          "mixed_sentence": "嗰片樹林ひっそりと有個天然石潭，識路嘅行山友先會搵到。",
+          "source_chunk": "奥に",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "奥に",
+            "to": "ひっそりと"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -328,7 +427,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -349,7 +448,8 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     },
     {
       "sense": "S2",
@@ -360,12 +460,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a72956817d8de4f755b2f1afff",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "靜雞雞",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -392,23 +494,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "收晒市之後行入個街市，啲海鮮檔沖乾淨晒地，成個場ひっそりと。",
-          "why_wrong": "形容收市後街市無人無聲嘅空寂環境，應用狀態詞「靜英英」，唔係形容暗中行事嘅「靜雞雞」。"
+          "mixed_sentence": "間舖匿喺條ひっそりと窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "ひっそりと"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "嗰對老夫婦喺舊區開咗間補鞋檔，四十年嚟無論好天定落雨都ひっそりと守住個細舖位。",
-          "why_wrong": "講老夫婦四十年堅持開檔守業，重點係不求名利嘅「默默咁」，並唔係偷偷摸摸嘅「靜雞雞」。"
+          "mixed_sentence": "上山頂嗰段石級好ひっそりと，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "ひっそりと"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "食完晚飯之後屋企冇開電視，兩公婆坐喺露台飲住清茶，ひっそりと吹咗陣海風。",
-          "why_wrong": "形容兩公婆喺露台飲茶吹海風嘅寧靜畫面，應該係「靜靜地」，唔會有暗中行事嘅「靜雞雞」味道。"
+          "mixed_sentence": "舊區ひっそりと石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "ひっそりと"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "佢一入到會議室就大力拍枱，仲拉埋隔籬部門啲人過嚟，ひっそりと宣佈要加人工。",
-          "why_wrong": "大力拍枱兼叫晒隔籬部門過嚟宣佈，明擺住大張旗鼓，同「ひっそりと／靜雞雞」語義相反。"
+          "mixed_sentence": "嗰片樹林ひっそりと有個天然石潭，識路嘅行山友先會搵到。",
+          "source_chunk": "奥に",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "奥に",
+            "to": "ひっそりと"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -429,7 +559,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -450,7 +580,8 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     },
     {
       "sense": "S2",
@@ -461,12 +592,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a72956817d8de4f755b2f1afff",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "默默咁",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -491,23 +624,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "夜晚十一點半最後一班渡輪開走之後，成個離島碼頭ひっそりと，淨係聽到海浪拍岸。",
-          "why_wrong": "形容尾班船開走後碼頭無人嘅冷清狀態，屬於「靜英英」，唔係形容堅持付出嘅「默默咁」。"
+          "mixed_sentence": "間舖匿喺條ひっそりと窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "ひっそりと"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "佢唔想撞到前度咁尷尬，喺派對見到對方入場，即刻拎起件褸ひっそりと由後門走咗。",
-          "why_wrong": "形容為避開尷尬而趁機由後門溜走，語氣屬於「靜雞雞」，唔啱用講沉靜堅持嘅「默默咁」。"
+          "mixed_sentence": "上山頂嗰段石級好ひっそりと，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "ひっそりと"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "嗰對藝人決定結束十年婚姻，為免引起傳媒追訪，只係透過經理人發短訊ひっそりと公佈消息。",
-          "why_wrong": "講藝人避免傳媒追訪而簡略公佈消息，屬於唔張揚嘅「低調咁」，唔會話「默默咁」公佈。"
+          "mixed_sentence": "舊區ひっそりと石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "ひっそりと"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "條新開嘅酒吧街每晚都音樂震耳欲聾，成班酒客企出馬路邊猜枚大笑，氣氛非常ひっそりと。",
-          "why_wrong": "酒吧街音樂震耳又喧嘩大笑，完全違背「ひっそりと」原意，而且「默默咁」亦唔會形容嘈雜氣氛。"
+          "mixed_sentence": "嗰片樹林ひっそりと有個天然石潭，識路嘅行山友先會搵到。",
+          "source_chunk": "奥に",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "奥に",
+            "to": "ひっそりと"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -528,7 +689,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -549,9 +710,13 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     }
   ],
+  "supersedes_quiz_id": "q37-hissorito-mixed-pick-v1",
+  "revision": "v2",
+  "revision_note": "v2（2026-12-08）：題面改「以下邊個正確」、唔再出示譯法短名；干擾改用 hardswap 池 D1–D4（取代舊 AG 錯譯法干擾）。正解池（M13）不變。",
   "not_written_to_notion": true,
   "not_written_to_official_cqo": true,
   "not_written_to_lucid": true,

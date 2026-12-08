@@ -1,5 +1,5 @@
 {
-  "quiz_id": "q37-misede-mixed-pick-v1",
+  "quiz_id": "q37-misede-mixed-pick-v2",
   "objective": "yifa_to_mixed_sentence_pick",
   "official_objective_id": null,
   "objective_status": "pending-lock",
@@ -9,6 +9,10 @@
   "q_number": "Q37",
   "question_title": "譯法 → 揀返日廣混合句",
   "question_title_note": "題名鎖為「譯法 → 揀返日廣混合句」；揀＝U+63C0。",
+  "title": "譯法 → 揀返日廣混合句",
+  "instruction": "以下邊個正確",
+  "prompt": "以下邊個正確",
+  "learner_facing_prompt": "以下邊個正確",
   "level": 1,
   "variant": 1,
   "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
@@ -20,16 +24,18 @@
     "lexicon_url": "https://app.notion.com/p/4113b2a7295681fc82e7db3a956d5a23"
   },
   "item_spec": {
-    "prompt": "以下邊句例子啱",
+    "prompt": "以下邊個正確",
     "surface": {
-      "show_yifa_short_only": true,
-      "label_above_short": "譯法",
+      "show_yifa_short_only": false,
+      "label_above_short": null,
       "hide_chunk_name": true,
       "hide_japanese_example_aside_from_mixed": true,
       "hide_full_cantonese": true,
       "hide_audio": true,
       "options_are_jp_yue_mixed_sentences": true,
-      "target_jp_word_kept_verbatim_in_options": true
+      "target_jp_word_kept_verbatim_in_options": true,
+      "show_yifa_short": false,
+      "prompt_only": "以下邊個正確"
     },
     "answer_format": "4 選項；正解數 runtime random 1–3（從正解池 3 條抽 k）；干擾抽 (4−k) 湊滿 4",
     "grading": {
@@ -42,12 +48,13 @@
       "on_pass_go_to_next_page": true
     },
     "correct_selection_rule": "從該頁 correct_pool（3 條混合句）於 runtime 隨機抽 k∈{1,2,3} 做正解；草稿唔鎖死 k／抽邊條。",
-    "distractor_rule": "用該頁 distractor_pool（AG 同 tid 4 條）於 runtime 抽 (4−k) 湊滿總選項 4；只用 AG 池，唔自造。",
+    "distractor_rule": "用該頁 distractor_pool（hardswap 池同 (chunk,tid) 條目先頭 4 條 D1–D4）於 runtime 抽 (4−k) 湊滿總選項 4；唔自造、唔執文法。",
     "notes": [
       "舊 Q37 classify／兩格分類規格作廢；本檔係 pick 規格。",
+      "v2 新鎖：題面／說明只寫「以下邊個正確」；唔出示譯法短名（yifa_short 只作編輯／核對欄）。",
       "唔用完整粵譯做選項；唔 blank。",
       "ひっそりと S2-T2-E3 正解用 sentence_without_note。",
-      "干擾 soft 項照用（QD PASS with soft）；唔自行洗 soft。"
+      "干擾＝hardswap D1–D4（QD gate PASS with soft：硬換後文法／搭配唔通屬預期，唔執；同 chunk 各 tid 頭 4 條干擾相同屬預期）。"
     ]
   },
   "page_order": "follow_inventory_tid_order",
@@ -63,12 +70,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a729568141a0c8cb200aa2c202",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "喺舖頭",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -93,23 +102,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "嗰度主打自家製手工雪糕嘅店で、每逢夏天放學時間都會排長龍。",
-          "why_wrong": "屬於 S2「係一間…舖，」介紹店舖性質並接續下文，唔係動作場所「喺舖頭」。"
+          "mixed_sentence": "間舖匿喺條店で窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "店で"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "件皮褸訂咗成個月都未有聲氣，點知店で頭先主動打電話嚟話已經到貨。",
-          "why_wrong": "屬於 S3「舖頭嗰邊」作為主動聯絡客人嘅主體，唔係動作進行場所。"
+          "mixed_sentence": "上山頂嗰段石級好店で，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "店で"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "買呢款淨水器跟機包三年濾芯，之後定期上門更換嘅人工費都會店で負責。",
-          "why_wrong": "屬於 S3「由舖頭」承擔費用同責任，代入「喺舖頭」唔合語義。"
+          "mixed_sentence": "舊區店で石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "店で"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "聽朋友講限量版陶瓷杯今日開賣，佢特登早半個鐘起身搭頭班車去店で。",
-          "why_wrong": "「去」係指向移動目的地而非動作場所，用「店で」同「喺舖頭」都唔啱語法。"
+          "mixed_sentence": "嗰片樹林店で有個天然石潭，識路嘅行山友先會搵到。",
+          "source_chunk": "奥に",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "奥に",
+            "to": "店で"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -130,7 +167,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -151,7 +188,8 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     },
     {
       "sense": "S1",
@@ -162,12 +200,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a729568141a0c8cb200aa2c202",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "喺間舖",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -192,23 +232,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "嗰度唔設堂食嘅外賣飯糰店で、午飯時間買完多數要拎返寫字樓食。",
-          "why_wrong": "屬於 S2「本身係間…舖，」說明經營形式並接續後果，唔係動作場所。"
+          "mixed_sentence": "間舖匿喺條店で窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "店で"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "落單嗰陣我唔小心填錯咗收件地址，好彩店で趕得切出貨前幫我改返啱。",
-          "why_wrong": "屬於 S3「舖頭嗰邊」作為處理改動嘅執行主體，唔係「喺間舖」做動作。"
+          "mixed_sentence": "上山頂嗰段石級好店で，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "店で"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "網上訂印嘅結婚請帖如果有色差，重印同補寄嘅額外開支都會店で包底。",
-          "why_wrong": "屬於 S3「由舖頭」承擔開支，並唔係指動作發生「喺間舖」。"
+          "mixed_sentence": "舊區店で石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "店で"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "由地鐵站出口直行過兩個路口就到店で，唔使特登轉小巴。",
-          "why_wrong": "「就到」要求到達點而非動作場所，用「店で」同代入「喺間舖」都唔通順。"
+          "mixed_sentence": "嗰片樹林店で有個天然石潭，識路嘅行山友先會搵到。",
+          "source_chunk": "奥に",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "奥に",
+            "to": "店で"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -229,7 +297,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -250,7 +318,8 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     },
     {
       "sense": "S1",
@@ -261,12 +330,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a729568141a0c8cb200aa2c202",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "喺舖入面",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -291,23 +362,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "呢度專修古董機械錶嘅鐘錶店で、唔少收藏家都會專登拎隻錶過嚟做保養。",
-          "why_wrong": "屬於 S2「係一間…舖，」介紹店舖類型並接續下文，唔係「喺舖入面」。"
+          "mixed_sentence": "間舖匿喺條店で窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "店で"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "佢哋個會員系統尋晚升級完之後出咗錯，店で今朝已經發訊息同所有客人致歉。",
-          "why_wrong": "屬於 S3「舖頭嗰邊」發訊息致歉嘅主體用法，唔係強調室內空間。"
+          "mixed_sentence": "上山頂嗰段石級好店で，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "店で"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "訂製呢張實木書枱包埋送貨上樓，如果搬運途中整花咗枱面，補漆費用會店で全數支付。",
-          "why_wrong": "屬於 S3「由舖頭」支付賠償費用，同室內場所「喺舖入面」無關。"
+          "mixed_sentence": "舊區店で石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "店で"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "佢做咗十年打工仔儲夠本錢，終於決定同個中學同學夾份開店で。",
-          "why_wrong": "「開」應配直接賓語而非場所助詞「店で」，代入「喺舖入面」語意唔成立。"
+          "mixed_sentence": "嗰片樹林店で有個天然石潭，識路嘅行山友先會搵到。",
+          "source_chunk": "奥に",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "奥に",
+            "to": "店で"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -328,7 +427,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -349,7 +448,8 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     },
     {
       "sense": "S2",
@@ -360,12 +460,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a7295681e19441f62382ecb0a2",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "係一間…舖，",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -390,23 +492,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "我平時食開嗰款手工花生醬超市成日賣斷，唯有週末親自店で買兩樽返去。",
-          "why_wrong": "屬於 S1 動作場所「喺舖頭」，唔係 S2 說明對象係一間乜嘢舖並接續下文。"
+          "mixed_sentence": "間舖匿喺條店で窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "店で"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "外面冷風陣陣，我哋決定唔好企街等位，直接店で坐低飲住熱茶傾偈。",
-          "why_wrong": "屬於 S1 室內場所「喺舖入面」，並非介紹店舖性質嘅接續句式。"
+          "mixed_sentence": "上山頂嗰段石級好店で，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "店で"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "張餐枱原定今個禮拜五送到，但店で琴晚臨時通知我司機請病假要改期。",
-          "why_wrong": "屬於 S3「舖頭嗰邊」作為通知客人改期嘅主體，唔係說明店舖類型。"
+          "mixed_sentence": "舊區店で石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "店で"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "阿叔退休之後唔想日日無所事事，索性將樓下個車房改裝成店で。",
-          "why_wrong": "「改裝成」應配結果助詞而非「店で」，而且放句尾冇接續下文，唔啱呢個譯法。"
+          "mixed_sentence": "嗰片樹林店で有個天然石潭，識路嘅行山友先會搵到。",
+          "source_chunk": "奥に",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "奥に",
+            "to": "店で"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -427,7 +557,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -448,7 +578,8 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     },
     {
       "sense": "S2",
@@ -459,12 +590,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a7295681e19441f62382ecb0a2",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "本身係間…舖，",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -489,23 +622,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "我上年冬天店で配咗副防藍光眼鏡，戴到而家個鏡框都仲好穩陣。",
-          "why_wrong": "屬於 S1「喺間舖」進行動作嘅場所，唔係 S2 交代店舖本身屬性。"
+          "mixed_sentence": "間舖匿喺條店で窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "店で"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "客人買完大件家電之後，舊機回收同拆機嘅手續會全部店で代辦，唔使自己搵回收商。",
-          "why_wrong": "屬於 S3「由舖頭」負責代辦手續，唔係說明對象本身係間點樣嘅舖。"
+          "mixed_sentence": "上山頂嗰段石級好店で，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "店で"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "個花籃嘅絲帶字眼我要臨時改兩個字，好彩店で仲未寫落去，肯即場幫我換過。",
-          "why_wrong": "屬於 S3「舖頭嗰邊」作為回應同處理要求嘅主體，唔係 S2 說明句式。"
+          "mixed_sentence": "舊區店で石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "店で"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "呢條舊街重建之後租金貴咗好多，好多街坊都好擔心佢哋會執咗店で。",
-          "why_wrong": "「執咗」要接直接賓語而非「店で」，用法錯配亦唔屬於「本身係間…舖，」。"
+          "mixed_sentence": "嗰片樹林店で有個天然石潭，識路嘅行山友先會搵到。",
+          "source_chunk": "奥に",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "奥に",
+            "to": "店で"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -526,7 +687,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -547,7 +708,8 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     },
     {
       "sense": "S3",
@@ -558,12 +720,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a7295681eb98e3d332e5074475",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "由舖頭",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -588,23 +752,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "我早兩日發咗電郵問可唔可以加急出貨，但店で到而家仲未覆我任何消息。",
-          "why_wrong": "屬於 S3「舖頭嗰邊」作主語交代未回覆，代入「由舖頭」語法唔通。"
+          "mixed_sentence": "間舖匿喺條店で窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "店で"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "佢每次路過旺角都會順便店で買盒蛋撻返去請屋企人食。",
-          "why_wrong": "屬於 S1 動作地點「喺舖頭」，買蛋撻係佢本人做而唔係「由舖頭」執行。"
+          "mixed_sentence": "上山頂嗰段石級好店で，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "店で"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "嗰度專門代購日本限量模型嘅店で、每次新貨返到都會好快畀熟客掃清。",
-          "why_wrong": "屬於 S2「係一間…舖，」介紹店舖定位並接續下文，唔係「由舖頭」負責。"
+          "mixed_sentence": "舊區店で石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "店で"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "我落樓下買完餸之後，順手拎埋件要乾洗嘅大褸趕去店で。",
-          "why_wrong": "「趕去」係指向目的地，日文唔應用「店で」，亦唔屬於「由舖頭」主體用法。"
+          "mixed_sentence": "嗰片樹林店で有個天然石潭，識路嘅行山友先會搵到。",
+          "source_chunk": "奥に",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "奥に",
+            "to": "店で"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -625,7 +817,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -646,7 +838,8 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     },
     {
       "sense": "S3",
@@ -657,12 +850,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a7295681eb98e3d332e5074475",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "舖頭嗰邊",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -687,23 +882,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "我個妹好鍾意週末約埋朋友店で揀香水，試完一輪先決定買邊支。",
-          "why_wrong": "屬於 S1 動作進行場所「喺舖頭／喺間舖」，唔係講「舖頭嗰邊」作為主體。"
+          "mixed_sentence": "間舖匿喺條店で窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "店で"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "冷氣開到好似雪房咁凍，我店で坐咗唔夠廿分鐘已經凍到要著返件風褸。",
-          "why_wrong": "屬於 S1「喺舖入面」強調室內環境感受，唔係講「舖頭嗰邊」嘅舉動。"
+          "mixed_sentence": "上山頂嗰段石級好店で，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "店で"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "嗰度逢星期二固定休息嘅家庭式麵店で、想食雲吞麵記得避開嗰日過嚟。",
-          "why_wrong": "屬於 S2「本身係間…舖，」交代營業時間限制，唔係「舖頭嗰邊」作為主體。"
+          "mixed_sentence": "舊區店で石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "店で"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "佢做咗咁多年大廚想自己創業，最近周圍問有冇熟人肯轉讓店で。",
-          "why_wrong": "「轉讓」後面應接賓語而非助詞「店で」，代入「舖頭嗰邊」亦唔合語法。"
+          "mixed_sentence": "嗰片樹林店で有個天然石潭，識路嘅行山友先會搵到。",
+          "source_chunk": "奥に",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "奥に",
+            "to": "店で"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -724,7 +947,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -745,9 +968,13 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     }
   ],
+  "supersedes_quiz_id": "q37-misede-mixed-pick-v1",
+  "revision": "v2",
+  "revision_note": "v2（2026-12-08）：題面改「以下邊個正確」、唔再出示譯法短名；干擾改用 hardswap 池 D1–D4（取代舊 AG 錯譯法干擾）。正解池（M13）不變。",
   "not_written_to_notion": true,
   "not_written_to_official_cqo": true,
   "not_written_to_lucid": true,

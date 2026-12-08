@@ -1345,17 +1345,17 @@ test('路地の stays on disk and keeps the three-bin ship audio', function () {
   const schedule = JSON.parse(read('data/schedule.json'));
   assert.strictEqual(manifest.quizzes.length, 11);
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
-    'q37-goku-mixed-pick-v1',
-    'q37-semai-mixed-pick-v1',
-    'q37-rojino-mixed-pick-v1',
-    'q37-okuni-mixed-pick-v1',
-    'q37-hissorito-mixed-pick-v1',
-    'q37-aru-mixed-pick-v1',
+    'q37-goku-mixed-pick-v2',
+    'q37-semai-mixed-pick-v2',
+    'q37-rojino-mixed-pick-v2',
+    'q37-okuni-mixed-pick-v2',
+    'q37-hissorito-mixed-pick-v2',
+    'q37-aru-mixed-pick-v2',
     'pronunciation-contrast-aru-v1',
-    'q37-misede-mixed-pick-v1',
-    'q37-sukoshidemo-mixed-pick-v1',
-    'q37-kiwonukuto-mixed-pick-v1',
-    'q37-miotoshiteshimau-mixed-pick-v1',
+    'q37-misede-mixed-pick-v2',
+    'q37-sukoshidemo-mixed-pick-v2',
+    'q37-kiwonukuto-mixed-pick-v2',
+    'q37-miotoshiteshimau-mixed-pick-v2',
   ]);
   [
     'yifa-to-yue-example-goku-v1',
@@ -1825,19 +1825,19 @@ test('気を抜くと stays on disk and keeps the two-pole ship audio', function
   [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].forEach(function (chunkId) {
     const rows = manifest.quizzes.filter(function (meta) { return meta.chunk_id === chunkId; });
     const pickByChunk = {
-      1: 'q37-goku-mixed-pick-v1',
-      2: 'q37-semai-mixed-pick-v1',
-      3: 'q37-rojino-mixed-pick-v1',
-      4: 'q37-okuni-mixed-pick-v1',
-      5: 'q37-hissorito-mixed-pick-v1',
-      6: 'q37-aru-mixed-pick-v1',
-      7: 'q37-misede-mixed-pick-v1',
-      8: 'q37-sukoshidemo-mixed-pick-v1',
-      9: 'q37-kiwonukuto-mixed-pick-v1',
-      10: 'q37-miotoshiteshimau-mixed-pick-v1',
+      1: 'q37-goku-mixed-pick-v2',
+      2: 'q37-semai-mixed-pick-v2',
+      3: 'q37-rojino-mixed-pick-v2',
+      4: 'q37-okuni-mixed-pick-v2',
+      5: 'q37-hissorito-mixed-pick-v2',
+      6: 'q37-aru-mixed-pick-v2',
+      7: 'q37-misede-mixed-pick-v2',
+      8: 'q37-sukoshidemo-mixed-pick-v2',
+      9: 'q37-kiwonukuto-mixed-pick-v2',
+      10: 'q37-miotoshiteshimau-mixed-pick-v2',
     };
     assert.deepStrictEqual(rows.map(function (meta) { return meta.quiz_id; }), chunkId === 6
-      ? ['q37-aru-mixed-pick-v1', 'pronunciation-contrast-aru-v1']
+      ? ['q37-aru-mixed-pick-v2', 'pronunciation-contrast-aru-v1']
       : [pickByChunk[chunkId]]);
     if (chunkId === 6) {
       assert.ok(rows.some(function (meta) { return meta.objective === 'pronunciation_contrast'; }));

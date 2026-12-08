@@ -1,5 +1,5 @@
 {
-  "quiz_id": "q37-kiwonukuto-mixed-pick-v1",
+  "quiz_id": "q37-kiwonukuto-mixed-pick-v2",
   "objective": "yifa_to_mixed_sentence_pick",
   "official_objective_id": null,
   "objective_status": "pending-lock",
@@ -9,6 +9,10 @@
   "q_number": "Q37",
   "question_title": "譯法 → 揀返日廣混合句",
   "question_title_note": "題名鎖為「譯法 → 揀返日廣混合句」；揀＝U+63C0。",
+  "title": "譯法 → 揀返日廣混合句",
+  "instruction": "以下邊個正確",
+  "prompt": "以下邊個正確",
+  "learner_facing_prompt": "以下邊個正確",
   "level": 1,
   "variant": 1,
   "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
@@ -20,16 +24,18 @@
     "lexicon_url": "https://app.notion.com/p/4113b2a72956813fb844f2a62cf4fb82"
   },
   "item_spec": {
-    "prompt": "以下邊句例子啱",
+    "prompt": "以下邊個正確",
     "surface": {
-      "show_yifa_short_only": true,
-      "label_above_short": "譯法",
+      "show_yifa_short_only": false,
+      "label_above_short": null,
       "hide_chunk_name": true,
       "hide_japanese_example_aside_from_mixed": true,
       "hide_full_cantonese": true,
       "hide_audio": true,
       "options_are_jp_yue_mixed_sentences": true,
-      "target_jp_word_kept_verbatim_in_options": true
+      "target_jp_word_kept_verbatim_in_options": true,
+      "show_yifa_short": false,
+      "prompt_only": "以下邊個正確"
     },
     "answer_format": "4 選項；正解數 runtime random 1–3（從正解池 3 條抽 k）；干擾抽 (4−k) 湊滿 4",
     "grading": {
@@ -42,12 +48,13 @@
       "on_pass_go_to_next_page": true
     },
     "correct_selection_rule": "從該頁 correct_pool（3 條混合句）於 runtime 隨機抽 k∈{1,2,3} 做正解；草稿唔鎖死 k／抽邊條。",
-    "distractor_rule": "用該頁 distractor_pool（AG 同 tid 4 條）於 runtime 抽 (4−k) 湊滿總選項 4；只用 AG 池，唔自造。",
+    "distractor_rule": "用該頁 distractor_pool（hardswap 池同 (chunk,tid) 條目先頭 4 條 D1–D4）於 runtime 抽 (4−k) 湊滿總選項 4；唔自造、唔執文法。",
     "notes": [
       "舊 Q37 classify／兩格分類規格作廢；本檔係 pick 規格。",
+      "v2 新鎖：題面／說明只寫「以下邊個正確」；唔出示譯法短名（yifa_short 只作編輯／核對欄）。",
       "唔用完整粵譯做選項；唔 blank。",
       "ひっそりと S2-T2-E3 正解用 sentence_without_note。",
-      "干擾 soft 項照用（QD PASS with soft）；唔自行洗 soft。"
+      "干擾＝hardswap D1–D4（QD gate PASS with soft：硬換後文法／搭配唔通屬預期，唔執；同 chunk 各 tid 頭 4 條干擾相同屬預期）。"
     ]
   },
   "page_order": "follow_inventory_tid_order",
@@ -63,12 +70,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a7295681089e04cdbe19efa35e",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "一鬆懈就",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -93,23 +102,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "喺商場唔見咗個仔嚇到魂飛魄散，搵返佢嗰刻気を抜くと成個人軟晒喺地。",
-          "why_wrong": "講脫險後身心泄力，屬 S2-T2「一鬆口氣就」，唔係警惕鬆懈招致後果。"
+          "mixed_sentence": "間舖匿喺條気を抜くと窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "気を抜くと"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "趕完年尾盤點連續加班兩星期，放假第一日気を抜くと偏頭痛即刻發作。",
-          "why_wrong": "講高壓加班完結後嘅身體反應，屬 S2-T1「一放鬆落嚟就」，唔係「一鬆懈就」。"
+          "mixed_sentence": "上山頂嗰段石級好気を抜くと，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "気を抜くと"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "抄緊黑板上面條長公式嗰陣隔離同學突然搭咀，気を抜くと即刻抄漏咗幾個符號。",
-          "why_wrong": "受外來搭咀干擾而抄漏，屬 S1-T3「一分心就」，唔係持續警惕「一鬆懈就」。"
+          "mixed_sentence": "舊區気を抜くと石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "気を抜くと"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "週末約埋班朋友去郊外露營，気を抜くと望住個海吹下風好寫意。",
-          "why_wrong": "誤用做主動悠閒享受，冇緊繃或不良後果，唔啱「一鬆懈就」。"
+          "mixed_sentence": "嗰片樹林気を抜くと有個天然石潭，識路嘅行山友先會搵到。",
+          "source_chunk": "奥に",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "奥に",
+            "to": "気を抜くと"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -130,7 +167,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -151,7 +188,8 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     },
     {
       "sense": "S1",
@@ -162,12 +200,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a7295681089e04cdbe19efa35e",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "一唔留神就",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -192,23 +232,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "籌備個社區音樂節忙足兩個月，圓滿落幕之後気を抜くと第二日成個人頭暈眼花。",
-          "why_wrong": "講長線高壓完結後湧現疲憊不適，屬 S2-T1「一放鬆落嚟就」，唔係「一唔留神就」。"
+          "mixed_sentence": "間舖匿喺條気を抜くと窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "気を抜くと"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "以為公司部伺服器死咗要賠大錢，見系統恢復正常，気を抜くと成個人癱咗喺張凳度。",
-          "why_wrong": "講危機解除後突然泄力，屬 S2-T2「一鬆口氣就」，唔係疏忽「一唔留神就」。"
+          "mixed_sentence": "上山頂嗰段石級好気を抜くと，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "気を抜くと"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "管理層對品質監控一向好嚴，只要制度上気を抜くと成間廠嘅出品水準都會滑坡。",
-          "why_wrong": "講制度層面嘅長線把關鬆動，屬 S1-T1「一鬆懈就」，唔啱瞬間失察嘅「一唔留神就」。"
+          "mixed_sentence": "舊區気を抜くと石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "気を抜くと"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "臨瞓前沖杯洋甘菊茶飲，気を抜くと成晚會瞓得特別香甜。",
-          "why_wrong": "誤用做刻意舒緩入睡，係正面悠閒語境，唔啱「一唔留神就」。"
+          "mixed_sentence": "嗰片樹林気を抜くと有個天然石潭，識路嘅行山友先會搵到。",
+          "source_chunk": "奥に",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "奥に",
+            "to": "気を抜くと"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -229,7 +297,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -250,7 +318,8 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     },
     {
       "sense": "S1",
@@ -261,12 +330,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a7295681089e04cdbe19efa35e",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "一分心就",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -291,23 +362,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "連拍咗五日外景冇乜點瞓，煞科返到屋企気を抜くと連鬧鐘響咗十次都聽唔到。",
-          "why_wrong": "講連日操勞完結後深度疲憊，屬 S2-T1「一放鬆落嚟就」，唔係專注中「一分心就」。"
+          "mixed_sentence": "間舖匿喺條気を抜くと窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "気を抜くと"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "喺入境處等審批等到手心出汗，見職員蓋完印遞返本護照過嚟，気を抜くと個胃先突然咕咕聲響起嚟。",
-          "why_wrong": "講緊張過關後身體反應湧現，屬 S2-T2「一鬆口氣就」，唔係「一分心就」。"
+          "mixed_sentence": "上山頂嗰段石級好気を抜くと，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "気を抜くと"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "網絡安全防護要廿四小時保持戒備，防守上気を抜くと黑客好快搵到漏洞入侵。",
-          "why_wrong": "講持續防守戒備減弱，屬 S1-T1「一鬆懈就」，唔啱個人作業走神嘅「一分心就」。"
+          "mixed_sentence": "舊區気を抜くと石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "気を抜くと"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "佢試咗三次創業都蝕晒本，最近気を抜くと索性賣晒啲貨唔再做生意。",
-          "why_wrong": "將目標詞誤當做灰心氣餒而放棄，用法錯配，唔啱「一分心就」。"
+          "mixed_sentence": "嗰片樹林気を抜くと有個天然石潭，識路嘅行山友先會搵到。",
+          "source_chunk": "奥に",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "奥に",
+            "to": "気を抜くと"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -328,7 +427,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -349,7 +448,8 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     },
     {
       "sense": "S2",
@@ -360,12 +460,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a7295681aba49ce8df14885bfa",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "一放鬆落嚟就",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -390,23 +492,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "熨嗰件真絲恤衫個熨斗較到好高溫，気を抜くと件衫好快會燶咗個窿。",
-          "why_wrong": "講操作期間瞬間疏忽闖禍，屬 S1-T2「一唔留神就」，唔係高壓後「一放鬆落嚟就」。"
+          "mixed_sentence": "間舖匿喺條気を抜くと窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "気を抜くと"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "喺實驗室逐滴量度試劑份量嗰陣，気を抜くと好易滴多咗搞壞成組數據。",
-          "why_wrong": "講精密操作期間專注失誤，屬 S1-T3「一分心就」，唔係高壓完結嘅「一放鬆落嚟就」。"
+          "mixed_sentence": "上山頂嗰段石級好気を抜くと，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "気を抜くと"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "公司新產品剛搶到少少市場佔有率，研發進度気を抜くと好快俾對手追過返轉頭。",
-          "why_wrong": "講競爭期間鬆動而落後，屬 S1-T1「一鬆懈就」，唔係高壓後「一放鬆落嚟就」。"
+          "mixed_sentence": "舊區気を抜くと石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "気を抜くと"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "平時星期日冇事做去嘆個早茶，気を抜くと同屋企人傾下偈最開心。",
-          "why_wrong": "冇前期高壓緊繃同身心反彈，誤用做普通嘆茶消遣，唔啱「一放鬆落嚟就」。"
+          "mixed_sentence": "嗰片樹林気を抜くと有個天然石潭，識路嘅行山友先會搵到。",
+          "source_chunk": "奥に",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "奥に",
+            "to": "気を抜くと"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -427,7 +557,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -448,7 +578,8 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     },
     {
       "sense": "S2",
@@ -459,12 +590,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a7295681aba49ce8df14885bfa",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "一鬆口氣就",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -489,23 +622,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "帶隻未受訓嘅幼犬去公園放繩，気を抜くと佢即刻追住單車衝出馬路。",
-          "why_wrong": "講睇緊寵物時瞬間失察，屬 S1-T2「一唔留神就」，唔係危機過後「一鬆口氣就」。"
+          "mixed_sentence": "間舖匿喺條気を抜くと窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "気を抜くと"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "校對緊本新書幾萬字嘅排版稿，気を抜くと漏咗幾個錯別字都睇唔出。",
-          "why_wrong": "講細緻校對時走神出錯，屬 S1-T3「一分心就」，唔係解壓後嘅「一鬆口氣就」。"
+          "mixed_sentence": "上山頂嗰段石級好気を抜くと，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "気を抜くと"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "餐廳廚房嘅衛生標準要日日嚴格執行，管理上気を抜くと好快會俾食環署扣分。",
-          "why_wrong": "講日常管理紀律鬆動招致處罰，屬 S1-T1「一鬆懈就」，唔係「一鬆口氣就」。"
+          "mixed_sentence": "舊區気を抜くと石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "気を抜くと"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "佢明知要趕交功課但又唔想花心機，寫報告嗰陣気を抜くと上網抄兩段就算。",
-          "why_wrong": "混淆「気を抜く」同偷工減料嘅「手を抜く」，語義錯配，唔啱「一鬆口氣就」。"
+          "mixed_sentence": "嗰片樹林気を抜くと有個天然石潭，識路嘅行山友先會搵到。",
+          "source_chunk": "奥に",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "奥に",
+            "to": "気を抜くと"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -526,7 +687,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -547,9 +708,13 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     }
   ],
+  "supersedes_quiz_id": "q37-kiwonukuto-mixed-pick-v1",
+  "revision": "v2",
+  "revision_note": "v2（2026-12-08）：題面改「以下邊個正確」、唔再出示譯法短名；干擾改用 hardswap 池 D1–D4（取代舊 AG 錯譯法干擾）。正解池（M13）不變。",
   "not_written_to_notion": true,
   "not_written_to_official_cqo": true,
   "not_written_to_lucid": true,

@@ -362,17 +362,17 @@ test('the shipped Q37 quiz keeps the draft draw and stays off the hidden Cantone
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), [
-    'q37-goku-mixed-pick-v1',
-    'q37-semai-mixed-pick-v1',
-    'q37-rojino-mixed-pick-v1',
-    'q37-okuni-mixed-pick-v1',
-    'q37-hissorito-mixed-pick-v1',
-    'q37-aru-mixed-pick-v1',
+    'q37-goku-mixed-pick-v2',
+    'q37-semai-mixed-pick-v2',
+    'q37-rojino-mixed-pick-v2',
+    'q37-okuni-mixed-pick-v2',
+    'q37-hissorito-mixed-pick-v2',
+    'q37-aru-mixed-pick-v2',
     'pronunciation-contrast-aru-v1',
-    'q37-misede-mixed-pick-v1',
-    'q37-sukoshidemo-mixed-pick-v1',
-    'q37-kiwonukuto-mixed-pick-v1',
-    'q37-miotoshiteshimau-mixed-pick-v1',
+    'q37-misede-mixed-pick-v2',
+    'q37-sukoshidemo-mixed-pick-v2',
+    'q37-kiwonukuto-mixed-pick-v2',
+    'q37-miotoshiteshimau-mixed-pick-v2',
   ]);
   [
     'q37-goku-mixed-classify-v1',

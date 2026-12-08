@@ -2,7 +2,8 @@
  * Q37 譯法 → 揀返日廣混合句 on the test site.
  * Ten chunk quizzes, 56 pages, registered on goku-semai-roji.
  * The official objective id stays null. Each page draws k in {1, 2, 3}
- * mixed sentences and (4-k) distractors at runtime.
+ * mixed sentences and (4-k) hard-swap distractors at runtime.
+ * v2 prompt is 「以下邊個正確」. The short name stays off the learner stem.
  *   node test/yifa-to-mixed-sentence-pick.test.js
  */
 'use strict';
@@ -58,27 +59,28 @@ function read(rel) {
 }
 
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
-const PROMPT = '以下邊句例子啱';
+const PROMPT = '以下邊個正確';
+const CACHE = '20261208q37pickv2';
 const FAIL = '情況不對';
 const TITLE = '譯法 → 揀返日廣混合句';
 const CHUNKS = [
-  ['goku', 1, '極く', 4, 'f1536b142316c1bc509cb1d162571903103206190ea08de2c52a1b66174e4145'],
-  ['semai', 2, '狭い', 7, '95b553c7fd3e515dba118b0c6cdfc0c7029a325d79f06cd57382dce2236edfbc'],
-  ['rojino', 3, '路地の', 4, 'cbd05ab7e00788765c82aef62e71eaa374c7f4f389d48188534912cfeec441a3'],
-  ['okuni', 4, '奥に', 7, 'c54a5e3c545ce90ae66089342184b440c3a0579fefc0e8c2d89f325721d38e2f'],
-  ['hissorito', 5, 'ひっそりと', 5, 'efed7924ea5cacce729f68ed032f69ca99ba120bb5151170fdfb468965dbdff4'],
-  ['aru', 6, 'ある', 8, '9d52c4b6289dc61a7859c7e4604a5b0b8e46ff79f763e9f1f150b3cf74e687cc'],
-  ['misede', 7, '店で', 7, '16b3804f06c9c9d3a0dcac813b8434223d373b6e6497867daa8db810be132114'],
-  ['sukoshidemo', 8, '少しでも', 5, '51d185f31c06fff4fd0d7a2aff31cdbfa7819c35597144920b937af361d88452'],
-  ['kiwonukuto', 9, '気を抜くと', 5, '19c0664296111e5b06d5cd54a170e868924f8a9b4ffbcc68545c726eea933dc1'],
-  ['miotoshiteshimau', 10, '見落としてしまう', 4, '7e21f8e79b27127c59c07f64806fec7c7ee6be83b8fa7c316814c2b98349452a'],
+  ['goku', 1, '極く', 4, '961b064477df4217e94e17d6ea6e505d04376dc52193a1440ad121e35c00bfde'],
+  ['semai', 2, '狭い', 7, '9509c3376a553852b03b15c629f1bbbceee3641eba80a89d130df9f2427854d1'],
+  ['rojino', 3, '路地の', 4, '381991cc0a97bb2957bc0732f03b0b1751bd6f0dce1435efc70d51712e1e67ab'],
+  ['okuni', 4, '奥に', 7, 'acd4cb5266669b8a2a9adb6f1d97e0e051a338720aa89142c22396084d892017'],
+  ['hissorito', 5, 'ひっそりと', 5, '2aa1be931bc4871529dbae1dafa167c680657c77066f3f78115e2231da6d5b7a'],
+  ['aru', 6, 'ある', 8, '85e47c0053e1de46b5c4cd66e840eff733c5cac2d21104bb5d20e705a2e67e2f'],
+  ['misede', 7, '店で', 7, 'ce8cbc8b90de71d01d3af0f05d397112c2d9156dd33e6461dcae2ed923508345'],
+  ['sukoshidemo', 8, '少しでも', 5, 'd958e75076611a872a32e81baba12f9d8d217cb506e43926d5fece76243052bd'],
+  ['kiwonukuto', 9, '気を抜くと', 5, 'd780c68981a8cad23a9a8efc2cd199a6a24b720929da0f8c8a78d6dcb62beb4f'],
+  ['miotoshiteshimau', 10, '見落としてしまう', 4, '880e53bf1a393c13aa3a42c2b43e033671b1fbd83132207c56aacd5a690a4030'],
 ];
-const PICK_IDS = CHUNKS.map(function (row) { return 'q37-' + row[0] + '-mixed-pick-v1'; });
+const PICK_IDS = CHUNKS.map(function (row) { return 'q37-' + row[0] + '-mixed-pick-v2'; });
 const PRACTICE_IDS = PICK_IDS.slice(0, 6).concat(['pronunciation-contrast-aru-v1']).concat(PICK_IDS.slice(6));
 const CLASSIFY_IDS = CHUNKS.map(function (row) { return 'q37-' + row[0] + '-mixed-classify-v1'; });
 
 function loadQuiz(roman) {
-  return JSON.parse(read('data/quizzes/q37-' + roman + '-mixed-pick-v1.json'));
+  return JSON.parse(read('data/quizzes/q37-' + roman + '-mixed-pick-v2.json'));
 }
 
 function optionHash(pages) {
@@ -239,7 +241,7 @@ test('ten pick quizzes keep the draft pools and register on the practice group',
     const hash = row[4];
     const quiz = loadQuiz(roman);
     pages += quiz.pages.length;
-    assert.strictEqual(quiz.quiz_id, 'q37-' + roman + '-mixed-pick-v1');
+    assert.strictEqual(quiz.quiz_id, 'q37-' + roman + '-mixed-pick-v2');
     assert.strictEqual(quiz.objective, 'yifa_to_mixed_sentence_pick');
     assert.strictEqual(quiz.official_objective_id, null);
     assert.strictEqual(quiz.objective_status, 'pending-lock');
@@ -247,15 +249,22 @@ test('ten pick quizzes keep the draft pools and register on the practice group',
     assert.strictEqual(quiz.question_title, TITLE);
     assert.ok(quiz.question_title.indexOf('\u63c0') !== -1, roman);
     assert.strictEqual(quiz.question_title.indexOf('\u64bf'), -1, roman);
+    assert.strictEqual(quiz.title, TITLE);
+    assert.strictEqual(quiz.instruction, PROMPT);
+    assert.strictEqual(quiz.prompt, PROMPT);
+    assert.strictEqual(quiz.learner_facing_prompt, PROMPT);
     assert.strictEqual(quiz.item_spec.prompt, PROMPT);
-    assert.strictEqual(quiz.item_spec.learner_facing_prompt, undefined);
-    assert.strictEqual(quiz.prompt, undefined);
+    assert.strictEqual(quiz.item_spec.surface.prompt_only, PROMPT);
+    assert.strictEqual(quiz.supersedes_quiz_id, 'q37-' + roman + '-mixed-pick-v1');
+    assert.strictEqual(quiz.revision, 'v2');
     assert.strictEqual(quiz.item_spec.grading.on_fail_message, FAIL);
     assert.strictEqual(quiz.item_spec.grading.require_fixed_selection_count_before_check, false);
     assert.strictEqual(quiz.item_spec.grading.pass_requires_all_drawn_correct_and_no_distractors, true);
     assert.strictEqual(quiz.item_spec.grading.on_fail_allow_retry, true);
     assert.strictEqual(quiz.item_spec.grading.on_fail_do_not_reveal_answers, true);
-    assert.strictEqual(quiz.item_spec.surface.show_yifa_short_only, true);
+    assert.strictEqual(quiz.item_spec.surface.show_yifa_short_only, false);
+    assert.strictEqual(quiz.item_spec.surface.show_yifa_short, false);
+    assert.strictEqual(quiz.item_spec.surface.label_above_short, null);
     assert.strictEqual(quiz.item_spec.surface.hide_chunk_name, true);
     assert.strictEqual(quiz.item_spec.surface.hide_full_cantonese, true);
     assert.strictEqual(quiz.item_spec.surface.hide_audio, true);
@@ -274,12 +283,25 @@ test('ten pick quizzes keep the draft pools and register on the practice group',
     assert.strictEqual(optionHash(quiz.pages), hash, roman);
     const raw = read('data/quizzes/' + quiz.quiz_id + '.json');
     assert.strictEqual(raw.indexOf('撿'), -1, roman);
+    assert.strictEqual(raw.indexOf('以下邊句例子啱'), -1, roman);
+    assert.strictEqual(raw.indexOf('"why_wrong"'), -1, roman);
+    assert.ok(!fs.existsSync(path.join(root, 'data/quizzes/q37-' + roman + '-mixed-pick-v1.json')));
     quiz.pages.forEach(function (page) {
       assert.strictEqual(page.correct_pool.length, 3, page.tid);
       assert.strictEqual(page.distractor_pool.length, 4, page.tid);
       assert.strictEqual(page.label, '譯法');
-      assert.strictEqual(page.learner_surface.yifa_short, page.yifa_short);
-      assert.strictEqual(page.learner_surface.show_yifa_short_only, true);
+      assert.ok(!Object.prototype.hasOwnProperty.call(page.learner_surface, 'yifa_short'), page.tid);
+      assert.strictEqual(page.learner_surface.show_yifa_short_only, false);
+      assert.strictEqual(page.learner_surface.show_yifa_short, false);
+      assert.strictEqual(page.learner_surface.hide_yifa_short, true);
+      assert.strictEqual(page.learner_surface.prompt_only, PROMPT);
+      assert.deepStrictEqual(page.distractor_pool.map(function (item) { return item.id; }), ['D1', 'D2', 'D3', 'D4']);
+      page.distractor_pool.forEach(function (item) {
+        assert.strictEqual(item.source_pool, 'hardswap', page.tid + ' ' + item.id);
+        assert.ok(!Object.prototype.hasOwnProperty.call(item, 'why_wrong'));
+        assert.notStrictEqual(item.source_chunk, text);
+        assert.strictEqual(item.replace.to, text);
+      });
       assert.deepStrictEqual(page.correct_answers_selection.draw_range, [1, 2, 3]);
       const seen = {};
       page.correct_pool.concat(page.distractor_pool).forEach(function (item) {
@@ -345,8 +367,13 @@ test('ten pick quizzes keep the draft pools and register on the practice group',
   assert.strictEqual(QuizRunner.MIXED_PICK_FAIL_MESSAGE, FAIL);
   assert.strictEqual(QuizRunner.MIXED_PICK_SENSE_LABEL, '譯法');
   assert.ok(read('js/group.js').indexOf(TITLE) !== -1);
-  assert.ok(read('js/group.js').indexOf('?v=20261208q37pick') !== -1);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261208q37pick') !== -1);
+  ['js/group.js', 'js/app.js', 'group.html', 'index.html', 'stats.html'].forEach(function (rel) {
+    const src = read(rel);
+    assert.ok(src.indexOf(CACHE) !== -1, rel);
+    assert.strictEqual(src.split(CACHE).join('').indexOf('20261208q37pick'), -1, rel);
+  });
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
+  assert.ok(read('js/group.js').indexOf("return '?v=" + CACHE + "'") !== -1);
   assert.ok(read('css/app.css').indexOf('.choice { text-align: left; width: 100%; white-space: normal; }') !== -1);
 });
 
@@ -364,7 +391,10 @@ test('draw uses mixed sentences, keeps k in 1..3, and leaves page order as the d
           const page = quiz.pages[index];
           assert.strictEqual(slide.type, 'yifa_mixed_pick');
           assert.strictEqual(slide.tid, page.tid);
-          assert.strictEqual(slide.yifa_short, page.yifa_short);
+          assert.strictEqual(slide.show_yifa_short, false);
+          assert.strictEqual(slide.yifa_short, '');
+          assert.strictEqual(slide.label, '');
+          assert.notStrictEqual(page.yifa_short, '');
           assert.strictEqual(slide.instruction, PROMPT);
           assert.strictEqual(slide.fail_message, FAIL);
           assert.ok(slide.draw_k >= 1 && slide.draw_k <= 3);
@@ -421,8 +451,8 @@ test('submit requires every drawn correct line and does not reveal paired Yue', 
     const label = find(rootNode, function (node) { return node.className === 'yifa-sense-label'; });
     const prompt = find(rootNode, function (node) { return String(node.className).split(/\s+/).indexOf('yifa-prompt') !== -1; });
     const instruction = find(rootNode, function (node) { return node.className === 'instruction'; });
-    assert.strictEqual(label.textContent, '譯法');
-    assert.strictEqual(prompt.textContent, slides[0].yifa_short);
+    assert.strictEqual(label, null);
+    assert.strictEqual(prompt, null);
     assert.strictEqual(instruction.textContent, PROMPT);
     assert.ok(statusText(rootNode).indexOf(TITLE) !== -1, statusText(rootNode));
     assert.ok(statusText(rootNode).indexOf('步驟 1/4') !== -1, statusText(rootNode));
@@ -431,7 +461,9 @@ test('submit requires every drawn correct line and does not reveal paired Yue', 
     const body = find(rootNode, function (node) { return node.className === 'quiz-body'; });
     let bodyText = '';
     walk(body, function (node) { if (node._text) bodyText += '\n' + node._text; });
-    assert.ok(bodyText.indexOf(slides[0].yifa_short) !== -1);
+    assert.ok(bodyText.indexOf(PROMPT) !== -1);
+    assert.strictEqual(bodyText.indexOf(quiz.pages[0].yifa_short), -1, quiz.pages[0].yifa_short);
+    assert.strictEqual(bodyText.indexOf('譯法'), -1);
     quiz.pages[0].correct_pool.forEach(function (item) {
       assert.ok(bodyText.indexOf(item.paired_yue) === -1, item.paired_yue);
     });
@@ -445,6 +477,7 @@ test('submit requires every drawn correct line and does not reveal paired Yue', 
     const report = lines.map(function (line) { return line.value; }).join('\n');
     assert.strictEqual(lines[0].value, TITLE);
     assert.ok(report.indexOf('極く') === -1, report);
+    assert.ok(report.indexOf(quiz.pages[0].yifa_short) === -1, report);
     assert.ok(report.indexOf(SENTENCE) === -1, report);
     assert.ok(report.indexOf('yifa_to_mixed_sentence_pick') === -1, report);
 

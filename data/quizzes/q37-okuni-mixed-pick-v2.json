@@ -1,5 +1,5 @@
 {
-  "quiz_id": "q37-okuni-mixed-pick-v1",
+  "quiz_id": "q37-okuni-mixed-pick-v2",
   "objective": "yifa_to_mixed_sentence_pick",
   "official_objective_id": null,
   "objective_status": "pending-lock",
@@ -9,6 +9,10 @@
   "q_number": "Q37",
   "question_title": "譯法 → 揀返日廣混合句",
   "question_title_note": "題名鎖為「譯法 → 揀返日廣混合句」；揀＝U+63C0。",
+  "title": "譯法 → 揀返日廣混合句",
+  "instruction": "以下邊個正確",
+  "prompt": "以下邊個正確",
+  "learner_facing_prompt": "以下邊個正確",
   "level": 1,
   "variant": 1,
   "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
@@ -20,16 +24,18 @@
     "lexicon_url": "https://app.notion.com/p/4113b2a72956811aa620f1f59068f62e"
   },
   "item_spec": {
-    "prompt": "以下邊句例子啱",
+    "prompt": "以下邊個正確",
     "surface": {
-      "show_yifa_short_only": true,
-      "label_above_short": "譯法",
+      "show_yifa_short_only": false,
+      "label_above_short": null,
       "hide_chunk_name": true,
       "hide_japanese_example_aside_from_mixed": true,
       "hide_full_cantonese": true,
       "hide_audio": true,
       "options_are_jp_yue_mixed_sentences": true,
-      "target_jp_word_kept_verbatim_in_options": true
+      "target_jp_word_kept_verbatim_in_options": true,
+      "show_yifa_short": false,
+      "prompt_only": "以下邊個正確"
     },
     "answer_format": "4 選項；正解數 runtime random 1–3（從正解池 3 條抽 k）；干擾抽 (4−k) 湊滿 4",
     "grading": {
@@ -42,12 +48,13 @@
       "on_pass_go_to_next_page": true
     },
     "correct_selection_rule": "從該頁 correct_pool（3 條混合句）於 runtime 隨機抽 k∈{1,2,3} 做正解；草稿唔鎖死 k／抽邊條。",
-    "distractor_rule": "用該頁 distractor_pool（AG 同 tid 4 條）於 runtime 抽 (4−k) 湊滿總選項 4；只用 AG 池，唔自造。",
+    "distractor_rule": "用該頁 distractor_pool（hardswap 池同 (chunk,tid) 條目先頭 4 條 D1–D4）於 runtime 抽 (4−k) 湊滿總選項 4；唔自造、唔執文法。",
     "notes": [
       "舊 Q37 classify／兩格分類規格作廢；本檔係 pick 規格。",
+      "v2 新鎖：題面／說明只寫「以下邊個正確」；唔出示譯法短名（yifa_short 只作編輯／核對欄）。",
       "唔用完整粵譯做選項；唔 blank。",
       "ひっそりと S2-T2-E3 正解用 sentence_without_note。",
-      "干擾 soft 項照用（QD PASS with soft）；唔自行洗 soft。"
+      "干擾＝hardswap D1–D4（QD gate PASS with soft：硬換後文法／搭配唔通屬預期，唔執；同 chunk 各 tid 頭 4 條干擾相同屬預期）。"
     ]
   },
   "page_order": "follow_inventory_tid_order",
@@ -63,12 +70,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a7295681ad86d3e8b39c8001da",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "…深處（地方）",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -93,23 +102,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "啲重型器材全部推晒貨倉奥に放好，聽朝出貨嗰陣就唔會阻住門口。",
-          "why_wrong": "講將器材推向貨倉內部，屬移動方向（S2-T1），唔係靜態地方深處。"
+          "mixed_sentence": "間舖匿喺條奥に窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "奥に"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "佢雖然成日同阿哥嗌交，但個心奥に其實好尊重對方嘅決定。",
-          "why_wrong": "講內心對家人嘅態度，屬心理層面（S3-T1），唔係物理地方深處。"
+          "mixed_sentence": "上山頂嗰段石級好奥に，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "奥に"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "嗰場意外留低嘅陰影一直藏喺腦海奥に，令佢至今都唔敢再揸車。",
-          "why_wrong": "講腦海入面嘅心理陰影，屬抽象心理層面（S3-T2），唔係實體地方。"
+          "mixed_sentence": "舊區奥に石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "奥に"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "部鑽探機要直插岩層奥に抽取樣本，先至測到地下水質。",
-          "why_wrong": "講鑽探機朝岩層向下鑽進，屬動態方向（S2-T2），唔係靜態所在。"
+          "mixed_sentence": "清早六點個公園冇乜人，佢坐喺湖邊張長櫈奥に睇咗陣書。",
+          "source_chunk": "ひっそりと",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "ひっそりと",
+            "to": "奥に"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -130,7 +167,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -151,7 +188,8 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     },
     {
       "sense": "S1",
@@ -162,12 +200,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a7295681ad86d3e8b39c8001da",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "…最入面",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -192,23 +232,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "佢份人嘴硬心軟，口話唔理你，個心奥に其實早就原諒咗你。",
-          "why_wrong": "講內心早就原諒對方，屬心理感受（S3-T1），唔係物理空間最入面。"
+          "mixed_sentence": "間舖匿喺條奥に窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "奥に"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "聽完呢首舊歌，佢靈魂奥に嗰份孤獨感突然畀人觸動到。",
-          "why_wrong": "講靈魂層面嘅孤獨感，屬抽象心理（S3-T2），唔係物理空間最入面。"
+          "mixed_sentence": "上山頂嗰段石級好奥に，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "奥に"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "隊極地考察團帶齊糧食，頂住寒風一步步冰原奥に進發，打算駐紮兩個星期。",
-          "why_wrong": "講考察團朝冰原前進，屬移動方向（S2-T2），唔係靜態最入面位置。"
+          "mixed_sentence": "舊區奥に石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "奥に"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "嗰片無人荒漠奥に竟然仲保存住幾座唐代烽火台遺址。",
-          "why_wrong": "講大片荒漠之中嘅遺跡，應譯作地方深處（S1-T1），唔適合用容器或房位式嘅「最入面」。"
+          "mixed_sentence": "清早六點個公園冇乜人，佢坐喺湖邊張長櫈奥に睇咗陣書。",
+          "source_chunk": "ひっそりと",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "ひっそりと",
+            "to": "奥に"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -229,7 +297,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -250,7 +318,8 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     },
     {
       "sense": "S1",
@@ -261,12 +330,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a7295681ad86d3e8b39c8001da",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "…入面",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -291,23 +362,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "佢當面大方恭喜同事升職，但個心奥に其實有啲酸溜溜。",
-          "why_wrong": "講內心嘅妒忌感受，屬心理層面（S3-T1），唔係物理空間入面。"
+          "mixed_sentence": "間舖匿喺條奥に窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "奥に"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "經過嗰次嚴重背叛之後，佢性格奥に多咗份難以化解嘅戒心。",
-          "why_wrong": "講抽象性格層面嘅戒心，屬心理深處（S3-T2），唔係實體空間入面。"
+          "mixed_sentence": "上山頂嗰段石級好奥に，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "奥に"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "隊登山客天未光就出發，沿住陡峭山脊雪山奥に邁進，爭取日落前攻頂。",
-          "why_wrong": "講登山客朝雪山深處前進，屬動態方向（S2-T2），唔係靜態所在。"
+          "mixed_sentence": "舊區奥に石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "奥に"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "間新開嘅麵包舖就喺地鐵站出口奥に，一上地面向右望就即刻見到。",
-          "why_wrong": "講一上地面即刻見到嘅顯眼出口位，同表示靠內位置嘅「入面」語義完全相反。"
+          "mixed_sentence": "清早六點個公園冇乜人，佢坐喺湖邊張長櫈奥に睇咗陣書。",
+          "source_chunk": "ひっそりと",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "ひっそりと",
+            "to": "奥に"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -328,7 +427,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -349,7 +448,8 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     },
     {
       "sense": "S2",
@@ -360,12 +460,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a72956812da59ffdb8929cbba7",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "入去（最入面）",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -390,23 +492,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "嗰座古火山口奥に長年積滿碧綠湖水，成為當地著名秘境。",
-          "why_wrong": "講火山口深處靜態積有湖水，屬靜態位置（S1-T1），無朝內移動嘅意思。"
+          "mixed_sentence": "間舖匿喺條奥に窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "奥に"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "部舊式收音機奥に有粒電容燒咗，師傅話要拆開外殼先換到。",
-          "why_wrong": "講收音機零件燒毀嘅靜態位置，屬靜態所在（S1-T3），唔係移動方向。"
+          "mixed_sentence": "上山頂嗰段石級好奥に，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "奥に"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "就算外界點樣批評佢份設計，佢個心奥に依然對自己團隊充滿信心。",
-          "why_wrong": "講內心對團隊嘅信心，屬心理層面（S3-T1），唔係物理移動入去。"
+          "mixed_sentence": "舊區奥に石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "奥に"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "佢講說話語氣好平靜，但聲線奥に明顯帶住一陣難以掩飾嘅顫抖。",
-          "why_wrong": "講聲線中隱藏嘅情緒波動，屬抽象心理層面（S3-T2），唔係空間移動。"
+          "mixed_sentence": "清早六點個公園冇乜人，佢坐喺湖邊張長櫈奥に睇咗陣書。",
+          "source_chunk": "ひっそりと",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "ひっそりと",
+            "to": "奥に"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -427,7 +557,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -448,7 +578,8 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     },
     {
       "sense": "S2",
@@ -459,12 +590,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a72956812da59ffdb8929cbba7",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "向…深處",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -489,23 +622,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "間古董書店書架奥に擺咗幾本絕版畫冊，平時要搵梯爬上去先拎到。",
-          "why_wrong": "講絕版書靜態擺喺書架最入面，屬靜態位置（S1-T2），無「向深處」嘅動態方向。"
+          "mixed_sentence": "間舖匿喺條奥に窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "奥に"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "部洗衣機滾筒奥に攝咗幾個散銀，每次脫水都發出好大聲嘅撞擊聲。",
-          "why_wrong": "講散銀靜態攝喺洗衣機入面，屬靜態所在（S1-T3），唔係朝深處移動或延伸。"
+          "mixed_sentence": "上山頂嗰段石級好奥に，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "奥に"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "雖然嘴上話唔需要人陪，但佢心奥に其實好驚一個人面對手術。",
-          "why_wrong": "講內心害怕獨自面對手術，屬心理狀態（S3-T1），唔係空間方向。"
+          "mixed_sentence": "舊區奥に石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "奥に"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "呢套電影拍得極之細膩，將人性奥に最脆弱嘅一面呈現得淋漓盡致。",
-          "why_wrong": "講人性嘅抽象心理深處（S3-T2），並非朝物理空間深處移動或延伸。"
+          "mixed_sentence": "清早六點個公園冇乜人，佢坐喺湖邊張長櫈奥に睇咗陣書。",
+          "source_chunk": "ひっそりと",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "ひっそりと",
+            "to": "奥に"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -526,7 +687,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -547,7 +708,8 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     },
     {
       "sense": "S3",
@@ -558,12 +720,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a7295681068ce3e3972950130d",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "喺心底",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -588,23 +752,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "嗰座古城牆奥に有條石階暗道，昔日係守軍運送糧草嘅秘密路線。",
-          "why_wrong": "講古城牆裡面嘅秘密石階，屬物理空間位置（S1-T1），唔係心理層面。"
+          "mixed_sentence": "間舖匿喺條奥に窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "奥に"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "雪櫃下格奥に仲放咗半樽自家製辣椒油，唔移開前面啲菜都見唔到。",
-          "why_wrong": "講雪櫃下格最入面放住辣椒油，屬物理空間位置（S1-T2），同心底無關。"
+          "mixed_sentence": "上山頂嗰段石級好奥に，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "奥に"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "停車場管理員揮動指揮棒，示意架貨車慢慢倒車褪奥に，免得封住通道。",
-          "why_wrong": "講指揮貨車向後倒車移動，屬空間方向終點（S2-T1），唔係心理感受。"
+          "mixed_sentence": "舊區奥に石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "奥に"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "幾隻野生水獺見到有人行近，即刻潛落水底順住暗流蘆葦叢奥に游走。",
-          "why_wrong": "講水獺朝蘆葦叢深處游走，屬物理空間移動方向（S2-T2），唔係心底。"
+          "mixed_sentence": "清早六點個公園冇乜人，佢坐喺湖邊張長櫈奥に睇咗陣書。",
+          "source_chunk": "ひっそりと",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "ひっそりと",
+            "to": "奥に"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -625,7 +817,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -646,7 +838,8 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     },
     {
       "sense": "S3",
@@ -657,12 +850,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a7295681068ce3e3972950130d",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "…深處（心理）",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -687,23 +882,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "嗰座百年古寺奥に供奉住一尊青銅佛像，平日只會喺大時大節先開放參觀。",
-          "why_wrong": "講百年古寺實體空間內供奉佛像，屬物理地方深處（S1-T1），唔係心理層面。"
+          "mixed_sentence": "間舖匿喺條奥に窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "奥に"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "支鋼筆筆尖奥に結咗一嚿乾晒嘅墨漬，浸咗半個鐘溫水先洗得甩。",
-          "why_wrong": "講鋼筆筆尖內部積聚乾墨，屬實物空間入面（S1-T3），唔係抽象心理深處。"
+          "mixed_sentence": "上山頂嗰段石級好奥に，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "奥に"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "落大雨嗰陣，街市檔主趕緊將幾箱乾貨拖返舖頭奥に，驚畀雨水打濕。",
-          "why_wrong": "講將貨物拖向店舖最入面避雨，屬物理移動方向（S2-T1），唔係心理深處。"
+          "mixed_sentence": "舊區奥に石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "奥に"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "支維修隊凌晨收車後，推住檢測儀器沿着鐵軌隧道奥に前行，逐段檢查電纜。",
-          "why_wrong": "講維修隊沿鐵軌朝隧道深處前進，屬物理移動方向（S2-T2），唔係心理層面。"
+          "mixed_sentence": "清早六點個公園冇乜人，佢坐喺湖邊張長櫈奥に睇咗陣書。",
+          "source_chunk": "ひっそりと",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "ひっそりと",
+            "to": "奥に"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -724,7 +947,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -745,9 +968,13 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     }
   ],
+  "supersedes_quiz_id": "q37-okuni-mixed-pick-v1",
+  "revision": "v2",
+  "revision_note": "v2（2026-12-08）：題面改「以下邊個正確」、唔再出示譯法短名；干擾改用 hardswap 池 D1–D4（取代舊 AG 錯譯法干擾）。正解池（M13）不變。",
   "not_written_to_notion": true,
   "not_written_to_official_cqo": true,
   "not_written_to_lucid": true,

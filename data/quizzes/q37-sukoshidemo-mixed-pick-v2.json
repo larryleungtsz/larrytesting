@@ -1,5 +1,5 @@
 {
-  "quiz_id": "q37-sukoshidemo-mixed-pick-v1",
+  "quiz_id": "q37-sukoshidemo-mixed-pick-v2",
   "objective": "yifa_to_mixed_sentence_pick",
   "official_objective_id": null,
   "objective_status": "pending-lock",
@@ -9,6 +9,10 @@
   "q_number": "Q37",
   "question_title": "譯法 → 揀返日廣混合句",
   "question_title_note": "題名鎖為「譯法 → 揀返日廣混合句」；揀＝U+63C0。",
+  "title": "譯法 → 揀返日廣混合句",
+  "instruction": "以下邊個正確",
+  "prompt": "以下邊個正確",
+  "learner_facing_prompt": "以下邊個正確",
   "level": 1,
   "variant": 1,
   "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
@@ -20,16 +24,18 @@
     "lexicon_url": "https://app.notion.com/p/4113b2a729568100b594fb53133171bd"
   },
   "item_spec": {
-    "prompt": "以下邊句例子啱",
+    "prompt": "以下邊個正確",
     "surface": {
-      "show_yifa_short_only": true,
-      "label_above_short": "譯法",
+      "show_yifa_short_only": false,
+      "label_above_short": null,
       "hide_chunk_name": true,
       "hide_japanese_example_aside_from_mixed": true,
       "hide_full_cantonese": true,
       "hide_audio": true,
       "options_are_jp_yue_mixed_sentences": true,
-      "target_jp_word_kept_verbatim_in_options": true
+      "target_jp_word_kept_verbatim_in_options": true,
+      "show_yifa_short": false,
+      "prompt_only": "以下邊個正確"
     },
     "answer_format": "4 選項；正解數 runtime random 1–3（從正解池 3 條抽 k）；干擾抽 (4−k) 湊滿 4",
     "grading": {
@@ -42,12 +48,13 @@
       "on_pass_go_to_next_page": true
     },
     "correct_selection_rule": "從該頁 correct_pool（3 條混合句）於 runtime 隨機抽 k∈{1,2,3} 做正解；草稿唔鎖死 k／抽邊條。",
-    "distractor_rule": "用該頁 distractor_pool（AG 同 tid 4 條）於 runtime 抽 (4−k) 湊滿總選項 4；只用 AG 池，唔自造。",
+    "distractor_rule": "用該頁 distractor_pool（hardswap 池同 (chunk,tid) 條目先頭 4 條 D1–D4）於 runtime 抽 (4−k) 湊滿總選項 4；唔自造、唔執文法。",
     "notes": [
       "舊 Q37 classify／兩格分類規格作廢；本檔係 pick 規格。",
+      "v2 新鎖：題面／說明只寫「以下邊個正確」；唔出示譯法短名（yifa_short 只作編輯／核對欄）。",
       "唔用完整粵譯做選項；唔 blank。",
       "ひっそりと S2-T2-E3 正解用 sentence_without_note。",
-      "干擾 soft 項照用（QD PASS with soft）；唔自行洗 soft。"
+      "干擾＝hardswap D1–D4（QD gate PASS with soft：硬換後文法／搭配唔通屬預期，唔執；同 chunk 各 tid 頭 4 條干擾相同屬預期）。"
     ]
   },
   "page_order": "follow_inventory_tid_order",
@@ -63,12 +70,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a72956818c9411dc5b9a4c6560",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "只要…少少",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -93,23 +102,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "剪片輸出之前我關晒其他背景程式，想部舊電腦運作得少しでも快。",
-          "why_wrong": "呢句係力求改善速度嘅目標表達，屬 S2-T1「盡量…少少」，唔係低門檻假設。"
+          "mixed_sentence": "間舖匿喺條少しでも窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "少しでも"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "阿媽呢排加班返到屋企攰到唔想郁，我食完飯主動洗碗拖地，想同佢少しでも減輕負擔。",
-          "why_wrong": "呢句講希望帶嚟微少幫助嘅心願，屬 S2-T2「幾少都好／少少都好」，唔係條件觸發。"
+          "mixed_sentence": "上山頂嗰段石級好少しでも，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "少しでも"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "尋日我試着對新買返嚟嘅皮鞋行咗一陣，發覺鞋踭位少しでも刮腳，即刻貼咗塊膠布。",
-          "why_wrong": "純粹敘述已發生嘅輕微狀況（日文應用「少し」），無假設意味亦唔啱「只要…少少」。"
+          "mixed_sentence": "舊區少しでも石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "少しでも"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "套賀歲片宣傳話笑到肚痛，但由頭睇到尾我都覺得啲對白少しでも唔好笑。",
-          "why_wrong": "全盤否定語氣錯用咗「少しでも」（日文應用「少しも」），完全唔屬「只要…少少」。"
+          "mixed_sentence": "嗰片樹林少しでも有個天然石潭，識路嘅行山友先會搵到。",
+          "source_chunk": "奥に",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "奥に",
+            "to": "少しでも"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -130,7 +167,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -151,7 +188,8 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     },
     {
       "sense": "S1",
@@ -162,12 +200,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a72956818c9411dc5b9a4c6560",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "就算…一啲啲（都）",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -192,23 +232,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "下個月社區中心開咗個陶藝體驗班，你對整杯碟少しでも有興趣，就約埋一齊報名啦。",
-          "why_wrong": "屬於輕鬆邀請嘅正面觸發條件，更似 S1-T1「只要…少少」，套唔落「就算…一啲啲（都）」。"
+          "mixed_sentence": "間舖匿喺條少しでも窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "少しでも"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "書房對正馬路太嘈，佢特登裝咗雙層隔音玻璃，想溫書嗰陣室內環境少しでも靜。",
-          "why_wrong": "表達力求改善環境嘅程度目標，屬 S2-T1「盡量…少少」，唔係讓步假設。"
+          "mixed_sentence": "上山頂嗰段石級好少しでも，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "少しでも"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "我每日食完午飯都會睇十五分鐘英文雜誌，希望長期堅持可以少しでも吸收新詞彙。",
-          "why_wrong": "講緊希望累積微少收穫，屬 S2-T2「幾少都好／少少都好」，唔屬假設門檻。"
+          "mixed_sentence": "舊區少しでも石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "少しでも"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "今朝落完毛毛雨之後，條單車徑路面少しでも滑，我踩慢咗好多先返到屋企。",
-          "why_wrong": "只係陳述已發生嘅輕微事實（日文應用「少し」），並無「就算…一啲啲（都）」嘅讓步假設。"
+          "mixed_sentence": "嗰片樹林少しでも有個天然石潭，識路嘅行山友先會搵到。",
+          "source_chunk": "奥に",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "奥に",
+            "to": "少しでも"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -229,7 +297,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -250,7 +318,8 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     },
     {
       "sense": "S1",
@@ -261,12 +330,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a72956818c9411dc5b9a4c6560",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "哪怕…少少",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -291,23 +362,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "嗰間舊式餅店啲新鮮酥皮蛋撻好快賣晒，你行開灣仔少しでも順路，就幫我買半打啦。",
-          "why_wrong": "日常輕鬆拜託嘅語氣屬 S1-T1「只要…少少」，套「哪怕…少少」會過度沉重錯配。"
+          "mixed_sentence": "間舖匿喺條少しでも窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "少しでも"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "今次帶埋兩老去自由行，我揀咗間地鐵站出口隔籬嘅酒店，想佢哋行嘅路程少しでも短。",
-          "why_wrong": "表達力求縮短距離嘅改善目標，屬 S2-T1「盡量…少少」，唔係「哪怕…少少」。"
+          "mixed_sentence": "上山頂嗰段石級好少しでも，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "少しでも"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "阿爺住咗入安老院之後成日話悶，我放假就會帶盒點心上去，陪佢少しでも傾下偈解悶。",
-          "why_wrong": "講緊抽時間盡份心意陪伴，屬 S2-T2「幾少都好／少少都好」，唔係假設門檻。"
+          "mixed_sentence": "舊區少しでも石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "少しでも"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "佢做錯咗份報表連累全組人捱夜執手尾，第二朝返到嚟竟然少しでも冇內疚嘅表情。",
-          "why_wrong": "全盤否定語氣應用日文「少しも」，呢度硬套「少しでも」唔自然，亦唔屬「哪怕…少少」。"
+          "mixed_sentence": "嗰片樹林少しでも有個天然石潭，識路嘅行山友先會搵到。",
+          "source_chunk": "奥に",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "奥に",
+            "to": "少しでも"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -328,7 +427,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -349,7 +448,8 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     },
     {
       "sense": "S2",
@@ -360,12 +460,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a7295681b69cf8d93caddde37a",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "盡量…少少",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -390,23 +492,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "舖頭間中會有聽障客人幫襯，我特登買咗本入門書自學，希望日後可以用手語同佢哋少しでも溝通。",
-          "why_wrong": "着重「溝通到幾多得幾多」嘅微少收穫，屬 S2-T2「幾少都好／少少都好」，唔似「盡量…少少」嘅程度優化。"
+          "mixed_sentence": "間舖匿喺條少しでも窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "少しでも"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "佢對花生嚴重過敏，買零食之前一定要睇清楚成分表，少しでも含有花生就會出風癩。",
-          "why_wrong": "表達一丁點觸發就會引發後果嘅低門檻假設，屬 S1 語義，完全唔係「盡量…少少」。"
+          "mixed_sentence": "上山頂嗰段石級好少しでも，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "少しでも"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "貼電話玻璃保護貼要好細心，個芒面少しでも黐住塵埃，貼完都會起氣泡。",
-          "why_wrong": "屬於極易出錯嘅讓步假設，屬 S1-T2「就算…一啲啲（都）」，唔係力求改善嘅目標。"
+          "mixed_sentence": "舊區少しでも石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "少しでも"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "我上網訂咗條牛仔褲今日送到，試上身照鏡覺得條褲腳少しでも長，要拎去改短。",
-          "why_wrong": "單純形容褲腳偏長嘅現狀（日文應用「少し」），無力求改善意圖，唔啱「盡量…少少」。"
+          "mixed_sentence": "嗰片樹林少しでも有個天然石潭，識路嘅行山友先會搵到。",
+          "source_chunk": "奥に",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "奥に",
+            "to": "少しでも"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -427,7 +557,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -448,7 +578,8 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     },
     {
       "sense": "S2",
@@ -459,12 +590,14 @@
       "label": "譯法",
       "page_url_source": "https://app.notion.com/p/42f3b2a7295681b69cf8d93caddde37a",
       "learner_surface": {
-        "show_yifa_short_only": true,
-        "yifa_short": "幾少都好／少少都好",
+        "show_yifa_short_only": false,
         "hide_chunk_name": true,
         "hide_full_cantonese": true,
         "hide_audio": true,
-        "options_are_mixed_sentences": true
+        "options_are_mixed_sentences": true,
+        "show_yifa_short": false,
+        "hide_yifa_short": true,
+        "prompt_only": "以下邊個正確"
       },
       "correct_pool": [
         {
@@ -489,23 +622,51 @@
       "distractor_pool": [
         {
           "id": "D1",
-          "mixed_sentence": "裝修師傅建議拆走門口個舊大鞋櫃，等間客廳睇落少しでも闊落。",
-          "why_wrong": "力求空間程度更進一步優化，屬 S2-T1「盡量…少少」，套唔落「幾少都好／少少都好」。"
+          "mixed_sentence": "間舖匿喺條少しでも窄嘅巷仔最入面，行過唔留神就會睇漏。",
+          "source_chunk": "極く",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "極く",
+            "to": "少しでも"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D2",
-          "mixed_sentence": "飛機起飛前嘅安全檢查馬虎唔得，機件讀數少しでも異常都必須即時停飛覆檢。",
-          "why_wrong": "屬高風險零容忍嘅假設門檻，更似 S1-T3「哪怕…少少」，唔係追求微少收穫。"
+          "mixed_sentence": "上山頂嗰段石級好少しでも，兩個人擦身而過都要側身。",
+          "source_chunk": "狭い",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "狭い",
+            "to": "少しでも"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D3",
-          "mixed_sentence": "買演唱會飛嗰陣網絡速度好關鍵，撳掣少しでも慢咗，好位即刻俾人掃晒。",
-          "why_wrong": "呢句係一慢就會錯失嘅低門檻假設，屬 S1 語義，唔屬「幾少都好／少少都好」。"
+          "mixed_sentence": "舊區少しでも石板地落完雨好滑，着平底鞋行要小心啲。",
+          "source_chunk": "路地の",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "路地の",
+            "to": "少しでも"
+          },
+          "source_pool": "hardswap"
         },
         {
           "id": "D4",
-          "mixed_sentence": "十年冇見嘅中學同學約出嚟敘舊，佢講嘢嘅神態同笑聲竟然少しでも冇變過。",
-          "why_wrong": "表達「完全冇變」應用日文「少しも」，錯用「少しでも」且全無「幾少都好」嘅收穫意思。"
+          "mixed_sentence": "嗰片樹林少しでも有個天然石潭，識路嘅行山友先會搵到。",
+          "source_chunk": "奥に",
+          "source_tid": "S1-T1",
+          "source_eid": "S1-T1-E1",
+          "replace": {
+            "from": "奥に",
+            "to": "少しでも"
+          },
+          "source_pool": "hardswap"
         }
       ],
       "correct_answers_selection": {
@@ -526,7 +687,7 @@
         "correct_k": "random_1_to_3",
         "distractors_count": "4_minus_k",
         "shuffle_options": true,
-        "distractor_source": "ag_pool_only_same_tid"
+        "distractor_source": "hardswap_D1_to_D4"
       },
       "grading": {
         "require_fixed_selection_count_before_check": false,
@@ -547,9 +708,13 @@
           "D1",
           "D2"
         ]
-      }
+      },
+      "author_fields_note": "yifa_short／sense／sense_title／tid／label 只供編輯／核對；v2 學習者題面唔出示。"
     }
   ],
+  "supersedes_quiz_id": "q37-sukoshidemo-mixed-pick-v1",
+  "revision": "v2",
+  "revision_note": "v2（2026-12-08）：題面改「以下邊個正確」、唔再出示譯法短名；干擾改用 hardswap 池 D1–D4（取代舊 AG 錯譯法干擾）。正解池（M13）不變。",
   "not_written_to_notion": true,
   "not_written_to_official_cqo": true,
   "not_written_to_lucid": true,
