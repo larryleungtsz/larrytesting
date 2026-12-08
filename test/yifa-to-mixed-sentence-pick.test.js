@@ -60,7 +60,7 @@ function read(rel) {
 
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const PROMPT = '以下邊個正確';
-const CACHE = '20261209q38rest';
+const CACHE = '20261209q38off';
 const FAIL = '情況不對';
 const TITLE = '譯法 → 揀返日廣混合句';
 const CHUNKS = [
@@ -77,30 +77,10 @@ const CHUNKS = [
 ];
 const PICK_IDS = CHUNKS.map(function (row) { return 'q37-' + row[0] + '-mixed-pick-v2'; });
 const MANIFEST_IDS = [
-  'q38-goku-yifa-grid-palace-v1',
-  'q38-semai-yifa-grid-palace-v1',
-  'q38-rojino-yifa-grid-palace-v1',
-  'q38-okuni-yifa-grid-palace-v1',
-  'q38-hissorito-yifa-grid-palace-v1',
-  'q38-aru-yifa-grid-palace-v1',
-  'q38-misede-yifa-grid-palace-v1',
-  'q38-sukoshidemo-yifa-grid-palace-v1',
-  'q38-kiwonukuto-yifa-grid-palace-v1',
-  'q38-miotoshiteshimau-yifa-grid-palace-v1',
   'pronunciation-contrast-aru-v1',
 ];
 const PRACTICE_IDS = [
-  'q38-goku-yifa-grid-palace-v1',
-  'q38-semai-yifa-grid-palace-v1',
-  'q38-rojino-yifa-grid-palace-v1',
-  'q38-okuni-yifa-grid-palace-v1',
-  'q38-hissorito-yifa-grid-palace-v1',
   'pronunciation-contrast-aru-v1',
-  'q38-aru-yifa-grid-palace-v1',
-  'q38-misede-yifa-grid-palace-v1',
-  'q38-sukoshidemo-yifa-grid-palace-v1',
-  'q38-kiwonukuto-yifa-grid-palace-v1',
-  'q38-miotoshiteshimau-yifa-grid-palace-v1',
 ];
 const CLASSIFY_IDS = CHUNKS.map(function (row) { return 'q37-' + row[0] + '-mixed-classify-v1'; });
 
@@ -354,7 +334,7 @@ test('ten pick quizzes keep the draft pools and stay off the practice group', fu
     }), roman);
   });
   assert.strictEqual(pages, 56);
-  assert.strictEqual(manifest.quizzes.length, 11);
+  assert.strictEqual(manifest.quizzes.length, 1);
   assert.deepStrictEqual(manifest.quizzes.map(function (item) { return item.quiz_id; }), MANIFEST_IDS);
   PICK_IDS.forEach(function (pickId) {
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + pickId + '.json')), pickId);
@@ -371,7 +351,8 @@ test('ten pick quizzes keep the draft pools and stay off the practice group', fu
       item.objective === 'yifa_to_spoken_target' ||
       item.objective === 'name_to_spoken_target' ||
       item.objective === 'form_familiarity' ||
-      item.objective === 'handwriting_shadowing';
+      item.objective === 'handwriting_shadowing' ||
+      item.objective === 'yifa_grid_memory_palace';
   }));
   const aru = manifest.quizzes.filter(function (item) { return item.quiz_id === 'pronunciation-contrast-aru-v1'; });
   assert.strictEqual(aru.length, 1);
@@ -631,6 +612,11 @@ test('a fresh practice queue is only ある Q33; the ten pick quizzes stay off',
     assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
   });
   assert.ok(!due.some(function (meta) { return meta.objective === 'yifa_to_mixed_sentence_pick'; }));
+  assert.ok(!due.some(function (meta) { return meta.objective === 'yifa_grid_memory_palace'; }));
+  assert.ok(!manifest.quizzes.some(function (meta) {
+    return meta.objective === 'yifa_grid_memory_palace' ||
+      String(meta.quiz_id).indexOf('yifa-grid-palace') !== -1;
+  }));
 });
 
 function finish() {
