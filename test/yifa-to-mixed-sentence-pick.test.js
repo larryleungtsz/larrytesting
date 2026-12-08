@@ -60,7 +60,7 @@ function read(rel) {
 
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const PROMPT = '以下邊個正確';
-const CACHE = '20261209q40goku';
+const CACHE = '20261209q39hear';
 const FAIL = '情況不對';
 const TITLE = '譯法 → 揀返日廣混合句';
 const CHUNKS = [

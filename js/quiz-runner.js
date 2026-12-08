@@ -75,6 +75,13 @@
   var CLOZE_SPEAK_OBJECTIVE = 'cloze_speak_chunk';
   var CLOZE_SPEAK_STEP_LABEL = '比1句 → 讀番句 chunk';
   var CLOZE_SPEAK_INSTRUCTION = '請讀出上面空位嘅日文';
+  // After a take, 再錄一次 sits beside 提交 and 重聽自己 stays until 提交.
+  // 提交 passes and posts, and does not auto-play. The slide then shows
+  // 聽正確答案 with no audio player. That tap plays the official chunk
+  // file, the same control becomes 再聽, and a green 下一題 appears beside it.
+  var CLOZE_SUBMIT_LABEL = '提交';
+  var CLOZE_HEAR_LABEL = '聽正確答案';
+  var CLOZE_HEAR_AGAIN_LABEL = '再聽';
   // Q40. Official objective id is still pending. This key is the test-site
   // runner only. The stem keeps the Japanese chunk inside a mixed sentence
   // and that chunk is highlighted. Options are translation short names.
@@ -83,9 +90,6 @@
   var MIXED_STEM_PROMPT = '以上日文部分嘅意思係咩？';
   var MIXED_STEM_FAIL_MESSAGE = '情況不對';
   var MIXED_STEM_SUBMIT_LABEL = '提交';
-  // After 完成 the slide stays. 正確答案 restarts the official chunk file.
-  // 下一題 is the leave control; the pass itself already happened.
-  var CLOZE_REPLAY_LABEL = '正確答案';
   var CLOZE_NEXT_LABEL = '下一題';
   // Flag plus the short text 日文. The flag is never shown alone.
   var NAME_SPOKEN_PROMPT_LABEL = YIFA_JP_FLAG + ' 日文';
@@ -2129,7 +2133,7 @@
    * Q39 is one page. The prompt is the pure Cantonese cloze, blank and all.
    * No Japanese orthography stays in that sentence. The chunk Name, the
    * translation, and the full gloss stay off the slide. Official chunk
-   * audio waits until 完成, then stays on the slide for 正確答案.
+   * audio stays silent until the learner taps 聽正確答案.
    */
   function clozeSpeakSlides(quiz) {
     var chunk = quiz && quiz.chunk && typeof quiz.chunk === 'object' ? quiz.chunk : {};
@@ -2605,9 +2609,9 @@
 
   /**
    * Restart the official chunk file from the beginning. Q39 calls this
-   * from the 完成 tap and again from 正確答案. The element stays on the slide.
-   * Stop, auto-stop, retake, and 跳過 do not call this. A blocked play()
-   * (mobile Safari can reject a one-shot play) leaves 正確答案 in place.
+   * from 聽正確答案 and again from 再聽. The element stays hidden: there
+   * is no player after 提交. Stop, auto-stop, retake, 跳過, and 提交 do
+   * not call this. A blocked play() can be retried with 再聽.
    */
   function replayOfficialChunk(audio) {
     if (!audio) return;
@@ -2616,7 +2620,7 @@
       if (typeof audio.play !== 'function') return;
       var started = audio.play();
       if (started && typeof started.then === 'function') started.then(function () {}, function () {});
-    } catch (err2) { /* 正確答案 stays so the learner can tap again */ }
+    } catch (err2) { /* 再聽 stays so the learner can tap again */ }
   }
 
   /**
@@ -2883,10 +2887,22 @@
       });
     });
 
-    box = el('div', 'record-box');
+    var clozeLayout = spec.layout === 'cloze';
+    var actions = null;
+    box = el('div', clozeLayout ? 'record-box cloze-record-box' : 'record-box');
     box.appendChild(status);
-    box.appendChild(btn);
-    box.appendChild(playback);
+    if (clozeLayout) {
+      // 重聽自己 stays above the pair. 再錄一次 and 提交 share one row
+      // after a take. Before that, 提交 is hidden, so 開始錄音 / 停止錄音
+      // still fill the row alone.
+      actions = el('div', 'cloze-record-actions');
+      actions.appendChild(btn);
+      box.appendChild(playback);
+      box.appendChild(actions);
+    } else {
+      box.appendChild(btn);
+      box.appendChild(playback);
+    }
     parent.appendChild(box);
 
     function dispose() {
@@ -2907,6 +2923,7 @@
     }
     dispose.completedTake = function () { return lastTake; };
     dispose.box = box;
+    dispose.actions = actions;
     return dispose;
   }
 
@@ -5731,58 +5748,66 @@
       if (type === 'cloze_prompt_and_record') {
         // The pure Cantonese cloze is the only prompt. The chunk Name, the
         // translation, and the full gloss stay off this slide. The recorder,
-        // 5s cap, mic skip, and 完成 relay follow Q34. The gray status lines
+        // 5s cap, mic skip, and relay follow Q34. The gray status lines
         // about 評分 and 寄去分析 stay off this slide. Stop, the 5s auto-stop,
         // and 再錄一次 do not download, post, or play the official chunk
-        // file. 完成 posts the current take and passes immediately, then
-        // plays that file. The slide stays up: 正確答案 replays it. 下一題 leaves.
+        // file. 提交 posts the current take and passes immediately, and does
+        // not play that file. The players leave the slide. 聽正確答案 plays
+        // it, then becomes 再聽, and a green 下一題 appears beside it.
         var clozeText = slide.prompt != null ? String(slide.prompt) : '';
         var clozeInstruction = slide.instruction != null ? String(slide.instruction) : CLOZE_SPEAK_INSTRUCTION;
         var clozeChunk = quiz.chunk && typeof quiz.chunk === 'object' ? quiz.chunk : {};
         var clozeName = clozeChunk.name || clozeChunk.text || '';
         var clozeUi = quiz.recording_ui && typeof quiz.recording_ui === 'object' ? quiz.recording_ui : {};
-        var replayLabel = clozeUi.official_replay_label ? String(clozeUi.official_replay_label) : CLOZE_REPLAY_LABEL;
         var nextLabel = clozeUi.continue_label ? String(clozeUi.continue_label) : CLOZE_NEXT_LABEL;
-        var canReplay = slide.play_official_chunk_audio_on_pass !== false && !!slide.chunk_audio_url;
+        var canReplay = !!slide.chunk_audio_url;
         body.appendChild(el('p', 'prompt cloze-speak-prompt', clozeText));
         body.appendChild(el('p', 'yifa-instruction', clozeInstruction));
         var officialAudio = null;
-        var replayWrap = null;
-        var replayBtn = null;
         if (canReplay) {
           officialAudio = document.createElement('audio');
-          officialAudio.controls = true;
+          officialAudio.controls = false;
+          officialAudio.hidden = true;
           officialAudio.preload = 'auto';
           officialAudio.autoplay = false;
           officialAudio.loop = false;
           officialAudio.src = slide.chunk_audio_url;
           officialAudio.setAttribute('data-official-chunk-audio', '1');
-          officialAudio.setAttribute('aria-label', replayLabel);
+          officialAudio.setAttribute('aria-label', CLOZE_HEAR_LABEL);
           try { officialAudio.playsInline = true; } catch (eInline) { /* ignore */ }
           try { officialAudio.setAttribute('playsinline', ''); } catch (eInlineAttr) { /* ignore */ }
-          replayWrap = el('div', 'cloze-official-replay');
-          replayWrap.hidden = true;
-          replayBtn = el('button', 'btn cloze-replay', replayLabel);
-          replayBtn.type = 'button';
-          replayBtn.addEventListener('click', function () {
-            replayOfficialChunk(officialAudio);
-          });
-          replayWrap.appendChild(replayBtn);
-          replayWrap.appendChild(officialAudio);
           if (typeof officialAudio.load === 'function') {
-            try { officialAudio.load(); } catch (eLoad) { /* playback still starts from 完成 or 正確答案 */ }
+            try { officialAudio.load(); } catch (eLoad) { /* 聽正確答案 still calls play() */ }
           }
         }
         var clozeTakes = 0;
         var clozeRecording = false;
         var clozePassed = false;
         var clozeLeft = false;
-        var clozeDone = el('button', 'btn btn-primary', YIFA_DONE_LABEL);
+        var clozeHeard = false;
+        var clozeDone = el('button', 'btn btn-primary cloze-submit', CLOZE_SUBMIT_LABEL);
         clozeDone.type = 'button';
         clozeDone.hidden = true;
-        var clozeNext = el('button', 'btn btn-primary cloze-next', nextLabel);
+        var clozeNext = el('button', 'btn cloze-next', nextLabel);
         clozeNext.type = 'button';
         clozeNext.hidden = true;
+        var hearWrap = el('div', 'cloze-after-submit');
+        hearWrap.hidden = true;
+        var hearBtn = null;
+        if (canReplay) {
+          hearBtn = el('button', 'btn btn-primary cloze-hear', CLOZE_HEAR_LABEL);
+          hearBtn.type = 'button';
+          hearBtn.addEventListener('click', function () {
+            if (!clozePassed || clozeLeft) return;
+            clozeHeard = true;
+            hearBtn.textContent = CLOZE_HEAR_AGAIN_LABEL;
+            clozeNext.hidden = false;
+            try { replayOfficialChunk(officialAudio); } catch (eHear) { /* 再聽 stays */ }
+          });
+          hearWrap.appendChild(hearBtn);
+        }
+        hearWrap.appendChild(clozeNext);
+        if (officialAudio) hearWrap.appendChild(officialAudio);
         clozeDone.addEventListener('click', function () {
           if (clozePassed || clozeLeft || clozeRecording || clozeTakes < 1) return;
           clozePassed = true;
@@ -5791,24 +5816,23 @@
             : null;
           clozeDone.hidden = true;
           if (disposeRecorder && disposeRecorder.box) disposeRecorder.box.hidden = true;
-          if (replayWrap) replayWrap.hidden = false;
-          clozeNext.hidden = false;
-          if (canReplay && officialAudio) {
-            try { replayOfficialChunk(officialAudio); } catch (e16) { /* 正確答案 stays if play() is blocked */ }
-          }
-          if (replayBtn && typeof replayBtn.scrollIntoView === 'function') {
+          hearWrap.hidden = false;
+          if (!canReplay) clozeNext.hidden = false;
+          var focusBtn = hearBtn || clozeNext;
+          if (focusBtn && typeof focusBtn.scrollIntoView === 'function') {
             try {
-              replayBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+              focusBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
             } catch (e17) {
-              try { replayBtn.scrollIntoView(false); } catch (e18) { /* ignore */ }
+              try { focusBtn.scrollIntoView(false); } catch (e18) { /* ignore */ }
             }
           }
           releaseRecorder();
-          try { postQ34Completion(quiz, take); } catch (e15) { /* relay must not block 完成 */ }
+          try { postQ34Completion(quiz, take); } catch (e15) { /* relay must not block 提交 */ }
           if (hooks.onPass) hooks.onPass(quiz);
         });
         clozeNext.addEventListener('click', function () {
           if (!clozePassed || clozeLeft) return;
+          if (canReplay && !clozeHeard) return;
           clozeLeft = true;
           if (officialAudio && typeof officialAudio.pause === 'function') {
             try { officialAudio.pause(); } catch (ePause) { /* ignore */ }
@@ -5824,6 +5848,7 @@
           nameOnly: true,
           quietStatus: true,
           prompt: clozeText,
+          layout: 'cloze',
           onRecording: function () {
             clozeRecording = true;
             clozeDone.hidden = true;
@@ -5849,9 +5874,9 @@
             if (hooks.onSkip) hooks.onSkip(quiz);
           },
         });
-        body.appendChild(clozeDone);
-        if (replayWrap) body.appendChild(replayWrap);
-        body.appendChild(clozeNext);
+        if (disposeRecorder.actions) disposeRecorder.actions.appendChild(clozeDone);
+        else body.appendChild(clozeDone);
+        body.appendChild(hearWrap);
         return;
       }
 
@@ -5919,7 +5944,9 @@
     mixedStemHighlightParts: mixedStemHighlightParts,
     mixedStemToChunkMeaningSlides: mixedStemToChunkMeaningSlides,
     gradeMixedStemSelection: gradeMixedStemSelection,
-    CLOZE_REPLAY_LABEL: CLOZE_REPLAY_LABEL,
+    CLOZE_SUBMIT_LABEL: CLOZE_SUBMIT_LABEL,
+    CLOZE_HEAR_LABEL: CLOZE_HEAR_LABEL,
+    CLOZE_HEAR_AGAIN_LABEL: CLOZE_HEAR_AGAIN_LABEL,
     CLOZE_NEXT_LABEL: CLOZE_NEXT_LABEL,
     drawYueExamplePair: drawYueExamplePair,
     drawYueExamplePage: drawYueExamplePage,
