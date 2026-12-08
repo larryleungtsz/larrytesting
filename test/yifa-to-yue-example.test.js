@@ -1,7 +1,8 @@
 /**
  * Q36 譯法 → 揀返廣東話例子 on the test site.
  * Ten chunk quizzes, 54 pages, registered on goku-semai-roji.
- * The official objective id stays null. Two answers are drawn at runtime.
+ * The official objective id stays null. Each page draws k in {1, 2, 3}
+ * correct answers and (4-k) distractors at runtime.
  *   node test/yifa-to-yue-example.test.js
  */
 'use strict';
@@ -61,16 +62,16 @@ const PROMPT = '以下邊句例子啱';
 const FAIL = '情況不對';
 const TITLE = '譯法 → 揀返廣東話例子 (Q36)';
 const CHUNKS = [
-  ['goku', 1, '極く', 4, 'ecb1e56b8faa9233e11522e1b9bb805cb768e14dfa52cd51847ff2e8f1183552'],
-  ['semai', 2, '狭い', 6, '7e7e41ac59c6b9a63d7908096b0ff208cf139d1e863261ffec17943c47bb9205'],
-  ['rojino', 3, '路地の', 3, 'a1a729b83ecf3ac087c35d055799e01a170dcffe523c14774d6c261054faddc1'],
-  ['okuni', 4, '奥に', 7, 'c4a8e76514beb7c7ceec8ec6e7477d62ebd78b5b0d44f6b5119c463f10e3e15f'],
-  ['hissorito', 5, 'ひっそりと', 5, '4555bfdc902c8966d86ad2d6571419357d9e7a8d7282ba784458a67bac6046f0'],
-  ['aru', 6, 'ある', 8, 'a25a9dde032fee39c1c44e503d01572ad538a3612e5ad9819db8cbeac02ef255'],
-  ['misede', 7, '店で', 7, '44350109822a2fd688cbe503bab4e92db6dec2701463ba387d35c602ac0caa7a'],
-  ['sukoshidemo', 8, '少しでも', 5, '4e1a883989584ac956acc2e15cfebd2e11f805142c7959240916dc196aa086d0'],
-  ['kiwonukuto', 9, '気を抜くと', 5, '80e0f2c5a0f6bb1205f225ec8d4ed227576befdc70dd0fa328b30ca6d80f0918'],
-  ['miotoshiteshimau', 10, '見落としてしまう', 4, '1fb68f44a640e3aa01ec1ba0a2743a5ad619e78dd88c031be5931fb1e437c07e'],
+  ['goku', 1, '極く', 4, 'c069d54c0d5395bbf3b04afbba3fa255bfeecb3666a9cc444af858fde44e2980'],
+  ['semai', 2, '狭い', 6, '9738b2e1ba52941f4b197aacdb6986263e10431daf5f820a079aaa8f93a5f570'],
+  ['rojino', 3, '路地の', 3, '0e69215e0966f119d15bad8000911006d279dae4736707a36327c147314ea64c'],
+  ['okuni', 4, '奥に', 7, '5e36771a0778f4e8ccee82d344ea9b0533eb93463a43e478c9f15b3b45f592b2'],
+  ['hissorito', 5, 'ひっそりと', 5, '8eee6024e7944e4cc5ebd033f870552136ec96d877ea9c410f64461898312373'],
+  ['aru', 6, 'ある', 8, '572caf787e3a6e8f7197b9fdeddd3ea261bbbfd24ce8435b2ddba946a684c844'],
+  ['misede', 7, '店で', 7, '4275230b37c1a962c3326b3aa65a9fa00b9f27d974fd3179b7e90d41adedf987'],
+  ['sukoshidemo', 8, '少しでも', 5, '95eefd9b5ec7f7e9b7b7cbc32855749190885555addbae43f5721c461a806f0a'],
+  ['kiwonukuto', 9, '気を抜くと', 5, 'c6a07ff8705ede726c72b80f26d88390766877c8c13f78570e9818df3d8bc302'],
+  ['miotoshiteshimau', 10, '見落としてしまう', 4, '6dca27a917a406870b33c4477e17072be909e24b9e8658cfd33fdf11c175108c'],
 ];
 
 function loadQuiz(roman) {
@@ -238,7 +239,13 @@ test('ten quizzes keep the draft pools, skips, and pending official id', functio
     assert.strictEqual(quiz.item_spec.prompt.indexOf('場合'), -1);
     assert.strictEqual(quiz.item_spec.option_display_rule.field, 'display_yue');
     assert.strictEqual(quiz.item_spec.option_display_rule.do_not_show_cleaned_yue_to_learner, true);
+    assert.ok(quiz.item_spec.option_display_rule.A_ellipsis_B.indexOf('兩個 ____') !== -1);
+    assert.ok(quiz.item_spec.correct_selection_rule.indexOf('k∈{1,2,3}') !== -1);
+    assert.strictEqual(quiz.item_spec.grading.require_exactly_two_selections_before_check, false);
+    assert.strictEqual(quiz.item_spec.grading.require_fixed_selection_count_before_check, false);
+    assert.strictEqual(quiz.item_spec.grading.pass_requires_all_drawn_correct_and_no_distractors, true);
     assert.strictEqual(quiz.item_spec.grading.on_fail_message, FAIL);
+    assert.strictEqual(quiz.draft_stamp, '20261208-134108');
     assert.strictEqual(quiz.page_order, 'randomizable');
     assert.strictEqual(quiz.pages.length, count);
     assert.strictEqual(quiz.page_count, count);
@@ -250,14 +257,16 @@ test('ten quizzes keep the draft pools, skips, and pending official id', functio
     assert.strictEqual(raw.indexOf('撿'), -1, roman);
     quiz.pages.forEach(function (page) {
       assert.strictEqual(page.correct_pool.length, 3, page.tid);
-      assert.strictEqual(page.distractors.length, 2, page.tid);
+      assert.ok(page.distractor_pool.length >= 3, page.tid);
+      assert.strictEqual(page.distractors.length, page.distractor_pool.length, page.tid);
       assert.strictEqual(page.label, '譯法');
       assert.strictEqual(page.correct_answers_selection.locked, false);
-      assert.strictEqual(page.correct_answers_selection.draw, 2);
+      assert.deepStrictEqual(page.correct_answers_selection.draw_range, [1, 2, 3]);
       assert.notStrictEqual(page.yifa_short, '巷（省去「嘅」）');
       page.correct_pool.concat(page.distractors).forEach(function (item) {
-        assert.strictEqual(String(item.display_yue).split('____').length - 1, 1, page.tid + ' ' + (item.id || item.source_eid));
-        assert.strictEqual(item.blank_occurrences, 1);
+        const blanks = String(item.display_yue).split('____').length - 1;
+        assert.ok(blanks === 1 || blanks === 2, page.tid + ' ' + (item.id || item.source_eid));
+        assert.strictEqual(item.blank_occurrences, blanks);
         assert.strictEqual(item.display_yue.indexOf('＿'), -1);
         assert.notStrictEqual(item.display_yue, item.cleaned_yue);
         assert.notStrictEqual(item.display_yue, item.original_yue);
@@ -326,6 +335,61 @@ test('ten quizzes keep the draft pools, skips, and pending official id', functio
   });
   assert.strictEqual(kept, true);
   assert.strictEqual(read('data/quizzes/yifa-to-yue-example-goku-v1.json').indexOf(oldOriginal), -1);
+
+  const parenShorts = [
+    ['aru', 'S1-T2', '有（存在）'],
+    ['aru', 'S2-T1', '有（擁有）'],
+    ['aru', 'S3-T1', '有（舉行／發生）'],
+    ['aru', 'S4-T1', '有（數量／尺度）'],
+    ['semai', 'S1-T1', '窄（空間）'],
+    ['semai', 'S2-T1', '窄（範圍）'],
+    ['semai', 'S3-T1', '窄（心胸）'],
+    ['okuni', 'S1-T1', '…深處（地方）'],
+    ['okuni', 'S3-T2', '…深處（心理）'],
+  ];
+  parenShorts.forEach(function (row) {
+    const page = loadQuiz(row[0]).pages.filter(function (item) { return item.tid === row[1]; })[0];
+    assert.ok(page, row.join(' '));
+    assert.strictEqual(page.yifa_short, row[2]);
+    page.correct_pool.forEach(function (item) {
+      assert.ok(item.display_yue.indexOf(row[2]) === -1, item.display_yue);
+      assert.ok(item.original_yue.indexOf('（') === -1, item.original_yue);
+    });
+  });
+
+  function poolItem(roman, tid, id) {
+    const page = loadQuiz(roman).pages.filter(function (item) { return item.tid === tid; })[0];
+    return page.correct_pool.filter(function (item) { return item.id === id; })[0];
+  }
+  assert.strictEqual(poolItem('okuni', 'S2-T2', 'S2-T2-E3').display_yue, '棵老松樹啲根____泥土____紮到好實，打十號風球都吹唔冧。');
+  assert.strictEqual(poolItem('okuni', 'S2-T2', 'S2-T2-E3').blank_occurrences, 2);
+  assert.strictEqual(poolItem('misede', 'S2-T1', 'S2-T1-E1').display_yue, '嗰度____專賣二手黑膠唱片嘅____週末成日有發燒友過嚟尋寶。');
+  assert.strictEqual(poolItem('misede', 'S2-T2', 'S2-T2-E2').display_yue, '嗰度____廿四小時營業嘅自助打印____半夜趕唔切交功課都可以落去印。');
+  assert.strictEqual(poolItem('sukoshidemo', 'S1-T1', 'S1-T1-E2').display_yue, '過數輸入戶口號碼，____打錯____就會轉帳失敗甚至過錯俾人。');
+  assert.strictEqual(poolItem('sukoshidemo', 'S1-T3', 'S1-T3-E1').display_yue, '煤氣喉管____漏氣____都唔可以拖，一定要即刻搵合資格師傅檢查。');
+  assert.strictEqual(poolItem('sukoshidemo', 'S2-T1', 'S2-T1-E2').display_yue, '買機票之前我格咗三個網站，都係想飛長途機票價____平____。');
+  assert.strictEqual(poolItem('sukoshidemo', 'S1-T2', 'S1-T2-E1').display_yue, '影夜景長曝光嗰陣，個腳架____郁到____，張相就會鬆郁矇。');
+  const place = loadQuiz('okuni').pages.filter(function (item) { return item.tid === 'S1-T1'; })[0];
+  assert.ok(place.correct_pool.some(function (item) {
+    return item.display_yue === '嗰片樹林____有個天然石潭，識路嘅行山友先會搵到。' && item.blank_occurrences === 1;
+  }));
+  const mind = loadQuiz('okuni').pages.filter(function (item) { return item.tid === 'S3-T2'; })[0];
+  assert.ok(mind.correct_pool.some(function (item) {
+    return item.display_yue === '一聞到陣白蘭花香，童年記憶____嗰啲畫面即刻湧返出嚟。' && item.blank_occurrences === 1;
+  }));
+  assert.strictEqual(mind.yifa_short, '…深處（心理）');
+
+  const inwardMost = loadQuiz('okuni').pages.filter(function (item) { return item.tid === 'S1-T2'; })[0];
+  inwardMost.distractor_pool.forEach(function (item) {
+    assert.notStrictEqual(item.source_chunk, 'ひっそりと');
+    assert.notStrictEqual(item.source_yifa, '靜靜地');
+    assert.ok(item.display_yue.indexOf('靜靜地') === -1);
+  });
+  const replaced = inwardMost.distractor_pool.filter(function (item) { return item.source_eid === 'S2-T1-E1'; })[0];
+  assert.strictEqual(replaced.source_chunk, '見落としてしまう');
+  assert.strictEqual(replaced.source_yifa, '會唔覺意忽略');
+  assert.strictEqual(replaced.display_yue, '做採購預算如果淨係睇眼前報價，長遠保養成本好容易____。');
+  assert.strictEqual(replaced.original_yue, '做採購預算如果淨係睇眼前報價，長遠保養成本好容易會唔覺意忽略。');
 });
 
 test('inherited residuals stay, and the three aligned source_yifa locks are unchanged', function () {
@@ -351,15 +415,15 @@ test('inherited residuals stay, and the three aligned source_yifa locks are unch
   const shop = misede.pages.filter(function (page) { return page.tid === 'S2-T2'; })[0];
   const eye = shop.distractors.filter(function (item) { return item.source_eid === 'S3-T2-E2'; })[0];
   assert.strictEqual(eye.source_chunk, '奥に');
-  assert.strictEqual(eye.source_yifa, '…深處');
-  assert.deepStrictEqual([...eye.source_yifa].map(function (ch) { return ch.codePointAt(0); }), [0x2026, 0x6df1, 0x8655]);
+  assert.strictEqual(eye.source_yifa, '…深處（心理）');
+  assert.deepStrictEqual([...eye.source_yifa].slice(0, 3).map(function (ch) { return ch.codePointAt(0); }), [0x2026, 0x6df1, 0x8655]);
   assert.strictEqual(eye.display_yue, '佢笑住講冇事，但對眼____明顯藏住一絲疲態。');
 
   const kiwo = loadQuiz('kiwonukuto');
   const cavePage = kiwo.pages.filter(function (page) { return page.tid === 'S1-T3'; })[0];
   const cave = cavePage.distractors.filter(function (item) { return item.source_eid === 'S1-T1-E2'; })[0];
   assert.strictEqual(cave.source_chunk, '奥に');
-  assert.strictEqual(cave.source_yifa, '…深處');
+  assert.strictEqual(cave.source_yifa, '…深處（地方）');
   assert.strictEqual(cave.display_yue, '石灰岩洞____長滿鐘乳石，入面氣溫比出面涼成五六度。');
 
   const tailorPage = kiwo.pages.filter(function (page) { return page.tid === 'S1-T2'; })[0];
@@ -368,27 +432,60 @@ test('inherited residuals stay, and the three aligned source_yifa locks are unch
   assert.strictEqual(tailor.source_yifa, '係一間…舖，');
   assert.ok([...tailor.source_yifa].some(function (ch) { return ch.codePointAt(0) === 0x8216; }));
   assert.ok(![...tailor.source_yifa].some(function (ch) { return ch.codePointAt(0) === 0x92ea; }));
-  assert.strictEqual(tailor.display_yue, '嗰度____由度身到起貨大概要等三個禮拜。');
+  assert.strictEqual(tailor.display_yue, '嗰度____採用全預約制嘅手工西裝____由度身到起貨大概要等三個禮拜。');
+  assert.strictEqual(tailor.blank_occurrences, 2);
 });
 
-test('each attempt draws two of three and can leave any one of the pool out', function () {
+test('grading accepts only the drawn correct lines for k of 1, 2, or 3', function () {
+  const a = '甲____';
+  const b = '乙____';
+  const c = '丙____';
+  const d = '丁____';
+  assert.strictEqual(QuizRunner.gradeYueExampleSelection([a], [a]), true);
+  assert.strictEqual(QuizRunner.gradeYueExampleSelection([], [a]), false);
+  assert.strictEqual(QuizRunner.gradeYueExampleSelection([a, d], [a]), false);
+  assert.strictEqual(QuizRunner.gradeYueExampleSelection([a, b], [a, b]), true);
+  assert.strictEqual(QuizRunner.gradeYueExampleSelection([a], [a, b]), false);
+  assert.strictEqual(QuizRunner.gradeYueExampleSelection([a, b, d], [a, b]), false);
+  assert.strictEqual(QuizRunner.gradeYueExampleSelection([a, b, c], [a, b, c]), true);
+  assert.strictEqual(QuizRunner.gradeYueExampleSelection([a, b], [a, b, c]), false);
+  assert.strictEqual(QuizRunner.gradeYueExampleSelection([a, b, c, d], [a, b, c]), false);
+  assert.strictEqual(QuizRunner.gradeYueExampleSelection([], []), false);
+  assert.strictEqual(QuizRunner.gradeYueExampleSelection([a, b, c, d], [a, b, c, d]), false);
+});
+
+test('each attempt draws k of 1, 2, or 3 and fills the other options from the distractor pool', function () {
   const quiz = loadQuiz('goku');
   const page = quiz.pages[0];
   const pool = page.correct_pool.map(function (item) { return item.display_yue; });
-  const distractors = page.distractors.map(function (item) { return item.display_yue; });
-  const leftOut = {};
-  for (let n = 0; n < 40; n++) {
-    const drawn = QuizRunner.drawYueExamplePair(page.correct_pool);
-    assert.strictEqual(drawn.length, 2);
-    drawn.forEach(function (text) {
+  const distractors = page.distractor_pool.map(function (item) { return item.display_yue; });
+  const seenK = {};
+  const leftOutCorrect = {};
+  const leftOutDistractor = {};
+  for (let n = 0; n < 80; n++) {
+    const drawn = QuizRunner.drawYueExamplePage(page);
+    assert.ok(drawn.k === 1 || drawn.k === 2 || drawn.k === 3);
+    assert.strictEqual(drawn.correct.length, drawn.k);
+    assert.strictEqual(drawn.distractors.length, 4 - drawn.k);
+    seenK[drawn.k] = true;
+    drawn.correct.forEach(function (text) {
       assert.ok(pool.indexOf(text) !== -1, text);
     });
-    assert.notStrictEqual(drawn[0], drawn[1]);
-    const missing = pool.filter(function (text) { return drawn.indexOf(text) === -1; });
-    assert.strictEqual(missing.length, 1);
-    leftOut[missing[0]] = true;
+    drawn.distractors.forEach(function (text) {
+      assert.ok(distractors.indexOf(text) !== -1, text);
+    });
+    assert.strictEqual(new Set(drawn.correct.concat(drawn.distractors)).size, 4);
+    pool.filter(function (text) { return drawn.correct.indexOf(text) === -1; }).forEach(function (text) {
+      leftOutCorrect[text] = true;
+    });
+    distractors.filter(function (text) { return drawn.distractors.indexOf(text) === -1; }).forEach(function (text) {
+      leftOutDistractor[text] = true;
+    });
   }
-  assert.strictEqual(Object.keys(leftOut).length, 3);
+  assert.deepStrictEqual(Object.keys(seenK).sort(), ['1', '2', '3']);
+  assert.strictEqual(Object.keys(leftOutCorrect).length, 3);
+  assert.strictEqual(Object.keys(leftOutDistractor).length, 3);
+
   const seenOrder = {};
   for (let n = 0; n < 24; n++) {
     const slides = QuizRunner.yifaToYueExampleSlides(quiz);
@@ -406,9 +503,13 @@ test('each attempt draws two of three and can leave any one of the pool out', fu
       assert.strictEqual(slide.label, '譯法');
       assert.strictEqual(slide.instruction, PROMPT);
       assert.strictEqual(slide.fail_message, FAIL);
-      assert.strictEqual(slide.correct.length, 2);
-      assert.strictEqual(slide.distractors.length, 2);
-      assert.deepStrictEqual(slide.distractors, source.distractors.map(function (item) { return item.display_yue; }));
+      assert.strictEqual(slide.draw_k, slide.correct.length);
+      assert.ok(slide.correct.length >= 1 && slide.correct.length <= 3);
+      assert.strictEqual(slide.correct.length + slide.distractors.length, 4);
+      const correctPool = source.correct_pool.map(function (item) { return item.display_yue; });
+      const distractorPool = source.distractor_pool.map(function (item) { return item.display_yue; });
+      slide.correct.forEach(function (text) { assert.ok(correctPool.indexOf(text) !== -1); });
+      slide.distractors.forEach(function (text) { assert.ok(distractorPool.indexOf(text) !== -1); });
       const texts = slide.correct.concat(slide.distractors);
       assert.strictEqual(new Set(texts).size, 4);
       source.correct_pool.concat(source.distractors).forEach(function (item) {
@@ -416,7 +517,8 @@ test('each attempt draws two of three and can leave any one of the pool out', fu
         assert.ok(texts.indexOf(item.cleaned_yue) === -1);
       });
       texts.forEach(function (text) {
-        assert.strictEqual(text.split('____').length - 1, 1, text);
+        const blanks = text.split('____').length - 1;
+        assert.ok(blanks === 1 || blanks === 2, text);
       });
       assert.ok(slide.yifa_short.indexOf(quiz.chunk.text) === -1);
       assert.ok(slide.instruction.indexOf(quiz.chunk.text) === -1);
@@ -426,10 +528,27 @@ test('each attempt draws two of three and can leave any one of the pool out', fu
     });
   }
   assert.ok(Object.keys(seenOrder).length > 1);
-  assert.deepStrictEqual(distractors.length, 2);
+  assert.ok(distractors.length >= 3);
 });
 
-test('submit checks two selections and does not reveal the answers', function () {
+test('a page that still says draw 2 keeps exactly two answers and two distractors', function () {
+  const quiz = JSON.parse(JSON.stringify(loadQuiz('goku')));
+  quiz.pages.forEach(function (page) {
+    page.correct_answers_selection = { method: 'runtime_random_draw', draw: 2, locked: false };
+    page.distractors = page.distractors.slice(0, 2);
+    delete page.distractor_pool;
+  });
+  for (let n = 0; n < 12; n++) {
+    const slides = QuizRunner.yifaToYueExampleSlides(quiz);
+    assert.strictEqual(slides.length, quiz.pages.length);
+    slides.forEach(function (slide) {
+      assert.strictEqual(slide.correct.length, 2);
+      assert.strictEqual(slide.distractors.length, 2);
+    });
+  }
+});
+
+test('submit requires every drawn correct line, rejects distractors, and does not reveal the answers', function () {
   installDom();
   const quiz = loadQuiz('goku');
   const previous = Math.random;
@@ -439,6 +558,9 @@ test('submit checks two selections and does not reveal the answers', function ()
   let slides;
   try {
     slides = QuizRunner.yifaToYueExampleSlides(quiz);
+    assert.strictEqual(slides[0].draw_k, 1);
+    assert.strictEqual(slides[0].correct.length, 1);
+    assert.strictEqual(slides[0].distractors.length, 3);
     rootNode = document.createElement('div');
     QuizRunner.run(quiz, rootNode, {
       onPass: function () { passed += 1; },
@@ -459,6 +581,7 @@ test('submit checks two selections and does not reveal the answers', function ()
     assert.strictEqual(label.textContent, '譯法');
     assert.strictEqual(prompt.textContent, slides[0].yifa_short);
     assert.strictEqual(instruction.textContent, PROMPT);
+    assert.ok(instruction.textContent.indexOf('邊兩句') === -1);
     assert.ok(statusText(rootNode).indexOf(TITLE) !== -1, statusText(rootNode));
     assert.ok(statusText(rootNode).indexOf('步驟 1/4') !== -1, statusText(rootNode));
     assert.ok(statusText(rootNode).indexOf('yifa_to_yue_example') === -1);
@@ -486,9 +609,6 @@ test('submit checks two selections and does not reveal the answers', function ()
     const correctButton = buttons.filter(function (node) {
       return node.textContent === slides[0].correct[0];
     })[0];
-    const otherCorrect = buttons.filter(function (node) {
-      return node.textContent === slides[0].correct[1];
-    })[0];
     const wrongButton = buttons.filter(function (node) {
       return node.textContent === slides[0].distractors[0];
     })[0];
@@ -499,35 +619,24 @@ test('submit checks two selections and does not reveal the answers', function ()
     assert.strictEqual(feedback(rootNode).textContent, FAIL);
     assert.ok(statusText(rootNode).indexOf('步驟 1/4') !== -1);
 
-    correctButton.click();
-    assert.strictEqual(feedback(rootNode).textContent, '');
+    wrongButton.click();
     submit.click();
     assert.strictEqual(passed, 0);
     assert.strictEqual(feedback(rootNode).textContent, FAIL);
-    assert.ok(statusText(rootNode).indexOf('步驟 1/4') !== -1);
     buttons.forEach(function (node) {
       assert.ok(String(node.className).indexOf('correct') === -1);
       assert.ok(node.textContent.indexOf('正確') === -1);
     });
-    assert.strictEqual(feedback(rootNode).textContent, FAIL);
     assert.strictEqual(buttons.map(function (node) { return node.textContent; }).join('\n'), optionText);
 
-    wrongButton.click();
+    correctButton.click();
     submit.click();
     assert.strictEqual(passed, 0);
     assert.strictEqual(feedback(rootNode).textContent, FAIL);
     assert.ok(statusText(rootNode).indexOf('步驟 1/4') !== -1);
 
-    otherCorrect.click();
-    assert.strictEqual(passed, 0);
-    assert.ok(statusText(rootNode).indexOf('步驟 1/4') !== -1);
-    submit.click();
-    assert.strictEqual(passed, 0);
-    assert.strictEqual(feedback(rootNode).textContent, FAIL);
-
     wrongButton.click();
     assert.strictEqual(passed, 0);
-    assert.ok(statusText(rootNode).indexOf('步驟 1/4') !== -1);
     submit.click();
     assert.strictEqual(passed, 0);
     assert.ok(statusText(rootNode).indexOf('步驟 2/4') !== -1, statusText(rootNode));
@@ -542,40 +651,77 @@ test('submit checks two selections and does not reveal the answers', function ()
   assert.ok(rootNode);
 });
 
-test('both drawn answers pass the page, and the last page finishes the quiz', function () {
+test('each drawn k passes only the exact correct set, and the last page finishes the quiz', function () {
   installDom();
   const quiz = loadQuiz('rojino');
-  const previous = Math.random;
-  Math.random = function () { return 0; };
-  let passed = 0;
-  let rootNode;
-  const slides = QuizRunner.yifaToYueExampleSlides(quiz);
-  try {
-    rootNode = document.createElement('div');
-    QuizRunner.run(quiz, rootNode, { onPass: function () { passed += 1; } });
-    slides.forEach(function (slide, index) {
-      const buttons = choices(rootNode);
-      assert.strictEqual(buttons.length, 4, 'page ' + index);
-      buttons.forEach(function (node) {
-        if (slide.correct.indexOf(node.textContent) !== -1) node.click();
-      });
-      assert.strictEqual(passed, 0);
-      submitButton(rootNode).click();
-      if (index < slides.length - 1) {
-        assert.strictEqual(passed, 0);
-        assert.ok(statusText(rootNode).indexOf('步驟 ' + (index + 2) + '/' + slides.length) !== -1);
+  const rounds = [
+    { random: 0, k: 1 },
+    { random: 0.5, k: 2 },
+    { random: 0.99, k: 3 },
+  ];
+  function runRound(round) {
+    return new Promise(function (resolve) {
+      const previous = Math.random;
+      Math.random = function () { return round.random; };
+      let passed = 0;
+      let rootNode;
+      const slides = QuizRunner.yifaToYueExampleSlides(quiz);
+      try {
+        slides.forEach(function (slide) {
+          assert.strictEqual(slide.draw_k, round.k, 'k ' + round.k);
+          assert.strictEqual(slide.correct.length, round.k);
+          assert.strictEqual(slide.distractors.length, 4 - round.k);
+        });
+        rootNode = document.createElement('div');
+        QuizRunner.run(quiz, rootNode, { onPass: function () { passed += 1; } });
+        slides.forEach(function (slide, index) {
+          const buttons = choices(rootNode);
+          assert.strictEqual(buttons.length, 4, 'page ' + index + ' k ' + round.k);
+          const wrong = buttons.filter(function (node) {
+            return slide.distractors.indexOf(node.textContent) !== -1;
+          })[0];
+          if (slide.correct.length > 1) {
+            buttons.forEach(function (node) {
+              if (node.textContent === slide.correct[0]) node.click();
+            });
+            submitButton(rootNode).click();
+            assert.strictEqual(passed, 0);
+            assert.strictEqual(feedback(rootNode).textContent, FAIL);
+            buttons.forEach(function (node) {
+              if (node.textContent === slide.correct[0]) node.click();
+            });
+          }
+          wrong.click();
+          submitButton(rootNode).click();
+          assert.strictEqual(passed, 0);
+          assert.strictEqual(feedback(rootNode).textContent, FAIL);
+          buttons.forEach(function (node) {
+            assert.ok(String(node.className).indexOf('correct') === -1);
+          });
+          wrong.click();
+          buttons.forEach(function (node) {
+            if (slide.correct.indexOf(node.textContent) !== -1) node.click();
+          });
+          assert.strictEqual(passed, 0);
+          submitButton(rootNode).click();
+          if (index < slides.length - 1) {
+            assert.strictEqual(passed, 0);
+            assert.ok(statusText(rootNode).indexOf('步驟 ' + (index + 2) + '/' + slides.length) !== -1);
+          }
+        });
+      } finally {
+        Math.random = previous;
       }
+      setTimeout(function () {
+        assert.strictEqual(passed, 1, 'k ' + round.k);
+        assert.strictEqual(feedback(rootNode).textContent, '正確！');
+        resolve();
+      }, 450);
     });
-  } finally {
-    Math.random = previous;
   }
-  return new Promise(function (resolve) {
-    setTimeout(function () {
-      assert.strictEqual(passed, 1);
-      assert.strictEqual(feedback(rootNode).textContent, '正確！');
-      resolve();
-    }, 450);
-  });
+  return rounds.reduce(function (chain, round) {
+    return chain.then(function () { return runRound(round); });
+  }, Promise.resolve());
 });
 
 function finish() {
