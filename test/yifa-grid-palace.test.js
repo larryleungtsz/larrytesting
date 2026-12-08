@@ -1,6 +1,7 @@
 /**
  * Q38 譯法格 → Memory Palace for the 路地／極く group.
- * Ten chunk quizzes are registered beside pronunciation-contrast-aru-v1.
+ * Ten chunk quizzes stay on disk and out of goku-semai-roji.
+ * The practice manifest keeps pronunciation-contrast-aru-v1 only.
  *   node test/yifa-grid-palace.test.js
  */
 'use strict';
@@ -175,12 +176,11 @@ function byRole(rootNode, role) {
   });
 }
 
-test('極く palace is registered beside ある and keeps the fixed grid', function () {
+test('極く palace stays on disk, off the practice group, and keeps the fixed grid', function () {
   installStorage();
   const quiz = loadQuiz();
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  const groups = JSON.parse(read('data/groups.json'));
   assert.strictEqual(quiz.quiz_id, QUIZ_ID);
   assert.strictEqual(quiz.objective, QuizRunner.PALACE_OBJECTIVE);
   assert.strictEqual(quiz.official_objective_id, null);
@@ -230,24 +230,13 @@ test('極く palace is registered beside ある and keeps the fixed grid', funct
     });
   });
   const ids = manifest.quizzes.map(function (meta) { return meta.quiz_id; });
-  assert.deepStrictEqual(ids, [
-    QUIZ_ID,
-    'q38-semai-yifa-grid-palace-v1',
-    'q38-rojino-yifa-grid-palace-v1',
-    'q38-okuni-yifa-grid-palace-v1',
-    'q38-hissorito-yifa-grid-palace-v1',
-    'q38-aru-yifa-grid-palace-v1',
-    'q38-misede-yifa-grid-palace-v1',
-    'q38-sukoshidemo-yifa-grid-palace-v1',
-    'q38-kiwonukuto-yifa-grid-palace-v1',
-    'q38-miotoshiteshimau-yifa-grid-palace-v1',
-    'pronunciation-contrast-aru-v1',
-  ]);
-  const meta = manifest.quizzes[0];
-  assert.strictEqual(meta.objective, 'yifa_grid_memory_palace');
-  assert.strictEqual(meta.chunk_id, 1);
-  assert.strictEqual(meta.file, 'data/quizzes/' + QUIZ_ID + '.json');
-  assert.strictEqual(meta.sentence, groups.groups[0].sentence);
+  assert.deepStrictEqual(ids, ['pronunciation-contrast-aru-v1']);
+  assert.strictEqual(manifest.quizzes.filter(function (meta) {
+    return meta.objective === 'yifa_grid_memory_palace' ||
+      String(meta.quiz_id).indexOf('yifa-grid-palace') !== -1;
+  }).length, 0);
+  assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + QUIZ_ID + '.json')));
+  assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === QUIZ_ID; }));
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/pronunciation-contrast-aru-v1.json')));
   assert.deepStrictEqual(schedule.chunk_schedule.yifa_grid_memory_palace, ['T01']);
   assert.ok(!schedule.passage_schedule.yifa_grid_memory_palace);
@@ -256,8 +245,8 @@ test('極く palace is registered beside ある and keeps the fixed grid', funct
   assert.ok(groupJs.indexOf("item.meta.objective === 'yifa_grid_memory_palace') return;") !== -1);
   assert.ok(groupJs.indexOf('Progress.markPassed(item.meta.quiz_id, item.dueStages, nowIso)') !== -1);
   assert.ok(groupJs.indexOf(QuizRunner.PALACE_STEP_LABEL) !== -1);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261209q38rest') !== -1);
-  assert.ok(read('group.html').indexOf('css/app.css?v=20261209q38rest') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261209q38off') !== -1);
+  assert.ok(read('group.html').indexOf('css/app.css?v=20261209q38off') !== -1);
   assert.ok(/\.palace-cell \{[^}]*font-size:\s*1\.25rem/.test(read('css/app.css')));
   assert.strictEqual(QuizRunner.PALACE_STORAGE_KEY, 'website-manager-q38-palace-v1-test');
 });
@@ -615,11 +604,12 @@ test('the other nine palace quizzes keep color, seed, seats, and locked gloss #1
   const colors = { '#E53935': true };
   REMAINING.forEach(function (spec) {
     const quiz = loadById(spec.quiz_id);
-    const meta = manifest.quizzes.filter(function (item) { return item.quiz_id === spec.quiz_id; })[0];
-    assert.ok(meta, spec.quiz_id);
-    assert.strictEqual(meta.objective, 'yifa_grid_memory_palace');
-    assert.strictEqual(meta.chunk_id, spec.chunk_id);
-    assert.strictEqual(meta.file, 'data/quizzes/' + spec.quiz_id + '.json');
+    assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + spec.quiz_id + '.json')), spec.quiz_id);
+    assert.ok(!manifest.quizzes.some(function (item) {
+      return item.quiz_id === spec.quiz_id ||
+        item.file === 'data/quizzes/' + spec.quiz_id + '.json' ||
+        item.objective === 'yifa_grid_memory_palace';
+    }), spec.quiz_id);
     assert.strictEqual(quiz.quiz_id, spec.quiz_id);
     assert.strictEqual(quiz.objective, QuizRunner.PALACE_OBJECTIVE);
     assert.strictEqual(quiz.official_objective_id, null);
