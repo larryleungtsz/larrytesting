@@ -470,7 +470,16 @@ test('the shipped Q35 quiz keeps the locked name, instruction, and filename', fu
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), [
     'q39-cloze-speak-chunk-goku-v1',
+    'q39-cloze-speak-chunk-semai-v1',
+    'q39-cloze-speak-chunk-rojino-v1',
+    'q39-cloze-speak-chunk-okuni-v1',
+    'q39-cloze-speak-chunk-hissorito-v1',
+    'q39-cloze-speak-chunk-aru-v1',
     'pronunciation-contrast-aru-v1',
+    'q39-cloze-speak-chunk-misede-v1',
+    'q39-cloze-speak-chunk-sukoshidemo-v1',
+    'q39-cloze-speak-chunk-kiwonukuto-v1',
+    'q39-cloze-speak-chunk-miotoshiteshimau-v1',
   ]);
   [
     'q37-goku-mixed-classify-v1',

@@ -364,7 +364,7 @@ test('legacy progress.sentences migrates on load and advance keeps the mirror', 
 test('manifest has no sentence-layer quizzes; a fresh sentence unit is still due at T01', function () {
   const now = Date.parse('2026-11-03T00:00:00.000Z');
   const fresh = { stageIndex: 0, lastCompletedAt: null };
-  assert.strictEqual(manifest.quizzes.length, 2);
+  assert.strictEqual(manifest.quizzes.length, 11);
   const liveObjectives = {};
   manifest.quizzes.forEach(function (q) {
     liveObjectives[q.objective] = true;
@@ -380,6 +380,15 @@ test('manifest has no sentence-layer quizzes; a fresh sentence unit is still due
   assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'mixed_sentence_to_yifa_classification'; }));
   assert.deepStrictEqual(manifest.quizzes.map(function (q) { return q.quiz_id; }), [
     'q39-cloze-speak-chunk-goku-v1',
+    'q39-cloze-speak-chunk-semai-v1',
+    'q39-cloze-speak-chunk-rojino-v1',
+    'q39-cloze-speak-chunk-okuni-v1',
+    'q39-cloze-speak-chunk-hissorito-v1',
+    'q39-cloze-speak-chunk-aru-v1',
+    'q39-cloze-speak-chunk-misede-v1',
+    'q39-cloze-speak-chunk-sukoshidemo-v1',
+    'q39-cloze-speak-chunk-kiwonukuto-v1',
+    'q39-cloze-speak-chunk-miotoshiteshimau-v1',
     'pronunciation-contrast-aru-v1',
   ]);
   [
