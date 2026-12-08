@@ -1583,20 +1583,94 @@
   }
 
   /**
-   * Two blanked Yue lines from a page pool. The third stays out of the
-   * options. The pair is not stored on the quiz. Learner text is display_yue
-   * (the short name replaced by ____). cleaned_yue is not shown.
+   * Two blanked Yue lines from a page pool. Kept for a quiz that still
+   * says draw: 2. The 134108 pages use drawYueExamplePage instead.
+   * Learner text is display_yue. cleaned_yue is not shown.
    */
   function drawYueExamplePair(pool) {
     return shuffle(displayYueTexts(pool)).slice(0, 2);
   }
 
+  function yueExampleDistractorPool(page) {
+    if (page && page.distractor_pool && page.distractor_pool.length) return page.distractor_pool;
+    return (page && page.distractors) || [];
+  }
+
+  /**
+   * 134108 pages list draw_range [1, 2, 3]. A file that only says draw: 2
+   * still draws exactly two.
+   */
+  function yueExampleDrawRange(page) {
+    var sel = page && page.correct_answers_selection ? page.correct_answers_selection : {};
+    var nums = [];
+    var range = Array.isArray(sel.draw_range) ? sel.draw_range : [];
+    range.forEach(function (n) {
+      var v = Number(n);
+      if (v === 1 || v === 2 || v === 3) nums.push(v);
+    });
+    if (!nums.length && sel.draw_min != null && sel.draw_max != null) {
+      var min = Number(sel.draw_min);
+      var max = Number(sel.draw_max);
+      for (var n = min; n <= max; n++) {
+        if (n === 1 || n === 2 || n === 3) nums.push(n);
+      }
+    }
+    if (!nums.length && Number(sel.draw) === 2) return [2];
+    if (!nums.length) return [1, 2, 3];
+    return nums;
+  }
+
+  /**
+   * Four options. k is random in the page draw range, from the correct
+   * pool. The other 4−k lines come from the distractor pool. The draw is
+   * not stored on the quiz. Learner text is display_yue (____ blanks,
+   * two blanks when both sides of an A…B short appear).
+   */
+  function drawYueExamplePage(page) {
+    var correctPool = displayYueTexts(page && page.correct_pool);
+    var distractorPool = displayYueTexts(yueExampleDistractorPool(page));
+    var range = yueExampleDrawRange(page).filter(function (k) {
+      return k <= correctPool.length && (4 - k) <= distractorPool.length;
+    });
+    if (!range.length) return null;
+    var k = range[Math.floor(Math.random() * range.length)];
+    return {
+      k: k,
+      correct: shuffle(correctPool).slice(0, k),
+      distractors: shuffle(distractorPool).slice(0, 4 - k),
+    };
+  }
+
+  /**
+   * Pass only when the selection is exactly the lines drawn this time.
+   * k may be 1, 2, or 3. A missing correct line or any distractor fails.
+   * Empty, zero, and more than three correct lines are not a pass.
+   */
+  function gradeYueExampleSelection(selected, correct) {
+    var wanted = [];
+    (correct || []).forEach(function (text) {
+      if (text == null || String(text) === '') return;
+      var line = String(text);
+      if (wanted.indexOf(line) === -1) wanted.push(line);
+    });
+    if (wanted.length < 1 || wanted.length > 3) return false;
+    var picked = [];
+    var list = selected instanceof Set ? Array.from(selected) : (selected || []);
+    list.forEach(function (text) {
+      if (text == null || String(text) === '') return;
+      var line = String(text);
+      if (picked.indexOf(line) === -1) picked.push(line);
+    });
+    if (picked.length !== wanted.length) return false;
+    return picked.every(function (item) { return wanted.indexOf(item) !== -1; });
+  }
+
   /**
    * Q36. One page per confirmed translation. Page order is shuffled.
-   * Each page draws two of its three display_yue lines as the answers and
-   * keeps the draft's two distractors. The prompt is the locked sentence.
-   * The Japanese chunk name, Japanese examples, and audio are not placed
-   * on the slide.
+   * Each page draws k∈{1,2,3} display_yue lines as the answers and
+   * (4−k) lines from that page's distractor pool. The prompt is the
+   * locked sentence. The Japanese chunk name, Japanese examples, and
+   * audio are not placed on the slide.
    */
   function yifaToYueExampleSlides(quiz) {
     var spec = quiz && quiz.item_spec ? quiz.item_spec : {};
@@ -1608,18 +1682,16 @@
     var slides = [];
     pages.forEach(function (page) {
       if (!page) return;
-      var pool = displayYueTexts(page.correct_pool);
-      var distractors = displayYueTexts(page.distractors);
-      if (pool.length < 2 || distractors.length < 2) return;
-      var drawn = drawYueExamplePair(page.correct_pool);
-      if (drawn.length !== 2) return;
+      var drawn = drawYueExamplePage(page);
+      if (!drawn || drawn.correct.length + drawn.distractors.length !== 4) return;
       slides.push({
         type: 'yifa_yue_example',
         yifa_short: page.yifa_short != null ? String(page.yifa_short) : '',
         label: page.label != null && String(page.label) !== '' ? String(page.label) : YUE_EXAMPLE_SENSE_LABEL,
         instruction: YUE_EXAMPLE_PROMPT,
-        correct: drawn,
-        distractors: distractors,
+        correct: drawn.correct,
+        distractors: drawn.distractors,
+        draw_k: drawn.k,
         fail_message: failMessage,
         tid: page.tid != null ? String(page.tid) : '',
         sense: page.sense != null ? String(page.sense) : '',
@@ -3627,10 +3699,10 @@
 
     /**
      * Q36. Four blanked Yue choices (display_yue). The learner selects, then 提交.
-     * The second selection does not grade. Pass only when the selection
-     * is exactly the two lines drawn for this page. Any other count, or
-     * a wrong line, shows the fail line and stays here. The right lines
-     * are not marked.
+     * Choosing a line does not grade. Pass only when every line drawn as
+     * correct this time is selected and no distractor is. k is 1, 2, or 3,
+     * so the required count is not fixed. Any other selection shows the
+     * fail line and stays here. The right lines are not marked.
      */
     function mountYifaYueExample(slide) {
       var label = slide.label || YUE_EXAMPLE_SENSE_LABEL;
@@ -3638,7 +3710,6 @@
       body.appendChild(el('p', 'prompt yifa-prompt', slide.yifa_short || ''));
       if (slide.instruction) body.appendChild(el('p', 'instruction', slide.instruction));
       var correct = (slide.correct || []).map(function (text) { return String(text); });
-      var correctSet = new Set(correct);
       var distractors = (slide.distractors || []).map(function (text) { return String(text); });
       var options = shuffle(correct.concat(distractors));
       var selected = new Set();
@@ -3665,11 +3736,7 @@
       submit.type = 'button';
       submit.addEventListener('click', function () {
         if (advancing) return;
-        var exact =
-          correctSet.size === 2 &&
-          selected.size === correctSet.size &&
-          Array.from(selected).every(function (item) { return correctSet.has(item); });
-        if (exact) {
+        if (gradeYueExampleSelection(selected, correct)) {
           advancing = true;
           idx++;
           renderSlide();
@@ -4655,6 +4722,8 @@
     yifaToSpokenSlides: yifaToSpokenSlides,
     nameToSpokenSlides: nameToSpokenSlides,
     drawYueExamplePair: drawYueExamplePair,
+    drawYueExamplePage: drawYueExamplePage,
+    gradeYueExampleSelection: gradeYueExampleSelection,
     yifaToYueExampleSlides: yifaToYueExampleSlides,
     YUE_EXAMPLE_OBJECTIVE: YUE_EXAMPLE_OBJECTIVE,
     YUE_EXAMPLE_STEP_LABEL: YUE_EXAMPLE_STEP_LABEL,
