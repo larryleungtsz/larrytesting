@@ -564,7 +564,8 @@
   /**
    * Explicit same-chunk objective order. When two due quizzes use
    * objectives that are both in this list, the earlier entry is practiced
-   * first. Q37 mixed_sentence_to_yifa_classification stays ahead of
+   * first. Q37 yifa_to_mixed_sentence_pick stays ahead of the older
+   * Q37 mixed_sentence_to_yifa_classification, which stays ahead of
    * Q36 yifa_to_yue_example, which stays ahead of Q34
    * yifa_to_spoken_target, which stays ahead of Q33
    * pronunciation_contrast. Alphabetical localeCompare would put Q33
@@ -573,6 +574,7 @@
    * objectives stay where they were.
    */
   const OBJECTIVE_PRACTICE_ORDER = [
+    'yifa_to_mixed_sentence_pick',
     'mixed_sentence_to_yifa_classification',
     'yifa_to_yue_example',
     'yifa_to_spoken_target',

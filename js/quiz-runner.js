@@ -50,6 +50,14 @@
   var YUE_EXAMPLE_FAIL_MESSAGE = '情況不對';
   // Locked in-quiz prompt. 揀 in the title is U+63C0. This line is not 「邊兩句」.
   var YUE_EXAMPLE_PROMPT = '以下邊句例子啱';
+  // Q37 pick. The official objective id is still pending. This key is the
+  // test-site runner only. Options are mixed JP–Yue sentences, not the
+  // older classification bins and not blanked Yue.
+  var MIXED_PICK_OBJECTIVE = 'yifa_to_mixed_sentence_pick';
+  var MIXED_PICK_STEP_LABEL = '譯法 → 揀返日廣混合句';
+  var MIXED_PICK_SENSE_LABEL = '譯法';
+  var MIXED_PICK_FAIL_MESSAGE = '情況不對';
+  var MIXED_PICK_PROMPT = '以下邊句例子啱';
   // Flag plus the short text 日文. The flag is never shown alone.
   var NAME_SPOKEN_PROMPT_LABEL = YIFA_JP_FLAG + ' 日文';
   // One sentence. Pointing emoji is U+261D U+1F3FB (☝🏻). U+FE0F is absent.
@@ -91,6 +99,7 @@
     form_familiarity: '詞形熟悉',
     pronunciation_contrast: '讀音對比',
     mixed_sentence_to_yifa_classification: MIXED_CLASSIFY_STEP_LABEL,
+    yifa_to_mixed_sentence_pick: MIXED_PICK_STEP_LABEL,
     name_to_spoken_target: NAME_SPOKEN_STEP_LABEL,
     yifa_to_spoken_target: YIFA_STEP_LABEL,
     yifa_to_yue_example: YUE_EXAMPLE_STEP_LABEL,
@@ -104,6 +113,7 @@
   function objectiveDisplay(quiz) {
     var key = quiz && quiz.objective ? String(quiz.objective) : '';
     if (key === YUE_EXAMPLE_OBJECTIVE) return YUE_EXAMPLE_STEP_LABEL;
+    if (key === MIXED_PICK_OBJECTIVE) return MIXED_PICK_STEP_LABEL;
     var named = quiz && (quiz.objective_name || quiz.objective_label || quiz.objective_title);
     if (named != null && String(named).trim()) named = String(named).trim();
     else named = OBJECTIVE_LABELS[key] || '';
@@ -153,8 +163,18 @@
     return !!(quiz && quiz.objective === YUE_EXAMPLE_OBJECTIVE);
   }
 
+  /**
+   * Q37 pick stem is the translation short name. The Japanese chunk name
+   * and the passage sentence stay off the question and off the report.
+   * The mixed-sentence options keep the target word; that is the choice
+   * text, not the chunk heading.
+   */
+  function concealsMixedPick(quiz) {
+    return !!(quiz && quiz.objective === MIXED_PICK_OBJECTIVE);
+  }
+
   function hidesChunkText(quiz, ctx) {
-    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz) || concealsYueExample(quiz);
+    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz) || concealsYueExample(quiz) || concealsMixedPick(quiz);
   }
 
   /**
@@ -171,7 +191,8 @@
         quiz.objective === 'form_familiarity' ||
         quiz.objective === 'yifa_to_spoken_target' ||
         quiz.objective === 'name_to_spoken_target' ||
-        quiz.objective === YUE_EXAMPLE_OBJECTIVE)
+        quiz.objective === YUE_EXAMPLE_OBJECTIVE ||
+        quiz.objective === MIXED_PICK_OBJECTIVE)
     );
   }
 
@@ -1293,6 +1314,7 @@
     else if (quiz.objective === 'yifa_to_spoken_target') slides = yifaToSpokenSlides(quiz);
     else if (quiz.objective === 'name_to_spoken_target') slides = nameToSpokenSlides(quiz);
     else if (quiz.objective === YUE_EXAMPLE_OBJECTIVE) slides = yifaToYueExampleSlides(quiz);
+    else if (quiz.objective === MIXED_PICK_OBJECTIVE) slides = yifaToMixedPickSlides(quiz);
     else slides = quiz.slides || [];
     var shown = [];
     for (var i = 0; i < slides.length; i++) {
@@ -1803,6 +1825,73 @@
         yifa_short: page.yifa_short != null ? String(page.yifa_short) : '',
         label: page.label != null && String(page.label) !== '' ? String(page.label) : YUE_EXAMPLE_SENSE_LABEL,
         instruction: YUE_EXAMPLE_PROMPT,
+        correct: drawn.correct,
+        distractors: drawn.distractors,
+        draw_k: drawn.k,
+        fail_message: failMessage,
+        tid: page.tid != null ? String(page.tid) : '',
+        sense: page.sense != null ? String(page.sense) : '',
+      });
+    });
+    return slides;
+  }
+
+  function mixedPickTexts(list) {
+    var out = [];
+    (list || []).forEach(function (item) {
+      if (!item || item.mixed_sentence == null || String(item.mixed_sentence) === '') return;
+      out.push(String(item.mixed_sentence));
+    });
+    return out;
+  }
+
+  /**
+   * Four mixed-sentence options. k is random in {1,2,3} from this page's
+   * correct_pool. The other 4−k lines come from distractor_pool. Learner
+   * text is mixed_sentence. paired_yue is not an option. There is no blank.
+   */
+  function drawMixedPickPage(page) {
+    var correctPool = mixedPickTexts(page && page.correct_pool);
+    var distractorPool = mixedPickTexts(page && page.distractor_pool);
+    var range = yueExampleDrawRange(page).filter(function (k) {
+      return k <= correctPool.length && (4 - k) <= distractorPool.length;
+    });
+    if (!range.length) return null;
+    var k = range[Math.floor(Math.random() * range.length)];
+    return {
+      k: k,
+      correct: shuffle(correctPool).slice(0, k),
+      distractors: shuffle(distractorPool).slice(0, 4 - k),
+    };
+  }
+
+  /**
+   * Q37 pick. One page per 譯法, in the draft's inventory order.
+   * Each page draws k∈{1,2,3} mixed sentences and (4−k) distractors.
+   * The stem is the short name only. Chunk name, full Cantonese, and
+   * audio are not placed on the slide.
+   */
+  function yifaToMixedPickSlides(quiz) {
+    var spec = quiz && quiz.item_spec ? quiz.item_spec : {};
+    var grading = spec.grading || {};
+    var failMessage = grading.on_fail_message != null && String(grading.on_fail_message) !== ''
+      ? String(grading.on_fail_message)
+      : MIXED_PICK_FAIL_MESSAGE;
+    var pages = (quiz && quiz.pages) || [];
+    var slides = [];
+    pages.forEach(function (page) {
+      if (!page) return;
+      var drawn = drawMixedPickPage(page);
+      if (!drawn || drawn.correct.length + drawn.distractors.length !== 4) return;
+      var shortName = page.yifa_short != null ? String(page.yifa_short) : '';
+      if (page.learner_surface && page.learner_surface.yifa_short != null && String(page.learner_surface.yifa_short) !== '') {
+        shortName = String(page.learner_surface.yifa_short);
+      }
+      slides.push({
+        type: 'yifa_mixed_pick',
+        yifa_short: shortName,
+        label: page.label != null && String(page.label) !== '' ? String(page.label) : MIXED_PICK_SENSE_LABEL,
+        instruction: MIXED_PICK_PROMPT,
         correct: drawn.correct,
         distractors: drawn.distractors,
         draw_k: drawn.k,
@@ -2988,6 +3077,7 @@
       if (quiz.objective === 'yifa_to_spoken_target') objectiveText = YIFA_STEP_LABEL;
       else if (quiz.objective === 'name_to_spoken_target') objectiveText = NAME_SPOKEN_STEP_LABEL;
       else if (quiz.objective === YUE_EXAMPLE_OBJECTIVE) objectiveText = YUE_EXAMPLE_STEP_LABEL;
+      else if (quiz.objective === MIXED_PICK_OBJECTIVE) objectiveText = MIXED_PICK_STEP_LABEL;
       else if (quiz.objective === MIXED_CLASSIFY_OBJECTIVE) objectiveText = MIXED_CLASSIFY_STEP_LABEL;
       status.textContent =
         objectiveText +
@@ -4635,7 +4725,7 @@
         return;
       }
 
-      if (type === 'yifa_yue_example') {
+      if (type === 'yifa_yue_example' || type === 'yifa_mixed_pick') {
         mountYifaYueExample(slide);
         return;
       }
@@ -4857,6 +4947,13 @@
     drawYueExamplePage: drawYueExamplePage,
     gradeYueExampleSelection: gradeYueExampleSelection,
     yifaToYueExampleSlides: yifaToYueExampleSlides,
+    drawMixedPickPage: drawMixedPickPage,
+    yifaToMixedPickSlides: yifaToMixedPickSlides,
+    MIXED_PICK_OBJECTIVE: MIXED_PICK_OBJECTIVE,
+    MIXED_PICK_STEP_LABEL: MIXED_PICK_STEP_LABEL,
+    MIXED_PICK_SENSE_LABEL: MIXED_PICK_SENSE_LABEL,
+    MIXED_PICK_FAIL_MESSAGE: MIXED_PICK_FAIL_MESSAGE,
+    MIXED_PICK_PROMPT: MIXED_PICK_PROMPT,
     YUE_EXAMPLE_OBJECTIVE: YUE_EXAMPLE_OBJECTIVE,
     YUE_EXAMPLE_STEP_LABEL: YUE_EXAMPLE_STEP_LABEL,
     YUE_EXAMPLE_SENSE_LABEL: YUE_EXAMPLE_SENSE_LABEL,

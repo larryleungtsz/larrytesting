@@ -364,7 +364,7 @@ test('legacy progress.sentences migrates on load and advance keeps the mirror', 
 test('manifest has no sentence-layer quizzes; a fresh sentence unit is still due at T01', function () {
   const now = Date.parse('2026-11-03T00:00:00.000Z');
   const fresh = { stageIndex: 0, lastCompletedAt: null };
-  assert.strictEqual(manifest.quizzes.length, 1);
+  assert.strictEqual(manifest.quizzes.length, 11);
   const liveObjectives = {};
   manifest.quizzes.forEach(function (q) {
     liveObjectives[q.objective] = true;
@@ -372,11 +372,22 @@ test('manifest has no sentence-layer quizzes; a fresh sentence unit is still due
   });
   assert.deepStrictEqual(Object.keys(liveObjectives).sort(), [
     'pronunciation_contrast',
+    'yifa_to_mixed_sentence_pick',
   ]);
   assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'yifa_to_yue_example'; }));
   assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'mixed_sentence_to_yifa_classification'; }));
   assert.deepStrictEqual(manifest.quizzes.map(function (q) { return q.quiz_id; }), [
+    'q37-goku-mixed-pick-v1',
+    'q37-semai-mixed-pick-v1',
+    'q37-rojino-mixed-pick-v1',
+    'q37-okuni-mixed-pick-v1',
+    'q37-hissorito-mixed-pick-v1',
+    'q37-aru-mixed-pick-v1',
     'pronunciation-contrast-aru-v1',
+    'q37-misede-mixed-pick-v1',
+    'q37-sukoshidemo-mixed-pick-v1',
+    'q37-kiwonukuto-mixed-pick-v1',
+    'q37-miotoshiteshimau-mixed-pick-v1',
   ]);
   [
     'q37-goku-mixed-classify-v1',
