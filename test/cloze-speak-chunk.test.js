@@ -1,6 +1,6 @@
 /**
  * Q39 cloze_speak_chunk for 極く on the test site.
- * One mixed cloze. 完成 passes immediately and plays the chunk audio once.
+ * One pure Cantonese cloze. 完成 passes immediately and plays the chunk audio once.
  *   node test/cloze-speak-chunk.test.js
  */
 'use strict';
@@ -55,14 +55,17 @@ function read(rel) {
 }
 
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
-const CLOZE = '係一間喺一條___狭い嘅路地の奥ひっそりとある嘅店、';
+const CLOZE = '係一間喺一條___窄嘅巷仔盡頭靜靜雞藏住嘅舖，';
+const OLD_MIXED = '係一間喺一條___狭い嘅路地の奥ひっそりとある嘅店、';
 const GLOSS = '係一間喺一條極之窄嘅巷仔盡頭靜靜雞藏住嘅舖，';
 const NAME = '極く';
 const AUDIO = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-goku.mp3';
 const LEXICON = 'https://app.notion.com/p/4113b2a72956817db787d2b54c94a30e';
 const QUIZ_ID = 'q39-cloze-speak-chunk-goku-v1';
-const CACHE = '20261209q39goku';
+const CACHE = '20261209q39yue';
 const OLD_SOFT = '間舖匿喺條___窄嘅巷仔最入面，行過唔留神就會睇漏。';
+const IDLE_STATUS = '錄完唔會評分。撳「完成」之後會寄去分析。';
+const AFTER_STATUS = '可以重聽自己。撳「完成」之後會寄去分析，唔會評分。';
 
 function loadQuiz() {
   return JSON.parse(read('data/quizzes/q39-cloze-speak-chunk-goku-v1.json'));
@@ -262,7 +265,7 @@ function installTimerCapture() {
   };
 }
 
-test('the official M13 cloze is registered for 極く and the Soft sentence is not', function () {
+test('the pure Cantonese cloze is registered for 極く', function () {
   const quiz = loadQuiz();
   const raw = read('data/quizzes/q39-cloze-speak-chunk-goku-v1.json');
   const manifest = JSON.parse(read('data/manifest.json'));
@@ -280,22 +283,31 @@ test('the official M13 cloze is registered for 極く and the Soft sentence is n
   assert.strictEqual(groups.groups[0].slug, 'goku-semai-roji');
   assert.strictEqual(quiz.cloze_sentence, CLOZE);
   assert.strictEqual(quiz.pages[0].cloze_sentence, CLOZE);
+  assert.strictEqual(GLOSS.replace('極之', '___'), CLOZE);
+  assert.strictEqual(CLOZE.indexOf('___'), CLOZE.lastIndexOf('___'));
+  assert.strictEqual(/[\u3040-\u30ff]/.test(CLOZE), false);
+  assert.strictEqual(CLOZE.indexOf(NAME), -1);
   assert.strictEqual(quiz.spoken_target, NAME);
   assert.strictEqual(quiz.cantonese_gloss_not_shown, GLOSS);
   assert.notStrictEqual(quiz.cantonese_gloss_not_shown, quiz.cloze_sentence);
   assert.ok(quiz.notes.indexOf('Soft') !== -1);
-  assert.ok(quiz.notes.indexOf('に／で') !== -1);
-  assert.ok(quiz.notes.indexOf('ひっそりとある') !== -1);
+  assert.ok(quiz.notes.indexOf('M13') !== -1);
+  assert.ok(quiz.notes.indexOf('極之') !== -1);
   assert.ok(quiz.notes.indexOf('靜靜雞') !== -1);
   assert.ok(quiz.notes.indexOf('靜雞雞') !== -1);
+  assert.ok(quiz.notes.indexOf('do not rewrite') !== -1);
   assert.strictEqual(raw.indexOf(OLD_SOFT), -1);
+  assert.strictEqual(raw.indexOf(OLD_MIXED), -1);
+  assert.strictEqual(raw.indexOf('日廣混合'), -1);
+  assert.strictEqual(raw.indexOf(IDLE_STATUS), -1);
+  assert.strictEqual(raw.indexOf(AFTER_STATUS), -1);
   assert.strictEqual(quiz.chunk.id, 1);
   assert.strictEqual(quiz.chunk.name, NAME);
   assert.strictEqual(quiz.chunk.text, NAME);
   assert.strictEqual(quiz.chunk.lexicon_url, LEXICON);
   assert.strictEqual(quiz.chunk.lexicon_status, 'locked');
   assert.strictEqual(quiz.chunk.audio_url, AUDIO);
-  assert.strictEqual(quiz.runtime_rules.prompt_shows, 'mixed_cloze_sentence_only');
+  assert.strictEqual(quiz.runtime_rules.prompt_shows, 'yue_cloze_sentence_only');
   assert.strictEqual(quiz.runtime_rules.show_name, false);
   assert.strictEqual(quiz.runtime_rules.show_yifa, false);
   assert.strictEqual(quiz.runtime_rules.asr, false);
@@ -307,6 +319,9 @@ test('the official M13 cloze is registered for 極く and the Soft sentence is n
   assert.strictEqual(quiz.recording_ui.max_recording_seconds, 5);
   assert.strictEqual(quiz.recording_ui.mic_permission_error, '未開到咪。');
   assert.strictEqual(quiz.recording_ui.complete_button_label, '完成');
+  assert.strictEqual(quiz.recording_ui.status_idle, '');
+  assert.strictEqual(quiz.recording_ui.status_after_take, '');
+  assert.strictEqual(quiz.recording_ui.status_recording_follows_q34, '錄音中…');
   assert.deepStrictEqual(quiz.recording_ui.record_button_states, ['開始錄音', '停止錄音', '再錄一次']);
   assert.strictEqual(quiz.recording_retention.filename_pattern, 'Q39_{chunk_name}_{yyyyMMdd-HHmmss}_HKT.{ext}');
   assert.deepStrictEqual(schedule.chunk_schedule.cloze_speak_chunk, ['T01']);
@@ -398,14 +413,24 @@ test('the prompt is the cloze only, and 完成 passes then plays the chunk audio
     assert.strictEqual(ui.prompt.textContent, CLOZE);
     assert.strictEqual(ui.instruction.textContent, '請讀出上面空位嘅日文');
     assert.ok(page.indexOf(CLOZE) !== -1);
+    assert.ok(page.indexOf('靜靜雞') !== -1);
     assert.strictEqual(page.indexOf(NAME), -1);
     assert.strictEqual(page.indexOf(GLOSS), -1);
-    assert.strictEqual(page.indexOf('靜靜雞'), -1);
     assert.strictEqual(page.indexOf('極之'), -1);
     assert.strictEqual(page.indexOf(OLD_SOFT), -1);
+    assert.strictEqual(page.indexOf(OLD_MIXED), -1);
+    assert.strictEqual(page.indexOf('狭い'), -1);
+    assert.strictEqual(page.indexOf('路地'), -1);
+    assert.strictEqual(page.indexOf('ひっそり'), -1);
+    assert.strictEqual(/[\u3040-\u30ff]/.test(ui.prompt.textContent), false);
+    assert.strictEqual(page.indexOf(IDLE_STATUS), -1);
+    assert.strictEqual(page.indexOf(AFTER_STATUS), -1);
+    assert.strictEqual(page.indexOf('寄去分析'), -1);
+    assert.strictEqual(page.indexOf('唔會評分'), -1);
     assert.ok(!find(rootNode, function (node) { return node.className === 'yifa-sense-label'; }));
     assert.ok(!find(rootNode, function (node) { return String(node.className || '').indexOf('yifa-name-peek') !== -1; }));
-    assert.strictEqual(ui.status.textContent, QuizRunner.YIFA_IDLE_STATUS);
+    assert.strictEqual(ui.status.textContent, '');
+    assert.strictEqual(ui.status.hidden, true);
     assert.strictEqual(ui.record.textContent, '開始錄音');
     assert.strictEqual(ui.done.hidden, true);
     assert.strictEqual(officialAudios().length, 0);
@@ -430,12 +455,19 @@ test('the prompt is the cloze only, and 完成 passes then plays the chunk audio
     await flush();
     assert.strictEqual(ui.record.textContent, '停止錄音');
     assert.strictEqual(ui.status.textContent, QuizRunner.YIFA_RECORDING_STATUS);
+    assert.strictEqual(ui.status.hidden, false);
     assert.strictEqual(ui.done.hidden, true);
     const armed = clock.pending(QuizRunner.YIFA_MAX_RECORDING_MS);
     assert.strictEqual(armed.length, 1);
     click(ui.record);
     assert.strictEqual(armed[0].cleared, true);
     assert.strictEqual(ui.record.textContent, '再錄一次');
+    assert.strictEqual(ui.status.textContent, '');
+    assert.strictEqual(ui.status.hidden, true);
+    assert.strictEqual(visibleText(rootNode).indexOf(AFTER_STATUS), -1);
+    assert.strictEqual(visibleText(rootNode).indexOf('寄去分析'), -1);
+    assert.strictEqual(visibleText(rootNode).indexOf('唔會評分'), -1);
+    assert.ok(find(rootNode, function (node) { return node.textContent === '重聽自己'; }));
     assert.strictEqual(ui.done.hidden, false);
     assert.strictEqual(passed, 0);
     assert.strictEqual(calls.length, 0);
@@ -524,6 +556,7 @@ test('auto-stop and a missing mic do not pass or play the chunk audio', async fu
   await flush();
   const afterDeny = uiOf(denied);
   assert.strictEqual(afterDeny.status.textContent, '未開到咪。');
+  assert.strictEqual(afterDeny.status.hidden, false);
   assert.ok(afterDeny.skip);
   assert.strictEqual(passedAgain, 0);
   assert.strictEqual(officialAudios().length, 0);

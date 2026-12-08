@@ -70,7 +70,8 @@
   var PALACE_COLOR_DEFAULT = '#E53935';
   var PALACE_ADVANCE_MS = 400;
   // Q39. Official objective id is still pending. This key is the test-site
-  // runner only. The prompt is one mixed cloze. The chunk Name stays off it.
+  // runner only. The prompt is one pure Cantonese cloze. The chunk Name
+  // stays off it. The learner speaks that Japanese chunk into the blank.
   var CLOZE_SPEAK_OBJECTIVE = 'cloze_speak_chunk';
   var CLOZE_SPEAK_STEP_LABEL = '比1句 → 讀番句 chunk';
   var CLOZE_SPEAK_INSTRUCTION = '請讀出上面空位嘅日文';
@@ -2110,9 +2111,10 @@
   }
 
   /**
-   * Q39 is one page. The prompt is the mixed cloze, blank and all.
-   * The chunk Name, the translation, and the gloss stay off the slide.
-   * Official chunk audio waits until 完成.
+   * Q39 is one page. The prompt is the pure Cantonese cloze, blank and all.
+   * No Japanese orthography stays in that sentence. The chunk Name, the
+   * translation, and the full gloss stay off the slide. Official chunk
+   * audio waits until 完成.
    */
   function clozeSpeakSlides(quiz) {
     var chunk = quiz && quiz.chunk && typeof quiz.chunk === 'object' ? quiz.chunk : {};
@@ -2590,7 +2592,14 @@
     var lastTake = null;
     var skipBtn = null;
     var skipped = false;
-    var status = el('p', 'record-status', YIFA_IDLE_STATUS);
+    var quietStatus = spec.quietStatus === true;
+    var status = el('p', 'record-status', quietStatus ? '' : YIFA_IDLE_STATUS);
+    if (quietStatus) status.hidden = true;
+
+    function setStatus(text) {
+      status.textContent = text == null ? '' : String(text);
+      if (quietStatus) status.hidden = status.textContent === '';
+    }
     var btn = el('button', 'btn btn-primary', '開始錄音');
     btn.type = 'button';
     var playback = el('div', 'record-playback');
@@ -2653,7 +2662,7 @@
     }
 
     function unsupported(msg) {
-      status.textContent = msg;
+      setStatus(msg);
       btn.textContent = '開始錄音';
       if (!lastTake) setRecordPrimary(true);
       if (msg === '未開到咪。' || msg === '呢個瀏覽器未支援錄音。') showMicSkip();
@@ -2701,7 +2710,7 @@
           audio.src = objectUrl;
           playback.appendChild(el('p', 'hint', YIFA_REPLAY_LABEL));
           playback.appendChild(audio);
-          status.textContent = YIFA_AFTER_STATUS;
+          setStatus(quietStatus ? '' : YIFA_AFTER_STATUS);
           btn.textContent = '再錄一次';
           setRecordPrimary(false);
           var filename = yifaRecordingFilename({
@@ -2728,7 +2737,7 @@
         limitTimer = setTimeout(finishTake, YIFA_MAX_RECORDING_MS);
         btn.textContent = '停止錄音';
         setRecordPrimary(true);
-        status.textContent = YIFA_RECORDING_STATUS;
+        setStatus(YIFA_RECORDING_STATUS);
         if (typeof spec.onRecording === 'function') spec.onRecording();
       }, function () {
         if (!disposed) unsupported('未開到咪。');
@@ -5512,12 +5521,13 @@
       }
 
       if (type === 'cloze_prompt_and_record') {
-        // The mixed cloze is the only prompt. The chunk Name, the
-        // translation, and the gloss stay off this slide. The recorder,
-        // 5s cap, status copy, mic skip, and 完成 relay follow Q34.
-        // Stop, the 5s auto-stop, and 再錄一次 do not download, post, or
-        // play the official chunk file. 完成 posts the current take,
-        // passes immediately, then plays that file once.
+        // The pure Cantonese cloze is the only prompt. The chunk Name, the
+        // translation, and the full gloss stay off this slide. The recorder,
+        // 5s cap, mic skip, and 完成 relay follow Q34. The gray status lines
+        // about 評分 and 寄去分析 stay off this slide. Stop, the 5s auto-stop,
+        // and 再錄一次 do not download, post, or play the official chunk
+        // file. 完成 posts the current take, passes immediately, then plays
+        // that file once.
         var clozeText = slide.prompt != null ? String(slide.prompt) : '';
         var clozeInstruction = slide.instruction != null ? String(slide.instruction) : CLOZE_SPEAK_INSTRUCTION;
         var clozeChunk = quiz.chunk && typeof quiz.chunk === 'object' ? quiz.chunk : {};
@@ -5550,6 +5560,7 @@
           qNumber: quiz.q_number || 'Q39',
           chunkName: clozeName,
           nameOnly: true,
+          quietStatus: true,
           prompt: clozeText,
           onRecording: function () {
             clozeRecording = true;
