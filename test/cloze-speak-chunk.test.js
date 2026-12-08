@@ -63,7 +63,7 @@ const NAME = '極く';
 const AUDIO = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-goku.mp3';
 const LEXICON = 'https://app.notion.com/p/4113b2a72956817db787d2b54c94a30e';
 const QUIZ_ID = 'q39-cloze-speak-chunk-goku-v1';
-const CACHE = '20261209q39off';
+const CACHE = '20261209q40rest';
 const OLD_SOFT = '間舖匿喺條___窄嘅巷仔最入面，行過唔留神就會睇漏。';
 const IDLE_STATUS = '錄完唔會評分。撳「完成」之後會寄去分析。';
 const AFTER_STATUS = '可以重聽自己。撳「完成」之後會寄去分析，唔會評分。';
@@ -387,6 +387,15 @@ test('the pure Cantonese cloze stays on disk and off the practice queue for 極�
   const live = manifest.quizzes.map(function (meta) { return meta.quiz_id; });
   assert.deepStrictEqual(live, [
     'q40-goku-mixed-chunk-meaning-v1',
+    'q40-semai-mixed-chunk-meaning-v1',
+    'q40-rojino-mixed-chunk-meaning-v1',
+    'q40-okuni-mixed-chunk-meaning-v1',
+    'q40-hissorito-mixed-chunk-meaning-v1',
+    'q40-aru-mixed-chunk-meaning-v1',
+    'q40-misede-mixed-chunk-meaning-v1',
+    'q40-sukoshidemo-mixed-chunk-meaning-v1',
+    'q40-kiwonukuto-mixed-chunk-meaning-v1',
+    'q40-miotoshiteshimau-mixed-chunk-meaning-v1',
     'pronunciation-contrast-aru-v1',
   ]);
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + QUIZ_ID + '.json')));
@@ -426,7 +435,16 @@ test('the pure Cantonese cloze stays on disk and off the practice queue for 極�
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
     'q40-goku-mixed-chunk-meaning-v1',
+    'q40-semai-mixed-chunk-meaning-v1',
+    'q40-rojino-mixed-chunk-meaning-v1',
+    'q40-okuni-mixed-chunk-meaning-v1',
+    'q40-hissorito-mixed-chunk-meaning-v1',
+    'q40-aru-mixed-chunk-meaning-v1',
     'pronunciation-contrast-aru-v1',
+    'q40-misede-mixed-chunk-meaning-v1',
+    'q40-sukoshidemo-mixed-chunk-meaning-v1',
+    'q40-kiwonukuto-mixed-chunk-meaning-v1',
+    'q40-miotoshiteshimau-mixed-chunk-meaning-v1',
   ]);
   const slides = QuizRunner.clozeSpeakSlides(quiz);
   assert.strictEqual(slides.length, 1);

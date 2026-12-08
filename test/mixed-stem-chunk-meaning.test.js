@@ -59,7 +59,7 @@ const STEM = '係一間靜靜地開喺一條極く窄嘅橫巷最入面嘅舖頭
 const PROMPT = '以上日文部分嘅意思係咩？';
 const CORRECT = '極之';
 const QUIZ_ID = 'q40-goku-mixed-chunk-meaning-v1';
-const CACHE = '20261209q39off';
+const CACHE = '20261209q40rest';
 const FAIL = '情況不對';
 const PAIRED = '係一間靜靜地開喺一條極之窄嘅橫巷最入面嘅舖頭，';
 
@@ -243,7 +243,8 @@ test('極く Q40 is registered on the test site under Soft locks', function () {
   assert.strictEqual(row.chunk_id, 1);
   assert.strictEqual(row.file, 'data/quizzes/q40-goku-mixed-chunk-meaning-v1.json');
   assert.strictEqual(manifest.quizzes[0].quiz_id, QUIZ_ID);
-  assert.strictEqual(manifest.quizzes[1].quiz_id, 'pronunciation-contrast-aru-v1');
+  assert.strictEqual(manifest.quizzes[1].quiz_id, 'q40-semai-mixed-chunk-meaning-v1');
+  assert.strictEqual(manifest.quizzes[manifest.quizzes.length - 1].quiz_id, 'pronunciation-contrast-aru-v1');
   assert.ok(!manifest.quizzes.some(function (meta) { return meta.objective === 'cloze_speak_chunk'; }));
   const now = Date.parse('2026-12-09T04:00:00.000Z');
   const fresh = { stageIndex: 0, lastCompletedAt: null };
@@ -261,13 +262,25 @@ test('極く Q40 is registered on the test site under Soft locks', function () {
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   const ids = due.map(function (meta) { return meta.quiz_id; });
-  assert.deepStrictEqual(ids, [QUIZ_ID, 'pronunciation-contrast-aru-v1']);
+  assert.deepStrictEqual(ids, [
+    QUIZ_ID,
+    'q40-semai-mixed-chunk-meaning-v1',
+    'q40-rojino-mixed-chunk-meaning-v1',
+    'q40-okuni-mixed-chunk-meaning-v1',
+    'q40-hissorito-mixed-chunk-meaning-v1',
+    'q40-aru-mixed-chunk-meaning-v1',
+    'pronunciation-contrast-aru-v1',
+    'q40-misede-mixed-chunk-meaning-v1',
+    'q40-sukoshidemo-mixed-chunk-meaning-v1',
+    'q40-kiwonukuto-mixed-chunk-meaning-v1',
+    'q40-miotoshiteshimau-mixed-chunk-meaning-v1',
+  ]);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261209q39rest9') === -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261209q39ans') === -1);
   assert.ok(read('index.html').indexOf('js/app.js?v=' + CACHE) !== -1);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
-  assert.ok(read('js/group.js').indexOf("q40-goku-mixed-chunk-meaning-") !== -1);
+  assert.ok(read('js/group.js').indexOf("file.indexOf('q40-') !== -1 && file.indexOf('mixed-chunk-meaning-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf("quiz.objective === 'mixed_stem_to_chunk_meaning'") !== -1);
   assert.ok(read('css/app.css').indexOf('.mixed-stem-mark') !== -1);
   assert.strictEqual(QuizRunner.MIXED_STEM_STEP_LABEL, '日廣混合體 → 目標chunk意思');
@@ -385,6 +398,74 @@ test('a wrong choice shows 情況不對 and does not reveal the answer', async f
   submit.click();
   await wait(500);
   assert.strictEqual(passed, 1);
+});
+
+const REST = [
+  ['q40-semai-mixed-chunk-meaning-v1', 2, '狭い', '係一間靜靜地開喺一條極之狭い嘅橫巷最入面嘅舖頭、', '狭い', 12, 14, '窄（空間）'],
+  ['q40-rojino-mixed-chunk-meaning-v1', 3, '路地の', '係一間靜靜地開喺一條極之窄嘅路地の最入面嘅舖頭、', '路地の', 14, 17, '橫巷嘅'],
+  ['q40-okuni-mixed-chunk-meaning-v1', 4, '奥に', '係一間靜靜地開喺一條極之窄嘅橫巷奥に嘅舖頭、', '奥に', 16, 18, '…最入面'],
+  ['q40-hissorito-mixed-chunk-meaning-v1', 5, 'ひっそりと', '係一間ひっそりと開喺一條極之窄嘅橫巷最入面嘅舖頭、', 'ひっそりと', 3, 8, '靜靜地'],
+  ['q40-aru-mixed-chunk-meaning-v1', 6, 'ある', '係一間靜靜地ある一條極之窄嘅橫巷最入面嘅舖頭、', 'ある', 6, 8, '喺'],
+  ['q40-misede-mixed-chunk-meaning-v1', 7, '店で', '係一間靜靜地開喺一條極之窄嘅橫巷最入面嘅店で、', '店で', 20, 22, '係一間…舖，'],
+  ['q40-sukoshidemo-mixed-chunk-meaning-v1', 8, '少しでも', '只要少しでも唔留神，就會睇漏眼。', '少しでも', 2, 6, '只要…少少'],
+  ['q40-kiwonukuto-mixed-chunk-meaning-v1', 9, '気を抜くと', '只要有少少気を抜くと，就會睇漏眼。', '気を抜くと', 5, 10, '一唔留神就'],
+  ['q40-miotoshiteshimau-mixed-chunk-meaning-v1', 10, '見落としてしまう', '只要有少少唔留神，就會見落としてしまう。', '見落としてしまう', 11, 19, '會唔小心睇漏'],
+];
+
+test('nine split Q40 quizzes follow 極く and Q39 stays unregistered', function () {
+  const manifest = JSON.parse(read('data/manifest.json'));
+  const goku = loadQuiz();
+  assert.strictEqual(goku.stem.mixed_sentence, STEM);
+  assert.strictEqual(goku.stem.highlight_spans[0].text, '極く');
+  assert.strictEqual(goku.correct_answer.yifa_short, CORRECT);
+  assert.ok(!manifest.quizzes.some(function (meta) {
+    return meta.objective === 'cloze_speak_chunk' || String(meta.quiz_id).indexOf('q39-') === 0;
+  }));
+  ['goku', 'semai', 'rojino', 'okuni', 'hissorito', 'aru', 'misede', 'sukoshidemo', 'kiwonukuto', 'miotoshiteshimau'].forEach(function (slug) {
+    const rel = 'data/quizzes/q39-cloze-speak-chunk-' + slug + '-v1.json';
+    assert.ok(fs.existsSync(path.join(root, rel)), rel);
+  });
+  const ids = manifest.quizzes.map(function (meta) { return meta.quiz_id; });
+  assert.deepStrictEqual(ids, [
+    QUIZ_ID,
+    'q40-semai-mixed-chunk-meaning-v1',
+    'q40-rojino-mixed-chunk-meaning-v1',
+    'q40-okuni-mixed-chunk-meaning-v1',
+    'q40-hissorito-mixed-chunk-meaning-v1',
+    'q40-aru-mixed-chunk-meaning-v1',
+    'q40-misede-mixed-chunk-meaning-v1',
+    'q40-sukoshidemo-mixed-chunk-meaning-v1',
+    'q40-kiwonukuto-mixed-chunk-meaning-v1',
+    'q40-miotoshiteshimau-mixed-chunk-meaning-v1',
+    'pronunciation-contrast-aru-v1',
+  ]);
+  REST.forEach(function (spec) {
+    const quiz = JSON.parse(read('data/quizzes/' + spec[0] + '.json'));
+    assert.strictEqual(quiz.chunk.id, spec[1]);
+    assert.strictEqual(quiz.chunk.text, spec[2]);
+    assert.notStrictEqual(quiz.chunk.text, 'ひっそりとある');
+    assert.strictEqual(quiz.stem.mixed_sentence, spec[3]);
+    assert.strictEqual(quiz.stem.highlight_spans[0].text, spec[4]);
+    assert.strictEqual(quiz.stem.highlight_spans[0].start, spec[5]);
+    assert.strictEqual(quiz.stem.highlight_spans[0].end, spec[6]);
+    assert.strictEqual(spec[3].slice(spec[5], spec[6]), spec[4]);
+    assert.strictEqual(quiz.correct_answer.yifa_short, spec[7]);
+    assert.strictEqual(quiz.learner_facing_prompt, PROMPT);
+    assert.strictEqual(quiz.runtime_rules.on_fail_message, FAIL);
+    assert.strictEqual(quiz.runtime_rules.on_fail_allow_retry, true);
+    assert.strictEqual(quiz.runtime_rules.on_fail_do_not_reveal_answers, true);
+    quiz.distractor_pool.forEach(function (item) {
+      assert.strictEqual(item.passage_group, 'other', item.id);
+      assert.strictEqual(item.notion_review_status, '已確認', item.id);
+    });
+    const slide = QuizRunner.mixedStemToChunkMeaningSlides(quiz)[0];
+    assert.strictEqual(slide.options.length, 4);
+    assert.strictEqual(new Set(slide.options).size, 4);
+    assert.strictEqual(slide.reveal_answers, false);
+  });
+  const aru = JSON.parse(read('data/quizzes/q40-aru-mixed-chunk-meaning-v1.json'));
+  assert.strictEqual(aru.stem.mixed_sentence.indexOf('ある喺'), -1);
+  assert.ok(!fs.existsSync(path.join(root, 'data/quizzes/q40-hissoritoaru-mixed-chunk-meaning-v1.json')));
 });
 
 runQueue().then(function () {

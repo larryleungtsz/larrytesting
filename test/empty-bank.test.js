@@ -145,7 +145,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     assert.strictEqual(chunk.text, names[i]);
     assert.strictEqual(chunk.already_introduced, true);
   });
-  assert.strictEqual(manifest.quizzes.length, 2);
+  assert.strictEqual(manifest.quizzes.length, 11);
   const aruLive = manifest.quizzes.filter(function (q) {
     return q.quiz_id === 'pronunciation-contrast-aru-v1';
   })[0];
@@ -377,6 +377,15 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     'q38-miotoshiteshimau-yifa-grid-palace-v1.json',
     'q39-cloze-speak-chunk-goku-v1.json',
     'q40-goku-mixed-chunk-meaning-v1.json',
+    'q40-semai-mixed-chunk-meaning-v1.json',
+    'q40-rojino-mixed-chunk-meaning-v1.json',
+    'q40-okuni-mixed-chunk-meaning-v1.json',
+    'q40-hissorito-mixed-chunk-meaning-v1.json',
+    'q40-aru-mixed-chunk-meaning-v1.json',
+    'q40-misede-mixed-chunk-meaning-v1.json',
+    'q40-sukoshidemo-mixed-chunk-meaning-v1.json',
+    'q40-kiwonukuto-mixed-chunk-meaning-v1.json',
+    'q40-miotoshiteshimau-mixed-chunk-meaning-v1.json',
     'q39-cloze-speak-chunk-semai-v1.json',
     'q39-cloze-speak-chunk-rojino-v1.json',
     'q39-cloze-speak-chunk-okuni-v1.json',
@@ -485,9 +494,18 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
       skipped: false,
     }).length > 0;
   });
-  assert.strictEqual(due.length, 2);
+  assert.strictEqual(due.length, 11);
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
     'q40-goku-mixed-chunk-meaning-v1',
+    'q40-semai-mixed-chunk-meaning-v1',
+    'q40-rojino-mixed-chunk-meaning-v1',
+    'q40-okuni-mixed-chunk-meaning-v1',
+    'q40-hissorito-mixed-chunk-meaning-v1',
+    'q40-aru-mixed-chunk-meaning-v1',
+    'q40-misede-mixed-chunk-meaning-v1',
+    'q40-sukoshidemo-mixed-chunk-meaning-v1',
+    'q40-kiwonukuto-mixed-chunk-meaning-v1',
+    'q40-miotoshiteshimau-mixed-chunk-meaning-v1',
     'pronunciation-contrast-aru-v1',
   ]);
   q36Ids.forEach(function (id) {
@@ -508,7 +526,16 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
   });
   assert.deepStrictEqual(practice.map(function (meta) { return meta.quiz_id; }), [
     'q40-goku-mixed-chunk-meaning-v1',
+    'q40-semai-mixed-chunk-meaning-v1',
+    'q40-rojino-mixed-chunk-meaning-v1',
+    'q40-okuni-mixed-chunk-meaning-v1',
+    'q40-hissorito-mixed-chunk-meaning-v1',
+    'q40-aru-mixed-chunk-meaning-v1',
     'pronunciation-contrast-aru-v1',
+    'q40-misede-mixed-chunk-meaning-v1',
+    'q40-sukoshidemo-mixed-chunk-meaning-v1',
+    'q40-kiwonukuto-mixed-chunk-meaning-v1',
+    'q40-miotoshiteshimau-mixed-chunk-meaning-v1',
   ]);
   assert.ok(!practice.some(function (meta) { return meta.objective === 'name_to_spoken_target'; }));
   assert.ok(Schedule.compareObjectives('yifa_to_spoken_target', 'pronunciation_contrast') < 0);
@@ -608,7 +635,16 @@ test('fresh queue is Q40 then ある Q33; Q39, Q38 palace, Q37 pick, classify, Q
   }
   const liveQueue = [
     'q40-goku-mixed-chunk-meaning-v1',
+    'q40-semai-mixed-chunk-meaning-v1',
+    'q40-rojino-mixed-chunk-meaning-v1',
+    'q40-okuni-mixed-chunk-meaning-v1',
+    'q40-hissorito-mixed-chunk-meaning-v1',
+    'q40-aru-mixed-chunk-meaning-v1',
     'pronunciation-contrast-aru-v1',
+    'q40-misede-mixed-chunk-meaning-v1',
+    'q40-sukoshidemo-mixed-chunk-meaning-v1',
+    'q40-kiwonukuto-mixed-chunk-meaning-v1',
+    'q40-miotoshiteshimau-mixed-chunk-meaning-v1',
   ];
   assert.deepStrictEqual(queue('fresh'), liveQueue);
   assert.deepStrictEqual(queue('t1'), liveQueue);

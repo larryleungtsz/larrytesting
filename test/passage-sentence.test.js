@@ -364,7 +364,7 @@ test('legacy progress.sentences migrates on load and advance keeps the mirror', 
 test('manifest has no sentence-layer quizzes; a fresh sentence unit is still due at T01', function () {
   const now = Date.parse('2026-11-03T00:00:00.000Z');
   const fresh = { stageIndex: 0, lastCompletedAt: null };
-  assert.strictEqual(manifest.quizzes.length, 2);
+  assert.strictEqual(manifest.quizzes.length, 11);
   const liveObjectives = {};
   manifest.quizzes.forEach(function (q) {
     liveObjectives[q.objective] = true;
@@ -382,6 +382,15 @@ test('manifest has no sentence-layer quizzes; a fresh sentence unit is still due
   assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'mixed_sentence_to_yifa_classification'; }));
   assert.deepStrictEqual(manifest.quizzes.map(function (q) { return q.quiz_id; }), [
     'q40-goku-mixed-chunk-meaning-v1',
+    'q40-semai-mixed-chunk-meaning-v1',
+    'q40-rojino-mixed-chunk-meaning-v1',
+    'q40-okuni-mixed-chunk-meaning-v1',
+    'q40-hissorito-mixed-chunk-meaning-v1',
+    'q40-aru-mixed-chunk-meaning-v1',
+    'q40-misede-mixed-chunk-meaning-v1',
+    'q40-sukoshidemo-mixed-chunk-meaning-v1',
+    'q40-kiwonukuto-mixed-chunk-meaning-v1',
+    'q40-miotoshiteshimau-mixed-chunk-meaning-v1',
     'pronunciation-contrast-aru-v1',
   ]);
   [
