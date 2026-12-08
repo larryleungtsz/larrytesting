@@ -39,7 +39,7 @@
       "on_pass_go_to_next_page": true
     },
     "correct_selection_rule": "從該頁 correct_pool（3 組）於 runtime 隨機抽 k∈{1,2,3} 組做正解；草稿唔鎖死 k／抽邊組。",
-    "distractor_rule": "用該頁 distractor_pool（≥3 組，必須跨 chunk）於 runtime 抽 (4−k) 組湊滿總選項 4；遵守互抽／迴避禁令。learner 顯示用 display_yue／original_yue，唔用 cleaned_yue。",
+    "distractor_rule": "用該頁 distractor_pool（≥3 組，必須跨 chunk）於 runtime 抽 (4−k) 組湊滿總選項 4；遵守互抽／迴避禁令。learner 顯示用 display_yue／original_yue，唔用 cleaned_yue。干擾嘅 ____ 數必須同該頁正解一樣（1 或 2）；唔同數嘅句唔入池。湊唔夠 3 句同數跨 chunk 干擾就唔出頁。",
     "notes": [
       "唔引入待確認頻率斷言。",
       "唔需要音檔。",
@@ -721,26 +721,6 @@
           "display_note": null
         },
         {
-          "cleaned_yue": "嗰度採用全預約制嘅手工西裝由度身到起貨大概要等三個禮拜。",
-          "original_yue": "嗰度係一間採用全預約制嘅手工西裝舖，由度身到起貨大概要等三個禮拜。",
-          "source_chunk": "店で",
-          "source_sense": "S2",
-          "source_sense_title": "店で｜S2｜說明對象係店舖並接續下文",
-          "source_yifa": "係一間…舖，",
-          "source_yifa_aligned": "係一間…舖，",
-          "source_eid": "S2-T1-E3",
-          "source_tid": "S2-T1",
-          "why_distant": "來源係 店で S2「係一間…嘅舖」全預約制、度身要等三個禮拜，屬舖頭定位，同一唔留神就出事距離夠遠。",
-          "display_yue": "嗰度____採用全預約制嘅手工西裝____由度身到起貨大概要等三個禮拜。",
-          "display_status": "ok",
-          "blank_occurrences": 2,
-          "blank_short": "係一間…舖，",
-          "blank_match_short": "係一間…舖，",
-          "blank_mode": "two_blank_AB",
-          "from_skeleton_025357": true,
-          "display_note": null
-        },
-        {
           "cleaned_yue": "架巴士車頭逼爆，司機嗌乘客再行多兩步企，等後面啲人上車。",
           "original_yue": "架巴士車頭逼爆，司機嗌乘客再行多兩步企入去，等後面啲人上車。",
           "source_chunk": "奥に",
@@ -756,6 +736,26 @@
           "blank_occurrences": 1,
           "blank_short": "入去（最入面）",
           "blank_match_short": "入去（最入面）",
+          "blank_mode": "literal",
+          "display_note": null,
+          "from_skeleton_025357": false
+        },
+        {
+          "cleaned_yue": "如果件貨寄到嚟有損壞，退貨運費會全部承擔。",
+          "original_yue": "如果件貨寄到嚟有損壞，退貨運費會全部由舖頭承擔。",
+          "source_chunk": "店で",
+          "source_sense": "S3",
+          "source_sense_title": "店で｜S3｜以店舖作為負責或執行主體",
+          "source_yifa": "由舖頭",
+          "source_yifa_aligned": "由舖頭",
+          "source_eid": "S3-T1-E1",
+          "source_tid": "S3-T1",
+          "why_distant": "空白數對齊：來源係 店で S3-T1「由舖頭」，用佢自己嘅短名換成 1 個 ____，唔用本頁短名。",
+          "display_yue": "如果件貨寄到嚟有損壞，退貨運費會全部____承擔。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "由舖頭",
+          "blank_match_short": "由舖頭",
           "blank_mode": "literal",
           "display_note": null,
           "from_skeleton_025357": false
@@ -785,26 +785,6 @@
           "display_note": null
         },
         {
-          "cleaned_yue": "嗰度採用全預約制嘅手工西裝由度身到起貨大概要等三個禮拜。",
-          "original_yue": "嗰度係一間採用全預約制嘅手工西裝舖，由度身到起貨大概要等三個禮拜。",
-          "source_chunk": "店で",
-          "source_sense": "S2",
-          "source_sense_title": "店で｜S2｜說明對象係店舖並接續下文",
-          "source_yifa": "係一間…舖，",
-          "source_yifa_aligned": "係一間…舖，",
-          "source_eid": "S2-T1-E3",
-          "source_tid": "S2-T1",
-          "why_distant": "來源係 店で S2「係一間…嘅舖」全預約制、度身要等三個禮拜，屬舖頭定位，同一唔留神就出事距離夠遠。",
-          "display_yue": "嗰度____採用全預約制嘅手工西裝____由度身到起貨大概要等三個禮拜。",
-          "display_status": "ok",
-          "blank_occurrences": 2,
-          "blank_short": "係一間…舖，",
-          "blank_match_short": "係一間…舖，",
-          "blank_mode": "two_blank_AB",
-          "from_skeleton_025357": true,
-          "display_note": null
-        },
-        {
           "cleaned_yue": "架巴士車頭逼爆，司機嗌乘客再行多兩步企，等後面啲人上車。",
           "original_yue": "架巴士車頭逼爆，司機嗌乘客再行多兩步企入去，等後面啲人上車。",
           "source_chunk": "奥に",
@@ -820,6 +800,26 @@
           "blank_occurrences": 1,
           "blank_short": "入去（最入面）",
           "blank_match_short": "入去（最入面）",
+          "blank_mode": "literal",
+          "display_note": null,
+          "from_skeleton_025357": false
+        },
+        {
+          "cleaned_yue": "如果件貨寄到嚟有損壞，退貨運費會全部承擔。",
+          "original_yue": "如果件貨寄到嚟有損壞，退貨運費會全部由舖頭承擔。",
+          "source_chunk": "店で",
+          "source_sense": "S3",
+          "source_sense_title": "店で｜S3｜以店舖作為負責或執行主體",
+          "source_yifa": "由舖頭",
+          "source_yifa_aligned": "由舖頭",
+          "source_eid": "S3-T1-E1",
+          "source_tid": "S3-T1",
+          "why_distant": "空白數對齊：來源係 店で S3-T1「由舖頭」，用佢自己嘅短名換成 1 個 ____，唔用本頁短名。",
+          "display_yue": "如果件貨寄到嚟有損壞，退貨運費會全部____承擔。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "由舖頭",
+          "blank_match_short": "由舖頭",
           "blank_mode": "literal",
           "display_note": null,
           "from_skeleton_025357": false
@@ -1038,5 +1038,5 @@
     "其他包內 qd_flags／建議迴避一併遵守；唔自行改寫選項。"
   ],
   "draft_stamp": "20261208-134108",
-  "source_note": "Learner-facing option text is display_yue from the 20261208-134108 blank-v2 drafts (short name replaced by ____, including two blanks when both sides of an A…B short appear). original_yue is the unblanked aligned 粵譯. cleaned_yue stays for audit and is not shown. Runtime draws k∈{1,2,3} from each page correct_pool and (4−k) from distractor_pool. Paren short names, pools, skips, and the 奥に S1-T2 distractor replacement follow those drafts."
+  "source_note": "Learner-facing option text is display_yue from the 20261208-134108 blank-v2 drafts (short name replaced by ____, including two blanks when both sides of an A…B short appear). original_yue is the unblanked aligned 粵譯. cleaned_yue stays for audit and is not shown. Runtime draws k∈{1,2,3} from each page correct_pool and (4−k) from distractor_pool. Paren short names, pools, skips, and the 奥に S1-T2 distractor replacement follow those drafts. Same-page options share one ____ count. Distractors are other chunks' lines blanked on their own short name, and only lines with that same count stay in the pool. A page without three same-count cross-chunk distractors stays out."
 }

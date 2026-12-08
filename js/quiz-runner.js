@@ -1620,15 +1620,44 @@
     return nums;
   }
 
+  /** How many ____ the learner sees in one option line. */
+  function yueDisplayBlankCount(text) {
+    return String(text == null ? '' : text).split('____').length - 1;
+  }
+
+  /**
+   * The blank count every option on this page must share. Null when the
+   * correct lines do not all show the same count of 1 or 2.
+   */
+  function yueExampleTargetBlanks(page) {
+    var seen = [];
+    (page && page.correct_pool || []).forEach(function (item) {
+      if (!item || item.display_yue == null || String(item.display_yue) === '') return;
+      var n = yueDisplayBlankCount(item.display_yue);
+      if (seen.indexOf(n) === -1) seen.push(n);
+    });
+    if (seen.length !== 1) return null;
+    if (seen[0] !== 1 && seen[0] !== 2) return null;
+    return seen[0];
+  }
+
   /**
    * Four options. k is random in the page draw range, from the correct
    * pool. The other 4−k lines come from the distractor pool. The draw is
-   * not stored on the quiz. Learner text is display_yue (____ blanks,
-   * two blanks when both sides of an A…B short appear).
+   * not stored on the quiz. Learner text is display_yue. Every option on
+   * the page has the same ____ count as the correct lines (one blank, or
+   * two when both sides of an A…B short appear). A distractor with a
+   * different count is not drawn. If that leaves no k that still fills
+   * four options, the page is omitted.
    */
   function drawYueExamplePage(page) {
-    var correctPool = displayYueTexts(page && page.correct_pool);
-    var distractorPool = displayYueTexts(yueExampleDistractorPool(page));
+    var target = yueExampleTargetBlanks(page);
+    if (target == null) return null;
+    function sameCount(item) {
+      return !!(item && yueDisplayBlankCount(item.display_yue) === target);
+    }
+    var correctPool = displayYueTexts((page && page.correct_pool || []).filter(sameCount));
+    var distractorPool = displayYueTexts((yueExampleDistractorPool(page) || []).filter(sameCount));
     var range = yueExampleDrawRange(page).filter(function (k) {
       return k <= correctPool.length && (4 - k) <= distractorPool.length;
     });
@@ -1668,9 +1697,11 @@
   /**
    * Q36. One page per confirmed translation. Page order is shuffled.
    * Each page draws k∈{1,2,3} display_yue lines as the answers and
-   * (4−k) lines from that page's distractor pool. The prompt is the
-   * locked sentence. The Japanese chunk name, Japanese examples, and
-   * audio are not placed on the slide.
+   * (4−k) lines from that page's distractor pool. Correct lines and
+   * distractors share one ____ count. A page that cannot fill four
+   * options at that count is left out. The prompt is the locked
+   * sentence. The Japanese chunk name, Japanese examples, and audio
+   * are not placed on the slide.
    */
   function yifaToYueExampleSlides(quiz) {
     var spec = quiz && quiz.item_spec ? quiz.item_spec : {};

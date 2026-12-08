@@ -39,7 +39,7 @@
       "on_pass_go_to_next_page": true
     },
     "correct_selection_rule": "從該頁 correct_pool（3 組）於 runtime 隨機抽 k∈{1,2,3} 組做正解；草稿唔鎖死 k／抽邊組。",
-    "distractor_rule": "用該頁 distractor_pool（≥3 組，必須跨 chunk）於 runtime 抽 (4−k) 組湊滿總選項 4；遵守互抽／迴避禁令。learner 顯示用 display_yue／original_yue，唔用 cleaned_yue。",
+    "distractor_rule": "用該頁 distractor_pool（≥3 組，必須跨 chunk）於 runtime 抽 (4−k) 組湊滿總選項 4；遵守互抽／迴避禁令。learner 顯示用 display_yue／original_yue，唔用 cleaned_yue。干擾嘅 ____ 數必須同該頁正解一樣（1 或 2）；唔同數嘅句唔入池。湊唔夠 3 句同數跨 chunk 干擾就唔出頁。",
     "notes": [
       "唔引入待確認頻率斷言。",
       "唔需要音檔。",
@@ -662,5 +662,5 @@
     "其他包內 qd_flags／建議迴避一併遵守；唔自行改寫選項。"
   ],
   "draft_stamp": "20261208-134108",
-  "source_note": "Learner-facing option text is display_yue from the 20261208-134108 blank-v2 drafts (short name replaced by ____, including two blanks when both sides of an A…B short appear). original_yue is the unblanked aligned 粵譯. cleaned_yue stays for audit and is not shown. Runtime draws k∈{1,2,3} from each page correct_pool and (4−k) from distractor_pool. Paren short names, pools, skips, and the 奥に S1-T2 distractor replacement follow those drafts."
+  "source_note": "Learner-facing option text is display_yue from the 20261208-134108 blank-v2 drafts (short name replaced by ____, including two blanks when both sides of an A…B short appear). original_yue is the unblanked aligned 粵譯. cleaned_yue stays for audit and is not shown. Runtime draws k∈{1,2,3} from each page correct_pool and (4−k) from distractor_pool. Paren short names, pools, skips, and the 奥に S1-T2 distractor replacement follow those drafts. Same-page options share one ____ count. Distractors are other chunks' lines blanked on their own short name, and only lines with that same count stay in the pool. A page without three same-count cross-chunk distractors stays out."
 }

@@ -62,16 +62,16 @@ const PROMPT = '以下邊句例子啱';
 const FAIL = '情況不對';
 const TITLE = '譯法 → 揀返廣東話例子 (Q36)';
 const CHUNKS = [
-  ['goku', 1, '極く', 4, 'c069d54c0d5395bbf3b04afbba3fa255bfeecb3666a9cc444af858fde44e2980'],
-  ['semai', 2, '狭い', 6, '9738b2e1ba52941f4b197aacdb6986263e10431daf5f820a079aaa8f93a5f570'],
+  ['goku', 1, '極く', 4, '0ba620dbb6613fc118088e509a26255f07b63dd26a31aac3f0e7bca96ac437f5'],
+  ['semai', 2, '狭い', 6, '3db7db71af2a1cf1d88a5f0b9f5abab49ff166006cea70857b96d0ef3e1e9a7f'],
   ['rojino', 3, '路地の', 3, '0e69215e0966f119d15bad8000911006d279dae4736707a36327c147314ea64c'],
-  ['okuni', 4, '奥に', 7, '5e36771a0778f4e8ccee82d344ea9b0533eb93463a43e478c9f15b3b45f592b2'],
-  ['hissorito', 5, 'ひっそりと', 5, '8eee6024e7944e4cc5ebd033f870552136ec96d877ea9c410f64461898312373'],
-  ['aru', 6, 'ある', 8, '572caf787e3a6e8f7197b9fdeddd3ea261bbbfd24ce8435b2ddba946a684c844'],
-  ['misede', 7, '店で', 7, '4275230b37c1a962c3326b3aa65a9fa00b9f27d974fd3179b7e90d41adedf987'],
-  ['sukoshidemo', 8, '少しでも', 5, '95eefd9b5ec7f7e9b7b7cbc32855749190885555addbae43f5721c461a806f0a'],
-  ['kiwonukuto', 9, '気を抜くと', 5, 'c6a07ff8705ede726c72b80f26d88390766877c8c13f78570e9818df3d8bc302'],
-  ['miotoshiteshimau', 10, '見落としてしまう', 4, '6dca27a917a406870b33c4477e17072be909e24b9e8658cfd33fdf11c175108c'],
+  ['okuni', 4, '奥に', 7, '9149098248ea798a7a4bb339fadc983e5ff9c118eca7db213422767ff7621141'],
+  ['hissorito', 5, 'ひっそりと', 5, '65153553fbffa6f8b993cbf700df9f0740a7d13b6366678f02534658c1fe25f5'],
+  ['aru', 6, 'ある', 8, '437f2383396c683d109ab2faf0276af1719c91648f48cd74fa73dbdf3a30771f'],
+  ['misede', 7, '店で', 7, '30d89c9c2df5a9b8888481f9cee2889a608d18fe960a87566f9a58851307c16e'],
+  ['sukoshidemo', 8, '少しでも', 5, '9970903d9bcc62168a8964f80070691f268f2b3a27145c8742d8c3c4a59084f3'],
+  ['kiwonukuto', 9, '気を抜くと', 5, '67c5941c07f283748528b51714da859fee28711166cc83cbd385594dc60d92de'],
+  ['miotoshiteshimau', 10, '見落としてしまう', 4, '20cf77f61d14c5be763bc0899551809721f7bedfb30c9c720e5f216a1a5833d5'],
 ];
 
 function loadQuiz(roman) {
@@ -263,9 +263,11 @@ test('ten quizzes keep the draft pools, skips, and pending official id', functio
       assert.strictEqual(page.correct_answers_selection.locked, false);
       assert.deepStrictEqual(page.correct_answers_selection.draw_range, [1, 2, 3]);
       assert.notStrictEqual(page.yifa_short, '巷（省去「嘅」）');
+      const pageBlanks = page.correct_pool[0].blank_occurrences;
+      assert.ok(pageBlanks === 1 || pageBlanks === 2, page.tid);
       page.correct_pool.concat(page.distractors).forEach(function (item) {
         const blanks = String(item.display_yue).split('____').length - 1;
-        assert.ok(blanks === 1 || blanks === 2, page.tid + ' ' + (item.id || item.source_eid));
+        assert.strictEqual(blanks, pageBlanks, page.tid + ' ' + (item.id || item.source_eid));
         assert.strictEqual(item.blank_occurrences, blanks);
         assert.strictEqual(item.display_yue.indexOf('＿'), -1);
         assert.notStrictEqual(item.display_yue, item.cleaned_yue);
@@ -321,6 +323,11 @@ test('ten quizzes keep the draft pools, skips, and pending official id', functio
   assert.strictEqual(QuizRunner.YUE_EXAMPLE_SENSE_LABEL, '譯法');
   assert.strictEqual(QuizRunner.YUE_EXAMPLE_FAIL_MESSAGE, FAIL);
   assert.strictEqual(QuizRunner.YUE_EXAMPLE_PROMPT, PROMPT);
+  const groupHtml = read('group.html');
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261208q36blank4') !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261208q36blank3') === -1);
+  assert.ok(read('js/group.js').indexOf('?v=20261208q36blank4') !== -1);
+  assert.ok(read('js/group.js').indexOf('fetch(item.meta.file + quizCacheQuery(item.meta))') !== -1);
   assert.strictEqual(read('js/quiz-runner.js').indexOf('撿'), -1);
   assert.strictEqual(read('js/quiz-runner.js').indexOf('\u64bf'), -1);
   assert.ok(read('js/group.js').indexOf(TITLE) !== -1);
@@ -392,7 +399,7 @@ test('ten quizzes keep the draft pools, skips, and pending official id', functio
   assert.strictEqual(replaced.original_yue, '做採購預算如果淨係睇眼前報價，長遠保養成本好容易會唔覺意忽略。');
 });
 
-test('inherited residuals stay, and the three aligned source_yifa locks are unchanged', function () {
+test('inherited residuals stay, and same-blank pages keep the locks that still match', function () {
   const rojino = loadQuiz('rojino');
   const alley = rojino.pages.filter(function (page) { return page.tid === 'S1-T3'; })[0];
   const nonAlley = alley.distractors.filter(function (item) {
@@ -404,20 +411,27 @@ test('inherited residuals stay, and the three aligned source_yifa locks are unch
 
   const okuni = loadQuiz('okuni');
   const inward = okuni.pages.filter(function (page) { return page.tid === 'S2-T2'; })[0];
-  const skippedFine = inward.distractors.filter(function (item) {
+  assert.strictEqual(inward.yifa_short, '向…深處');
+  assert.ok(!inward.distractors.some(function (item) {
     return item.source_chunk === '狭い' && item.source_eid === 'S2-T2-E2';
-  })[0];
-  assert.ok(skippedFine);
-  assert.strictEqual(skippedFine.source_yifa, '細');
-  assert.strictEqual(skippedFine.display_yue, '本地設計界個圈子其實好____，兜兜轉轉大家總會識得同一個人。');
+  }));
+  inward.distractors.forEach(function (item) {
+    assert.strictEqual(item.blank_occurrences, 2, item.source_eid);
+    assert.notStrictEqual(item.source_chunk, '奥に');
+    assert.notStrictEqual(item.display_yue, '本地設計界個圈子其實好____，兜兜轉轉大家總會識得同一個人。');
+  });
 
   const misede = loadQuiz('misede');
   const shop = misede.pages.filter(function (page) { return page.tid === 'S2-T2'; })[0];
-  const eye = shop.distractors.filter(function (item) { return item.source_eid === 'S3-T2-E2'; })[0];
-  assert.strictEqual(eye.source_chunk, '奥に');
-  assert.strictEqual(eye.source_yifa, '…深處（心理）');
-  assert.deepStrictEqual([...eye.source_yifa].slice(0, 3).map(function (ch) { return ch.codePointAt(0); }), [0x2026, 0x6df1, 0x8655]);
-  assert.strictEqual(eye.display_yue, '佢笑住講冇事，但對眼____明顯藏住一絲疲態。');
+  assert.strictEqual(shop.yifa_short, '本身係間…舖，');
+  assert.ok(!shop.distractors.some(function (item) { return item.source_eid === 'S3-T2-E2' && item.blank_occurrences === 1; }));
+  shop.distractors.forEach(function (item) {
+    assert.strictEqual(item.blank_occurrences, 2);
+    assert.notStrictEqual(item.display_yue, '佢笑住講冇事，但對眼____明顯藏住一絲疲態。');
+  });
+  const shopNamed = misede.pages.filter(function (page) { return page.tid === 'S2-T1'; })[0];
+  assert.ok([...shopNamed.yifa_short].some(function (ch) { return ch.codePointAt(0) === 0x8216; }));
+  assert.ok(![...shopNamed.yifa_short].some(function (ch) { return ch.codePointAt(0) === 0x92ea; }));
 
   const kiwo = loadQuiz('kiwonukuto');
   const cavePage = kiwo.pages.filter(function (page) { return page.tid === 'S1-T3'; })[0];
@@ -425,15 +439,17 @@ test('inherited residuals stay, and the three aligned source_yifa locks are unch
   assert.strictEqual(cave.source_chunk, '奥に');
   assert.strictEqual(cave.source_yifa, '…深處（地方）');
   assert.strictEqual(cave.display_yue, '石灰岩洞____長滿鐘乳石，入面氣溫比出面涼成五六度。');
+  assert.strictEqual(cave.blank_occurrences, 1);
 
   const tailorPage = kiwo.pages.filter(function (page) { return page.tid === 'S1-T2'; })[0];
-  const tailor = tailorPage.distractors.filter(function (item) { return item.source_eid === 'S2-T1-E3'; })[0];
-  assert.strictEqual(tailor.source_chunk, '店で');
-  assert.strictEqual(tailor.source_yifa, '係一間…舖，');
-  assert.ok([...tailor.source_yifa].some(function (ch) { return ch.codePointAt(0) === 0x8216; }));
-  assert.ok(![...tailor.source_yifa].some(function (ch) { return ch.codePointAt(0) === 0x92ea; }));
-  assert.strictEqual(tailor.display_yue, '嗰度____採用全預約制嘅手工西裝____由度身到起貨大概要等三個禮拜。');
-  assert.strictEqual(tailor.blank_occurrences, 2);
+  assert.strictEqual(tailorPage.yifa_short, '一唔留神就');
+  assert.ok(!tailorPage.distractors.some(function (item) {
+    return item.display_yue === '嗰度____採用全預約制嘅手工西裝____由度身到起貨大概要等三個禮拜。';
+  }));
+  tailorPage.distractors.forEach(function (item) {
+    assert.strictEqual(item.blank_occurrences, 1);
+    assert.notStrictEqual(item.source_chunk, '見落としてしまう');
+  });
 });
 
 test('grading accepts only the drawn correct lines for k of 1, 2, or 3', function () {
@@ -516,9 +532,9 @@ test('each attempt draws k of 1, 2, or 3 and fills the other options from the di
         assert.ok(texts.indexOf(item.original_yue) === -1);
         assert.ok(texts.indexOf(item.cleaned_yue) === -1);
       });
+      const targetBlanks = String(source.correct_pool[0].display_yue).split('____').length - 1;
       texts.forEach(function (text) {
-        const blanks = text.split('____').length - 1;
-        assert.ok(blanks === 1 || blanks === 2, text);
+        assert.strictEqual(text.split('____').length - 1, targetBlanks, text);
       });
       assert.ok(slide.yifa_short.indexOf(quiz.chunk.text) === -1);
       assert.ok(slide.instruction.indexOf(quiz.chunk.text) === -1);
@@ -529,6 +545,42 @@ test('each attempt draws k of 1, 2, or 3 and fills the other options from the di
   }
   assert.ok(Object.keys(seenOrder).length > 1);
   assert.ok(distractors.length >= 3);
+});
+
+test('draw refuses a different blank count, and omits a page that cannot fill four', function () {
+  CHUNKS.forEach(function (row) {
+    const quiz = loadQuiz(row[0]);
+    quiz.pages.forEach(function (page) {
+      const target = page.correct_pool[0].blank_occurrences;
+      for (let n = 0; n < 4; n++) {
+        const drawn = QuizRunner.drawYueExamplePage(page);
+        assert.ok(drawn, page.tid);
+        assert.strictEqual(drawn.correct.length + drawn.distractors.length, 4);
+        drawn.correct.concat(drawn.distractors).forEach(function (text) {
+          assert.strictEqual(text.split('____').length - 1, target, page.tid + ' ' + text);
+        });
+      }
+    });
+  });
+  const page = JSON.parse(JSON.stringify(loadQuiz('goku').pages[0]));
+  const alien = '甲____乙____丙';
+  page.distractor_pool = page.distractor_pool.concat([{ display_yue: alien, blank_occurrences: 2 }]);
+  for (let n = 0; n < 24; n++) {
+    const drawn = QuizRunner.drawYueExamplePage(page);
+    assert.ok(drawn.distractors.indexOf(alien) === -1);
+    drawn.correct.concat(drawn.distractors).forEach(function (text) {
+      assert.strictEqual(text.split('____').length - 1, 1);
+    });
+  }
+  page.distractor_pool = [{ display_yue: alien, blank_occurrences: 2 }];
+  page.distractors = page.distractor_pool.slice();
+  assert.strictEqual(QuizRunner.drawYueExamplePage(page), null);
+  assert.strictEqual(QuizRunner.yifaToYueExampleSlides({ pages: [page], item_spec: {} }).length, 0);
+  const mixed = JSON.parse(JSON.stringify(loadQuiz('misede').pages.filter(function (item) {
+    return item.tid === 'S2-T1';
+  })[0]));
+  mixed.correct_pool[0].display_yue = '只有一個____。';
+  assert.strictEqual(QuizRunner.drawYueExamplePage(mixed), null);
 });
 
 test('a page that still says draw 2 keeps exactly two answers and two distractors', function () {
