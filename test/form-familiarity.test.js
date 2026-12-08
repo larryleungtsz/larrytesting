@@ -385,10 +385,13 @@ test('the shipped quiz keeps the gold Name, prompts, passages, and code points',
   assert.ok(chunk1.every(function (q) {
     return q.objective !== 'form_familiarity' && q.objective !== 'handwriting_shadowing';
   }));
-  assert.strictEqual(chunk1.length, 1);
-  assert.deepStrictEqual(chunk1.map(function (q) { return q.quiz_id; }), [
-    'q37-goku-mixed-pick-v2',
-  ]);
+  assert.strictEqual(chunk1.length, 0);
+  assert.deepStrictEqual(chunk1.map(function (q) { return q.quiz_id; }), []);
+  assert.ok(fs.existsSync(path.join(root, 'data/quizzes/q37-goku-mixed-pick-v2.json')));
+  assert.ok(!manifest.quizzes.some(function (q) {
+    return q.quiz_id === 'q37-goku-mixed-pick-v2' ||
+      q.objective === 'yifa_to_mixed_sentence_pick';
+  }));
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/q37-goku-mixed-classify-v1.json')));
   assert.ok(!manifest.quizzes.some(function (q) {
     return q.quiz_id === 'q37-goku-mixed-classify-v1' ||
@@ -1222,10 +1225,12 @@ test('locked Q32 help copy is in the runner and the demo video is gone', functio
   const html = read('group.html');
   const scripts = html.match(/<script src="[^"]+"><\/script>/g);
   assert.ok(scripts && scripts.length);
-  assert.ok(scripts.some(function (tag) { return tag.indexOf('js/quiz-runner.js?v=20261208q37pickv2') !== -1; }));
+  assert.ok(scripts.some(function (tag) { return tag.indexOf('js/quiz-runner.js?v=20261208q37pickoff') !== -1; }));
+  assert.ok(html.indexOf('js/quiz-runner.js?v=20261208q37pickv2') === -1);
   assert.ok(html.indexOf('js/quiz-runner.js?v=20261208q37mixed') === -1);
   assert.ok(html.indexOf('js/quiz-runner.js?v=20261208q36blank') === -1);
-  assert.ok(html.indexOf('css/app.css?v=20261208q37pickv2') !== -1);
+  assert.ok(html.indexOf('css/app.css?v=20261208q37pickoff') !== -1);
+  assert.ok(html.indexOf('css/app.css?v=20261208q37pickv2') === -1);
   assert.ok(html.indexOf('css/app.css?v=20261208q37mixed') === -1);
   assert.ok(html.indexOf('css/app.css?v=20261211q34marks') === -1);
   assert.ok(html.indexOf('q32help') === -1);

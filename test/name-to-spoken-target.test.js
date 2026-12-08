@@ -6,8 +6,9 @@
  * The ten quiz JSON files stay on disk. None of them are in the practice
  * manifest, so goku-semai-roji does not serve Q35. Q34 stays unregistered.
  * Five earlier Q33 quizzes and the ten Q36 quizzes stay on disk and out
- * of the manifest. Q37 stays on disk and out of the manifest. The practice
- * group serves one Q33: pronunciation-contrast-aru-v1 for ある.
+ * of the manifest. Q37 pick and Q37 classify stay on disk and out of
+ * the manifest. The practice group serves one Q33:
+ * pronunciation-contrast-aru-v1 for ある.
  *   node test/name-to-spoken-target.test.js
  */
 'use strict';
@@ -468,17 +469,7 @@ test('the shipped Q35 quiz keeps the locked name, instruction, and filename', fu
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), [
-    'q37-goku-mixed-pick-v2',
-    'q37-semai-mixed-pick-v2',
-    'q37-rojino-mixed-pick-v2',
-    'q37-okuni-mixed-pick-v2',
-    'q37-hissorito-mixed-pick-v2',
-    'q37-aru-mixed-pick-v2',
     'pronunciation-contrast-aru-v1',
-    'q37-misede-mixed-pick-v2',
-    'q37-sukoshidemo-mixed-pick-v2',
-    'q37-kiwonukuto-mixed-pick-v2',
-    'q37-miotoshiteshimau-mixed-pick-v2',
   ]);
   [
     'q37-goku-mixed-classify-v1',
@@ -496,6 +487,23 @@ test('the shipped Q35 quiz keeps the locked name, instruction, and filename', fu
     assert.ok(!manifest.quizzes.some(function (row) { return row.quiz_id === id; }), id);
     assert.ok(!due.some(function (row) { return row.quiz_id === id; }), id);
   });
+  [
+    'q37-goku-mixed-pick-v2',
+    'q37-semai-mixed-pick-v2',
+    'q37-rojino-mixed-pick-v2',
+    'q37-okuni-mixed-pick-v2',
+    'q37-hissorito-mixed-pick-v2',
+    'q37-aru-mixed-pick-v2',
+    'q37-misede-mixed-pick-v2',
+    'q37-sukoshidemo-mixed-pick-v2',
+    'q37-kiwonukuto-mixed-pick-v2',
+    'q37-miotoshiteshimau-mixed-pick-v2',
+  ].forEach(function (id) {
+    assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
+    assert.ok(!manifest.quizzes.some(function (row) { return row.quiz_id === id; }), id);
+    assert.ok(!due.some(function (row) { return row.quiz_id === id; }), id);
+  });
+  assert.ok(!due.some(function (row) { return row.objective === 'yifa_to_mixed_sentence_pick'; }));
   [
     'yifa-to-yue-example-goku-v1',
     'yifa-to-yue-example-semai-v1',
