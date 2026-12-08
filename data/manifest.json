@@ -12,6 +12,16 @@
       "file": "data/quizzes/q39-cloze-speak-chunk-goku-v1.json"
     },
     {
+      "quiz_id": "q40-goku-mixed-chunk-meaning-v1",
+      "objective": "mixed_stem_to_chunk_meaning",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 1,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q40-goku-mixed-chunk-meaning-v1.json"
+    },
+    {
       "quiz_id": "q39-cloze-speak-chunk-semai-v1",
       "objective": "cloze_speak_chunk",
       "kind": "chunk",

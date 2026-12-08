@@ -72,6 +72,24 @@ header h1 { font-size: 1.35rem; margin: 0; }
 .btn.selected { outline: 2px solid var(--accent); }
 .choices { display: flex; flex-direction: column; gap: 0.4rem; }
 .choice { text-align: left; width: 100%; white-space: normal; }
+.mixed-stem {
+  margin: 0.35rem 0 0.85rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  font-size: 1.35rem;
+  line-height: 1.9;
+}
+.mixed-stem-mark {
+  background: #3d8bfd;
+  color: #fff;
+  border-radius: 3px;
+  padding: 0 0.12em;
+  font-weight: 700;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
 .prompt, .instruction, .gloss, .example-l1, .writing-target { white-space: pre-wrap; }
 .yifa-sense-label {
   margin: 1.25rem 0 0.15rem;

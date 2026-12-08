@@ -144,7 +144,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     assert.strictEqual(chunk.text, names[i]);
     assert.strictEqual(chunk.already_introduced, true);
   });
-  assert.strictEqual(manifest.quizzes.length, 11);
+  assert.strictEqual(manifest.quizzes.length, 12);
   const aruLive = manifest.quizzes.filter(function (q) {
     return q.quiz_id === 'pronunciation-contrast-aru-v1';
   })[0];
@@ -375,6 +375,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     'q38-kiwonukuto-yifa-grid-palace-v1.json',
     'q38-miotoshiteshimau-yifa-grid-palace-v1.json',
     'q39-cloze-speak-chunk-goku-v1.json',
+    'q40-goku-mixed-chunk-meaning-v1.json',
     'q39-cloze-speak-chunk-semai-v1.json',
     'q39-cloze-speak-chunk-rojino-v1.json',
     'q39-cloze-speak-chunk-okuni-v1.json',
@@ -483,9 +484,10 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
       skipped: false,
     }).length > 0;
   });
-  assert.strictEqual(due.length, 11);
+  assert.strictEqual(due.length, 12);
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
     'q39-cloze-speak-chunk-goku-v1',
+    'q40-goku-mixed-chunk-meaning-v1',
     'q39-cloze-speak-chunk-semai-v1',
     'q39-cloze-speak-chunk-rojino-v1',
     'q39-cloze-speak-chunk-okuni-v1',
@@ -515,6 +517,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
   });
   assert.deepStrictEqual(practice.map(function (meta) { return meta.quiz_id; }), [
     'q39-cloze-speak-chunk-goku-v1',
+    'q40-goku-mixed-chunk-meaning-v1',
     'q39-cloze-speak-chunk-semai-v1',
     'q39-cloze-speak-chunk-rojino-v1',
     'q39-cloze-speak-chunk-okuni-v1',
@@ -624,6 +627,7 @@ test('fresh queue is ある Q33; Q38 palace, Q37 pick, classify, Q36, the other 
   }
   const liveQueue = [
     'q39-cloze-speak-chunk-goku-v1',
+    'q40-goku-mixed-chunk-meaning-v1',
     'q39-cloze-speak-chunk-semai-v1',
     'q39-cloze-speak-chunk-rojino-v1',
     'q39-cloze-speak-chunk-okuni-v1',
@@ -742,6 +746,7 @@ test('fresh queue is ある Q33; Q38 palace, Q37 pick, classify, Q36, the other 
   });
   assert.deepStrictEqual(chunk1Due.map(function (meta) { return meta.quiz_id; }), [
     'q39-cloze-speak-chunk-goku-v1',
+    'q40-goku-mixed-chunk-meaning-v1',
   ]);
   [
     'q38-goku-yifa-grid-palace-v1',

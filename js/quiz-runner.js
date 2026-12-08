@@ -75,6 +75,14 @@
   var CLOZE_SPEAK_OBJECTIVE = 'cloze_speak_chunk';
   var CLOZE_SPEAK_STEP_LABEL = '比1句 → 讀番句 chunk';
   var CLOZE_SPEAK_INSTRUCTION = '請讀出上面空位嘅日文';
+  // Q40. Official objective id is still pending. This key is the test-site
+  // runner only. The stem keeps the Japanese chunk inside a mixed sentence
+  // and that chunk is highlighted. Options are translation short names.
+  var MIXED_STEM_OBJECTIVE = 'mixed_stem_to_chunk_meaning';
+  var MIXED_STEM_STEP_LABEL = '日廣混合體 → 目標chunk意思';
+  var MIXED_STEM_PROMPT = '以上日文部分嘅意思係咩？';
+  var MIXED_STEM_FAIL_MESSAGE = '情況不對';
+  var MIXED_STEM_SUBMIT_LABEL = '提交';
   // After 完成 the slide stays. 正確答案 restarts the official chunk file.
   // 下一題 is the leave control; the pass itself already happened.
   var CLOZE_REPLAY_LABEL = '正確答案';
@@ -124,6 +132,7 @@
     name_to_spoken_target: NAME_SPOKEN_STEP_LABEL,
     yifa_to_spoken_target: YIFA_STEP_LABEL,
     cloze_speak_chunk: CLOZE_SPEAK_STEP_LABEL,
+    mixed_stem_to_chunk_meaning: MIXED_STEM_STEP_LABEL,
     yifa_to_yue_example: YUE_EXAMPLE_STEP_LABEL,
     yifa_grid_memory_palace: PALACE_STEP_LABEL,
     youglish_listen: 'YouGlish 聆聽',
@@ -139,6 +148,7 @@
     if (key === MIXED_PICK_OBJECTIVE) return MIXED_PICK_STEP_LABEL;
     if (key === PALACE_OBJECTIVE) return PALACE_STEP_LABEL;
     if (key === CLOZE_SPEAK_OBJECTIVE) return CLOZE_SPEAK_STEP_LABEL;
+    if (key === MIXED_STEM_OBJECTIVE) return MIXED_STEM_STEP_LABEL;
     var named = quiz && (quiz.objective_name || quiz.objective_label || quiz.objective_title);
     if (named != null && String(named).trim()) named = String(named).trim();
     else named = OBJECTIVE_LABELS[key] || '';
@@ -1748,6 +1758,7 @@
     else if (quiz.objective === 'yifa_to_spoken_target') slides = yifaToSpokenSlides(quiz);
     else if (quiz.objective === 'name_to_spoken_target') slides = nameToSpokenSlides(quiz);
     else if (quiz.objective === CLOZE_SPEAK_OBJECTIVE) slides = clozeSpeakSlides(quiz);
+    else if (quiz.objective === MIXED_STEM_OBJECTIVE) slides = mixedStemToChunkMeaningSlides(quiz);
     else if (quiz.objective === YUE_EXAMPLE_OBJECTIVE) slides = yifaToYueExampleSlides(quiz);
     else if (quiz.objective === MIXED_PICK_OBJECTIVE) slides = yifaToMixedPickSlides(quiz);
     else if (quiz.objective === PALACE_OBJECTIVE) slides = yifaGridPalaceSlides(quiz);
@@ -2410,6 +2421,136 @@
       });
     });
     return slides;
+  }
+
+  function mixedStemSurface(item) {
+    if (item == null) return '';
+    if (typeof item === 'string') return String(item);
+    if (item.yifa_short == null) return '';
+    return String(item.yifa_short);
+  }
+
+  function mixedStemDistractorPool(quiz) {
+    if (quiz && Array.isArray(quiz.distractor_pool)) return quiz.distractor_pool;
+    return [];
+  }
+
+  /**
+   * Draw n distractors from the pool. Visible short names stay unique
+   * when the pool has enough distinct surfaces. A later pass fills any
+   * remaining seats only if the unique surfaces run out.
+   */
+  function sampleMixedStemDistractors(pool, count) {
+    var n = count == null ? 3 : Number(count);
+    if (!(n > 0)) return [];
+    var items = [];
+    (pool || []).forEach(function (item) {
+      if (mixedStemSurface(item) !== '') items.push(item);
+    });
+    var order = shuffle(items);
+    var picked = [];
+    var seen = {};
+    order.forEach(function (item) {
+      if (picked.length >= n) return;
+      var surface = mixedStemSurface(item);
+      if (seen[surface]) return;
+      seen[surface] = true;
+      picked.push(item);
+    });
+    if (picked.length < n) {
+      order.forEach(function (item) {
+        if (picked.length >= n) return;
+        if (picked.indexOf(item) !== -1) return;
+        picked.push(item);
+      });
+    }
+    return picked;
+  }
+
+  /**
+   * Python char offsets. The slice must equal the locked chunk text.
+   * A mismatch falls back to the first occurrence of that text.
+   */
+  function mixedStemHighlightParts(stem, span) {
+    var text = stem == null ? '' : String(stem);
+    var start = span && span.start != null ? Number(span.start) : -1;
+    var end = span && span.end != null ? Number(span.end) : -1;
+    var wanted = span && span.text != null ? String(span.text) : '';
+    if (start >= 0 && end >= start && end <= text.length && text.slice(start, end) === wanted && wanted !== '') {
+      return {
+        before: text.slice(0, start),
+        mark: text.slice(start, end),
+        after: text.slice(end),
+      };
+    }
+    if (wanted && text.indexOf(wanted) !== -1) {
+      var at = text.indexOf(wanted);
+      return {
+        before: text.slice(0, at),
+        mark: wanted,
+        after: text.slice(at + wanted.length),
+      };
+    }
+    return { before: text, mark: '', after: '' };
+  }
+
+  function mixedStemPrompt(quiz) {
+    if (quiz && quiz.learner_facing_prompt != null && String(quiz.learner_facing_prompt) !== '') {
+      return String(quiz.learner_facing_prompt);
+    }
+    if (quiz && quiz.prompt != null && String(quiz.prompt) !== '') return String(quiz.prompt);
+    if (quiz && quiz.instruction != null && String(quiz.instruction) !== '') return String(quiz.instruction);
+    return MIXED_STEM_PROMPT;
+  }
+
+  /**
+   * Q40. One page. The mixed stem keeps 極く highlighted. Three distractors
+   * come from the cross-group pool, with distinct short names when the
+   * pool allows it. The correct short name is placed in a random seat.
+   */
+  function mixedStemToChunkMeaningSlides(quiz) {
+    var stemObj = quiz && quiz.stem && typeof quiz.stem === 'object' ? quiz.stem : {};
+    var mixed = stemObj.mixed_sentence != null ? String(stemObj.mixed_sentence) : '';
+    var spans = Array.isArray(stemObj.highlight_spans) ? stemObj.highlight_spans : [];
+    var span = spans[0] || { text: '', start: 0, end: 0 };
+    var correctObj = quiz && quiz.correct_answer ? quiz.correct_answer : {};
+    var correct = correctObj.yifa_short != null ? String(correctObj.yifa_short) : '';
+    var rules = quiz && quiz.runtime_rules ? quiz.runtime_rules : {};
+    var fail = rules.on_fail_message != null && String(rules.on_fail_message) !== ''
+      ? String(rules.on_fail_message)
+      : MIXED_STEM_FAIL_MESSAGE;
+    var drawn = sampleMixedStemDistractors(mixedStemDistractorPool(quiz), 3);
+    var distractors = [];
+    drawn.forEach(function (item) {
+      var surface = mixedStemSurface(item);
+      if (surface === '' || surface === correct) return;
+      if (distractors.indexOf(surface) !== -1) return;
+      distractors.push(surface);
+    });
+    var options = shuffle([correct].concat(distractors));
+    return [{
+      type: 'mixed_stem_chunk_meaning',
+      stem: mixed,
+      highlight: {
+        text: span.text != null ? String(span.text) : '',
+        start: span.start,
+        end: span.end,
+      },
+      instruction: mixedStemPrompt(quiz),
+      correct: correct,
+      distractors: distractors,
+      options: options,
+      fail_message: fail,
+      reveal_answers: false,
+    }];
+  }
+
+  function gradeMixedStemSelection(selected, correct) {
+    if (selected == null || correct == null) return false;
+    var pick = String(selected);
+    var want = String(correct);
+    if (pick === '' || want === '') return false;
+    return pick === want;
   }
 
   function bytesToBase64(bytes) {
@@ -3619,6 +3760,7 @@
       if (quiz.objective === 'yifa_to_spoken_target') objectiveText = YIFA_STEP_LABEL;
       else if (quiz.objective === 'name_to_spoken_target') objectiveText = NAME_SPOKEN_STEP_LABEL;
       else if (quiz.objective === CLOZE_SPEAK_OBJECTIVE) objectiveText = CLOZE_SPEAK_STEP_LABEL;
+      else if (quiz.objective === MIXED_STEM_OBJECTIVE) objectiveText = MIXED_STEM_STEP_LABEL;
       else if (quiz.objective === YUE_EXAMPLE_OBJECTIVE) objectiveText = YUE_EXAMPLE_STEP_LABEL;
       else if (quiz.objective === MIXED_PICK_OBJECTIVE) objectiveText = MIXED_PICK_STEP_LABEL;
       else if (quiz.objective === MIXED_CLASSIFY_OBJECTIVE) objectiveText = MIXED_CLASSIFY_STEP_LABEL;
@@ -4587,6 +4729,68 @@
       body.appendChild(submit);
     }
 
+    /**
+     * Q40. The mixed stem shows the Japanese chunk already highlighted.
+     * One option is selected at a time. 提交 grades that choice. A wrong
+     * or empty choice shows the fail line and stays here. The correct
+     * option is not marked.
+     */
+    function mountMixedStemChunkMeaning(slide) {
+      var parts = mixedStemHighlightParts(slide.stem, slide.highlight);
+      var stem = el('p', 'mixed-stem');
+      if (parts.before) stem.appendChild(el('span', 'mixed-stem-before', parts.before));
+      if (parts.mark) {
+        var mark = el('span', 'mixed-stem-mark', parts.mark);
+        mark.setAttribute('data-highlight', parts.mark);
+        stem.appendChild(mark);
+      }
+      if (parts.after) stem.appendChild(el('span', 'mixed-stem-after', parts.after));
+      body.appendChild(stem);
+      if (slide.instruction) body.appendChild(el('p', 'instruction', slide.instruction));
+      var correct = slide.correct != null ? String(slide.correct) : '';
+      var options = Array.isArray(slide.options) && slide.options.length
+        ? slide.options.map(function (text) { return String(text); })
+        : shuffle([correct].concat(slide.distractors || []));
+      var selected = '';
+      var buttons = [];
+      var list = el('div', 'choices');
+      var advancing = false;
+      options.forEach(function (opt) {
+        var b = el('button', 'btn choice', opt);
+        b.type = 'button';
+        b.addEventListener('click', function () {
+          if (advancing) return;
+          if (selected === opt) {
+            selected = '';
+            b.classList.remove('selected');
+          } else {
+            selected = opt;
+            buttons.forEach(function (other) {
+              if (other === b) other.classList.add('selected');
+              else other.classList.remove('selected');
+            });
+          }
+          clearFeedback();
+        });
+        buttons.push(b);
+        list.appendChild(b);
+      });
+      body.appendChild(list);
+      var submit = el('button', 'btn btn-primary mixed-stem-submit', MIXED_STEM_SUBMIT_LABEL);
+      submit.type = 'button';
+      submit.addEventListener('click', function () {
+        if (advancing) return;
+        if (gradeMixedStemSelection(selected, correct)) {
+          advancing = true;
+          idx++;
+          renderSlide();
+          return;
+        }
+        showFail(slide.fail_message || MIXED_STEM_FAIL_MESSAGE);
+      });
+      body.appendChild(submit);
+    }
+
     function renderSlide() {
       releaseRecorder();
       if (disposeHighlight) {
@@ -5347,6 +5551,11 @@
         return;
       }
 
+      if (type === 'mixed_stem_chunk_meaning') {
+        mountMixedStemChunkMeaning(slide);
+        return;
+      }
+
       if (type === 'yifa_yue_example' || type === 'yifa_mixed_pick') {
         mountYifaYueExample(slide);
         return;
@@ -5701,6 +5910,15 @@
     CLOZE_SPEAK_OBJECTIVE: CLOZE_SPEAK_OBJECTIVE,
     CLOZE_SPEAK_STEP_LABEL: CLOZE_SPEAK_STEP_LABEL,
     CLOZE_SPEAK_INSTRUCTION: CLOZE_SPEAK_INSTRUCTION,
+    MIXED_STEM_OBJECTIVE: MIXED_STEM_OBJECTIVE,
+    MIXED_STEM_STEP_LABEL: MIXED_STEM_STEP_LABEL,
+    MIXED_STEM_PROMPT: MIXED_STEM_PROMPT,
+    MIXED_STEM_FAIL_MESSAGE: MIXED_STEM_FAIL_MESSAGE,
+    MIXED_STEM_SUBMIT_LABEL: MIXED_STEM_SUBMIT_LABEL,
+    sampleMixedStemDistractors: sampleMixedStemDistractors,
+    mixedStemHighlightParts: mixedStemHighlightParts,
+    mixedStemToChunkMeaningSlides: mixedStemToChunkMeaningSlides,
+    gradeMixedStemSelection: gradeMixedStemSelection,
     CLOZE_REPLAY_LABEL: CLOZE_REPLAY_LABEL,
     CLOZE_NEXT_LABEL: CLOZE_NEXT_LABEL,
     drawYueExamplePair: drawYueExamplePair,

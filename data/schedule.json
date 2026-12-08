@@ -158,6 +158,9 @@
     "cloze_speak_chunk": [
       "T01"
     ],
+    "mixed_stem_to_chunk_meaning": [
+      "T01"
+    ],
     "pronunciation_contrast": [
       "T01"
     ],

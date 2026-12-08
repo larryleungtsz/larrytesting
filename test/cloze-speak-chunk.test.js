@@ -63,7 +63,7 @@ const NAME = '極く';
 const AUDIO = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-goku.mp3';
 const LEXICON = 'https://app.notion.com/p/4113b2a72956817db787d2b54c94a30e';
 const QUIZ_ID = 'q39-cloze-speak-chunk-goku-v1';
-const CACHE = '20261209q39ans';
+const CACHE = '20261209q40goku';
 const OLD_SOFT = '間舖匿喺條___窄嘅巷仔最入面，行過唔留神就會睇漏。';
 const IDLE_STATUS = '錄完唔會評分。撳「完成」之後會寄去分析。';
 const AFTER_STATUS = '可以重聽自己。撳「完成」之後會寄去分析，唔會評分。';
@@ -357,6 +357,7 @@ test('the pure Cantonese cloze is registered for 極く', function () {
   const live = manifest.quizzes.map(function (meta) { return meta.quiz_id; });
   assert.deepStrictEqual(live, [
     QUIZ_ID,
+    'q40-goku-mixed-chunk-meaning-v1',
     'q39-cloze-speak-chunk-semai-v1',
     'q39-cloze-speak-chunk-rojino-v1',
     'q39-cloze-speak-chunk-okuni-v1',
@@ -397,6 +398,7 @@ test('the pure Cantonese cloze is registered for 極く', function () {
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
     QUIZ_ID,
+    'q40-goku-mixed-chunk-meaning-v1',
     'q39-cloze-speak-chunk-semai-v1',
     'q39-cloze-speak-chunk-rojino-v1',
     'q39-cloze-speak-chunk-okuni-v1',
