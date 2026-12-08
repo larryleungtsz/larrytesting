@@ -5,7 +5,7 @@
  * current take. Stop, auto-stop, and retake do not download or post.
  * The ten quiz JSON files stay on disk. None of them are in the practice
  * manifest, so goku-semai-roji does not serve Q35. Q34 stays unregistered.
- * The five Q33 quizzes stay registered.
+ * The five Q33 quizzes stay on disk and out of the manifest.
  *   node test/name-to-spoken-target.test.js
  */
 'use strict';
@@ -437,14 +437,19 @@ test('the shipped Q35 quiz keeps the locked name, instruction, and filename', fu
   assert.ok(!schedule.passage_schedule.name_to_spoken_target);
   assert.ok(!schedule.sentence_schedule.name_to_spoken_target);
   assert.deepStrictEqual(schedule.chunk_schedule.yifa_to_spoken_target, ['T01']);
-  const q33 = manifest.quizzes.filter(function (row) { return row.objective === 'pronunciation_contrast'; });
-  assert.deepStrictEqual(q33.map(function (row) { return row.quiz_id; }), [
+  assert.strictEqual(manifest.quizzes.filter(function (row) {
+    return row.objective === 'pronunciation_contrast';
+  }).length, 0);
+  [
     'pronunciation-contrast-goku-v1',
     'pronunciation-contrast-semai-v1',
     'pronunciation-contrast-rojino-v1',
     'pronunciation-contrast-okuni-v1',
     'pronunciation-contrast-kiwonukuto-v1',
-  ]);
+  ].forEach(function (id) {
+    assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
+    assert.ok(!manifest.quizzes.some(function (row) { return row.quiz_id === id; }), id);
+  });
   const now = Date.parse('2026-12-07T12:00:00+08:00');
   const fresh = { stageIndex: 0, lastCompletedAt: null };
   const due = manifest.quizzes.filter(function (row) {
@@ -462,19 +467,14 @@ test('the shipped Q35 quiz keeps the locked name, instruction, and filename', fu
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), [
     'yifa-to-yue-example-goku-v1',
-    'pronunciation-contrast-goku-v1',
     'yifa-to-yue-example-semai-v1',
-    'pronunciation-contrast-semai-v1',
     'yifa-to-yue-example-rojino-v1',
-    'pronunciation-contrast-rojino-v1',
     'yifa-to-yue-example-okuni-v1',
-    'pronunciation-contrast-okuni-v1',
     'yifa-to-yue-example-hissorito-v1',
     'yifa-to-yue-example-aru-v1',
     'yifa-to-yue-example-misede-v1',
     'yifa-to-yue-example-sukoshidemo-v1',
     'yifa-to-yue-example-kiwonukuto-v1',
-    'pronunciation-contrast-kiwonukuto-v1',
     'yifa-to-yue-example-miotoshiteshimau-v1',
   ]);
   assert.ok(!due.some(function (row) { return row.objective === 'name_to_spoken_target'; }));

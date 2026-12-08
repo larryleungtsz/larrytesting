@@ -1,10 +1,12 @@
 /**
  * Q33 pronunciation_contrast on the test site.
- * Five registered Q33 quizzes: pronunciation-contrast-goku-v1 for 極く,
+ * Five Q33 drafts stay on disk and out of the practice manifest:
+ * pronunciation-contrast-goku-v1 for 極く,
  * pronunciation-contrast-semai-v1 for 狭い,
  * pronunciation-contrast-rojino-v1 for 路地の,
  * pronunciation-contrast-okuni-v1 for 奥に,
  * and pronunciation-contrast-kiwonukuto-v1 for 気を抜くと.
+ * The practice group serves zero pronunciation_contrast quizzes.
  * Q34 yifa-to-spoken-target-goku-v1 stays on disk and out of the manifest.
  * Q31 and Q32 stay out.
  *   node test/pronunciation-contrast.test.js
@@ -365,26 +367,24 @@ test('the shipped quiz keeps the commit-pin audio and the two fixed classificati
   assert.ok(runner.indexOf("showFail(slide.fail_message || CONTRAST_FAIL_MESSAGE)") !== -1);
   assert.ok(runner.indexOf('握') === -1);
   assert.ok(runner.indexOf('撿') === -1);
-  assert.strictEqual(manifest.quizzes.length, 15);
-  assert.strictEqual(manifest.quizzes[0].quiz_id, quiz.quiz_id);
-  assert.strictEqual(manifest.quizzes[0].objective, 'pronunciation_contrast');
-  assert.strictEqual(manifest.quizzes[0].chunk_id, 1);
+  assert.strictEqual(manifest.quizzes.length, 10);
+  assert.strictEqual(manifest.quizzes[0].quiz_id, 'yifa-to-yue-example-goku-v1');
+  assert.strictEqual(manifest.quizzes[0].objective, 'yifa_to_yue_example');
   assert.strictEqual(manifest.quizzes[0].sentence, groups.groups[0].sentence);
-  assert.strictEqual(manifest.quizzes[1].quiz_id, 'pronunciation-contrast-semai-v1');
-  assert.strictEqual(manifest.quizzes[1].objective, 'pronunciation_contrast');
-  assert.strictEqual(manifest.quizzes[1].kind, 'chunk');
-  assert.strictEqual(manifest.quizzes[1].chunk_id, 2);
-  assert.strictEqual(manifest.quizzes[1].file, 'data/quizzes/pronunciation-contrast-semai-v1.json');
-  assert.strictEqual(manifest.quizzes[2].quiz_id, 'pronunciation-contrast-rojino-v1');
-  assert.strictEqual(manifest.quizzes[2].objective, 'pronunciation_contrast');
-  assert.strictEqual(manifest.quizzes[2].kind, 'chunk');
-  assert.strictEqual(manifest.quizzes[2].chunk_id, 3);
-  assert.strictEqual(manifest.quizzes[2].file, 'data/quizzes/pronunciation-contrast-rojino-v1.json');
-  assert.strictEqual(manifest.quizzes[3].quiz_id, 'pronunciation-contrast-okuni-v1');
-  assert.strictEqual(manifest.quizzes[3].objective, 'pronunciation_contrast');
-  assert.strictEqual(manifest.quizzes[3].kind, 'chunk');
-  assert.strictEqual(manifest.quizzes[3].chunk_id, 4);
-  assert.strictEqual(manifest.quizzes[3].file, 'data/quizzes/pronunciation-contrast-okuni-v1.json');
+  assert.ok(fs.existsSync(path.join(root, 'data/quizzes/pronunciation-contrast-goku-v1.json')));
+  [
+    'pronunciation-contrast-goku-v1',
+    'pronunciation-contrast-semai-v1',
+    'pronunciation-contrast-rojino-v1',
+    'pronunciation-contrast-okuni-v1',
+    'pronunciation-contrast-kiwonukuto-v1',
+  ].forEach(function (id) {
+    const rel = 'data/quizzes/' + id + '.json';
+    assert.ok(fs.existsSync(path.join(root, rel)), id);
+    assert.ok(!manifest.quizzes.some(function (meta) {
+      return meta.quiz_id === id || meta.file === rel || meta.objective === 'pronunciation_contrast';
+    }), id);
+  });
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.objective === 'handwriting_shadowing' || meta.objective === 'form_familiarity';
   }));
@@ -806,23 +806,19 @@ function semaiSuccessCodes(text) {
   return [text.charCodeAt(0), text.charCodeAt(1), text.charCodeAt(2), text.length];
 }
 
-test('狭い is the second registered Q33 and matches the reviewed ship audio', function () {
+test('狭い stays on disk and matches the reviewed ship audio', function () {
   const quiz = loadSemaiQuiz();
   const raw = read('data/quizzes/pronunciation-contrast-semai-v1.json');
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 15);
-  assert.strictEqual(manifest.quizzes[0].quiz_id, 'pronunciation-contrast-goku-v1');
-  assert.strictEqual(manifest.quizzes[0].chunk_id, 1);
-  assert.strictEqual(manifest.quizzes[1].quiz_id, 'pronunciation-contrast-semai-v1');
-  assert.strictEqual(manifest.quizzes[1].objective, 'pronunciation_contrast');
-  assert.strictEqual(manifest.quizzes[1].kind, 'chunk');
-  assert.strictEqual(manifest.quizzes[1].level, 1);
-  assert.strictEqual(manifest.quizzes[1].variant, 1);
-  assert.strictEqual(manifest.quizzes[1].chunk_id, 2);
-  assert.strictEqual(manifest.quizzes[1].sentence, SENTENCE);
-  assert.strictEqual(manifest.quizzes[1].file, 'data/quizzes/pronunciation-contrast-semai-v1.json');
+  assert.strictEqual(manifest.quizzes.length, 10);
+  assert.ok(fs.existsSync(path.join(root, 'data/quizzes/pronunciation-contrast-semai-v1.json')));
+  assert.ok(!manifest.quizzes.some(function (meta) {
+    return meta.quiz_id === 'pronunciation-contrast-semai-v1' ||
+      meta.file === 'data/quizzes/pronunciation-contrast-semai-v1.json' ||
+      meta.objective === 'pronunciation_contrast';
+  }));
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.objective === 'handwriting_shadowing' ||
       meta.objective === 'form_familiarity' ||
@@ -1332,19 +1328,14 @@ function assertReviewedClips(quiz, specs, dir) {
   assert.strictEqual(files.length, specs.length);
 }
 
-test('路地の is the third registered Q33 and keeps the three-bin ship audio', function () {
+test('路地の stays on disk and keeps the three-bin ship audio', function () {
   const quiz = loadRojinoQuiz();
   const raw = read('data/quizzes/pronunciation-contrast-rojino-v1.json');
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 15);
+  assert.strictEqual(manifest.quizzes.length, 10);
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
-    'pronunciation-contrast-goku-v1',
-    'pronunciation-contrast-semai-v1',
-    'pronunciation-contrast-rojino-v1',
-    'pronunciation-contrast-okuni-v1',
-    'pronunciation-contrast-kiwonukuto-v1',
     'yifa-to-yue-example-goku-v1',
     'yifa-to-yue-example-semai-v1',
     'yifa-to-yue-example-rojino-v1',
@@ -1356,6 +1347,11 @@ test('路地の is the third registered Q33 and keeps the three-bin ship audio',
     'yifa-to-yue-example-kiwonukuto-v1',
     'yifa-to-yue-example-miotoshiteshimau-v1',
   ]);
+  assert.ok(fs.existsSync(path.join(root, 'data/quizzes/pronunciation-contrast-rojino-v1.json')));
+  assert.ok(!manifest.quizzes.some(function (meta) {
+    return meta.quiz_id === 'pronunciation-contrast-rojino-v1' ||
+      meta.objective === 'pronunciation_contrast';
+  }));
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.objective === 'name_to_spoken_target' ||
       String(meta.quiz_id).indexOf('name-to-spoken-target-') === 0;
@@ -1366,13 +1362,6 @@ test('路地の is the third registered Q33 and keeps the three-bin ship audio',
     return meta.quiz_id === 'yifa-to-spoken-target-goku-v1' ||
       meta.objective === 'yifa_to_spoken_target';
   }));
-  assert.strictEqual(manifest.quizzes[2].objective, 'pronunciation_contrast');
-  assert.strictEqual(manifest.quizzes[2].kind, 'chunk');
-  assert.strictEqual(manifest.quizzes[2].level, 1);
-  assert.strictEqual(manifest.quizzes[2].variant, 1);
-  assert.strictEqual(manifest.quizzes[2].chunk_id, 3);
-  assert.strictEqual(manifest.quizzes[2].sentence, SENTENCE);
-  assert.strictEqual(manifest.quizzes[2].file, 'data/quizzes/pronunciation-contrast-rojino-v1.json');
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.objective === 'handwriting_shadowing' ||
       meta.objective === 'form_familiarity' ||
@@ -1554,19 +1543,17 @@ test('路地の one classification slide fails with 分類不對 and succeeds wi
   }
 });
 
-test('奥に is the fourth registered Q33 and keeps the leading filename characters', function () {
+test('奥に stays on disk and keeps the leading filename characters', function () {
   const quiz = loadOkuniQuiz();
   const raw = read('data/quizzes/pronunciation-contrast-okuni-v1.json');
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
-  assert.strictEqual(manifest.quizzes[3].quiz_id, 'pronunciation-contrast-okuni-v1');
-  assert.strictEqual(manifest.quizzes[3].objective, 'pronunciation_contrast');
-  assert.strictEqual(manifest.quizzes[3].kind, 'chunk');
-  assert.strictEqual(manifest.quizzes[3].level, 1);
-  assert.strictEqual(manifest.quizzes[3].variant, 1);
-  assert.strictEqual(manifest.quizzes[3].chunk_id, 4);
-  assert.strictEqual(manifest.quizzes[3].sentence, SENTENCE);
-  assert.strictEqual(manifest.quizzes[3].file, 'data/quizzes/pronunciation-contrast-okuni-v1.json');
+  assert.ok(fs.existsSync(path.join(root, 'data/quizzes/pronunciation-contrast-okuni-v1.json')));
+  assert.ok(!manifest.quizzes.some(function (meta) {
+    return meta.quiz_id === 'pronunciation-contrast-okuni-v1' ||
+      meta.file === 'data/quizzes/pronunciation-contrast-okuni-v1.json' ||
+      meta.objective === 'pronunciation_contrast';
+  }));
   assert.strictEqual(quiz.quiz_id, 'pronunciation-contrast-okuni-v1');
   assert.strictEqual(quiz.objective, 'pronunciation_contrast');
   assert.strictEqual(quiz.q_number, 'Q33');
@@ -1791,35 +1778,37 @@ function kiwoAudioUrl(file) {
   return 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/' + KIWO_PIN + '/audio/youglish-kiwonukuto/' + file;
 }
 
-test('気を抜くと is the fifth registered Q33 and keeps the two-pole ship audio', function () {
+test('気を抜くと stays on disk and keeps the two-pole ship audio', function () {
   const quiz = loadKiwonukutoQuiz();
   const raw = read('data/quizzes/pronunciation-contrast-kiwonukuto-v1.json');
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 15);
-  assert.strictEqual(manifest.quizzes[4].quiz_id, 'pronunciation-contrast-kiwonukuto-v1');
-  assert.strictEqual(manifest.quizzes[4].objective, 'pronunciation_contrast');
-  assert.strictEqual(manifest.quizzes[4].kind, 'chunk');
-  assert.strictEqual(manifest.quizzes[4].level, 1);
-  assert.strictEqual(manifest.quizzes[4].variant, 1);
-  assert.strictEqual(manifest.quizzes[4].chunk_id, 9);
-  assert.strictEqual(manifest.quizzes[4].sentence, SENTENCE);
-  assert.strictEqual(manifest.quizzes[4].file, 'data/quizzes/pronunciation-contrast-kiwonukuto-v1.json');
+  assert.strictEqual(manifest.quizzes.length, 10);
+  assert.ok(fs.existsSync(path.join(root, 'data/quizzes/pronunciation-contrast-kiwonukuto-v1.json')));
   assert.deepStrictEqual(manifest.quizzes.filter(function (meta) {
     return meta.objective === 'pronunciation_contrast';
-  }).map(function (meta) { return meta.quiz_id; }), [
+  }).map(function (meta) { return meta.quiz_id; }), []);
+  [
     'pronunciation-contrast-goku-v1',
     'pronunciation-contrast-semai-v1',
     'pronunciation-contrast-rojino-v1',
     'pronunciation-contrast-okuni-v1',
     'pronunciation-contrast-kiwonukuto-v1',
-  ]);
+  ].forEach(function (id) {
+    assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
+    assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
+  });
   const q36Only = {
+    1: 'yifa-to-yue-example-goku-v1',
+    2: 'yifa-to-yue-example-semai-v1',
+    3: 'yifa-to-yue-example-rojino-v1',
+    4: 'yifa-to-yue-example-okuni-v1',
     5: 'yifa-to-yue-example-hissorito-v1',
     6: 'yifa-to-yue-example-aru-v1',
     7: 'yifa-to-yue-example-misede-v1',
     8: 'yifa-to-yue-example-sukoshidemo-v1',
+    9: 'yifa-to-yue-example-kiwonukuto-v1',
     10: 'yifa-to-yue-example-miotoshiteshimau-v1',
   };
   Object.keys(q36Only).forEach(function (chunkId) {
@@ -1827,14 +1816,6 @@ test('気を抜くと is the fifth registered Q33 and keeps the two-pole ship au
     assert.deepStrictEqual(rows.map(function (meta) { return meta.quiz_id; }), [q36Only[chunkId]]);
     assert.ok(!rows.some(function (meta) { return meta.objective === 'pronunciation_contrast'; }));
   });
-  const chunk9 = manifest.quizzes.filter(function (meta) { return meta.chunk_id === 9; });
-  const practice9 = chunk9.slice().sort(function (a, b) {
-    return Schedule.compareDueQueueItems({ meta: a }, { meta: b });
-  });
-  assert.deepStrictEqual(practice9.map(function (meta) { return meta.quiz_id; }), [
-    'yifa-to-yue-example-kiwonukuto-v1',
-    'pronunciation-contrast-kiwonukuto-v1',
-  ]);
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.objective === 'name_to_spoken_target' ||
       meta.objective === 'yifa_to_spoken_target' ||
