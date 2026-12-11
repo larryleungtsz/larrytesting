@@ -2631,7 +2631,10 @@
   }
 
   /**
-   * One Q41 entry. k is drawn from 1..4. Distractors are 2 or 3, never
+   * One Q41 entry. k runs from the quiz minimum up to that chunk's own
+   * maximum, which is the number of distinct confirmed headings when the
+   * quiz does not set a lower count_max. 極く sets count_max 4. Distractors
+   * are 2 or 3, never
    * the size of the pool. Visible wording is unique inside the question.
    * The chunk's own translations are not distractors. Option order is
    * shuffled. Demo sampling stored on the quiz is not read.
@@ -2650,10 +2653,10 @@
     });
     var rule = quiz && quiz.correct_sampling_rule ? quiz.correct_sampling_rule : {};
     var kMin = rule.count_min != null ? Number(rule.count_min) : 1;
-    var kMax = rule.count_max != null ? Number(rule.count_max) : 4;
-    if (!(kMin >= 1) || kMin > 4) kMin = 1;
+    var kMax = rule.count_max != null ? Number(rule.count_max) : corrects.length;
+    if (!(kMin >= 1)) kMin = 1;
+    if (!(kMax >= 1)) kMax = corrects.length;
     if (!(kMax >= kMin)) kMax = kMin;
-    if (kMax > 4) kMax = 4;
     var orderedCorrect = soundingMeaningShuffle(corrects, rand);
     var kHi = Math.min(kMax, orderedCorrect.length);
     var kLo = Math.min(kMin, kHi);
@@ -2715,9 +2718,9 @@
     var drawn = sampleSoundingToMeaning(quiz, random);
     var stimulus = quiz && quiz.stimulus && typeof quiz.stimulus === 'object' ? quiz.stimulus : {};
     var grading = quiz && quiz.grading && typeof quiz.grading === 'object' ? quiz.grading : {};
-    var audio = stimulus.audio_url != null && String(stimulus.audio_url) !== ''
-      ? String(stimulus.audio_url)
-      : SOUNDING_MEANING_AUDIO_URL;
+    var audio = stimulus.audio_url != null && String(stimulus.audio_url).trim() !== ''
+      ? String(stimulus.audio_url).trim()
+      : '';
     var fail = grading.on_fail_message != null && String(grading.on_fail_message) !== ''
       ? String(grading.on_fail_message)
       : SOUNDING_MEANING_FAIL_MESSAGE;
@@ -5031,14 +5034,14 @@
       audio.preload = 'auto';
       audio.autoplay = false;
       audio.loop = false;
-      audio.src = slide.audio_url || '';
+      if (slide.audio_url) audio.src = slide.audio_url;
       audio.setAttribute('data-sounding-audio', '1');
       audio.setAttribute('aria-hidden', 'true');
       try { audio.playsInline = true; } catch (errInline) { /* ignore */ }
       try { audio.setAttribute('playsinline', ''); } catch (errInlineAttr) { /* ignore */ }
       body.appendChild(audio);
       soundingAudio = audio;
-      if (slide.autoplay !== false && audio.src) {
+      if (slide.autoplay !== false && slide.audio_url) {
         try { replayOfficialChunk(audio); } catch (errPlay) { /* 重播 stays */ }
       }
       if (slide.replay !== false) {

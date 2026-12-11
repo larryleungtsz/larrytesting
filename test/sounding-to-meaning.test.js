@@ -18,7 +18,7 @@ const QUIZ_ID = 'q41-sounding-to-meaning-goku-v1';
 const AUDIO = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-goku.mp3';
 const PROMPT = '聽完揀晒啱既';
 const FAIL = '唔啱';
-const CACHE = '20261212q41vis';
+const CACHE = '20261212q41nine';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const OWN = ['極之', '極', '極其', '非常'];
 const DEMO_OPTIONS = [
@@ -332,6 +332,15 @@ test('極く Q41 is registered beside ある and Q39 Q40 stay off', function () 
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
     'pronunciation-contrast-aru-v1',
     QUIZ_ID,
+    'q41-sounding-to-meaning-semai-v1',
+    'q41-sounding-to-meaning-rojino-v1',
+    'q41-sounding-to-meaning-okuni-v1',
+    'q41-sounding-to-meaning-hissorito-v1',
+    'q41-sounding-to-meaning-aru-v1',
+    'q41-sounding-to-meaning-misede-v1',
+    'q41-sounding-to-meaning-sukoshidemo-v1',
+    'q41-sounding-to-meaning-kiwonukuto-v1',
+    'q41-sounding-to-meaning-miotoshiteshimau-v1',
   ]);
   const registered = manifest.quizzes.filter(function (meta) { return meta.quiz_id === QUIZ_ID; })[0];
   assert.strictEqual(registered.objective, 'sounding_to_meaning');
@@ -362,7 +371,16 @@ test('極く Q41 is registered beside ある and Q39 Q40 stay off', function () 
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
     QUIZ_ID,
+    'q41-sounding-to-meaning-semai-v1',
+    'q41-sounding-to-meaning-rojino-v1',
+    'q41-sounding-to-meaning-okuni-v1',
+    'q41-sounding-to-meaning-hissorito-v1',
     'pronunciation-contrast-aru-v1',
+    'q41-sounding-to-meaning-aru-v1',
+    'q41-sounding-to-meaning-misede-v1',
+    'q41-sounding-to-meaning-sukoshidemo-v1',
+    'q41-sounding-to-meaning-kiwonukuto-v1',
+    'q41-sounding-to-meaning-miotoshiteshimau-v1',
   ]);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
@@ -555,6 +573,104 @@ test('a wrong submit shows 唔啱 and a full correct set advances', async functi
   submit.click();
   await wait(500);
   assert.strictEqual(passed, 1);
+});
+
+const REST = [
+  ['q41-sounding-to-meaning-semai-v1', 2, '狭い', 'semai', 6],
+  ['q41-sounding-to-meaning-rojino-v1', 3, '路地の', 'rojino', 4],
+  ['q41-sounding-to-meaning-okuni-v1', 4, '奥に', 'okuni', 7],
+  ['q41-sounding-to-meaning-hissorito-v1', 5, 'ひっそりと', 'hissorito', 5],
+  ['q41-sounding-to-meaning-aru-v1', 6, 'ある', 'aru', 8],
+  ['q41-sounding-to-meaning-misede-v1', 7, '店で', 'misede', 7],
+  ['q41-sounding-to-meaning-sukoshidemo-v1', 8, '少しでも', 'sukoshidemo', 5],
+  ['q41-sounding-to-meaning-kiwonukuto-v1', 9, '気を抜くと', 'kiwonukuto', 5],
+  ['q41-sounding-to-meaning-miotoshiteshimau-v1', 10, '見落としてしまう', 'miotoshiteshimau', 4],
+];
+
+test('the other nine Q41 quizzes use their own audio and their own k maximum', function () {
+  const manifest = JSON.parse(read('data/manifest.json'));
+  const goku = loadQuiz();
+  assert.strictEqual(goku.correct_sampling_rule.count_max, 4);
+  assert.strictEqual(goku.stimulus.audio_url, AUDIO);
+  assert.strictEqual(goku.distractor_pool.entries.length, 81);
+  assert.deepStrictEqual(goku.correct_pool.entries.map(function (item) { return item.option_display; }), OWN);
+  REST.forEach(function (spec) {
+    const quiz = JSON.parse(read('data/quizzes/' + spec[0] + '.json'));
+    assert.strictEqual(quiz.quiz_id, spec[0]);
+    assert.notStrictEqual(quiz.chunk.text, 'ひっそりとある');
+    assert.strictEqual(quiz.chunk.id, spec[1]);
+    assert.strictEqual(quiz.chunk.text, spec[2]);
+    assert.strictEqual(quiz.chunk.roman, spec[3]);
+    assert.strictEqual(quiz.learner_facing_prompt, PROMPT);
+    assert.strictEqual(quiz.grading.on_fail_message, FAIL);
+    assert.strictEqual(quiz.demo_sampling_locked, false);
+    assert.strictEqual(quiz.stimulus.show_chunk_text, false);
+    assert.strictEqual(quiz.stimulus.show_sounding_text, false);
+    assert.ok(quiz.stimulus.audio_url.indexOf('/audio/chunk-' + spec[3] + '.mp3') !== -1, quiz.stimulus.audio_url);
+    assert.strictEqual(quiz.stimulus.audio_url.indexOf('chunk-goku.mp3'), -1);
+    const correctShown = {};
+    quiz.correct_pool.entries.forEach(function (item) {
+      const shown = visibleHeading(item.option_display);
+      assert.strictEqual(shown.indexOf('Gemini 譯法'), -1, shown);
+      correctShown[shown] = true;
+    });
+    assert.strictEqual(Object.keys(correctShown).length, spec[4]);
+    assert.strictEqual(quiz.correct_sampling_rule.count_min, 1);
+    assert.strictEqual(quiz.correct_sampling_rule.count_max, spec[4]);
+    const meta = manifest.quizzes.filter(function (row) { return row.quiz_id === spec[0]; });
+    assert.strictEqual(meta.length, 1);
+    assert.strictEqual(meta[0].chunk_id, spec[1]);
+    assert.strictEqual(meta[0].objective, 'sounding_to_meaning');
+    const seenK = {};
+    let sawSame = false;
+    let sawOther = false;
+    for (var i = 0; i < 200; i++) {
+      const slide = QuizRunner.soundingToMeaningSlides(quiz)[0];
+      assert.strictEqual(slide.audio_url, quiz.stimulus.audio_url);
+      assert.strictEqual(slide.instruction, PROMPT);
+      assert.ok(slide.draw_k >= 1 && slide.draw_k <= spec[4], spec[0] + ' ' + slide.draw_k);
+      assert.ok(slide.distractor_count === 2 || slide.distractor_count === 3);
+      assert.strictEqual(new Set(slide.options).size, slide.options.length);
+      assert.strictEqual(slide.options.join('\n').indexOf('Gemini 譯法'), -1);
+      assert.strictEqual(slide.options.join('\n').indexOf(spec[2]), -1);
+      slide.distractors.forEach(function (text) {
+        assert.ok(!correctShown[text], text);
+      });
+      seenK[slide.draw_k] = true;
+    }
+    quiz.distractor_pool.entries.forEach(function (item) {
+      assert.notStrictEqual(item.source_chunk, spec[2], item.pool_id);
+      if (item.passage_group === 'goku_roji') sawSame = true;
+      if (item.passage_group === 'other') sawOther = true;
+    });
+    assert.strictEqual(sawSame, true);
+    assert.strictEqual(sawOther, true);
+    assert.strictEqual(seenK[1], true, spec[0]);
+    assert.strictEqual(seenK[spec[4]], true, spec[0]);
+  });
+  const bare = {
+    chunk: { text: 'テスト' },
+    correct_pool: { entries: [1, 2, 3, 4, 5, 6].map(function (n) {
+      return { option_display: '正' + n, notion_review_status: '已確認', source_chunk: 'テスト' };
+    }) },
+    distractor_pool: { entries: [
+      { option_display: '甲', notion_review_status: '已確認', source_chunk: '他', passage_group: 'other' },
+      { option_display: '乙', notion_review_status: '已確認', source_chunk: '他', passage_group: 'goku_roji' },
+      { option_display: '丙', notion_review_status: '已確認', source_chunk: '他', passage_group: 'other' },
+    ] },
+    stimulus: {},
+  };
+  const seenBare = {};
+  for (var n = 0; n < 80; n++) {
+    const slide = QuizRunner.soundingToMeaningSlides(bare)[0];
+    assert.strictEqual(slide.audio_url, '');
+    assert.strictEqual(String(slide.audio_url).indexOf('chunk-goku.mp3'), -1);
+    seenBare[slide.draw_k] = true;
+  }
+  assert.strictEqual(seenBare[6], true);
+  assert.ok(!manifest.quizzes.some(function (row) {
+    return row.quiz_id.indexOf('hissoritoaru') !== -1 || row.chunk_id === 'ひっそりとある';
+  }));
 });
 
 function finish() {

@@ -20,6 +20,96 @@
       "chunk_id": 1,
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
       "file": "data/quizzes/q41-sounding-to-meaning-goku-v1.json"
+    },
+    {
+      "quiz_id": "q41-sounding-to-meaning-semai-v1",
+      "objective": "sounding_to_meaning",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 2,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q41-sounding-to-meaning-semai-v1.json"
+    },
+    {
+      "quiz_id": "q41-sounding-to-meaning-rojino-v1",
+      "objective": "sounding_to_meaning",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 3,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q41-sounding-to-meaning-rojino-v1.json"
+    },
+    {
+      "quiz_id": "q41-sounding-to-meaning-okuni-v1",
+      "objective": "sounding_to_meaning",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 4,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q41-sounding-to-meaning-okuni-v1.json"
+    },
+    {
+      "quiz_id": "q41-sounding-to-meaning-hissorito-v1",
+      "objective": "sounding_to_meaning",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 5,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q41-sounding-to-meaning-hissorito-v1.json"
+    },
+    {
+      "quiz_id": "q41-sounding-to-meaning-aru-v1",
+      "objective": "sounding_to_meaning",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 6,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q41-sounding-to-meaning-aru-v1.json"
+    },
+    {
+      "quiz_id": "q41-sounding-to-meaning-misede-v1",
+      "objective": "sounding_to_meaning",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 7,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q41-sounding-to-meaning-misede-v1.json"
+    },
+    {
+      "quiz_id": "q41-sounding-to-meaning-sukoshidemo-v1",
+      "objective": "sounding_to_meaning",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 8,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q41-sounding-to-meaning-sukoshidemo-v1.json"
+    },
+    {
+      "quiz_id": "q41-sounding-to-meaning-kiwonukuto-v1",
+      "objective": "sounding_to_meaning",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 9,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q41-sounding-to-meaning-kiwonukuto-v1.json"
+    },
+    {
+      "quiz_id": "q41-sounding-to-meaning-miotoshiteshimau-v1",
+      "objective": "sounding_to_meaning",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 10,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q41-sounding-to-meaning-miotoshiteshimau-v1.json"
     }
   ]
 }

@@ -364,7 +364,7 @@ test('legacy progress.sentences migrates on load and advance keeps the mirror', 
 test('manifest has no sentence-layer quizzes; a fresh sentence unit is still due at T01', function () {
   const now = Date.parse('2026-11-03T00:00:00.000Z');
   const fresh = { stageIndex: 0, lastCompletedAt: null };
-  assert.strictEqual(manifest.quizzes.length, 2);
+  assert.strictEqual(manifest.quizzes.length, 11);
   const liveObjectives = {};
   manifest.quizzes.forEach(function (q) {
     liveObjectives[q.objective] = true;
@@ -385,6 +385,15 @@ test('manifest has no sentence-layer quizzes; a fresh sentence unit is still due
   assert.deepStrictEqual(manifest.quizzes.map(function (q) { return q.quiz_id; }), [
     'pronunciation-contrast-aru-v1',
     'q41-sounding-to-meaning-goku-v1',
+    'q41-sounding-to-meaning-semai-v1',
+    'q41-sounding-to-meaning-rojino-v1',
+    'q41-sounding-to-meaning-okuni-v1',
+    'q41-sounding-to-meaning-hissorito-v1',
+    'q41-sounding-to-meaning-aru-v1',
+    'q41-sounding-to-meaning-misede-v1',
+    'q41-sounding-to-meaning-sukoshidemo-v1',
+    'q41-sounding-to-meaning-kiwonukuto-v1',
+    'q41-sounding-to-meaning-miotoshiteshimau-v1',
   ]);
   [
     'q37-goku-mixed-classify-v1',
