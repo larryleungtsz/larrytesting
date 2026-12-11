@@ -1,6 +1,7 @@
 /**
  * Q41 sounding_to_meaning on the test site.
  * Chunk audio, one locked heading plus three distractors, single choice.
+ * Temporarily off the practice group: JSON and the runner stay, the manifest does not.
  * Q39 and Q40 stay on disk and stay off the manifest.
  *   node test/sounding-to-meaning.test.js
  */
@@ -18,7 +19,8 @@ const QUIZ_ID = 'q41-sounding-to-meaning-goku-v1';
 const AUDIO = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-goku.mp3';
 const PROMPT = '聽完揀啱既';
 const FAIL = '唔啱';
-const CACHE = '20261212q41four';
+const CACHE = '20261212q41off';
+const PREVIOUS_CACHE = '20261212q41four';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const OWN = ['極之', '極', '極其', '非常'];
 const DEMO_OPTIONS = [
@@ -233,7 +235,7 @@ function displays(items) {
   });
 }
 
-test('極く Q41 is registered beside ある and Q39 Q40 stay off', function () {
+test('極く Q41 stays on disk and off the practice group', function () {
   const quiz = loadQuiz();
   const raw = read('data/quizzes/' + QUIZ_ID + '.json');
   const manifest = JSON.parse(read('data/manifest.json'));
@@ -335,8 +337,8 @@ test('極く Q41 is registered beside ある and Q39 Q40 stay off', function () 
   assert.deepStrictEqual(schedule.chunk_schedule.sounding_to_meaning, ['T01']);
   assert.ok(!schedule.passage_schedule.sounding_to_meaning);
   assert.ok(!schedule.sentence_schedule.sounding_to_meaning);
-  assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
-    'pronunciation-contrast-aru-v1',
+  assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + QUIZ_ID + '.json')));
+  [
     QUIZ_ID,
     'q41-sounding-to-meaning-semai-v1',
     'q41-sounding-to-meaning-rojino-v1',
@@ -347,12 +349,13 @@ test('極く Q41 is registered beside ある and Q39 Q40 stay off', function () 
     'q41-sounding-to-meaning-sukoshidemo-v1',
     'q41-sounding-to-meaning-kiwonukuto-v1',
     'q41-sounding-to-meaning-miotoshiteshimau-v1',
-  ]);
-  const registered = manifest.quizzes.filter(function (meta) { return meta.quiz_id === QUIZ_ID; })[0];
-  assert.strictEqual(registered.objective, 'sounding_to_meaning');
-  assert.strictEqual(registered.chunk_id, 1);
-  assert.strictEqual(registered.sentence, SENTENCE);
-  assert.strictEqual(registered.file, 'data/quizzes/' + QUIZ_ID + '.json');
+  ].forEach(function (id) {
+    assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
+    assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
+  });
+  assert.ok(!manifest.quizzes.some(function (meta) { return meta.objective === 'sounding_to_meaning'; }));
+  assert.strictEqual(manifest.quizzes.length, 1);
+  assert.strictEqual(manifest.quizzes[0].quiz_id, 'pronunciation-contrast-aru-v1');
   Q39.concat(Q40).forEach(function (id) {
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
     assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
@@ -376,21 +379,21 @@ test('極く Q41 is registered beside ある and Q39 Q40 stay off', function () 
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
-    QUIZ_ID,
-    'q41-sounding-to-meaning-semai-v1',
-    'q41-sounding-to-meaning-rojino-v1',
-    'q41-sounding-to-meaning-okuni-v1',
-    'q41-sounding-to-meaning-hissorito-v1',
     'pronunciation-contrast-aru-v1',
-    'q41-sounding-to-meaning-aru-v1',
-    'q41-sounding-to-meaning-misede-v1',
-    'q41-sounding-to-meaning-sukoshidemo-v1',
-    'q41-sounding-to-meaning-kiwonukuto-v1',
-    'q41-sounding-to-meaning-miotoshiteshimau-v1',
   ]);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + PREVIOUS_CACHE) === -1);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q41-sounding-to-meaning-') !== -1") !== -1);
+  const q41How = read('README.md').split('\n').filter(function (line) {
+    return line.indexOf(QUIZ_ID) !== -1 && line.indexOf('點樣運作') !== -1;
+  });
+  assert.strictEqual(q41How.length, 1);
+  assert.ok(q41How[0].indexOf('暫時下架') !== -1);
+  assert.ok(q41How[0].indexOf('開始練習唔會載入') !== -1);
+  assert.ok(q41How[0].indexOf('時間表唔會自己發明題目') !== -1);
+  assert.ok(q41How[0].indexOf(CACHE) !== -1);
+  assert.ok(q41How[0].indexOf(PREVIOUS_CACHE) === -1);
   assert.strictEqual(QuizRunner.SOUNDING_MEANING_PROMPT, PROMPT);
   assert.strictEqual(QuizRunner.SOUNDING_MEANING_FAIL_MESSAGE, FAIL);
   assert.strictEqual(QuizRunner.SOUNDING_MEANING_AUDIO_URL, AUDIO);
@@ -637,10 +640,8 @@ test('the other nine Q41 quizzes lock one heading and three distractors', functi
     assert.strictEqual(quiz.correct_sampling_rule.count_max, 1);
     assert.strictEqual(quiz.correct_sampling_rule.fixed_option_display, spec[5]);
     assert.deepStrictEqual(quiz.distractor_rule.count_allowed, [3]);
-    const meta = manifest.quizzes.filter(function (row) { return row.quiz_id === spec[0]; });
-    assert.strictEqual(meta.length, 1);
-    assert.strictEqual(meta[0].chunk_id, spec[1]);
-    assert.strictEqual(meta[0].objective, 'sounding_to_meaning');
+    assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + spec[0] + '.json')));
+    assert.ok(!manifest.quizzes.some(function (row) { return row.quiz_id === spec[0]; }));
     const seenSeats = {};
     let sawSame = false;
     let sawOther = false;

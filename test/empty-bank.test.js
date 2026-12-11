@@ -4,7 +4,8 @@
  * yifa_to_yue_example, Q37 yifa_to_mixed_sentence_pick, and Q37
  * mixed_sentence_to_yifa_classification stay on disk and out of the
  * manifest. The practice queue serves pronunciation-contrast-aru-v1 for ある.
- * The ten Q40 mixed_stem_to_chunk_meaning JSON files stay on disk and out of the
+ * The ten Q41 sounding_to_meaning JSON files stay on disk and out of the
+ * manifest. The ten Q40 mixed_stem_to_chunk_meaning JSON files stay on disk and out of the
  * manifest. The ten Q39
  * cloze_speak_chunk JSON files stay on disk and out of the manifest. The five
  * earlier pronunciation_contrast drafts stay on disk and out of the manifest.
@@ -146,7 +147,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     assert.strictEqual(chunk.text, names[i]);
     assert.strictEqual(chunk.already_introduced, true);
   });
-  assert.strictEqual(manifest.quizzes.length, 11);
+  assert.strictEqual(manifest.quizzes.length, 1);
   const aruLive = manifest.quizzes.filter(function (q) {
     return q.quiz_id === 'pronunciation-contrast-aru-v1';
   })[0];
@@ -505,19 +506,9 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
       skipped: false,
     }).length > 0;
   });
-  assert.strictEqual(due.length, 11);
+  assert.strictEqual(due.length, 1);
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
     'pronunciation-contrast-aru-v1',
-    'q41-sounding-to-meaning-goku-v1',
-    'q41-sounding-to-meaning-semai-v1',
-    'q41-sounding-to-meaning-rojino-v1',
-    'q41-sounding-to-meaning-okuni-v1',
-    'q41-sounding-to-meaning-hissorito-v1',
-    'q41-sounding-to-meaning-aru-v1',
-    'q41-sounding-to-meaning-misede-v1',
-    'q41-sounding-to-meaning-sukoshidemo-v1',
-    'q41-sounding-to-meaning-kiwonukuto-v1',
-    'q41-sounding-to-meaning-miotoshiteshimau-v1',
   ]);
   q36Ids.forEach(function (id) {
     assert.ok(due.every(function (meta) { return meta.quiz_id !== id; }), id);
@@ -536,17 +527,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     return Schedule.compareDueQueueItems({ meta: a }, { meta: b });
   });
   assert.deepStrictEqual(practice.map(function (meta) { return meta.quiz_id; }), [
-    'q41-sounding-to-meaning-goku-v1',
-    'q41-sounding-to-meaning-semai-v1',
-    'q41-sounding-to-meaning-rojino-v1',
-    'q41-sounding-to-meaning-okuni-v1',
-    'q41-sounding-to-meaning-hissorito-v1',
     'pronunciation-contrast-aru-v1',
-    'q41-sounding-to-meaning-aru-v1',
-    'q41-sounding-to-meaning-misede-v1',
-    'q41-sounding-to-meaning-sukoshidemo-v1',
-    'q41-sounding-to-meaning-kiwonukuto-v1',
-    'q41-sounding-to-meaning-miotoshiteshimau-v1',
   ]);
   assert.ok(!practice.some(function (meta) { return meta.objective === 'name_to_spoken_target'; }));
   assert.ok(Schedule.compareObjectives('yifa_to_spoken_target', 'pronunciation_contrast') < 0);
@@ -598,7 +579,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
   assert.ok(readme.indexOf('js/sync-config.js') !== -1);
 });
 
-test('fresh queue is ある Q33; Q40, Q39, Q38 palace, Q37 pick, classify, Q36, the other Q33s, Q35, and Q34 stay out', function () {
+test('fresh queue is ある Q33; Q41, Q40, Q39, Q38 palace, Q37 pick, classify, Q36, the other Q33s, Q35, and Q34 stay out', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
   const now = Date.parse('2026-12-07T12:00:00+08:00');
@@ -645,17 +626,7 @@ test('fresh queue is ある Q33; Q40, Q39, Q38 palace, Q37 pick, classify, Q36, 
     return due.map(function (meta) { return meta.quiz_id; });
   }
   const liveQueue = [
-    'q41-sounding-to-meaning-goku-v1',
-    'q41-sounding-to-meaning-semai-v1',
-    'q41-sounding-to-meaning-rojino-v1',
-    'q41-sounding-to-meaning-okuni-v1',
-    'q41-sounding-to-meaning-hissorito-v1',
     'pronunciation-contrast-aru-v1',
-    'q41-sounding-to-meaning-aru-v1',
-    'q41-sounding-to-meaning-misede-v1',
-    'q41-sounding-to-meaning-sukoshidemo-v1',
-    'q41-sounding-to-meaning-kiwonukuto-v1',
-    'q41-sounding-to-meaning-miotoshiteshimau-v1',
   ];
   assert.deepStrictEqual(queue('fresh'), liveQueue);
   assert.deepStrictEqual(queue('t1'), liveQueue);
@@ -762,9 +733,7 @@ test('fresh queue is ある Q33; Q40, Q39, Q38 palace, Q37 pick, classify, Q36, 
       skipped: false,
     }).length > 0;
   });
-  assert.deepStrictEqual(chunk1Due.map(function (meta) { return meta.quiz_id; }), [
-    'q41-sounding-to-meaning-goku-v1',
-  ]);
+  assert.deepStrictEqual(chunk1Due.map(function (meta) { return meta.quiz_id; }), []);
   [
     'q39-cloze-speak-chunk-goku-v1',
     'q39-cloze-speak-chunk-semai-v1',
@@ -811,6 +780,24 @@ test('fresh queue is ある Q33; Q40, Q39, Q38 palace, Q37 pick, classify, Q36, 
   assert.ok(!manifest.quizzes.some(function (meta) { return meta.objective === 'mixed_stem_to_chunk_meaning'; }));
   assert.deepStrictEqual(schedule.chunk_schedule.mixed_stem_to_chunk_meaning, ['T01']);
   assert.ok(!fs.existsSync(path.join(root, 'data/quizzes/q40-hissoritoaru-mixed-chunk-meaning-v1.json')));
+  [
+    'q41-sounding-to-meaning-goku-v1',
+    'q41-sounding-to-meaning-semai-v1',
+    'q41-sounding-to-meaning-rojino-v1',
+    'q41-sounding-to-meaning-okuni-v1',
+    'q41-sounding-to-meaning-hissorito-v1',
+    'q41-sounding-to-meaning-aru-v1',
+    'q41-sounding-to-meaning-misede-v1',
+    'q41-sounding-to-meaning-sukoshidemo-v1',
+    'q41-sounding-to-meaning-kiwonukuto-v1',
+    'q41-sounding-to-meaning-miotoshiteshimau-v1',
+  ].forEach(function (id) {
+    assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
+    assert.ok(queue('fresh').indexOf(id) === -1, id);
+    assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
+  });
+  assert.ok(!manifest.quizzes.some(function (meta) { return meta.objective === 'sounding_to_meaning'; }));
+  assert.deepStrictEqual(schedule.chunk_schedule.sounding_to_meaning, ['T01']);
   [
     'q38-goku-yifa-grid-palace-v1',
     'q38-semai-yifa-grid-palace-v1',
