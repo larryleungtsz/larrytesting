@@ -369,7 +369,7 @@ test('the shipped quiz keeps the commit-pin audio and the two fixed classificati
   assert.ok(runner.indexOf("showFail(slide.fail_message || CONTRAST_FAIL_MESSAGE)") !== -1);
   assert.ok(runner.indexOf('握') === -1);
   assert.ok(runner.indexOf('撿') === -1);
-  assert.strictEqual(manifest.quizzes.length, 11);
+  assert.strictEqual(manifest.quizzes.length, 1);
   assert.ok(manifest.quizzes.some(function (meta) {
     return meta.quiz_id === 'pronunciation-contrast-aru-v1' && meta.objective === 'pronunciation_contrast';
   }));
@@ -819,7 +819,7 @@ test('狭い stays on disk and matches the reviewed ship audio', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 11);
+  assert.strictEqual(manifest.quizzes.length, 1);
   assert.ok(manifest.quizzes.some(function (meta) {
     return meta.quiz_id === 'pronunciation-contrast-aru-v1';
   }));
@@ -1343,18 +1343,8 @@ test('路地の stays on disk and keeps the three-bin ship audio', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 11);
+  assert.strictEqual(manifest.quizzes.length, 1);
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
-    'q40-goku-mixed-chunk-meaning-v1',
-    'q40-semai-mixed-chunk-meaning-v1',
-    'q40-rojino-mixed-chunk-meaning-v1',
-    'q40-okuni-mixed-chunk-meaning-v1',
-    'q40-hissorito-mixed-chunk-meaning-v1',
-    'q40-aru-mixed-chunk-meaning-v1',
-    'q40-misede-mixed-chunk-meaning-v1',
-    'q40-sukoshidemo-mixed-chunk-meaning-v1',
-    'q40-kiwonukuto-mixed-chunk-meaning-v1',
-    'q40-miotoshiteshimau-mixed-chunk-meaning-v1',
     'pronunciation-contrast-aru-v1',
   ]);
   [
@@ -1807,7 +1797,7 @@ test('気を抜くと stays on disk and keeps the two-pole ship audio', function
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 11);
+  assert.strictEqual(manifest.quizzes.length, 1);
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/pronunciation-contrast-kiwonukuto-v1.json')));
   assert.deepStrictEqual(manifest.quizzes.filter(function (meta) {
     return meta.objective === 'pronunciation_contrast';
@@ -1848,11 +1838,14 @@ test('気を抜くと stays on disk and keeps the two-pole ship audio', function
       9: 'q40-kiwonukuto-mixed-chunk-meaning-v1',
       10: 'q40-miotoshiteshimau-mixed-chunk-meaning-v1',
     };
-    var expectedIds = [q40ByChunk[chunkId]];
+    var expectedIds = [];
     if (chunkId === 6) expectedIds.push('pronunciation-contrast-aru-v1');
     assert.deepStrictEqual(rows.map(function (meta) { return meta.quiz_id; }), expectedIds);
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + q39ByChunk[chunkId] + '.json')));
     assert.ok(!rows.some(function (meta) { return meta.quiz_id === q39ByChunk[chunkId]; }));
+    assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + q40ByChunk[chunkId] + '.json')));
+    assert.ok(!rows.some(function (meta) { return meta.quiz_id === q40ByChunk[chunkId]; }));
+    assert.ok(!rows.some(function (meta) { return meta.objective === 'mixed_stem_to_chunk_meaning'; }));
     if (chunkId === 6) {
       assert.ok(rows.some(function (meta) { return meta.objective === 'pronunciation_contrast'; }));
     } else {
@@ -2097,7 +2090,7 @@ test('ある is the only practice-queue Q33 and keeps the four pinned clips', fu
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 11);
+  assert.strictEqual(manifest.quizzes.length, 1);
   const aruLive = manifest.quizzes.filter(function (meta) {
     return meta.quiz_id === 'pronunciation-contrast-aru-v1';
   })[0];

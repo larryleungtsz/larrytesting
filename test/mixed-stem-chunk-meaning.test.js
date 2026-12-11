@@ -1,6 +1,7 @@
 /**
  * Q40 mixed_stem_to_chunk_meaning for 極く on the test site.
  * Mixed stem, highlighted 極く, one correct short name, three distractors.
+ * Temporarily off the practice group: JSON and the runner stay, the manifest does not.
  *   node test/mixed-stem-chunk-meaning.test.js
  */
 'use strict';
@@ -59,7 +60,8 @@ const STEM = '係一間靜靜地開喺一條極く窄嘅橫巷最入面嘅舖頭
 const PROMPT = '以上日文部分嘅意思係咩？';
 const CORRECT = '極之';
 const QUIZ_ID = 'q40-goku-mixed-chunk-meaning-v1';
-const CACHE = '20261209q40rest';
+const CACHE = '20261211q40off';
+const PREVIOUS_CACHE = '20261209q40rest';
 const FAIL = '情況不對';
 const PAIRED = '係一間靜靜地開喺一條極之窄嘅橫巷最入面嘅舖頭，';
 
@@ -164,7 +166,7 @@ function wait(ms) {
   return new Promise(function (resolve) { setTimeout(resolve, ms); });
 }
 
-test('極く Q40 is registered on the test site under Soft locks', function () {
+test('極く Q40 stays on disk under Soft locks and off the practice group', function () {
   const quiz = loadQuiz();
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
@@ -237,14 +239,12 @@ test('極く Q40 is registered on the test site under Soft locks', function () {
   assert.deepStrictEqual(schedule.chunk_schedule.mixed_stem_to_chunk_meaning, ['T01']);
   assert.ok(!schedule.passage_schedule.mixed_stem_to_chunk_meaning);
   assert.ok(!schedule.sentence_schedule.mixed_stem_to_chunk_meaning);
-  const row = manifest.quizzes.filter(function (meta) { return meta.quiz_id === QUIZ_ID; })[0];
-  assert.strictEqual(row.objective, 'mixed_stem_to_chunk_meaning');
-  assert.strictEqual(row.kind, 'chunk');
-  assert.strictEqual(row.chunk_id, 1);
-  assert.strictEqual(row.file, 'data/quizzes/q40-goku-mixed-chunk-meaning-v1.json');
-  assert.strictEqual(manifest.quizzes[0].quiz_id, QUIZ_ID);
-  assert.strictEqual(manifest.quizzes[1].quiz_id, 'q40-semai-mixed-chunk-meaning-v1');
-  assert.strictEqual(manifest.quizzes[manifest.quizzes.length - 1].quiz_id, 'pronunciation-contrast-aru-v1');
+  assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + QUIZ_ID + '.json')));
+  assert.ok(!manifest.quizzes.some(function (meta) {
+    return meta.quiz_id === QUIZ_ID || meta.objective === 'mixed_stem_to_chunk_meaning';
+  }));
+  assert.strictEqual(manifest.quizzes.length, 1);
+  assert.strictEqual(manifest.quizzes[0].quiz_id, 'pronunciation-contrast-aru-v1');
   assert.ok(!manifest.quizzes.some(function (meta) { return meta.objective === 'cloze_speak_chunk'; }));
   const now = Date.parse('2026-12-09T04:00:00.000Z');
   const fresh = { stageIndex: 0, lastCompletedAt: null };
@@ -263,24 +263,24 @@ test('極く Q40 is registered on the test site under Soft locks', function () {
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   const ids = due.map(function (meta) { return meta.quiz_id; });
   assert.deepStrictEqual(ids, [
-    QUIZ_ID,
-    'q40-semai-mixed-chunk-meaning-v1',
-    'q40-rojino-mixed-chunk-meaning-v1',
-    'q40-okuni-mixed-chunk-meaning-v1',
-    'q40-hissorito-mixed-chunk-meaning-v1',
-    'q40-aru-mixed-chunk-meaning-v1',
     'pronunciation-contrast-aru-v1',
-    'q40-misede-mixed-chunk-meaning-v1',
-    'q40-sukoshidemo-mixed-chunk-meaning-v1',
-    'q40-kiwonukuto-mixed-chunk-meaning-v1',
-    'q40-miotoshiteshimau-mixed-chunk-meaning-v1',
   ]);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + PREVIOUS_CACHE) === -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261209q39rest9') === -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261209q39ans') === -1);
   assert.ok(read('index.html').indexOf('js/app.js?v=' + CACHE) !== -1);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q40-') !== -1 && file.indexOf('mixed-chunk-meaning-') !== -1") !== -1);
+  const q40How = read('README.md').split('\n').filter(function (line) {
+    return line.indexOf(QUIZ_ID) !== -1 && line.indexOf('點樣運作') !== -1;
+  });
+  assert.strictEqual(q40How.length, 1);
+  assert.ok(q40How[0].indexOf('暫時下架') !== -1);
+  assert.ok(q40How[0].indexOf('開始練習唔會載入') !== -1);
+  assert.ok(q40How[0].indexOf('時間表唔會自己發明題目') !== -1);
+  assert.ok(q40How[0].indexOf(CACHE) !== -1);
+  assert.ok(q40How[0].indexOf(PREVIOUS_CACHE) === -1);
   assert.ok(read('js/group.js').indexOf("quiz.objective === 'mixed_stem_to_chunk_meaning'") !== -1);
   assert.ok(read('css/app.css').indexOf('.mixed-stem-mark') !== -1);
   assert.strictEqual(QuizRunner.MIXED_STEM_STEP_LABEL, '日廣混合體 → 目標chunk意思');
@@ -412,7 +412,7 @@ const REST = [
   ['q40-miotoshiteshimau-mixed-chunk-meaning-v1', 10, '見落としてしまう', '只要有少少唔留神，就會見落としてしまう。', '見落としてしまう', 11, 19, '會唔小心睇漏'],
 ];
 
-test('nine split Q40 quizzes follow 極く and Q39 stays unregistered', function () {
+test('nine split Q40 quizzes stay on disk and Q39 stays unregistered', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const goku = loadQuiz();
   assert.strictEqual(goku.stem.mixed_sentence, STEM);
@@ -427,19 +427,12 @@ test('nine split Q40 quizzes follow 極く and Q39 stays unregistered', function
   });
   const ids = manifest.quizzes.map(function (meta) { return meta.quiz_id; });
   assert.deepStrictEqual(ids, [
-    QUIZ_ID,
-    'q40-semai-mixed-chunk-meaning-v1',
-    'q40-rojino-mixed-chunk-meaning-v1',
-    'q40-okuni-mixed-chunk-meaning-v1',
-    'q40-hissorito-mixed-chunk-meaning-v1',
-    'q40-aru-mixed-chunk-meaning-v1',
-    'q40-misede-mixed-chunk-meaning-v1',
-    'q40-sukoshidemo-mixed-chunk-meaning-v1',
-    'q40-kiwonukuto-mixed-chunk-meaning-v1',
-    'q40-miotoshiteshimau-mixed-chunk-meaning-v1',
     'pronunciation-contrast-aru-v1',
   ]);
+  assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === QUIZ_ID; }));
   REST.forEach(function (spec) {
+    assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + spec[0] + '.json')));
+    assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === spec[0]; }));
     const quiz = JSON.parse(read('data/quizzes/' + spec[0] + '.json'));
     assert.strictEqual(quiz.chunk.id, spec[1]);
     assert.strictEqual(quiz.chunk.text, spec[2]);
