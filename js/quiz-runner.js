@@ -90,6 +90,16 @@
   var MIXED_STEM_PROMPT = '以上日文部分嘅意思係咩？';
   var MIXED_STEM_FAIL_MESSAGE = '情況不對';
   var MIXED_STEM_SUBMIT_LABEL = '提交';
+  // Q41. Official objective id is still pending. This key is the test-site
+  // runner only. The stem is chunk audio. The written chunk and any sounding
+  // text stay off the question. Options are full Notion headings.
+  var SOUNDING_MEANING_OBJECTIVE = 'sounding_to_meaning';
+  var SOUNDING_MEANING_STEP_LABEL = '音 Sounding → 詞meaning';
+  var SOUNDING_MEANING_PROMPT = '聽完揀晒啱既';
+  var SOUNDING_MEANING_FAIL_MESSAGE = '唔啱';
+  var SOUNDING_MEANING_SUBMIT_LABEL = '提交';
+  var SOUNDING_MEANING_REPLAY_LABEL = '重播';
+  var SOUNDING_MEANING_AUDIO_URL = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-goku.mp3';
   var CLOZE_NEXT_LABEL = '下一題';
   // Flag plus the short text 日文. The flag is never shown alone.
   var NAME_SPOKEN_PROMPT_LABEL = YIFA_JP_FLAG + ' 日文';
@@ -137,6 +147,7 @@
     yifa_to_spoken_target: YIFA_STEP_LABEL,
     cloze_speak_chunk: CLOZE_SPEAK_STEP_LABEL,
     mixed_stem_to_chunk_meaning: MIXED_STEM_STEP_LABEL,
+    sounding_to_meaning: SOUNDING_MEANING_STEP_LABEL,
     yifa_to_yue_example: YUE_EXAMPLE_STEP_LABEL,
     yifa_grid_memory_palace: PALACE_STEP_LABEL,
     youglish_listen: 'YouGlish 聆聽',
@@ -153,6 +164,7 @@
     if (key === PALACE_OBJECTIVE) return PALACE_STEP_LABEL;
     if (key === CLOZE_SPEAK_OBJECTIVE) return CLOZE_SPEAK_STEP_LABEL;
     if (key === MIXED_STEM_OBJECTIVE) return MIXED_STEM_STEP_LABEL;
+    if (key === SOUNDING_MEANING_OBJECTIVE) return SOUNDING_MEANING_STEP_LABEL;
     var named = quiz && (quiz.objective_name || quiz.objective_label || quiz.objective_title);
     if (named != null && String(named).trim()) named = String(named).trim();
     else named = OBJECTIVE_LABELS[key] || '';
@@ -220,8 +232,17 @@
     return !!(quiz && quiz.objective === MIXED_PICK_OBJECTIVE);
   }
 
+  /**
+   * Q41's stem is audio. The written chunk is the answer's Japanese form,
+   * and the passage sentence contains it. Both stay off the question and
+   * off the report. Translation headings on the options are not that form.
+   */
+  function concealsSoundingMeaning(quiz) {
+    return !!(quiz && quiz.objective === SOUNDING_MEANING_OBJECTIVE);
+  }
+
   function hidesChunkText(quiz, ctx) {
-    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz) || concealsClozeSpeak(quiz) || concealsYueExample(quiz) || concealsMixedPick(quiz);
+    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz) || concealsClozeSpeak(quiz) || concealsYueExample(quiz) || concealsMixedPick(quiz) || concealsSoundingMeaning(quiz);
   }
 
   /**
@@ -241,7 +262,8 @@
         quiz.objective === CLOZE_SPEAK_OBJECTIVE ||
         quiz.objective === YUE_EXAMPLE_OBJECTIVE ||
         quiz.objective === MIXED_PICK_OBJECTIVE ||
-        quiz.objective === PALACE_OBJECTIVE)
+        quiz.objective === PALACE_OBJECTIVE ||
+        quiz.objective === SOUNDING_MEANING_OBJECTIVE)
     );
   }
 
@@ -1763,6 +1785,7 @@
     else if (quiz.objective === 'name_to_spoken_target') slides = nameToSpokenSlides(quiz);
     else if (quiz.objective === CLOZE_SPEAK_OBJECTIVE) slides = clozeSpeakSlides(quiz);
     else if (quiz.objective === MIXED_STEM_OBJECTIVE) slides = mixedStemToChunkMeaningSlides(quiz);
+    else if (quiz.objective === SOUNDING_MEANING_OBJECTIVE) slides = soundingToMeaningSlides(quiz);
     else if (quiz.objective === YUE_EXAMPLE_OBJECTIVE) slides = yifaToYueExampleSlides(quiz);
     else if (quiz.objective === MIXED_PICK_OBJECTIVE) slides = yifaToMixedPickSlides(quiz);
     else if (quiz.objective === PALACE_OBJECTIVE) slides = yifaGridPalaceSlides(quiz);
@@ -2555,6 +2578,179 @@
     var want = String(correct);
     if (pick === '' || want === '') return false;
     return pick === want;
+  }
+
+  function soundingMeaningRng(quiz, random) {
+    if (typeof random === 'function') return random;
+    if (quiz && typeof quiz._random === 'function') return quiz._random;
+    return Math.random;
+  }
+
+  function soundingMeaningShuffle(arr, rand) {
+    var a = arr.slice();
+    var i;
+    for (i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(rand() * (i + 1));
+      var tmp = a[i];
+      a[i] = a[j];
+      a[j] = tmp;
+    }
+    return a;
+  }
+
+  function soundingMeaningDisplay(item) {
+    if (item == null) return '';
+    if (typeof item === 'string') return String(item);
+    if (item.option_display == null) return '';
+    return String(item.option_display);
+  }
+
+  function soundingMeaningConfirmed(item) {
+    if (!item || typeof item !== 'object') return false;
+    return String(item.notion_review_status || '') === '已確認';
+  }
+
+  function soundingMeaningList(pool) {
+    if (!pool) return [];
+    if (Array.isArray(pool)) return pool;
+    if (Array.isArray(pool.entries)) return pool.entries;
+    return [];
+  }
+
+  function soundingMeaningOwnChunk(quiz) {
+    var chunk = quiz && quiz.chunk && typeof quiz.chunk === 'object' ? quiz.chunk : {};
+    return chunk.text != null ? String(chunk.text) : '';
+  }
+
+  /**
+   * One Q41 entry. k is drawn from 1..4. Distractors are 2 or 3, never
+   * the size of the pool. option_display is unique inside the question.
+   * The chunk's own translations are not distractors. Option order is
+   * shuffled. Demo sampling stored on the quiz is not read.
+   */
+  function sampleSoundingToMeaning(quiz, random) {
+    var rand = soundingMeaningRng(quiz, random);
+    var ownChunk = soundingMeaningOwnChunk(quiz);
+    var ownDisplay = {};
+    var corrects = [];
+    soundingMeaningList(quiz && quiz.correct_pool).forEach(function (item) {
+      if (!soundingMeaningConfirmed(item)) return;
+      var display = soundingMeaningDisplay(item);
+      if (!display || ownDisplay[display]) return;
+      ownDisplay[display] = true;
+      corrects.push(item);
+    });
+    var rule = quiz && quiz.correct_sampling_rule ? quiz.correct_sampling_rule : {};
+    var kMin = rule.count_min != null ? Number(rule.count_min) : 1;
+    var kMax = rule.count_max != null ? Number(rule.count_max) : 4;
+    if (!(kMin >= 1) || kMin > 4) kMin = 1;
+    if (!(kMax >= kMin)) kMax = kMin;
+    if (kMax > 4) kMax = 4;
+    var orderedCorrect = soundingMeaningShuffle(corrects, rand);
+    var kHi = Math.min(kMax, orderedCorrect.length);
+    var kLo = Math.min(kMin, kHi);
+    var k = kHi < 1 ? 0 : kLo + Math.floor(rand() * (kHi - kLo + 1));
+    var correctDrawn = orderedCorrect.slice(0, k);
+    var seen = {};
+    correctDrawn.forEach(function (item) {
+      seen[soundingMeaningDisplay(item)] = true;
+    });
+    var dRule = quiz && quiz.distractor_rule ? quiz.distractor_rule : {};
+    var rawAllowed = Array.isArray(dRule.count_allowed) ? dRule.count_allowed : [2, 3];
+    var allowed = [];
+    rawAllowed.forEach(function (n) {
+      var v = Number(n);
+      if ((v === 2 || v === 3) && allowed.indexOf(v) === -1) allowed.push(v);
+    });
+    if (!allowed.length) allowed = [2, 3];
+    var m = allowed[Math.floor(rand() * allowed.length)];
+    var candidates = [];
+    soundingMeaningList(quiz && quiz.distractor_pool).forEach(function (item) {
+      if (!soundingMeaningConfirmed(item)) return;
+      var display = soundingMeaningDisplay(item);
+      if (!display || ownDisplay[display]) return;
+      if (ownChunk && item.source_chunk != null && String(item.source_chunk) === ownChunk) return;
+      candidates.push(item);
+    });
+    var distractors = [];
+    soundingMeaningShuffle(candidates, rand).forEach(function (item) {
+      if (distractors.length >= m) return;
+      var display = soundingMeaningDisplay(item);
+      if (seen[display]) return;
+      seen[display] = true;
+      distractors.push(item);
+    });
+    return {
+      k: correctDrawn.length,
+      distractor_count: distractors.length,
+      correct: correctDrawn,
+      distractors: distractors,
+      options: soundingMeaningShuffle(correctDrawn.concat(distractors), rand),
+    };
+  }
+
+  function soundingMeaningPrompt(quiz) {
+    if (quiz && quiz.learner_facing_prompt != null && String(quiz.learner_facing_prompt) !== '') {
+      return String(quiz.learner_facing_prompt);
+    }
+    if (quiz && quiz.prompt != null && String(quiz.prompt) !== '') return String(quiz.prompt);
+    if (quiz && quiz.instruction != null && String(quiz.instruction) !== '') return String(quiz.instruction);
+    return SOUNDING_MEANING_PROMPT;
+  }
+
+  /**
+   * Q41. One page. Chunk audio autoplays and can be replayed. The written
+   * chunk and sounding text are not on the slide. Headings are resampled
+   * every time this slide is built.
+   */
+  function soundingToMeaningSlides(quiz, random) {
+    var drawn = sampleSoundingToMeaning(quiz, random);
+    var stimulus = quiz && quiz.stimulus && typeof quiz.stimulus === 'object' ? quiz.stimulus : {};
+    var grading = quiz && quiz.grading && typeof quiz.grading === 'object' ? quiz.grading : {};
+    var audio = stimulus.audio_url != null && String(stimulus.audio_url) !== ''
+      ? String(stimulus.audio_url)
+      : SOUNDING_MEANING_AUDIO_URL;
+    var fail = grading.on_fail_message != null && String(grading.on_fail_message) !== ''
+      ? String(grading.on_fail_message)
+      : SOUNDING_MEANING_FAIL_MESSAGE;
+    return [{
+      type: 'sounding_to_meaning',
+      audio_url: audio,
+      autoplay: stimulus.autoplay_on_enter !== false,
+      replay: stimulus.replay_button !== false,
+      show_sounding_text: false,
+      show_chunk_text: false,
+      instruction: soundingMeaningPrompt(quiz),
+      correct: drawn.correct.map(soundingMeaningDisplay),
+      distractors: drawn.distractors.map(soundingMeaningDisplay),
+      options: drawn.options.map(soundingMeaningDisplay),
+      fail_message: fail,
+      reveal_answers: false,
+      draw_k: drawn.k,
+      distractor_count: drawn.distractor_count,
+    }];
+  }
+
+  function gradeSoundingToMeaningSelection(selected, correct) {
+    var wanted = [];
+    (correct || []).forEach(function (text) {
+      if (text == null || String(text) === '') return;
+      var line = String(text);
+      if (wanted.indexOf(line) === -1) wanted.push(line);
+    });
+    if (!wanted.length) return false;
+    var picked = [];
+    var list = [];
+    if (selected && typeof selected.forEach === 'function') {
+      selected.forEach(function (text) { list.push(text); });
+    }
+    list.forEach(function (text) {
+      if (text == null || String(text) === '') return;
+      var line = String(text);
+      if (picked.indexOf(line) === -1) picked.push(line);
+    });
+    if (picked.length !== wanted.length) return false;
+    return picked.every(function (item) { return wanted.indexOf(item) !== -1; });
   }
 
   function bytesToBase64(bytes) {
@@ -3763,6 +3959,12 @@
     let idx = 0;
     let disposeRecorder = null;
     let disposeHighlight = null;
+    let soundingAudio = null;
+    function releaseSoundingAudio() {
+      if (!soundingAudio) return;
+      try { soundingAudio.pause(); } catch (errAudio) { /* leaving the question stops the chunk */ }
+      soundingAudio = null;
+    }
     const status = el('div', 'quiz-status');
     const body = el('div', 'quiz-body');
     const feedback = el('div', 'quiz-feedback');
@@ -3778,6 +3980,7 @@
       else if (quiz.objective === 'name_to_spoken_target') objectiveText = NAME_SPOKEN_STEP_LABEL;
       else if (quiz.objective === CLOZE_SPEAK_OBJECTIVE) objectiveText = CLOZE_SPEAK_STEP_LABEL;
       else if (quiz.objective === MIXED_STEM_OBJECTIVE) objectiveText = MIXED_STEM_STEP_LABEL;
+      else if (quiz.objective === SOUNDING_MEANING_OBJECTIVE) objectiveText = SOUNDING_MEANING_STEP_LABEL;
       else if (quiz.objective === YUE_EXAMPLE_OBJECTIVE) objectiveText = YUE_EXAMPLE_STEP_LABEL;
       else if (quiz.objective === MIXED_PICK_OBJECTIVE) objectiveText = MIXED_PICK_STEP_LABEL;
       else if (quiz.objective === MIXED_CLASSIFY_OBJECTIVE) objectiveText = MIXED_CLASSIFY_STEP_LABEL;
@@ -4808,8 +5011,80 @@
       body.appendChild(submit);
     }
 
+    /**
+     * Q41. Audio only. No written chunk and no sounding line. Multi-select
+     * headings. 提交 grades. A wrong set shows 唔啱 and stays. The correct
+     * headings are not marked. A full correct set advances.
+     */
+    function mountSoundingToMeaning(slide) {
+      var audio = document.createElement('audio');
+      audio.controls = false;
+      audio.hidden = true;
+      audio.preload = 'auto';
+      audio.autoplay = false;
+      audio.loop = false;
+      audio.src = slide.audio_url || '';
+      audio.setAttribute('data-sounding-audio', '1');
+      audio.setAttribute('aria-hidden', 'true');
+      try { audio.playsInline = true; } catch (errInline) { /* ignore */ }
+      try { audio.setAttribute('playsinline', ''); } catch (errInlineAttr) { /* ignore */ }
+      body.appendChild(audio);
+      soundingAudio = audio;
+      if (slide.autoplay !== false && audio.src) {
+        try { replayOfficialChunk(audio); } catch (errPlay) { /* 重播 stays */ }
+      }
+      if (slide.replay !== false) {
+        var replay = el('button', 'btn sounding-replay', SOUNDING_MEANING_REPLAY_LABEL);
+        replay.type = 'button';
+        replay.addEventListener('click', function () {
+          try { replayOfficialChunk(audio); } catch (errReplay) { /* the control stays */ }
+        });
+        body.appendChild(replay);
+      }
+      if (slide.instruction) body.appendChild(el('p', 'instruction', slide.instruction));
+      var correct = (slide.correct || []).map(function (text) { return String(text); });
+      var options = Array.isArray(slide.options) && slide.options.length
+        ? slide.options.map(function (text) { return String(text); })
+        : shuffle(correct.concat(slide.distractors || []));
+      var selected = new Set();
+      var list = el('div', 'choices');
+      var advancing = false;
+      options.forEach(function (opt) {
+        var b = el('button', 'btn choice', opt);
+        b.type = 'button';
+        b.addEventListener('click', function () {
+          if (advancing) return;
+          if (selected.has(opt)) {
+            selected.delete(opt);
+            b.classList.remove('selected');
+          } else {
+            selected.add(opt);
+            b.classList.add('selected');
+          }
+          clearFeedback();
+        });
+        list.appendChild(b);
+      });
+      body.appendChild(list);
+      var submit = el('button', 'btn btn-primary sounding-submit', SOUNDING_MEANING_SUBMIT_LABEL);
+      submit.type = 'button';
+      submit.addEventListener('click', function () {
+        if (advancing) return;
+        if (gradeSoundingToMeaningSelection(selected, correct)) {
+          advancing = true;
+          releaseSoundingAudio();
+          idx++;
+          renderSlide();
+          return;
+        }
+        showFail(slide.fail_message || SOUNDING_MEANING_FAIL_MESSAGE);
+      });
+      body.appendChild(submit);
+    }
+
     function renderSlide() {
       releaseRecorder();
+      releaseSoundingAudio();
       if (disposeHighlight) {
         disposeHighlight();
         disposeHighlight = null;
@@ -5573,6 +5848,11 @@
         return;
       }
 
+      if (type === 'sounding_to_meaning') {
+        mountSoundingToMeaning(slide);
+        return;
+      }
+
       if (type === 'yifa_yue_example' || type === 'yifa_mixed_pick') {
         mountYifaYueExample(slide);
         return;
@@ -5944,6 +6224,16 @@
     mixedStemHighlightParts: mixedStemHighlightParts,
     mixedStemToChunkMeaningSlides: mixedStemToChunkMeaningSlides,
     gradeMixedStemSelection: gradeMixedStemSelection,
+    SOUNDING_MEANING_OBJECTIVE: SOUNDING_MEANING_OBJECTIVE,
+    SOUNDING_MEANING_STEP_LABEL: SOUNDING_MEANING_STEP_LABEL,
+    SOUNDING_MEANING_PROMPT: SOUNDING_MEANING_PROMPT,
+    SOUNDING_MEANING_FAIL_MESSAGE: SOUNDING_MEANING_FAIL_MESSAGE,
+    SOUNDING_MEANING_SUBMIT_LABEL: SOUNDING_MEANING_SUBMIT_LABEL,
+    SOUNDING_MEANING_REPLAY_LABEL: SOUNDING_MEANING_REPLAY_LABEL,
+    SOUNDING_MEANING_AUDIO_URL: SOUNDING_MEANING_AUDIO_URL,
+    sampleSoundingToMeaning: sampleSoundingToMeaning,
+    soundingToMeaningSlides: soundingToMeaningSlides,
+    gradeSoundingToMeaningSelection: gradeSoundingToMeaningSelection,
     CLOZE_SUBMIT_LABEL: CLOZE_SUBMIT_LABEL,
     CLOZE_HEAR_LABEL: CLOZE_HEAR_LABEL,
     CLOZE_HEAR_AGAIN_LABEL: CLOZE_HEAR_AGAIN_LABEL,
