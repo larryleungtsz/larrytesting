@@ -727,7 +727,7 @@ test('same-chunk order puts Q34 before Q33 without moving other kinds, levels, o
   const groupJs = read('js/group.js');
   assert.ok(groupJs.indexOf('Schedule.compareDueQueueItems') !== -1);
   assert.ok(groupJs.indexOf("(a.meta.objective || '').localeCompare") === -1);
-  assert.ok(groupJs.indexOf('data/manifest.json?v=20261212q41nine') !== -1);
+  assert.ok(groupJs.indexOf('data/manifest.json?v=20261212q41four') !== -1);
   assert.ok(groupJs.indexOf('20261209q39hear') === -1);
   assert.ok(groupJs.indexOf('data/manifest.json?v=20261208q37pickv2') === -1);
   assert.ok(groupJs.indexOf('data/manifest.json?v=20261208q37off') === -1);
@@ -744,7 +744,7 @@ test('same-chunk order puts Q34 before Q33 without moving other kinds, levels, o
   assert.ok(groupJs.indexOf('data/manifest.json?v=20261207q34goku') === -1);
   assert.ok(groupJs.indexOf(HEADING) !== -1);
   assert.ok(groupJs.indexOf("quiz.objective === 'yifa_to_spoken_target'") !== -1);
-  assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261212q41nine') !== -1);
+  assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261212q41four') !== -1);
   assert.ok(read('js/app.js').indexOf('20261209q39hear') === -1);
   assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261208q37pickv2') === -1);
   assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261208q37off') === -1);
@@ -759,7 +759,7 @@ test('same-chunk order puts Q34 before Q33 without moving other kinds, levels, o
   assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261207q35name') === -1);
   assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261207q34off') === -1);
   assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261207q34goku') === -1);
-  assert.ok(read('index.html').indexOf('js/app.js?v=20261212q41nine') !== -1);
+  assert.ok(read('index.html').indexOf('js/app.js?v=20261212q41four') !== -1);
   assert.ok(read('index.html').indexOf('20261209q39hear') === -1);
   assert.ok(read('index.html').indexOf('js/app.js?v=20261208q37pickv2') === -1);
   assert.ok(read('index.html').indexOf('js/app.js?v=20261208q37off') === -1);
@@ -774,7 +774,7 @@ test('same-chunk order puts Q34 before Q33 without moving other kinds, levels, o
   assert.ok(read('index.html').indexOf('js/app.js?v=20261207q35name') === -1);
   assert.ok(read('index.html').indexOf('js/app.js?v=20261207q34off') === -1);
   assert.ok(read('index.html').indexOf('js/app.js?v=20261207q34goku') === -1);
-  assert.ok(read('group.html').indexOf('js/group.js?v=20261212q41nine') !== -1);
+  assert.ok(read('group.html').indexOf('js/group.js?v=20261212q41four') !== -1);
   assert.ok(read('group.html').indexOf('20261209q39hear') === -1);
   assert.ok(read('group.html').indexOf('js/group.js?v=20261208q37pickv2') === -1);
   assert.ok(read('group.html').indexOf('js/group.js?v=20261208q37off') === -1);
@@ -1821,7 +1821,7 @@ test('the peek stays a circle, Q34 uses the shared recorder, and cache params ch
   assert.ok(runner.indexOf("el('button', 'btn btn-primary', '開始錄音')") !== -1);
   assert.ok(runner.indexOf('mountEphemeralRecorder') !== -1);
   const groupHtml = read('group.html');
-  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261212q41nine') !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261212q41four') !== -1);
   assert.ok(groupHtml.indexOf('20261209q39hear') === -1);
   assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261208q37pickv2') === -1);
   assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261208q37mixed') === -1);
@@ -1839,18 +1839,18 @@ test('the peek stays a circle, Q34 uses the shared recorder, and cache params ch
   assert.ok(groupHtml.indexOf('js/sync.js?v=20261209q34relay') !== -1);
   assert.ok(read('index.html').indexOf('js/sync.js?v=20261209q34relay') !== -1);
   assert.ok(read('stats.html').indexOf('js/sync.js?v=20261209q34relay') !== -1);
-  assert.ok(groupHtml.indexOf('css/app.css?v=20261212q41nine') !== -1);
+  assert.ok(groupHtml.indexOf('css/app.css?v=20261212q41four') !== -1);
   assert.ok(groupHtml.indexOf('css/app.css?v=20261208q37pickv2') === -1);
   assert.ok(groupHtml.indexOf('css/app.css?v=20261208q37mixed') === -1);
   assert.ok(groupHtml.indexOf('css/app.css?v=20261211q34marks') === -1);
   assert.ok(groupHtml.indexOf('css/app.css?v=20261208q34lines') === -1);
   assert.ok(groupHtml.indexOf('20261208q34done') === -1);
   assert.ok(groupHtml.indexOf('20261207q34peek') === -1);
-  assert.ok(read('index.html').indexOf('css/app.css?v=20261212q41nine') !== -1);
+  assert.ok(read('index.html').indexOf('css/app.css?v=20261212q41four') !== -1);
   assert.ok(read('index.html').indexOf('css/app.css?v=20261208q37pickv2') === -1);
   assert.ok(read('index.html').indexOf('css/app.css?v=20261208q37mixed') === -1);
   assert.ok(read('index.html').indexOf('css/app.css?v=20261211q34marks') === -1);
-  assert.ok(read('stats.html').indexOf('css/app.css?v=20261212q41nine') !== -1);
+  assert.ok(read('stats.html').indexOf('css/app.css?v=20261212q41four') !== -1);
   assert.ok(read('stats.html').indexOf('20261209q39hear') === -1);
   assert.ok(read('stats.html').indexOf('css/app.css?v=20261208q37pickv2') === -1);
   assert.ok(read('stats.html').indexOf('css/app.css?v=20261208q37mixed') === -1);

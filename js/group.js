@@ -19,8 +19,8 @@
       : Promise.resolve();
   const [groupsRes, manifestRes, scheduleRes] = await Promise.all([
     fetch('data/groups.json'),
-    fetch('data/manifest.json?v=20261212q41nine'),
-    fetch('data/schedule.json?v=20261212q41nine'),
+    fetch('data/manifest.json?v=20261212q41four'),
+    fetch('data/schedule.json?v=20261212q41four'),
     syncReady,
   ]);
   const groupsData = await groupsRes.json();
@@ -477,8 +477,8 @@
     if (file.indexOf('q37-') !== -1 && file.indexOf('mixed-classify') !== -1) return '?v=20261208q37off';
     if (file.indexOf('q38-') !== -1) return '?v=20261211q40off';
     if (file.indexOf('q39-cloze-speak-chunk-') !== -1) return '?v=20261211q40off';
-    if (file.indexOf('q40-') !== -1 && file.indexOf('mixed-chunk-meaning-') !== -1) return '?v=20261212q41nine';
-    if (file.indexOf('q41-sounding-to-meaning-') !== -1) return '?v=20261212q41nine';
+    if (file.indexOf('q40-') !== -1 && file.indexOf('mixed-chunk-meaning-') !== -1) return '?v=20261212q41four';
+    if (file.indexOf('q41-sounding-to-meaning-') !== -1) return '?v=20261212q41four';
     return '';
   }
 

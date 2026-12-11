@@ -1,6 +1,6 @@
 /**
- * Q41 sounding_to_meaning for 極く on the test site.
- * Chunk audio, multi-select Notion headings, resampled each entry.
+ * Q41 sounding_to_meaning on the test site.
+ * Chunk audio, one locked heading plus three distractors, single choice.
  * Q39 and Q40 stay on disk and stay off the manifest.
  *   node test/sounding-to-meaning.test.js
  */
@@ -16,9 +16,9 @@ const Schedule = require(path.join(root, 'js/schedule.js'));
 
 const QUIZ_ID = 'q41-sounding-to-meaning-goku-v1';
 const AUDIO = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-goku.mp3';
-const PROMPT = '聽完揀晒啱既';
+const PROMPT = '聽完揀啱既';
 const FAIL = '唔啱';
-const CACHE = '20261212q41nine';
+const CACHE = '20261212q41four';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const OWN = ['極之', '極', '極其', '非常'];
 const DEMO_OPTIONS = [
@@ -245,6 +245,8 @@ test('極く Q41 is registered beside ある and Q39 Q40 stay off', function () 
   assert.strictEqual(quiz.official_objective_id, null);
   assert.strictEqual(quiz.learner_facing_prompt, PROMPT);
   assert.strictEqual(quiz.instruction, PROMPT);
+  assert.strictEqual(quiz.prompt, PROMPT);
+  assert.strictEqual(quiz.answer_mode, 'single_select_notion_heading_display');
   assert.strictEqual(quiz.grading.on_fail_message, FAIL);
   assert.strictEqual(quiz.grading.submit_button_label, '提交');
   assert.strictEqual(quiz.grading.on_fail_allow_retry, true);
@@ -255,9 +257,13 @@ test('極く Q41 is registered beside ある and Q39 Q40 stay off', function () 
   assert.strictEqual(raw.indexOf('duplicate_short_handling'), -1);
   assert.ok(raw.indexOf('未鎖') === -1);
   assert.ok(quiz.distractor_rule.dedupe_rule.indexOf('option_display') !== -1);
-  assert.deepStrictEqual(quiz.distractor_rule.count_allowed, [2, 3]);
+  assert.deepStrictEqual(quiz.distractor_rule.count_allowed, [3]);
+  assert.strictEqual(quiz.distractor_rule.count_min, 3);
+  assert.strictEqual(quiz.distractor_rule.count_max, 3);
   assert.strictEqual(quiz.correct_sampling_rule.count_min, 1);
-  assert.strictEqual(quiz.correct_sampling_rule.count_max, 4);
+  assert.strictEqual(quiz.correct_sampling_rule.count_max, 1);
+  assert.strictEqual(quiz.correct_sampling_rule.fixed_option_display, '極之');
+  assert.strictEqual(quiz.grading.pass_requires, '揀中出示咗嘅唯一正解，而且冇揀任何 distractor');
   assert.strictEqual(quiz.stimulus.audio_url, AUDIO);
   assert.strictEqual(quiz.stimulus.autoplay_on_enter, true);
   assert.strictEqual(quiz.stimulus.replay_button, true);
@@ -390,49 +396,43 @@ test('極く Q41 is registered beside ある and Q39 Q40 stay off', function () 
   assert.strictEqual(QuizRunner.SOUNDING_MEANING_AUDIO_URL, AUDIO);
 });
 
-test('each entry resamples k and 2 or 3 unique headings', function () {
+test('each entry shows 極之 and exactly three distractors', function () {
   const quiz = loadQuiz();
-  const seenK = {};
-  const seenM = {};
   const seenOrders = {};
-  const seenCorrect = {};
+  const seenSeats = {};
   let sawSame = false;
   let sawOther = false;
   let sawOccasion = false;
   const demoHits = [];
   for (var i = 0; i < 160; i++) {
     const drawn = QuizRunner.sampleSoundingToMeaning(quiz);
-    assert.ok(drawn.k >= 1 && drawn.k <= 4, String(drawn.k));
-    assert.ok(drawn.distractor_count === 2 || drawn.distractor_count === 3, String(drawn.distractor_count));
-    assert.strictEqual(drawn.correct.length, drawn.k);
-    assert.strictEqual(drawn.distractors.length, drawn.distractor_count);
-    assert.strictEqual(drawn.options.length, drawn.k + drawn.distractor_count);
+    assert.strictEqual(drawn.k, 1);
+    assert.strictEqual(drawn.distractor_count, 3);
+    assert.strictEqual(drawn.correct.length, 1);
+    assert.strictEqual(drawn.distractors.length, 3);
+    assert.strictEqual(drawn.options.length, 4);
     const optionText = displays(drawn.options);
+    assert.deepStrictEqual(displays(drawn.correct), ['極之']);
     assert.strictEqual(new Set(optionText).size, optionText.length);
-    displays(drawn.correct).forEach(function (text) {
-      assert.ok(OWN.indexOf(text) !== -1, text);
-    });
     displays(drawn.distractors).forEach(function (text) {
       assert.ok(OWN.indexOf(text) === -1, text);
+      assert.notStrictEqual(text, '極之');
       const source = quiz.distractor_pool.entries.filter(function (item) {
         return visibleHeading(item.option_display) === text;
       });
       assert.ok(source.length >= 1, text);
+      assert.strictEqual(source.every(function (item) { return item.notion_review_status === '已確認'; }), true, text);
       assert.strictEqual(text.indexOf('Gemini 譯法'), -1, text);
       if (source.some(function (item) { return item.passage_group === 'goku_roji'; })) sawSame = true;
       if (source.some(function (item) { return item.passage_group === 'other'; })) sawOther = true;
       if (text.indexOf('場合：') !== -1) sawOccasion = true;
     });
-    seenK[drawn.k] = true;
-    seenM[drawn.distractor_count] = true;
     seenOrders[optionText.join('\n')] = true;
-    seenCorrect[displays(drawn.correct).slice().sort().join('\n')] = true;
+    seenSeats[optionText.indexOf('極之')] = true;
     if (optionText.join('\n') === DEMO_OPTIONS.join('\n')) demoHits.push(i);
   }
-  assert.deepStrictEqual(Object.keys(seenK).sort(), ['1', '2', '3', '4']);
-  assert.deepStrictEqual(Object.keys(seenM).sort(), ['2', '3']);
   assert.ok(Object.keys(seenOrders).length > 8);
-  assert.ok(Object.keys(seenCorrect).length > 4);
+  assert.ok(Object.keys(seenSeats).length > 1);
   assert.strictEqual(demoHits.length, 0);
   assert.strictEqual(sawSame, true);
   assert.strictEqual(sawOther, true);
@@ -440,12 +440,16 @@ test('each entry resamples k and 2 or 3 unique headings', function () {
   const slides = QuizRunner.soundingToMeaningSlides(quiz);
   assert.strictEqual(slides.length, 1);
   assert.strictEqual(slides[0].type, 'sounding_to_meaning');
+  assert.strictEqual(slides[0].selection, 'single');
   assert.strictEqual(slides[0].audio_url, AUDIO);
   assert.strictEqual(slides[0].autoplay, true);
   assert.strictEqual(slides[0].replay, true);
   assert.strictEqual(slides[0].show_sounding_text, false);
   assert.strictEqual(slides[0].show_chunk_text, false);
   assert.strictEqual(slides[0].instruction, PROMPT);
+  assert.deepStrictEqual(slides[0].correct, ['極之']);
+  assert.strictEqual(slides[0].options.length, 4);
+  assert.strictEqual(slides[0].distractor_count, 3);
   assert.strictEqual(slides[0].reveal_answers, false);
   assert.strictEqual(slides[0].fail_message, FAIL);
 });
@@ -546,6 +550,15 @@ test('a wrong submit shows 唔啱 and a full correct set advances', async functi
   assert.strictEqual(instruction.textContent, PROMPT);
   assert.strictEqual(replay.textContent, '重播');
   assert.deepStrictEqual(choices.map(function (node) { return node.textContent; }), expected.options);
+  assert.strictEqual(choices.length, 4);
+  assert.deepStrictEqual(expected.correct, ['極之']);
+  choices[0].click();
+  choices[1].click();
+  assert.strictEqual(choices.filter(function (node) { return node.classList.contains('selected'); }).length, 1);
+  assert.ok(choices[1].classList.contains('selected'));
+  assert.ok(!choices[0].classList.contains('selected'));
+  choices[1].click();
+  assert.strictEqual(choices.filter(function (node) { return node.classList.contains('selected'); }).length, 0);
   assert.strictEqual(visibleText(rootNode).indexOf('極く'), -1);
   assert.strictEqual(expected.show_chunk_text, false);
   assert.strictEqual(expected.show_sounding_text, false);
@@ -576,21 +589,22 @@ test('a wrong submit shows 唔啱 and a full correct set advances', async functi
 });
 
 const REST = [
-  ['q41-sounding-to-meaning-semai-v1', 2, '狭い', 'semai', 6],
-  ['q41-sounding-to-meaning-rojino-v1', 3, '路地の', 'rojino', 4],
-  ['q41-sounding-to-meaning-okuni-v1', 4, '奥に', 'okuni', 7],
-  ['q41-sounding-to-meaning-hissorito-v1', 5, 'ひっそりと', 'hissorito', 5],
-  ['q41-sounding-to-meaning-aru-v1', 6, 'ある', 'aru', 8],
-  ['q41-sounding-to-meaning-misede-v1', 7, '店で', 'misede', 7],
-  ['q41-sounding-to-meaning-sukoshidemo-v1', 8, '少しでも', 'sukoshidemo', 5],
-  ['q41-sounding-to-meaning-kiwonukuto-v1', 9, '気を抜くと', 'kiwonukuto', 5],
-  ['q41-sounding-to-meaning-miotoshiteshimau-v1', 10, '見落としてしまう', 'miotoshiteshimau', 4],
+  ['q41-sounding-to-meaning-semai-v1', 2, '狭い', 'semai', 6, '窄（空間）'],
+  ['q41-sounding-to-meaning-rojino-v1', 3, '路地の', 'rojino', 4, '巷仔嘅'],
+  ['q41-sounding-to-meaning-okuni-v1', 4, '奥に', 'okuni', 7, '…最入面'],
+  ['q41-sounding-to-meaning-hissorito-v1', 5, 'ひっそりと', 'hissorito', 5, '靜靜地'],
+  ['q41-sounding-to-meaning-aru-v1', 6, 'ある', 'aru', 8, '喺'],
+  ['q41-sounding-to-meaning-misede-v1', 7, '店で', 'misede', 7, '係一間…舖，'],
+  ['q41-sounding-to-meaning-sukoshidemo-v1', 8, '少しでも', 'sukoshidemo', 5, '只要…少少'],
+  ['q41-sounding-to-meaning-kiwonukuto-v1', 9, '気を抜くと', 'kiwonukuto', 5, '一唔留神就'],
+  ['q41-sounding-to-meaning-miotoshiteshimau-v1', 10, '見落としてしまう', 'miotoshiteshimau', 4, '會唔小心睇漏'],
 ];
 
-test('the other nine Q41 quizzes use their own audio and their own k maximum', function () {
+test('the other nine Q41 quizzes lock one heading and three distractors', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const goku = loadQuiz();
-  assert.strictEqual(goku.correct_sampling_rule.count_max, 4);
+  assert.strictEqual(goku.correct_sampling_rule.count_max, 1);
+  assert.strictEqual(goku.correct_sampling_rule.fixed_option_display, '極之');
   assert.strictEqual(goku.stimulus.audio_url, AUDIO);
   assert.strictEqual(goku.distractor_pool.entries.length, 81);
   assert.deepStrictEqual(goku.correct_pool.entries.map(function (item) { return item.option_display; }), OWN);
@@ -602,6 +616,9 @@ test('the other nine Q41 quizzes use their own audio and their own k maximum', f
     assert.strictEqual(quiz.chunk.text, spec[2]);
     assert.strictEqual(quiz.chunk.roman, spec[3]);
     assert.strictEqual(quiz.learner_facing_prompt, PROMPT);
+    assert.strictEqual(quiz.prompt, PROMPT);
+    assert.strictEqual(quiz.instruction, PROMPT);
+    assert.strictEqual(quiz.answer_mode, 'single_select_notion_heading_display');
     assert.strictEqual(quiz.grading.on_fail_message, FAIL);
     assert.strictEqual(quiz.demo_sampling_locked, false);
     assert.strictEqual(quiz.stimulus.show_chunk_text, false);
@@ -615,28 +632,35 @@ test('the other nine Q41 quizzes use their own audio and their own k maximum', f
       correctShown[shown] = true;
     });
     assert.strictEqual(Object.keys(correctShown).length, spec[4]);
+    assert.ok(correctShown[spec[5]], spec[0]);
     assert.strictEqual(quiz.correct_sampling_rule.count_min, 1);
-    assert.strictEqual(quiz.correct_sampling_rule.count_max, spec[4]);
+    assert.strictEqual(quiz.correct_sampling_rule.count_max, 1);
+    assert.strictEqual(quiz.correct_sampling_rule.fixed_option_display, spec[5]);
+    assert.deepStrictEqual(quiz.distractor_rule.count_allowed, [3]);
     const meta = manifest.quizzes.filter(function (row) { return row.quiz_id === spec[0]; });
     assert.strictEqual(meta.length, 1);
     assert.strictEqual(meta[0].chunk_id, spec[1]);
     assert.strictEqual(meta[0].objective, 'sounding_to_meaning');
-    const seenK = {};
+    const seenSeats = {};
     let sawSame = false;
     let sawOther = false;
-    for (var i = 0; i < 200; i++) {
+    for (var i = 0; i < 80; i++) {
       const slide = QuizRunner.soundingToMeaningSlides(quiz)[0];
+      assert.strictEqual(slide.selection, 'single');
       assert.strictEqual(slide.audio_url, quiz.stimulus.audio_url);
       assert.strictEqual(slide.instruction, PROMPT);
-      assert.ok(slide.draw_k >= 1 && slide.draw_k <= spec[4], spec[0] + ' ' + slide.draw_k);
-      assert.ok(slide.distractor_count === 2 || slide.distractor_count === 3);
+      assert.strictEqual(slide.draw_k, 1, spec[0]);
+      assert.strictEqual(slide.distractor_count, 3, spec[0]);
+      assert.strictEqual(slide.options.length, 4, spec[0]);
+      assert.deepStrictEqual(slide.correct, [spec[5]]);
       assert.strictEqual(new Set(slide.options).size, slide.options.length);
       assert.strictEqual(slide.options.join('\n').indexOf('Gemini 譯法'), -1);
       assert.strictEqual(slide.options.join('\n').indexOf(spec[2]), -1);
       slide.distractors.forEach(function (text) {
         assert.ok(!correctShown[text], text);
+        assert.notStrictEqual(text, spec[5]);
       });
-      seenK[slide.draw_k] = true;
+      seenSeats[slide.options.indexOf(spec[5])] = true;
     }
     quiz.distractor_pool.entries.forEach(function (item) {
       assert.notStrictEqual(item.source_chunk, spec[2], item.pool_id);
@@ -645,8 +669,7 @@ test('the other nine Q41 quizzes use their own audio and their own k maximum', f
     });
     assert.strictEqual(sawSame, true);
     assert.strictEqual(sawOther, true);
-    assert.strictEqual(seenK[1], true, spec[0]);
-    assert.strictEqual(seenK[spec[4]], true, spec[0]);
+    assert.ok(Object.keys(seenSeats).length > 1, spec[0]);
   });
   const bare = {
     chunk: { text: 'テスト' },
