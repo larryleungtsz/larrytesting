@@ -60,7 +60,7 @@ function read(rel) {
 
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const PROMPT = '以下邊個正確';
-const CACHE = '20261209q40rest';
+const CACHE = '20261211q40off';
 const FAIL = '情況不對';
 const TITLE = '譯法 → 揀返日廣混合句';
 const CHUNKS = [
@@ -77,30 +77,10 @@ const CHUNKS = [
 ];
 const PICK_IDS = CHUNKS.map(function (row) { return 'q37-' + row[0] + '-mixed-pick-v2'; });
 const MANIFEST_IDS = [
-  'q40-goku-mixed-chunk-meaning-v1',
-  'q40-semai-mixed-chunk-meaning-v1',
-  'q40-rojino-mixed-chunk-meaning-v1',
-  'q40-okuni-mixed-chunk-meaning-v1',
-  'q40-hissorito-mixed-chunk-meaning-v1',
-  'q40-aru-mixed-chunk-meaning-v1',
-  'q40-misede-mixed-chunk-meaning-v1',
-  'q40-sukoshidemo-mixed-chunk-meaning-v1',
-  'q40-kiwonukuto-mixed-chunk-meaning-v1',
-  'q40-miotoshiteshimau-mixed-chunk-meaning-v1',
   'pronunciation-contrast-aru-v1',
 ];
 const PRACTICE_IDS = [
-  'q40-goku-mixed-chunk-meaning-v1',
-  'q40-semai-mixed-chunk-meaning-v1',
-  'q40-rojino-mixed-chunk-meaning-v1',
-  'q40-okuni-mixed-chunk-meaning-v1',
-  'q40-hissorito-mixed-chunk-meaning-v1',
-  'q40-aru-mixed-chunk-meaning-v1',
   'pronunciation-contrast-aru-v1',
-  'q40-misede-mixed-chunk-meaning-v1',
-  'q40-sukoshidemo-mixed-chunk-meaning-v1',
-  'q40-kiwonukuto-mixed-chunk-meaning-v1',
-  'q40-miotoshiteshimau-mixed-chunk-meaning-v1',
 ];
 const CLASSIFY_IDS = CHUNKS.map(function (row) { return 'q37-' + row[0] + '-mixed-classify-v1'; });
 
@@ -354,7 +334,7 @@ test('ten pick quizzes keep the draft pools and stay off the practice group', fu
     }), roman);
   });
   assert.strictEqual(pages, 56);
-  assert.strictEqual(manifest.quizzes.length, 11);
+  assert.strictEqual(manifest.quizzes.length, 1);
   assert.deepStrictEqual(manifest.quizzes.map(function (item) { return item.quiz_id; }), MANIFEST_IDS);
   PICK_IDS.forEach(function (pickId) {
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + pickId + '.json')), pickId);
@@ -605,7 +585,7 @@ test('each drawn k passes only the exact correct set, and the last page finishes
   }, Promise.resolve());
 });
 
-test('a fresh practice queue is Q40 then ある Q33; Q39 and the ten pick quizzes stay off', function () {
+test('a fresh practice queue is ある Q33; Q40, Q39, and the ten pick quizzes stay off', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
   const now = Date.parse('2026-12-08T12:00:00+08:00');
