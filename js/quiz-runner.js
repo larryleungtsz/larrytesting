@@ -95,7 +95,7 @@
   // text stay off the question. Options are full Notion headings.
   var SOUNDING_MEANING_OBJECTIVE = 'sounding_to_meaning';
   var SOUNDING_MEANING_STEP_LABEL = '音 Sounding → 詞meaning';
-  var SOUNDING_MEANING_PROMPT = '聽完揀晒啱既';
+  var SOUNDING_MEANING_PROMPT = '聽完揀啱既';
   var SOUNDING_MEANING_FAIL_MESSAGE = '唔啱';
   var SOUNDING_MEANING_SUBMIT_LABEL = '提交';
   var SOUNDING_MEANING_REPLAY_LABEL = '重播';
@@ -2631,13 +2631,14 @@
   }
 
   /**
-   * One Q41 entry. k runs from the quiz minimum up to that chunk's own
-   * maximum, which is the number of distinct confirmed headings when the
-   * quiz does not set a lower count_max. 極く sets count_max 4. Distractors
-   * are 2 or 3, never
-   * the size of the pool. Visible wording is unique inside the question.
-   * The chunk's own translations are not distractors. Option order is
-   * shuffled. Demo sampling stored on the quiz is not read.
+   * One Q41 entry. fixed_option_display, when set, is the only correct
+   * heading: other confirmed translations of the same chunk stay out of
+   * the draw. Otherwise k runs from the quiz minimum up to that chunk's
+   * own maximum. Distractor counts come from count_allowed and stay 2 or
+   * 3, never the size of the pool. The live quizzes allow only 3.
+   * Visible wording is unique inside the question. The chunk's own
+   * translations are not distractors. Option order is shuffled. Demo
+   * sampling stored on the quiz is not read.
    */
   function sampleSoundingToMeaning(quiz, random) {
     var rand = soundingMeaningRng(quiz, random);
@@ -2652,6 +2653,12 @@
       corrects.push(item);
     });
     var rule = quiz && quiz.correct_sampling_rule ? quiz.correct_sampling_rule : {};
+    var fixed = rule.fixed_option_display != null ? soundingMeaningVisible(rule.fixed_option_display) : '';
+    if (fixed) {
+      corrects = corrects.filter(function (item) {
+        return soundingMeaningDisplay(item) === fixed;
+      });
+    }
     var kMin = rule.count_min != null ? Number(rule.count_min) : 1;
     var kMax = rule.count_max != null ? Number(rule.count_max) : corrects.length;
     if (!(kMin >= 1)) kMin = 1;
@@ -2732,6 +2739,7 @@
       show_sounding_text: false,
       show_chunk_text: false,
       instruction: soundingMeaningPrompt(quiz),
+      selection: 'single',
       correct: drawn.correct.map(soundingMeaningDisplay),
       distractors: drawn.distractors.map(soundingMeaningDisplay),
       options: drawn.options.map(soundingMeaningDisplay),
@@ -5023,9 +5031,10 @@
     }
 
     /**
-     * Q41. Audio only. No written chunk and no sounding line. Multi-select
-     * headings. 提交 grades. A wrong set shows 唔啱 and stays. The correct
-     * headings are not marked. A full correct set advances.
+     * Q41. Audio only. No written chunk and no sounding line. One heading
+     * at a time. Choosing another heading replaces the previous one.
+     * 提交 grades. A wrong or empty choice shows 唔啱 and stays. The
+     * correct heading is not marked. The one correct heading advances.
      */
     function mountSoundingToMeaning(slide) {
       var audio = document.createElement('audio');
@@ -5057,7 +5066,8 @@
       var options = Array.isArray(slide.options) && slide.options.length
         ? slide.options.map(function (text) { return String(text); })
         : shuffle(correct.concat(slide.distractors || []));
-      var selected = new Set();
+      var selected = '';
+      var buttons = [];
       var list = el('div', 'choices');
       var advancing = false;
       options.forEach(function (opt) {
@@ -5065,15 +5075,19 @@
         b.type = 'button';
         b.addEventListener('click', function () {
           if (advancing) return;
-          if (selected.has(opt)) {
-            selected.delete(opt);
+          if (selected === opt) {
+            selected = '';
             b.classList.remove('selected');
           } else {
-            selected.add(opt);
-            b.classList.add('selected');
+            selected = opt;
+            buttons.forEach(function (other) {
+              if (other === b) other.classList.add('selected');
+              else other.classList.remove('selected');
+            });
           }
           clearFeedback();
         });
+        buttons.push(b);
         list.appendChild(b);
       });
       body.appendChild(list);
@@ -5081,7 +5095,8 @@
       submit.type = 'button';
       submit.addEventListener('click', function () {
         if (advancing) return;
-        if (gradeSoundingToMeaningSelection(selected, correct)) {
+        var picked = selected ? [selected] : [];
+        if (gradeSoundingToMeaningSelection(picked, correct)) {
           advancing = true;
           releaseSoundingAudio();
           idx++;

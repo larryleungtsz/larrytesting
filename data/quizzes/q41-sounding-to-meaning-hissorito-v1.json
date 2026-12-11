@@ -8,9 +8,9 @@
   "q_number": "Q41",
   "question_title": "音 Sounding → 詞meaning",
   "title": "音 Sounding → 詞meaning",
-  "instruction": "聽完揀晒啱既",
-  "prompt": "聽完揀晒啱既",
-  "learner_facing_prompt": "聽完揀晒啱既",
+  "instruction": "聽完揀啱既",
+  "prompt": "聽完揀啱既",
+  "learner_facing_prompt": "聽完揀啱既",
   "not_written_to_chunk_quiz_objectives": true,
   "not_written_to_notion": true,
   "not_written_to_official_cqo": true,
@@ -37,21 +37,21 @@
     "show_sounding_text": false,
     "show_chunk_text": false
   },
-  "answer_mode": "multi_select_notion_heading_display",
+  "answer_mode": "single_select_notion_heading_display",
   "correct_sampling_rule": {
     "pool": "correct_pool.entries",
     "count_min": 1,
-    "count_max": 5,
-    "count_rule": "每次進入題目 random 抽數目 k，k ∈ [1, 5]，由本 chunk 已確認譯法嘅出示字面抽 k 個，唔重複。"
+    "count_max": 1,
+    "fixed_option_display": "靜靜地",
+    "count_rule": "每次進入題目固定出示「靜靜地」。唔抽本 chunk 其他已確認譯法。"
   },
   "distractor_rule": {
-    "count_min": 2,
+    "count_min": 3,
     "count_max": 3,
     "count_allowed": [
-      2,
       3
     ],
-    "count_rule": "每次進入題目 random 抽 2 或 3 個。唔用成個池做上限。",
+    "count_rule": "每次進入題目固定抽 3 個。唔用成個池做上限。",
     "source_rule": "同 passage group 其他 chunk，同其他 passage group，都得。只可以用審核狀態＝已確認嘅譯法。唔好用本 chunk 自己嘅譯法。",
     "dedupe_by": "visible option_display",
     "dedupe_rule": "同一題按出示字面去重：正解之間、干擾之間、干擾同本 chunk 任何正解字面之間，都唔可以有相同出示字面。",
@@ -60,7 +60,7 @@
   "grading": {
     "submit_required": true,
     "submit_button_label": "提交",
-    "pass_requires": "揀齊所有出示咗嘅正解，而且冇揀任何 distractor",
+    "pass_requires": "揀中出示咗嘅唯一正解，而且冇揀任何 distractor",
     "on_fail_message": "唔啱",
     "on_fail_allow_retry": true,
     "on_fail_do_not_reveal_answers": true,
