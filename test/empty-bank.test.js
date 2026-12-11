@@ -146,7 +146,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     assert.strictEqual(chunk.text, names[i]);
     assert.strictEqual(chunk.already_introduced, true);
   });
-  assert.strictEqual(manifest.quizzes.length, 2);
+  assert.strictEqual(manifest.quizzes.length, 11);
   const aruLive = manifest.quizzes.filter(function (q) {
     return q.quiz_id === 'pronunciation-contrast-aru-v1';
   })[0];
@@ -388,6 +388,15 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     'q40-kiwonukuto-mixed-chunk-meaning-v1.json',
     'q40-miotoshiteshimau-mixed-chunk-meaning-v1.json',
     'q41-sounding-to-meaning-goku-v1.json',
+    'q41-sounding-to-meaning-semai-v1.json',
+    'q41-sounding-to-meaning-rojino-v1.json',
+    'q41-sounding-to-meaning-okuni-v1.json',
+    'q41-sounding-to-meaning-hissorito-v1.json',
+    'q41-sounding-to-meaning-aru-v1.json',
+    'q41-sounding-to-meaning-misede-v1.json',
+    'q41-sounding-to-meaning-sukoshidemo-v1.json',
+    'q41-sounding-to-meaning-kiwonukuto-v1.json',
+    'q41-sounding-to-meaning-miotoshiteshimau-v1.json',
     'q39-cloze-speak-chunk-semai-v1.json',
     'q39-cloze-speak-chunk-rojino-v1.json',
     'q39-cloze-speak-chunk-okuni-v1.json',
@@ -496,10 +505,19 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
       skipped: false,
     }).length > 0;
   });
-  assert.strictEqual(due.length, 2);
+  assert.strictEqual(due.length, 11);
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
     'pronunciation-contrast-aru-v1',
     'q41-sounding-to-meaning-goku-v1',
+    'q41-sounding-to-meaning-semai-v1',
+    'q41-sounding-to-meaning-rojino-v1',
+    'q41-sounding-to-meaning-okuni-v1',
+    'q41-sounding-to-meaning-hissorito-v1',
+    'q41-sounding-to-meaning-aru-v1',
+    'q41-sounding-to-meaning-misede-v1',
+    'q41-sounding-to-meaning-sukoshidemo-v1',
+    'q41-sounding-to-meaning-kiwonukuto-v1',
+    'q41-sounding-to-meaning-miotoshiteshimau-v1',
   ]);
   q36Ids.forEach(function (id) {
     assert.ok(due.every(function (meta) { return meta.quiz_id !== id; }), id);
@@ -519,7 +537,16 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
   });
   assert.deepStrictEqual(practice.map(function (meta) { return meta.quiz_id; }), [
     'q41-sounding-to-meaning-goku-v1',
+    'q41-sounding-to-meaning-semai-v1',
+    'q41-sounding-to-meaning-rojino-v1',
+    'q41-sounding-to-meaning-okuni-v1',
+    'q41-sounding-to-meaning-hissorito-v1',
     'pronunciation-contrast-aru-v1',
+    'q41-sounding-to-meaning-aru-v1',
+    'q41-sounding-to-meaning-misede-v1',
+    'q41-sounding-to-meaning-sukoshidemo-v1',
+    'q41-sounding-to-meaning-kiwonukuto-v1',
+    'q41-sounding-to-meaning-miotoshiteshimau-v1',
   ]);
   assert.ok(!practice.some(function (meta) { return meta.objective === 'name_to_spoken_target'; }));
   assert.ok(Schedule.compareObjectives('yifa_to_spoken_target', 'pronunciation_contrast') < 0);
@@ -619,7 +646,16 @@ test('fresh queue is ある Q33; Q40, Q39, Q38 palace, Q37 pick, classify, Q36, 
   }
   const liveQueue = [
     'q41-sounding-to-meaning-goku-v1',
+    'q41-sounding-to-meaning-semai-v1',
+    'q41-sounding-to-meaning-rojino-v1',
+    'q41-sounding-to-meaning-okuni-v1',
+    'q41-sounding-to-meaning-hissorito-v1',
     'pronunciation-contrast-aru-v1',
+    'q41-sounding-to-meaning-aru-v1',
+    'q41-sounding-to-meaning-misede-v1',
+    'q41-sounding-to-meaning-sukoshidemo-v1',
+    'q41-sounding-to-meaning-kiwonukuto-v1',
+    'q41-sounding-to-meaning-miotoshiteshimau-v1',
   ];
   assert.deepStrictEqual(queue('fresh'), liveQueue);
   assert.deepStrictEqual(queue('t1'), liveQueue);
