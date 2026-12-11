@@ -18,7 +18,7 @@ const QUIZ_ID = 'q41-sounding-to-meaning-goku-v1';
 const AUDIO = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-goku.mp3';
 const PROMPT = '聽完揀晒啱既';
 const FAIL = '唔啱';
-const CACHE = '20261212q41';
+const CACHE = '20261212q41vis';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const OWN = ['極之', '極', '極其', '非常'];
 const DEMO_OPTIONS = [
@@ -27,7 +27,7 @@ const DEMO_OPTIONS = [
   '只要…少少',
   '細',
   '非常',
-  '（所）叫嘅嘢／訂購內容（Gemini 譯法 2B）',
+  '（所）叫嘅嘢／訂購內容',
   '極',
 ];
 const Q39 = [
@@ -222,9 +222,14 @@ function wait(ms) {
   return new Promise(function (resolve) { setTimeout(resolve, ms); });
 }
 
+function visibleHeading(text) {
+  return String(text == null ? '' : text).replace(/（Gemini 譯法 [^）]*）$/, '');
+}
+
 function displays(items) {
   return (items || []).map(function (item) {
-    return typeof item === 'string' ? item : item.option_display;
+    var raw = typeof item === 'string' ? item : item.option_display;
+    return visibleHeading(raw);
   });
 }
 
@@ -288,14 +293,38 @@ test('極く Q41 is registered beside ある and Q39 Q40 stay off', function () 
   assert.strictEqual(surfaces['細'], 2);
   assert.strictEqual(surfaces['叫'], 2);
   assert.strictEqual(surfaces['請'], 2);
+  const geminiVisible = {
+    '落單（Gemini 譯法 1A）': '落單',
+    '叫（嘢食）（Gemini 譯法 1B）': '叫（嘢食）',
+    '點餐（Gemini 譯法 1C）': '點餐',
+    '訂購（Gemini 譯法 1D）': '訂購',
+    '訂單（Gemini 譯法 2A）': '訂單',
+    '（所）叫嘅嘢／訂購內容（Gemini 譯法 2B）': '（所）叫嘅嘢／訂購內容',
+  };
+  Object.keys(geminiVisible).forEach(function (stored) {
+    assert.ok(quiz.distractor_pool.entries.some(function (item) {
+      return item.option_display === stored;
+    }), stored);
+    assert.strictEqual(visibleHeading(stored), geminiVisible[stored]);
+  });
+  const visibleCounts = {};
+  quiz.distractor_pool.entries.forEach(function (item) {
+    const shown = visibleHeading(item.option_display);
+    visibleCounts[shown] = (visibleCounts[shown] || 0) + 1;
+  });
+  assert.deepStrictEqual(Object.keys(visibleCounts).filter(function (text) {
+    return visibleCounts[text] > 1;
+  }).sort(), ['叫', '細', '請']);
+  assert.strictEqual(visibleCounts['叫（嘢食）'], 1);
   assert.ok(quiz.distractor_pool.entries.some(function (item) {
-    return item.option_display === '叫（嘢食）（Gemini 譯法 1B）' && item.yifa_short === '叫（嘢食）';
+    return item.option_display === '諗好（場合：餐廳、咖啡店睇餐牌，指腦海中有決定）' &&
+      visibleHeading(item.option_display) === item.option_display;
   }));
   assert.ok(quiz.distractor_pool.entries.some(function (item) {
-    return item.option_display === '諗好（場合：餐廳、咖啡店睇餐牌，指腦海中有決定）' && item.yifa_short === '諗好';
+    return item.option_display === '有（存在）' && visibleHeading(item.option_display) === '有（存在）';
   }));
   assert.ok(quiz.distractor_pool.entries.some(function (item) {
-    return item.option_display === '有（存在）';
+    return item.option_display === '窄（空間）' && visibleHeading(item.option_display) === '窄（空間）';
   }));
   assert.deepStrictEqual(schedule.chunk_schedule.sounding_to_meaning, ['T01']);
   assert.ok(!schedule.passage_schedule.sounding_to_meaning);
@@ -351,7 +380,7 @@ test('each entry resamples k and 2 or 3 unique headings', function () {
   const seenCorrect = {};
   let sawSame = false;
   let sawOther = false;
-  let sawFootnote = false;
+  let sawOccasion = false;
   const demoHits = [];
   for (var i = 0; i < 160; i++) {
     const drawn = QuizRunner.sampleSoundingToMeaning(quiz);
@@ -368,12 +397,13 @@ test('each entry resamples k and 2 or 3 unique headings', function () {
     displays(drawn.distractors).forEach(function (text) {
       assert.ok(OWN.indexOf(text) === -1, text);
       const source = quiz.distractor_pool.entries.filter(function (item) {
-        return item.option_display === text;
+        return visibleHeading(item.option_display) === text;
       });
       assert.ok(source.length >= 1, text);
+      assert.strictEqual(text.indexOf('Gemini 譯法'), -1, text);
       if (source.some(function (item) { return item.passage_group === 'goku_roji'; })) sawSame = true;
       if (source.some(function (item) { return item.passage_group === 'other'; })) sawOther = true;
-      if (text.indexOf('Gemini 譯法') !== -1 || text.indexOf('場合：') !== -1) sawFootnote = true;
+      if (text.indexOf('場合：') !== -1) sawOccasion = true;
     });
     seenK[drawn.k] = true;
     seenM[drawn.distractor_count] = true;
@@ -388,7 +418,7 @@ test('each entry resamples k and 2 or 3 unique headings', function () {
   assert.strictEqual(demoHits.length, 0);
   assert.strictEqual(sawSame, true);
   assert.strictEqual(sawOther, true);
-  assert.strictEqual(sawFootnote, true);
+  assert.strictEqual(sawOccasion, true);
   const slides = QuizRunner.soundingToMeaningSlides(quiz);
   assert.strictEqual(slides.length, 1);
   assert.strictEqual(slides[0].type, 'sounding_to_meaning');
@@ -434,26 +464,27 @@ test('dedupe is by option_display and the pool size is not the distractor cap', 
   };
   const seenM = {};
   let sawFull = false;
+  let sawTogether = false;
   let sawExist = false;
-  for (var i = 0; i < 40; i++) {
-    const drawn = QuizRunner.sampleSoundingToMeaning(quiz);
-    const texts = displays(drawn.options);
-    assert.ok(drawn.distractor_count === 2 || drawn.distractor_count === 3);
-    assert.ok(drawn.distractor_count < 81);
+  for (var i = 0; i < 80; i++) {
+    const slide = QuizRunner.soundingToMeaningSlides(quiz)[0];
+    const texts = slide.options;
+    assert.ok(slide.distractor_count === 2 || slide.distractor_count === 3);
+    assert.ok(slide.distractor_count < 81);
     assert.strictEqual(new Set(texts).size, texts.length);
+    assert.strictEqual(texts.join('\n').indexOf('Gemini 譯法'), -1);
     assert.ok(texts.indexOf('未確認') === -1);
     assert.ok(texts.indexOf('自己譯法') === -1);
-    displays(drawn.distractors).forEach(function (text) {
+    slide.distractors.forEach(function (text) {
       assert.ok(OWN.indexOf(text) === -1, text);
     });
-    if (texts.indexOf('叫（嘢食）（Gemini 譯法 1B）') !== -1) {
-      assert.ok(texts.indexOf('叫（嘢食）') === -1);
-      sawFull = true;
-    }
+    if (texts.indexOf('叫（嘢食）') !== -1) sawFull = true;
+    if (texts.indexOf('叫') !== -1 && texts.indexOf('叫（嘢食）') !== -1) sawTogether = true;
     if (texts.indexOf('有（存在）') !== -1) sawExist = true;
-    seenM[drawn.distractor_count] = true;
+    seenM[slide.distractor_count] = true;
   }
   assert.strictEqual(sawFull, true);
+  assert.strictEqual(sawTogether, true);
   assert.strictEqual(sawExist, true);
   assert.ok(seenM[2] && seenM[3]);
   assert.strictEqual(QuizRunner.gradeSoundingToMeaningSelection(['極之'], ['極之', '極']), false);

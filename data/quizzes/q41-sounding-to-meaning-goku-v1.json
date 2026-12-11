@@ -1177,5 +1177,5 @@
       }
     ]
   },
-  "notes": "Test site only. Stem plays the 極く chunk audio, autoplays on entry, and can be replayed. Sounding text and the written chunk stay off the question. Options are full Notion headings (option_display). Each entry draws k∈[1,4] correct headings and 2 or 3 distractors, deduped by option_display, then shuffles. 提交 grades. Wrong shows 唔啱 and stays, without marking the answers. All correct advances. The revised draft demo sample is not locked."
+  "notes": "Test site only. Stem plays the 極く chunk audio, autoplays on entry, and can be replayed. Sounding text and the written chunk stay off the question. Stored option_display keeps the Notion heading. Visible text strips a trailing （Gemini 譯法 …） suffix and dedupes on that visible wording. （場合：…） and short-name brackets stay. Each entry draws k∈[1,4] correct headings and 2 or 3 distractors, then shuffles. 提交 grades. Wrong shows 唔啱 and stays, without marking the answers. All correct advances. The revised draft demo sample is not locked."
 }
