@@ -2598,11 +2598,19 @@
     return a;
   }
 
+  /**
+   * Learner-facing heading. A trailing source note （Gemini 譯法 …） is not
+   * shown. （場合：…） and brackets that belong to the short name stay.
+   */
+  function soundingMeaningVisible(text) {
+    return String(text == null ? '' : text).replace(/（Gemini 譯法 [^）]*）$/, '');
+  }
+
   function soundingMeaningDisplay(item) {
     if (item == null) return '';
-    if (typeof item === 'string') return String(item);
+    if (typeof item === 'string') return soundingMeaningVisible(item);
     if (item.option_display == null) return '';
-    return String(item.option_display);
+    return soundingMeaningVisible(item.option_display);
   }
 
   function soundingMeaningConfirmed(item) {
@@ -2624,7 +2632,7 @@
 
   /**
    * One Q41 entry. k is drawn from 1..4. Distractors are 2 or 3, never
-   * the size of the pool. option_display is unique inside the question.
+   * the size of the pool. Visible wording is unique inside the question.
    * The chunk's own translations are not distractors. Option order is
    * shuffled. Demo sampling stored on the quiz is not read.
    */
