@@ -6,8 +6,8 @@
   list.innerHTML = '';
   const [groupsRes, manifestRes, scheduleRes] = await Promise.all([
     fetch('data/groups.json'),
-    fetch('data/manifest.json?v=20261212q41off'),
-    fetch('data/schedule.json?v=20261212q41off'),
+    fetch('data/manifest.json?v=20261212q42goku'),
+    fetch('data/schedule.json?v=20261212q42goku'),
   ]);
   const groupsData = await groupsRes.json();
   const manifest = await manifestRes.json();

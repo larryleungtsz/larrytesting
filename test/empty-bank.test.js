@@ -147,7 +147,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     assert.strictEqual(chunk.text, names[i]);
     assert.strictEqual(chunk.already_introduced, true);
   });
-  assert.strictEqual(manifest.quizzes.length, 1);
+  assert.strictEqual(manifest.quizzes.length, 2);
   const aruLive = manifest.quizzes.filter(function (q) {
     return q.quiz_id === 'pronunciation-contrast-aru-v1';
   })[0];
@@ -347,6 +347,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     return 'handwriting-roji-' + (i + 1) + '-v1.json';
   }).concat(FORM_IDS.map(function (id) { return id + '.json'; })).concat([
     'pronunciation-contrast-aru-v1.json',
+    'q42-sounding-to-sounding-mnemonic-goku-v1.json',
     'q37-goku-mixed-classify-v1.json',
     'q37-semai-mixed-classify-v1.json',
     'q37-rojino-mixed-classify-v1.json',
@@ -506,9 +507,10 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
       skipped: false,
     }).length > 0;
   });
-  assert.strictEqual(due.length, 1);
+  assert.strictEqual(due.length, 2);
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
     'pronunciation-contrast-aru-v1',
+    'q42-sounding-to-sounding-mnemonic-goku-v1',
   ]);
   q36Ids.forEach(function (id) {
     assert.ok(due.every(function (meta) { return meta.quiz_id !== id; }), id);
@@ -527,6 +529,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     return Schedule.compareDueQueueItems({ meta: a }, { meta: b });
   });
   assert.deepStrictEqual(practice.map(function (meta) { return meta.quiz_id; }), [
+    'q42-sounding-to-sounding-mnemonic-goku-v1',
     'pronunciation-contrast-aru-v1',
   ]);
   assert.ok(!practice.some(function (meta) { return meta.objective === 'name_to_spoken_target'; }));
@@ -626,6 +629,7 @@ test('fresh queue is ある Q33; Q41, Q40, Q39, Q38 palace, Q37 pick, classify, 
     return due.map(function (meta) { return meta.quiz_id; });
   }
   const liveQueue = [
+    'q42-sounding-to-sounding-mnemonic-goku-v1',
     'pronunciation-contrast-aru-v1',
   ];
   assert.deepStrictEqual(queue('fresh'), liveQueue);
@@ -733,7 +737,9 @@ test('fresh queue is ある Q33; Q41, Q40, Q39, Q38 palace, Q37 pick, classify, 
       skipped: false,
     }).length > 0;
   });
-  assert.deepStrictEqual(chunk1Due.map(function (meta) { return meta.quiz_id; }), []);
+  assert.deepStrictEqual(chunk1Due.map(function (meta) { return meta.quiz_id; }), [
+    'q42-sounding-to-sounding-mnemonic-goku-v1',
+  ]);
   [
     'q39-cloze-speak-chunk-goku-v1',
     'q39-cloze-speak-chunk-semai-v1',

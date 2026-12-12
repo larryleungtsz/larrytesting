@@ -1,0 +1,597 @@
+/**
+ * Q42 sounding_to_sounding_mnemonic on the test site.
+ * One chunk, 極く, three slides. Separate from Q6.
+ *   node test/sounding-to-sounding-mnemonic.test.js
+ */
+'use strict';
+
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+
+const root = path.join(__dirname, '..');
+const QuizRunner = require(path.join(root, 'js/quiz-runner.js'));
+const Schedule = require(path.join(root, 'js/schedule.js'));
+
+const QUIZ_ID = 'q42-sounding-to-sounding-mnemonic-goku-v1';
+const AUDIO = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-goku.mp3';
+const PALACE = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/main/images/palace-roji.png';
+const GOKU_IMAGE = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/goku-combined-v1.jpeg';
+const ARU_IMAGE = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/2547574ef92cd0cb0258e42a6d2847a147ab81c5/images/aru-combined.jpg';
+const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
+const CACHE = '20261212q42goku';
+const CHUNK_NAMES = ['極く', '狭い', '路地の', '奥に', 'ひっそりと', 'ある', '店で', '少しでも', '気を抜くと', '見落としてしまう'];
+const Q39 = [
+  'q39-cloze-speak-chunk-goku-v1',
+  'q39-cloze-speak-chunk-semai-v1',
+  'q39-cloze-speak-chunk-rojino-v1',
+  'q39-cloze-speak-chunk-okuni-v1',
+  'q39-cloze-speak-chunk-hissorito-v1',
+  'q39-cloze-speak-chunk-aru-v1',
+  'q39-cloze-speak-chunk-misede-v1',
+  'q39-cloze-speak-chunk-sukoshidemo-v1',
+  'q39-cloze-speak-chunk-kiwonukuto-v1',
+  'q39-cloze-speak-chunk-miotoshiteshimau-v1',
+];
+const Q40 = [
+  'q40-goku-mixed-chunk-meaning-v1',
+  'q40-semai-mixed-chunk-meaning-v1',
+  'q40-rojino-mixed-chunk-meaning-v1',
+  'q40-okuni-mixed-chunk-meaning-v1',
+  'q40-hissorito-mixed-chunk-meaning-v1',
+  'q40-aru-mixed-chunk-meaning-v1',
+  'q40-misede-mixed-chunk-meaning-v1',
+  'q40-sukoshidemo-mixed-chunk-meaning-v1',
+  'q40-kiwonukuto-mixed-chunk-meaning-v1',
+  'q40-miotoshiteshimau-mixed-chunk-meaning-v1',
+];
+const Q41 = [
+  'q41-sounding-to-meaning-goku-v1',
+  'q41-sounding-to-meaning-semai-v1',
+  'q41-sounding-to-meaning-rojino-v1',
+  'q41-sounding-to-meaning-okuni-v1',
+  'q41-sounding-to-meaning-hissorito-v1',
+  'q41-sounding-to-meaning-aru-v1',
+  'q41-sounding-to-meaning-misede-v1',
+  'q41-sounding-to-meaning-sukoshidemo-v1',
+  'q41-sounding-to-meaning-kiwonukuto-v1',
+  'q41-sounding-to-meaning-miotoshiteshimau-v1',
+];
+
+const failed = [];
+const queue = [];
+
+function test(name, fn) {
+  queue.push({ name: name, fn: fn });
+}
+
+function runQueue() {
+  function next() {
+    if (!queue.length) return Promise.resolve();
+    const item = queue.shift();
+    let result;
+    try {
+      result = item.fn();
+    } catch (err) {
+      failed.push(item.name);
+      console.error('FAIL ' + item.name);
+      console.error(err && err.stack ? err.stack : err);
+      return next();
+    }
+    if (result && typeof result.then === 'function') {
+      return result.then(function () {
+        console.log('ok  ' + item.name);
+        return next();
+      }, function (err) {
+        failed.push(item.name);
+        console.error('FAIL ' + item.name);
+        console.error(err && err.stack ? err.stack : err);
+        return next();
+      });
+    }
+    console.log('ok  ' + item.name);
+    return next();
+  }
+  return next();
+}
+
+function read(rel) {
+  return fs.readFileSync(path.join(root, rel), 'utf8');
+}
+
+function loadQuiz() {
+  return JSON.parse(read('data/quizzes/' + QUIZ_ID + '.json'));
+}
+
+function installDom() {
+  function ClassList(node) {
+    this.node = node;
+  }
+  ClassList.prototype._parts = function () {
+    return String(this.node.className || '').split(/\s+/).filter(Boolean);
+  };
+  ClassList.prototype.add = function (name) {
+    const parts = this._parts();
+    if (parts.indexOf(name) === -1) parts.push(name);
+    this.node.className = parts.join(' ');
+  };
+  ClassList.prototype.remove = function (name) {
+    this.node.className = this._parts().filter(function (part) { return part !== name; }).join(' ');
+  };
+  ClassList.prototype.contains = function (name) {
+    return this._parts().indexOf(name) !== -1;
+  };
+  function Node(tag) {
+    this.tagName = String(tag || 'div').toUpperCase();
+    this.className = '';
+    this.classList = new ClassList(this);
+    this.children = [];
+    this.parentNode = null;
+    this.hidden = false;
+    this.attributes = {};
+    this.listeners = {};
+    this.style = {};
+    this._text = '';
+    this.playCalls = 0;
+  }
+  Object.defineProperty(Node.prototype, 'textContent', {
+    get: function () { return this._text; },
+    set: function (v) { this._text = v == null ? '' : String(v); },
+  });
+  Object.defineProperty(Node.prototype, 'innerHTML', {
+    get: function () { return ''; },
+    set: function () {
+      this.children.forEach(function (child) { child.parentNode = null; });
+      this.children = [];
+    },
+  });
+  Node.prototype.setAttribute = function (name, value) {
+    this.attributes[name] = value == null ? '' : String(value);
+  };
+  Node.prototype.getAttribute = function (name) {
+    return Object.prototype.hasOwnProperty.call(this.attributes, name) ? this.attributes[name] : null;
+  };
+  Node.prototype.addEventListener = function (type, fn) {
+    if (!this.listeners[type]) this.listeners[type] = [];
+    this.listeners[type].push(fn);
+  };
+  Node.prototype.removeEventListener = function () {};
+  Node.prototype.appendChild = function (child) {
+    if (child.parentNode && child.parentNode.children) {
+      const old = child.parentNode.children;
+      const at = old.indexOf(child);
+      if (at !== -1) old.splice(at, 1);
+    }
+    child.parentNode = this;
+    this.children.push(child);
+    return child;
+  };
+  Node.prototype.remove = function () {
+    if (!this.parentNode || !this.parentNode.children) return;
+    const at = this.parentNode.children.indexOf(this);
+    if (at !== -1) this.parentNode.children.splice(at, 1);
+    this.parentNode = null;
+  };
+  Node.prototype.click = function () {
+    (this.listeners.click || []).slice().forEach(function (fn) {
+      fn({ type: 'click', clientX: 0, clientY: 0, preventDefault: function () {} });
+    });
+  };
+  Node.prototype.clickAt = function (x, y) {
+    (this.listeners.click || []).slice().forEach(function (fn) {
+      fn({ type: 'click', clientX: x, clientY: y, preventDefault: function () {} });
+    });
+  };
+  Node.prototype.getBoundingClientRect = function () {
+    return { left: 0, top: 0, width: 100, height: 100, right: 100, bottom: 100 };
+  };
+  Node.prototype.play = function () {
+    this.playCalls += 1;
+    return { then: function (ok) { if (ok) ok(); } };
+  };
+  Node.prototype.pause = function () { this.paused = true; };
+  global.document = {
+    createElement: function (tag) { return new Node(tag); },
+    body: new Node('body'),
+  };
+}
+
+function walk(node, fn) {
+  if (!node) return;
+  fn(node);
+  (node.children || []).forEach(function (child) { walk(child, fn); });
+}
+
+function findAll(rootNode, pred) {
+  const found = [];
+  walk(rootNode, function (node) {
+    if (pred(node)) found.push(node);
+  });
+  return found;
+}
+
+function texts(rootNode) {
+  const out = [];
+  walk(rootNode, function (node) {
+    if (node._text) out.push(node._text);
+  });
+  return out;
+}
+
+function joined(rootNode) {
+  return texts(rootNode).join('\n');
+}
+
+function buttons(rootNode) {
+  return findAll(rootNode, function (node) { return node.tagName === 'BUTTON'; });
+}
+
+function images(rootNode) {
+  return findAll(rootNode, function (node) { return node.tagName === 'IMG'; });
+}
+
+function buttonByText(rootNode, text) {
+  return buttons(rootNode).filter(function (node) { return node.textContent === text; })[0] || null;
+}
+
+function assertNoChunkNames(rootNode) {
+  const blob = joined(rootNode);
+  CHUNK_NAMES.forEach(function (name) {
+    assert.strictEqual(blob.indexOf(name), -1, name);
+  });
+  images(rootNode).forEach(function (img) {
+    assert.strictEqual(img.alt || '', '');
+    assert.strictEqual(img.getAttribute('alt') || '', '');
+    assert.ok(!img.title);
+  });
+}
+
+function runQuiz(quiz, hooks) {
+  installDom();
+  const host = global.document.createElement('div');
+  const passed = { n: 0 };
+  QuizRunner.run(quiz, host, Object.assign({
+    context: {
+      groupTitle: SENTENCE,
+      groupSlug: 'goku-semai-roji',
+      kind: 'chunk',
+      chunkId: 1,
+      chunkText: '極く',
+    },
+    onPass: function () { passed.n += 1; },
+  }, hooks || {}));
+  return { host: host, passed: passed };
+}
+
+test('published 極く quiz keeps the locked slides and stays beside ある', function () {
+  const quiz = loadQuiz();
+  const manifest = JSON.parse(read('data/manifest.json'));
+  const schedule = JSON.parse(read('data/schedule.json'));
+  assert.strictEqual(quiz.quiz_id, QUIZ_ID);
+  assert.strictEqual(quiz.q_number, 'Q42');
+  assert.strictEqual(quiz.question_title, 'Sounding → Sounding Mnemonic');
+  assert.strictEqual(quiz.objective, 'sounding_to_sounding_mnemonic');
+  assert.strictEqual(quiz.chunk.text, '極く');
+  assert.strictEqual(quiz.chunk.id, 1);
+  assert.strictEqual(quiz.unit, 'one_chunk_one_question');
+  assert.strictEqual(quiz.slides.length, 3);
+  assert.strictEqual(quiz.slides[0].type, 'audio_listen');
+  assert.strictEqual(quiz.slides[0].instruction, '');
+  assert.strictEqual(quiz.slides[0].audio, AUDIO);
+  assert.strictEqual(quiz.slides[0].rate, 1);
+  assert.strictEqual(quiz.slides[0].self_check, false);
+  assert.strictEqual(quiz.slides[0].show_sounding, false);
+  assert.strictEqual(quiz.slides[0].show_chunk_text, false);
+  assert.strictEqual(quiz.slides[0].button, '記住咗');
+  assert.strictEqual(quiz.slides[1].instruction, '揀啱圖');
+  assert.strictEqual(quiz.slides[1].type, 'select_image');
+  assert.strictEqual(quiz.slides[1].shuffle, true);
+  assert.strictEqual(quiz.slides[1].option_count_fixed, false);
+  assert.strictEqual(quiz.slides[1].order_fixed, false);
+  assert.strictEqual(quiz.slides[1].check_timing, 'immediate_on_select');
+  assert.strictEqual(quiz.slides[1].submit_button, false);
+  assert.strictEqual(quiz.slides[1].grading.on_fail_message, '唔啱');
+  assert.strictEqual(quiz.slides[1].grading.on_fail_allow_retry, true);
+  assert.strictEqual(quiz.slides[1].grading.on_fail_do_not_reveal_answer, true);
+  assert.strictEqual(quiz.slides[1].options.length, 10);
+  assert.strictEqual(quiz.slides[1].correct, GOKU_IMAGE);
+  const correct = quiz.slides[1].options.filter(function (opt) { return opt.correct === true; });
+  assert.strictEqual(correct.length, 1);
+  assert.strictEqual(correct[0].chunk, '極く');
+  assert.strictEqual(correct[0].image, GOKU_IMAGE);
+  assert.ok(quiz.slides[1].options.some(function (opt) {
+    return opt.chunk === 'ある' && opt.image === ARU_IMAGE && opt.correct === false;
+  }));
+  assert.strictEqual(quiz.slides[2].instruction, '喺圖點啱位');
+  assert.strictEqual(quiz.slides[2].type, 'tap');
+  assert.strictEqual(quiz.slides[2].image, PALACE);
+  assert.strictEqual(quiz.slides[2].check_timing, 'immediate_on_tap');
+  assert.strictEqual(quiz.slides[2].submit_button, false);
+  assert.deepStrictEqual(quiz.slides[2].hotspot, {
+    left: 5,
+    top: 5,
+    width: 15,
+    height: 94,
+    unit: 'percent',
+  });
+  assert.strictEqual(quiz.slides[2].grading.on_fail_message, '唔啱');
+  assert.strictEqual(quiz.feedback.wrong_message, '唔啱');
+  const slides = QuizRunner.soundingToMnemonicSlides(quiz);
+  assert.strictEqual(slides.length, 3);
+  assert.strictEqual(slides[0].instruction, '');
+  assert.strictEqual(slides[0].rate, 1);
+  assert.strictEqual(slides[0].self_check, false);
+  assert.strictEqual(slides[0].audio, AUDIO);
+  assert.ok(!Object.prototype.hasOwnProperty.call(slides[0], 'text'));
+  assert.strictEqual(slides[1].instruction, '揀啱圖');
+  assert.strictEqual(slides[1].correct, GOKU_IMAGE);
+  assert.strictEqual(slides[1].distractors.length, 9);
+  assert.ok(slides[1].distractors.indexOf(ARU_IMAGE) !== -1);
+  assert.ok(slides[1].distractors.indexOf(GOKU_IMAGE) === -1);
+  assert.strictEqual(slides[2].instruction, '喺圖點啱位');
+  assert.strictEqual(slides[2].image, PALACE);
+  assert.strictEqual(slides[2].hotspot.left, 5);
+  assert.strictEqual(slides[2].hotspot.width, 15);
+  const short = JSON.parse(JSON.stringify(quiz));
+  short.slides[1].options = short.slides[1].options.slice(0, 3);
+  const shortSlides = QuizRunner.soundingToMnemonicSlides(short);
+  assert.strictEqual(shortSlides[1].distractors.length + 1, 3);
+  assert.deepStrictEqual(schedule.chunk_schedule.sounding_to_sounding_mnemonic, ['T01']);
+  assert.ok(!schedule.passage_schedule.sounding_to_sounding_mnemonic);
+  assert.ok(!schedule.sentence_schedule.sounding_to_sounding_mnemonic);
+  const ids = manifest.quizzes.map(function (meta) { return meta.quiz_id; });
+  assert.deepStrictEqual(ids, [
+    'pronunciation-contrast-aru-v1',
+    QUIZ_ID,
+  ]);
+  const row = manifest.quizzes.filter(function (meta) { return meta.quiz_id === QUIZ_ID; })[0];
+  assert.strictEqual(row.objective, 'sounding_to_sounding_mnemonic');
+  assert.strictEqual(row.kind, 'chunk');
+  assert.strictEqual(row.chunk_id, 1);
+  assert.strictEqual(row.level, 1);
+  assert.strictEqual(row.file, 'data/quizzes/' + QUIZ_ID + '.json');
+  Q39.concat(Q40, Q41).forEach(function (id) {
+    assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
+    assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
+  });
+  assert.ok(!manifest.quizzes.some(function (meta) {
+    return meta.objective === 'cloze_speak_chunk' ||
+      meta.objective === 'mixed_stem_to_chunk_meaning' ||
+      meta.objective === 'sounding_to_meaning' ||
+      meta.objective === 'pronunciation_sounding_select';
+  }));
+  const now = Date.parse('2026-12-12T04:00:00.000Z');
+  const fresh = { stageIndex: 0, lastCompletedAt: null };
+  const due = manifest.quizzes.filter(function (meta) {
+    return Schedule.dueStages({
+      objective: meta.objective,
+      kind: meta.kind,
+      schedule: schedule,
+      chunkState: fresh,
+      completedStages: [],
+      now: now,
+      admitted: true,
+      skipped: false,
+    }).length > 0;
+  });
+  due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
+  assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
+    QUIZ_ID,
+    'pronunciation-contrast-aru-v1',
+  ]);
+  assert.strictEqual(QuizRunner.audioListenAdvanceLabel(
+    { objective: 'pronunciation_sounding_select' },
+    { self_check: false },
+    'audio_listen',
+    0
+  ), '記住咗');
+  assert.strictEqual(QuizRunner.audioListenAdvanceLabel(
+    { objective: 'sounding_to_sounding_mnemonic' },
+    { self_check: false },
+    'audio_listen',
+    0
+  ), '記住咗');
+  assert.strictEqual(QuizRunner.audioListenAdvanceLabel(
+    { objective: 'example_sentences_listening' },
+    { self_check: false, button: '記住咗' },
+    'audio_listen',
+    0
+  ), '下一題');
+  const report = QuizRunner.formatReport(quiz, {
+    groupTitle: SENTENCE,
+    groupSlug: 'goku-semai-roji',
+    kind: 'chunk',
+    chunkId: 1,
+    chunkText: '極く',
+  });
+  assert.ok(report.indexOf('題型: Sounding → Sounding Mnemonic') !== -1);
+  assert.strictEqual(report.indexOf('題型: Sounding → Sounding Mnemonic（'), -1);
+  assert.ok(report.indexOf('Chunk: id 1') !== -1);
+  assert.strictEqual(report.indexOf('極く'), -1);
+  assert.strictEqual(report.indexOf(SENTENCE), -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
+  assert.ok(read('group.html').indexOf('css/app.css?v=' + CACHE) !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
+  assert.ok(read('js/group.js').indexOf("file.indexOf('q42-sounding-to-sounding-mnemonic-') !== -1") !== -1);
+  assert.ok(read('js/group.js').indexOf("quiz.objective === 'sounding_to_sounding_mnemonic'") !== -1);
+  const q42How = read('README.md').split('\n').filter(function (line) {
+    return line.indexOf(QUIZ_ID) !== -1 && line.indexOf('點樣運作') !== -1;
+  });
+  assert.strictEqual(q42How.length, 1);
+  assert.ok(q42How[0].indexOf('揀啱圖') !== -1);
+  assert.ok(q42How[0].indexOf('喺圖點啱位') !== -1);
+  assert.ok(q42How[0].indexOf('記住咗') !== -1);
+  assert.ok(q42How[0].indexOf('唔啱') !== -1);
+  assert.ok(q42How[0].indexOf(CACHE) !== -1);
+  assert.ok(q42How[0].indexOf('Q39、Q40、Q41 仍然冇登記') !== -1);
+});
+
+test('slide 1 is a blank listen page, then pick and tap check immediately', function () {
+  const quiz = loadQuiz();
+  const view = runQuiz(quiz);
+  const host = view.host;
+  assert.ok(joined(host).indexOf('Sounding → Sounding Mnemonic') !== -1);
+  assert.ok(joined(host).indexOf('步驟 1/3') !== -1);
+  assert.strictEqual(joined(host).indexOf('請聆聽'), -1);
+  assert.strictEqual(joined(host).indexOf('請聆聽。'), -1);
+  assertNoChunkNames(host);
+  const audios = findAll(host, function (node) { return node.tagName === 'AUDIO'; });
+  assert.strictEqual(audios.length, 1);
+  assert.strictEqual(audios[0].src, AUDIO);
+  assert.strictEqual(audios[0].playbackRate, 1);
+  assert.ok(buttonByText(host, '記住咗'));
+  assert.ok(!buttonByText(host, '下一題'));
+  assert.ok(!buttonByText(host, '提交'));
+  assert.ok(!buttonByText(host, '確認'));
+  buttonByText(host, '記住咗').click();
+  assert.ok(joined(host).indexOf('步驟 2/3') !== -1);
+  assert.ok(texts(host).indexOf('揀啱圖') !== -1);
+  assert.ok(!buttonByText(host, '提交'));
+  assert.ok(!buttonByText(host, '確認'));
+  assertNoChunkNames(host);
+  const pics = images(host);
+  assert.strictEqual(pics.length, 10);
+  const urls = pics.map(function (img) { return img.src; }).sort();
+  const expected = quiz.slides[1].options.map(function (opt) { return opt.image; }).sort();
+  assert.deepStrictEqual(urls, expected);
+  const wrong = pics.filter(function (img) { return img.src !== GOKU_IMAGE; })[0];
+  wrong.parentNode.click();
+  assert.ok(texts(host).indexOf('唔啱') !== -1);
+  const failNode = findAll(host, function (node) { return node.textContent === '唔啱'; })[0];
+  assert.ok(failNode.className.indexOf('q42-fail') !== -1);
+  assert.strictEqual(joined(host).indexOf('圖片不對'), -1);
+  assert.ok(joined(host).indexOf('步驟 2/3') !== -1);
+  assert.strictEqual(images(host).length, 10);
+  assert.strictEqual(findAll(host, function (node) { return node.className.indexOf('hotspot-hint') !== -1; }).length, 0);
+  assertNoChunkNames(host);
+  const right = images(host).filter(function (img) { return img.src === GOKU_IMAGE; })[0];
+  right.parentNode.click();
+  assert.ok(joined(host).indexOf('步驟 3/3') !== -1);
+  assert.ok(texts(host).indexOf('喺圖點啱位') !== -1);
+  assert.ok(!buttonByText(host, '提交'));
+  assert.ok(!buttonByText(host, '確認'));
+  const palace = images(host);
+  assert.strictEqual(palace.length, 1);
+  assert.strictEqual(palace[0].src, PALACE);
+  assert.strictEqual(palace[0].alt || '', '');
+  palace[0].clickAt(80, 50);
+  assert.ok(texts(host).indexOf('唔啱') !== -1);
+  assert.strictEqual(joined(host).indexOf('位置不對'), -1);
+  assert.ok(joined(host).indexOf('步驟 3/3') !== -1);
+  assert.strictEqual(findAll(host, function (node) { return node.className.indexOf('hotspot-hint') !== -1; }).length, 0);
+  assert.strictEqual(view.passed.n, 0);
+  palace[0].clickAt(10, 50);
+  return new Promise(function (resolve) {
+    setTimeout(function () {
+      assert.strictEqual(view.passed.n, 1);
+      resolve();
+    }, 500);
+  });
+});
+
+test('image order is shuffled and a short option list is not padded', function () {
+  const quiz = loadQuiz();
+  const orders = [];
+  for (let i = 0; i < 12; i++) {
+    const view = runQuiz(quiz);
+    buttonByText(view.host, '記住咗').click();
+    orders.push(images(view.host).map(function (img) { return img.src; }).join('|'));
+    assert.strictEqual(images(view.host).length, 10);
+  }
+  assert.ok(new Set(orders).size > 1);
+  const short = JSON.parse(JSON.stringify(quiz));
+  short.slides[1].options = short.slides[1].options.filter(function (opt) {
+    return opt.chunk === '極く' || opt.chunk === '狭い' || opt.chunk === 'ある';
+  });
+  const view = runQuiz(short);
+  buttonByText(view.host, '記住咗').click();
+  const shown = images(view.host).map(function (img) { return img.src; }).sort();
+  assert.deepStrictEqual(shown, [ARU_IMAGE, GOKU_IMAGE, short.slides[1].options.filter(function (opt) {
+    return opt.chunk === '狭い';
+  })[0].image].sort());
+  assertNoChunkNames(view.host);
+});
+
+test('Q42 does not reveal the locus even if feedback would show the box', function () {
+  const quiz = loadQuiz();
+  quiz.feedback = { on_wrong: 'show_correct_box' };
+  const view = runQuiz(quiz);
+  buttonByText(view.host, '記住咗').click();
+  images(view.host).filter(function (img) { return img.src === GOKU_IMAGE; })[0].parentNode.click();
+  const palace = images(view.host)[0];
+  palace.clickAt(80, 50);
+  assert.ok(texts(view.host).indexOf('唔啱') !== -1);
+  assert.strictEqual(findAll(view.host, function (node) {
+    return node.className.indexOf('hotspot-hint') !== -1;
+  }).length, 0);
+});
+
+test('Q6 still says 記住咗 and other quizzes keep their wrong text', function () {
+  const q6 = runQuiz({
+    objective: 'pronunciation_sounding_select',
+    level: 1,
+    slides: [{
+      type: 'audio_listen',
+      instruction: '',
+      self_check: false,
+      audio: 'https://example.com/q6.mp3',
+      rate: 1,
+      button: '下一題',
+    }],
+  });
+  assert.ok(texts(q6.host).indexOf('請聆聽') !== -1);
+  assert.ok(buttonByText(q6.host, '記住咗'));
+  assert.ok(!buttonByText(q6.host, '下一題'));
+  const other = runQuiz({
+    objective: 'example_sentences_listening',
+    slides: [{
+      type: 'audio_listen',
+      instruction: '',
+      self_check: false,
+      audio: 'https://example.com/other.mp3',
+      rate: 1,
+    }],
+  });
+  assert.ok(texts(other.host).indexOf('請聆聽') !== -1);
+  assert.ok(buttonByText(other.host, '下一題'));
+  assert.ok(!buttonByText(other.host, '記住咗'));
+  const imageQuiz = runQuiz({
+    objective: 'story_select_image',
+    slides: [{
+      type: 'select_image',
+      instruction: '請選擇正確圖片',
+      correct: 'https://example.com/ok.jpg',
+      distractors: ['https://example.com/no.jpg'],
+    }],
+  });
+  const wrong = images(imageQuiz.host).filter(function (img) { return img.src.indexOf('no.jpg') !== -1; })[0];
+  wrong.parentNode.click();
+  assert.ok(texts(imageQuiz.host).indexOf('圖片不對') !== -1);
+  assert.strictEqual(texts(imageQuiz.host).indexOf('唔啱'), -1);
+  assert.ok(findAll(imageQuiz.host, function (node) {
+    return node.className.indexOf('q42-fail') !== -1 || node.className.indexOf('q42-img-grid') !== -1;
+  }).length === 0);
+  const tapQuiz = runQuiz({
+    objective: 'loci_description_tap',
+    feedback: { on_wrong: 'show_correct_box' },
+    slides: [{
+      type: 'tap',
+      instruction: '請點擊正確位置',
+      image: PALACE,
+      hotspot: { left: 5, top: 5, width: 15, height: 94 },
+    }],
+  });
+  images(tapQuiz.host)[0].clickAt(80, 50);
+  assert.ok(texts(tapQuiz.host).indexOf('位置不對') !== -1);
+  assert.strictEqual(texts(tapQuiz.host).indexOf('唔啱'), -1);
+  assert.strictEqual(findAll(tapQuiz.host, function (node) {
+    return node.className.indexOf('hotspot-hint') !== -1;
+  }).length, 1);
+});
+
+runQueue().then(function () {
+  if (failed.length) {
+    console.error(failed.length + ' failed');
+    process.exit(1);
+  }
+});

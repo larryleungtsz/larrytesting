@@ -100,6 +100,15 @@
   var SOUNDING_MEANING_SUBMIT_LABEL = '提交';
   var SOUNDING_MEANING_REPLAY_LABEL = '重播';
   var SOUNDING_MEANING_AUDIO_URL = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-goku.mp3';
+  // Q42. Official objective id is still pending. This key is the test-site
+  // runner only. One chunk, one question, three slides. Independent of Q6
+  // pronunciation_sounding_select: that opening label stays its own branch.
+  var SOUNDING_MNEMONIC_OBJECTIVE = 'sounding_to_sounding_mnemonic';
+  var SOUNDING_MNEMONIC_STEP_LABEL = 'Sounding → Sounding Mnemonic';
+  var SOUNDING_MNEMONIC_FAIL_MESSAGE = '唔啱';
+  var SOUNDING_MNEMONIC_REMEMBER_LABEL = '記住咗';
+  var SOUNDING_MNEMONIC_PICK_INSTRUCTION = '揀啱圖';
+  var SOUNDING_MNEMONIC_TAP_INSTRUCTION = '喺圖點啱位';
   var CLOZE_NEXT_LABEL = '下一題';
   // Flag plus the short text 日文. The flag is never shown alone.
   var NAME_SPOKEN_PROMPT_LABEL = YIFA_JP_FLAG + ' 日文';
@@ -148,6 +157,7 @@
     cloze_speak_chunk: CLOZE_SPEAK_STEP_LABEL,
     mixed_stem_to_chunk_meaning: MIXED_STEM_STEP_LABEL,
     sounding_to_meaning: SOUNDING_MEANING_STEP_LABEL,
+    sounding_to_sounding_mnemonic: SOUNDING_MNEMONIC_STEP_LABEL,
     yifa_to_yue_example: YUE_EXAMPLE_STEP_LABEL,
     yifa_grid_memory_palace: PALACE_STEP_LABEL,
     youglish_listen: 'YouGlish 聆聽',
@@ -165,6 +175,7 @@
     if (key === CLOZE_SPEAK_OBJECTIVE) return CLOZE_SPEAK_STEP_LABEL;
     if (key === MIXED_STEM_OBJECTIVE) return MIXED_STEM_STEP_LABEL;
     if (key === SOUNDING_MEANING_OBJECTIVE) return SOUNDING_MEANING_STEP_LABEL;
+    if (key === SOUNDING_MNEMONIC_OBJECTIVE) return SOUNDING_MNEMONIC_STEP_LABEL;
     var named = quiz && (quiz.objective_name || quiz.objective_label || quiz.objective_title);
     if (named != null && String(named).trim()) named = String(named).trim();
     else named = OBJECTIVE_LABELS[key] || '';
@@ -241,8 +252,17 @@
     return !!(quiz && quiz.objective === SOUNDING_MEANING_OBJECTIVE);
   }
 
+  /**
+   * Q42 slide 1 is chunk audio only. The written chunk and the passage
+   * sentence both contain that chunk, so they stay off the question and
+   * off the report. Combined images on slide 2 are not that writing.
+   */
+  function concealsSoundingMnemonic(quiz) {
+    return !!(quiz && quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE);
+  }
+
   function hidesChunkText(quiz, ctx) {
-    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz) || concealsClozeSpeak(quiz) || concealsYueExample(quiz) || concealsMixedPick(quiz) || concealsSoundingMeaning(quiz);
+    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz) || concealsClozeSpeak(quiz) || concealsYueExample(quiz) || concealsMixedPick(quiz) || concealsSoundingMeaning(quiz) || concealsSoundingMnemonic(quiz);
   }
 
   /**
@@ -263,7 +283,8 @@
         quiz.objective === YUE_EXAMPLE_OBJECTIVE ||
         quiz.objective === MIXED_PICK_OBJECTIVE ||
         quiz.objective === PALACE_OBJECTIVE ||
-        quiz.objective === SOUNDING_MEANING_OBJECTIVE)
+        quiz.objective === SOUNDING_MEANING_OBJECTIVE ||
+        quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE)
     );
   }
 
@@ -605,6 +626,17 @@
       slide.self_check === false
     ) {
       return '記住咗';
+    }
+    // Q42 opening only. Q6 above is unchanged and still ignores slide.button.
+    if (
+      quiz &&
+      quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE &&
+      idx === 0 &&
+      type === 'audio_listen' &&
+      slide &&
+      slide.self_check === false
+    ) {
+      return SOUNDING_MNEMONIC_REMEMBER_LABEL;
     }
     return youglishOpeningContinue(quiz, slide, type, idx) ? '繼續' : '下一題';
   }
@@ -1774,6 +1806,83 @@
     return run.slides;
   }
 
+  /**
+   * Q42 image choices. The published options keep chunk names for the draft.
+   * Playback uses the image URL only. Count and order are not fixed: every
+   * option is kept, and select_image shuffles when the slide is shown.
+   */
+  function soundingMnemonicImages(slide) {
+    var options = slide && Array.isArray(slide.options) ? slide.options : [];
+    var correct = slide && slide.correct != null ? String(slide.correct) : '';
+    var distractors = [];
+    options.forEach(function (opt) {
+      if (!opt || typeof opt !== 'object') return;
+      var url = opt.image || opt.url || '';
+      if (!url) return;
+      url = String(url);
+      if (opt.correct === true) {
+        correct = url;
+        return;
+      }
+      if (correct && url === correct) return;
+      if (distractors.indexOf(url) === -1) distractors.push(url);
+    });
+    return { correct: correct, distractors: distractors };
+  }
+
+  /**
+   * Q42: listen, pick the combined image, tap this chunk's locus.
+   * Slide 1 instruction stays the JSON string, including empty. The audio
+   * renderer must not fill that empty string with 「請聆聽」.
+   */
+  function soundingToMnemonicSlides(quiz) {
+    var raw = (quiz && quiz.slides) || [];
+    var slides = [];
+    raw.forEach(function (slide) {
+      if (!slide || !slide.type) return;
+      if (slide.type === 'audio_listen') {
+        var rate = slide.rate != null ? Number(slide.rate) : 1;
+        if (!Number.isFinite(rate)) rate = 1;
+        slides.push({
+          type: 'audio_listen',
+          instruction: slide.instruction == null ? '' : String(slide.instruction),
+          audio: slide.audio || '',
+          rate: rate,
+          self_check: false,
+          show_sounding: false,
+          show_chunk_text: false,
+        });
+        return;
+      }
+      if (slide.type === 'select_image') {
+        var images = soundingMnemonicImages(slide);
+        var pickInstruction = slide.instruction != null && String(slide.instruction) !== ''
+          ? String(slide.instruction)
+          : SOUNDING_MNEMONIC_PICK_INSTRUCTION;
+        slides.push({
+          type: 'select_image',
+          instruction: pickInstruction,
+          correct: images.correct,
+          distractors: images.distractors,
+        });
+        return;
+      }
+      if (slide.type === 'tap') {
+        var hotspot = slide.hotspot || (slide.locus && slide.locus.hotspot) || null;
+        var tapInstruction = slide.instruction != null && String(slide.instruction) !== ''
+          ? String(slide.instruction)
+          : SOUNDING_MNEMONIC_TAP_INSTRUCTION;
+        slides.push({
+          type: 'tap',
+          instruction: tapInstruction,
+          image: slide.image || '',
+          hotspot: hotspot,
+        });
+      }
+    });
+    return slides;
+  }
+
   function prepareSlides(quiz) {
     if (!quiz) return [];
     var slides;
@@ -1786,6 +1895,7 @@
     else if (quiz.objective === CLOZE_SPEAK_OBJECTIVE) slides = clozeSpeakSlides(quiz);
     else if (quiz.objective === MIXED_STEM_OBJECTIVE) slides = mixedStemToChunkMeaningSlides(quiz);
     else if (quiz.objective === SOUNDING_MEANING_OBJECTIVE) slides = soundingToMeaningSlides(quiz);
+    else if (quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE) slides = soundingToMnemonicSlides(quiz);
     else if (quiz.objective === YUE_EXAMPLE_OBJECTIVE) slides = yifaToYueExampleSlides(quiz);
     else if (quiz.objective === MIXED_PICK_OBJECTIVE) slides = yifaToMixedPickSlides(quiz);
     else if (quiz.objective === PALACE_OBJECTIVE) slides = yifaGridPalaceSlides(quiz);
@@ -4000,6 +4110,7 @@
       else if (quiz.objective === CLOZE_SPEAK_OBJECTIVE) objectiveText = CLOZE_SPEAK_STEP_LABEL;
       else if (quiz.objective === MIXED_STEM_OBJECTIVE) objectiveText = MIXED_STEM_STEP_LABEL;
       else if (quiz.objective === SOUNDING_MEANING_OBJECTIVE) objectiveText = SOUNDING_MEANING_STEP_LABEL;
+      else if (quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE) objectiveText = SOUNDING_MNEMONIC_STEP_LABEL;
       else if (quiz.objective === YUE_EXAMPLE_OBJECTIVE) objectiveText = YUE_EXAMPLE_STEP_LABEL;
       else if (quiz.objective === MIXED_PICK_OBJECTIVE) objectiveText = MIXED_PICK_STEP_LABEL;
       else if (quiz.objective === MIXED_CLASSIFY_OBJECTIVE) objectiveText = MIXED_CLASSIFY_STEP_LABEL;
@@ -4029,6 +4140,9 @@
     function showFail(msg) {
       feedback.textContent = msg || '再試一次';
       feedback.className = 'quiz-feedback bad';
+      // Ten combined images are taller than the screen. Keep 「唔啱」 in view
+      // for this quiz only. Other quizzes keep the in-flow feedback line.
+      if (quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE) feedback.classList.add('q42-fail');
       const fb = quiz.feedback || {};
       if (fb.on_wrong === 'show_correct' || fb.on_wrong === 'show_correct_box' || fb.on_wrong === 'show_correct_sequence') {
         // stay on slide; user can retry
@@ -5267,7 +5381,7 @@
             (slide.distractors || []).map((u) => ({ url: u, ok: false }))
           )
         );
-        const grid = el('div', 'img-grid');
+        const grid = el('div', quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE ? 'img-grid q42-img-grid' : 'img-grid');
         imgs.forEach((item) => {
           const b = el('button', 'img-choice');
           b.type = 'button';
@@ -5280,7 +5394,7 @@
               idx++;
               renderSlide();
             } else {
-              showFail('圖片不對');
+              showFail(quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE ? SOUNDING_MNEMONIC_FAIL_MESSAGE : '圖片不對');
             }
           });
           grid.appendChild(b);
@@ -5408,11 +5522,14 @@
             idx++;
             renderSlide();
           } else {
-            showFail('位置不對');
+            showFail(quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE ? SOUNDING_MNEMONIC_FAIL_MESSAGE : '位置不對');
             if (
-              (quiz.feedback || {}).on_wrong === 'show_correct_box' ||
-              (quiz.feedback || {}).on_wrong === 'show_correct_boxes' ||
-              (quiz.feedback || {}).on_wrong === 'show_correct'
+              quiz.objective !== SOUNDING_MNEMONIC_OBJECTIVE &&
+              (
+                (quiz.feedback || {}).on_wrong === 'show_correct_box' ||
+                (quiz.feedback || {}).on_wrong === 'show_correct_boxes' ||
+                (quiz.feedback || {}).on_wrong === 'show_correct'
+              )
             ) {
               overlay = el('div', 'hotspot-hint');
               const hs = slide.hotspot;
@@ -5724,10 +5841,15 @@
           audioOpts.start_sec = null;
           audioOpts.end_sec = null;
         }
+        // Q42 slide 1 instruction is locked empty. An empty string must not
+        // fall back to 「請聆聽」. Every other audio slide keeps that fallback.
+        const mnemonicListen = quiz && quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE && type === 'audio_listen';
         const instruction = plan.record.enabled
           ? (slide.instruction || ('請跟讀成句（' + plan.rate + '×）'))
-          : (slide.instruction || '請聆聽');
-        body.appendChild(el('p', 'instruction', instruction));
+          : mnemonicListen
+            ? (slide.instruction == null ? '' : String(slide.instruction))
+            : (slide.instruction || '請聆聽');
+        if (instruction) body.appendChild(el('p', 'instruction', instruction));
         if (plan.record.enabled && (slide.text || slide.prompt)) {
           body.appendChild(el('p', 'prompt', slide.text || slide.prompt));
         }
@@ -5738,7 +5860,7 @@
           quiz.example_l1 ||
           quiz.l1 ||
           '';
-        if (l1Text) {
+        if (l1Text && !mnemonicListen) {
           body.appendChild(el('p', 'example-l1 gloss', l1Text));
         }
         body.appendChild(makeAudio(audioSrc, audioOpts));
@@ -6260,6 +6382,14 @@
     sampleSoundingToMeaning: sampleSoundingToMeaning,
     soundingToMeaningSlides: soundingToMeaningSlides,
     gradeSoundingToMeaningSelection: gradeSoundingToMeaningSelection,
+    SOUNDING_MNEMONIC_OBJECTIVE: SOUNDING_MNEMONIC_OBJECTIVE,
+    SOUNDING_MNEMONIC_STEP_LABEL: SOUNDING_MNEMONIC_STEP_LABEL,
+    SOUNDING_MNEMONIC_FAIL_MESSAGE: SOUNDING_MNEMONIC_FAIL_MESSAGE,
+    SOUNDING_MNEMONIC_REMEMBER_LABEL: SOUNDING_MNEMONIC_REMEMBER_LABEL,
+    SOUNDING_MNEMONIC_PICK_INSTRUCTION: SOUNDING_MNEMONIC_PICK_INSTRUCTION,
+    SOUNDING_MNEMONIC_TAP_INSTRUCTION: SOUNDING_MNEMONIC_TAP_INSTRUCTION,
+    soundingMnemonicImages: soundingMnemonicImages,
+    soundingToMnemonicSlides: soundingToMnemonicSlides,
     CLOZE_SUBMIT_LABEL: CLOZE_SUBMIT_LABEL,
     CLOZE_HEAR_LABEL: CLOZE_HEAR_LABEL,
     CLOZE_HEAR_AGAIN_LABEL: CLOZE_HEAR_AGAIN_LABEL,
