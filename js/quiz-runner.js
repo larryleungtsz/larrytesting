@@ -109,10 +109,13 @@
   var SOUNDING_MNEMONIC_REMEMBER_LABEL = '記住咗';
   var SOUNDING_MNEMONIC_PICK_INSTRUCTION = '揀啱圖';
   var SOUNDING_MNEMONIC_TAP_INSTRUCTION = '喺圖點啱位';
-  // Q43. Official objective id is still pending. One chunk, one question.
-  // The screen is the instruction plus bubbles. No palace, hotspot, or chunk text.
+  // Q43. Official objective id is still pending. One chunk, one question, two slides.
+  // Slide 1 draws this chunk's palace hotspot. The learner does not tap it.
+  // Slide 2 is the instruction plus bubbles. Chunk text stays off both slides.
   var CONCEPT_BUBBLES_OBJECTIVE = 'concept_bubbles';
   var CONCEPT_BUBBLES_STEP_LABEL = '概念 Bubbles';
+  var CONCEPT_BUBBLES_PREVIEW_INSTRUCTION = '邊個bubble同呢個相關？';
+  var CONCEPT_BUBBLES_PREVIEW_BUTTON = '下一步';
   var CONCEPT_BUBBLES_INSTRUCTION = '請撳相關嘅概念';
   var CONCEPT_BUBBLES_FAIL_MESSAGE = '唔啱';
   var CLOZE_NEXT_LABEL = '下一題';
@@ -270,9 +273,10 @@
   }
 
   /**
-   * Q43 is bubbles only. The chunk Name is not on the question, and the
-   * passage sentence contains that Name, so both stay off the question
-   * and off the report. Bubble text is not that writing.
+   * Q43 slide 1 is the palace with the hotspot already drawn. Slide 2 is
+   * bubbles. The chunk Name is not on either slide, and the passage
+   * sentence contains that Name, so both stay off the question and off
+   * the report. Bubble text is not that writing.
    */
   function concealsConceptBubbles(quiz) {
     return !!(quiz && quiz.objective === CONCEPT_BUBBLES_OBJECTIVE);
@@ -1902,14 +1906,46 @@
   }
 
   /**
-   * Q43: one slide of bubbles. Writing order is kept here. The renderer
-   * shuffles when the slide says shuffle. excluded_joined_chunk is not a bubble.
+   * Q43: palace preview, then bubbles. Writing order of bubbles is kept
+   * here. The renderer shuffles when the slide says shuffle. The preview
+   * hotspot is already drawn; the learner does not tap it.
+   * excluded_joined_chunk is not a bubble.
    */
   function conceptBubbleSlides(quiz) {
     var raw = (quiz && quiz.slides) || [];
     var slides = [];
     raw.forEach(function (slide) {
-      if (!slide || slide.type !== 'concept_bubbles') return;
+      if (!slide || !slide.type) return;
+      if (slide.type === 'palace_hotspot_preview') {
+        var rawHs = slide.hotspot || (slide.locus && slide.locus.hotspot) || null;
+        var previewHotspot = null;
+        if (rawHs && rawHs.left != null && rawHs.top != null && rawHs.width != null && rawHs.height != null) {
+          previewHotspot = {
+            left: Number(rawHs.left),
+            top: Number(rawHs.top),
+            width: Number(rawHs.width),
+            height: Number(rawHs.height),
+            unit: rawHs.unit || 'percent',
+          };
+        }
+        var previewInstruction = slide.instruction != null && String(slide.instruction) !== ''
+          ? String(slide.instruction)
+          : CONCEPT_BUBBLES_PREVIEW_INSTRUCTION;
+        var previewButton = slide.button != null && String(slide.button) !== ''
+          ? String(slide.button)
+          : CONCEPT_BUBBLES_PREVIEW_BUTTON;
+        slides.push({
+          type: 'palace_hotspot_preview',
+          instruction: previewInstruction,
+          image: slide.image || '',
+          hotspot: previewHotspot,
+          button: previewButton,
+          learner_taps_hotspot: false,
+          show_chunk_text: false,
+        });
+        return;
+      }
+      if (slide.type !== 'concept_bubbles') return;
       var bubbles = [];
       (slide.bubbles || []).forEach(function (bubble) {
         if (!bubble || bubble.text == null || String(bubble.text) === '') return;
@@ -6369,6 +6405,40 @@
         return;
       }
 
+      if (type === 'palace_hotspot_preview') {
+        // The hotspot is already drawn around the locus. No tap handler:
+        // a tap on the picture does not grade and does not advance.
+        // click only on 「下一步」, same as the bubble buttons.
+        body.appendChild(el('p', 'instruction', slide.instruction || CONCEPT_BUBBLES_PREVIEW_INSTRUCTION));
+        var previewWrap = el('div', 'tap-wrap q43-palace-preview');
+        var previewImg = el('img', 'tap-img');
+        var previewSrc = slide.image || '';
+        previewImg.src = previewSrc;
+        previewImg.alt = '';
+        previewImg.draggable = false;
+        previewImg.setAttribute('src', previewSrc);
+        previewImg.setAttribute('alt', '');
+        previewWrap.appendChild(previewImg);
+        var previewHs = slide.hotspot;
+        if (previewHs && previewHs.width != null && previewHs.height != null) {
+          var previewBox = el('div', 'hotspot-hint q43-hotspot');
+          previewBox.style.left = previewHs.left + '%';
+          previewBox.style.top = previewHs.top + '%';
+          previewBox.style.width = previewHs.width + '%';
+          previewBox.style.height = previewHs.height + '%';
+          previewWrap.appendChild(previewBox);
+        }
+        body.appendChild(previewWrap);
+        var previewNext = el('button', 'btn btn-primary q43-next', slide.button || CONCEPT_BUBBLES_PREVIEW_BUTTON);
+        previewNext.type = 'button';
+        previewNext.addEventListener('click', function () {
+          idx++;
+          renderSlide();
+        });
+        body.appendChild(previewNext);
+        return;
+      }
+
       if (type === 'concept_bubbles') {
         // Bubbles only. Check on tap. No submit. Correct bubbles leave the
         // screen. A wrong bubble stays, and 「唔啱」 floats at the bottom
@@ -6496,6 +6566,8 @@
     soundingToMnemonicSlides: soundingToMnemonicSlides,
     CONCEPT_BUBBLES_OBJECTIVE: CONCEPT_BUBBLES_OBJECTIVE,
     CONCEPT_BUBBLES_STEP_LABEL: CONCEPT_BUBBLES_STEP_LABEL,
+    CONCEPT_BUBBLES_PREVIEW_INSTRUCTION: CONCEPT_BUBBLES_PREVIEW_INSTRUCTION,
+    CONCEPT_BUBBLES_PREVIEW_BUTTON: CONCEPT_BUBBLES_PREVIEW_BUTTON,
     CONCEPT_BUBBLES_INSTRUCTION: CONCEPT_BUBBLES_INSTRUCTION,
     CONCEPT_BUBBLES_FAIL_MESSAGE: CONCEPT_BUBBLES_FAIL_MESSAGE,
     conceptBubbleSlides: conceptBubbleSlides,

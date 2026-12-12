@@ -41,29 +41,68 @@
   ],
   "excluded_joined_chunk": "ひっそりとある",
   "screen": {
-    "layout": "bubble_space",
-    "show_memory_palace": false,
-    "show_hotspot": false,
+    "layout": "two_slides",
+    "slide_1": "memory palace with the target chunk hotspot already drawn",
+    "slide_2": "bubble_space",
     "show_chunk": false,
     "show_object_image": false,
-    "note": "畫面係一個空間，入面只有 bubbles。冇 memory palace，冇圈出嚟嘅 hotspot，唔出示 chunk。"
+    "note": "Slide 1 出示宮圖同已畫好嘅目標 hotspot，唔出示 chunk 文字。Slide 2 只有 bubbles，說明「請撳相關嘅概念」。"
   },
   "instruction": "請撳相關嘅概念",
   "instruction_status": "locked",
   "slides": [
     {
       "slide": 1,
+      "type": "palace_hotspot_preview",
+      "type_status": "proposed",
+      "role": "show_target_locus_before_bubbles",
+      "instruction": "邊個bubble同呢個相關？",
+      "instruction_status": "locked",
+      "image": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/main/images/palace-roji.png",
+      "show_memory_palace": true,
+      "show_hotspot": true,
+      "hotspot_already_drawn": true,
+      "learner_taps_hotspot": false,
+      "show_chunk_text": false,
+      "show_chunk": false,
+      "locus": {
+        "source_quiz": "loci-roji-1-v1",
+        "source_url": "https://larryleungtsz.github.io/sentence-group/data/quizzes/loci-roji-1-v1.json",
+        "chunk_id": 1,
+        "chunk": "極く",
+        "hotspot": {
+          "left": 5,
+          "top": 5,
+          "width": 15,
+          "height": 94,
+          "unit": "percent"
+        }
+      },
+      "hotspot": {
+        "left": 5,
+        "top": 5,
+        "width": 15,
+        "height": 94,
+        "unit": "percent"
+      },
+      "button": "下一步",
+      "button_status": "locked",
+      "on_button": "go_to_slide_2",
+      "note": "Slide 1 出示路地宮圖，目標 chunk 自己嘅 hotspot 已經畫出嚟包住該位置，學習者唔使撳位。唔出示 chunk 文字。撳「下一步」先去 Slide 2。"
+    },
+    {
+      "slide": 2,
       "type": "concept_bubbles",
       "instruction": "請撳相關嘅概念",
       "shuffle": true,
       "order_fixed": false,
       "bubbles_order_note": "bubbles 陣列次序只係草稿書寫次序：先本 chunk 短概念，再本 chunk 場合譯法，再干擾。顯示次序唔固定。",
-      "bubble_count": 8,
+      "bubble_count": 9,
       "correct_count": 5,
       "correct_concept_count": 4,
       "correct_translation_count": 1,
-      "distractor_count": 3,
-      "distractor_count_rule": "干擾數量＝正解數量除 2，有半個就加 1。正解數量包括場合譯法。",
+      "distractor_count": 4,
+      "distractor_count_rule": "保留 v1 已揀嘅其他 chunk 短概念干擾，另外再加正好一個同 passage 其他 chunk 嘅場合譯法。加完之後干擾數：極く、狭い、路地の、少しでも＝4；奥に、ひっそりと＝3；ある、店で、気を抜くと、見落としてしまう＝4。",
       "bubbles": [
         {
           "id": "b1",
@@ -136,6 +175,15 @@
           "source_chunk": "ある",
           "source_chunk_id": 6,
           "source": "accepted short-concept cut of another chunk in the same passage"
+        },
+        {
+          "id": "b9",
+          "text": "係一間…舖，",
+          "correct": false,
+          "role": "distractor_passage_translation",
+          "source_chunk": "店で",
+          "source_chunk_id": 7,
+          "source": "another chunk's locked passage contextual translation short name"
         }
       ],
       "correct_texts": [
@@ -154,39 +202,65 @@
         "wrong_message": "唔啱",
         "wrong_message_placement": "floating_at_bottom",
         "on_wrong_do_not_reveal_answer": true
-      }
+      },
+      "distractor_concept_count": 3,
+      "distractor_translation_count": 1
     }
   ],
   "distractor_selection": {
     "status": "proposed_not_locked",
-    "rule": "干擾來自同 passage group 其他 chunk 已接受嘅短概念切稿，最好每個來自唔同 chunk。唔好用其他 chunk 嘅場合譯法做干擾。",
+    "rule": "保留 v1 已揀嘅其他 chunk 短概念干擾。另外加正好一個干擾，係同 passage 其他 chunk 嘅場合譯法。唔用本 chunk 自己嘅場合譯法做干擾。新加譯法干擾最好唔好同本題已有短概念干擾來自同一個 chunk。呢個新加譯法揀法未由 Larry 逐個鎖。",
     "picks": [
       {
         "text": "一個鎖頭連結環",
+        "role": "distractor",
         "source_chunk": "路地の",
-        "source_chunk_id": 3
+        "source_chunk_id": 3,
+        "kept_from_v1": true
       },
       {
         "text": "一根白皙的手指",
+        "role": "distractor",
         "source_chunk": "ひっそりと",
-        "source_chunk_id": 5
+        "source_chunk_id": 5,
+        "kept_from_v1": true
       },
       {
         "text": "空掌向上",
+        "role": "distractor",
         "source_chunk": "ある",
-        "source_chunk_id": 6
+        "source_chunk_id": 6,
+        "kept_from_v1": true
+      },
+      {
+        "text": "係一間…舖，",
+        "role": "distractor_passage_translation",
+        "source_chunk": "店で",
+        "source_chunk_id": 7,
+        "kept_from_v1": false,
+        "added_in_revision": 2
       }
-    ]
+    ],
+    "added_translation_distractor": {
+      "text": "係一間…舖，",
+      "source_chunk": "店で",
+      "source_chunk_id": 7,
+      "status": "proposed_not_locked"
+    }
   },
   "materials": {
     "concept_cut_file": "/workspace/m15-concept-bubbles/m15-rest9-concept-bubbles-draft-20261212.md",
     "concept_cut_status": "Larry accepted, including previously flagged spots. Not re-cut, wording unchanged."
   },
   "_notes": {
-    "schema_status": "Q43 未有正式 schema。測試站 runner 直接讀呢份稿嘅 slides[0].type concept_bubbles、bubbles 嘅 text／correct／source、instruction 同 interaction。",
-    "review": "Larry 要求上測試站。bubbles 字面、correct、source、instruction、interaction 跟已審稿，冇改字。冇加黏住嘅「ひっそりとある」。",
-    "stored_file_adaptation": "相對上傳草稿，只改咗上架旗（status、draft_only、not_published_test_site）同加 official_objective_id、not_written_to_chunk_quiz_objectives。bubbles、instruction、interaction、excluded_joined_chunk 冇改。"
+    "schema_status": "Q43 未有正式 schema。測試站 runner 讀 slides[0] palace_hotspot_preview 同 slides[1] concept_bubbles。bubbles 嘅 text／correct／source、兩頁 instruction、hotspot 同 interaction 跟已審 v2 稿。",
+    "review": "Larry 授權呢次修訂上測試站（照上）。bubbles 字面、correct、source、instruction、hotspot、interaction 跟已審 v2 稿，冇改字。冇加黏住嘅「ひっそりとある」。",
+    "change": "Larry 要加 Slide 1 宮圖 hotspot，bubbles 變 Slide 2，並加一個其他 chunk 場合譯法干擾。",
+    "stored_file_adaptation": "相對上傳 v2 草稿，只改咗上架旗（status、draft_only、not_published_test_site）同加 official_objective_id、not_written_to_chunk_quiz_objectives，並更新 _notes。quiz_id 保持 v1。slides、bubbles、hotspot、instruction、interaction、excluded_joined_chunk 冇改。"
   },
+  "revision": 2,
+  "revision_of": "/workspace/q43-concept-bubbles/q43-concept-bubbles-goku-v1-draft.json",
+  "revised_at": "2026-12-13 Asia/Hong_Kong",
   "official_objective_id": null,
   "not_written_to_chunk_quiz_objectives": true
 }
