@@ -1,6 +1,8 @@
 /**
  * Q42 sounding_to_sounding_mnemonic on the test site.
  * Ten chunks, 極く through 見落としてしまう, three slides each. Separate from Q6.
+ * Temporarily off the practice group: JSON and the runner stay, the manifest does not.
+ * Q39, Q40, and Q41 stay on disk and stay off the manifest.
  *   node test/sounding-to-sounding-mnemonic.test.js
  */
 'use strict';
@@ -20,7 +22,8 @@ const PALACE = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/ma
 const GOKU_IMAGE = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/goku-combined-v1.jpeg';
 const ARU_IMAGE = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/2547574ef92cd0cb0258e42a6d2847a147ab81c5/images/aru-combined.jpg';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
-const CACHE = '20261212q42rest';
+const CACHE = '20261212q42off';
+const PREVIOUS_CACHE = '20261212q42rest';
 const CHUNK_NAMES = ['極く', '狭い', '路地の', '奥に', 'ひっそりと', 'ある', '店で', '少しでも', '気を抜くと', '見落としてしまう'];
 const Q39 = [
   'q39-cloze-speak-chunk-goku-v1',
@@ -264,7 +267,7 @@ function runQuiz(quiz, hooks) {
   return { host: host, passed: passed };
 }
 
-test('published 極く quiz keeps the locked slides and stays beside ある', function () {
+test('published 極く quiz keeps the locked slides and stays off the practice group', function () {
   const quiz = loadQuiz();
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
@@ -340,10 +343,9 @@ test('published 極く quiz keeps the locked slides and stays beside ある', fu
   assert.deepStrictEqual(schedule.chunk_schedule.sounding_to_sounding_mnemonic, ['T01']);
   assert.ok(!schedule.passage_schedule.sounding_to_sounding_mnemonic);
   assert.ok(!schedule.sentence_schedule.sounding_to_sounding_mnemonic);
-  const ids = manifest.quizzes.map(function (meta) { return meta.quiz_id; });
-  assert.deepStrictEqual(ids, [
-    'pronunciation-contrast-aru-v1',
-    'q42-sounding-to-sounding-mnemonic-goku-v1',
+  assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + QUIZ_ID + '.json')));
+  [
+    QUIZ_ID,
     'q42-sounding-to-sounding-mnemonic-semai-v1',
     'q42-sounding-to-sounding-mnemonic-rojino-v1',
     'q42-sounding-to-sounding-mnemonic-okuni-v1',
@@ -353,17 +355,13 @@ test('published 極く quiz keeps the locked slides and stays beside ある', fu
     'q42-sounding-to-sounding-mnemonic-sukoshidemo-v1',
     'q42-sounding-to-sounding-mnemonic-kiwonukuto-v1',
     'q42-sounding-to-sounding-mnemonic-miotoshiteshimau-v1',
-  ]);
-  const row = manifest.quizzes.filter(function (meta) { return meta.quiz_id === QUIZ_ID; })[0];
-  assert.strictEqual(row.objective, 'sounding_to_sounding_mnemonic');
-  assert.strictEqual(row.kind, 'chunk');
-  assert.strictEqual(row.chunk_id, 1);
-  assert.strictEqual(row.level, 1);
-  assert.strictEqual(row.file, 'data/quizzes/' + QUIZ_ID + '.json');
-  Q39.concat(Q40, Q41).forEach(function (id) {
+  ].concat(Q39, Q40, Q41).forEach(function (id) {
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
     assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
   });
+  assert.ok(!manifest.quizzes.some(function (meta) { return meta.objective === 'sounding_to_sounding_mnemonic'; }));
+  assert.strictEqual(manifest.quizzes.length, 1);
+  assert.strictEqual(manifest.quizzes[0].quiz_id, 'pronunciation-contrast-aru-v1');
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.objective === 'cloze_speak_chunk' ||
       meta.objective === 'mixed_stem_to_chunk_meaning' ||
@@ -386,17 +384,7 @@ test('published 極く quiz keeps the locked slides and stays beside ある', fu
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
-    'q42-sounding-to-sounding-mnemonic-goku-v1',
-    'q42-sounding-to-sounding-mnemonic-semai-v1',
-    'q42-sounding-to-sounding-mnemonic-rojino-v1',
-    'q42-sounding-to-sounding-mnemonic-okuni-v1',
-    'q42-sounding-to-sounding-mnemonic-hissorito-v1',
     'pronunciation-contrast-aru-v1',
-    'q42-sounding-to-sounding-mnemonic-aru-v1',
-    'q42-sounding-to-sounding-mnemonic-misede-v1',
-    'q42-sounding-to-sounding-mnemonic-sukoshidemo-v1',
-    'q42-sounding-to-sounding-mnemonic-kiwonukuto-v1',
-    'q42-sounding-to-sounding-mnemonic-miotoshiteshimau-v1',
   ]);
   assert.strictEqual(QuizRunner.audioListenAdvanceLabel(
     { objective: 'pronunciation_sounding_select' },
@@ -429,6 +417,7 @@ test('published 極く quiz keeps the locked slides and stays beside ある', fu
   assert.strictEqual(report.indexOf('極く'), -1);
   assert.strictEqual(report.indexOf(SENTENCE), -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + PREVIOUS_CACHE) === -1);
   assert.ok(read('group.html').indexOf('css/app.css?v=' + CACHE) !== -1);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q42-sounding-to-sounding-mnemonic-') !== -1") !== -1);
@@ -437,11 +426,15 @@ test('published 極く quiz keeps the locked slides and stays beside ある', fu
     return line.indexOf(QUIZ_ID) !== -1 && line.indexOf('點樣運作') !== -1;
   });
   assert.strictEqual(q42How.length, 1);
+  assert.ok(q42How[0].indexOf('暫時下架') !== -1);
+  assert.ok(q42How[0].indexOf('開始練習唔會載入') !== -1);
+  assert.ok(q42How[0].indexOf('時間表唔會自己發明題目') !== -1);
   assert.ok(q42How[0].indexOf('揀啱圖') !== -1);
   assert.ok(q42How[0].indexOf('喺圖點啱位') !== -1);
   assert.ok(q42How[0].indexOf('記住咗') !== -1);
   assert.ok(q42How[0].indexOf('唔啱') !== -1);
   assert.ok(q42How[0].indexOf(CACHE) !== -1);
+  assert.ok(q42How[0].indexOf(PREVIOUS_CACHE) === -1);
   assert.ok(q42How[0].indexOf('Q39、Q40、Q41 仍然冇登記') !== -1);
 });
 
@@ -727,10 +720,8 @@ test('the other nine Q42 quizzes keep their own audio, image, and locus', functi
     assert.deepStrictEqual(quiz.slides[2].hotspot, spec.hotspot);
     assert.strictEqual(quiz.slides[2].grading.on_fail_message, '唔啱');
     assert.strictEqual(quiz.slides[2].grading.on_fail_do_not_reveal_answer, true);
-    const meta = manifest.quizzes.filter(function (row) { return row.quiz_id === spec.id; })[0];
-    assert.strictEqual(meta.chunk_id, spec.chunkId);
-    assert.strictEqual(meta.objective, 'sounding_to_sounding_mnemonic');
-    assert.strictEqual(meta.file, rel);
+    assert.ok(fs.existsSync(path.join(root, rel)));
+    assert.ok(!manifest.quizzes.some(function (row) { return row.quiz_id === spec.id; }));
     const view = runQuiz(quiz);
     const host = view.host;
     assert.strictEqual(joined(host).indexOf('請聆聽'), -1);
