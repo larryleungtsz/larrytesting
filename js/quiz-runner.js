@@ -122,7 +122,10 @@
   // still pending. One chunk, one question. Each run draws 2 of 5
   // excerpt-start clips. The target writing stays 極く; the reading ごく
   // is not a prompt. Judgement uses audio.currentTime (file seconds),
-  // so a slower playbackRate does not move the window.
+  // so a slower playbackRate does not move the window. 「播放」 restarts
+  // the current clip at the current rate and is not scored. A miss floats
+  // the speed that is now playing, then the play button returns. A hit
+  // reveals the 廣日混合句 only.
   var HEAR_TAP_OBJECTIVE = 'hear_and_tap';
   var HEAR_TAP_STEP_LABEL = '聽到就撳';
   var HEAR_TAP_INSTRUCTION = '聽到呢個字就要撳';
@@ -131,6 +134,11 @@
   var HEAR_TAP_NEXT_LABEL = '下一題';
   var HEAR_TAP_DRAW_COUNT = 2;
   var HEAR_TAP_RATES = [1, 0.5, 0.25];
+  var HEAR_TAP_PLAY_LABEL = '播放';
+  var HEAR_TAP_MISS_HALF = '唔啱，而家用 0.5 速播';
+  var HEAR_TAP_MISS_QUARTER = '唔啱，而家用 0.25 速播';
+  // Long enough to read the speed, then the play button returns to that spot.
+  var HEAR_TAP_MISS_NOTE_MS = 1600;
   var CLOZE_NEXT_LABEL = '下一題';
   // Flag plus the short text 日文. The flag is never shown alone.
   var NAME_SPOKEN_PROMPT_LABEL = YIFA_JP_FLAG + ' 日文';
@@ -2005,6 +2013,16 @@
   }
 
   /**
+   * Floating miss copy for the speed that is now playing. The first miss is
+   * 0.5×. Every later miss is 0.25×. There is no 0.75× step.
+   */
+  function hearTapMissNote(rate) {
+    if (Number(rate) === 0.25) return HEAR_TAP_MISS_QUARTER;
+    if (Number(rate) === 0.5) return HEAR_TAP_MISS_HALF;
+    return '';
+  }
+
+  /**
    * Inclusive file-time window. valid_file_end is already target end plus
    * 0.5 seconds. Playback rate does not change these seconds.
    */
@@ -2043,9 +2061,9 @@
 
   /**
    * Q44: two hear-and-tap slides drawn from the five-sentence bank.
-   * The prompt writing is always 極く. The sentence stays off the slide
-   * object that the renderer shows until a hit; it is stored for that reveal.
-   * No Cantonese field is copied onto the slide.
+   * The prompt writing is always 極く. The Japanese sentence stays on the
+   * slide for the bank and is not rendered. A hit reveals mixed_sentence,
+   * that item's 廣日混合句. The full Cantonese对照 is not copied.
    */
   function hearTapSlides(quiz, random) {
     var bank = [];
@@ -2061,6 +2079,7 @@
         instruction: HEAR_TAP_INSTRUCTION,
         target_writing: HEAR_TAP_TARGET,
         sentence: String(item.sentence),
+        mixed_sentence: item.mixed_sentence == null ? '' : String(item.mixed_sentence),
         audio: String(item.file),
         valid_file_start: Number(item.valid_file_start),
         valid_file_end: Number(item.valid_file_end),
@@ -4272,18 +4291,25 @@
     hooks = hooks || {};
     dismissFormDemo();
     root.innerHTML = '';
+    if (quiz && quiz.objective === HEAR_TAP_OBJECTIVE) root.classList.add('hear-tap-quiz');
+    else if (root.classList) root.classList.remove('hear-tap-quiz');
     const slides = prepareSlides(quiz);
     let idx = 0;
     let disposeRecorder = null;
     let disposeHighlight = null;
     let soundingAudio = null;
     let hearTapAudio = null;
+    let hearTapMissTimer = null;
     function releaseSoundingAudio() {
       if (!soundingAudio) return;
       try { soundingAudio.pause(); } catch (errAudio) { /* leaving the question stops the chunk */ }
       soundingAudio = null;
     }
     function releaseHearTapAudio() {
+      if (hearTapMissTimer) {
+        clearTimeout(hearTapMissTimer);
+        hearTapMissTimer = null;
+      }
       if (!hearTapAudio) return;
       try { hearTapAudio.pause(); } catch (errHear) { /* leaving the sentence stops the clip */ }
       hearTapAudio = null;
@@ -5448,12 +5474,44 @@
       nextBtn.type = 'button';
       nextBtn.hidden = true;
       body.appendChild(nextBtn);
+      var playBtn = el('button', 'hear-tap-play', HEAR_TAP_PLAY_LABEL);
+      playBtn.type = 'button';
+      body.appendChild(playBtn);
+      var missNote = el('div', 'hear-tap-miss', '');
+      missNote.hidden = true;
+      missNote.setAttribute('role', 'status');
+      missNote.setAttribute('aria-live', 'polite');
+      body.appendChild(missNote);
 
       function applyRate(rate) {
         activeRate = rate;
         tap.setAttribute('data-rate', String(rate));
         try { audio.playbackRate = rate; } catch (errRate) { /* some browsers reject the rate until play */ }
         try { audio.defaultPlaybackRate = rate; } catch (errDefault) { /* ignore */ }
+      }
+
+      function hideMissNote() {
+        if (hearTapMissTimer) {
+          clearTimeout(hearTapMissTimer);
+          hearTapMissTimer = null;
+        }
+        missNote.hidden = true;
+        missNote.textContent = '';
+        playBtn.hidden = false;
+      }
+
+      function showMissNote(rate) {
+        missNote.textContent = hearTapMissNote(rate);
+        missNote.hidden = false;
+        playBtn.hidden = true;
+        if (hearTapMissTimer) clearTimeout(hearTapMissTimer);
+        hearTapMissTimer = setTimeout(function () {
+          hearTapMissTimer = null;
+          if (!missNote.parentNode) return;
+          missNote.hidden = true;
+          missNote.textContent = '';
+          if (playBtn.parentNode) playBtn.hidden = false;
+        }, HEAR_TAP_MISS_NOTE_MS);
       }
 
       function beginPlay() {
@@ -5471,9 +5529,7 @@
             awaitingGesture = true;
             return;
           }
-          armTap = false;
-          rateIndex = Math.min(rateIndex + 1, HEAR_TAP_RATES.length - 1);
-          beginPlay();
+          registerMiss();
         }
         audio.addEventListener('ended', onEnded);
         var result = null;
@@ -5494,6 +5550,24 @@
         }
       }
 
+      function registerMiss() {
+        if (settled) return;
+        rateIndex = Math.min(rateIndex + 1, HEAR_TAP_RATES.length - 1);
+        showMissNote(hearTapRateForMisses(rateIndex));
+        beginPlay();
+      }
+
+      function replaySettled() {
+        try { audio.currentTime = 0; } catch (errSeek) { /* the hit clip can still restart */ }
+        try { audio.playbackRate = activeRate; } catch (errRate) { /* ignore */ }
+        try { audio.defaultPlaybackRate = activeRate; } catch (errDefault) { /* ignore */ }
+        var again = null;
+        try { again = audio.play(); } catch (errPlay) { again = null; }
+        if (again && typeof again.then === 'function') {
+          again.then(function () {}, function () {});
+        }
+      }
+
       audio.addEventListener('playing', function () {
         if (settled) return;
         armTap = true;
@@ -5501,27 +5575,34 @@
         applyRate(activeRate);
       });
 
-      tap.addEventListener('click', function () {
-        if (settled) return;
-        if (!armTap) {
-          beginPlay();
+      // click only: iPhone Chrome fires click for a button tap.
+      playBtn.addEventListener('click', function () {
+        if (settled) {
+          replaySettled();
           return;
         }
+        beginPlay();
+      });
+
+      tap.addEventListener('click', function () {
+        if (settled) return;
+        // Playback has not started. 「播放」 starts it. This tap is not scored.
+        if (!armTap) return;
         var t = Number(audio.currentTime);
         armTap = false;
         if (hearTapWindowHit(t, slide.valid_file_start, slide.valid_file_end)) {
           settled = true;
           activeGen += 1;
           try { audio.pause(); } catch (errPause) { /* the clip can stop once the hit is in */ }
-          sentenceEl.textContent = slide.sentence == null ? '' : String(slide.sentence);
+          sentenceEl.textContent = slide.mixed_sentence == null ? '' : String(slide.mixed_sentence);
           sentenceEl.hidden = false;
           tap.hidden = true;
           nextBtn.hidden = false;
+          hideMissNote();
           return;
         }
         try { audio.pause(); } catch (errMiss) { /* restart from the beginning */ }
-        rateIndex = Math.min(rateIndex + 1, HEAR_TAP_RATES.length - 1);
-        beginPlay();
+        registerMiss();
       });
 
       nextBtn.addEventListener('click', function () {
@@ -6656,9 +6737,9 @@
       }
 
       if (type === 'hear_and_tap') {
-        // Excerpt-start clip. Tap is judged on file time. A miss only
-        // slows the next play. No floating wrong-answer oval. The
-        // Japanese sentence stays hidden until a hit. No translation.
+        // Excerpt-start clip. Tap is judged on file time. A miss slows
+        // the next play and floats that speed. 「播放」 restarts at the
+        // current rate. A hit reveals the 廣日混合句 only.
         mountHearAndTap(slide);
         return;
       }
@@ -6803,7 +6884,12 @@
     HEAR_TAP_NEXT_LABEL: HEAR_TAP_NEXT_LABEL,
     HEAR_TAP_DRAW_COUNT: HEAR_TAP_DRAW_COUNT,
     HEAR_TAP_RATES: HEAR_TAP_RATES,
+    HEAR_TAP_PLAY_LABEL: HEAR_TAP_PLAY_LABEL,
+    HEAR_TAP_MISS_HALF: HEAR_TAP_MISS_HALF,
+    HEAR_TAP_MISS_QUARTER: HEAR_TAP_MISS_QUARTER,
+    HEAR_TAP_MISS_NOTE_MS: HEAR_TAP_MISS_NOTE_MS,
     hearTapRateForMisses: hearTapRateForMisses,
+    hearTapMissNote: hearTapMissNote,
     hearTapWindowHit: hearTapWindowHit,
     drawHearTapItems: drawHearTapItems,
     hearTapSlides: hearTapSlides,
