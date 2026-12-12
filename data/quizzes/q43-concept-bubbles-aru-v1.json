@@ -1,0 +1,202 @@
+{
+  "status": "test_site",
+  "draft_only": false,
+  "not_published_test_site": false,
+  "not_published_prod_site": true,
+  "not_written_to_notion": true,
+  "not_written_to_lucid": true,
+  "drafted_at": "2026-12-13 Asia/Hong_Kong",
+  "quiz_id": "q43-concept-bubbles-aru-v1",
+  "q_number": "Q43",
+  "question_title": "概念 Bubbles",
+  "question_title_note": "原本橙框標題係「Object Description → Select correct Sounding mnemonic」，後來改成 bubble 題。題號喺對話已編做 Q43，Lucid 未寫。",
+  "objective": "concept_bubbles",
+  "objective_status": "proposed",
+  "objective_note": "Q43 未有正式 schema／objective id。objective 名同部分欄位係草稿自擬。",
+  "level": 1,
+  "variant": 1,
+  "passage": {
+    "name": "路地",
+    "slug": "roji",
+    "notion_url": "https://app.notion.com/p/40e3b2a729568087ba1ef0a1e3c0cb99"
+  },
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 6,
+    "text": "ある",
+    "roman": "aru"
+  },
+  "unit": "one_chunk_one_question",
+  "passage_chunks": [
+    "極く",
+    "狭い",
+    "路地の",
+    "奥に",
+    "ひっそりと",
+    "ある",
+    "店で",
+    "少しでも",
+    "気を抜くと",
+    "見落としてしまう"
+  ],
+  "excluded_joined_chunk": "ひっそりとある",
+  "screen": {
+    "layout": "bubble_space",
+    "show_memory_palace": false,
+    "show_hotspot": false,
+    "show_chunk": false,
+    "show_object_image": false,
+    "note": "畫面係一個空間，入面只有 bubbles。冇 memory palace，冇圈出嚟嘅 hotspot，唔出示 chunk。"
+  },
+  "instruction": "請撳相關嘅概念",
+  "instruction_status": "locked",
+  "slides": [
+    {
+      "slide": 1,
+      "type": "concept_bubbles",
+      "instruction": "請撳相關嘅概念",
+      "shuffle": true,
+      "order_fixed": false,
+      "bubbles_order_note": "bubbles 陣列次序只係草稿書寫次序：先本 chunk 短概念，再本 chunk 場合譯法，再干擾。顯示次序唔固定。",
+      "bubble_count": 9,
+      "correct_count": 6,
+      "correct_concept_count": 5,
+      "correct_translation_count": 1,
+      "distractor_count": 3,
+      "distractor_count_rule": "干擾數量＝正解數量除 2，有半個就加 1。正解數量包括場合譯法。",
+      "bubbles": [
+        {
+          "id": "b1",
+          "text": "定格",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "ある",
+          "source_chunk_id": 6,
+          "source": "accepted short-concept cut"
+        },
+        {
+          "id": "b2",
+          "text": "空掌向上",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "ある",
+          "source_chunk_id": 6,
+          "source": "accepted short-concept cut"
+        },
+        {
+          "id": "b3",
+          "text": "掌心剛托住那件小物停住",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "ある",
+          "source_chunk_id": 6,
+          "source": "accepted short-concept cut"
+        },
+        {
+          "id": "b4",
+          "text": "視線釘在掌心與物的接觸點",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "ある",
+          "source_chunk_id": 6,
+          "source": "accepted short-concept cut"
+        },
+        {
+          "id": "b5",
+          "text": "托住存在＝有",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "ある",
+          "source_chunk_id": 6,
+          "source": "accepted short-concept cut"
+        },
+        {
+          "id": "b6",
+          "text": "喺",
+          "correct": true,
+          "role": "correct_passage_translation",
+          "source_chunk": "ある",
+          "source_chunk_id": 6,
+          "source": "this chunk's locked passage contextual translation short name"
+        },
+        {
+          "id": "b7",
+          "text": "裡面的紅色液柱頂穿了頂部的玻璃",
+          "correct": false,
+          "role": "distractor",
+          "source_chunk": "極く",
+          "source_chunk_id": 1,
+          "source": "accepted short-concept cut of another chunk in the same passage"
+        },
+        {
+          "id": "b8",
+          "text": "一塊復古的金屬路牌",
+          "correct": false,
+          "role": "distractor",
+          "source_chunk": "路地の",
+          "source_chunk_id": 3,
+          "source": "accepted short-concept cut of another chunk in the same passage"
+        },
+        {
+          "id": "b9",
+          "text": "中間出現裂痕",
+          "correct": false,
+          "role": "distractor",
+          "source_chunk": "気を抜くと",
+          "source_chunk_id": 9,
+          "source": "accepted short-concept cut of another chunk in the same passage"
+        }
+      ],
+      "correct_texts": [
+        "定格",
+        "空掌向上",
+        "掌心剛托住那件小物停住",
+        "視線釘在掌心與物的接觸點",
+        "托住存在＝有",
+        "喺"
+      ],
+      "interaction": {
+        "check_timing": "immediate_on_tap",
+        "submit_button": false,
+        "on_correct_tap": "bubble_disappears",
+        "on_all_correct_tapped": "go_to_next_question",
+        "on_wrong_tap": "bubble_stays",
+        "wrong_message": "唔啱",
+        "wrong_message_placement": "floating_at_bottom",
+        "on_wrong_do_not_reveal_answer": true
+      }
+    }
+  ],
+  "distractor_selection": {
+    "status": "proposed_not_locked",
+    "rule": "干擾來自同 passage group 其他 chunk 已接受嘅短概念切稿，最好每個來自唔同 chunk。唔好用其他 chunk 嘅場合譯法做干擾。",
+    "picks": [
+      {
+        "text": "裡面的紅色液柱頂穿了頂部的玻璃",
+        "source_chunk": "極く",
+        "source_chunk_id": 1
+      },
+      {
+        "text": "一塊復古的金屬路牌",
+        "source_chunk": "路地の",
+        "source_chunk_id": 3
+      },
+      {
+        "text": "中間出現裂痕",
+        "source_chunk": "気を抜くと",
+        "source_chunk_id": 9
+      }
+    ]
+  },
+  "materials": {
+    "concept_cut_file": "/workspace/m15-concept-bubbles/m15-rest9-concept-bubbles-draft-20261212.md",
+    "concept_cut_status": "Larry accepted, including previously flagged spots. Not re-cut, wording unchanged."
+  },
+  "_notes": {
+    "schema_status": "Q43 未有正式 schema。測試站 runner 直接讀呢份稿嘅 slides[0].type concept_bubbles、bubbles 嘅 text／correct／source、instruction 同 interaction。",
+    "review": "Larry 要求上測試站。bubbles 字面、correct、source、instruction、interaction 跟已審稿，冇改字。冇加黏住嘅「ひっそりとある」。",
+    "stored_file_adaptation": "相對上傳草稿，只改咗上架旗（status、draft_only、not_published_test_site）同加 official_objective_id、not_written_to_chunk_quiz_objectives。bubbles、instruction、interaction、excluded_joined_chunk 冇改。"
+  },
+  "official_objective_id": null,
+  "not_written_to_chunk_quiz_objectives": true
+}

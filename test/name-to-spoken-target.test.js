@@ -469,8 +469,18 @@ test('the shipped Q35 quiz keeps the locked name, instruction, and filename', fu
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), [
-    'pronunciation-contrast-aru-v1',
-  ]);
+  'q43-concept-bubbles-goku-v1',
+  'q43-concept-bubbles-semai-v1',
+  'q43-concept-bubbles-rojino-v1',
+  'q43-concept-bubbles-okuni-v1',
+  'q43-concept-bubbles-hissorito-v1',
+  'q43-concept-bubbles-aru-v1',
+  'pronunciation-contrast-aru-v1',
+  'q43-concept-bubbles-misede-v1',
+  'q43-concept-bubbles-sukoshidemo-v1',
+  'q43-concept-bubbles-kiwonukuto-v1',
+  'q43-concept-bubbles-miotoshiteshimau-v1',
+]);
   [
     'q37-goku-mixed-classify-v1',
     'q37-semai-mixed-classify-v1',
