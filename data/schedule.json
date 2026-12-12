@@ -167,6 +167,9 @@
     "sounding_to_meaning": [
       "T01"
     ],
+    "sounding_to_sounding_mnemonic": [
+      "T01"
+    ],
     "yifa_grid_memory_palace": [
       "T01"
     ]
