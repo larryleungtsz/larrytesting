@@ -1,6 +1,7 @@
 /**
  * Q43 concept_bubbles on the test site.
- * Ten chunk quizzes, 極く through 見落としてしまう, one bubble slide each.
+ * Ten chunk quizzes, 極く through 見落としてしまう.
+ * Slide 1 draws that chunk's palace hotspot. Slide 2 is the bubbles.
  * Registered on goku-semai-roji. Q39, Q40, Q41, and Q42 stay off the manifest.
  * pronunciation-contrast-aru-v1 stays registered.
  *   node test/concept-bubbles.test.js
@@ -16,11 +17,38 @@ const QuizRunner = require(path.join(root, 'js/quiz-runner.js'));
 const Schedule = require(path.join(root, 'js/schedule.js'));
 
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
+const PREVIEW = '邊個bubble同呢個相關？';
+const NEXT = '下一步';
+const PALACE = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/main/images/palace-roji.png';
 const INSTRUCTION = '請撳相關嘅概念';
 const FAIL = '唔啱';
 const JOINED = 'ひっそりとある';
-const CACHE = '20261213q43';
-const PREVIOUS_CACHE = '20261212q42off';
+const CACHE = '20261214q43';
+const PREVIOUS_CACHE = '20261213q43';
+const HOTSPOTS = {
+  goku: { left: 5, top: 5, width: 15, height: 94 },
+  semai: { left: 42, top: 38, width: 4, height: 27 },
+  rojino: { left: 84, top: 6, width: 15, height: 50 },
+  okuni: { left: 22, top: 22, width: 14, height: 28 },
+  hissorito: { left: 34, top: 42, width: 8, height: 24 },
+  aru: { left: 50, top: 69, width: 15, height: 14 },
+  misede: { left: 53, top: 12, width: 22, height: 32 },
+  sukoshidemo: { left: 78, top: 46, width: 9, height: 18 },
+  kiwonukuto: { left: 65, top: 36, width: 14, height: 60 },
+  miotoshiteshimau: { left: 79, top: 67, width: 21, height: 14 },
+};
+const ADDED_TRANSLATION = {
+  goku: { text: '係一間…舖，', source_chunk: '店で', source_chunk_id: 7 },
+  semai: { text: '喺', source_chunk: 'ある', source_chunk_id: 6 },
+  rojino: { text: '一唔留神就', source_chunk: '気を抜くと', source_chunk_id: 9 },
+  okuni: { text: '只要…少少', source_chunk: '少しでも', source_chunk_id: 8 },
+  hissorito: { text: '極之', source_chunk: '極く', source_chunk_id: 1 },
+  aru: { text: '靜靜地', source_chunk: 'ひっそりと', source_chunk_id: 5 },
+  misede: { text: '一唔留神就', source_chunk: '気を抜くと', source_chunk_id: 9 },
+  sukoshidemo: { text: '係一間…舖，', source_chunk: '店で', source_chunk_id: 7 },
+  kiwonukuto: { text: '…最入面', source_chunk: '奥に', source_chunk_id: 4 },
+  miotoshiteshimau: { text: '靜靜地', source_chunk: 'ひっそりと', source_chunk_id: 5 },
+};
 const CHUNKS = [
   ['goku', 1, '極く'],
   ['semai', 2, '狭い'],
@@ -196,6 +224,21 @@ function visibleBubbles(rootNode) {
   return bubbleButtons(rootNode).filter(function (node) { return !node.hidden; });
 }
 
+function bubbleSlide(quiz) {
+  return quiz.slides.filter(function (slide) { return slide.type === 'concept_bubbles'; })[0];
+}
+
+function previewSlide(quiz) {
+  return quiz.slides.filter(function (slide) { return slide.type === 'palace_hotspot_preview'; })[0];
+}
+
+function goToBubbles(ui) {
+  const next = buttons(ui.host).filter(function (node) { return node.textContent === NEXT; })[0];
+  assert.ok(next, '下一步');
+  next.click();
+  return ui;
+}
+
 function joinedText(rootNode) {
   const out = [];
   walk(rootNode, function (node) {
@@ -278,12 +321,26 @@ test('ten Q43 quizzes are registered and Q39–Q42 stay off', function () {
   assert.strictEqual(due[0].quiz_id, 'q43-concept-bubbles-goku-v1');
 });
 
-test('stored bubbles keep draft text, sources, instruction, and interaction', function () {
+test('stored slides match the reviewed v2 drafts', function () {
+  const locked = JSON.parse(read('test/fixtures/q43-v2-locked.json'));
   CHUNKS.forEach(function (row) {
     const id = 'q43-concept-bubbles-' + row[0] + '-v1';
     const quiz = loadQuiz(id);
     const raw = read('data/quizzes/' + id + '.json');
+    const draft = locked[id];
+    assert.ok(draft, id);
+    assert.deepStrictEqual(quiz.slides, draft.slides);
+    assert.deepStrictEqual(quiz.screen, draft.screen);
+    assert.strictEqual(quiz.instruction, draft.instruction);
+    assert.strictEqual(quiz.excluded_joined_chunk, draft.excluded_joined_chunk);
+    assert.deepStrictEqual(quiz.distractor_selection, draft.distractor_selection);
     assert.strictEqual(quiz.quiz_id, id);
+    assert.strictEqual(quiz.status, 'test_site');
+    assert.strictEqual(quiz.draft_only, false);
+    assert.strictEqual(quiz.not_published_test_site, false);
+    assert.strictEqual(quiz.not_published_prod_site, true);
+    assert.strictEqual(quiz.not_written_to_notion, true);
+    assert.strictEqual(quiz.not_written_to_lucid, true);
     assert.strictEqual(quiz.q_number, 'Q43');
     assert.strictEqual(quiz.objective, 'concept_bubbles');
     assert.strictEqual(quiz.official_objective_id, null);
@@ -291,15 +348,34 @@ test('stored bubbles keep draft text, sources, instruction, and interaction', fu
     assert.strictEqual(quiz.chunk.text, row[2]);
     assert.strictEqual(quiz.instruction, INSTRUCTION);
     assert.strictEqual(quiz.excluded_joined_chunk, JOINED);
-    assert.strictEqual(quiz.screen.show_memory_palace, false);
-    assert.strictEqual(quiz.screen.show_hotspot, false);
+    assert.strictEqual(quiz.screen.layout, 'two_slides');
     assert.strictEqual(quiz.screen.show_chunk, false);
     assert.strictEqual(quiz.unit, 'one_chunk_one_question');
-    assert.strictEqual(quiz.slides.length, 1);
-    const slide = quiz.slides[0];
+    assert.strictEqual(quiz.slides.length, 2);
+    const preview = previewSlide(quiz);
+    assert.strictEqual(preview.slide, 1);
+    assert.strictEqual(preview.instruction, PREVIEW);
+    assert.strictEqual(preview.button, NEXT);
+    assert.strictEqual(preview.image, PALACE);
+    assert.strictEqual(preview.learner_taps_hotspot, false);
+    assert.strictEqual(preview.hotspot_already_drawn, true);
+    assert.strictEqual(preview.show_chunk_text, false);
+    assert.strictEqual(preview.show_chunk, false);
+    assert.strictEqual(preview.hotspot.unit, 'percent');
+    assert.deepStrictEqual({
+      left: preview.hotspot.left,
+      top: preview.hotspot.top,
+      width: preview.hotspot.width,
+      height: preview.hotspot.height,
+    }, HOTSPOTS[row[0]]);
+    assert.deepStrictEqual(preview.locus.hotspot, preview.hotspot);
+    assert.strictEqual(preview.locus.chunk, row[2]);
+    const slide = bubbleSlide(quiz);
+    assert.strictEqual(slide.slide, 2);
     assert.strictEqual(slide.type, 'concept_bubbles');
     assert.strictEqual(slide.instruction, INSTRUCTION);
     assert.strictEqual(slide.shuffle, true);
+    assert.strictEqual(slide.order_fixed, false);
     assert.strictEqual(slide.interaction.check_timing, 'immediate_on_tap');
     assert.strictEqual(slide.interaction.submit_button, false);
     assert.strictEqual(slide.interaction.on_correct_tap, 'bubble_disappears');
@@ -311,6 +387,7 @@ test('stored bubbles keep draft text, sources, instruction, and interaction', fu
     assert.strictEqual(raw.indexOf(JOINED) !== -1, true);
     const texts = slide.bubbles.map(function (bubble) { return bubble.text; });
     assert.ok(texts.indexOf(JOINED) === -1, id);
+    assert.ok(texts.indexOf(row[2]) === -1, id);
     assert.strictEqual(new Set(texts).size, texts.length);
     assert.strictEqual(slide.bubbles.length, slide.bubble_count);
     const correct = slide.bubbles.filter(function (bubble) { return bubble.correct === true; });
@@ -325,48 +402,99 @@ test('stored bubbles keep draft text, sources, instruction, and interaction', fu
     const translations = correct.filter(function (bubble) { return bubble.role === 'correct_passage_translation'; });
     assert.strictEqual(translations.length, 1);
     assert.strictEqual(translations[0].source, "this chunk's locked passage contextual translation short name");
-    wrong.forEach(function (bubble) {
-      assert.strictEqual(bubble.role, 'distractor');
+    const added = ADDED_TRANSLATION[row[0]];
+    const addedBubbles = wrong.filter(function (bubble) { return bubble.role === 'distractor_passage_translation'; });
+    assert.strictEqual(addedBubbles.length, 1);
+    assert.strictEqual(addedBubbles[0].text, added.text);
+    assert.strictEqual(addedBubbles[0].correct, false);
+    assert.strictEqual(addedBubbles[0].source_chunk, added.source_chunk);
+    assert.strictEqual(addedBubbles[0].source_chunk_id, added.source_chunk_id);
+    assert.strictEqual(addedBubbles[0].source, "another chunk's locked passage contextual translation short name");
+    assert.notStrictEqual(addedBubbles[0].source_chunk_id, row[1]);
+    wrong.filter(function (bubble) { return bubble.role === 'distractor'; }).forEach(function (bubble) {
       assert.notStrictEqual(bubble.source_chunk_id, row[1]);
       assert.ok(String(bubble.source).indexOf('場合譯法') === -1, bubble.text);
       assert.strictEqual(bubble.source, 'accepted short-concept cut of another chunk in the same passage');
     });
     const prepared = QuizRunner.conceptBubbleSlides(quiz);
-    assert.strictEqual(prepared.length, 1);
-    assert.deepStrictEqual(prepared[0].bubbles.map(function (bubble) { return bubble.text; }), texts);
-    assert.strictEqual(prepared[0].instruction, INSTRUCTION);
-    assert.strictEqual(prepared[0].submit_button, false);
-    assert.strictEqual(QuizRunner.prepareSlides(quiz).length, 1);
+    assert.strictEqual(prepared.length, 2);
+    assert.strictEqual(prepared[0].type, 'palace_hotspot_preview');
+    assert.strictEqual(prepared[0].instruction, PREVIEW);
+    assert.strictEqual(prepared[0].button, NEXT);
+    assert.strictEqual(prepared[0].image, PALACE);
+    assert.strictEqual(prepared[0].learner_taps_hotspot, false);
+    assert.strictEqual(prepared[0].show_chunk_text, false);
+    assert.deepStrictEqual({
+      left: prepared[0].hotspot.left,
+      top: prepared[0].hotspot.top,
+      width: prepared[0].hotspot.width,
+      height: prepared[0].hotspot.height,
+    }, HOTSPOTS[row[0]]);
+    assert.deepStrictEqual(prepared[1].bubbles.map(function (bubble) { return bubble.text; }), texts);
+    assert.deepStrictEqual(prepared[1].bubbles.map(function (bubble) { return bubble.correct; }), slide.bubbles.map(function (bubble) { return bubble.correct; }));
+    assert.deepStrictEqual(prepared[1].bubbles.map(function (bubble) { return bubble.source; }), slide.bubbles.map(function (bubble) { return bubble.source; }));
+    assert.strictEqual(prepared[1].instruction, INSTRUCTION);
+    assert.strictEqual(prepared[1].shuffle, true);
+    assert.strictEqual(prepared[1].submit_button, false);
+    assert.strictEqual(QuizRunner.prepareSlides(quiz).length, 2);
   });
 });
 
-test('極く shows bubbles only, shuffles, and checks each tap', function () {
+test('極く shows the drawn hotspot, then shuffles bubbles and checks each tap', function () {
   const quiz = loadQuiz('q43-concept-bubbles-goku-v1');
-  const writing = quiz.slides[0].bubbles.map(function (bubble) { return bubble.text; });
-  const correctTexts = quiz.slides[0].bubbles.filter(function (bubble) { return bubble.correct; }).map(function (bubble) { return bubble.text; });
-  const wrongTexts = quiz.slides[0].bubbles.filter(function (bubble) { return !bubble.correct; }).map(function (bubble) { return bubble.text; });
+  const bubbles = bubbleSlide(quiz);
+  const writing = bubbles.bubbles.map(function (bubble) { return bubble.text; });
+  const correctTexts = bubbles.bubbles.filter(function (bubble) { return bubble.correct; }).map(function (bubble) { return bubble.text; });
+  const wrongTexts = bubbles.bubbles.filter(function (bubble) { return !bubble.correct; }).map(function (bubble) { return bubble.text; });
   const prev = Math.random;
   Math.random = function () { return 0; };
   let ui;
   try {
     ui = runQuiz(quiz);
+    const opening = joinedText(ui.host);
+    assert.ok(opening.indexOf(PREVIEW) !== -1);
+    assert.strictEqual(opening.indexOf(INSTRUCTION), -1);
+    assert.strictEqual(opening.indexOf(quiz.chunk.text), -1);
+    assert.strictEqual(opening.indexOf(SENTENCE), -1);
+    assert.strictEqual(opening.indexOf(JOINED), -1);
+    assert.strictEqual(visibleBubbles(ui.host).length, 0);
+    const imgs = findAll(ui.host, function (node) { return node.tagName === 'IMG'; });
+    assert.strictEqual(imgs.length, 1);
+    assert.strictEqual(imgs[0].getAttribute('src'), PALACE);
+    assert.strictEqual(imgs[0].getAttribute('alt'), '');
+    assert.ok(!imgs[0].listeners || !imgs[0].listeners.click);
+    imgs[0].click();
+    const box = findAll(ui.host, function (node) { return String(node.className).indexOf('q43-hotspot') !== -1; })[0];
+    assert.ok(box);
+    assert.strictEqual(box.style.left, '5%');
+    assert.strictEqual(box.style.top, '5%');
+    assert.strictEqual(box.style.width, '15%');
+    assert.strictEqual(box.style.height, '94%');
+    box.click();
+    assert.strictEqual(ui.passed.n, 0);
+    assert.ok(joinedText(ui.host).indexOf(PREVIEW) !== -1);
+    const openingStatus = findAll(ui.host, function (node) { return String(node.className).indexOf('quiz-status') !== -1; })[0];
+    assert.strictEqual(openingStatus.textContent, '概念 Bubbles · Level 1 · 步驟 1/2');
+    goToBubbles(ui);
   } finally {
     Math.random = prev;
   }
   const host = ui.host;
   const blob = joinedText(host);
   assert.ok(blob.indexOf(INSTRUCTION) !== -1);
+  assert.strictEqual(blob.indexOf(PREVIEW), -1);
   assert.strictEqual(blob.indexOf(quiz.chunk.text), -1);
   assert.strictEqual(blob.indexOf(SENTENCE), -1);
   assert.strictEqual(blob.indexOf(JOINED), -1);
+  assert.ok(blob.indexOf(ADDED_TRANSLATION.goku.text) !== -1);
   assert.strictEqual(findAll(host, function (node) { return node.tagName === 'IMG'; }).length, 0);
-  assert.ok(!buttons(host).some(function (node) { return node.textContent === '提交' || node.textContent === '確認'; }));
+  assert.ok(!buttons(host).some(function (node) { return node.textContent === '提交' || node.textContent === '確認' || node.textContent === NEXT; }));
   const shown = visibleBubbles(host).map(function (node) { return node.textContent; });
   assert.deepStrictEqual(shown.slice().sort(), writing.slice().sort());
   assert.notDeepStrictEqual(shown, writing);
   assert.deepStrictEqual(shown, writing.slice(1).concat(writing.slice(0, 1)));
   const status = findAll(host, function (node) { return String(node.className).indexOf('quiz-status') !== -1; })[0];
-  assert.strictEqual(status.textContent, '概念 Bubbles · Level 1 · 步驟 1/1');
+  assert.strictEqual(status.textContent, '概念 Bubbles · Level 1 · 步驟 2/2');
   assert.strictEqual(status.textContent.indexOf('concept_bubbles'), -1);
   const report = QuizRunner.formatReport(quiz, {
     groupTitle: SENTENCE,
@@ -410,17 +538,20 @@ test('極く shows bubbles only, shuffles, and checks each tap', function () {
 
 test('a fixed random leaves writing order, and a wrong tap does not remove that bubble', function () {
   const quiz = loadQuiz('q43-concept-bubbles-semai-v1');
-  const writing = quiz.slides[0].bubbles.map(function (bubble) { return bubble.text; });
+  const writing = bubbleSlide(quiz).bubbles.map(function (bubble) { return bubble.text; });
   const prev = Math.random;
   Math.random = function () { return 0.999; };
   let ui;
   try {
     ui = runQuiz(quiz);
+    assert.strictEqual(visibleBubbles(ui.host).length, 0);
+    goToBubbles(ui);
   } finally {
     Math.random = prev;
   }
   assert.deepStrictEqual(visibleBubbles(ui.host).map(function (node) { return node.textContent; }), writing);
-  const wrong = quiz.slides[0].bubbles.filter(function (bubble) { return bubble.correct === false; })[0];
+  assert.ok(writing.indexOf(ADDED_TRANSLATION.semai.text) !== -1);
+  const wrong = bubbleSlide(quiz).bubbles.filter(function (bubble) { return bubble.correct === false; })[0];
   const btn = visibleBubbles(ui.host).filter(function (node) { return node.textContent === wrong.text; })[0];
   btn.click();
   btn.click();
@@ -453,10 +584,21 @@ test('iPhone Chrome cache, tap target, and floating 唔啱 style are in the prac
   const branch = runner.slice(runner.indexOf("type === 'concept_bubbles'"));
   assert.ok(branch.indexOf("addEventListener('click'") !== -1 && branch.indexOf("addEventListener('click'") < 1800);
   assert.ok(branch.indexOf("addEventListener('touchend'") === -1 || branch.indexOf("addEventListener('touchend'") > 1800);
+  const previewAt = runner.indexOf("var previewWrap = el('div', 'tap-wrap q43-palace-preview')");
+  const previewBranch = runner.slice(previewAt, previewAt + 1600);
+  assert.ok(previewBranch.indexOf("addEventListener('click'") !== -1);
+  assert.ok(previewBranch.indexOf("addEventListener('touchend'") === -1);
+  assert.ok(previewBranch.indexOf('q43-hotspot') !== -1);
+  assert.ok(css.indexOf('.q43-hotspot') !== -1);
+  assert.ok(css.indexOf('.q43-next') !== -1);
+  assert.ok(css.indexOf('pointer-events: none') !== -1);
   const how = read('README.md').split('\n').filter(function (line) {
     return line.indexOf('Q43 `q43-concept-bubbles-goku-v1`') === 0 && line.indexOf('點樣運作') !== -1;
   });
   assert.strictEqual(how.length, 1);
+  assert.ok(how[0].indexOf(PREVIEW) !== -1);
+  assert.ok(how[0].indexOf(NEXT) !== -1);
+  assert.ok(how[0].indexOf(PALACE) !== -1);
   assert.ok(how[0].indexOf(INSTRUCTION) !== -1);
   assert.ok(how[0].indexOf(FAIL) !== -1);
   assert.ok(how[0].indexOf(CACHE) !== -1);

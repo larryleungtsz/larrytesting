@@ -1,0 +1,2090 @@
+{
+  "q43-concept-bubbles-goku-v1": {
+    "slides": [
+      {
+        "slide": 1,
+        "type": "palace_hotspot_preview",
+        "type_status": "proposed",
+        "role": "show_target_locus_before_bubbles",
+        "instruction": "邊個bubble同呢個相關？",
+        "instruction_status": "locked",
+        "image": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/main/images/palace-roji.png",
+        "show_memory_palace": true,
+        "show_hotspot": true,
+        "hotspot_already_drawn": true,
+        "learner_taps_hotspot": false,
+        "show_chunk_text": false,
+        "show_chunk": false,
+        "locus": {
+          "source_quiz": "loci-roji-1-v1",
+          "source_url": "https://larryleungtsz.github.io/sentence-group/data/quizzes/loci-roji-1-v1.json",
+          "chunk_id": 1,
+          "chunk": "極く",
+          "hotspot": {
+            "left": 5,
+            "top": 5,
+            "width": 15,
+            "height": 94,
+            "unit": "percent"
+          }
+        },
+        "hotspot": {
+          "left": 5,
+          "top": 5,
+          "width": 15,
+          "height": 94,
+          "unit": "percent"
+        },
+        "button": "下一步",
+        "button_status": "locked",
+        "on_button": "go_to_slide_2",
+        "note": "Slide 1 出示路地宮圖，目標 chunk 自己嘅 hotspot 已經畫出嚟包住該位置，學習者唔使撳位。唔出示 chunk 文字。撳「下一步」先去 Slide 2。"
+      },
+      {
+        "slide": 2,
+        "type": "concept_bubbles",
+        "instruction": "請撳相關嘅概念",
+        "shuffle": true,
+        "order_fixed": false,
+        "bubbles_order_note": "bubbles 陣列次序只係草稿書寫次序：先本 chunk 短概念，再本 chunk 場合譯法，再干擾。顯示次序唔固定。",
+        "bubble_count": 9,
+        "correct_count": 5,
+        "correct_concept_count": 4,
+        "correct_translation_count": 1,
+        "distractor_count": 4,
+        "distractor_count_rule": "保留 v1 已揀嘅其他 chunk 短概念干擾，另外再加正好一個同 passage 其他 chunk 嘅場合譯法。加完之後干擾數：極く、狭い、路地の、少しでも＝4；奥に、ひっそりと＝3；ある、店で、気を抜くと、見落としてしまう＝4。",
+        "bubbles": [
+          {
+            "id": "b1",
+            "text": "一根巨大的溫度計雕像",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "極く",
+            "source_chunk_id": 1,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b2",
+            "text": "裡面的紅色液柱頂穿了頂部的玻璃",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "極く",
+            "source_chunk_id": 1,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b3",
+            "text": "寫著「MAX」的紅色小旗子",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "極く",
+            "source_chunk_id": 1,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b4",
+            "text": "程度達到極限",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "極く",
+            "source_chunk_id": 1,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b5",
+            "text": "極之",
+            "correct": true,
+            "role": "correct_passage_translation",
+            "source_chunk": "極く",
+            "source_chunk_id": 1,
+            "source": "this chunk's locked passage contextual translation short name"
+          },
+          {
+            "id": "b6",
+            "text": "一個鎖頭連結環",
+            "correct": false,
+            "role": "distractor",
+            "source_chunk": "路地の",
+            "source_chunk_id": 3,
+            "source": "accepted short-concept cut of another chunk in the same passage"
+          },
+          {
+            "id": "b7",
+            "text": "一根白皙的手指",
+            "correct": false,
+            "role": "distractor",
+            "source_chunk": "ひっそりと",
+            "source_chunk_id": 5,
+            "source": "accepted short-concept cut of another chunk in the same passage"
+          },
+          {
+            "id": "b8",
+            "text": "空掌向上",
+            "correct": false,
+            "role": "distractor",
+            "source_chunk": "ある",
+            "source_chunk_id": 6,
+            "source": "accepted short-concept cut of another chunk in the same passage"
+          },
+          {
+            "id": "b9",
+            "text": "係一間…舖，",
+            "correct": false,
+            "role": "distractor_passage_translation",
+            "source_chunk": "店で",
+            "source_chunk_id": 7,
+            "source": "another chunk's locked passage contextual translation short name"
+          }
+        ],
+        "correct_texts": [
+          "一根巨大的溫度計雕像",
+          "裡面的紅色液柱頂穿了頂部的玻璃",
+          "寫著「MAX」的紅色小旗子",
+          "程度達到極限",
+          "極之"
+        ],
+        "interaction": {
+          "check_timing": "immediate_on_tap",
+          "submit_button": false,
+          "on_correct_tap": "bubble_disappears",
+          "on_all_correct_tapped": "go_to_next_question",
+          "on_wrong_tap": "bubble_stays",
+          "wrong_message": "唔啱",
+          "wrong_message_placement": "floating_at_bottom",
+          "on_wrong_do_not_reveal_answer": true
+        },
+        "distractor_concept_count": 3,
+        "distractor_translation_count": 1
+      }
+    ],
+    "screen": {
+      "layout": "two_slides",
+      "slide_1": "memory palace with the target chunk hotspot already drawn",
+      "slide_2": "bubble_space",
+      "show_chunk": false,
+      "show_object_image": false,
+      "note": "Slide 1 出示宮圖同已畫好嘅目標 hotspot，唔出示 chunk 文字。Slide 2 只有 bubbles，說明「請撳相關嘅概念」。"
+    },
+    "instruction": "請撳相關嘅概念",
+    "excluded_joined_chunk": "ひっそりとある",
+    "distractor_selection": {
+      "status": "proposed_not_locked",
+      "rule": "保留 v1 已揀嘅其他 chunk 短概念干擾。另外加正好一個干擾，係同 passage 其他 chunk 嘅場合譯法。唔用本 chunk 自己嘅場合譯法做干擾。新加譯法干擾最好唔好同本題已有短概念干擾來自同一個 chunk。呢個新加譯法揀法未由 Larry 逐個鎖。",
+      "picks": [
+        {
+          "text": "一個鎖頭連結環",
+          "role": "distractor",
+          "source_chunk": "路地の",
+          "source_chunk_id": 3,
+          "kept_from_v1": true
+        },
+        {
+          "text": "一根白皙的手指",
+          "role": "distractor",
+          "source_chunk": "ひっそりと",
+          "source_chunk_id": 5,
+          "kept_from_v1": true
+        },
+        {
+          "text": "空掌向上",
+          "role": "distractor",
+          "source_chunk": "ある",
+          "source_chunk_id": 6,
+          "kept_from_v1": true
+        },
+        {
+          "text": "係一間…舖，",
+          "role": "distractor_passage_translation",
+          "source_chunk": "店で",
+          "source_chunk_id": 7,
+          "kept_from_v1": false,
+          "added_in_revision": 2
+        }
+      ],
+      "added_translation_distractor": {
+        "text": "係一間…舖，",
+        "source_chunk": "店で",
+        "source_chunk_id": 7,
+        "status": "proposed_not_locked"
+      }
+    }
+  },
+  "q43-concept-bubbles-semai-v1": {
+    "slides": [
+      {
+        "slide": 1,
+        "type": "palace_hotspot_preview",
+        "type_status": "proposed",
+        "role": "show_target_locus_before_bubbles",
+        "instruction": "邊個bubble同呢個相關？",
+        "instruction_status": "locked",
+        "image": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/main/images/palace-roji.png",
+        "show_memory_palace": true,
+        "show_hotspot": true,
+        "hotspot_already_drawn": true,
+        "learner_taps_hotspot": false,
+        "show_chunk_text": false,
+        "show_chunk": false,
+        "locus": {
+          "source_quiz": "loci-roji-2-v1",
+          "source_url": "https://larryleungtsz.github.io/sentence-group/data/quizzes/loci-roji-2-v1.json",
+          "chunk_id": 2,
+          "chunk": "狭い",
+          "hotspot": {
+            "left": 42,
+            "top": 38,
+            "width": 4,
+            "height": 27,
+            "unit": "percent"
+          }
+        },
+        "hotspot": {
+          "left": 42,
+          "top": 38,
+          "width": 4,
+          "height": 27,
+          "unit": "percent"
+        },
+        "button": "下一步",
+        "button_status": "locked",
+        "on_button": "go_to_slide_2",
+        "note": "Slide 1 出示路地宮圖，目標 chunk 自己嘅 hotspot 已經畫出嚟包住該位置，學習者唔使撳位。唔出示 chunk 文字。撳「下一步」先去 Slide 2。"
+      },
+      {
+        "slide": 2,
+        "type": "concept_bubbles",
+        "instruction": "請撳相關嘅概念",
+        "shuffle": true,
+        "order_fixed": false,
+        "bubbles_order_note": "bubbles 陣列次序只係草稿書寫次序：先本 chunk 短概念，再本 chunk 場合譯法，再干擾。顯示次序唔固定。",
+        "bubble_count": 9,
+        "correct_count": 5,
+        "correct_concept_count": 4,
+        "correct_translation_count": 1,
+        "distractor_count": 4,
+        "distractor_count_rule": "保留 v1 已揀嘅其他 chunk 短概念干擾，另外再加正好一個同 passage 其他 chunk 嘅場合譯法。加完之後干擾數：極く、狭い、路地の、少しでも＝4；奥に、ひっそりと＝3；ある、店で、気を抜くと、見落としてしまう＝4。",
+        "bubbles": [
+          {
+            "id": "b1",
+            "text": "兩面極度靠近",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "狭い",
+            "source_chunk_id": 2,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b2",
+            "text": "夾縫寬度僅能容下一個掌心",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "狭い",
+            "source_chunk_id": 2,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b3",
+            "text": "垂直混凝土牆壁",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "狭い",
+            "source_chunk_id": 2,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b4",
+            "text": "一把被壓得扁扁的量尺",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "狭い",
+            "source_chunk_id": 2,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b5",
+            "text": "窄（空間）",
+            "correct": true,
+            "role": "correct_passage_translation",
+            "source_chunk": "狭い",
+            "source_chunk_id": 2,
+            "source": "this chunk's locked passage contextual translation short name"
+          },
+          {
+            "id": "b6",
+            "text": "一顆發光的紅色目標圓點",
+            "correct": false,
+            "role": "distractor",
+            "source_chunk": "奥に",
+            "source_chunk_id": 4,
+            "source": "accepted short-concept cut of another chunk in the same passage"
+          },
+          {
+            "id": "b7",
+            "text": "紅白相間遮陽棚",
+            "correct": false,
+            "role": "distractor",
+            "source_chunk": "店で",
+            "source_chunk_id": 7,
+            "source": "accepted short-concept cut of another chunk in the same passage"
+          },
+          {
+            "id": "b8",
+            "text": "眼球圖騰",
+            "correct": false,
+            "role": "distractor",
+            "source_chunk": "見落としてしまう",
+            "source_chunk_id": 10,
+            "source": "accepted short-concept cut of another chunk in the same passage"
+          },
+          {
+            "id": "b9",
+            "text": "喺",
+            "correct": false,
+            "role": "distractor_passage_translation",
+            "source_chunk": "ある",
+            "source_chunk_id": 6,
+            "source": "another chunk's locked passage contextual translation short name"
+          }
+        ],
+        "correct_texts": [
+          "兩面極度靠近",
+          "夾縫寬度僅能容下一個掌心",
+          "垂直混凝土牆壁",
+          "一把被壓得扁扁的量尺",
+          "窄（空間）"
+        ],
+        "interaction": {
+          "check_timing": "immediate_on_tap",
+          "submit_button": false,
+          "on_correct_tap": "bubble_disappears",
+          "on_all_correct_tapped": "go_to_next_question",
+          "on_wrong_tap": "bubble_stays",
+          "wrong_message": "唔啱",
+          "wrong_message_placement": "floating_at_bottom",
+          "on_wrong_do_not_reveal_answer": true
+        },
+        "distractor_concept_count": 3,
+        "distractor_translation_count": 1
+      }
+    ],
+    "screen": {
+      "layout": "two_slides",
+      "slide_1": "memory palace with the target chunk hotspot already drawn",
+      "slide_2": "bubble_space",
+      "show_chunk": false,
+      "show_object_image": false,
+      "note": "Slide 1 出示宮圖同已畫好嘅目標 hotspot，唔出示 chunk 文字。Slide 2 只有 bubbles，說明「請撳相關嘅概念」。"
+    },
+    "instruction": "請撳相關嘅概念",
+    "excluded_joined_chunk": "ひっそりとある",
+    "distractor_selection": {
+      "status": "proposed_not_locked",
+      "rule": "保留 v1 已揀嘅其他 chunk 短概念干擾。另外加正好一個干擾，係同 passage 其他 chunk 嘅場合譯法。唔用本 chunk 自己嘅場合譯法做干擾。新加譯法干擾最好唔好同本題已有短概念干擾來自同一個 chunk。呢個新加譯法揀法未由 Larry 逐個鎖。",
+      "picks": [
+        {
+          "text": "一顆發光的紅色目標圓點",
+          "role": "distractor",
+          "source_chunk": "奥に",
+          "source_chunk_id": 4,
+          "kept_from_v1": true
+        },
+        {
+          "text": "紅白相間遮陽棚",
+          "role": "distractor",
+          "source_chunk": "店で",
+          "source_chunk_id": 7,
+          "kept_from_v1": true
+        },
+        {
+          "text": "眼球圖騰",
+          "role": "distractor",
+          "source_chunk": "見落としてしまう",
+          "source_chunk_id": 10,
+          "kept_from_v1": true
+        },
+        {
+          "text": "喺",
+          "role": "distractor_passage_translation",
+          "source_chunk": "ある",
+          "source_chunk_id": 6,
+          "kept_from_v1": false,
+          "added_in_revision": 2
+        }
+      ],
+      "added_translation_distractor": {
+        "text": "喺",
+        "source_chunk": "ある",
+        "source_chunk_id": 6,
+        "status": "proposed_not_locked"
+      }
+    }
+  },
+  "q43-concept-bubbles-rojino-v1": {
+    "slides": [
+      {
+        "slide": 1,
+        "type": "palace_hotspot_preview",
+        "type_status": "proposed",
+        "role": "show_target_locus_before_bubbles",
+        "instruction": "邊個bubble同呢個相關？",
+        "instruction_status": "locked",
+        "image": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/main/images/palace-roji.png",
+        "show_memory_palace": true,
+        "show_hotspot": true,
+        "hotspot_already_drawn": true,
+        "learner_taps_hotspot": false,
+        "show_chunk_text": false,
+        "show_chunk": false,
+        "locus": {
+          "source_quiz": "loci-roji-3-v1",
+          "source_url": "https://larryleungtsz.github.io/sentence-group/data/quizzes/loci-roji-3-v1.json",
+          "chunk_id": 3,
+          "chunk": "路地の",
+          "hotspot": {
+            "left": 84,
+            "top": 6,
+            "width": 15,
+            "height": 50,
+            "unit": "percent"
+          }
+        },
+        "hotspot": {
+          "left": 84,
+          "top": 6,
+          "width": 15,
+          "height": 50,
+          "unit": "percent"
+        },
+        "button": "下一步",
+        "button_status": "locked",
+        "on_button": "go_to_slide_2",
+        "note": "Slide 1 出示路地宮圖，目標 chunk 自己嘅 hotspot 已經畫出嚟包住該位置，學習者唔使撳位。唔出示 chunk 文字。撳「下一步」先去 Slide 2。"
+      },
+      {
+        "slide": 2,
+        "type": "concept_bubbles",
+        "instruction": "請撳相關嘅概念",
+        "shuffle": true,
+        "order_fixed": false,
+        "bubbles_order_note": "bubbles 陣列次序只係草稿書寫次序：先本 chunk 短概念，再本 chunk 場合譯法，再干擾。顯示次序唔固定。",
+        "bubble_count": 9,
+        "correct_count": 5,
+        "correct_concept_count": 4,
+        "correct_translation_count": 1,
+        "distractor_count": 4,
+        "distractor_count_rule": "保留 v1 已揀嘅其他 chunk 短概念干擾，另外再加正好一個同 passage 其他 chunk 嘅場合譯法。加完之後干擾數：極く、狭い、路地の、少しでも＝4；奥に、ひっそりと＝3；ある、店で、気を抜くと、見落としてしまう＝4。",
+        "bubbles": [
+          {
+            "id": "b1",
+            "text": "一塊復古的金屬路牌",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "路地の",
+            "source_chunk_id": 3,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b2",
+            "text": "兩側高樓夾著細長小巷的圖案",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "路地の",
+            "source_chunk_id": 3,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b3",
+            "text": "一個鎖頭連結環",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "路地の",
+            "source_chunk_id": 3,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b4",
+            "text": "「的」的屬性連結",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "路地の",
+            "source_chunk_id": 3,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b5",
+            "text": "巷仔嘅",
+            "correct": true,
+            "role": "correct_passage_translation",
+            "source_chunk": "路地の",
+            "source_chunk_id": 3,
+            "source": "this chunk's locked passage contextual translation short name"
+          },
+          {
+            "id": "b6",
+            "text": "寫著「MAX」的紅色小旗子",
+            "correct": false,
+            "role": "distractor",
+            "source_chunk": "極く",
+            "source_chunk_id": 1,
+            "source": "accepted short-concept cut of another chunk in the same passage"
+          },
+          {
+            "id": "b7",
+            "text": "標準的「噓——（靜音）」靜態手勢",
+            "correct": false,
+            "role": "distractor",
+            "source_chunk": "ひっそりと",
+            "source_chunk_id": 5,
+            "source": "accepted short-concept cut of another chunk in the same passage"
+          },
+          {
+            "id": "b8",
+            "text": "一柄金屬精密滴管",
+            "correct": false,
+            "role": "distractor",
+            "source_chunk": "少しでも",
+            "source_chunk_id": 8,
+            "source": "accepted short-concept cut of another chunk in the same passage"
+          },
+          {
+            "id": "b9",
+            "text": "一唔留神就",
+            "correct": false,
+            "role": "distractor_passage_translation",
+            "source_chunk": "気を抜くと",
+            "source_chunk_id": 9,
+            "source": "another chunk's locked passage contextual translation short name"
+          }
+        ],
+        "correct_texts": [
+          "一塊復古的金屬路牌",
+          "兩側高樓夾著細長小巷的圖案",
+          "一個鎖頭連結環",
+          "「的」的屬性連結",
+          "巷仔嘅"
+        ],
+        "interaction": {
+          "check_timing": "immediate_on_tap",
+          "submit_button": false,
+          "on_correct_tap": "bubble_disappears",
+          "on_all_correct_tapped": "go_to_next_question",
+          "on_wrong_tap": "bubble_stays",
+          "wrong_message": "唔啱",
+          "wrong_message_placement": "floating_at_bottom",
+          "on_wrong_do_not_reveal_answer": true
+        },
+        "distractor_concept_count": 3,
+        "distractor_translation_count": 1
+      }
+    ],
+    "screen": {
+      "layout": "two_slides",
+      "slide_1": "memory palace with the target chunk hotspot already drawn",
+      "slide_2": "bubble_space",
+      "show_chunk": false,
+      "show_object_image": false,
+      "note": "Slide 1 出示宮圖同已畫好嘅目標 hotspot，唔出示 chunk 文字。Slide 2 只有 bubbles，說明「請撳相關嘅概念」。"
+    },
+    "instruction": "請撳相關嘅概念",
+    "excluded_joined_chunk": "ひっそりとある",
+    "distractor_selection": {
+      "status": "proposed_not_locked",
+      "rule": "保留 v1 已揀嘅其他 chunk 短概念干擾。另外加正好一個干擾，係同 passage 其他 chunk 嘅場合譯法。唔用本 chunk 自己嘅場合譯法做干擾。新加譯法干擾最好唔好同本題已有短概念干擾來自同一個 chunk。呢個新加譯法揀法未由 Larry 逐個鎖。",
+      "picks": [
+        {
+          "text": "寫著「MAX」的紅色小旗子",
+          "role": "distractor",
+          "source_chunk": "極く",
+          "source_chunk_id": 1,
+          "kept_from_v1": true
+        },
+        {
+          "text": "標準的「噓——（靜音）」靜態手勢",
+          "role": "distractor",
+          "source_chunk": "ひっそりと",
+          "source_chunk_id": 5,
+          "kept_from_v1": true
+        },
+        {
+          "text": "一柄金屬精密滴管",
+          "role": "distractor",
+          "source_chunk": "少しでも",
+          "source_chunk_id": 8,
+          "kept_from_v1": true
+        },
+        {
+          "text": "一唔留神就",
+          "role": "distractor_passage_translation",
+          "source_chunk": "気を抜くと",
+          "source_chunk_id": 9,
+          "kept_from_v1": false,
+          "added_in_revision": 2
+        }
+      ],
+      "added_translation_distractor": {
+        "text": "一唔留神就",
+        "source_chunk": "気を抜くと",
+        "source_chunk_id": 9,
+        "status": "proposed_not_locked"
+      }
+    }
+  },
+  "q43-concept-bubbles-okuni-v1": {
+    "slides": [
+      {
+        "slide": 1,
+        "type": "palace_hotspot_preview",
+        "type_status": "proposed",
+        "role": "show_target_locus_before_bubbles",
+        "instruction": "邊個bubble同呢個相關？",
+        "instruction_status": "locked",
+        "image": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/main/images/palace-roji.png",
+        "show_memory_palace": true,
+        "show_hotspot": true,
+        "hotspot_already_drawn": true,
+        "learner_taps_hotspot": false,
+        "show_chunk_text": false,
+        "show_chunk": false,
+        "locus": {
+          "source_quiz": "loci-roji-4-v1",
+          "source_url": "https://larryleungtsz.github.io/sentence-group/data/quizzes/loci-roji-4-v1.json",
+          "chunk_id": 4,
+          "chunk": "奥に",
+          "hotspot": {
+            "left": 22,
+            "top": 22,
+            "width": 14,
+            "height": 28,
+            "unit": "percent"
+          }
+        },
+        "hotspot": {
+          "left": 22,
+          "top": 22,
+          "width": 14,
+          "height": 28,
+          "unit": "percent"
+        },
+        "button": "下一步",
+        "button_status": "locked",
+        "on_button": "go_to_slide_2",
+        "note": "Slide 1 出示路地宮圖，目標 chunk 自己嘅 hotspot 已經畫出嚟包住該位置，學習者唔使撳位。唔出示 chunk 文字。撳「下一步」先去 Slide 2。"
+      },
+      {
+        "slide": 2,
+        "type": "concept_bubbles",
+        "instruction": "請撳相關嘅概念",
+        "shuffle": true,
+        "order_fixed": false,
+        "bubbles_order_note": "bubbles 陣列次序只係草稿書寫次序：先本 chunk 短概念，再本 chunk 場合譯法，再干擾。顯示次序唔固定。",
+        "bubble_count": 7,
+        "correct_count": 4,
+        "correct_concept_count": 3,
+        "correct_translation_count": 1,
+        "distractor_count": 3,
+        "distractor_count_rule": "保留 v1 已揀嘅其他 chunk 短概念干擾，另外再加正好一個同 passage 其他 chunk 嘅場合譯法。加完之後干擾數：極く、狭い、路地の、少しでも＝4；奥に、ひっそりと＝3；ある、店で、気を抜くと、見落としてしまう＝4。",
+        "bubbles": [
+          {
+            "id": "b1",
+            "text": "一個長長的深邃木走廊模型",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "奥に",
+            "source_chunk_id": 4,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b2",
+            "text": "一顆發光的紅色目標圓點",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "奥に",
+            "source_chunk_id": 4,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b3",
+            "text": "箭頭指著漆黑的最底端",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "奥に",
+            "source_chunk_id": 4,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b4",
+            "text": "…最入面",
+            "correct": true,
+            "role": "correct_passage_translation",
+            "source_chunk": "奥に",
+            "source_chunk_id": 4,
+            "source": "this chunk's locked passage contextual translation short name"
+          },
+          {
+            "id": "b5",
+            "text": "一根巨大的溫度計雕像",
+            "correct": false,
+            "role": "distractor",
+            "source_chunk": "極く",
+            "source_chunk_id": 1,
+            "source": "accepted short-concept cut of another chunk in the same passage"
+          },
+          {
+            "id": "b6",
+            "text": "垂頭喪氣的鬆懈草人雕像",
+            "correct": false,
+            "role": "distractor",
+            "source_chunk": "気を抜くと",
+            "source_chunk_id": 9,
+            "source": "accepted short-concept cut of another chunk in the same passage"
+          },
+          {
+            "id": "b7",
+            "text": "只要…少少",
+            "correct": false,
+            "role": "distractor_passage_translation",
+            "source_chunk": "少しでも",
+            "source_chunk_id": 8,
+            "source": "another chunk's locked passage contextual translation short name"
+          }
+        ],
+        "correct_texts": [
+          "一個長長的深邃木走廊模型",
+          "一顆發光的紅色目標圓點",
+          "箭頭指著漆黑的最底端",
+          "…最入面"
+        ],
+        "interaction": {
+          "check_timing": "immediate_on_tap",
+          "submit_button": false,
+          "on_correct_tap": "bubble_disappears",
+          "on_all_correct_tapped": "go_to_next_question",
+          "on_wrong_tap": "bubble_stays",
+          "wrong_message": "唔啱",
+          "wrong_message_placement": "floating_at_bottom",
+          "on_wrong_do_not_reveal_answer": true
+        },
+        "distractor_concept_count": 2,
+        "distractor_translation_count": 1
+      }
+    ],
+    "screen": {
+      "layout": "two_slides",
+      "slide_1": "memory palace with the target chunk hotspot already drawn",
+      "slide_2": "bubble_space",
+      "show_chunk": false,
+      "show_object_image": false,
+      "note": "Slide 1 出示宮圖同已畫好嘅目標 hotspot，唔出示 chunk 文字。Slide 2 只有 bubbles，說明「請撳相關嘅概念」。"
+    },
+    "instruction": "請撳相關嘅概念",
+    "excluded_joined_chunk": "ひっそりとある",
+    "distractor_selection": {
+      "status": "proposed_not_locked",
+      "rule": "保留 v1 已揀嘅其他 chunk 短概念干擾。另外加正好一個干擾，係同 passage 其他 chunk 嘅場合譯法。唔用本 chunk 自己嘅場合譯法做干擾。新加譯法干擾最好唔好同本題已有短概念干擾來自同一個 chunk。呢個新加譯法揀法未由 Larry 逐個鎖。",
+      "picks": [
+        {
+          "text": "一根巨大的溫度計雕像",
+          "role": "distractor",
+          "source_chunk": "極く",
+          "source_chunk_id": 1,
+          "kept_from_v1": true
+        },
+        {
+          "text": "垂頭喪氣的鬆懈草人雕像",
+          "role": "distractor",
+          "source_chunk": "気を抜くと",
+          "source_chunk_id": 9,
+          "kept_from_v1": true
+        },
+        {
+          "text": "只要…少少",
+          "role": "distractor_passage_translation",
+          "source_chunk": "少しでも",
+          "source_chunk_id": 8,
+          "kept_from_v1": false,
+          "added_in_revision": 2
+        }
+      ],
+      "added_translation_distractor": {
+        "text": "只要…少少",
+        "source_chunk": "少しでも",
+        "source_chunk_id": 8,
+        "status": "proposed_not_locked"
+      }
+    }
+  },
+  "q43-concept-bubbles-hissorito-v1": {
+    "slides": [
+      {
+        "slide": 1,
+        "type": "palace_hotspot_preview",
+        "type_status": "proposed",
+        "role": "show_target_locus_before_bubbles",
+        "instruction": "邊個bubble同呢個相關？",
+        "instruction_status": "locked",
+        "image": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/main/images/palace-roji.png",
+        "show_memory_palace": true,
+        "show_hotspot": true,
+        "hotspot_already_drawn": true,
+        "learner_taps_hotspot": false,
+        "show_chunk_text": false,
+        "show_chunk": false,
+        "locus": {
+          "source_quiz": "loci-roji-5-v1",
+          "source_url": "https://larryleungtsz.github.io/sentence-group/data/quizzes/loci-roji-5-v1.json",
+          "chunk_id": 5,
+          "chunk": "ひっそりと",
+          "hotspot": {
+            "left": 34,
+            "top": 42,
+            "width": 8,
+            "height": 24,
+            "unit": "percent"
+          }
+        },
+        "hotspot": {
+          "left": 34,
+          "top": 42,
+          "width": 8,
+          "height": 24,
+          "unit": "percent"
+        },
+        "button": "下一步",
+        "button_status": "locked",
+        "on_button": "go_to_slide_2",
+        "note": "Slide 1 出示路地宮圖，目標 chunk 自己嘅 hotspot 已經畫出嚟包住該位置，學習者唔使撳位。唔出示 chunk 文字。撳「下一步」先去 Slide 2。"
+      },
+      {
+        "slide": 2,
+        "type": "concept_bubbles",
+        "instruction": "請撳相關嘅概念",
+        "shuffle": true,
+        "order_fixed": false,
+        "bubbles_order_note": "bubbles 陣列次序只係草稿書寫次序：先本 chunk 短概念，再本 chunk 場合譯法，再干擾。顯示次序唔固定。",
+        "bubble_count": 7,
+        "correct_count": 4,
+        "correct_concept_count": 3,
+        "correct_translation_count": 1,
+        "distractor_count": 3,
+        "distractor_count_rule": "保留 v1 已揀嘅其他 chunk 短概念干擾，另外再加正好一個同 passage 其他 chunk 嘅場合譯法。加完之後干擾數：極く、狭い、路地の、少しでも＝4；奥に、ひっそりと＝3；ある、店で、気を抜くと、見落としてしまう＝4。",
+        "bubbles": [
+          {
+            "id": "b1",
+            "text": "一個戴著黑色口罩的石膏人頭雕像",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "ひっそりと",
+            "source_chunk_id": 5,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b2",
+            "text": "一根白皙的手指",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "ひっそりと",
+            "source_chunk_id": 5,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b3",
+            "text": "標準的「噓——（靜音）」靜態手勢",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "ひっそりと",
+            "source_chunk_id": 5,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b4",
+            "text": "靜靜地",
+            "correct": true,
+            "role": "correct_passage_translation",
+            "source_chunk": "ひっそりと",
+            "source_chunk_id": 5,
+            "source": "this chunk's locked passage contextual translation short name"
+          },
+          {
+            "id": "b5",
+            "text": "一把被壓得扁扁的量尺",
+            "correct": false,
+            "role": "distractor",
+            "source_chunk": "狭い",
+            "source_chunk_id": 2,
+            "source": "accepted short-concept cut of another chunk in the same passage"
+          },
+          {
+            "id": "b6",
+            "text": "地標定位針立牌",
+            "correct": false,
+            "role": "distractor",
+            "source_chunk": "店で",
+            "source_chunk_id": 7,
+            "source": "accepted short-concept cut of another chunk in the same passage"
+          },
+          {
+            "id": "b7",
+            "text": "極之",
+            "correct": false,
+            "role": "distractor_passage_translation",
+            "source_chunk": "極く",
+            "source_chunk_id": 1,
+            "source": "another chunk's locked passage contextual translation short name"
+          }
+        ],
+        "correct_texts": [
+          "一個戴著黑色口罩的石膏人頭雕像",
+          "一根白皙的手指",
+          "標準的「噓——（靜音）」靜態手勢",
+          "靜靜地"
+        ],
+        "interaction": {
+          "check_timing": "immediate_on_tap",
+          "submit_button": false,
+          "on_correct_tap": "bubble_disappears",
+          "on_all_correct_tapped": "go_to_next_question",
+          "on_wrong_tap": "bubble_stays",
+          "wrong_message": "唔啱",
+          "wrong_message_placement": "floating_at_bottom",
+          "on_wrong_do_not_reveal_answer": true
+        },
+        "distractor_concept_count": 2,
+        "distractor_translation_count": 1
+      }
+    ],
+    "screen": {
+      "layout": "two_slides",
+      "slide_1": "memory palace with the target chunk hotspot already drawn",
+      "slide_2": "bubble_space",
+      "show_chunk": false,
+      "show_object_image": false,
+      "note": "Slide 1 出示宮圖同已畫好嘅目標 hotspot，唔出示 chunk 文字。Slide 2 只有 bubbles，說明「請撳相關嘅概念」。"
+    },
+    "instruction": "請撳相關嘅概念",
+    "excluded_joined_chunk": "ひっそりとある",
+    "distractor_selection": {
+      "status": "proposed_not_locked",
+      "rule": "保留 v1 已揀嘅其他 chunk 短概念干擾。另外加正好一個干擾，係同 passage 其他 chunk 嘅場合譯法。唔用本 chunk 自己嘅場合譯法做干擾。新加譯法干擾最好唔好同本題已有短概念干擾來自同一個 chunk。呢個新加譯法揀法未由 Larry 逐個鎖。",
+      "picks": [
+        {
+          "text": "一把被壓得扁扁的量尺",
+          "role": "distractor",
+          "source_chunk": "狭い",
+          "source_chunk_id": 2,
+          "kept_from_v1": true
+        },
+        {
+          "text": "地標定位針立牌",
+          "role": "distractor",
+          "source_chunk": "店で",
+          "source_chunk_id": 7,
+          "kept_from_v1": true
+        },
+        {
+          "text": "極之",
+          "role": "distractor_passage_translation",
+          "source_chunk": "極く",
+          "source_chunk_id": 1,
+          "kept_from_v1": false,
+          "added_in_revision": 2
+        }
+      ],
+      "added_translation_distractor": {
+        "text": "極之",
+        "source_chunk": "極く",
+        "source_chunk_id": 1,
+        "status": "proposed_not_locked"
+      }
+    }
+  },
+  "q43-concept-bubbles-aru-v1": {
+    "slides": [
+      {
+        "slide": 1,
+        "type": "palace_hotspot_preview",
+        "type_status": "proposed",
+        "role": "show_target_locus_before_bubbles",
+        "instruction": "邊個bubble同呢個相關？",
+        "instruction_status": "locked",
+        "image": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/main/images/palace-roji.png",
+        "show_memory_palace": true,
+        "show_hotspot": true,
+        "hotspot_already_drawn": true,
+        "learner_taps_hotspot": false,
+        "show_chunk_text": false,
+        "show_chunk": false,
+        "locus": {
+          "source_quiz": "loci-roji-6-v1",
+          "source_url": "https://larryleungtsz.github.io/sentence-group/data/quizzes/loci-roji-6-v1.json",
+          "chunk_id": 6,
+          "chunk": "ある",
+          "hotspot": {
+            "left": 50,
+            "top": 69,
+            "width": 15,
+            "height": 14,
+            "unit": "percent"
+          }
+        },
+        "hotspot": {
+          "left": 50,
+          "top": 69,
+          "width": 15,
+          "height": 14,
+          "unit": "percent"
+        },
+        "button": "下一步",
+        "button_status": "locked",
+        "on_button": "go_to_slide_2",
+        "note": "Slide 1 出示路地宮圖，目標 chunk 自己嘅 hotspot 已經畫出嚟包住該位置，學習者唔使撳位。唔出示 chunk 文字。撳「下一步」先去 Slide 2。"
+      },
+      {
+        "slide": 2,
+        "type": "concept_bubbles",
+        "instruction": "請撳相關嘅概念",
+        "shuffle": true,
+        "order_fixed": false,
+        "bubbles_order_note": "bubbles 陣列次序只係草稿書寫次序：先本 chunk 短概念，再本 chunk 場合譯法，再干擾。顯示次序唔固定。",
+        "bubble_count": 10,
+        "correct_count": 6,
+        "correct_concept_count": 5,
+        "correct_translation_count": 1,
+        "distractor_count": 4,
+        "distractor_count_rule": "保留 v1 已揀嘅其他 chunk 短概念干擾，另外再加正好一個同 passage 其他 chunk 嘅場合譯法。加完之後干擾數：極く、狭い、路地の、少しでも＝4；奥に、ひっそりと＝3；ある、店で、気を抜くと、見落としてしまう＝4。",
+        "bubbles": [
+          {
+            "id": "b1",
+            "text": "定格",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "ある",
+            "source_chunk_id": 6,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b2",
+            "text": "空掌向上",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "ある",
+            "source_chunk_id": 6,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b3",
+            "text": "掌心剛托住那件小物停住",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "ある",
+            "source_chunk_id": 6,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b4",
+            "text": "視線釘在掌心與物的接觸點",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "ある",
+            "source_chunk_id": 6,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b5",
+            "text": "托住存在＝有",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "ある",
+            "source_chunk_id": 6,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b6",
+            "text": "喺",
+            "correct": true,
+            "role": "correct_passage_translation",
+            "source_chunk": "ある",
+            "source_chunk_id": 6,
+            "source": "this chunk's locked passage contextual translation short name"
+          },
+          {
+            "id": "b7",
+            "text": "裡面的紅色液柱頂穿了頂部的玻璃",
+            "correct": false,
+            "role": "distractor",
+            "source_chunk": "極く",
+            "source_chunk_id": 1,
+            "source": "accepted short-concept cut of another chunk in the same passage"
+          },
+          {
+            "id": "b8",
+            "text": "一塊復古的金屬路牌",
+            "correct": false,
+            "role": "distractor",
+            "source_chunk": "路地の",
+            "source_chunk_id": 3,
+            "source": "accepted short-concept cut of another chunk in the same passage"
+          },
+          {
+            "id": "b9",
+            "text": "中間出現裂痕",
+            "correct": false,
+            "role": "distractor",
+            "source_chunk": "気を抜くと",
+            "source_chunk_id": 9,
+            "source": "accepted short-concept cut of another chunk in the same passage"
+          },
+          {
+            "id": "b10",
+            "text": "靜靜地",
+            "correct": false,
+            "role": "distractor_passage_translation",
+            "source_chunk": "ひっそりと",
+            "source_chunk_id": 5,
+            "source": "another chunk's locked passage contextual translation short name"
+          }
+        ],
+        "correct_texts": [
+          "定格",
+          "空掌向上",
+          "掌心剛托住那件小物停住",
+          "視線釘在掌心與物的接觸點",
+          "托住存在＝有",
+          "喺"
+        ],
+        "interaction": {
+          "check_timing": "immediate_on_tap",
+          "submit_button": false,
+          "on_correct_tap": "bubble_disappears",
+          "on_all_correct_tapped": "go_to_next_question",
+          "on_wrong_tap": "bubble_stays",
+          "wrong_message": "唔啱",
+          "wrong_message_placement": "floating_at_bottom",
+          "on_wrong_do_not_reveal_answer": true
+        },
+        "distractor_concept_count": 3,
+        "distractor_translation_count": 1
+      }
+    ],
+    "screen": {
+      "layout": "two_slides",
+      "slide_1": "memory palace with the target chunk hotspot already drawn",
+      "slide_2": "bubble_space",
+      "show_chunk": false,
+      "show_object_image": false,
+      "note": "Slide 1 出示宮圖同已畫好嘅目標 hotspot，唔出示 chunk 文字。Slide 2 只有 bubbles，說明「請撳相關嘅概念」。"
+    },
+    "instruction": "請撳相關嘅概念",
+    "excluded_joined_chunk": "ひっそりとある",
+    "distractor_selection": {
+      "status": "proposed_not_locked",
+      "rule": "保留 v1 已揀嘅其他 chunk 短概念干擾。另外加正好一個干擾，係同 passage 其他 chunk 嘅場合譯法。唔用本 chunk 自己嘅場合譯法做干擾。新加譯法干擾最好唔好同本題已有短概念干擾來自同一個 chunk。呢個新加譯法揀法未由 Larry 逐個鎖。",
+      "picks": [
+        {
+          "text": "裡面的紅色液柱頂穿了頂部的玻璃",
+          "role": "distractor",
+          "source_chunk": "極く",
+          "source_chunk_id": 1,
+          "kept_from_v1": true
+        },
+        {
+          "text": "一塊復古的金屬路牌",
+          "role": "distractor",
+          "source_chunk": "路地の",
+          "source_chunk_id": 3,
+          "kept_from_v1": true
+        },
+        {
+          "text": "中間出現裂痕",
+          "role": "distractor",
+          "source_chunk": "気を抜くと",
+          "source_chunk_id": 9,
+          "kept_from_v1": true
+        },
+        {
+          "text": "靜靜地",
+          "role": "distractor_passage_translation",
+          "source_chunk": "ひっそりと",
+          "source_chunk_id": 5,
+          "kept_from_v1": false,
+          "added_in_revision": 2
+        }
+      ],
+      "added_translation_distractor": {
+        "text": "靜靜地",
+        "source_chunk": "ひっそりと",
+        "source_chunk_id": 5,
+        "status": "proposed_not_locked"
+      }
+    }
+  },
+  "q43-concept-bubbles-misede-v1": {
+    "slides": [
+      {
+        "slide": 1,
+        "type": "palace_hotspot_preview",
+        "type_status": "proposed",
+        "role": "show_target_locus_before_bubbles",
+        "instruction": "邊個bubble同呢個相關？",
+        "instruction_status": "locked",
+        "image": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/main/images/palace-roji.png",
+        "show_memory_palace": true,
+        "show_hotspot": true,
+        "hotspot_already_drawn": true,
+        "learner_taps_hotspot": false,
+        "show_chunk_text": false,
+        "show_chunk": false,
+        "locus": {
+          "source_quiz": "loci-roji-7-v1",
+          "source_url": "https://larryleungtsz.github.io/sentence-group/data/quizzes/loci-roji-7-v1.json",
+          "chunk_id": 7,
+          "chunk": "店で",
+          "hotspot": {
+            "left": 53,
+            "top": 12,
+            "width": 22,
+            "height": 32,
+            "unit": "percent"
+          }
+        },
+        "hotspot": {
+          "left": 53,
+          "top": 12,
+          "width": 22,
+          "height": 32,
+          "unit": "percent"
+        },
+        "button": "下一步",
+        "button_status": "locked",
+        "on_button": "go_to_slide_2",
+        "note": "Slide 1 出示路地宮圖，目標 chunk 自己嘅 hotspot 已經畫出嚟包住該位置，學習者唔使撳位。唔出示 chunk 文字。撳「下一步」先去 Slide 2。"
+      },
+      {
+        "slide": 2,
+        "type": "concept_bubbles",
+        "instruction": "請撳相關嘅概念",
+        "shuffle": true,
+        "order_fixed": false,
+        "bubbles_order_note": "bubbles 陣列次序只係草稿書寫次序：先本 chunk 短概念，再本 chunk 場合譯法，再干擾。顯示次序唔固定。",
+        "bubble_count": 10,
+        "correct_count": 6,
+        "correct_concept_count": 5,
+        "correct_translation_count": 1,
+        "distractor_count": 4,
+        "distractor_count_rule": "保留 v1 已揀嘅其他 chunk 短概念干擾，另外再加正好一個同 passage 其他 chunk 嘅場合譯法。加完之後干擾數：極く、狭い、路地の、少しでも＝4；奥に、ひっそりと＝3；ある、店で、気を抜くと、見落としてしまう＝4。",
+        "bubbles": [
+          {
+            "id": "b1",
+            "text": "紅白相間遮陽棚",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "店で",
+            "source_chunk_id": 7,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b2",
+            "text": "古典小店鋪模型",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "店で",
+            "source_chunk_id": 7,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b3",
+            "text": "一塊厚重的圓形",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "店で",
+            "source_chunk_id": 7,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b4",
+            "text": "「LOCATION / 在此處」",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "店で",
+            "source_chunk_id": 7,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b5",
+            "text": "地標定位針立牌",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "店で",
+            "source_chunk_id": 7,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b6",
+            "text": "係一間…舖，",
+            "correct": true,
+            "role": "correct_passage_translation",
+            "source_chunk": "店で",
+            "source_chunk_id": 7,
+            "source": "this chunk's locked passage contextual translation short name"
+          },
+          {
+            "id": "b7",
+            "text": "垂直混凝土牆壁",
+            "correct": false,
+            "role": "distractor",
+            "source_chunk": "狭い",
+            "source_chunk_id": 2,
+            "source": "accepted short-concept cut of another chunk in the same passage"
+          },
+          {
+            "id": "b8",
+            "text": "一個戴著黑色口罩的石膏人頭雕像",
+            "correct": false,
+            "role": "distractor",
+            "source_chunk": "ひっそりと",
+            "source_chunk_id": 5,
+            "source": "accepted short-concept cut of another chunk in the same passage"
+          },
+          {
+            "id": "b9",
+            "text": "「0.001 ml」的微量標記",
+            "correct": false,
+            "role": "distractor",
+            "source_chunk": "少しでも",
+            "source_chunk_id": 8,
+            "source": "accepted short-concept cut of another chunk in the same passage"
+          },
+          {
+            "id": "b10",
+            "text": "一唔留神就",
+            "correct": false,
+            "role": "distractor_passage_translation",
+            "source_chunk": "気を抜くと",
+            "source_chunk_id": 9,
+            "source": "another chunk's locked passage contextual translation short name"
+          }
+        ],
+        "correct_texts": [
+          "紅白相間遮陽棚",
+          "古典小店鋪模型",
+          "一塊厚重的圓形",
+          "「LOCATION / 在此處」",
+          "地標定位針立牌",
+          "係一間…舖，"
+        ],
+        "interaction": {
+          "check_timing": "immediate_on_tap",
+          "submit_button": false,
+          "on_correct_tap": "bubble_disappears",
+          "on_all_correct_tapped": "go_to_next_question",
+          "on_wrong_tap": "bubble_stays",
+          "wrong_message": "唔啱",
+          "wrong_message_placement": "floating_at_bottom",
+          "on_wrong_do_not_reveal_answer": true
+        },
+        "distractor_concept_count": 3,
+        "distractor_translation_count": 1
+      }
+    ],
+    "screen": {
+      "layout": "two_slides",
+      "slide_1": "memory palace with the target chunk hotspot already drawn",
+      "slide_2": "bubble_space",
+      "show_chunk": false,
+      "show_object_image": false,
+      "note": "Slide 1 出示宮圖同已畫好嘅目標 hotspot，唔出示 chunk 文字。Slide 2 只有 bubbles，說明「請撳相關嘅概念」。"
+    },
+    "instruction": "請撳相關嘅概念",
+    "excluded_joined_chunk": "ひっそりとある",
+    "distractor_selection": {
+      "status": "proposed_not_locked",
+      "rule": "保留 v1 已揀嘅其他 chunk 短概念干擾。另外加正好一個干擾，係同 passage 其他 chunk 嘅場合譯法。唔用本 chunk 自己嘅場合譯法做干擾。新加譯法干擾最好唔好同本題已有短概念干擾來自同一個 chunk。呢個新加譯法揀法未由 Larry 逐個鎖。",
+      "picks": [
+        {
+          "text": "垂直混凝土牆壁",
+          "role": "distractor",
+          "source_chunk": "狭い",
+          "source_chunk_id": 2,
+          "kept_from_v1": true
+        },
+        {
+          "text": "一個戴著黑色口罩的石膏人頭雕像",
+          "role": "distractor",
+          "source_chunk": "ひっそりと",
+          "source_chunk_id": 5,
+          "kept_from_v1": true
+        },
+        {
+          "text": "「0.001 ml」的微量標記",
+          "role": "distractor",
+          "source_chunk": "少しでも",
+          "source_chunk_id": 8,
+          "kept_from_v1": true
+        },
+        {
+          "text": "一唔留神就",
+          "role": "distractor_passage_translation",
+          "source_chunk": "気を抜くと",
+          "source_chunk_id": 9,
+          "kept_from_v1": false,
+          "added_in_revision": 2
+        }
+      ],
+      "added_translation_distractor": {
+        "text": "一唔留神就",
+        "source_chunk": "気を抜くと",
+        "source_chunk_id": 9,
+        "status": "proposed_not_locked"
+      }
+    }
+  },
+  "q43-concept-bubbles-sukoshidemo-v1": {
+    "slides": [
+      {
+        "slide": 1,
+        "type": "palace_hotspot_preview",
+        "type_status": "proposed",
+        "role": "show_target_locus_before_bubbles",
+        "instruction": "邊個bubble同呢個相關？",
+        "instruction_status": "locked",
+        "image": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/main/images/palace-roji.png",
+        "show_memory_palace": true,
+        "show_hotspot": true,
+        "hotspot_already_drawn": true,
+        "learner_taps_hotspot": false,
+        "show_chunk_text": false,
+        "show_chunk": false,
+        "locus": {
+          "source_quiz": "loci-roji-8-v1",
+          "source_url": "https://larryleungtsz.github.io/sentence-group/data/quizzes/loci-roji-8-v1.json",
+          "chunk_id": 8,
+          "chunk": "少しでも",
+          "hotspot": {
+            "left": 78,
+            "top": 46,
+            "width": 9,
+            "height": 18,
+            "unit": "percent"
+          }
+        },
+        "hotspot": {
+          "left": 78,
+          "top": 46,
+          "width": 9,
+          "height": 18,
+          "unit": "percent"
+        },
+        "button": "下一步",
+        "button_status": "locked",
+        "on_button": "go_to_slide_2",
+        "note": "Slide 1 出示路地宮圖，目標 chunk 自己嘅 hotspot 已經畫出嚟包住該位置，學習者唔使撳位。唔出示 chunk 文字。撳「下一步」先去 Slide 2。"
+      },
+      {
+        "slide": 2,
+        "type": "concept_bubbles",
+        "instruction": "請撳相關嘅概念",
+        "shuffle": true,
+        "order_fixed": false,
+        "bubbles_order_note": "bubbles 陣列次序只係草稿書寫次序：先本 chunk 短概念，再本 chunk 場合譯法，再干擾。顯示次序唔固定。",
+        "bubble_count": 9,
+        "correct_count": 5,
+        "correct_concept_count": 4,
+        "correct_translation_count": 1,
+        "distractor_count": 4,
+        "distractor_count_rule": "保留 v1 已揀嘅其他 chunk 短概念干擾，另外再加正好一個同 passage 其他 chunk 嘅場合譯法。加完之後干擾數：極く、狭い、路地の、少しでも＝4；奥に、ひっそりと＝3；ある、店で、気を抜くと、見落としてしまう＝4。",
+        "bubbles": [
+          {
+            "id": "b1",
+            "text": "一柄金屬精密滴管",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "少しでも",
+            "source_chunk_id": 8,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b2",
+            "text": "一滴小到幾乎看不見",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "少しでも",
+            "source_chunk_id": 8,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b3",
+            "text": "極其微小的晶瑩水珠",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "少しでも",
+            "source_chunk_id": 8,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b4",
+            "text": "「0.001 ml」的微量標記",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "少しでも",
+            "source_chunk_id": 8,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b5",
+            "text": "只要…少少",
+            "correct": true,
+            "role": "correct_passage_translation",
+            "source_chunk": "少しでも",
+            "source_chunk_id": 8,
+            "source": "this chunk's locked passage contextual translation short name"
+          },
+          {
+            "id": "b6",
+            "text": "程度達到極限",
+            "correct": false,
+            "role": "distractor",
+            "source_chunk": "極く",
+            "source_chunk_id": 1,
+            "source": "accepted short-concept cut of another chunk in the same passage"
+          },
+          {
+            "id": "b7",
+            "text": "一個長長的深邃木走廊模型",
+            "correct": false,
+            "role": "distractor",
+            "source_chunk": "奥に",
+            "source_chunk_id": 4,
+            "source": "accepted short-concept cut of another chunk in the same passage"
+          },
+          {
+            "id": "b8",
+            "text": "黑色黑框眼鏡",
+            "correct": false,
+            "role": "distractor",
+            "source_chunk": "見落としてしまう",
+            "source_chunk_id": 10,
+            "source": "accepted short-concept cut of another chunk in the same passage"
+          },
+          {
+            "id": "b9",
+            "text": "係一間…舖，",
+            "correct": false,
+            "role": "distractor_passage_translation",
+            "source_chunk": "店で",
+            "source_chunk_id": 7,
+            "source": "another chunk's locked passage contextual translation short name"
+          }
+        ],
+        "correct_texts": [
+          "一柄金屬精密滴管",
+          "一滴小到幾乎看不見",
+          "極其微小的晶瑩水珠",
+          "「0.001 ml」的微量標記",
+          "只要…少少"
+        ],
+        "interaction": {
+          "check_timing": "immediate_on_tap",
+          "submit_button": false,
+          "on_correct_tap": "bubble_disappears",
+          "on_all_correct_tapped": "go_to_next_question",
+          "on_wrong_tap": "bubble_stays",
+          "wrong_message": "唔啱",
+          "wrong_message_placement": "floating_at_bottom",
+          "on_wrong_do_not_reveal_answer": true
+        },
+        "distractor_concept_count": 3,
+        "distractor_translation_count": 1
+      }
+    ],
+    "screen": {
+      "layout": "two_slides",
+      "slide_1": "memory palace with the target chunk hotspot already drawn",
+      "slide_2": "bubble_space",
+      "show_chunk": false,
+      "show_object_image": false,
+      "note": "Slide 1 出示宮圖同已畫好嘅目標 hotspot，唔出示 chunk 文字。Slide 2 只有 bubbles，說明「請撳相關嘅概念」。"
+    },
+    "instruction": "請撳相關嘅概念",
+    "excluded_joined_chunk": "ひっそりとある",
+    "distractor_selection": {
+      "status": "proposed_not_locked",
+      "rule": "保留 v1 已揀嘅其他 chunk 短概念干擾。另外加正好一個干擾，係同 passage 其他 chunk 嘅場合譯法。唔用本 chunk 自己嘅場合譯法做干擾。新加譯法干擾最好唔好同本題已有短概念干擾來自同一個 chunk。呢個新加譯法揀法未由 Larry 逐個鎖。",
+      "picks": [
+        {
+          "text": "程度達到極限",
+          "role": "distractor",
+          "source_chunk": "極く",
+          "source_chunk_id": 1,
+          "kept_from_v1": true
+        },
+        {
+          "text": "一個長長的深邃木走廊模型",
+          "role": "distractor",
+          "source_chunk": "奥に",
+          "source_chunk_id": 4,
+          "kept_from_v1": true
+        },
+        {
+          "text": "黑色黑框眼鏡",
+          "role": "distractor",
+          "source_chunk": "見落としてしまう",
+          "source_chunk_id": 10,
+          "kept_from_v1": true
+        },
+        {
+          "text": "係一間…舖，",
+          "role": "distractor_passage_translation",
+          "source_chunk": "店で",
+          "source_chunk_id": 7,
+          "kept_from_v1": false,
+          "added_in_revision": 2
+        }
+      ],
+      "added_translation_distractor": {
+        "text": "係一間…舖，",
+        "source_chunk": "店で",
+        "source_chunk_id": 7,
+        "status": "proposed_not_locked"
+      }
+    }
+  },
+  "q43-concept-bubbles-kiwonukuto-v1": {
+    "slides": [
+      {
+        "slide": 1,
+        "type": "palace_hotspot_preview",
+        "type_status": "proposed",
+        "role": "show_target_locus_before_bubbles",
+        "instruction": "邊個bubble同呢個相關？",
+        "instruction_status": "locked",
+        "image": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/main/images/palace-roji.png",
+        "show_memory_palace": true,
+        "show_hotspot": true,
+        "hotspot_already_drawn": true,
+        "learner_taps_hotspot": false,
+        "show_chunk_text": false,
+        "show_chunk": false,
+        "locus": {
+          "source_quiz": "loci-roji-9-v1",
+          "source_url": "https://larryleungtsz.github.io/sentence-group/data/quizzes/loci-roji-9-v1.json",
+          "chunk_id": 9,
+          "chunk": "気を抜くと",
+          "hotspot": {
+            "left": 65,
+            "top": 36,
+            "width": 14,
+            "height": 60,
+            "unit": "percent"
+          }
+        },
+        "hotspot": {
+          "left": 65,
+          "top": 36,
+          "width": 14,
+          "height": 60,
+          "unit": "percent"
+        },
+        "button": "下一步",
+        "button_status": "locked",
+        "on_button": "go_to_slide_2",
+        "note": "Slide 1 出示路地宮圖，目標 chunk 自己嘅 hotspot 已經畫出嚟包住該位置，學習者唔使撳位。唔出示 chunk 文字。撳「下一步」先去 Slide 2。"
+      },
+      {
+        "slide": 2,
+        "type": "concept_bubbles",
+        "instruction": "請撳相關嘅概念",
+        "shuffle": true,
+        "order_fixed": false,
+        "bubbles_order_note": "bubbles 陣列次序只係草稿書寫次序：先本 chunk 短概念，再本 chunk 場合譯法，再干擾。顯示次序唔固定。",
+        "bubble_count": 10,
+        "correct_count": 6,
+        "correct_concept_count": 5,
+        "correct_translation_count": 1,
+        "distractor_count": 4,
+        "distractor_count_rule": "保留 v1 已揀嘅其他 chunk 短概念干擾，另外再加正好一個同 passage 其他 chunk 嘅場合譯法。加完之後干擾數：極く、狭い、路地の、少しでも＝4；奥に、ひっそりと＝3；ある、店で、気を抜くと、見落としてしまう＝4。",
+        "bubbles": [
+          {
+            "id": "b1",
+            "text": "一根張得極緊",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "気を抜くと",
+            "source_chunk_id": 9,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b2",
+            "text": "中間出現裂痕",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "気を抜くと",
+            "source_chunk_id": 9,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b3",
+            "text": "有些鬆弛鬆脫的粗麻繩",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "気を抜くと",
+            "source_chunk_id": 9,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b4",
+            "text": "全身肌肉放鬆",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "気を抜くと",
+            "source_chunk_id": 9,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b5",
+            "text": "垂頭喪氣的鬆懈草人雕像",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "気を抜くと",
+            "source_chunk_id": 9,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b6",
+            "text": "一唔留神就",
+            "correct": true,
+            "role": "correct_passage_translation",
+            "source_chunk": "気を抜くと",
+            "source_chunk_id": 9,
+            "source": "this chunk's locked passage contextual translation short name"
+          },
+          {
+            "id": "b7",
+            "text": "夾縫寬度僅能容下一個掌心",
+            "correct": false,
+            "role": "distractor",
+            "source_chunk": "狭い",
+            "source_chunk_id": 2,
+            "source": "accepted short-concept cut of another chunk in the same passage"
+          },
+          {
+            "id": "b8",
+            "text": "「的」的屬性連結",
+            "correct": false,
+            "role": "distractor",
+            "source_chunk": "路地の",
+            "source_chunk_id": 3,
+            "source": "accepted short-concept cut of another chunk in the same passage"
+          },
+          {
+            "id": "b9",
+            "text": "古典小店鋪模型",
+            "correct": false,
+            "role": "distractor",
+            "source_chunk": "店で",
+            "source_chunk_id": 7,
+            "source": "accepted short-concept cut of another chunk in the same passage"
+          },
+          {
+            "id": "b10",
+            "text": "…最入面",
+            "correct": false,
+            "role": "distractor_passage_translation",
+            "source_chunk": "奥に",
+            "source_chunk_id": 4,
+            "source": "another chunk's locked passage contextual translation short name"
+          }
+        ],
+        "correct_texts": [
+          "一根張得極緊",
+          "中間出現裂痕",
+          "有些鬆弛鬆脫的粗麻繩",
+          "全身肌肉放鬆",
+          "垂頭喪氣的鬆懈草人雕像",
+          "一唔留神就"
+        ],
+        "interaction": {
+          "check_timing": "immediate_on_tap",
+          "submit_button": false,
+          "on_correct_tap": "bubble_disappears",
+          "on_all_correct_tapped": "go_to_next_question",
+          "on_wrong_tap": "bubble_stays",
+          "wrong_message": "唔啱",
+          "wrong_message_placement": "floating_at_bottom",
+          "on_wrong_do_not_reveal_answer": true
+        },
+        "distractor_concept_count": 3,
+        "distractor_translation_count": 1
+      }
+    ],
+    "screen": {
+      "layout": "two_slides",
+      "slide_1": "memory palace with the target chunk hotspot already drawn",
+      "slide_2": "bubble_space",
+      "show_chunk": false,
+      "show_object_image": false,
+      "note": "Slide 1 出示宮圖同已畫好嘅目標 hotspot，唔出示 chunk 文字。Slide 2 只有 bubbles，說明「請撳相關嘅概念」。"
+    },
+    "instruction": "請撳相關嘅概念",
+    "excluded_joined_chunk": "ひっそりとある",
+    "distractor_selection": {
+      "status": "proposed_not_locked",
+      "rule": "保留 v1 已揀嘅其他 chunk 短概念干擾。另外加正好一個干擾，係同 passage 其他 chunk 嘅場合譯法。唔用本 chunk 自己嘅場合譯法做干擾。新加譯法干擾最好唔好同本題已有短概念干擾來自同一個 chunk。呢個新加譯法揀法未由 Larry 逐個鎖。",
+      "picks": [
+        {
+          "text": "夾縫寬度僅能容下一個掌心",
+          "role": "distractor",
+          "source_chunk": "狭い",
+          "source_chunk_id": 2,
+          "kept_from_v1": true
+        },
+        {
+          "text": "「的」的屬性連結",
+          "role": "distractor",
+          "source_chunk": "路地の",
+          "source_chunk_id": 3,
+          "kept_from_v1": true
+        },
+        {
+          "text": "古典小店鋪模型",
+          "role": "distractor",
+          "source_chunk": "店で",
+          "source_chunk_id": 7,
+          "kept_from_v1": true
+        },
+        {
+          "text": "…最入面",
+          "role": "distractor_passage_translation",
+          "source_chunk": "奥に",
+          "source_chunk_id": 4,
+          "kept_from_v1": false,
+          "added_in_revision": 2
+        }
+      ],
+      "added_translation_distractor": {
+        "text": "…最入面",
+        "source_chunk": "奥に",
+        "source_chunk_id": 4,
+        "status": "proposed_not_locked"
+      }
+    }
+  },
+  "q43-concept-bubbles-miotoshiteshimau-v1": {
+    "slides": [
+      {
+        "slide": 1,
+        "type": "palace_hotspot_preview",
+        "type_status": "proposed",
+        "role": "show_target_locus_before_bubbles",
+        "instruction": "邊個bubble同呢個相關？",
+        "instruction_status": "locked",
+        "image": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/main/images/palace-roji.png",
+        "show_memory_palace": true,
+        "show_hotspot": true,
+        "hotspot_already_drawn": true,
+        "learner_taps_hotspot": false,
+        "show_chunk_text": false,
+        "show_chunk": false,
+        "locus": {
+          "source_quiz": "loci-roji-10-v1",
+          "source_url": "https://larryleungtsz.github.io/sentence-group/data/quizzes/loci-roji-10-v1.json",
+          "chunk_id": 10,
+          "chunk": "見落としてしまう",
+          "hotspot": {
+            "left": 79,
+            "top": 67,
+            "width": 21,
+            "height": 14,
+            "unit": "percent"
+          }
+        },
+        "hotspot": {
+          "left": 79,
+          "top": 67,
+          "width": 21,
+          "height": 14,
+          "unit": "percent"
+        },
+        "button": "下一步",
+        "button_status": "locked",
+        "on_button": "go_to_slide_2",
+        "note": "Slide 1 出示路地宮圖，目標 chunk 自己嘅 hotspot 已經畫出嚟包住該位置，學習者唔使撳位。唔出示 chunk 文字。撳「下一步」先去 Slide 2。"
+      },
+      {
+        "slide": 2,
+        "type": "concept_bubbles",
+        "instruction": "請撳相關嘅概念",
+        "shuffle": true,
+        "order_fixed": false,
+        "bubbles_order_note": "bubbles 陣列次序只係草稿書寫次序：先本 chunk 短概念，再本 chunk 場合譯法，再干擾。顯示次序唔固定。",
+        "bubble_count": 10,
+        "correct_count": 6,
+        "correct_concept_count": 5,
+        "correct_translation_count": 1,
+        "distractor_count": 4,
+        "distractor_count_rule": "保留 v1 已揀嘅其他 chunk 短概念干擾，另外再加正好一個同 passage 其他 chunk 嘅場合譯法。加完之後干擾數：極く、狭い、路地の、少しでも＝4；奥に、ひっそりと＝3；ある、店で、気を抜くと、見落としてしまう＝4。",
+        "bubbles": [
+          {
+            "id": "b1",
+            "text": "鏡片被厚厚灰塵遮蔽",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "見落としてしまう",
+            "source_chunk_id": 10,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b2",
+            "text": "黑色黑框眼鏡",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "見落としてしまう",
+            "source_chunk_id": 10,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b3",
+            "text": "紅色巨大大叉叉（✖）",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "見落としてしまう",
+            "source_chunk_id": 10,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b4",
+            "text": "眼球圖騰",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "見落としてしまう",
+            "source_chunk_id": 10,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b5",
+            "text": "眼睛掠過卻錯失目標",
+            "correct": true,
+            "role": "correct_concept",
+            "source_chunk": "見落としてしまう",
+            "source_chunk_id": 10,
+            "source": "accepted short-concept cut"
+          },
+          {
+            "id": "b6",
+            "text": "會唔小心睇漏",
+            "correct": true,
+            "role": "correct_passage_translation",
+            "source_chunk": "見落としてしまう",
+            "source_chunk_id": 10,
+            "source": "this chunk's locked passage contextual translation short name"
+          },
+          {
+            "id": "b7",
+            "text": "兩側高樓夾著細長小巷的圖案",
+            "correct": false,
+            "role": "distractor",
+            "source_chunk": "路地の",
+            "source_chunk_id": 3,
+            "source": "accepted short-concept cut of another chunk in the same passage"
+          },
+          {
+            "id": "b8",
+            "text": "箭頭指著漆黑的最底端",
+            "correct": false,
+            "role": "distractor",
+            "source_chunk": "奥に",
+            "source_chunk_id": 4,
+            "source": "accepted short-concept cut of another chunk in the same passage"
+          },
+          {
+            "id": "b9",
+            "text": "一塊厚重的圓形",
+            "correct": false,
+            "role": "distractor",
+            "source_chunk": "店で",
+            "source_chunk_id": 7,
+            "source": "accepted short-concept cut of another chunk in the same passage"
+          },
+          {
+            "id": "b10",
+            "text": "靜靜地",
+            "correct": false,
+            "role": "distractor_passage_translation",
+            "source_chunk": "ひっそりと",
+            "source_chunk_id": 5,
+            "source": "another chunk's locked passage contextual translation short name"
+          }
+        ],
+        "correct_texts": [
+          "鏡片被厚厚灰塵遮蔽",
+          "黑色黑框眼鏡",
+          "紅色巨大大叉叉（✖）",
+          "眼球圖騰",
+          "眼睛掠過卻錯失目標",
+          "會唔小心睇漏"
+        ],
+        "interaction": {
+          "check_timing": "immediate_on_tap",
+          "submit_button": false,
+          "on_correct_tap": "bubble_disappears",
+          "on_all_correct_tapped": "go_to_next_question",
+          "on_wrong_tap": "bubble_stays",
+          "wrong_message": "唔啱",
+          "wrong_message_placement": "floating_at_bottom",
+          "on_wrong_do_not_reveal_answer": true
+        },
+        "distractor_concept_count": 3,
+        "distractor_translation_count": 1
+      }
+    ],
+    "screen": {
+      "layout": "two_slides",
+      "slide_1": "memory palace with the target chunk hotspot already drawn",
+      "slide_2": "bubble_space",
+      "show_chunk": false,
+      "show_object_image": false,
+      "note": "Slide 1 出示宮圖同已畫好嘅目標 hotspot，唔出示 chunk 文字。Slide 2 只有 bubbles，說明「請撳相關嘅概念」。"
+    },
+    "instruction": "請撳相關嘅概念",
+    "excluded_joined_chunk": "ひっそりとある",
+    "distractor_selection": {
+      "status": "proposed_not_locked",
+      "rule": "保留 v1 已揀嘅其他 chunk 短概念干擾。另外加正好一個干擾，係同 passage 其他 chunk 嘅場合譯法。唔用本 chunk 自己嘅場合譯法做干擾。新加譯法干擾最好唔好同本題已有短概念干擾來自同一個 chunk。呢個新加譯法揀法未由 Larry 逐個鎖。",
+      "picks": [
+        {
+          "text": "兩側高樓夾著細長小巷的圖案",
+          "role": "distractor",
+          "source_chunk": "路地の",
+          "source_chunk_id": 3,
+          "kept_from_v1": true
+        },
+        {
+          "text": "箭頭指著漆黑的最底端",
+          "role": "distractor",
+          "source_chunk": "奥に",
+          "source_chunk_id": 4,
+          "kept_from_v1": true
+        },
+        {
+          "text": "一塊厚重的圓形",
+          "role": "distractor",
+          "source_chunk": "店で",
+          "source_chunk_id": 7,
+          "kept_from_v1": true
+        },
+        {
+          "text": "靜靜地",
+          "role": "distractor_passage_translation",
+          "source_chunk": "ひっそりと",
+          "source_chunk_id": 5,
+          "kept_from_v1": false,
+          "added_in_revision": 2
+        }
+      ],
+      "added_translation_distractor": {
+        "text": "靜靜地",
+        "source_chunk": "ひっそりと",
+        "source_chunk_id": 5,
+        "status": "proposed_not_locked"
+      }
+    }
+  }
+}
