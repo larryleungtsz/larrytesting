@@ -1,0 +1,199 @@
+{
+  "status": "draft",
+  "draft_only": true,
+  "not_published_test_site": true,
+  "not_published_prod_site": true,
+  "not_written_to_notion": true,
+  "not_written_to_lucid": true,
+  "not_written_to_official_cqo": true,
+  "not_written_to_memory": true,
+  "not_written_to_stack": true,
+  "drafted_at": "2026-12-12 Asia/Hong_Kong",
+  "quiz_id": "q42-sounding-to-sounding-mnemonic-misede-v1",
+  "q_number": "Q42",
+  "question_title": "Sounding → Sounding Mnemonic",
+  "objective": "sounding_to_sounding_mnemonic",
+  "objective_status": "proposed",
+  "objective_note": "Q42 未有正式 schema／objective id。objective 名同部分欄位係草稿自擬，跟正式站 sounding-roji-1-v1（Q6）、loci-roji-1-v1（Q1）、story-roji-*-v1（Q5）同測試站 q41-sounding-to-meaning-goku-v1 嘅欄位慣例。獨立於 Q6（pronunciation_sounding_select），唔改 Q6。",
+  "level": 1,
+  "variant": 1,
+  "passage": {
+    "name": "路地",
+    "slug": "roji",
+    "notion_url": "https://app.notion.com/p/40e3b2a729568087ba1ef0a1e3c0cb99"
+  },
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 7,
+    "text": "店で",
+    "roman": "misede"
+  },
+  "unit": "one_chunk_one_question",
+  "extra_m_required": false,
+  "slides": [
+    {
+      "slide": 1,
+      "type": "audio_listen",
+      "role": "listen",
+      "instruction": "",
+      "instruction_status": "locked_empty",
+      "instruction_note": "Larry 確認 Slide 1 說明留空（已鎖）。唔填「請聆聽。」或「聽」。",
+      "audio": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/audio/chunk-misede.mp3",
+      "audio_kind": "chunk_audio",
+      "rate": 1,
+      "self_check": false,
+      "show_sounding": false,
+      "show_chunk_text": false,
+      "button": "記住咗",
+      "button_note": "跟 Q6 聽音頁：Q6 正式站 runner 對 pronunciation_sounding_select 首頁 audio_listen 且 self_check=false 顯示「記住咗」，slide.button 唔會被讀。Q42 未有 runner，呢度寫明 button 文字只係草稿資料。",
+      "follows": "Q6 聽音頁結構（sounding-roji-1-v1 slides[0]）",
+      "on_button": "go_to_slide_2",
+      "audio_source": "正式站 Q6 sounding-roji-7-v1 slides[0].audio"
+    },
+    {
+      "slide": 2,
+      "type": "select_image",
+      "role": "pick_sounding_mnemonic_combined_image",
+      "instruction": "揀啱圖",
+      "instruction_status": "locked",
+      "instruction_source": "Larry 經 Question design Bot 轉述：「我Slide 2 *㨂啱圖 *slide 3就『喺圖點啱位』」；原文「㨂」按之前叫法理解為「揀」。",
+      "sounding_mnemonic_means": "結合圖（combined image）",
+      "options_rule": "出示同一個 passage（路地）入面所有有結合圖嘅 chunk 嘅結合圖。",
+      "option_count": 10,
+      "option_count_fixed": false,
+      "shuffle": true,
+      "order_fixed": false,
+      "options_order_note": "options 陣列次序只係草稿書寫次序（跟 passage chunk 次序），唔係顯示次序；顯示次序唔固定。",
+      "options": [
+        {
+          "chunk_id": 1,
+          "chunk": "極く",
+          "image": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/goku-combined-v1.jpeg",
+          "correct": false,
+          "source": "story-roji-1-v1 correct"
+        },
+        {
+          "chunk_id": 2,
+          "chunk": "狭い",
+          "image": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/semai-combined-v1.jpeg",
+          "correct": false,
+          "source": "story-roji-2-v1 correct"
+        },
+        {
+          "chunk_id": 3,
+          "chunk": "路地の",
+          "image": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/roji-no-combined-v2.jpeg",
+          "correct": false,
+          "source": "story-roji-3-v1 correct"
+        },
+        {
+          "chunk_id": 4,
+          "chunk": "奥に",
+          "image": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/oku-ni-combined-v2.jpeg",
+          "correct": false,
+          "source": "story-roji-4-v1 correct"
+        },
+        {
+          "chunk_id": 5,
+          "chunk": "ひっそりと",
+          "image": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/62f8708a725cee0907e15bef7fdf75b3e807f4e9/images/hissori-to-combined-v2.jpeg",
+          "correct": false,
+          "source": "story-roji-5-v1 correct"
+        },
+        {
+          "chunk_id": 6,
+          "chunk": "ある",
+          "image": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/2547574ef92cd0cb0258e42a6d2847a147ab81c5/images/aru-combined.jpg",
+          "correct": false,
+          "source": "冇 story-roji-6（ある冇 Q5）；但 Notion Chunk Lexicon「ある」(locked) Combined image 係呢張，Used in sentences 包括路地 passage 40e3b2a7…；亦係其他 story-roji 嘅 distractor。main/images/aru-combined.jpg 內容相同（sha256 一致）"
+        },
+        {
+          "chunk_id": 7,
+          "chunk": "店で",
+          "image": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/mise-de-combined-v2.jpeg",
+          "correct": true,
+          "source": "story-roji-7-v1 correct"
+        },
+        {
+          "chunk_id": 8,
+          "chunk": "少しでも",
+          "image": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/sukoshi-demo-combined-v2.jpeg",
+          "correct": false,
+          "source": "story-roji-8-v1 correct"
+        },
+        {
+          "chunk_id": 9,
+          "chunk": "気を抜くと",
+          "image": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/ki-o-nuku-to-combined-v2.jpeg",
+          "correct": false,
+          "source": "story-roji-9-v1 correct"
+        },
+        {
+          "chunk_id": 10,
+          "chunk": "見落としてしまう",
+          "image": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/miotoshite-shimau-combined-v3.jpeg",
+          "correct": false,
+          "source": "story-roji-10-v1 correct"
+        }
+      ],
+      "correct": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/mise-de-combined-v2.jpeg",
+      "correct_chunk": "店で",
+      "check_timing": "immediate_on_select",
+      "submit_button": false,
+      "grading": {
+        "on_fail_message": "唔啱",
+        "on_fail_allow_retry": true,
+        "on_fail_do_not_reveal_answer": true
+      },
+      "on_correct": "go_to_slide_3"
+    },
+    {
+      "slide": 3,
+      "type": "tap",
+      "role": "tap_locus_on_memory_palace",
+      "instruction": "喺圖點啱位",
+      "instruction_status": "locked",
+      "instruction_source": "Larry 經 Question design Bot 轉述：「slide 3就『喺圖點啱位』」",
+      "show_only": "memory_palace_image",
+      "image": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/main/images/palace-roji.png",
+      "locus": {
+        "source_quiz": "loci-roji-7-v1",
+        "source_site": "正式站 sentence-group（origin/main 1864f70），並同 https://larryleungtsz.github.io/sentence-group/data/quizzes/loci-roji-1-v1.json 核對，sha256 一致",
+        "chunk_id": 7,
+        "chunk": "店で",
+        "hotspot": {
+          "left": 53,
+          "top": 12,
+          "width": 22,
+          "height": 32,
+          "unit": "percent"
+        }
+      },
+      "hotspot": {
+        "left": 53,
+        "top": 12,
+        "width": 22,
+        "height": 32,
+        "unit": "percent"
+      },
+      "check_timing": "immediate_on_tap",
+      "submit_button": false,
+      "grading": {
+        "on_fail_message": "唔啱",
+        "on_fail_allow_retry": true,
+        "on_fail_do_not_reveal_answer": true
+      },
+      "on_correct": "go_to_next_question"
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_wrong_message_allow_retry_no_reveal",
+    "wrong_message": "唔啱",
+    "note": "唔跟 Q1／Q5 嘅 show_correct_box／show_correct（嗰啲會揭曉正解）。"
+  },
+  "_notes": {
+    "schema_status": "Q42 未有正式 schema；本草稿自擬結構，交 Question design Bot 獨立核對。",
+    "slide1_instruction_runner_caveat": "正式站 runner 嘅 audio_listen 用 slide.instruction || '請聆聽'；如果 Q42 直接沿用，空字串會跌返顯示「請聆聽」。實作時要另外處理先可以做到 Slide 1 留空。本草稿冇改任何 runner。",
+    "aru_included": "ある係路地 passage chunk 6（loci-roji-6-v1），有結合圖 aru-combined.jpg，所以 Slide 2 包括。"
+  }
+}

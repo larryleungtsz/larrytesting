@@ -1,11 +1,12 @@
 /**
  * Q42 sounding_to_sounding_mnemonic on the test site.
- * One chunk, 極く, three slides. Separate from Q6.
+ * Ten chunks, 極く through 見落としてしまう, three slides each. Separate from Q6.
  *   node test/sounding-to-sounding-mnemonic.test.js
  */
 'use strict';
 
 const assert = require('assert');
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 
@@ -19,7 +20,7 @@ const PALACE = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/ma
 const GOKU_IMAGE = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/goku-combined-v1.jpeg';
 const ARU_IMAGE = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/2547574ef92cd0cb0258e42a6d2847a147ab81c5/images/aru-combined.jpg';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
-const CACHE = '20261212q42goku';
+const CACHE = '20261212q42rest';
 const CHUNK_NAMES = ['極く', '狭い', '路地の', '奥に', 'ひっそりと', 'ある', '店で', '少しでも', '気を抜くと', '見落としてしまう'];
 const Q39 = [
   'q39-cloze-speak-chunk-goku-v1',
@@ -342,7 +343,16 @@ test('published 極く quiz keeps the locked slides and stays beside ある', fu
   const ids = manifest.quizzes.map(function (meta) { return meta.quiz_id; });
   assert.deepStrictEqual(ids, [
     'pronunciation-contrast-aru-v1',
-    QUIZ_ID,
+    'q42-sounding-to-sounding-mnemonic-goku-v1',
+    'q42-sounding-to-sounding-mnemonic-semai-v1',
+    'q42-sounding-to-sounding-mnemonic-rojino-v1',
+    'q42-sounding-to-sounding-mnemonic-okuni-v1',
+    'q42-sounding-to-sounding-mnemonic-hissorito-v1',
+    'q42-sounding-to-sounding-mnemonic-aru-v1',
+    'q42-sounding-to-sounding-mnemonic-misede-v1',
+    'q42-sounding-to-sounding-mnemonic-sukoshidemo-v1',
+    'q42-sounding-to-sounding-mnemonic-kiwonukuto-v1',
+    'q42-sounding-to-sounding-mnemonic-miotoshiteshimau-v1',
   ]);
   const row = manifest.quizzes.filter(function (meta) { return meta.quiz_id === QUIZ_ID; })[0];
   assert.strictEqual(row.objective, 'sounding_to_sounding_mnemonic');
@@ -376,8 +386,17 @@ test('published 極く quiz keeps the locked slides and stays beside ある', fu
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
-    QUIZ_ID,
+    'q42-sounding-to-sounding-mnemonic-goku-v1',
+    'q42-sounding-to-sounding-mnemonic-semai-v1',
+    'q42-sounding-to-sounding-mnemonic-rojino-v1',
+    'q42-sounding-to-sounding-mnemonic-okuni-v1',
+    'q42-sounding-to-sounding-mnemonic-hissorito-v1',
     'pronunciation-contrast-aru-v1',
+    'q42-sounding-to-sounding-mnemonic-aru-v1',
+    'q42-sounding-to-sounding-mnemonic-misede-v1',
+    'q42-sounding-to-sounding-mnemonic-sukoshidemo-v1',
+    'q42-sounding-to-sounding-mnemonic-kiwonukuto-v1',
+    'q42-sounding-to-sounding-mnemonic-miotoshiteshimau-v1',
   ]);
   assert.strictEqual(QuizRunner.audioListenAdvanceLabel(
     { objective: 'pronunciation_sounding_select' },
@@ -587,6 +606,168 @@ test('Q6 still says 記住咗 and other quizzes keep their wrong text', function
   assert.strictEqual(findAll(tapQuiz.host, function (node) {
     return node.className.indexOf('hotspot-hint') !== -1;
   }).length, 1);
+});
+
+const REST = [
+  {
+    id: 'q42-sounding-to-sounding-mnemonic-semai-v1',
+    chunkId: 2,
+    text: '狭い',
+    audio: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-semai.mp3',
+    image: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/semai-combined-v1.jpeg',
+    hotspot: { left: 42, top: 38, width: 4, height: 27, unit: 'percent' },
+    sha256: '89579c3fe006498fd9a76c33256dda1e653eeac159b39ea3c2ddf88661e4e28d',
+  },
+  {
+    id: 'q42-sounding-to-sounding-mnemonic-rojino-v1',
+    chunkId: 3,
+    text: '路地の',
+    audio: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-rojino.mp3',
+    image: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/roji-no-combined-v2.jpeg',
+    hotspot: { left: 84, top: 6, width: 15, height: 50, unit: 'percent' },
+    sha256: '3f6b3ce75b404f0f7e558ef77d8ec1c9d4aa9b4da875bc0ec566bf0b84b63249',
+  },
+  {
+    id: 'q42-sounding-to-sounding-mnemonic-okuni-v1',
+    chunkId: 4,
+    text: '奥に',
+    audio: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-okuni.mp3',
+    image: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/oku-ni-combined-v2.jpeg',
+    hotspot: { left: 22, top: 22, width: 14, height: 28, unit: 'percent' },
+    sha256: '8014641329652874f864ebd99f70bd9346e3cb467e7bba86cdac55e0c1b5dffd',
+  },
+  {
+    id: 'q42-sounding-to-sounding-mnemonic-hissorito-v1',
+    chunkId: 5,
+    text: 'ひっそりと',
+    audio: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/4bc4cf9c58f31df39548b5b584c66c11145a3578/audio/chunk-hissorito.mp3',
+    image: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/62f8708a725cee0907e15bef7fdf75b3e807f4e9/images/hissori-to-combined-v2.jpeg',
+    hotspot: { left: 34, top: 42, width: 8, height: 24, unit: 'percent' },
+    sha256: 'f35c93e554fa8ed026ec8a46b6838615064288f12349b910f0600d8c4897924e',
+  },
+  {
+    id: 'q42-sounding-to-sounding-mnemonic-aru-v1',
+    chunkId: 6,
+    text: 'ある',
+    audio: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/audio/chunk-aru.mp3',
+    image: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/2547574ef92cd0cb0258e42a6d2847a147ab81c5/images/aru-combined.jpg',
+    hotspot: { left: 50, top: 69, width: 15, height: 14, unit: 'percent' },
+    sha256: 'ebfd28a33ea39b96eb0238ece2016e88c8fb046fe604bf6808fbf68b8c780b49',
+  },
+  {
+    id: 'q42-sounding-to-sounding-mnemonic-misede-v1',
+    chunkId: 7,
+    text: '店で',
+    audio: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/audio/chunk-misede.mp3',
+    image: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/mise-de-combined-v2.jpeg',
+    hotspot: { left: 53, top: 12, width: 22, height: 32, unit: 'percent' },
+    sha256: 'f27b67b0cc28bc0fd853c4eaab045086feaaea3fe633b2c329e80eec43057182',
+  },
+  {
+    id: 'q42-sounding-to-sounding-mnemonic-sukoshidemo-v1',
+    chunkId: 8,
+    text: '少しでも',
+    audio: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-sukoshidemo.mp3',
+    image: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/sukoshi-demo-combined-v2.jpeg',
+    hotspot: { left: 78, top: 46, width: 9, height: 18, unit: 'percent' },
+    sha256: 'a651d497020ec6db333165e85a42e8fc157bf163b7eabd4f0f27fb0dbc4b65a5',
+  },
+  {
+    id: 'q42-sounding-to-sounding-mnemonic-kiwonukuto-v1',
+    chunkId: 9,
+    text: '気を抜くと',
+    audio: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-kiwonukuto.mp3',
+    image: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/ki-o-nuku-to-combined-v2.jpeg',
+    hotspot: { left: 65, top: 36, width: 14, height: 60, unit: 'percent' },
+    sha256: '3e8830150e1e337558ebc59ea144458444f3931f1bfe2a5143ad365d164d3511',
+  },
+  {
+    id: 'q42-sounding-to-sounding-mnemonic-miotoshiteshimau-v1',
+    chunkId: 10,
+    text: '見落としてしまう',
+    audio: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-miotoshiteshimau.mp3',
+    image: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/miotoshite-shimau-combined-v3.jpeg',
+    hotspot: { left: 79, top: 67, width: 21, height: 14, unit: 'percent' },
+    sha256: '65497f8b1e055925135392f86f5e683d5ca7d91dd6306a7dfa0bad4e2b4640ed',
+  },
+];
+
+function pointInside(hotspot, x, y) {
+  return x >= hotspot.left &&
+    x <= hotspot.left + hotspot.width &&
+    y >= hotspot.top &&
+    y <= hotspot.top + hotspot.height;
+}
+
+test('the other nine Q42 quizzes keep their own audio, image, and locus', function () {
+  const manifest = JSON.parse(read('data/manifest.json'));
+  function play(spec) {
+    const rel = 'data/quizzes/' + spec.id + '.json';
+    const bytes = fs.readFileSync(path.join(root, rel));
+    const hash = crypto.createHash('sha256').update(bytes).digest('hex');
+    assert.strictEqual(hash, spec.sha256, spec.id);
+    const quiz = JSON.parse(bytes.toString('utf8'));
+    assert.strictEqual(quiz.quiz_id, spec.id);
+    assert.strictEqual(quiz.objective, 'sounding_to_sounding_mnemonic');
+    assert.strictEqual(quiz.chunk.id, spec.chunkId);
+    assert.strictEqual(quiz.chunk.text, spec.text);
+    assert.strictEqual(quiz.slides[0].instruction, '');
+    assert.strictEqual(quiz.slides[0].audio, spec.audio);
+    assert.strictEqual(quiz.slides[0].button, '記住咗');
+    assert.strictEqual(quiz.slides[1].instruction, '揀啱圖');
+    assert.strictEqual(quiz.slides[1].options.length, 10);
+    const correct = quiz.slides[1].options.filter(function (opt) { return opt.correct === true; });
+    assert.strictEqual(correct.length, 1);
+    assert.strictEqual(correct[0].image, spec.image);
+    assert.strictEqual(correct[0].chunk, spec.text);
+    assert.ok(quiz.slides[1].options.some(function (opt) {
+      return opt.image === ARU_IMAGE;
+    }));
+    assert.strictEqual(quiz.slides[2].instruction, '喺圖點啱位');
+    assert.deepStrictEqual(quiz.slides[2].hotspot, spec.hotspot);
+    assert.strictEqual(quiz.slides[2].grading.on_fail_message, '唔啱');
+    assert.strictEqual(quiz.slides[2].grading.on_fail_do_not_reveal_answer, true);
+    const meta = manifest.quizzes.filter(function (row) { return row.quiz_id === spec.id; })[0];
+    assert.strictEqual(meta.chunk_id, spec.chunkId);
+    assert.strictEqual(meta.objective, 'sounding_to_sounding_mnemonic');
+    assert.strictEqual(meta.file, rel);
+    const view = runQuiz(quiz);
+    const host = view.host;
+    assert.strictEqual(joined(host).indexOf('請聆聽'), -1);
+    assert.ok(buttonByText(host, '記住咗'));
+    assert.strictEqual(findAll(host, function (node) { return node.tagName === 'AUDIO'; })[0].src, spec.audio);
+    assertNoChunkNames(host);
+    buttonByText(host, '記住咗').click();
+    assert.ok(texts(host).indexOf('揀啱圖') !== -1);
+    const pics = images(host);
+    assert.strictEqual(pics.length, 10);
+    assert.ok(pics.some(function (img) { return img.src === ARU_IMAGE; }));
+    const wrong = pics.filter(function (img) { return img.src !== spec.image; })[0];
+    wrong.parentNode.click();
+    assert.ok(texts(host).indexOf('唔啱') !== -1);
+    assert.ok(joined(host).indexOf('步驟 2/3') !== -1);
+    assert.strictEqual(findAll(host, function (node) { return node.className.indexOf('hotspot-hint') !== -1; }).length, 0);
+    images(host).filter(function (img) { return img.src === spec.image; })[0].parentNode.click();
+    assert.ok(texts(host).indexOf('喺圖點啱位') !== -1);
+    const palace = images(host)[0];
+    assert.strictEqual(palace.src, PALACE);
+    palace.clickAt(1, 1);
+    assert.ok(pointInside(spec.hotspot, 1, 1) === false, spec.id);
+    assert.ok(texts(host).indexOf('唔啱') !== -1);
+    assert.ok(joined(host).indexOf('步驟 3/3') !== -1);
+    assert.strictEqual(findAll(host, function (node) { return node.className.indexOf('hotspot-hint') !== -1; }).length, 0);
+    assert.strictEqual(view.passed.n, 0);
+    palace.clickAt(spec.hotspot.left + spec.hotspot.width / 2, spec.hotspot.top + spec.hotspot.height / 2);
+    return new Promise(function (resolve) {
+      setTimeout(function () {
+        assert.strictEqual(view.passed.n, 1, spec.id);
+        resolve();
+      }, 500);
+    });
+  }
+  return REST.reduce(function (chain, spec) {
+    return chain.then(function () { return play(spec); });
+  }, Promise.resolve());
 });
 
 runQueue().then(function () {
