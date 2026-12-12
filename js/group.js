@@ -19,8 +19,8 @@
       : Promise.resolve();
   const [groupsRes, manifestRes, scheduleRes] = await Promise.all([
     fetch('data/groups.json'),
-    fetch('data/manifest.json?v=20261214q43off'),
-    fetch('data/schedule.json?v=20261214q43off'),
+    fetch('data/manifest.json?v=20261215q44'),
+    fetch('data/schedule.json?v=20261215q44'),
     syncReady,
   ]);
   const groupsData = await groupsRes.json();
@@ -43,6 +43,7 @@
   const SOUNDING_MEANING_HEADING = '音 Sounding → 詞meaning';
   const SOUNDING_MNEMONIC_HEADING = 'Sounding → Sounding Mnemonic';
   const CONCEPT_BUBBLES_HEADING = '概念 Bubbles';
+  const HEAR_TAP_HEADING = '聽到就撳';
   const YUE_EXAMPLE_HEADING = '譯法 → 揀返廣東話例子 (Q36)';
   const MIXED_PICK_HEADING = '譯法 → 揀返日廣混合句';
   const MIXED_CLASSIFY_HEADING = '廣日混合句 → 分類去唔同譯法';
@@ -81,6 +82,7 @@
     else if (quiz && quiz.objective === 'sounding_to_meaning') titleEl.textContent = SOUNDING_MEANING_HEADING;
     else if (quiz && quiz.objective === 'sounding_to_sounding_mnemonic') titleEl.textContent = SOUNDING_MNEMONIC_HEADING;
     else if (quiz && quiz.objective === 'concept_bubbles') titleEl.textContent = CONCEPT_BUBBLES_HEADING;
+    else if (quiz && quiz.objective === 'hear_and_tap') titleEl.textContent = HEAR_TAP_HEADING;
     else if (quiz && quiz.objective === 'yifa_to_yue_example') titleEl.textContent = YUE_EXAMPLE_HEADING;
     else if (quiz && quiz.objective === 'yifa_to_mixed_sentence_pick') titleEl.textContent = MIXED_PICK_HEADING;
     else if (quiz && quiz.objective === 'mixed_sentence_to_yifa_classification') titleEl.textContent = MIXED_CLASSIFY_HEADING;
@@ -403,6 +405,7 @@
       else if (objectiveLabel === 'sounding_to_meaning') objectiveLabel = SOUNDING_MEANING_HEADING;
       else if (objectiveLabel === 'sounding_to_sounding_mnemonic') objectiveLabel = SOUNDING_MNEMONIC_HEADING;
       else if (objectiveLabel === 'concept_bubbles') objectiveLabel = CONCEPT_BUBBLES_HEADING;
+      else if (objectiveLabel === 'hear_and_tap') objectiveLabel = HEAR_TAP_HEADING;
       else if (objectiveLabel === 'yifa_to_yue_example') objectiveLabel = YUE_EXAMPLE_HEADING;
       else if (objectiveLabel === 'yifa_to_mixed_sentence_pick') objectiveLabel = MIXED_PICK_HEADING;
       else if (objectiveLabel === 'mixed_sentence_to_yifa_classification') objectiveLabel = MIXED_CLASSIFY_HEADING;
@@ -483,10 +486,11 @@
     if (file.indexOf('q37-') !== -1 && file.indexOf('mixed-classify') !== -1) return '?v=20261208q37off';
     if (file.indexOf('q38-') !== -1) return '?v=20261211q40off';
     if (file.indexOf('q39-cloze-speak-chunk-') !== -1) return '?v=20261211q40off';
-    if (file.indexOf('q40-') !== -1 && file.indexOf('mixed-chunk-meaning-') !== -1) return '?v=20261214q43off';
-    if (file.indexOf('q41-sounding-to-meaning-') !== -1) return '?v=20261214q43off';
-    if (file.indexOf('q42-sounding-to-sounding-mnemonic-') !== -1) return '?v=20261214q43off';
-    if (file.indexOf('q43-concept-bubbles-') !== -1) return '?v=20261214q43off';
+    if (file.indexOf('q40-') !== -1 && file.indexOf('mixed-chunk-meaning-') !== -1) return '?v=20261215q44';
+    if (file.indexOf('q41-sounding-to-meaning-') !== -1) return '?v=20261215q44';
+    if (file.indexOf('q42-sounding-to-sounding-mnemonic-') !== -1) return '?v=20261215q44';
+    if (file.indexOf('q43-concept-bubbles-') !== -1) return '?v=20261215q44';
+    if (file.indexOf('q44-hear-tap-') !== -1) return '?v=20261215q44';
     return '';
   }
 
@@ -604,8 +608,24 @@
     renderQueue();
   });
 
+  function unlockPracticeAudio() {
+    // A user gesture has to start audio before a later play() is allowed.
+    // The quiz JSON is fetched after this click, so the excerpt itself
+    // cannot be the gesture. This silent clip only unlocks playback.
+    try {
+      var unlock = document.createElement('audio');
+      unlock.setAttribute('playsinline', '');
+      unlock.src = 'data:audio/wav;base64,UklGRjQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YRAAAAAAAAAAAAAAAAAAAAAAAAAA';
+      var played = unlock.play();
+      if (played && typeof played.then === 'function') {
+        played.then(function () {}, function () {});
+      }
+    } catch (errUnlock) { /* the quiz still has a tap fallback if this is blocked */ }
+  }
+
   const startBtn = document.getElementById('start-btn');
   startBtn.addEventListener('click', () => {
+    unlockPracticeAudio();
     startBtn.setAttribute('data-practice-started', '1');
     startBtn.hidden = true;
     var firstObjective = queue[0] && queue[0].meta && queue[0].meta.objective;
@@ -622,7 +642,8 @@
       firstObjective === 'yifa_grid_memory_palace' ||
       firstObjective === 'sounding_to_meaning' ||
       firstObjective === 'sounding_to_sounding_mnemonic' ||
-      firstObjective === 'concept_bubbles'
+      firstObjective === 'concept_bubbles' ||
+      firstObjective === 'hear_and_tap'
     ) {
       showRunningTitle(queue[0].meta);
     }

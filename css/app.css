@@ -1081,6 +1081,41 @@ button.palace-cell { cursor: pointer; width: 100%; }
 .palace-cell.colored { color: #fff; }
 .palace-next { width: 100%; min-height: 48px; }
 
+.hear-tap-target {
+  font-size: 2.75rem;
+  font-weight: 700;
+  text-align: center;
+  margin: 1.25rem 0 0.75rem;
+  letter-spacing: 0.04em;
+}
+.hear-tap-sentence {
+  font-size: 1.35rem;
+  line-height: 1.55;
+  text-align: center;
+  margin: 0.75rem 0 0.25rem;
+}
+.hear-tap-button,
+.hear-tap-next {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 0.75rem;
+  font-size: 1.35rem;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.hear-tap-audio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .test-site-banner {
   position: fixed;
   top: 0;

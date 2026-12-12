@@ -118,6 +118,19 @@
   var CONCEPT_BUBBLES_PREVIEW_BUTTON = '下一步';
   var CONCEPT_BUBBLES_INSTRUCTION = '請撳相關嘅概念';
   var CONCEPT_BUBBLES_FAIL_MESSAGE = '唔啱';
+  // Q44. Independent of Q9 type 2 「聽到就撳」. Official objective id is
+  // still pending. One chunk, one question. Each run draws 2 of 5
+  // excerpt-start clips. The target writing stays 極く; the reading ごく
+  // is not a prompt. Judgement uses audio.currentTime (file seconds),
+  // so a slower playbackRate does not move the window.
+  var HEAR_TAP_OBJECTIVE = 'hear_and_tap';
+  var HEAR_TAP_STEP_LABEL = '聽到就撳';
+  var HEAR_TAP_INSTRUCTION = '聽到呢個字就要撳';
+  var HEAR_TAP_TARGET = '極く';
+  var HEAR_TAP_BUTTON = '撳';
+  var HEAR_TAP_NEXT_LABEL = '下一題';
+  var HEAR_TAP_DRAW_COUNT = 2;
+  var HEAR_TAP_RATES = [1, 0.5, 0.25];
   var CLOZE_NEXT_LABEL = '下一題';
   // Flag plus the short text 日文. The flag is never shown alone.
   var NAME_SPOKEN_PROMPT_LABEL = YIFA_JP_FLAG + ' 日文';
@@ -168,6 +181,7 @@
     sounding_to_meaning: SOUNDING_MEANING_STEP_LABEL,
     sounding_to_sounding_mnemonic: SOUNDING_MNEMONIC_STEP_LABEL,
     concept_bubbles: CONCEPT_BUBBLES_STEP_LABEL,
+    hear_and_tap: HEAR_TAP_STEP_LABEL,
     yifa_to_yue_example: YUE_EXAMPLE_STEP_LABEL,
     yifa_grid_memory_palace: PALACE_STEP_LABEL,
     youglish_listen: 'YouGlish 聆聽',
@@ -187,6 +201,7 @@
     if (key === SOUNDING_MEANING_OBJECTIVE) return SOUNDING_MEANING_STEP_LABEL;
     if (key === SOUNDING_MNEMONIC_OBJECTIVE) return SOUNDING_MNEMONIC_STEP_LABEL;
     if (key === CONCEPT_BUBBLES_OBJECTIVE) return CONCEPT_BUBBLES_STEP_LABEL;
+    if (key === HEAR_TAP_OBJECTIVE) return HEAR_TAP_STEP_LABEL;
     var named = quiz && (quiz.objective_name || quiz.objective_label || quiz.objective_title);
     if (named != null && String(named).trim()) named = String(named).trim();
     else named = OBJECTIVE_LABELS[key] || '';
@@ -1977,6 +1992,83 @@
     return slides;
   }
 
+  /**
+   * Rate after this many misses on the current sentence. 0 misses is the
+   * opening 1.0×. The ladder stops at 0.25×.
+   */
+  function hearTapRateForMisses(misses) {
+    var n = Number(misses);
+    if (!isFinite(n) || n < 0) n = 0;
+    n = Math.floor(n);
+    if (n >= HEAR_TAP_RATES.length) n = HEAR_TAP_RATES.length - 1;
+    return HEAR_TAP_RATES[n];
+  }
+
+  /**
+   * Inclusive file-time window. valid_file_end is already target end plus
+   * 0.5 seconds. Playback rate does not change these seconds.
+   */
+  function hearTapWindowHit(timeSec, startSec, endSec) {
+    var t = Number(timeSec);
+    var start = Number(startSec);
+    var end = Number(endSec);
+    if (!isFinite(t) || !isFinite(start) || !isFinite(end)) return false;
+    return t >= start && t <= end;
+  }
+
+  /**
+   * Draw `count` different bank items. random is Math.random unless a test
+   * passes a function. The bank array is not reordered.
+   */
+  function drawHearTapItems(items, random, count) {
+    var pool = [];
+    (items || []).forEach(function (item) {
+      if (item) pool.push(item);
+    });
+    var rand = typeof random === 'function' ? random : Math.random;
+    for (var i = pool.length - 1; i > 0; i--) {
+      var j = Math.floor(rand() * (i + 1));
+      if (j < 0) j = 0;
+      if (j > i) j = i;
+      var tmp = pool[i];
+      pool[i] = pool[j];
+      pool[j] = tmp;
+    }
+    var n = count == null ? HEAR_TAP_DRAW_COUNT : Number(count);
+    if (!isFinite(n) || n < 0) n = 0;
+    n = Math.floor(n);
+    if (n > pool.length) n = pool.length;
+    return pool.slice(0, n);
+  }
+
+  /**
+   * Q44: two hear-and-tap slides drawn from the five-sentence bank.
+   * The prompt writing is always 極く. The sentence stays off the slide
+   * object that the renderer shows until a hit; it is stored for that reveal.
+   * No Cantonese field is copied onto the slide.
+   */
+  function hearTapSlides(quiz, random) {
+    var bank = [];
+    ((quiz && quiz.items) || []).forEach(function (item) {
+      if (!item || item.sentence == null || String(item.sentence) === '') return;
+      if (!item.file) return;
+      bank.push(item);
+    });
+    var drawn = drawHearTapItems(bank, random, HEAR_TAP_DRAW_COUNT);
+    return drawn.map(function (item) {
+      return {
+        type: 'hear_and_tap',
+        instruction: HEAR_TAP_INSTRUCTION,
+        target_writing: HEAR_TAP_TARGET,
+        sentence: String(item.sentence),
+        audio: String(item.file),
+        valid_file_start: Number(item.valid_file_start),
+        valid_file_end: Number(item.valid_file_end),
+        n: item.n,
+      };
+    });
+  }
+
   function prepareSlides(quiz) {
     if (!quiz) return [];
     var slides;
@@ -1991,6 +2083,7 @@
     else if (quiz.objective === SOUNDING_MEANING_OBJECTIVE) slides = soundingToMeaningSlides(quiz);
     else if (quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE) slides = soundingToMnemonicSlides(quiz);
     else if (quiz.objective === CONCEPT_BUBBLES_OBJECTIVE) slides = conceptBubbleSlides(quiz);
+    else if (quiz.objective === HEAR_TAP_OBJECTIVE) slides = hearTapSlides(quiz);
     else if (quiz.objective === YUE_EXAMPLE_OBJECTIVE) slides = yifaToYueExampleSlides(quiz);
     else if (quiz.objective === MIXED_PICK_OBJECTIVE) slides = yifaToMixedPickSlides(quiz);
     else if (quiz.objective === PALACE_OBJECTIVE) slides = yifaGridPalaceSlides(quiz);
@@ -4184,10 +4277,16 @@
     let disposeRecorder = null;
     let disposeHighlight = null;
     let soundingAudio = null;
+    let hearTapAudio = null;
     function releaseSoundingAudio() {
       if (!soundingAudio) return;
       try { soundingAudio.pause(); } catch (errAudio) { /* leaving the question stops the chunk */ }
       soundingAudio = null;
+    }
+    function releaseHearTapAudio() {
+      if (!hearTapAudio) return;
+      try { hearTapAudio.pause(); } catch (errHear) { /* leaving the sentence stops the clip */ }
+      hearTapAudio = null;
     }
     const status = el('div', 'quiz-status');
     const body = el('div', 'quiz-body');
@@ -4207,6 +4306,7 @@
       else if (quiz.objective === SOUNDING_MEANING_OBJECTIVE) objectiveText = SOUNDING_MEANING_STEP_LABEL;
       else if (quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE) objectiveText = SOUNDING_MNEMONIC_STEP_LABEL;
       else if (quiz.objective === CONCEPT_BUBBLES_OBJECTIVE) objectiveText = CONCEPT_BUBBLES_STEP_LABEL;
+      else if (quiz.objective === HEAR_TAP_OBJECTIVE) objectiveText = HEAR_TAP_STEP_LABEL;
       else if (quiz.objective === YUE_EXAMPLE_OBJECTIVE) objectiveText = YUE_EXAMPLE_STEP_LABEL;
       else if (quiz.objective === MIXED_PICK_OBJECTIVE) objectiveText = MIXED_PICK_STEP_LABEL;
       else if (quiz.objective === MIXED_CLASSIFY_OBJECTIVE) objectiveText = MIXED_CLASSIFY_STEP_LABEL;
@@ -5319,9 +5419,125 @@
       body.appendChild(submit);
     }
 
+    function mountHearAndTap(slide) {
+      var rateIndex = 0;
+      var activeGen = 0;
+      var activeRate = hearTapRateForMisses(0);
+      var armTap = false;
+      var awaitingGesture = false;
+      var settled = false;
+      var audio = document.createElement('audio');
+      audio.className = 'hear-tap-audio';
+      audio.preload = 'auto';
+      audio.controls = false;
+      audio.setAttribute('playsinline', '');
+      audio.setAttribute('aria-hidden', 'true');
+      audio.src = slide.audio || '';
+      hearTapAudio = audio;
+      body.appendChild(audio);
+      body.appendChild(el('p', 'instruction', HEAR_TAP_INSTRUCTION));
+      var target = el('p', 'hear-tap-target', HEAR_TAP_TARGET);
+      body.appendChild(target);
+      var sentenceEl = el('p', 'hear-tap-sentence', '');
+      sentenceEl.hidden = true;
+      body.appendChild(sentenceEl);
+      var tap = el('button', 'btn btn-primary hear-tap-button', HEAR_TAP_BUTTON);
+      tap.type = 'button';
+      body.appendChild(tap);
+      var nextBtn = el('button', 'btn btn-primary hear-tap-next', HEAR_TAP_NEXT_LABEL);
+      nextBtn.type = 'button';
+      nextBtn.hidden = true;
+      body.appendChild(nextBtn);
+
+      function applyRate(rate) {
+        activeRate = rate;
+        tap.setAttribute('data-rate', String(rate));
+        try { audio.playbackRate = rate; } catch (errRate) { /* some browsers reject the rate until play */ }
+        try { audio.defaultPlaybackRate = rate; } catch (errDefault) { /* ignore */ }
+      }
+
+      function beginPlay() {
+        if (settled) return;
+        activeGen += 1;
+        var gen = activeGen;
+        armTap = false;
+        awaitingGesture = false;
+        applyRate(hearTapRateForMisses(rateIndex));
+        try { audio.currentTime = 0; } catch (errSeek) { /* metadata may not be ready yet */ }
+        function onEnded() {
+          audio.removeEventListener('ended', onEnded);
+          if (gen !== activeGen || settled) return;
+          if (!armTap) {
+            awaitingGesture = true;
+            return;
+          }
+          armTap = false;
+          rateIndex = Math.min(rateIndex + 1, HEAR_TAP_RATES.length - 1);
+          beginPlay();
+        }
+        audio.addEventListener('ended', onEnded);
+        var result = null;
+        try { result = audio.play(); } catch (errPlay) { result = null; }
+        if (result && typeof result.then === 'function') {
+          result.then(function () {
+            if (gen !== activeGen || settled) return;
+            armTap = true;
+            awaitingGesture = false;
+            applyRate(hearTapRateForMisses(rateIndex));
+          }, function () {
+            if (gen !== activeGen || settled) return;
+            armTap = false;
+            awaitingGesture = true;
+          });
+        } else {
+          armTap = true;
+        }
+      }
+
+      audio.addEventListener('playing', function () {
+        if (settled) return;
+        armTap = true;
+        awaitingGesture = false;
+        applyRate(activeRate);
+      });
+
+      tap.addEventListener('click', function () {
+        if (settled) return;
+        if (!armTap) {
+          beginPlay();
+          return;
+        }
+        var t = Number(audio.currentTime);
+        armTap = false;
+        if (hearTapWindowHit(t, slide.valid_file_start, slide.valid_file_end)) {
+          settled = true;
+          activeGen += 1;
+          try { audio.pause(); } catch (errPause) { /* the clip can stop once the hit is in */ }
+          sentenceEl.textContent = slide.sentence == null ? '' : String(slide.sentence);
+          sentenceEl.hidden = false;
+          tap.hidden = true;
+          nextBtn.hidden = false;
+          return;
+        }
+        try { audio.pause(); } catch (errMiss) { /* restart from the beginning */ }
+        rateIndex = Math.min(rateIndex + 1, HEAR_TAP_RATES.length - 1);
+        beginPlay();
+      });
+
+      nextBtn.addEventListener('click', function () {
+        if (!settled) return;
+        try { audio.pause(); } catch (errNext) { /* the next sentence starts clean */ }
+        idx++;
+        renderSlide();
+      });
+
+      beginPlay();
+    }
+
     function renderSlide() {
       releaseRecorder();
       releaseSoundingAudio();
+      releaseHearTapAudio();
       if (disposeHighlight) {
         disposeHighlight();
         disposeHighlight = null;
@@ -6439,6 +6655,14 @@
         return;
       }
 
+      if (type === 'hear_and_tap') {
+        // Excerpt-start clip. Tap is judged on file time. A miss only
+        // slows the next play. No floating wrong-answer oval. The
+        // Japanese sentence stays hidden until a hit. No translation.
+        mountHearAndTap(slide);
+        return;
+      }
+
       if (type === 'concept_bubbles') {
         // Bubbles only. Check on tap. No submit. Correct bubbles leave the
         // screen. A wrong bubble stays, and 「唔啱」 floats at the bottom
@@ -6571,6 +6795,18 @@
     CONCEPT_BUBBLES_INSTRUCTION: CONCEPT_BUBBLES_INSTRUCTION,
     CONCEPT_BUBBLES_FAIL_MESSAGE: CONCEPT_BUBBLES_FAIL_MESSAGE,
     conceptBubbleSlides: conceptBubbleSlides,
+    HEAR_TAP_OBJECTIVE: HEAR_TAP_OBJECTIVE,
+    HEAR_TAP_STEP_LABEL: HEAR_TAP_STEP_LABEL,
+    HEAR_TAP_INSTRUCTION: HEAR_TAP_INSTRUCTION,
+    HEAR_TAP_TARGET: HEAR_TAP_TARGET,
+    HEAR_TAP_BUTTON: HEAR_TAP_BUTTON,
+    HEAR_TAP_NEXT_LABEL: HEAR_TAP_NEXT_LABEL,
+    HEAR_TAP_DRAW_COUNT: HEAR_TAP_DRAW_COUNT,
+    HEAR_TAP_RATES: HEAR_TAP_RATES,
+    hearTapRateForMisses: hearTapRateForMisses,
+    hearTapWindowHit: hearTapWindowHit,
+    drawHearTapItems: drawHearTapItems,
+    hearTapSlides: hearTapSlides,
     CLOZE_SUBMIT_LABEL: CLOZE_SUBMIT_LABEL,
     CLOZE_HEAR_LABEL: CLOZE_HEAR_LABEL,
     CLOZE_HEAR_AGAIN_LABEL: CLOZE_HEAR_AGAIN_LABEL,
