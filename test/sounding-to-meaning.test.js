@@ -19,8 +19,8 @@ const QUIZ_ID = 'q41-sounding-to-meaning-goku-v1';
 const AUDIO = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-goku.mp3';
 const PROMPT = '聽完揀啱既';
 const FAIL = '唔啱';
-const CACHE = '20261212q42rest';
-const PREVIOUS_CACHE = '20261212q42goku';
+const CACHE = '20261212q42off';
+const PREVIOUS_CACHE = '20261212q42rest';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const OWN = ['極之', '極', '極其', '非常'];
 const DEMO_OPTIONS = [
@@ -354,7 +354,7 @@ test('極く Q41 stays on disk and off the practice group', function () {
     assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
   });
   assert.ok(!manifest.quizzes.some(function (meta) { return meta.objective === 'sounding_to_meaning'; }));
-  assert.strictEqual(manifest.quizzes.length, 11);
+  assert.strictEqual(manifest.quizzes.length, 1);
   assert.strictEqual(manifest.quizzes[0].quiz_id, 'pronunciation-contrast-aru-v1');
   Q39.concat(Q40).forEach(function (id) {
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
@@ -379,17 +379,7 @@ test('極く Q41 stays on disk and off the practice group', function () {
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
-    'q42-sounding-to-sounding-mnemonic-goku-v1',
-    'q42-sounding-to-sounding-mnemonic-semai-v1',
-    'q42-sounding-to-sounding-mnemonic-rojino-v1',
-    'q42-sounding-to-sounding-mnemonic-okuni-v1',
-    'q42-sounding-to-sounding-mnemonic-hissorito-v1',
     'pronunciation-contrast-aru-v1',
-    'q42-sounding-to-sounding-mnemonic-aru-v1',
-    'q42-sounding-to-sounding-mnemonic-misede-v1',
-    'q42-sounding-to-sounding-mnemonic-sukoshidemo-v1',
-    'q42-sounding-to-sounding-mnemonic-kiwonukuto-v1',
-    'q42-sounding-to-sounding-mnemonic-miotoshiteshimau-v1'
   ]);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + PREVIOUS_CACHE) === -1);

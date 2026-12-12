@@ -232,16 +232,6 @@ test('極く palace stays on disk, off the practice group, and keeps the fixed g
   const ids = manifest.quizzes.map(function (meta) { return meta.quiz_id; });
   assert.deepStrictEqual(ids, [
     'pronunciation-contrast-aru-v1',
-    'q42-sounding-to-sounding-mnemonic-goku-v1',
-    'q42-sounding-to-sounding-mnemonic-semai-v1',
-    'q42-sounding-to-sounding-mnemonic-rojino-v1',
-    'q42-sounding-to-sounding-mnemonic-okuni-v1',
-    'q42-sounding-to-sounding-mnemonic-hissorito-v1',
-    'q42-sounding-to-sounding-mnemonic-aru-v1',
-    'q42-sounding-to-sounding-mnemonic-misede-v1',
-    'q42-sounding-to-sounding-mnemonic-sukoshidemo-v1',
-    'q42-sounding-to-sounding-mnemonic-kiwonukuto-v1',
-    'q42-sounding-to-sounding-mnemonic-miotoshiteshimau-v1'
   ]);
   assert.strictEqual(manifest.quizzes.filter(function (meta) {
     return meta.objective === 'yifa_grid_memory_palace' ||
@@ -257,8 +247,8 @@ test('極く palace stays on disk, off the practice group, and keeps the fixed g
   assert.ok(groupJs.indexOf("item.meta.objective === 'yifa_grid_memory_palace') return;") !== -1);
   assert.ok(groupJs.indexOf('Progress.markPassed(item.meta.quiz_id, item.dueStages, nowIso)') !== -1);
   assert.ok(groupJs.indexOf(QuizRunner.PALACE_STEP_LABEL) !== -1);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261212q42rest') !== -1);
-  assert.ok(read('group.html').indexOf('css/app.css?v=20261212q42rest') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261212q42off') !== -1);
+  assert.ok(read('group.html').indexOf('css/app.css?v=20261212q42off') !== -1);
   assert.ok(/\.palace-cell \{[^}]*font-size:\s*1\.25rem/.test(read('css/app.css')));
   assert.strictEqual(QuizRunner.PALACE_STORAGE_KEY, 'website-manager-q38-palace-v1-test');
 });
