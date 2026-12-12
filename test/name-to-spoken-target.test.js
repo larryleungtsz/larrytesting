@@ -470,7 +470,16 @@ test('the shipped Q35 quiz keeps the locked name, instruction, and filename', fu
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), [
     'q42-sounding-to-sounding-mnemonic-goku-v1',
+    'q42-sounding-to-sounding-mnemonic-semai-v1',
+    'q42-sounding-to-sounding-mnemonic-rojino-v1',
+    'q42-sounding-to-sounding-mnemonic-okuni-v1',
+    'q42-sounding-to-sounding-mnemonic-hissorito-v1',
     'pronunciation-contrast-aru-v1',
+    'q42-sounding-to-sounding-mnemonic-aru-v1',
+    'q42-sounding-to-sounding-mnemonic-misede-v1',
+    'q42-sounding-to-sounding-mnemonic-sukoshidemo-v1',
+    'q42-sounding-to-sounding-mnemonic-kiwonukuto-v1',
+    'q42-sounding-to-sounding-mnemonic-miotoshiteshimau-v1'
   ]);
   [
     'q37-goku-mixed-classify-v1',

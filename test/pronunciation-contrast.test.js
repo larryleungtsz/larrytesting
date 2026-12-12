@@ -369,7 +369,7 @@ test('the shipped quiz keeps the commit-pin audio and the two fixed classificati
   assert.ok(runner.indexOf("showFail(slide.fail_message || CONTRAST_FAIL_MESSAGE)") !== -1);
   assert.ok(runner.indexOf('握') === -1);
   assert.ok(runner.indexOf('撿') === -1);
-  assert.strictEqual(manifest.quizzes.length, 2);
+  assert.strictEqual(manifest.quizzes.length, 11);
   assert.ok(manifest.quizzes.some(function (meta) {
     return meta.quiz_id === 'pronunciation-contrast-aru-v1' && meta.objective === 'pronunciation_contrast';
   }));
@@ -819,7 +819,7 @@ test('狭い stays on disk and matches the reviewed ship audio', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 2);
+  assert.strictEqual(manifest.quizzes.length, 11);
   assert.ok(manifest.quizzes.some(function (meta) {
     return meta.quiz_id === 'pronunciation-contrast-aru-v1';
   }));
@@ -1343,10 +1343,19 @@ test('路地の stays on disk and keeps the three-bin ship audio', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 2);
+  assert.strictEqual(manifest.quizzes.length, 11);
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
     'pronunciation-contrast-aru-v1',
     'q42-sounding-to-sounding-mnemonic-goku-v1',
+    'q42-sounding-to-sounding-mnemonic-semai-v1',
+    'q42-sounding-to-sounding-mnemonic-rojino-v1',
+    'q42-sounding-to-sounding-mnemonic-okuni-v1',
+    'q42-sounding-to-sounding-mnemonic-hissorito-v1',
+    'q42-sounding-to-sounding-mnemonic-aru-v1',
+    'q42-sounding-to-sounding-mnemonic-misede-v1',
+    'q42-sounding-to-sounding-mnemonic-sukoshidemo-v1',
+    'q42-sounding-to-sounding-mnemonic-kiwonukuto-v1',
+    'q42-sounding-to-sounding-mnemonic-miotoshiteshimau-v1'
   ]);
   [
     'yifa-to-yue-example-goku-v1',
@@ -1798,7 +1807,7 @@ test('気を抜くと stays on disk and keeps the two-pole ship audio', function
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 2);
+  assert.strictEqual(manifest.quizzes.length, 11);
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/pronunciation-contrast-kiwonukuto-v1.json')));
   assert.deepStrictEqual(manifest.quizzes.filter(function (meta) {
     return meta.objective === 'pronunciation_contrast';
@@ -1851,9 +1860,21 @@ test('気を抜くと stays on disk and keeps the two-pole ship audio', function
       9: 'q41-sounding-to-meaning-kiwonukuto-v1',
       10: 'q41-sounding-to-meaning-miotoshiteshimau-v1',
     };
+    var q42ByChunk = {
+      1: 'q42-sounding-to-sounding-mnemonic-goku-v1',
+      2: 'q42-sounding-to-sounding-mnemonic-semai-v1',
+      3: 'q42-sounding-to-sounding-mnemonic-rojino-v1',
+      4: 'q42-sounding-to-sounding-mnemonic-okuni-v1',
+      5: 'q42-sounding-to-sounding-mnemonic-hissorito-v1',
+      6: 'q42-sounding-to-sounding-mnemonic-aru-v1',
+      7: 'q42-sounding-to-sounding-mnemonic-misede-v1',
+      8: 'q42-sounding-to-sounding-mnemonic-sukoshidemo-v1',
+      9: 'q42-sounding-to-sounding-mnemonic-kiwonukuto-v1',
+      10: 'q42-sounding-to-sounding-mnemonic-miotoshiteshimau-v1',
+    };
     var expectedIds = [];
-    if (chunkId === 1) expectedIds.push('q42-sounding-to-sounding-mnemonic-goku-v1');
     if (chunkId === 6) expectedIds.push('pronunciation-contrast-aru-v1');
+    expectedIds.push(q42ByChunk[chunkId]);
     assert.deepStrictEqual(rows.map(function (meta) { return meta.quiz_id; }), expectedIds);
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + q39ByChunk[chunkId] + '.json')));
     assert.ok(!rows.some(function (meta) { return meta.quiz_id === q39ByChunk[chunkId]; }));
@@ -2107,7 +2128,7 @@ test('ある is the only practice-queue Q33 and keeps the four pinned clips', fu
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 2);
+  assert.strictEqual(manifest.quizzes.length, 11);
   const aruLive = manifest.quizzes.filter(function (meta) {
     return meta.quiz_id === 'pronunciation-contrast-aru-v1';
   })[0];

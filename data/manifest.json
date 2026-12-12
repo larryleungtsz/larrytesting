@@ -20,6 +20,96 @@
       "chunk_id": 1,
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
       "file": "data/quizzes/q42-sounding-to-sounding-mnemonic-goku-v1.json"
+    },
+    {
+      "quiz_id": "q42-sounding-to-sounding-mnemonic-semai-v1",
+      "objective": "sounding_to_sounding_mnemonic",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 2,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q42-sounding-to-sounding-mnemonic-semai-v1.json"
+    },
+    {
+      "quiz_id": "q42-sounding-to-sounding-mnemonic-rojino-v1",
+      "objective": "sounding_to_sounding_mnemonic",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 3,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q42-sounding-to-sounding-mnemonic-rojino-v1.json"
+    },
+    {
+      "quiz_id": "q42-sounding-to-sounding-mnemonic-okuni-v1",
+      "objective": "sounding_to_sounding_mnemonic",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 4,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q42-sounding-to-sounding-mnemonic-okuni-v1.json"
+    },
+    {
+      "quiz_id": "q42-sounding-to-sounding-mnemonic-hissorito-v1",
+      "objective": "sounding_to_sounding_mnemonic",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 5,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q42-sounding-to-sounding-mnemonic-hissorito-v1.json"
+    },
+    {
+      "quiz_id": "q42-sounding-to-sounding-mnemonic-aru-v1",
+      "objective": "sounding_to_sounding_mnemonic",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 6,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q42-sounding-to-sounding-mnemonic-aru-v1.json"
+    },
+    {
+      "quiz_id": "q42-sounding-to-sounding-mnemonic-misede-v1",
+      "objective": "sounding_to_sounding_mnemonic",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 7,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q42-sounding-to-sounding-mnemonic-misede-v1.json"
+    },
+    {
+      "quiz_id": "q42-sounding-to-sounding-mnemonic-sukoshidemo-v1",
+      "objective": "sounding_to_sounding_mnemonic",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 8,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q42-sounding-to-sounding-mnemonic-sukoshidemo-v1.json"
+    },
+    {
+      "quiz_id": "q42-sounding-to-sounding-mnemonic-kiwonukuto-v1",
+      "objective": "sounding_to_sounding_mnemonic",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 9,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q42-sounding-to-sounding-mnemonic-kiwonukuto-v1.json"
+    },
+    {
+      "quiz_id": "q42-sounding-to-sounding-mnemonic-miotoshiteshimau-v1",
+      "objective": "sounding_to_sounding_mnemonic",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 10,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q42-sounding-to-sounding-mnemonic-miotoshiteshimau-v1.json"
     }
   ]
 }

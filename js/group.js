@@ -19,8 +19,8 @@
       : Promise.resolve();
   const [groupsRes, manifestRes, scheduleRes] = await Promise.all([
     fetch('data/groups.json'),
-    fetch('data/manifest.json?v=20261212q42goku'),
-    fetch('data/schedule.json?v=20261212q42goku'),
+    fetch('data/manifest.json?v=20261212q42rest'),
+    fetch('data/schedule.json?v=20261212q42rest'),
     syncReady,
   ]);
   const groupsData = await groupsRes.json();
@@ -480,9 +480,9 @@
     if (file.indexOf('q37-') !== -1 && file.indexOf('mixed-classify') !== -1) return '?v=20261208q37off';
     if (file.indexOf('q38-') !== -1) return '?v=20261211q40off';
     if (file.indexOf('q39-cloze-speak-chunk-') !== -1) return '?v=20261211q40off';
-    if (file.indexOf('q40-') !== -1 && file.indexOf('mixed-chunk-meaning-') !== -1) return '?v=20261212q42goku';
-    if (file.indexOf('q41-sounding-to-meaning-') !== -1) return '?v=20261212q42goku';
-    if (file.indexOf('q42-sounding-to-sounding-mnemonic-') !== -1) return '?v=20261212q42goku';
+    if (file.indexOf('q40-') !== -1 && file.indexOf('mixed-chunk-meaning-') !== -1) return '?v=20261212q42rest';
+    if (file.indexOf('q41-sounding-to-meaning-') !== -1) return '?v=20261212q42rest';
+    if (file.indexOf('q42-sounding-to-sounding-mnemonic-') !== -1) return '?v=20261212q42rest';
     return '';
   }
 
