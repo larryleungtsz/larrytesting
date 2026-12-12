@@ -1,0 +1,80 @@
+{
+  "status": "test_site",
+  "draft_only": true,
+  "not_published_prod_site": true,
+  "not_written_to_notion": true,
+  "not_written_to_lucid": true,
+  "ear_checked": false,
+  "drafted_at": "2026-12-12 Asia/Hong_Kong",
+  "audio_note": "Draft excerpt-start cuts from 30s original-track windows, cue start to next cue start. Not ear-checked. WAV bytes are the supplied draft files, unchanged.",
+  "quiz_id": "q44-hear-tap-goku-v1",
+  "q_number": "Q44",
+  "question_title": "聽到就撳",
+  "objective": "hear_and_tap",
+  "official_objective_id": null,
+  "objective_status": "pending-lock",
+  "objective_note": "獨立題，由 Q9 type 2「聽到就撳」抽出。官方 objective id 未鎖定。",
+  "objective_name": "聽到就撳",
+  "not_written_to_chunk_quiz_objectives": true,
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 1,
+    "text": "極く",
+    "name": "極く"
+  },
+  "instruction": "聽到呢個字就要撳",
+  "target_writing": "極く",
+  "show_reading": false,
+  "draw_count": 2,
+  "rates": [1, 0.5, 0.25],
+  "valid_window_rule": "Inclusive file seconds from valid_file_start through valid_file_end. valid_file_end is target end plus 0.5 seconds. Judge audio.currentTime, not wall clock.",
+  "cantonese_translation": null,
+  "translation_note": "No Cantonese translation has been prepared for these five sentences.",
+  "items": [
+    {
+      "n": 1,
+      "file": "audio/q44-goku/01-0jJLyvNn_to-type2-from-excerpt-start.wav",
+      "youtube_id": "0jJLyvNn_to",
+      "sentence": "実践したものはごく限られているんです",
+      "valid_file_start": 1.88,
+      "valid_file_end": 2.68,
+      "note": "ASR heard 僕; caption says ごく. Not ear-checked."
+    },
+    {
+      "n": 2,
+      "file": "audio/q44-goku/02-3xs-XWk_oQA-type2-from-excerpt-start.wav",
+      "youtube_id": "3xs-XWk_oQA",
+      "sentence": "知っていることというのはまだごく僅かなものなんですね",
+      "valid_file_start": 1.96,
+      "valid_file_end": 2.92
+    },
+    {
+      "n": 3,
+      "file": "audio/q44-goku/03-JF8VIVddiv0-type2-from-excerpt-start.wav",
+      "youtube_id": "JF8VIVddiv0",
+      "sentence": "世界で見るとごく当たり前のことですが",
+      "valid_file_start": 1.5,
+      "valid_file_end": 2.36
+    },
+    {
+      "n": 4,
+      "file": "audio/q44-goku/04-TYItq88nHMI-type2-from-excerpt-start.wav",
+      "youtube_id": "TYItq88nHMI",
+      "sentence": "私のエンジニアとしてのごく普通の気持ちを書いたものなんですけど",
+      "valid_file_start": 2.44,
+      "valid_file_end": 3.34,
+      "note": "clip start may include the previous cue tail"
+    },
+    {
+      "n": 5,
+      "file": "audio/q44-goku/05-yLoDLxIALz0-type2-from-excerpt-start.wav",
+      "youtube_id": "yLoDLxIALz0",
+      "sentence": "「ごく身近なエピソード」とあるように",
+      "valid_file_start": 1.08,
+      "valid_file_end": 1.8,
+      "note": "clip start includes previous phrase ヒロイン"
+    }
+  ]
+}
