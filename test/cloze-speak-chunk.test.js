@@ -63,7 +63,7 @@ const NAME = '極く';
 const AUDIO = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-goku.mp3';
 const LEXICON = 'https://app.notion.com/p/4113b2a72956817db787d2b54c94a30e';
 const QUIZ_ID = 'q39-cloze-speak-chunk-goku-v1';
-const CACHE = '20261212q42off';
+const CACHE = '20261213q43';
 const OLD_SOFT = '間舖匿喺條___窄嘅巷仔最入面，行過唔留神就會睇漏。';
 const IDLE_STATUS = '錄完唔會評分。撳「完成」之後會寄去分析。';
 const AFTER_STATUS = '可以重聽自己。撳「完成」之後會寄去分析，唔會評分。';
@@ -386,8 +386,18 @@ test('the pure Cantonese cloze stays on disk and off the practice queue for 極�
   assert.ok(!schedule.sentence_schedule.cloze_speak_chunk);
   const live = manifest.quizzes.map(function (meta) { return meta.quiz_id; });
   assert.deepStrictEqual(live, [
-    'pronunciation-contrast-aru-v1',
-  ]);
+  'q43-concept-bubbles-goku-v1',
+  'q43-concept-bubbles-semai-v1',
+  'q43-concept-bubbles-rojino-v1',
+  'q43-concept-bubbles-okuni-v1',
+  'q43-concept-bubbles-hissorito-v1',
+  'q43-concept-bubbles-aru-v1',
+  'pronunciation-contrast-aru-v1',
+  'q43-concept-bubbles-misede-v1',
+  'q43-concept-bubbles-sukoshidemo-v1',
+  'q43-concept-bubbles-kiwonukuto-v1',
+  'q43-concept-bubbles-miotoshiteshimau-v1',
+]);
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + QUIZ_ID + '.json')));
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.quiz_id === QUIZ_ID || meta.objective === 'cloze_speak_chunk';
@@ -424,8 +434,18 @@ test('the pure Cantonese cloze stays on disk and off the practice queue for 極�
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
-    'pronunciation-contrast-aru-v1',
-  ]);
+  'q43-concept-bubbles-goku-v1',
+  'q43-concept-bubbles-semai-v1',
+  'q43-concept-bubbles-rojino-v1',
+  'q43-concept-bubbles-okuni-v1',
+  'q43-concept-bubbles-hissorito-v1',
+  'q43-concept-bubbles-aru-v1',
+  'pronunciation-contrast-aru-v1',
+  'q43-concept-bubbles-misede-v1',
+  'q43-concept-bubbles-sukoshidemo-v1',
+  'q43-concept-bubbles-kiwonukuto-v1',
+  'q43-concept-bubbles-miotoshiteshimau-v1',
+]);
   const slides = QuizRunner.clozeSpeakSlides(quiz);
   assert.strictEqual(slides.length, 1);
   assert.strictEqual(slides[0].type, 'cloze_prompt_and_record');

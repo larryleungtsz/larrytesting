@@ -22,8 +22,8 @@ const PALACE = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/ma
 const GOKU_IMAGE = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/goku-combined-v1.jpeg';
 const ARU_IMAGE = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/2547574ef92cd0cb0258e42a6d2847a147ab81c5/images/aru-combined.jpg';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
-const CACHE = '20261212q42off';
-const PREVIOUS_CACHE = '20261212q42rest';
+const CACHE = '20261213q43';
+const PREVIOUS_CACHE = '20261212q42off';
 const CHUNK_NAMES = ['極く', '狭い', '路地の', '奥に', 'ひっそりと', 'ある', '店で', '少しでも', '気を抜くと', '見落としてしまう'];
 const Q39 = [
   'q39-cloze-speak-chunk-goku-v1',
@@ -360,8 +360,8 @@ test('published 極く quiz keeps the locked slides and stays off the practice g
     assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
   });
   assert.ok(!manifest.quizzes.some(function (meta) { return meta.objective === 'sounding_to_sounding_mnemonic'; }));
-  assert.strictEqual(manifest.quizzes.length, 1);
-  assert.strictEqual(manifest.quizzes[0].quiz_id, 'pronunciation-contrast-aru-v1');
+  assert.strictEqual(manifest.quizzes.length, 11);
+  assert.strictEqual(manifest.quizzes[0].quiz_id, 'q43-concept-bubbles-goku-v1');
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.objective === 'cloze_speak_chunk' ||
       meta.objective === 'mixed_stem_to_chunk_meaning' ||
@@ -384,8 +384,18 @@ test('published 極く quiz keeps the locked slides and stays off the practice g
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
-    'pronunciation-contrast-aru-v1',
-  ]);
+  'q43-concept-bubbles-goku-v1',
+  'q43-concept-bubbles-semai-v1',
+  'q43-concept-bubbles-rojino-v1',
+  'q43-concept-bubbles-okuni-v1',
+  'q43-concept-bubbles-hissorito-v1',
+  'q43-concept-bubbles-aru-v1',
+  'pronunciation-contrast-aru-v1',
+  'q43-concept-bubbles-misede-v1',
+  'q43-concept-bubbles-sukoshidemo-v1',
+  'q43-concept-bubbles-kiwonukuto-v1',
+  'q43-concept-bubbles-miotoshiteshimau-v1',
+]);
   assert.strictEqual(QuizRunner.audioListenAdvanceLabel(
     { objective: 'pronunciation_sounding_select' },
     { self_check: false },

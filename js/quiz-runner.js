@@ -109,6 +109,12 @@
   var SOUNDING_MNEMONIC_REMEMBER_LABEL = '記住咗';
   var SOUNDING_MNEMONIC_PICK_INSTRUCTION = '揀啱圖';
   var SOUNDING_MNEMONIC_TAP_INSTRUCTION = '喺圖點啱位';
+  // Q43. Official objective id is still pending. One chunk, one question.
+  // The screen is the instruction plus bubbles. No palace, hotspot, or chunk text.
+  var CONCEPT_BUBBLES_OBJECTIVE = 'concept_bubbles';
+  var CONCEPT_BUBBLES_STEP_LABEL = '概念 Bubbles';
+  var CONCEPT_BUBBLES_INSTRUCTION = '請撳相關嘅概念';
+  var CONCEPT_BUBBLES_FAIL_MESSAGE = '唔啱';
   var CLOZE_NEXT_LABEL = '下一題';
   // Flag plus the short text 日文. The flag is never shown alone.
   var NAME_SPOKEN_PROMPT_LABEL = YIFA_JP_FLAG + ' 日文';
@@ -158,6 +164,7 @@
     mixed_stem_to_chunk_meaning: MIXED_STEM_STEP_LABEL,
     sounding_to_meaning: SOUNDING_MEANING_STEP_LABEL,
     sounding_to_sounding_mnemonic: SOUNDING_MNEMONIC_STEP_LABEL,
+    concept_bubbles: CONCEPT_BUBBLES_STEP_LABEL,
     yifa_to_yue_example: YUE_EXAMPLE_STEP_LABEL,
     yifa_grid_memory_palace: PALACE_STEP_LABEL,
     youglish_listen: 'YouGlish 聆聽',
@@ -176,6 +183,7 @@
     if (key === MIXED_STEM_OBJECTIVE) return MIXED_STEM_STEP_LABEL;
     if (key === SOUNDING_MEANING_OBJECTIVE) return SOUNDING_MEANING_STEP_LABEL;
     if (key === SOUNDING_MNEMONIC_OBJECTIVE) return SOUNDING_MNEMONIC_STEP_LABEL;
+    if (key === CONCEPT_BUBBLES_OBJECTIVE) return CONCEPT_BUBBLES_STEP_LABEL;
     var named = quiz && (quiz.objective_name || quiz.objective_label || quiz.objective_title);
     if (named != null && String(named).trim()) named = String(named).trim();
     else named = OBJECTIVE_LABELS[key] || '';
@@ -261,8 +269,17 @@
     return !!(quiz && quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE);
   }
 
+  /**
+   * Q43 is bubbles only. The chunk Name is not on the question, and the
+   * passage sentence contains that Name, so both stay off the question
+   * and off the report. Bubble text is not that writing.
+   */
+  function concealsConceptBubbles(quiz) {
+    return !!(quiz && quiz.objective === CONCEPT_BUBBLES_OBJECTIVE);
+  }
+
   function hidesChunkText(quiz, ctx) {
-    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz) || concealsClozeSpeak(quiz) || concealsYueExample(quiz) || concealsMixedPick(quiz) || concealsSoundingMeaning(quiz) || concealsSoundingMnemonic(quiz);
+    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz) || concealsClozeSpeak(quiz) || concealsYueExample(quiz) || concealsMixedPick(quiz) || concealsSoundingMeaning(quiz) || concealsSoundingMnemonic(quiz) || concealsConceptBubbles(quiz);
   }
 
   /**
@@ -284,7 +301,8 @@
         quiz.objective === MIXED_PICK_OBJECTIVE ||
         quiz.objective === PALACE_OBJECTIVE ||
         quiz.objective === SOUNDING_MEANING_OBJECTIVE ||
-        quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE)
+        quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE ||
+        quiz.objective === CONCEPT_BUBBLES_OBJECTIVE)
     );
   }
 
@@ -1883,6 +1901,46 @@
     return slides;
   }
 
+  /**
+   * Q43: one slide of bubbles. Writing order is kept here. The renderer
+   * shuffles when the slide says shuffle. excluded_joined_chunk is not a bubble.
+   */
+  function conceptBubbleSlides(quiz) {
+    var raw = (quiz && quiz.slides) || [];
+    var slides = [];
+    raw.forEach(function (slide) {
+      if (!slide || slide.type !== 'concept_bubbles') return;
+      var bubbles = [];
+      (slide.bubbles || []).forEach(function (bubble) {
+        if (!bubble || bubble.text == null || String(bubble.text) === '') return;
+        bubbles.push({
+          id: bubble.id,
+          text: String(bubble.text),
+          correct: bubble.correct === true,
+          role: bubble.role,
+          source: bubble.source,
+          source_chunk: bubble.source_chunk,
+          source_chunk_id: bubble.source_chunk_id,
+        });
+      });
+      var interaction = slide.interaction || {};
+      var instruction = slide.instruction != null && String(slide.instruction) !== ''
+        ? String(slide.instruction)
+        : (quiz.instruction != null && String(quiz.instruction) !== ''
+          ? String(quiz.instruction)
+          : CONCEPT_BUBBLES_INSTRUCTION);
+      slides.push({
+        type: 'concept_bubbles',
+        instruction: instruction,
+        shuffle: slide.shuffle !== false,
+        bubbles: bubbles,
+        wrong_message: interaction.wrong_message || CONCEPT_BUBBLES_FAIL_MESSAGE,
+        submit_button: false,
+      });
+    });
+    return slides;
+  }
+
   function prepareSlides(quiz) {
     if (!quiz) return [];
     var slides;
@@ -1896,6 +1954,7 @@
     else if (quiz.objective === MIXED_STEM_OBJECTIVE) slides = mixedStemToChunkMeaningSlides(quiz);
     else if (quiz.objective === SOUNDING_MEANING_OBJECTIVE) slides = soundingToMeaningSlides(quiz);
     else if (quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE) slides = soundingToMnemonicSlides(quiz);
+    else if (quiz.objective === CONCEPT_BUBBLES_OBJECTIVE) slides = conceptBubbleSlides(quiz);
     else if (quiz.objective === YUE_EXAMPLE_OBJECTIVE) slides = yifaToYueExampleSlides(quiz);
     else if (quiz.objective === MIXED_PICK_OBJECTIVE) slides = yifaToMixedPickSlides(quiz);
     else if (quiz.objective === PALACE_OBJECTIVE) slides = yifaGridPalaceSlides(quiz);
@@ -4111,6 +4170,7 @@
       else if (quiz.objective === MIXED_STEM_OBJECTIVE) objectiveText = MIXED_STEM_STEP_LABEL;
       else if (quiz.objective === SOUNDING_MEANING_OBJECTIVE) objectiveText = SOUNDING_MEANING_STEP_LABEL;
       else if (quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE) objectiveText = SOUNDING_MNEMONIC_STEP_LABEL;
+      else if (quiz.objective === CONCEPT_BUBBLES_OBJECTIVE) objectiveText = CONCEPT_BUBBLES_STEP_LABEL;
       else if (quiz.objective === YUE_EXAMPLE_OBJECTIVE) objectiveText = YUE_EXAMPLE_STEP_LABEL;
       else if (quiz.objective === MIXED_PICK_OBJECTIVE) objectiveText = MIXED_PICK_STEP_LABEL;
       else if (quiz.objective === MIXED_CLASSIFY_OBJECTIVE) objectiveText = MIXED_CLASSIFY_STEP_LABEL;
@@ -4143,6 +4203,7 @@
       // Ten combined images are taller than the screen. Keep 「唔啱」 in view
       // for this quiz only. Other quizzes keep the in-flow feedback line.
       if (quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE) feedback.classList.add('q42-fail');
+      if (quiz.objective === CONCEPT_BUBBLES_OBJECTIVE) feedback.classList.add('q43-fail');
       const fb = quiz.feedback || {};
       if (fb.on_wrong === 'show_correct' || fb.on_wrong === 'show_correct_box' || fb.on_wrong === 'show_correct_sequence') {
         // stay on slide; user can retry
@@ -6308,6 +6369,49 @@
         return;
       }
 
+      if (type === 'concept_bubbles') {
+        // Bubbles only. Check on tap. No submit. Correct bubbles leave the
+        // screen. A wrong bubble stays, and 「唔啱」 floats at the bottom
+        // without marking which remaining bubbles are correct.
+        // click only: iPhone Chrome fires click for a button tap. A second
+        // touchend listener would count the same tap twice.
+        body.appendChild(el('p', 'instruction', slide.instruction || CONCEPT_BUBBLES_INSTRUCTION));
+        var bubbleSource = Array.isArray(slide.bubbles) ? slide.bubbles.slice() : [];
+        var bubbleShown = slide.shuffle === false ? bubbleSource : shuffle(bubbleSource);
+        var bubbleSpace = el('div', 'bubble-space');
+        var bubbleRemaining = 0;
+        bubbleShown.forEach(function (bubble) {
+          if (bubble && bubble.correct === true) bubbleRemaining += 1;
+        });
+        var bubbleAdvancing = false;
+        var bubbleFail = slide.wrong_message || CONCEPT_BUBBLES_FAIL_MESSAGE;
+        bubbleShown.forEach(function (bubble) {
+          if (!bubble || bubble.text == null) return;
+          var bubbleBtn = el('button', 'btn concept-bubble', String(bubble.text));
+          bubbleBtn.type = 'button';
+          if (bubble.id != null) bubbleBtn.setAttribute('data-bubble-id', String(bubble.id));
+          bubbleBtn.addEventListener('click', function () {
+            if (bubbleAdvancing || bubbleBtn.hidden) return;
+            if (bubble.correct === true) {
+              bubbleBtn.hidden = true;
+              bubbleBtn.disabled = true;
+              bubbleRemaining -= 1;
+              clearFeedback();
+              if (bubbleRemaining <= 0) {
+                bubbleAdvancing = true;
+                idx++;
+                renderSlide();
+              }
+              return;
+            }
+            showFail(bubbleFail);
+          });
+          bubbleSpace.appendChild(bubbleBtn);
+        });
+        body.appendChild(bubbleSpace);
+        return;
+      }
+
       // Unknown slide type: skip with note
       body.appendChild(el('p', 'instruction', '未支援嘅題型：' + type));
       const skip = el('button', 'btn', '跳過');
@@ -6390,6 +6494,11 @@
     SOUNDING_MNEMONIC_TAP_INSTRUCTION: SOUNDING_MNEMONIC_TAP_INSTRUCTION,
     soundingMnemonicImages: soundingMnemonicImages,
     soundingToMnemonicSlides: soundingToMnemonicSlides,
+    CONCEPT_BUBBLES_OBJECTIVE: CONCEPT_BUBBLES_OBJECTIVE,
+    CONCEPT_BUBBLES_STEP_LABEL: CONCEPT_BUBBLES_STEP_LABEL,
+    CONCEPT_BUBBLES_INSTRUCTION: CONCEPT_BUBBLES_INSTRUCTION,
+    CONCEPT_BUBBLES_FAIL_MESSAGE: CONCEPT_BUBBLES_FAIL_MESSAGE,
+    conceptBubbleSlides: conceptBubbleSlides,
     CLOZE_SUBMIT_LABEL: CLOZE_SUBMIT_LABEL,
     CLOZE_HEAR_LABEL: CLOZE_HEAR_LABEL,
     CLOZE_HEAR_AGAIN_LABEL: CLOZE_HEAR_AGAIN_LABEL,
