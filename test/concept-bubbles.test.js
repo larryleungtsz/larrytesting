@@ -2,7 +2,7 @@
  * Q43 concept_bubbles on the test site.
  * Ten chunk quizzes, 極く through 見落としてしまう.
  * Slide 1 draws that chunk's palace hotspot. Slide 2 is the bubbles.
- * Registered on goku-semai-roji. Q39, Q40, Q41, and Q42 stay off the manifest.
+ * Off goku-semai-roji: the two-slide JSON and the runner stay, the manifest does not.
  * pronunciation-contrast-aru-v1 stays registered.
  *   node test/concept-bubbles.test.js
  */
@@ -23,7 +23,7 @@ const PALACE = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/ma
 const INSTRUCTION = '請撳相關嘅概念';
 const FAIL = '唔啱';
 const JOINED = 'ひっそりとある';
-const CACHE = '20261214q43';
+const CACHE = '20261214q43off';
 const PREVIOUS_CACHE = '20261213q43';
 const HOTSPOTS = {
   goku: { left: 5, top: 5, width: 15, height: 94 },
@@ -62,7 +62,7 @@ const CHUNKS = [
   ['miotoshiteshimau', 10, '見落としてしまう'],
 ];
 const Q43_IDS = CHUNKS.map(function (row) { return 'q43-concept-bubbles-' + row[0] + '-v1'; });
-const LIVE_IDS = Q43_IDS.slice(0, 6).concat(['pronunciation-contrast-aru-v1']).concat(Q43_IDS.slice(6));
+const LIVE_IDS = ['pronunciation-contrast-aru-v1'];
 const OFF = [
   'q39-cloze-speak-chunk-goku-v1',
   'q40-goku-mixed-chunk-meaning-v1',
@@ -264,7 +264,7 @@ function runQuiz(quiz) {
   return { host: host, passed: passed };
 }
 
-test('ten Q43 quizzes are registered and Q39–Q42 stay off', function () {
+test('ten Q43 quizzes stay on disk and off the practice group', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
   const groups = JSON.parse(read('data/groups.json'));
@@ -280,17 +280,15 @@ test('ten Q43 quizzes are registered and Q39–Q42 stay off', function () {
     'yifa_to_spoken_target',
     'pronunciation_contrast',
   ]);
-  Q43_IDS.forEach(function (id, index) {
-    const meta = manifest.quizzes.filter(function (row) { return row.quiz_id === id; })[0];
-    assert.strictEqual(meta.objective, 'concept_bubbles');
-    assert.strictEqual(meta.kind, 'chunk');
-    assert.strictEqual(meta.level, 1);
-    assert.strictEqual(meta.variant, 1);
-    assert.strictEqual(meta.chunk_id, CHUNKS[index][1]);
-    assert.strictEqual(meta.sentence, SENTENCE);
-    assert.strictEqual(meta.file, 'data/quizzes/' + id + '.json');
-    assert.ok(fs.existsSync(path.join(root, meta.file)));
+  Q43_IDS.forEach(function (id) {
+    assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
+    const quiz = loadQuiz(id);
+    assert.strictEqual(quiz.slides.length, 2);
+    assert.strictEqual(quiz.slides[0].type, 'palace_hotspot_preview');
+    assert.strictEqual(quiz.slides[1].type, 'concept_bubbles');
+    assert.ok(!manifest.quizzes.some(function (row) { return row.quiz_id === id; }), id);
   });
+  assert.ok(!manifest.quizzes.some(function (row) { return row.objective === 'concept_bubbles'; }));
   const aru = manifest.quizzes.filter(function (row) { return row.quiz_id === 'pronunciation-contrast-aru-v1'; });
   assert.strictEqual(aru.length, 1);
   assert.strictEqual(aru[0].objective, 'pronunciation_contrast');
@@ -318,7 +316,7 @@ test('ten Q43 quizzes are registered and Q39–Q42 stay off', function () {
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), LIVE_IDS);
-  assert.strictEqual(due[0].quiz_id, 'q43-concept-bubbles-goku-v1');
+  assert.strictEqual(due[0].quiz_id, 'pronunciation-contrast-aru-v1');
 });
 
 test('stored slides match the reviewed v2 drafts', function () {
