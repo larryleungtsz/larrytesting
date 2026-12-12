@@ -31,13 +31,14 @@
   "rates": [1, 0.5, 0.25],
   "valid_window_rule": "Inclusive file seconds from valid_file_start through valid_file_end. valid_file_end is target end plus 0.5 seconds. Judge audio.currentTime, not wall clock.",
   "cantonese_translation": null,
-  "translation_note": "No Cantonese translation has been prepared for these five sentences.",
+  "translation_note": "A hit reveals mixed_sentence, that item's 廣日混合句. The Japanese sentence stays in sentence and is not shown. The full Cantonese对照 is not stored.",
   "items": [
     {
       "n": 1,
       "file": "audio/q44-goku/01-0jJLyvNn_to-type2-from-excerpt-start.wav",
       "youtube_id": "0jJLyvNn_to",
       "sentence": "実践したものはごく限られているんです",
+      "mixed_sentence": "實踐過嘅嘢係極く有限㗎",
       "valid_file_start": 1.88,
       "valid_file_end": 2.68,
       "note": "ASR heard 僕; caption says ごく. Not ear-checked."
@@ -47,6 +48,7 @@
       "file": "audio/q44-goku/02-3xs-XWk_oQA-type2-from-excerpt-start.wav",
       "youtube_id": "3xs-XWk_oQA",
       "sentence": "知っていることというのはまだごく僅かなものなんですね",
+      "mixed_sentence": "知道嘅嘢仲係極く少㗎喎",
       "valid_file_start": 1.96,
       "valid_file_end": 2.92
     },
@@ -55,6 +57,7 @@
       "file": "audio/q44-goku/03-JF8VIVddiv0-type2-from-excerpt-start.wav",
       "youtube_id": "JF8VIVddiv0",
       "sentence": "世界で見るとごく当たり前のことですが",
+      "mixed_sentence": "放喺世界嚟睇，雖然係極く理所當然嘅事",
       "valid_file_start": 1.5,
       "valid_file_end": 2.36
     },
@@ -63,6 +66,7 @@
       "file": "audio/q44-goku/04-TYItq88nHMI-type2-from-excerpt-start.wav",
       "youtube_id": "TYItq88nHMI",
       "sentence": "私のエンジニアとしてのごく普通の気持ちを書いたものなんですけど",
+      "mixed_sentence": "我作為工程師，寫出嚟嘅係極く普通嘅感受嚟㗎",
       "valid_file_start": 2.44,
       "valid_file_end": 3.34,
       "note": "clip start may include the previous cue tail"
@@ -72,6 +76,7 @@
       "file": "audio/q44-goku/05-yLoDLxIALz0-type2-from-excerpt-start.wav",
       "youtube_id": "yLoDLxIALz0",
       "sentence": "「ごく身近なエピソード」とあるように",
+      "mixed_sentence": "正如有寫到「極く貼近生活嘅小故事」咁",
       "valid_file_start": 1.08,
       "valid_file_end": 1.8,
       "note": "clip start includes previous phrase ヒロイン"
