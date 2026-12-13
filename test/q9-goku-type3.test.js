@@ -19,8 +19,8 @@ const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少�
 const INSTRUCTION = '邊段有「極く」？';
 const TARGET = '極く';
 const READING = 'ごく';
-const CACHE = '20261219q9type3';
-const PREVIOUS_CACHE = '20261218q44off';
+const CACHE = '20261220q9clip';
+const PREVIOUS_CACHE = '20261219q9type3';
 const ROLES = ['has-head', 'has-mid', 'has-end', 'foil-a', 'foil-b', 'foil-c'];
 const UTTERANCES = [
   '実践したものはごく限られているんです',
@@ -180,29 +180,44 @@ function runMounted(randomValue) {
   return { host: host, passed: passed, quiz: quiz };
 }
 
+function classNames(node) {
+  return String(node && node.className || '').split(/\s+/).filter(Boolean);
+}
+
+function hasClass(node, name) {
+  return classNames(node).indexOf(name) !== -1;
+}
+
 function tileById(host, id) {
   return findAll(host, function (node) {
-    return node.getAttribute && node.getAttribute('data-item-id') === id;
+    return hasClass(node, 'type3-clip') &&
+      node.getAttribute && node.getAttribute('data-item-id') === id;
   })[0];
 }
 
-function boxById(host, id) {
+function clipOrder(host) {
   return findAll(host, function (node) {
-    return node.className && String(node.className).indexOf('group-box') !== -1 &&
-      node.getAttribute && node.getAttribute('data-box-id') === id;
+    return hasClass(node, 'type3-clip') &&
+      node.getAttribute && node.getAttribute('data-item-id');
+  }).map(function (node) { return node.getAttribute('data-item-id'); });
+}
+
+function choiceButton(tile, boxId) {
+  return findAll(tile, function (node) {
+    return node.tagName === 'BUTTON' && node.getAttribute && node.getAttribute('data-box-id') === boxId;
   })[0];
 }
 
-function selectButton(tile) {
-  return (tile.children || []).filter(function (node) {
-    return node.className && String(node.className).indexOf('group-select') !== -1;
-  })[0];
+function pressedBox(tile) {
+  const pressed = findAll(tile, function (node) {
+    return node.tagName === 'BUTTON' && node.getAttribute && node.getAttribute('aria-pressed') === 'true';
+  });
+  if (!pressed.length) return null;
+  return pressed[0].getAttribute('data-box-id');
 }
 
-function place(host, itemId, boxId) {
-  const tile = tileById(host, itemId);
-  selectButton(tile).click();
-  boxById(host, boxId).click();
+function choose(host, itemId, boxId) {
+  choiceButton(tileById(host, itemId), boxId).click();
 }
 
 const failed = [];
@@ -295,7 +310,7 @@ test('each run draws exactly one sentence even if draw_count is higher', functio
     const slides = QuizRunner.type3GroupAudioSlides(quiz, function () { return value; });
     assert.strictEqual(slides.length, 1);
     const slide = slides[0];
-    assert.strictEqual(slide.type, 'group_audio');
+    assert.strictEqual(slide.type, 'type3_clip_choice');
     assert.strictEqual(slide.instruction, INSTRUCTION);
     assert.strictEqual(slide.require_all_placed, true);
     assert.strictEqual(slide.shuffle, true);
@@ -356,22 +371,58 @@ test('a wrong answer returns only the misplaced clips', function () {
   assert.strictEqual(next['1-foil-b'], null);
 });
 
-test('the mounted slide shows 極く, 有, and 無, and shuffles the six tiles', function () {
+test('the mounted slide shows 極く, 有, and 無 on each clip, and shuffles once', function () {
   const run = runMounted(0);
   const text = visibleText(run.host);
   assert.ok(text.indexOf(INSTRUCTION) !== -1, text);
   assert.ok(text.indexOf('有') !== -1);
   assert.ok(text.indexOf('無') !== -1);
   assert.ok(text.indexOf(TARGET) !== -1);
+  assert.ok(text.indexOf('揀') === -1, text);
+  assert.ok(text.indexOf('未分類') === -1, text);
+  assert.ok(text.indexOf('確認') === -1, text);
+  assert.ok(text.indexOf('播放 → 揀 → 撳箱') === -1, text);
   assert.ok(text.indexOf(READING) === -1, text);
   assert.ok(text.indexOf('僕') === -1, text);
   assert.ok(text.indexOf(SENTENCE) === -1, text);
   UTTERANCES.forEach(function (line) { assert.ok(text.indexOf(line) === -1, line); });
+  assert.strictEqual(findAll(run.host, function (node) {
+    return node.className && String(node.className).indexOf('group-box') !== -1;
+  }).length, 0);
+  assert.strictEqual(findAll(run.host, function (node) {
+    return node.className === 'group-pool' || node.className === 'group-hint';
+  }).length, 0);
   const tiles = findAll(run.host, function (node) {
-    return node.getAttribute && node.getAttribute('data-item-id');
+    return hasClass(node, 'type3-clip');
   });
   assert.strictEqual(tiles.length, 6);
-  assert.strictEqual(tiles[0].getAttribute('data-item-id'), '1-has-mid');
+  assert.deepStrictEqual(clipOrder(run.host), [
+    '1-has-mid',
+    '1-has-end',
+    '1-foil-a',
+    '1-foil-b',
+    '1-foil-c',
+    '1-has-head',
+  ]);
+  tiles.forEach(function (tile) {
+    const choices = findAll(tile, function (node) {
+      return hasClass(node, 'type3-choices');
+    })[0];
+    const buttons = (choices.children || []).filter(function (node) { return node.tagName === 'BUTTON'; });
+    assert.strictEqual(buttons.length, 2);
+    assert.strictEqual(buttons[0].textContent, '有');
+    assert.strictEqual(buttons[0].getAttribute('data-box-id'), 'has');
+    assert.strictEqual(buttons[1].textContent, '無');
+    assert.strictEqual(buttons[1].getAttribute('data-box-id'), 'none');
+    assert.strictEqual(buttons[0].getAttribute('aria-pressed'), 'false');
+    assert.strictEqual(buttons[1].getAttribute('aria-pressed'), 'false');
+    const plays = (tile.children || []).reduce(function (count, node) {
+      return count + findAll(node, function (child) {
+        return child.tagName === 'BUTTON' && child.textContent === '播放';
+      }).length;
+    }, 0);
+    assert.strictEqual(plays, 1);
+  });
   const audios = findAll(run.host, function (node) { return node.tagName === 'AUDIO'; });
   assert.strictEqual(audios.length, 6);
   audios.forEach(function (audio) {
@@ -381,43 +432,154 @@ test('the mounted slide shows 極く, 有, and 無, and shuffles the six tiles',
     return node.tagName === 'BUTTON' && node.textContent === '播放';
   });
   assert.strictEqual(plays.length, 6);
-  const submit = findAll(run.host, function (node) {
-    return node.tagName === 'BUTTON' && node.textContent === '確認';
-  })[0];
-  assert.strictEqual(submit.disabled, true);
+  assert.strictEqual(findAll(run.host, function (node) {
+    return node.tagName === 'BUTTON' && (node.textContent === '確認' || node.textContent === '揀');
+  }).length, 0);
   const status = findAll(run.host, function (node) {
     return node.className === 'quiz-status';
   })[0];
   assert.ok(status.textContent.indexOf(TARGET) === 0, status.textContent);
   assert.ok(status.textContent.indexOf(SENTENCE) === -1);
+  const css = read('css/app.css');
+  const choiceCss = css.slice(css.indexOf('.type3-choices'), css.indexOf('.type3-choice {'));
+  assert.ok(choiceCss.indexOf('flex-direction: row') !== -1, choiceCss);
+  assert.ok(css.indexOf('.group-select') !== -1);
 });
 
-test('placing every clip in the right bin passes, and a miss returns only that clip', function () {
+test('a choice can change before every clip is chosen, then a full set grades itself', function () {
   const run = runMounted(0);
-  const quiz = run.quiz;
-  const sentence = quiz.sentences[0];
-  const wrong = sentence.clips[0];
-  const swapped = wrong.correct_box === 'has' ? 'none' : 'has';
+  const sentence = run.quiz.sentences[0];
+  const pending = sentence.clips[sentence.clips.length - 1];
+  const swapped = pending.correct_box === 'has' ? 'none' : 'has';
+  const orderBefore = clipOrder(run.host);
   sentence.clips.forEach(function (clip) {
-    const box = clip.id === wrong.id ? swapped : clip.correct_box;
-    place(run.host, clip.id, box);
+    if (clip.id === pending.id) return;
+    choose(run.host, clip.id, clip.correct_box);
+    assert.strictEqual(run.passed.n, 0);
+    assert.strictEqual(pressedBox(tileById(run.host, clip.id)), clip.correct_box);
   });
-  const submit = findAll(run.host, function (node) {
+  const held = sentence.clips[1];
+  const other = held.correct_box === 'has' ? 'none' : 'has';
+  choose(run.host, held.id, other);
+  assert.strictEqual(pressedBox(tileById(run.host, held.id)), other);
+  choose(run.host, held.id, held.correct_box);
+  assert.strictEqual(pressedBox(tileById(run.host, held.id)), held.correct_box);
+  assert.strictEqual(run.passed.n, 0);
+  assert.ok(visibleText(run.host).indexOf('再試一次') === -1);
+  choose(run.host, pending.id, swapped);
+  assert.strictEqual(run.passed.n, 0);
+  assert.deepStrictEqual(clipOrder(run.host), orderBefore);
+  assert.strictEqual(pressedBox(tileById(run.host, pending.id)), null);
+  sentence.clips.forEach(function (clip) {
+    if (clip.id === pending.id) return;
+    assert.strictEqual(pressedBox(tileById(run.host, clip.id)), clip.correct_box);
+  });
+  const note = findAll(run.host, function (node) {
+    return node.className && String(node.className).indexOf('group-note') !== -1;
+  })[0];
+  assert.strictEqual(note.textContent, '有 5 個啱，再試一次');
+  choose(run.host, pending.id, pending.correct_box);
+  assert.strictEqual(run.passed.n, 1);
+});
+
+test('a miss clears only the misplaced clips and does not reshuffle', function () {
+  const run = runMounted(0);
+  const sentence = run.quiz.sentences[0];
+  const orderBefore = clipOrder(run.host);
+  const misplaced = [sentence.clips[1], sentence.clips[4]];
+  sentence.clips.forEach(function (clip) {
+    const bad = misplaced.some(function (item) { return item.id === clip.id; });
+    const box = bad ? (clip.correct_box === 'has' ? 'none' : 'has') : clip.correct_box;
+    choose(run.host, clip.id, box);
+  });
+  assert.strictEqual(run.passed.n, 0);
+  assert.deepStrictEqual(clipOrder(run.host), orderBefore);
+  misplaced.forEach(function (clip) {
+    assert.strictEqual(pressedBox(tileById(run.host, clip.id)), null);
+  });
+  sentence.clips.forEach(function (clip) {
+    if (misplaced.some(function (item) { return item.id === clip.id; })) return;
+    assert.strictEqual(pressedBox(tileById(run.host, clip.id)), clip.correct_box);
+  });
+  const note = findAll(run.host, function (node) {
+    return node.className && String(node.className).indexOf('group-note') !== -1;
+  })[0];
+  assert.strictEqual(note.textContent, '有 4 個啱，再試一次');
+  misplaced.forEach(function (clip) {
+    choose(run.host, clip.id, clip.correct_box);
+  });
+  assert.strictEqual(run.passed.n, 1);
+  assert.deepStrictEqual(clipOrder(run.host), orderBefore);
+});
+
+test('shared group_audio still uses 揀, the boxes, and 確認', function () {
+  installDom();
+  const host = global.document.createElement('div');
+  const passed = { n: 0 };
+  QuizRunner.run({
+    objective: 'sentence_minimal_pair_grouping',
+    feedback: { on_wrong: 'return_only_misplaced', on_cross: 'retry' },
+    slides: [{
+      type: 'group_audio',
+      instruction: '聽每一句，放入對應嘅格',
+      require_all_placed: true,
+      shuffle: false,
+      boxes: [
+        { id: 'has', label: '有' },
+        { id: 'none', label: '無' },
+      ],
+      items: [
+        { id: 'keep', audio: 'keep.mp3', correct_box: 'has' },
+        { id: 'move', audio: 'move.mp3', correct_box: 'none' },
+      ],
+    }],
+  }, host, { onPass: function () { passed.n += 1; } });
+  const text = visibleText(host);
+  assert.ok(text.indexOf('播放 → 揀 → 撳箱。要放返就撳「未分類」。') !== -1, text);
+  assert.ok(text.indexOf('未分類') !== -1, text);
+  assert.strictEqual(findAll(host, function (node) {
+    return node.tagName === 'BUTTON' && node.textContent === '揀';
+  }).length, 2);
+  assert.strictEqual(findAll(host, function (node) {
+    return node.className && String(node.className).indexOf('type3-choice') !== -1;
+  }).length, 0);
+  const submit = findAll(host, function (node) {
     return node.tagName === 'BUTTON' && node.textContent === '確認';
   })[0];
+  assert.ok(submit);
+  assert.strictEqual(submit.disabled, true);
+  function groupTile(id) {
+    return findAll(host, function (node) {
+      return node.getAttribute && node.getAttribute('data-item-id') === id;
+    })[0];
+  }
+  function groupSelect(tile) {
+    return findAll(tile, function (node) {
+      return node.className && String(node.className).indexOf('group-select') !== -1;
+    })[0];
+  }
+  function groupBox(id) {
+    return findAll(host, function (node) {
+      return node.className && String(node.className).indexOf('group-box') !== -1 &&
+        node.getAttribute && node.getAttribute('data-box-id') === id;
+    })[0];
+  }
+  groupSelect(groupTile('keep')).click();
+  groupBox('has').click();
+  groupSelect(groupTile('move')).click();
+  groupBox('has').click();
   assert.strictEqual(submit.disabled, false);
   submit.click();
-  assert.strictEqual(run.passed.n, 0);
-  const pool = findAll(run.host, function (node) {
-    return node.className === 'group-pool';
-  })[0];
+  assert.strictEqual(passed.n, 0);
+  const pool = findAll(host, function (node) { return node.className === 'group-pool'; })[0];
   const back = (pool.children || []).filter(function (node) {
     return node.getAttribute && node.getAttribute('data-item-id');
-  });
-  assert.deepStrictEqual(back.map(function (node) { return node.getAttribute('data-item-id'); }), [wrong.id]);
-  place(run.host, wrong.id, wrong.correct_box);
+  }).map(function (node) { return node.getAttribute('data-item-id'); });
+  assert.deepStrictEqual(back, ['move']);
+  groupSelect(groupTile('move')).click();
+  groupBox('none').click();
   submit.click();
-  assert.strictEqual(run.passed.n, 1);
+  assert.strictEqual(passed.n, 1);
 });
 
 test('the practice manifest serves this quiz and keeps Q33, with Q39–Q44 off', function () {

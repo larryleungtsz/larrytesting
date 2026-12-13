@@ -10,7 +10,7 @@
   "objective": "type3_same_utterance",
   "official_objective_id": null,
   "objective_status": "pending-lock",
-  "objective_note": "Q9 after Q44 「聽到就撳」 was split out. This trial is type 3 only: six clips from one utterance, sorted into two bins. The official objective id is not locked.",
+  "objective_note": "Q9 after Q44 「聽到就撳」 was split out. This trial is type 3 only: six clips from one utterance. Each clip is classified on the clip with 有 or 無. The official objective id is not locked.",
   "not_written_to_chunk_quiz_objectives": true,
   "level": 1,
   "variant": 1,

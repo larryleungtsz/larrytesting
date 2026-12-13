@@ -140,12 +140,13 @@
   // Long enough to read the speed, then the play button returns to that spot.
   var HEAR_TAP_MISS_NOTE_MS = 1600;
   // Q9 type 3, after Q44 took type 2 「聽到就撳」. Official objective id is
-  // still pending. One utterance, six clips, two bins. The bank holds five
-  // sentences. Each run draws exactly one and shows only that sentence's
-  // clips. A larger type 3 draw is not locked, so this trial never draws
-  // more than one sentence. The slide is the existing group_audio UI.
-  // The prompt is the target writing. The reading and the Japanese
-  // sentence stay off the slide.
+  // still pending. One utterance, six clips, classified on the clip itself.
+  // The bank holds five sentences. Each run draws exactly one and shows
+  // only that sentence's clips. A larger type 3 draw is not locked, so
+  // this trial never draws more than one sentence. The slide is
+  // type3_clip_choice, not the shared Q27 group_audio UI. The prompt is
+  // the target writing. The reading and the Japanese sentence stay off
+  // the slide.
   var TYPE3_OBJECTIVE = 'type3_same_utterance';
   var TYPE3_STEP_LABEL = '極く';
   var TYPE3_INSTRUCTION = '邊段有「極く」？';
@@ -2155,11 +2156,12 @@
   }
 
   /**
-   * Q9 type 3. Exactly one group_audio slide. draw_count above 1 is ignored:
-   * this trial draws one sentence. Items are audio paths and box ids only.
-   * The Japanese utterance is not copied onto the slide. Tiles shuffle
-   * unless shuffle_tiles is false. require_all_placed stays on unless the
-   * quiz turns it off.
+   * Q9 type 3. Exactly one type3_clip_choice slide. draw_count above 1 is
+   * ignored: this trial draws one sentence. Items are audio paths and box
+   * ids only. The Japanese utterance is not copied onto the slide. Tiles
+   * shuffle once when the slide is built, unless shuffle_tiles is false.
+   * A retry does not rebuild the slide, so the clip order stays. This is
+   * not group_audio. Q27 keeps that shared pick-then-box slide.
    */
   function type3GroupAudioSlides(quiz, random) {
     var sentence = drawType3Sentence(quiz && quiz.sentences, random);
@@ -2175,7 +2177,7 @@
     });
     if (items.length !== 6) return [];
     return [{
-      type: 'group_audio',
+      type: 'type3_clip_choice',
       instruction: type3Instruction(quiz),
       require_all_placed: !quiz || quiz.require_all_placed !== false,
       shuffle: !quiz || quiz.shuffle_tiles !== false,
@@ -4889,6 +4891,168 @@
     }
 
     /**
+     * Q9 type 3 only. Each clip keeps its play button and gains two choices
+     * on the clip: 有 on the left, 無 on the right. There is no 揀 button,
+     * no bin, no 未分類 pool, and no 確認 button. Choosing assigns that
+     * clip and can be changed until every clip has a choice. The moment
+     * all six are chosen, the slide grades. A full match advances the same
+     * way group_audio does. on_wrong return_only_misplaced clears only the
+     * misplaced choices and leaves the correct ones. The clip order is the
+     * order from the first shuffle; a retry does not shuffle again.
+     */
+    function mountType3ClipChoice(slide) {
+      function firstTag(node, tag) {
+        var found = null;
+        (function walk(n) {
+          if (found || !n) return;
+          if (n.tagName === tag) {
+            found = n;
+            return;
+          }
+          var list = n.children;
+          if (!list || typeof list.length !== 'number') return;
+          for (var i = 0; i < list.length; i++) walk(list[i]);
+        })(node);
+        return found;
+      }
+
+      var rate = slide.rate != null ? slide.rate : 1;
+      var items = [];
+      (slide.items || []).forEach(function (raw) {
+        if (!raw || raw.id == null || raw.id === '') return;
+        items.push({
+          id: String(raw.id),
+          audio: raw.audio || '',
+          correct_box: raw.correct_box == null ? '' : String(raw.correct_box),
+        });
+      });
+      var boxes = [];
+      (slide.boxes || []).forEach(function (raw) {
+        if (!raw || raw.id == null || raw.id === '') return;
+        boxes.push({
+          id: String(raw.id),
+          label: raw.label != null ? String(raw.label) : String(raw.id),
+        });
+      });
+      var ordered = slide.shuffle === false ? items.slice() : shuffle(items);
+      var placement = {};
+      items.forEach(function (item) { placement[item.id] = null; });
+      var choiceById = {};
+      var audioById = {};
+
+      var instruction =
+        typeof slide.instruction === 'string' && slide.instruction.trim()
+          ? slide.instruction.trim()
+          : TYPE3_INSTRUCTION;
+      body.appendChild(el('p', 'instruction', instruction));
+      var progress = el('p', 'group-progress', '');
+      progress.setAttribute('aria-live', 'polite');
+      body.appendChild(progress);
+
+      var list = el('div', 'type3-clips');
+      ordered.forEach(function (item) {
+        var resolved = resolveAudio({ audio: item.audio, rate: rate });
+        var player = makeAudio(resolved.src, { rate: resolved.opts.rate, speaker: true });
+        var audio = firstTag(player, 'AUDIO');
+        var playBtn = firstTag(player, 'BUTTON');
+        audioById[item.id] = audio;
+        if (playBtn) {
+          playBtn.addEventListener('click', function (evt) {
+            if (evt && evt.stopPropagation) evt.stopPropagation();
+            Object.keys(audioById).forEach(function (otherId) {
+              if (otherId === item.id) return;
+              var other = audioById[otherId];
+              if (other && other.pause) other.pause();
+            });
+          });
+        }
+        var choices = el('div', 'type3-choices');
+        var buttons = [];
+        boxes.forEach(function (box) {
+          var btn = el('button', 'btn type3-choice', box.label);
+          btn.type = 'button';
+          btn.setAttribute('data-box-id', box.id);
+          btn.setAttribute('aria-pressed', 'false');
+          btn.addEventListener('click', function (evt) {
+            if (evt && evt.stopPropagation) evt.stopPropagation();
+            choose(item.id, box.id);
+          });
+          choices.appendChild(btn);
+          buttons.push(btn);
+        });
+        var tile = el('div', 'type3-clip');
+        tile.setAttribute('data-item-id', item.id);
+        tile.appendChild(player);
+        tile.appendChild(choices);
+        choiceById[item.id] = buttons;
+        list.appendChild(tile);
+      });
+      body.appendChild(list);
+
+      var note = el('p', 'group-note', '');
+      note.setAttribute('aria-live', 'polite');
+      body.appendChild(note);
+      paint();
+      syncProgress(gradeGroupAudio(items, placement));
+
+      function paint() {
+        items.forEach(function (item) {
+          var chosen = placement[item.id];
+          var buttons = choiceById[item.id] || [];
+          buttons.forEach(function (btn) {
+            var on = chosen != null && chosen !== '' && btn.getAttribute('data-box-id') === String(chosen);
+            btn.className = on ? 'btn type3-choice selected' : 'btn type3-choice';
+            if (btn.classList) {
+              if (on) btn.classList.add('selected');
+              else btn.classList.remove('selected');
+            }
+            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+        });
+      }
+
+      function syncProgress(grade) {
+        progress.textContent = '已放 ' + grade.placedIds.length + '/' + items.length;
+      }
+
+      function clearGroupNote() {
+        note.textContent = '';
+        note.className = 'group-note';
+      }
+
+      function choose(id, boxId) {
+        if (!id || !choiceById[id]) return;
+        if (boxId == null || boxId === '') return;
+        placement[id] = String(boxId);
+        paint();
+        clearGroupNote();
+        clearFeedback();
+        var grade = gradeGroupAudio(items, placement);
+        syncProgress(grade);
+        if (!grade.allPlaced) return;
+        if (grade.ok) {
+          idx++;
+          renderSlide();
+          return;
+        }
+        var fb = quiz.feedback || {};
+        if (fb.on_wrong === 'return_only_misplaced') {
+          var next = placementAfterReturnMisplaced(placement, grade);
+          items.forEach(function (item) {
+            var now = next[item.id] == null || next[item.id] === '' ? null : next[item.id];
+            placement[item.id] = now;
+          });
+          paint();
+          syncProgress(gradeGroupAudio(items, placement));
+        }
+        note.textContent = '有 ' + grade.correctIds.length + ' 個啱，再試一次';
+        note.className = 'group-note bad';
+        clearFeedback();
+        if (hooks.onFail) hooks.onFail(quiz);
+      }
+    }
+
+    /**
      * order_text: put every option into correct_order (indexes into options).
      * No extra distractors. shuffle false keeps options order; otherwise shuffle.
      * on_wrong show_correct / show_correct_box / show_correct_sequence reveals
@@ -6479,6 +6643,11 @@
 
       if (type === 'group_audio') {
         mountGroupAudio(slide);
+        return;
+      }
+
+      if (type === 'type3_clip_choice') {
+        mountType3ClipChoice(slide);
         return;
       }
 
