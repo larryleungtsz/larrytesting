@@ -1,5 +1,6 @@
 /**
- * Q44 hear_and_tap 「聽到就撳」 for 極く.
+ * Q44 hear_and_tap 「聽到就撳」 for 極く through 気を抜くと.
+ * Nine quizzes stay on disk and off goku-semai-roji. No 見落としてしまう quiz.
  * Draws 2 of 5 draft excerpt-start clips. Both hits complete the round.
  * 「播放」 starts each sentence. A miss floats the new speed and waits.
  * A hit reveals that item's 廣日混合句.
@@ -40,7 +41,7 @@ const FULL_YUE = [
   '我作為工程師，寫出嚟嘅係極之普通嘅感受嚟㗎',
   '正如有寫到「非常貼近生活嘅小故事」咁',
 ];
-const CACHE = '20261218q44';
+const CACHE = '20261218q44off';
 const FILES = [
   '01-0jJLyvNn_to-type2-from-excerpt-start.wav',
   '02-3xs-XWk_oQA-type2-from-excerpt-start.wav',
@@ -671,32 +672,30 @@ function runQuiz(quiz, opts) {
   return { host: host, passed: passed };
 }
 
-test('Q44 is registered beside ある and Q39–Q43 stay off', function () {
+test('nine Q44 quizzes stay on disk and off the practice group', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
   const groups = JSON.parse(read('data/groups.json'));
   assert.strictEqual(groups.groups[0].slug, 'goku-semai-roji');
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
     'pronunciation-contrast-aru-v1',
-    QUIZ_ID,
-    'q44-hear-tap-semai-v1',
-    'q44-hear-tap-rojino-v1',
-    'q44-hear-tap-okuni-v1',
-    'q44-hear-tap-hissorito-v1',
-    'q44-hear-tap-aru-v1',
-    'q44-hear-tap-misede-v1',
-    'q44-hear-tap-sukoshidemo-v1',
-    'q44-hear-tap-kiwonukuto-v1',
   ]);
-  const row = manifest.quizzes[1];
-  assert.strictEqual(row.objective, 'hear_and_tap');
-  assert.strictEqual(row.kind, 'chunk');
-  assert.strictEqual(row.level, 1);
-  assert.strictEqual(row.variant, 1);
-  assert.strictEqual(row.chunk_id, 1);
-  assert.strictEqual(row.sentence, SENTENCE);
-  assert.strictEqual(row.file, 'data/quizzes/' + QUIZ_ID + '.json');
+  const ids = [QUIZ_ID].concat(REST.map(function (spec) { return spec.id; }));
+  assert.strictEqual(ids.length, 9);
+  ids.forEach(function (id) {
+    assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
+    assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
+  });
+  assert.ok(!fs.existsSync(path.join(root, 'data/quizzes/q44-hear-tap-miotoshiteshimau-v1.json')));
+  assert.ok(!manifest.quizzes.some(function (meta) {
+    return meta.objective === 'hear_and_tap' || String(meta.quiz_id).indexOf('q44-hear-tap-') === 0;
+  }));
+  const aru = manifest.quizzes[0];
+  assert.strictEqual(aru.quiz_id, 'pronunciation-contrast-aru-v1');
+  assert.strictEqual(aru.objective, 'pronunciation_contrast');
+  assert.strictEqual(aru.chunk_id, 6);
   OFF.forEach(function (id) {
+    assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
     assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
   });
   ['cloze_speak_chunk', 'mixed_stem_to_chunk_meaning', 'sounding_to_meaning', 'sounding_to_sounding_mnemonic', 'concept_bubbles'].forEach(function (objective) {
@@ -721,16 +720,7 @@ test('Q44 is registered beside ある and Q39–Q43 stay off', function () {
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
-    QUIZ_ID,
-    'q44-hear-tap-semai-v1',
-    'q44-hear-tap-rojino-v1',
-    'q44-hear-tap-okuni-v1',
-    'q44-hear-tap-hissorito-v1',
-    'q44-hear-tap-aru-v1',
     'pronunciation-contrast-aru-v1',
-    'q44-hear-tap-misede-v1',
-    'q44-hear-tap-sukoshidemo-v1',
-    'q44-hear-tap-kiwonukuto-v1',
   ]);
   const groupJs = read('js/group.js');
   assert.ok(groupJs.indexOf("quiz.objective === 'hear_and_tap'") !== -1);
@@ -740,6 +730,9 @@ test('Q44 is registered beside ある and Q39–Q43 stay off', function () {
     return line.indexOf('Q44 `' + QUIZ_ID + '`') === 0 && line.indexOf('點樣運作') !== -1;
   });
   assert.strictEqual(how.length, 1);
+  assert.ok(how[0].indexOf('暫時下架') !== -1);
+  assert.ok(how[0].indexOf('冇寫入 `data/manifest.json`') !== -1);
+  assert.ok(how[0].indexOf('唔會出到呢個題型') !== -1);
   assert.ok(how[0].indexOf(INSTRUCTION) !== -1);
   assert.ok(how[0].indexOf(TARGET) !== -1);
   assert.ok(how[0].indexOf(PLAY) !== -1);
@@ -1187,12 +1180,8 @@ test('eight more Q44 quizzes keep their draft windows and mixed sentences', func
     assert.strictEqual(quiz.ear_checked, false);
     assert.strictEqual(quiz.cantonese_translation, null);
     assert.strictEqual(quiz.items.length, 5);
-    const row = manifest.quizzes.filter(function (meta) { return meta.quiz_id === spec.id; });
-    assert.strictEqual(row.length, 1);
-    assert.strictEqual(row[0].objective, 'hear_and_tap');
-    assert.strictEqual(row[0].kind, 'chunk');
-    assert.strictEqual(row[0].chunk_id, spec.chunkId);
-    assert.strictEqual(row[0].file, rel);
+    assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === spec.id; }));
+    assert.ok(!manifest.quizzes.some(function (meta) { return meta.objective === 'hear_and_tap'; }));
     quiz.items.forEach(function (item, i) {
       const expect = spec.items[i];
       assert.strictEqual(item.n, i + 1);
