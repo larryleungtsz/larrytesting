@@ -23,7 +23,7 @@ const PALACE = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/ma
 const INSTRUCTION = '請撳相關嘅概念';
 const FAIL = '唔啱';
 const JOINED = 'ひっそりとある';
-const CACHE = '20261216q44';
+const CACHE = '20261217q44';
 const PREVIOUS_CACHE = '20261213q43';
 const HOTSPOTS = {
   goku: { left: 5, top: 5, width: 15, height: 94 },
