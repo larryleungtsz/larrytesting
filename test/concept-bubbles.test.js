@@ -23,7 +23,7 @@ const PALACE = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/ma
 const INSTRUCTION = '請撳相關嘅概念';
 const FAIL = '唔啱';
 const JOINED = 'ひっそりとある';
-const CACHE = '20261218q44off';
+const CACHE = '20261219q9type3';
 const PREVIOUS_CACHE = '20261213q43';
 const HOTSPOTS = {
   goku: { left: 5, top: 5, width: 15, height: 94 },
@@ -63,9 +63,11 @@ const CHUNKS = [
 ];
 const Q43_IDS = CHUNKS.map(function (row) { return 'q43-concept-bubbles-' + row[0] + '-v1'; });
 const LIVE_IDS = [
+  'q9-goku-type3-v1',
   'pronunciation-contrast-aru-v1',
 ];
 const DUE_IDS = [
+  'q9-goku-type3-v1',
   'pronunciation-contrast-aru-v1',
 ];
 const OFF = [
@@ -321,7 +323,7 @@ test('ten Q43 quizzes stay on disk and off the practice group', function () {
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), DUE_IDS);
-  assert.strictEqual(due[0].quiz_id, 'pronunciation-contrast-aru-v1');
+  assert.strictEqual(due[0].quiz_id, 'q9-goku-type3-v1');
 });
 
 test('stored slides match the reviewed v2 drafts', function () {

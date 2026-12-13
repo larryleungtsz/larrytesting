@@ -19,8 +19,8 @@
       : Promise.resolve();
   const [groupsRes, manifestRes, scheduleRes] = await Promise.all([
     fetch('data/groups.json'),
-    fetch('data/manifest.json?v=20261218q44off'),
-    fetch('data/schedule.json?v=20261218q44off'),
+    fetch('data/manifest.json?v=20261219q9type3'),
+    fetch('data/schedule.json?v=20261219q9type3'),
     syncReady,
   ]);
   const groupsData = await groupsRes.json();
@@ -44,6 +44,7 @@
   const SOUNDING_MNEMONIC_HEADING = 'Sounding → Sounding Mnemonic';
   const CONCEPT_BUBBLES_HEADING = '概念 Bubbles';
   const HEAR_TAP_HEADING = '聽到就撳';
+  const TYPE3_HEADING = '極く';
   const YUE_EXAMPLE_HEADING = '譯法 → 揀返廣東話例子 (Q36)';
   const MIXED_PICK_HEADING = '譯法 → 揀返日廣混合句';
   const MIXED_CLASSIFY_HEADING = '廣日混合句 → 分類去唔同譯法';
@@ -83,6 +84,7 @@
     else if (quiz && quiz.objective === 'sounding_to_sounding_mnemonic') titleEl.textContent = SOUNDING_MNEMONIC_HEADING;
     else if (quiz && quiz.objective === 'concept_bubbles') titleEl.textContent = CONCEPT_BUBBLES_HEADING;
     else if (quiz && quiz.objective === 'hear_and_tap') titleEl.textContent = HEAR_TAP_HEADING;
+    else if (quiz && quiz.objective === 'type3_same_utterance') titleEl.textContent = TYPE3_HEADING;
     else if (quiz && quiz.objective === 'yifa_to_yue_example') titleEl.textContent = YUE_EXAMPLE_HEADING;
     else if (quiz && quiz.objective === 'yifa_to_mixed_sentence_pick') titleEl.textContent = MIXED_PICK_HEADING;
     else if (quiz && quiz.objective === 'mixed_sentence_to_yifa_classification') titleEl.textContent = MIXED_CLASSIFY_HEADING;
@@ -406,6 +408,7 @@
       else if (objectiveLabel === 'sounding_to_sounding_mnemonic') objectiveLabel = SOUNDING_MNEMONIC_HEADING;
       else if (objectiveLabel === 'concept_bubbles') objectiveLabel = CONCEPT_BUBBLES_HEADING;
       else if (objectiveLabel === 'hear_and_tap') objectiveLabel = HEAR_TAP_HEADING;
+      else if (objectiveLabel === 'type3_same_utterance') objectiveLabel = TYPE3_HEADING;
       else if (objectiveLabel === 'yifa_to_yue_example') objectiveLabel = YUE_EXAMPLE_HEADING;
       else if (objectiveLabel === 'yifa_to_mixed_sentence_pick') objectiveLabel = MIXED_PICK_HEADING;
       else if (objectiveLabel === 'mixed_sentence_to_yifa_classification') objectiveLabel = MIXED_CLASSIFY_HEADING;
@@ -486,11 +489,12 @@
     if (file.indexOf('q37-') !== -1 && file.indexOf('mixed-classify') !== -1) return '?v=20261208q37off';
     if (file.indexOf('q38-') !== -1) return '?v=20261211q40off';
     if (file.indexOf('q39-cloze-speak-chunk-') !== -1) return '?v=20261211q40off';
-    if (file.indexOf('q40-') !== -1 && file.indexOf('mixed-chunk-meaning-') !== -1) return '?v=20261218q44off';
-    if (file.indexOf('q41-sounding-to-meaning-') !== -1) return '?v=20261218q44off';
-    if (file.indexOf('q42-sounding-to-sounding-mnemonic-') !== -1) return '?v=20261218q44off';
-    if (file.indexOf('q43-concept-bubbles-') !== -1) return '?v=20261218q44off';
-    if (file.indexOf('q44-hear-tap-') !== -1) return '?v=20261218q44off';
+    if (file.indexOf('q40-') !== -1 && file.indexOf('mixed-chunk-meaning-') !== -1) return '?v=20261219q9type3';
+    if (file.indexOf('q41-sounding-to-meaning-') !== -1) return '?v=20261219q9type3';
+    if (file.indexOf('q42-sounding-to-sounding-mnemonic-') !== -1) return '?v=20261219q9type3';
+    if (file.indexOf('q43-concept-bubbles-') !== -1) return '?v=20261219q9type3';
+    if (file.indexOf('q44-hear-tap-') !== -1) return '?v=20261219q9type3';
+    if (file.indexOf('q9-goku-type3-') !== -1) return '?v=20261219q9type3';
     return '';
   }
 
@@ -643,7 +647,8 @@
       firstObjective === 'sounding_to_meaning' ||
       firstObjective === 'sounding_to_sounding_mnemonic' ||
       firstObjective === 'concept_bubbles' ||
-      firstObjective === 'hear_and_tap'
+      firstObjective === 'hear_and_tap' ||
+      firstObjective === 'type3_same_utterance'
     ) {
       showRunningTitle(queue[0].meta);
     }

@@ -139,6 +139,21 @@
   var HEAR_TAP_MISS_QUARTER = '唔啱，而家用 0.25 速播';
   // Long enough to read the speed, then the play button returns to that spot.
   var HEAR_TAP_MISS_NOTE_MS = 1600;
+  // Q9 type 3, after Q44 took type 2 「聽到就撳」. Official objective id is
+  // still pending. One utterance, six clips, two bins. The bank holds five
+  // sentences. Each run draws exactly one and shows only that sentence's
+  // clips. A larger type 3 draw is not locked, so this trial never draws
+  // more than one sentence. The slide is the existing group_audio UI.
+  // The prompt is the target writing. The reading and the Japanese
+  // sentence stay off the slide.
+  var TYPE3_OBJECTIVE = 'type3_same_utterance';
+  var TYPE3_STEP_LABEL = '極く';
+  var TYPE3_INSTRUCTION = '邊段有「極く」？';
+  var TYPE3_BOX_HAS_ID = 'has';
+  var TYPE3_BOX_HAS = '有';
+  var TYPE3_BOX_NONE_ID = 'none';
+  var TYPE3_BOX_NONE = '無';
+  var TYPE3_DRAW_COUNT = 1;
   var CLOZE_NEXT_LABEL = '下一題';
   // Flag plus the short text 日文. The flag is never shown alone.
   var NAME_SPOKEN_PROMPT_LABEL = YIFA_JP_FLAG + ' 日文';
@@ -190,6 +205,7 @@
     sounding_to_sounding_mnemonic: SOUNDING_MNEMONIC_STEP_LABEL,
     concept_bubbles: CONCEPT_BUBBLES_STEP_LABEL,
     hear_and_tap: HEAR_TAP_STEP_LABEL,
+    type3_same_utterance: TYPE3_STEP_LABEL,
     yifa_to_yue_example: YUE_EXAMPLE_STEP_LABEL,
     yifa_grid_memory_palace: PALACE_STEP_LABEL,
     youglish_listen: 'YouGlish 聆聽',
@@ -210,6 +226,7 @@
     if (key === SOUNDING_MNEMONIC_OBJECTIVE) return SOUNDING_MNEMONIC_STEP_LABEL;
     if (key === CONCEPT_BUBBLES_OBJECTIVE) return CONCEPT_BUBBLES_STEP_LABEL;
     if (key === HEAR_TAP_OBJECTIVE) return HEAR_TAP_STEP_LABEL;
+    if (key === TYPE3_OBJECTIVE) return TYPE3_STEP_LABEL;
     var named = quiz && (quiz.objective_name || quiz.objective_label || quiz.objective_title);
     if (named != null && String(named).trim()) named = String(named).trim();
     else named = OBJECTIVE_LABELS[key] || '';
@@ -329,7 +346,8 @@
         quiz.objective === PALACE_OBJECTIVE ||
         quiz.objective === SOUNDING_MEANING_OBJECTIVE ||
         quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE ||
-        quiz.objective === CONCEPT_BUBBLES_OBJECTIVE)
+        quiz.objective === CONCEPT_BUBBLES_OBJECTIVE ||
+        quiz.objective === TYPE3_OBJECTIVE)
     );
   }
 
@@ -2090,6 +2108,83 @@
     });
   }
 
+  /**
+   * One sentence from the type 3 bank. random is Math.random unless a test
+   * passes a function. The bank array is not reordered. A sentence needs
+   * exactly six clips. The index is floor(random * length), so 0 is the
+   * first sentence and a value just under 1 is the last.
+   */
+  function drawType3Sentence(sentences, random) {
+    var pool = [];
+    (sentences || []).forEach(function (row) {
+      if (!row || !Array.isArray(row.clips) || row.clips.length !== 6) return;
+      pool.push(row);
+    });
+    if (!pool.length) return null;
+    var rand = typeof random === 'function' ? random : Math.random;
+    var r = rand();
+    if (typeof r !== 'number' || !(r >= 0) || r >= 1) r = 0;
+    var index = Math.floor(r * pool.length);
+    if (index < 0) index = 0;
+    if (index >= pool.length) index = pool.length - 1;
+    return pool[index];
+  }
+
+  function type3Instruction(quiz) {
+    if (quiz && typeof quiz.instruction === 'string' && quiz.instruction.trim()) {
+      return quiz.instruction.trim();
+    }
+    var writing = quiz && quiz.target_writing ? String(quiz.target_writing) : TYPE3_STEP_LABEL;
+    return '邊段有「' + writing + '」？';
+  }
+
+  function type3Boxes(quiz) {
+    var boxes = [];
+    ((quiz && quiz.boxes) || []).forEach(function (raw) {
+      if (!raw || raw.id == null || raw.id === '') return;
+      boxes.push({
+        id: String(raw.id),
+        label: raw.label != null ? String(raw.label) : String(raw.id),
+      });
+    });
+    if (boxes.length >= 2) return boxes;
+    return [
+      { id: TYPE3_BOX_HAS_ID, label: TYPE3_BOX_HAS },
+      { id: TYPE3_BOX_NONE_ID, label: TYPE3_BOX_NONE },
+    ];
+  }
+
+  /**
+   * Q9 type 3. Exactly one group_audio slide. draw_count above 1 is ignored:
+   * this trial draws one sentence. Items are audio paths and box ids only.
+   * The Japanese utterance is not copied onto the slide. Tiles shuffle
+   * unless shuffle_tiles is false. require_all_placed stays on unless the
+   * quiz turns it off.
+   */
+  function type3GroupAudioSlides(quiz, random) {
+    var sentence = drawType3Sentence(quiz && quiz.sentences, random);
+    if (!sentence) return [];
+    var items = [];
+    sentence.clips.forEach(function (clip) {
+      if (!clip || clip.id == null || clip.id === '' || !clip.file) return;
+      items.push({
+        id: String(clip.id),
+        audio: String(clip.file),
+        correct_box: clip.correct_box == null ? '' : String(clip.correct_box),
+      });
+    });
+    if (items.length !== 6) return [];
+    return [{
+      type: 'group_audio',
+      instruction: type3Instruction(quiz),
+      require_all_placed: !quiz || quiz.require_all_placed !== false,
+      shuffle: !quiz || quiz.shuffle_tiles !== false,
+      rate: quiz && quiz.rate != null ? quiz.rate : 1,
+      boxes: type3Boxes(quiz),
+      items: items,
+    }];
+  }
+
   function prepareSlides(quiz) {
     if (!quiz) return [];
     var slides;
@@ -2105,6 +2200,7 @@
     else if (quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE) slides = soundingToMnemonicSlides(quiz);
     else if (quiz.objective === CONCEPT_BUBBLES_OBJECTIVE) slides = conceptBubbleSlides(quiz);
     else if (quiz.objective === HEAR_TAP_OBJECTIVE) slides = hearTapSlides(quiz);
+    else if (quiz.objective === TYPE3_OBJECTIVE) slides = type3GroupAudioSlides(quiz);
     else if (quiz.objective === YUE_EXAMPLE_OBJECTIVE) slides = yifaToYueExampleSlides(quiz);
     else if (quiz.objective === MIXED_PICK_OBJECTIVE) slides = yifaToMixedPickSlides(quiz);
     else if (quiz.objective === PALACE_OBJECTIVE) slides = yifaGridPalaceSlides(quiz);
@@ -4335,6 +4431,7 @@
       else if (quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE) objectiveText = SOUNDING_MNEMONIC_STEP_LABEL;
       else if (quiz.objective === CONCEPT_BUBBLES_OBJECTIVE) objectiveText = CONCEPT_BUBBLES_STEP_LABEL;
       else if (quiz.objective === HEAR_TAP_OBJECTIVE) objectiveText = HEAR_TAP_STEP_LABEL;
+      else if (quiz.objective === TYPE3_OBJECTIVE) objectiveText = TYPE3_STEP_LABEL;
       else if (quiz.objective === YUE_EXAMPLE_OBJECTIVE) objectiveText = YUE_EXAMPLE_STEP_LABEL;
       else if (quiz.objective === MIXED_PICK_OBJECTIVE) objectiveText = MIXED_PICK_STEP_LABEL;
       else if (quiz.objective === MIXED_CLASSIFY_OBJECTIVE) objectiveText = MIXED_CLASSIFY_STEP_LABEL;
@@ -6909,6 +7006,14 @@
     hearTapWindowHit: hearTapWindowHit,
     drawHearTapItems: drawHearTapItems,
     hearTapSlides: hearTapSlides,
+    TYPE3_OBJECTIVE: TYPE3_OBJECTIVE,
+    TYPE3_STEP_LABEL: TYPE3_STEP_LABEL,
+    TYPE3_INSTRUCTION: TYPE3_INSTRUCTION,
+    TYPE3_BOX_HAS: TYPE3_BOX_HAS,
+    TYPE3_BOX_NONE: TYPE3_BOX_NONE,
+    TYPE3_DRAW_COUNT: TYPE3_DRAW_COUNT,
+    drawType3Sentence: drawType3Sentence,
+    type3GroupAudioSlides: type3GroupAudioSlides,
     CLOZE_SUBMIT_LABEL: CLOZE_SUBMIT_LABEL,
     CLOZE_HEAR_LABEL: CLOZE_HEAR_LABEL,
     CLOZE_HEAR_AGAIN_LABEL: CLOZE_HEAR_AGAIN_LABEL,
