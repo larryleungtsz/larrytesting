@@ -1,0 +1,86 @@
+{
+  "status": "test_site",
+  "draft_only": true,
+  "not_published_prod_site": true,
+  "not_written_to_notion": true,
+  "not_written_to_lucid": true,
+  "ear_checked": false,
+  "drafted_at": "2026-12-14 Asia/Hong_Kong",
+  "audio_note": "Draft excerpt-start cuts. Not ear-checked. WAV bytes are the supplied draft files, unchanged.",
+  "quiz_id": "q44-hear-tap-aru-v1",
+  "q_number": "Q44",
+  "question_title": "聽到就撳",
+  "objective": "hear_and_tap",
+  "official_objective_id": null,
+  "objective_status": "pending-lock",
+  "objective_note": "獨立題，由 Q9 type 2「聽到就撳」抽出。官方 objective id 未鎖定。",
+  "objective_name": "聽到就撳",
+  "not_written_to_chunk_quiz_objectives": true,
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 6,
+    "text": "ある",
+    "name": "ある"
+  },
+  "instruction": "聽到呢個字就要撳",
+  "target_writing": "ある",
+  "show_reading": false,
+  "draw_count": 2,
+  "rates": [
+    1,
+    0.5,
+    0.25
+  ],
+  "valid_window_rule": "Inclusive file seconds from valid_file_start through valid_file_end. valid_file_end is target end plus 0.5 seconds. Judge audio.currentTime, not wall clock.",
+  "cantonese_translation": null,
+  "translation_note": "A hit reveals mixed_sentence, that item's 廣日混合句. The Japanese sentence stays in sentence and is not shown. The full Cantonese对照 is not stored.",
+  "items": [
+    {
+      "n": 1,
+      "file": "audio/q44-aru/01-s1VcJLdrygw-from-excerpt-start.wav",
+      "youtube_id": "s1VcJLdrygw",
+      "sentence": "皆さんの心の中にある 何かのスイッチを探しあてて",
+      "mixed_sentence": "搵出大家心入面ある嘅某個開關掣，",
+      "valid_file_start": 1.48,
+      "valid_file_end": 2.1
+    },
+    {
+      "n": 2,
+      "file": "audio/q44-aru/02-JysrbxSFsAY-from-excerpt-start.wav",
+      "youtube_id": "JysrbxSFsAY",
+      "sentence": "建築っていうのは お金のある人のために",
+      "mixed_sentence": "建築呢樣嘢，係為咗ある錢嘅人……",
+      "valid_file_start": 1.32,
+      "valid_file_end": 2.0
+    },
+    {
+      "n": 3,
+      "file": "audio/q44-aru/03-Ibw0yLy8h20-from-excerpt-start.wav",
+      "youtube_id": "Ibw0yLy8h20",
+      "sentence": "五十音一つ一つに意味があるっていう言語は 実は日本語しかないですね",
+      "mixed_sentence": "五十音每一個音都ある意思嘅語言，其實淨係得日文咋喎。",
+      "valid_file_start": 1.74,
+      "valid_file_end": 2.4
+    },
+    {
+      "n": 4,
+      "file": "audio/q44-aru/04-tRsFL12DURw-from-excerpt-start.wav",
+      "youtube_id": "tRsFL12DURw",
+      "sentence": "こういう歴史がある これが 漆です",
+      "mixed_sentence": "ある咁樣嘅歷史，呢個就係漆。",
+      "valid_file_start": 0.98,
+      "valid_file_end": 1.64
+    },
+    {
+      "n": 5,
+      "file": "audio/q44-aru/05-6rTt0Ak4nuA-from-excerpt-start.wav",
+      "youtube_id": "6rTt0Ak4nuA",
+      "sentence": "一つはここにある1998年から始めた",
+      "mixed_sentence": "其中一個就ある呢度，係由 1998 年開始做嘅。",
+      "valid_file_start": 1.3,
+      "valid_file_end": 2.16
+    }
+  ]
+}

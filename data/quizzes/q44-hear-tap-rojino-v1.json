@@ -1,0 +1,86 @@
+{
+  "status": "test_site",
+  "draft_only": true,
+  "not_published_prod_site": true,
+  "not_written_to_notion": true,
+  "not_written_to_lucid": true,
+  "ear_checked": false,
+  "drafted_at": "2026-12-14 Asia/Hong_Kong",
+  "audio_note": "Draft excerpt-start cuts. Not ear-checked. WAV bytes are the supplied draft files, unchanged.",
+  "quiz_id": "q44-hear-tap-rojino-v1",
+  "q_number": "Q44",
+  "question_title": "聽到就撳",
+  "objective": "hear_and_tap",
+  "official_objective_id": null,
+  "objective_status": "pending-lock",
+  "objective_note": "獨立題，由 Q9 type 2「聽到就撳」抽出。官方 objective id 未鎖定。",
+  "objective_name": "聽到就撳",
+  "not_written_to_chunk_quiz_objectives": true,
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 3,
+    "text": "路地の",
+    "name": "路地の"
+  },
+  "instruction": "聽到呢個字就要撳",
+  "target_writing": "路地の",
+  "show_reading": false,
+  "draw_count": 2,
+  "rates": [
+    1,
+    0.5,
+    0.25
+  ],
+  "valid_window_rule": "Inclusive file seconds from valid_file_start through valid_file_end. valid_file_end is target end plus 0.5 seconds. Judge audio.currentTime, not wall clock.",
+  "cantonese_translation": null,
+  "translation_note": "A hit reveals mixed_sentence, that item's 廣日混合句. The Japanese sentence stays in sentence and is not shown. The full Cantonese对照 is not stored.",
+  "items": [
+    {
+      "n": 1,
+      "file": "audio/q44-rojino/01-U9Nzc1NY22A-from-excerpt-start.wav",
+      "youtube_id": "U9Nzc1NY22A",
+      "sentence": "路地のルールを決めるだとか",
+      "mixed_sentence": "好似定下路地の規矩咁呀，",
+      "valid_file_start": 0.78,
+      "valid_file_end": 2.02
+    },
+    {
+      "n": 2,
+      "file": "audio/q44-rojino/02-evJ8kH2dMD0-from-excerpt-start.wav",
+      "youtube_id": "evJ8kH2dMD0",
+      "sentence": "おしっこ言及区今も健在ですね 周辺をおしゃれな路地の中にぽつんとそびえ立っているっていう感じです周りは非常に",
+      "mixed_sentence": "周邊感覺就好似喺時尚路地の入面孤零零咁聳立喺度，周圍非常……",
+      "valid_file_start": 1.54,
+      "valid_file_end": 2.64
+    },
+    {
+      "n": 3,
+      "file": "audio/q44-rojino/03-CGglRaUYaDM-from-excerpt-start.wav",
+      "youtube_id": "CGglRaUYaDM",
+      "sentence": "が進んでるんだなっていう風に感じます この色合いとかねこの路地の細い路地の",
+      "mixed_sentence": "感覺原來一直推進緊。好似呢隻色調咁呀，呢條路地の、好窄嘅路地の……",
+      "valid_file_start": 4.66,
+      "valid_file_end": 5.78
+    },
+    {
+      "n": 4,
+      "file": "audio/q44-rojino/04-NqKWVLMhW18-from-excerpt-start.wav",
+      "youtube_id": "NqKWVLMhW18",
+      "sentence": "その店は、にぎやかな通りから一歩入った路地の中にありました。",
+      "mixed_sentence": "嗰間舖頭，係喺由熱鬧大街行入一步嘅路地の入面。",
+      "valid_file_start": 4.12,
+      "valid_file_end": 5.44
+    },
+    {
+      "n": 5,
+      "file": "audio/q44-rojino/05-xVSsZbF7Zws-from-excerpt-start.wav",
+      "youtube_id": "xVSsZbF7Zws",
+      "sentence": "これは当時の子どもたちの生きがいだったから。で、まあまあ、そこら辺の路地の裏で寝たりとか、そういうようなことをしていたんだって。",
+      "mixed_sentence": "因為呢樣係當年啲細路嘅精神支柱嚟㗎嘛。跟住呢，咁呀，聽講佢哋會喺嗰頭路地の後面瞓覺咁，做嗰啲咁嘅嘢囉。",
+      "valid_file_start": 4.96,
+      "valid_file_end": 5.96
+    }
+  ]
+}

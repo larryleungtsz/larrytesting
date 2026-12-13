@@ -1,0 +1,86 @@
+{
+  "status": "test_site",
+  "draft_only": true,
+  "not_published_prod_site": true,
+  "not_written_to_notion": true,
+  "not_written_to_lucid": true,
+  "ear_checked": false,
+  "drafted_at": "2026-12-14 Asia/Hong_Kong",
+  "audio_note": "Draft excerpt-start cuts. Not ear-checked. WAV bytes are the supplied draft files, unchanged.",
+  "quiz_id": "q44-hear-tap-hissorito-v1",
+  "q_number": "Q44",
+  "question_title": "聽到就撳",
+  "objective": "hear_and_tap",
+  "official_objective_id": null,
+  "objective_status": "pending-lock",
+  "objective_note": "獨立題，由 Q9 type 2「聽到就撳」抽出。官方 objective id 未鎖定。",
+  "objective_name": "聽到就撳",
+  "not_written_to_chunk_quiz_objectives": true,
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 5,
+    "text": "ひっそりと",
+    "name": "ひっそりと"
+  },
+  "instruction": "聽到呢個字就要撳",
+  "target_writing": "ひっそりと",
+  "show_reading": false,
+  "draw_count": 2,
+  "rates": [
+    1,
+    0.5,
+    0.25
+  ],
+  "valid_window_rule": "Inclusive file seconds from valid_file_start through valid_file_end. valid_file_end is target end plus 0.5 seconds. Judge audio.currentTime, not wall clock.",
+  "cantonese_translation": null,
+  "translation_note": "A hit reveals mixed_sentence, that item's 廣日混合句. The Japanese sentence stays in sentence and is not shown. The full Cantonese对照 is not stored.",
+  "items": [
+    {
+      "n": 1,
+      "file": "audio/q44-hissorito/01-v2rkDDczVPA-from-excerpt-start.wav",
+      "youtube_id": "v2rkDDczVPA",
+      "sentence": "山の中でひっそりと木を伐っている それだけでよかったんです",
+      "mixed_sentence": "喺山入面ひっそりと斬樹，淨係咁就已經好夠㗎喇。",
+      "valid_file_start": 1.9,
+      "valid_file_end": 3.18
+    },
+    {
+      "n": 2,
+      "file": "audio/q44-hissorito/02-3raVxH4bK-o-from-excerpt-start.wav",
+      "youtube_id": "3raVxH4bK-o",
+      "sentence": "にひっそりと生きて行ける確率 が上がるわけです。村社会、人間関係",
+      "mixed_sentence": "可以ひっそりと生活落去嘅機率就會提高。村落社會、人際關係……",
+      "valid_file_start": 2.06,
+      "valid_file_end": 3.26
+    },
+    {
+      "n": 3,
+      "file": "audio/q44-hissorito/03-6iOag0_8Pz4-from-excerpt-start.wav",
+      "youtube_id": "6iOag0_8Pz4",
+      "sentence": "ひっそりと絶え間なく行っておられるのです。",
+      "mixed_sentence": "一直都ひっそりと、無間斷咁做緊㗎。",
+      "valid_file_start": 1.74,
+      "valid_file_end": 3.28
+    },
+    {
+      "n": 4,
+      "file": "audio/q44-hissorito/04-kWKxTp8ljgg-from-excerpt-start.wav",
+      "youtube_id": "kWKxTp8ljgg",
+      "sentence": "使いますコーヒーマネーさんは表参道の裏道に入ったところにひっそりとねある人気の コーヒー屋さんなんですけど自分の好みのコーヒーの低層2",
+      "mixed_sentence": "會用到嘅。Coffee Money 係一間喺表參道後街行入去嗰度、ひっそりと開喺度嘅人氣咖啡店嚟，跟自己鍾意嘅咖啡口味……",
+      "valid_file_start": 5.28,
+      "valid_file_end": 6.34
+    },
+    {
+      "n": 5,
+      "file": "audio/q44-hissorito/05-qf3y7p261k8-from-excerpt-start.wav",
+      "youtube_id": "qf3y7p261k8",
+      "sentence": "ご自身の心の中にひっそりと 流れ込んできたのではないでしょうか。",
+      "mixed_sentence": "係咪已經ひっそりと流咗入你自己個心入面呢？",
+      "valid_file_start": 2.14,
+      "valid_file_end": 4.16
+    }
+  ]
+}

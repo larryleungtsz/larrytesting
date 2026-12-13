@@ -470,7 +470,15 @@ test('the shipped Q35 quiz keeps the locked name, instruction, and filename', fu
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), [
   'q44-hear-tap-goku-v1',
+  'q44-hear-tap-semai-v1',
+  'q44-hear-tap-rojino-v1',
+  'q44-hear-tap-okuni-v1',
+  'q44-hear-tap-hissorito-v1',
+  'q44-hear-tap-aru-v1',
   'pronunciation-contrast-aru-v1',
+  'q44-hear-tap-misede-v1',
+  'q44-hear-tap-sukoshidemo-v1',
+  'q44-hear-tap-kiwonukuto-v1',
 ]);
   [
     'q37-goku-mixed-classify-v1',
