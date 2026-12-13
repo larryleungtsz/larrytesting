@@ -364,16 +364,17 @@ test('legacy progress.sentences migrates on load and advance keeps the mirror', 
 test('manifest has no sentence-layer quizzes; a fresh sentence unit is still due at T01', function () {
   const now = Date.parse('2026-11-03T00:00:00.000Z');
   const fresh = { stageIndex: 0, lastCompletedAt: null };
-  assert.strictEqual(manifest.quizzes.length, 10);
+  assert.strictEqual(manifest.quizzes.length, 1);
   const liveObjectives = {};
   manifest.quizzes.forEach(function (q) {
     liveObjectives[q.objective] = true;
     assert.strictEqual(q.kind, 'chunk');
   });
   assert.deepStrictEqual(Object.keys(liveObjectives).sort(), [
-    'hear_and_tap',
     'pronunciation_contrast',
   ]);
+  assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'hear_and_tap'; }));
+  assert.deepStrictEqual(schedule.chunk_schedule.hear_and_tap, ['T01']);
   assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'concept_bubbles'; }));
   assert.deepStrictEqual(schedule.chunk_schedule.concept_bubbles, ['T01']);
   assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'sounding_to_sounding_mnemonic'; }));
@@ -390,15 +391,6 @@ test('manifest has no sentence-layer quizzes; a fresh sentence unit is still due
   assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'mixed_sentence_to_yifa_classification'; }));
   assert.deepStrictEqual(manifest.quizzes.map(function (q) { return q.quiz_id; }), [
   'pronunciation-contrast-aru-v1',
-  'q44-hear-tap-goku-v1',
-  'q44-hear-tap-semai-v1',
-  'q44-hear-tap-rojino-v1',
-  'q44-hear-tap-okuni-v1',
-  'q44-hear-tap-hissorito-v1',
-  'q44-hear-tap-aru-v1',
-  'q44-hear-tap-misede-v1',
-  'q44-hear-tap-sukoshidemo-v1',
-  'q44-hear-tap-kiwonukuto-v1',
 ]);
   [
     'q37-goku-mixed-classify-v1',
