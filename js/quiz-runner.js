@@ -2013,8 +2013,8 @@
   }
 
   /**
-   * Floating miss copy for the speed that is now playing. The first miss is
-   * 0.5×. Every later miss is 0.25×. There is no 0.75× step.
+   * Floating miss copy for the speed the next 「播放」 will use. The first miss
+   * is 0.5×. Every later miss is 0.25×. There is no 0.75× step.
    */
   function hearTapMissNote(rate) {
     if (Number(rate) === 0.25) return HEAR_TAP_MISS_QUARTER;
@@ -5448,6 +5448,7 @@
     function mountHearAndTap(slide) {
       var rateIndex = 0;
       var activeGen = 0;
+      var liveGen = 0;
       var activeRate = hearTapRateForMisses(0);
       var armTap = false;
       var awaitingGesture = false;
@@ -5455,6 +5456,7 @@
       var audio = document.createElement('audio');
       audio.className = 'hear-tap-audio';
       audio.preload = 'auto';
+      audio.autoplay = false;
       audio.controls = false;
       audio.setAttribute('playsinline', '');
       audio.setAttribute('aria-hidden', 'true');
@@ -5518,6 +5520,7 @@
         if (settled) return;
         activeGen += 1;
         var gen = activeGen;
+        liveGen = gen;
         armTap = false;
         awaitingGesture = false;
         applyRate(hearTapRateForMisses(rateIndex));
@@ -5552,9 +5555,17 @@
 
       function registerMiss() {
         if (settled) return;
+        // Drop the in-flight play so a late "playing" cannot arm 「撳」.
+        // The clip stays stopped until 「播放」.
+        activeGen += 1;
+        liveGen = 0;
+        armTap = false;
+        awaitingGesture = false;
         rateIndex = Math.min(rateIndex + 1, HEAR_TAP_RATES.length - 1);
-        showMissNote(hearTapRateForMisses(rateIndex));
-        beginPlay();
+        var rate = hearTapRateForMisses(rateIndex);
+        applyRate(rate);
+        showMissNote(rate);
+        try { audio.pause(); } catch (errPause) { /* stay stopped until 播放 */ }
       }
 
       function replaySettled() {
@@ -5570,6 +5581,7 @@
 
       audio.addEventListener('playing', function () {
         if (settled) return;
+        if (liveGen !== activeGen) return;
         armTap = true;
         awaitingGesture = false;
         applyRate(activeRate);
@@ -5601,7 +5613,7 @@
           hideMissNote();
           return;
         }
-        try { audio.pause(); } catch (errMiss) { /* restart from the beginning */ }
+        try { audio.pause(); } catch (errMiss) { /* stay stopped until 播放 */ }
         registerMiss();
       });
 
@@ -5612,7 +5624,9 @@
         renderSlide();
       });
 
-      beginPlay();
+      applyRate(hearTapRateForMisses(0));
+      try { audio.pause(); } catch (errPause) { /* entry waits for 播放 */ }
+      try { audio.currentTime = 0; } catch (errSeek) { /* metadata may not be ready yet */ }
     }
 
     function renderSlide() {

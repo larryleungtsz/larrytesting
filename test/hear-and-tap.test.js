@@ -1,7 +1,7 @@
 /**
  * Q44 hear_and_tap 「聽到就撳」 for 極く.
  * Draws 2 of 5 draft excerpt-start clips. Both hits complete the round.
- * 「播放」 restarts the current clip. A miss floats the new speed.
+ * 「播放」 starts each sentence. A miss floats the new speed and waits.
  * A hit reveals that item's 廣日混合句.
  *   node test/hear-and-tap.test.js
  */
@@ -40,7 +40,7 @@ const FULL_YUE = [
   '我作為工程師，寫出嚟嘅係極之普通嘅感受嚟㗎',
   '正如有寫到「非常貼近生活嘅小故事」咁',
 ];
-const CACHE = '20261216q44';
+const CACHE = '20261217q44';
 const FILES = [
   '01-0jJLyvNn_to-type2-from-excerpt-start.wav',
   '02-3xs-XWk_oQA-type2-from-excerpt-start.wav',
@@ -198,6 +198,7 @@ function installDom() {
     this.parentNode = null;
   };
   Node.prototype.play = function () {
+    this.playCalls = (this.playCalls || 0) + 1;
     if (blockedPlays > 0) {
       blockedPlays -= 1;
       this.paused = true;
@@ -350,8 +351,11 @@ test('Q44 is registered beside ある and Q39–Q43 stay off', function () {
   assert.ok(how[0].indexOf(MISS_QUARTER) !== -1);
   assert.ok(how[0].indexOf('廣日混合句') !== -1);
   assert.ok(how[0].indexOf('唔用 0.75×') !== -1);
+  assert.ok(how[0].indexOf('唔會自動播') !== -1);
+  assert.ok(how[0].indexOf('錯咗唔會自動再播') !== -1);
+  assert.ok(how[0].indexOf('如果瀏覽器擋自動播') === -1);
   assert.ok(how[0].indexOf(CACHE) !== -1);
-  assert.ok(how[0].indexOf('20261215q44') === -1);
+  assert.ok(how[0].indexOf('20261216q44') === -1);
   assert.ok(how[0].indexOf('group.html?slug=goku-semai-roji') !== -1);
 });
 
@@ -443,6 +447,10 @@ test('播放 restarts the current clip at the current speed and is not a miss', 
     assert.strictEqual(play.hidden, false);
     assert.strictEqual(buttonByText(host, BUTTON).textContent, BUTTON);
     assert.strictEqual(missNote(host).hidden, true);
+    assert.strictEqual(audio.paused, true);
+    assert.strictEqual(audio.currentTime, 0);
+    assert.strictEqual(audio.autoplay, false);
+    assert.strictEqual(audio.playCalls || 0, 0);
     assert.strictEqual(audio.playbackRate, 1);
     audio.currentTime = 1.4;
     play.click();
@@ -455,10 +463,18 @@ test('播放 restarts the current clip at the current speed and is not a miss', 
   }).then(function () {
     const host = session.host;
     const audio = audioNode(host);
+    assert.strictEqual(audio.paused, false);
+    assert.strictEqual(audio.playCalls, 1);
     audio.currentTime = 0.2;
     buttonByText(host, BUTTON).click();
     assert.strictEqual(audio.playbackRate, 0.5);
+    assert.strictEqual(audio.paused, true);
+    assert.strictEqual(audio.currentTime, 0.2);
+    assert.strictEqual(audio.playCalls, 1);
     assert.strictEqual(buttonByText(host, PLAY).hidden, true);
+    buttonByText(host, BUTTON).click();
+    assert.strictEqual(audio.playbackRate, 0.5);
+    assert.strictEqual(audio.playCalls, 1);
     return new Promise(function (resolve) {
       setTimeout(resolve, QuizRunner.HEAR_TAP_MISS_NOTE_MS + 40);
     });
@@ -468,22 +484,32 @@ test('播放 restarts the current clip at the current speed and is not a miss', 
     assert.strictEqual(missNote(host).hidden, true);
     assert.strictEqual(buttonByText(host, PLAY).hidden, false);
     assert.strictEqual(audio.playbackRate, 0.5);
+    assert.strictEqual(audio.paused, true);
+    assert.strictEqual(audio.playCalls, 1);
     audio.currentTime = 1.1;
     buttonByText(host, PLAY).click();
     assert.strictEqual(audio.currentTime, 0);
     assert.strictEqual(audio.playbackRate, 0.5);
     assert.strictEqual(Number(buttonByText(host, BUTTON).getAttribute('data-rate')), 0.5);
     assert.strictEqual(missNote(host).hidden, true);
+    return flushPlay();
+  }).then(function () {
+    const audio = audioNode(session.host);
+    assert.strictEqual(audio.paused, false);
+    assert.strictEqual(audio.playCalls, 2);
+    assert.strictEqual(audio.playbackRate, 0.5);
   });
 });
 
-test('a blocked autoplay starts from 播放 and that start is not scored', function () {
+test('a tap before playback starts is not scored, even when the first 播放 is blocked', function () {
   const quiz = loadQuiz();
   const session = runQuiz(quiz, { blockPlays: 1 });
   return flushPlay().then(function () {
     const host = session.host;
     const audio = audioNode(host);
     const sentence = find(host, function (node) { return node.className === 'hear-tap-sentence'; });
+    assert.strictEqual(audio.paused, true);
+    assert.strictEqual(audio.playCalls || 0, 0);
     assert.strictEqual(audio.playbackRate, 1);
     assert.strictEqual(Number(buttonByText(host, BUTTON).getAttribute('data-rate')), 1);
     assert.strictEqual(missNote(host).hidden, true);
@@ -491,26 +517,41 @@ test('a blocked autoplay starts from 播放 and that start is not scored', funct
     audio.currentTime = WINDOWS[0][0];
     buttonByText(host, BUTTON).click();
     assert.strictEqual(sentence.hidden, true);
+    assert.strictEqual(audio.paused, true);
     assert.strictEqual(audio.playbackRate, 1);
     assert.strictEqual(missNote(host).hidden, true);
-    audio.currentTime = 2.2;
     buttonByText(host, PLAY).click();
-    assert.strictEqual(audio.currentTime, 0);
-    assert.strictEqual(audio.playbackRate, 1);
-    assert.strictEqual(Number(buttonByText(host, BUTTON).getAttribute('data-rate')), 1);
-    assert.strictEqual(missNote(host).textContent, '');
     return flushPlay();
   }).then(function () {
     const host = session.host;
     const audio = audioNode(host);
+    assert.strictEqual(audio.paused, true);
+    assert.strictEqual(audio.playCalls, 1);
+    assert.strictEqual(audio.playbackRate, 1);
+    audio.currentTime = WINDOWS[0][0];
+    buttonByText(host, BUTTON).click();
+    assert.strictEqual(find(host, function (node) { return node.className === 'hear-tap-sentence'; }).hidden, true);
+    assert.strictEqual(missNote(host).textContent, '');
+    assert.strictEqual(audio.playbackRate, 1);
+    buttonByText(host, PLAY).click();
+    assert.strictEqual(audio.currentTime, 0);
+    assert.strictEqual(audio.playbackRate, 1);
+    return flushPlay();
+  }).then(function () {
+    const host = session.host;
+    const audio = audioNode(host);
+    assert.strictEqual(audio.paused, false);
+    assert.strictEqual(audio.playCalls, 2);
     audio.currentTime = 0.2;
     buttonByText(host, BUTTON).click();
     assert.strictEqual(audio.playbackRate, 0.5);
+    assert.strictEqual(audio.paused, true);
+    assert.strictEqual(audio.playCalls, 2);
     assert.strictEqual(missNote(host).textContent, MISS_HALF);
   });
 });
 
-test('a tap inside the window reveals only the mixed sentence, and the next sentence restarts at 1.0×', function () {
+test('a tap inside the window reveals only the mixed sentence, and the next sentence waits at 1.0×', function () {
   const quiz = loadQuiz();
   const session = runQuiz(quiz);
   return flushPlay().then(function () {
@@ -519,6 +560,9 @@ test('a tap inside the window reveals only the mixed sentence, and the next sent
     assert.ok(audio);
     assert.strictEqual(audio.controls, false);
     assert.strictEqual(audio.src, quiz.items[0].file);
+    assert.strictEqual(audio.paused, true);
+    assert.strictEqual(audio.currentTime, 0);
+    assert.strictEqual(audio.playCalls || 0, 0);
     assert.strictEqual(Number(buttonByText(host, BUTTON).getAttribute('data-rate')), 1);
     assert.strictEqual(audio.playbackRate, 1);
     assert.ok(visibleText(host).indexOf(INSTRUCTION) !== -1);
@@ -530,29 +574,51 @@ test('a tap inside the window reveals only the mixed sentence, and the next sent
     const sentence = find(host, function (node) { return node.className === 'hear-tap-sentence'; });
     assert.strictEqual(sentence.hidden, true);
     assert.strictEqual(sentence.textContent, '');
+    audio.currentTime = WINDOWS[0][0];
+    buttonByText(host, BUTTON).click();
+    assert.strictEqual(sentence.hidden, true);
+    assert.strictEqual(audio.paused, true);
+    assert.strictEqual(audio.playbackRate, 1);
+    buttonByText(host, PLAY).click();
+    return flushPlay();
+  }).then(function () {
+    const host = session.host;
+    const audio = audioNode(host);
     audio.currentTime = 0.2;
     buttonByText(host, BUTTON).click();
+    const sentence = find(host, function (node) { return node.className === 'hear-tap-sentence'; });
     assert.strictEqual(sentence.hidden, true);
     assert.strictEqual(visibleText(host).indexOf(READING), -1);
     assert.strictEqual(audio.playbackRate, 0.5);
     assert.strictEqual(Number(buttonByText(host, BUTTON).getAttribute('data-rate')), 0.5);
+    assert.strictEqual(audio.paused, true);
+    assert.strictEqual(audio.playCalls, 1);
     assert.strictEqual(missNote(host).hidden, false);
     assert.strictEqual(missNote(host).textContent, MISS_HALF);
     assert.strictEqual(buttonByText(host, PLAY).hidden, true);
     assert.ok(visibleText(host).indexOf(MISS_HALF) !== -1);
+    buttonByText(host, BUTTON).click();
+    assert.strictEqual(audio.playbackRate, 0.5);
+    assert.strictEqual(audio.playCalls, 1);
     walk(host, function (node) {
       assert.ok(String(node.className || '').indexOf('q42-fail') === -1);
       assert.ok(String(node.className || '').indexOf('q43-fail') === -1);
     });
+    buttonByText(host, PLAY).click();
     return flushPlay();
   }).then(function () {
     const host = session.host;
     const audio = audioNode(host);
+    assert.strictEqual(audio.paused, false);
+    assert.strictEqual(audio.playbackRate, 0.5);
     audio.currentTime = 0.2;
     buttonByText(host, BUTTON).click();
     assert.strictEqual(audio.playbackRate, 0.25);
+    assert.strictEqual(audio.paused, true);
+    assert.strictEqual(audio.playCalls, 2);
     assert.strictEqual(missNote(host).textContent, MISS_QUARTER);
     assert.strictEqual(buttonByText(host, PLAY).hidden, true);
+    buttonByText(host, PLAY).click();
     return flushPlay();
   }).then(function () {
     const host = session.host;
@@ -560,7 +626,10 @@ test('a tap inside the window reveals only the mixed sentence, and the next sent
     audio.currentTime = 0.2;
     buttonByText(host, BUTTON).click();
     assert.strictEqual(audio.playbackRate, 0.25);
+    assert.strictEqual(audio.paused, true);
+    assert.strictEqual(audio.playCalls, 3);
     assert.strictEqual(missNote(host).textContent, MISS_QUARTER);
+    buttonByText(host, PLAY).click();
     return flushPlay();
   }).then(function () {
     const host = session.host;
@@ -593,6 +662,9 @@ test('a tap inside the window reveals only the mixed sentence, and the next sent
     const host = session.host;
     const audio = audioNode(host);
     assert.strictEqual(audio.src, quiz.items[1].file);
+    assert.strictEqual(audio.paused, true);
+    assert.strictEqual(audio.currentTime, 0);
+    assert.strictEqual(audio.playCalls || 0, 0);
     assert.strictEqual(audio.playbackRate, 1);
     assert.strictEqual(Number(buttonByText(host, BUTTON).getAttribute('data-rate')), 1);
     assert.strictEqual(buttonByText(host, PLAY).hidden, false);
@@ -603,7 +675,19 @@ test('a tap inside the window reveals only the mixed sentence, and the next sent
     audio.currentTime = WINDOWS[1][1];
     buttonByText(host, BUTTON).click();
     const sentence = find(host, function (node) { return node.className === 'hear-tap-sentence'; });
+    assert.strictEqual(sentence.hidden, true);
+    assert.strictEqual(audio.paused, true);
+    assert.strictEqual(audio.playbackRate, 1);
+    buttonByText(host, PLAY).click();
+    return flushPlay();
+  }).then(function () {
+    const host = session.host;
+    const audio = audioNode(host);
+    audio.currentTime = WINDOWS[1][1];
+    buttonByText(host, BUTTON).click();
+    const sentence = find(host, function (node) { return node.className === 'hear-tap-sentence'; });
     assert.strictEqual(sentence.textContent, MIXED[1]);
+    assert.strictEqual(sentence.hidden, false);
     assert.strictEqual(visibleText(host).indexOf(quiz.items[1].sentence), -1);
     buttonByText(host, NEXT).click();
     const feedback = find(host, function (node) {
@@ -616,33 +700,49 @@ test('a tap inside the window reveals only the mixed sentence, and the next sent
   });
 });
 
-test('the clip ending with no tap is a miss, shows 0.5×, then returns the play button', function () {
+test('the clip ending with no tap is a miss and stays stopped until 播放', function () {
   const quiz = loadQuiz();
   const session = runQuiz(quiz);
   return flushPlay().then(function () {
     const audio = audioNode(session.host);
+    assert.strictEqual((audio.listeners.ended || []).length, 0);
+    assert.strictEqual(audio.paused, true);
+    buttonByText(session.host, PLAY).click();
+    return flushPlay();
+  }).then(function () {
+    const audio = audioNode(session.host);
     const ended = (audio.listeners.ended || []).slice();
     assert.strictEqual(ended.length, 1);
+    assert.strictEqual(audio.paused, false);
     ended[0]();
     return flushPlay();
   }).then(function () {
     const host = session.host;
     const audio = audioNode(host);
     assert.strictEqual(audio.playbackRate, 0.5);
+    assert.strictEqual(audio.paused, true);
+    assert.strictEqual(audio.playCalls, 1);
+    assert.strictEqual((audio.listeners.ended || []).length, 0);
     assert.strictEqual(visibleText(host).indexOf(READING), -1);
     assert.strictEqual(find(host, function (node) { return node.className === 'hear-tap-sentence'; }).hidden, true);
     assert.strictEqual(missNote(host).hidden, false);
     assert.strictEqual(missNote(host).textContent, MISS_HALF);
     assert.strictEqual(buttonByText(host, PLAY).hidden, true);
+    buttonByText(host, BUTTON).click();
+    assert.strictEqual(audio.playbackRate, 0.5);
+    assert.strictEqual(audio.playCalls, 1);
     return new Promise(function (resolve) {
       setTimeout(resolve, QuizRunner.HEAR_TAP_MISS_NOTE_MS + 40);
     });
   }).then(function () {
     const host = session.host;
+    const audio = audioNode(host);
     assert.strictEqual(missNote(host).hidden, true);
     assert.strictEqual(missNote(host).textContent, '');
     assert.strictEqual(buttonByText(host, PLAY).hidden, false);
-    assert.strictEqual(audioNode(host).playbackRate, 0.5);
+    assert.strictEqual(audio.playbackRate, 0.5);
+    assert.strictEqual(audio.paused, true);
+    assert.strictEqual(audio.playCalls, 1);
   });
 });
 
@@ -661,7 +761,7 @@ test('the play button is a tappable bottom-center pill and the page cache is bum
   assert.ok(playRule.indexOf('min-height: 44px') !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
   assert.ok(read('group.html').indexOf('css/app.css?v=' + CACHE) !== -1);
-  assert.ok(read('group.html').indexOf('20261215q44') === -1);
+  assert.ok(read('group.html').indexOf('20261216q44') === -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q44-hear-tap-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf("return '?v=" + CACHE + "'") !== -1);
 });
