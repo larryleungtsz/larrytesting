@@ -1,0 +1,86 @@
+{
+  "status": "test_site",
+  "draft_only": true,
+  "not_published_prod_site": true,
+  "not_written_to_notion": true,
+  "not_written_to_lucid": true,
+  "ear_checked": false,
+  "drafted_at": "2026-12-14 Asia/Hong_Kong",
+  "audio_note": "Draft excerpt-start cuts. Not ear-checked. WAV bytes are the supplied draft files, unchanged.",
+  "quiz_id": "q44-hear-tap-sukoshidemo-v1",
+  "q_number": "Q44",
+  "question_title": "聽到就撳",
+  "objective": "hear_and_tap",
+  "official_objective_id": null,
+  "objective_status": "pending-lock",
+  "objective_note": "獨立題，由 Q9 type 2「聽到就撳」抽出。官方 objective id 未鎖定。",
+  "objective_name": "聽到就撳",
+  "not_written_to_chunk_quiz_objectives": true,
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 8,
+    "text": "少しでも",
+    "name": "少しでも"
+  },
+  "instruction": "聽到呢個字就要撳",
+  "target_writing": "少しでも",
+  "show_reading": false,
+  "draw_count": 2,
+  "rates": [
+    1,
+    0.5,
+    0.25
+  ],
+  "valid_window_rule": "Inclusive file seconds from valid_file_start through valid_file_end. valid_file_end is target end plus 0.5 seconds. Judge audio.currentTime, not wall clock.",
+  "cantonese_translation": null,
+  "translation_note": "A hit reveals mixed_sentence, that item's 廣日混合句. The Japanese sentence stays in sentence and is not shown. The full Cantonese对照 is not stored.",
+  "items": [
+    {
+      "n": 1,
+      "file": "audio/q44-sukoshidemo/01-4VHGBAGm_y0-from-excerpt-start.wav",
+      "youtube_id": "4VHGBAGm_y0",
+      "sentence": "「全てが事実ではなくても、ほんの少しでも事実であれば、人としてありえないと感じた」",
+      "mixed_sentence": "就算唔係全部都係事實，如果只係有少しでも係事實，我都覺得作為一個人嚟講完全講唔過去。",
+      "valid_file_start": 4.38,
+      "valid_file_end": 5.34
+    },
+    {
+      "n": 2,
+      "file": "audio/q44-sukoshidemo/02-nSW5kGstNT8-from-excerpt-start.wav",
+      "youtube_id": "nSW5kGstNT8",
+      "sentence": "死ぬまでの間に少しでも良き人間に なりたいと思って努力はしてます。修行をしてます。",
+      "mixed_sentence": "喺死之前，少しでも，我都想變成一個更好嘅人，所以有努力緊。我有修行緊。",
+      "valid_file_start": 2.12,
+      "valid_file_end": 3.12
+    },
+    {
+      "n": 3,
+      "file": "audio/q44-sukoshidemo/03-L3wZ8vaDymA-from-excerpt-start.wav",
+      "youtube_id": "L3wZ8vaDymA",
+      "sentence": "自分が少しでも興味あることとか 関わっていることを全力でやり切ってみる",
+      "mixed_sentence": "自己只要有少しでも興趣嘅嘢，或者有參與緊嘅嘢，都試下出盡全力做到尾。",
+      "valid_file_start": 1.46,
+      "valid_file_end": 2.34
+    },
+    {
+      "n": 4,
+      "file": "audio/q44-sukoshidemo/04-0MPzAacGkjQ-from-excerpt-start.wav",
+      "youtube_id": "0MPzAacGkjQ",
+      "sentence": "ほんの少しでもそのような手助けになれば良いと思ってこのような活動していますし",
+      "mixed_sentence": "我諗住喺嗰方面，如果只係幫到少しでも手就好啦，所以先做緊呢類活動嘅。",
+      "valid_file_start": 0.18,
+      "valid_file_end": 1.24
+    },
+    {
+      "n": 5,
+      "file": "audio/q44-sukoshidemo/05-qZaRyjXNOzE-from-excerpt-start.wav",
+      "youtube_id": "qZaRyjXNOzE",
+      "sentence": "ほんの少しでも影響があるのであれば、それをいかにして引き伸ばして、",
+      "mixed_sentence": "如果只係有少しでも影響嘅話，應該點樣將佢拉長，",
+      "valid_file_start": 0.82,
+      "valid_file_end": 2.06
+    }
+  ]
+}

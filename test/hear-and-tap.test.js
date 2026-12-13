@@ -40,7 +40,7 @@ const FULL_YUE = [
   '我作為工程師，寫出嚟嘅係極之普通嘅感受嚟㗎',
   '正如有寫到「非常貼近生活嘅小故事」咁',
 ];
-const CACHE = '20261217q44';
+const CACHE = '20261218q44';
 const FILES = [
   '01-0jJLyvNn_to-type2-from-excerpt-start.wav',
   '02-3xs-XWk_oQA-type2-from-excerpt-start.wav',
@@ -69,6 +69,386 @@ const OFF = [
   'q42-sounding-to-sounding-mnemonic-goku-v1',
   'q43-concept-bubbles-goku-v1',
 ];
+
+const REST = [
+  {
+    id: "q44-hear-tap-semai-v1",
+    chunkId: 2,
+    writing: "狭い",
+    items: [
+      {
+        file: "01-e9er_Ym7KsM-from-excerpt-start.wav",
+        sha256: "8f099d284cd70274a46784bc2eec626d2440d0d78bdc3b473d8f5f556323805c",
+        start: 0.64,
+        end: 1.96,
+        mixed: "呢度因為太狭い，所以飛唔到，不過……",
+        full: "呢度因為太窄，所以飛唔到，不過……",
+      },
+      {
+        file: "02-O0FxgLshiE4-from-excerpt-start.wav",
+        sha256: "517e4c0e42ec545b8306da6eaa246558fdb5b4d60365423f3eab77fc20c50179",
+        start: 2.92,
+        end: 3.76,
+        mixed: "行路嘅位得 15cm 或者 20cm 左右，就係嗰種石仔路好狭い嘅地方。",
+        full: "行路嘅位得 15cm 或者 20cm 左右，就係嗰種石仔路好窄嘅地方。",
+      },
+      {
+        file: "03-arDLkbSzwnM-from-excerpt-start.wav",
+        sha256: "24278108000df54b099ae24333ab53f61a151b72843dd1967b14283b191a26ee",
+        start: 0.42,
+        end: 1.4,
+        mixed: "如果控制部無人機，好似要穿過某個狭い嘅空間咁飛嘅話，",
+        full: "如果控制部無人機，好似要穿過某個窄嘅空間咁飛嘅話，",
+      },
+      {
+        file: "04-D_tdPf2eTa8-from-excerpt-start.wav",
+        sha256: "3b5d1657a4cd16a0e962ba8f8d27ccc11d4fad96c954498fc57a27c3a7e5e56e",
+        start: 0.84,
+        end: 1.94,
+        mixed: "返到屋企就會喺個狭い嘅廚房度煮飯。",
+        full: "返到屋企就會喺個窄嘅廚房度煮飯。",
+      },
+      {
+        file: "05-zwW9qvs2M50-from-excerpt-start.wav",
+        sha256: "1476e4f8950352d2ae9419cdc38ca1cc40ce679126a45e36d1f93718ae20ab0b",
+        start: 2.76,
+        end: 4.16,
+        mixed: "以前墓園入面都係石仔路同埋狭い嘅路，",
+        full: "以前墓園入面都係石仔路同埋窄嘅路，",
+      },
+    ],
+  },
+  {
+    id: "q44-hear-tap-rojino-v1",
+    chunkId: 3,
+    writing: "路地の",
+    items: [
+      {
+        file: "01-U9Nzc1NY22A-from-excerpt-start.wav",
+        sha256: "2974cb6770c570b87cb6a4ca8d8ebf42bc0c4aa763dfb01b17b116097cfd1fff",
+        start: 0.78,
+        end: 2.02,
+        mixed: "好似定下路地の規矩咁呀，",
+        full: "好似定下巷仔嘅規矩咁呀，",
+      },
+      {
+        file: "02-evJ8kH2dMD0-from-excerpt-start.wav",
+        sha256: "29576ac97147f82a50ef4c27335b9b79c571b4b273c4448b9a66920bb590b720",
+        start: 1.54,
+        end: 2.64,
+        mixed: "周邊感覺就好似喺時尚路地の入面孤零零咁聳立喺度，周圍非常……",
+        full: "周邊感覺就好似喺時尚巷仔嘅入面孤零零咁聳立喺度，周圍非常……",
+      },
+      {
+        file: "03-CGglRaUYaDM-from-excerpt-start.wav",
+        sha256: "964e98a29397a28708508608fc9cbb877fc7520ced0de98d324d1c5bb5095349",
+        start: 4.66,
+        end: 5.78,
+        mixed: "感覺原來一直推進緊。好似呢隻色調咁呀，呢條路地の、好窄嘅路地の……",
+        full: "感覺原來一直推進緊。好似呢隻色調咁呀，呢條巷仔嘅、好窄嘅巷仔嘅……",
+      },
+      {
+        file: "04-NqKWVLMhW18-from-excerpt-start.wav",
+        sha256: "d4e9297562dcfa51839cf94d3bf70e260a7bc38a71d635b60d3097503e039804",
+        start: 4.12,
+        end: 5.44,
+        mixed: "嗰間舖頭，係喺由熱鬧大街行入一步嘅路地の入面。",
+        full: "嗰間舖頭，係喺由熱鬧大街行入一步嘅巷仔嘅入面。",
+      },
+      {
+        file: "05-xVSsZbF7Zws-from-excerpt-start.wav",
+        sha256: "9eb082a5eb82468ed5ae8da62ca3389a37bbe438a087c76f03b27a37f1c55a4f",
+        start: 4.96,
+        end: 5.96,
+        mixed: "因為呢樣係當年啲細路嘅精神支柱嚟㗎嘛。跟住呢，咁呀，聽講佢哋會喺嗰頭路地の後面瞓覺咁，做嗰啲咁嘅嘢囉。",
+        full: "因為呢樣係當年啲細路嘅精神支柱嚟㗎嘛。跟住呢，咁呀，聽講佢哋會喺嗰頭巷仔嘅後面瞓覺咁，做嗰啲咁嘅嘢囉。",
+      },
+    ],
+  },
+  {
+    id: "q44-hear-tap-okuni-v1",
+    chunkId: 4,
+    writing: "奥に",
+    items: [
+      {
+        file: "01-NrBwEOmDe6I-from-excerpt-start.wav",
+        sha256: "67464e53b51d3a1ee931ca17ffcbb2628ef9f7f74185cc188647b19c24fd1ce4",
+        start: 1.06,
+        end: 2.16,
+        mixed: "挖空之後，你估奥に會放啲乜嘢呢？",
+        full: "挖空之後，你估最入面會放啲乜嘢呢？",
+      },
+      {
+        file: "02-_Ghejp17HoY-from-excerpt-start.wav",
+        sha256: "6552ddd7110e4f534e9f74299e13647dc29625c461573b20dd0b741097375b09",
+        start: 0.8,
+        end: 1.62,
+        mixed: "心嘅奥に一直都懷住。",
+        full: "心嘅深處一直都懷住。",
+      },
+      {
+        file: "03--IhtF44fZoA-from-excerpt-start.wav",
+        sha256: "42bbc02e2b6504b88d2d827cf91a59dbfd57017e2de256c27994047db7f34ea0",
+        start: 0.7,
+        end: 1.52,
+        mixed: "眼球奥に嘅視網膜",
+        full: "眼球最入面嘅視網膜",
+      },
+      {
+        file: "04-x4ECxR1rTsI-from-excerpt-start.wav",
+        sha256: "d44607e6e5d56bee56539a8f8ff786746744ea11e43174736c3719a1957bf176",
+        start: 2.66,
+        end: 3.48,
+        mixed: "可以咁樣大聲講出嚟㗎，應該連呢個禮堂奥に嘅人都得。",
+        full: "可以咁樣大聲講出嚟㗎，應該連呢個禮堂最入面嘅人都得。",
+      },
+      {
+        file: "05-KqdT9J10rg0-from-excerpt-start.wav",
+        sha256: "04b96c1c347e7eb5f6e170a3f7c5933b93eb41c19ab39f349891db4cf07b9ff9",
+        start: 2.92,
+        end: 3.74,
+        mixed: "大家心嘅奥に，都懷住呢種信念。",
+        full: "大家心嘅深處，都懷住呢種信念。",
+      },
+    ],
+  },
+  {
+    id: "q44-hear-tap-hissorito-v1",
+    chunkId: 5,
+    writing: "ひっそりと",
+    items: [
+      {
+        file: "01-v2rkDDczVPA-from-excerpt-start.wav",
+        sha256: "39decbec2b427a280f84c26f299b25307c6daa7aa991f6c4f425ca574f8412a6",
+        start: 1.9,
+        end: 3.18,
+        mixed: "喺山入面ひっそりと斬樹，淨係咁就已經好夠㗎喇。",
+        full: "喺山入面靜靜哋斬樹，淨係咁就已經好夠㗎喇。",
+      },
+      {
+        file: "02-3raVxH4bK-o-from-excerpt-start.wav",
+        sha256: "76010abecbb1988872818add3cfe0032e64e5e1f86b155eb831d7f9a05e659f7",
+        start: 2.06,
+        end: 3.26,
+        mixed: "可以ひっそりと生活落去嘅機率就會提高。村落社會、人際關係……",
+        full: "可以靜靜哋生活落去嘅機率就會提高。村落社會、人際關係……",
+      },
+      {
+        file: "03-6iOag0_8Pz4-from-excerpt-start.wav",
+        sha256: "61d26acca0263bf06f824dfc92520d025e3326a965ffaacd45e32e6736b6de7f",
+        start: 1.74,
+        end: 3.28,
+        mixed: "一直都ひっそりと、無間斷咁做緊㗎。",
+        full: "一直都靜悄悄、無間斷咁做緊㗎。",
+      },
+      {
+        file: "04-kWKxTp8ljgg-from-excerpt-start.wav",
+        sha256: "756ec9d8e3c1c68520c4cc0d235c450e4d1afcd8208fd6da3562f7e41a3dc480",
+        start: 5.28,
+        end: 6.34,
+        mixed: "會用到嘅。Coffee Money 係一間喺表參道後街行入去嗰度、ひっそりと開喺度嘅人氣咖啡店嚟，跟自己鍾意嘅咖啡口味……",
+        full: "會用到嘅。Coffee Money 係一間喺表參道後街行入去嗰度、靜靜哋開喺度嘅人氣咖啡店嚟，跟自己鍾意嘅咖啡口味……",
+      },
+      {
+        file: "05-qf3y7p261k8-from-excerpt-start.wav",
+        sha256: "26b2b634d338bdbc04d046956f741bef739dbc1407dd2cdb34473a95f53e0a9d",
+        start: 2.14,
+        end: 4.16,
+        mixed: "係咪已經ひっそりと流咗入你自己個心入面呢？",
+        full: "係咪已經靜悄悄咁流咗入你自己個心入面呢？",
+      },
+    ],
+  },
+  {
+    id: "q44-hear-tap-aru-v1",
+    chunkId: 6,
+    writing: "ある",
+    items: [
+      {
+        file: "01-s1VcJLdrygw-from-excerpt-start.wav",
+        sha256: "9aaf0f5727f88f0c46f09ed0aab72de7b719a26f3871b58d2536e416641d97de",
+        start: 1.48,
+        end: 2.1,
+        mixed: "搵出大家心入面ある嘅某個開關掣，",
+        full: "搵出大家心入面有嘅某個開關掣，",
+      },
+      {
+        file: "02-JysrbxSFsAY-from-excerpt-start.wav",
+        sha256: "93c7c56ba79a568124d301e6e1072cba98b6565bdc4417a36cdd2638c5ce2eb5",
+        start: 1.32,
+        end: 2.0,
+        mixed: "建築呢樣嘢，係為咗ある錢嘅人……",
+        full: "建築呢樣嘢，係為咗有錢嘅人……",
+      },
+      {
+        file: "03-Ibw0yLy8h20-from-excerpt-start.wav",
+        sha256: "38360e3b92e6970dda13a22b01fc231d11a159a2d2eb26df1f1d7523c3e62254",
+        start: 1.74,
+        end: 2.4,
+        mixed: "五十音每一個音都ある意思嘅語言，其實淨係得日文咋喎。",
+        full: "五十音每一個音都有意思嘅語言，其實淨係得日文咋喎。",
+      },
+      {
+        file: "04-tRsFL12DURw-from-excerpt-start.wav",
+        sha256: "520d2e061dae09ebf83f10638e31ee27cd4d6a212ad542fdb9725ac28bac338d",
+        start: 0.98,
+        end: 1.64,
+        mixed: "ある咁樣嘅歷史，呢個就係漆。",
+        full: "有咁樣嘅歷史，呢個就係漆。",
+      },
+      {
+        file: "05-6rTt0Ak4nuA-from-excerpt-start.wav",
+        sha256: "744b4e985eab137c5f1b56b6a4ee66991ac6df3b8e2308737dba6cffdc5f6ed8",
+        start: 1.3,
+        end: 2.16,
+        mixed: "其中一個就ある呢度，係由 1998 年開始做嘅。",
+        full: "其中一個就喺呢度，係由 1998 年開始做嘅。",
+      },
+    ],
+  },
+  {
+    id: "q44-hear-tap-misede-v1",
+    chunkId: 7,
+    writing: "店で",
+    items: [
+      {
+        file: "01-n2EH3o7n6-A-from-excerpt-start.wav",
+        sha256: "7a81bbcb43a747889d64456c1e473f34d9820856a37febf2a84a65cc6347a14d",
+        start: 3.04,
+        end: 3.82,
+        mixed: "有支寫住「食之陣」嘅紅色直幡，呢間店で有賣蘆筍㗎。",
+        full: "有支寫住「食之陣」嘅紅色直幡，呢間舖頭有賣蘆筍㗎。",
+      },
+      {
+        file: "02-3r7cRS0w5MU-from-excerpt-start.wav",
+        sha256: "f1cd6f1adec5b7f210a76759dae894c75b17670c94d0918f92b025b57b5c7b02",
+        start: 0.56,
+        end: 1.42,
+        mixed: "而且呢間店で，舒爾茨想建立嘅係一間單純嘅咖啡店……",
+        full: "而且呢間舖頭度，舒爾茨想建立嘅係一間單純嘅咖啡店……",
+      },
+      {
+        file: "03-jCv7FArdlOk-from-excerpt-start.wav",
+        sha256: "bd9ff263e372780cd776c983a177327021327be79bc5b54ae5629a4a47eb063f",
+        start: 0.26,
+        end: 1.08,
+        mixed: "呢間店で係咪以後都食唔到烏冬㗎喇？",
+        full: "呢間舖頭係咪以後都食唔到烏冬㗎喇？",
+      },
+      {
+        file: "04-Qe_XdGgCoB0-from-excerpt-start.wav",
+        sha256: "c36abd295f458b8a1a51b69a6dfcb243743a9b6de90e2c2dca7f8b4e2d94cfac",
+        start: 1.52,
+        end: 2.54,
+        mixed: "將來我哋嘅目標，係呢間店で可以畀殘障人士就業。",
+        full: "將來我哋嘅目標，係呢間舖頭度可以畀殘障人士就業。",
+      },
+      {
+        file: "05-8FP539W6l0o-from-excerpt-start.wav",
+        sha256: "0cf8fa4629b181483fd6c6743249488cc46c993ebe7cd1012c16db6dde76a05b",
+        start: 0.58,
+        end: 1.66,
+        mixed: "聽講呢間店では，最推介佢哋獨創製法嘅「發芽蕎麥麵」。",
+        full: "聽講呢間舖頭，最推介佢哋獨創製法嘅「發芽蕎麥麵」。",
+      },
+    ],
+  },
+  {
+    id: "q44-hear-tap-sukoshidemo-v1",
+    chunkId: 8,
+    writing: "少しでも",
+    items: [
+      {
+        file: "01-4VHGBAGm_y0-from-excerpt-start.wav",
+        sha256: "8f15b82a7172fc47ca5bf6f651960f860ef079650481f9e6fb9e2778ef854a94",
+        start: 4.38,
+        end: 5.34,
+        mixed: "就算唔係全部都係事實，如果只係有少しでも係事實，我都覺得作為一個人嚟講完全講唔過去。",
+        full: "就算唔係全部都係事實，如果只係有少少係事實，我都覺得作為一個人嚟講完全講唔過去。",
+      },
+      {
+        file: "02-nSW5kGstNT8-from-excerpt-start.wav",
+        sha256: "1c75a2e157151c4c16366edbe28baf6b57df7a4b214ba17dac741a773796b522",
+        start: 2.12,
+        end: 3.12,
+        mixed: "喺死之前，少しでも，我都想變成一個更好嘅人，所以有努力緊。我有修行緊。",
+        full: "喺死之前，就算少少都好，我都想變成一個更好嘅人，所以有努力緊。我有修行緊。",
+      },
+      {
+        file: "03-L3wZ8vaDymA-from-excerpt-start.wav",
+        sha256: "628b1699a06634e0243dba3de50154cbb3e48cf046e2b087cffd2f9ce81c3f4d",
+        start: 1.46,
+        end: 2.34,
+        mixed: "自己只要有少しでも興趣嘅嘢，或者有參與緊嘅嘢，都試下出盡全力做到尾。",
+        full: "自己只要有少少興趣嘅嘢，或者有參與緊嘅嘢，都試下出盡全力做到尾。",
+      },
+      {
+        file: "04-0MPzAacGkjQ-from-excerpt-start.wav",
+        sha256: "979c12c5af6b64a9373655cafa60c4a9964de0b5ddc82e34a0d82cb7afcd3c2a",
+        start: 0.18,
+        end: 1.24,
+        mixed: "我諗住喺嗰方面，如果只係幫到少しでも手就好啦，所以先做緊呢類活動嘅。",
+        full: "我諗住喺嗰方面，如果只係幫到少少手就好啦，所以先做緊呢類活動嘅。",
+      },
+      {
+        file: "05-qZaRyjXNOzE-from-excerpt-start.wav",
+        sha256: "accc45ecc780d5b32ed826287ed1d192a42bb6e48237de721da9e88d0ebdbd1e",
+        start: 0.82,
+        end: 2.06,
+        mixed: "如果只係有少しでも影響嘅話，應該點樣將佢拉長，",
+        full: "如果只係有少少影響嘅話，應該點樣將佢拉長，",
+      },
+    ],
+  },
+  {
+    id: "q44-hear-tap-kiwonukuto-v1",
+    chunkId: 9,
+    writing: "気を抜くと",
+    items: [
+      {
+        file: "01-Z_ZYEW7s0uU-from-excerpt-start.wav",
+        sha256: "316881e17ed69467b3dec02aebae4160e41e0e2eb49c55cc95a6d51bde5f63e6",
+        start: 3.14,
+        end: 4.28,
+        mixed: "稍微気を抜くと就好易變成咁嘅弧度，所以大家試下小心啲啦。",
+        full: "稍微一唔留神就好易變成咁嘅弧度，所以大家試下小心啲啦。",
+      },
+      {
+        file: "02-aIZ22lujbg0-from-excerpt-start.wav",
+        sha256: "9eb938ae475fcf7472523ae49ef12096d8a6c07ac13f3d7cccc5112350f42401",
+        start: 2.1,
+        end: 3.4,
+        mixed: "本來已經執到好企理㗎喇，不過気を抜くと就會變污糟呢。",
+        full: "本來已經執到好企理㗎喇，不過一鬆懈就會變污糟呢。",
+      },
+      {
+        file: "03-hiWplSRkxrQ-from-excerpt-start.wav",
+        sha256: "6fb0d0dc6fc19e265d40203bc064e2c345c821bb0690037f5a94f8b7cfed0540",
+        start: 0.9,
+        end: 1.86,
+        mixed: "就算只係一瞬間気を抜くと，所有嘢都會付諸流水，",
+        full: "就算只係一瞬間鬆懈咗，所有嘢都會付諸流水，",
+      },
+      {
+        file: "04-a-TsrH5o_tU-from-excerpt-start.wav",
+        sha256: "ad4b13d343adeda4517954ed712962b8ea830799b7fbd7c39d9f9fe9c15f6701",
+        start: 1.88,
+        end: 2.8,
+        mixed: "不過，我覺得気を抜くと就唔好，所以……",
+        full: "不過，我覺得一鬆懈就唔好，所以……",
+      },
+      {
+        file: "05-Ho88wqvMyGk-from-excerpt-start.wav",
+        sha256: "bbecb86267a9b40e572ceee546ffc03b03c7da8a714daf37f9efc21c584e299d",
+        start: 0.48,
+        end: 1.8,
+        mixed: "稍微気を抜くと，就會好似隻碗咁，其中一邊開咗出嚟，所以……",
+        full: "稍微一鬆懈，就會好似隻碗咁，其中一邊開咗出嚟，所以……",
+      },
+    ],
+  },
+];
+
 
 const failed = [];
 const queue = [];
@@ -299,6 +679,14 @@ test('Q44 is registered beside ある and Q39–Q43 stay off', function () {
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
     'pronunciation-contrast-aru-v1',
     QUIZ_ID,
+    'q44-hear-tap-semai-v1',
+    'q44-hear-tap-rojino-v1',
+    'q44-hear-tap-okuni-v1',
+    'q44-hear-tap-hissorito-v1',
+    'q44-hear-tap-aru-v1',
+    'q44-hear-tap-misede-v1',
+    'q44-hear-tap-sukoshidemo-v1',
+    'q44-hear-tap-kiwonukuto-v1',
   ]);
   const row = manifest.quizzes[1];
   assert.strictEqual(row.objective, 'hear_and_tap');
@@ -334,7 +722,15 @@ test('Q44 is registered beside ある and Q39–Q43 stay off', function () {
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
     QUIZ_ID,
+    'q44-hear-tap-semai-v1',
+    'q44-hear-tap-rojino-v1',
+    'q44-hear-tap-okuni-v1',
+    'q44-hear-tap-hissorito-v1',
+    'q44-hear-tap-aru-v1',
     'pronunciation-contrast-aru-v1',
+    'q44-hear-tap-misede-v1',
+    'q44-hear-tap-sukoshidemo-v1',
+    'q44-hear-tap-kiwonukuto-v1',
   ]);
   const groupJs = read('js/group.js');
   assert.ok(groupJs.indexOf("quiz.objective === 'hear_and_tap'") !== -1);
@@ -765,6 +1161,89 @@ test('the play button is a tappable bottom-center pill and the page cache is bum
   assert.ok(read('js/group.js').indexOf("file.indexOf('q44-hear-tap-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf("return '?v=" + CACHE + "'") !== -1);
 });
+
+
+test('eight more Q44 quizzes keep their draft windows and mixed sentences', function () {
+  assert.ok(!fs.existsSync(path.join(root, 'data/quizzes/q44-hear-tap-miotoshiteshimau-v1.json')));
+  const manifest = JSON.parse(read('data/manifest.json'));
+  assert.ok(!manifest.quizzes.some(function (meta) {
+    return String(meta.quiz_id).indexOf('miotoshiteshimau') !== -1;
+  }));
+  REST.forEach(function (spec) {
+    const rel = 'data/quizzes/' + spec.id + '.json';
+    const quiz = JSON.parse(read(rel));
+    const raw = read(rel);
+    assert.strictEqual(quiz.quiz_id, spec.id);
+    assert.strictEqual(quiz.objective, 'hear_and_tap');
+    assert.strictEqual(quiz.q_number, 'Q44');
+    assert.strictEqual(quiz.official_objective_id, null);
+    assert.strictEqual(quiz.chunk.id, spec.chunkId);
+    assert.strictEqual(quiz.chunk.text, spec.writing);
+    assert.strictEqual(quiz.target_writing, spec.writing);
+    assert.strictEqual(quiz.show_reading, false);
+    assert.strictEqual(quiz.instruction, INSTRUCTION);
+    assert.strictEqual(quiz.draw_count, 2);
+    assert.deepStrictEqual(quiz.rates, [1, 0.5, 0.25]);
+    assert.strictEqual(quiz.ear_checked, false);
+    assert.strictEqual(quiz.cantonese_translation, null);
+    assert.strictEqual(quiz.items.length, 5);
+    const row = manifest.quizzes.filter(function (meta) { return meta.quiz_id === spec.id; });
+    assert.strictEqual(row.length, 1);
+    assert.strictEqual(row[0].objective, 'hear_and_tap');
+    assert.strictEqual(row[0].kind, 'chunk');
+    assert.strictEqual(row[0].chunk_id, spec.chunkId);
+    assert.strictEqual(row[0].file, rel);
+    quiz.items.forEach(function (item, i) {
+      const expect = spec.items[i];
+      assert.strictEqual(item.n, i + 1);
+      assert.strictEqual(path.basename(item.file), expect.file);
+      assert.ok(item.file.indexOf('audio/q44-') === 0, item.file);
+      const bytes = fs.readFileSync(path.join(root, item.file));
+      assert.strictEqual(crypto.createHash('sha256').update(bytes).digest('hex'), expect.sha256);
+      assert.strictEqual(bytes.slice(0, 4).toString('ascii'), 'RIFF');
+      assert.strictEqual(item.valid_file_start, expect.start);
+      assert.strictEqual(item.valid_file_end, expect.end);
+      assert.ok(item.valid_file_end > item.valid_file_start);
+      assert.strictEqual(item.mixed_sentence, expect.mixed);
+      assert.notStrictEqual(item.mixed_sentence, expect.full);
+      assert.notStrictEqual(item.mixed_sentence, item.sentence);
+      assert.strictEqual(raw.indexOf(expect.full), -1, spec.id + ' ' + (i + 1));
+      assert.ok(item.sentence.indexOf(spec.writing) !== -1 || item.sentence.indexOf('店では') !== -1, item.sentence);
+    });
+    const slides = QuizRunner.hearTapSlides(quiz, function () { return 0; });
+    assert.strictEqual(slides.length, 2);
+    assert.notStrictEqual(slides[0].n, slides[1].n);
+    slides.forEach(function (slide) {
+      assert.strictEqual(slide.target_writing, spec.writing);
+      assert.strictEqual(slide.instruction, INSTRUCTION);
+      assert.strictEqual(slide.type, 'hear_and_tap');
+    });
+  });
+  const semai = JSON.parse(read('data/quizzes/q44-hear-tap-semai-v1.json'));
+  assert.ok(semai.items[2].mixed_sentence.indexOf('控制部') !== -1);
+  const hissori = JSON.parse(read('data/quizzes/q44-hear-tap-hissorito-v1.json'));
+  assert.ok(hissori.items[3].mixed_sentence.indexOf('Coffee Money') !== -1);
+  const sukoshi = JSON.parse(read('data/quizzes/q44-hear-tap-sukoshidemo-v1.json'));
+  assert.ok(sukoshi.items[2].mixed_sentence.indexOf('只要') !== -1);
+  const mise = JSON.parse(read('data/quizzes/q44-hear-tap-misede-v1.json'));
+  assert.ok(mise.items[4].sentence.indexOf('この店では') !== -1);
+  assert.ok(mise.items[4].mixed_sentence.indexOf('店では') !== -1);
+  const session = runQuiz(semai);
+  const host = session.host;
+  const target = find(host, function (node) { return node.className === 'hear-tap-target'; });
+  assert.strictEqual(target.textContent, '狭い');
+  assert.strictEqual(visibleText(host).indexOf('極く'), -1);
+  assert.strictEqual(visibleText(host).indexOf('せまい'), -1);
+  const audio = audioNode(host);
+  assert.strictEqual(audio.paused, true);
+  assert.strictEqual(audio.playCalls || 0, 0);
+  assert.strictEqual(audio.playbackRate, 1);
+  buttonByText(host, BUTTON).click();
+  assert.strictEqual(audio.playCalls || 0, 0);
+  assert.strictEqual(missNote(host).hidden, true);
+  assert.strictEqual(missNote(host).textContent, '');
+});
+
 
 runQueue().then(function () {
   if (failed.length) {

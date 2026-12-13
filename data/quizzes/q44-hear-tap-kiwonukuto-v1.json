@@ -1,0 +1,86 @@
+{
+  "status": "test_site",
+  "draft_only": true,
+  "not_published_prod_site": true,
+  "not_written_to_notion": true,
+  "not_written_to_lucid": true,
+  "ear_checked": false,
+  "drafted_at": "2026-12-14 Asia/Hong_Kong",
+  "audio_note": "Draft excerpt-start cuts. Not ear-checked. WAV bytes are the supplied draft files, unchanged.",
+  "quiz_id": "q44-hear-tap-kiwonukuto-v1",
+  "q_number": "Q44",
+  "question_title": "聽到就撳",
+  "objective": "hear_and_tap",
+  "official_objective_id": null,
+  "objective_status": "pending-lock",
+  "objective_note": "獨立題，由 Q9 type 2「聽到就撳」抽出。官方 objective id 未鎖定。",
+  "objective_name": "聽到就撳",
+  "not_written_to_chunk_quiz_objectives": true,
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 9,
+    "text": "気を抜くと",
+    "name": "気を抜くと"
+  },
+  "instruction": "聽到呢個字就要撳",
+  "target_writing": "気を抜くと",
+  "show_reading": false,
+  "draw_count": 2,
+  "rates": [
+    1,
+    0.5,
+    0.25
+  ],
+  "valid_window_rule": "Inclusive file seconds from valid_file_start through valid_file_end. valid_file_end is target end plus 0.5 seconds. Judge audio.currentTime, not wall clock.",
+  "cantonese_translation": null,
+  "translation_note": "A hit reveals mixed_sentence, that item's 廣日混合句. The Japanese sentence stays in sentence and is not shown. The full Cantonese对照 is not stored.",
+  "items": [
+    {
+      "n": 1,
+      "file": "audio/q44-kiwonukuto/01-Z_ZYEW7s0uU-from-excerpt-start.wav",
+      "youtube_id": "Z_ZYEW7s0uU",
+      "sentence": "ちょっと気を抜くとこんなカーブになりやすいので気を付けてみてください。",
+      "mixed_sentence": "稍微気を抜くと就好易變成咁嘅弧度，所以大家試下小心啲啦。",
+      "valid_file_start": 3.14,
+      "valid_file_end": 4.28
+    },
+    {
+      "n": 2,
+      "file": "audio/q44-kiwonukuto/02-aIZ22lujbg0-from-excerpt-start.wav",
+      "youtube_id": "aIZ22lujbg0",
+      "sentence": "スッキリさせたのですけど　気を抜くと汚くなりますね",
+      "mixed_sentence": "本來已經執到好企理㗎喇，不過気を抜くと就會變污糟呢。",
+      "valid_file_start": 2.1,
+      "valid_file_end": 3.4
+    },
+    {
+      "n": 3,
+      "file": "audio/q44-kiwonukuto/03-hiWplSRkxrQ-from-excerpt-start.wav",
+      "youtube_id": "hiWplSRkxrQ",
+      "sentence": "一瞬でも気を抜くと全てが水の泡になってしまうのが",
+      "mixed_sentence": "就算只係一瞬間気を抜くと，所有嘢都會付諸流水，",
+      "valid_file_start": 0.9,
+      "valid_file_end": 1.86
+    },
+    {
+      "n": 4,
+      "file": "audio/q44-kiwonukuto/04-a-TsrH5o_tU-from-excerpt-start.wav",
+      "youtube_id": "a-TsrH5o_tU",
+      "sentence": "が、気を抜くと良くないと思うので",
+      "mixed_sentence": "不過，我覺得気を抜くと就唔好，所以……",
+      "valid_file_start": 1.88,
+      "valid_file_end": 2.8
+    },
+    {
+      "n": 5,
+      "file": "audio/q44-kiwonukuto/05-Ho88wqvMyGk-from-excerpt-start.wav",
+      "youtube_id": "Ho88wqvMyGk",
+      "sentence": "ちょっと気を抜くと　お椀状みたいに どっちかが開いちゃったりするので",
+      "mixed_sentence": "稍微気を抜くと，就會好似隻碗咁，其中一邊開咗出嚟，所以……",
+      "valid_file_start": 0.48,
+      "valid_file_end": 1.8
+    }
+  ]
+}

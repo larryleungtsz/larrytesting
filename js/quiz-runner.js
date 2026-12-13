@@ -119,9 +119,9 @@
   var CONCEPT_BUBBLES_INSTRUCTION = '請撳相關嘅概念';
   var CONCEPT_BUBBLES_FAIL_MESSAGE = '唔啱';
   // Q44. Independent of Q9 type 2 「聽到就撳」. Official objective id is
-  // still pending. One chunk, one question. Each run draws 2 of 5
-  // excerpt-start clips. The target writing stays 極く; the reading ごく
-  // is not a prompt. Judgement uses audio.currentTime (file seconds),
+  // still pending. Each chunk is its own question. Each run draws 2 of 5
+  // excerpt-start clips. The prompt is that quiz's target_writing; the
+  // reading is not a prompt. Judgement uses audio.currentTime (file seconds),
   // so a slower playbackRate does not move the window. 「播放」 restarts
   // the current clip at the current rate and is not scored. A miss floats
   // the speed that is now playing, then the play button returns. A hit
@@ -2061,9 +2061,9 @@
 
   /**
    * Q44: two hear-and-tap slides drawn from the five-sentence bank.
-   * The prompt writing is always 極く. The Japanese sentence stays on the
-   * slide for the bank and is not rendered. A hit reveals mixed_sentence,
-   * that item's 廣日混合句. The full Cantonese对照 is not copied.
+   * The prompt writing is the quiz target_writing. The Japanese sentence
+   * stays on the slide for the bank and is not rendered. A hit reveals
+   * mixed_sentence, that item's 廣日混合句. The full Cantonese对照 is not copied.
    */
   function hearTapSlides(quiz, random) {
     var bank = [];
@@ -2073,11 +2073,13 @@
       bank.push(item);
     });
     var drawn = drawHearTapItems(bank, random, HEAR_TAP_DRAW_COUNT);
+    var writing = quiz && quiz.target_writing ? String(quiz.target_writing) : HEAR_TAP_TARGET;
+    var instruction = quiz && quiz.instruction ? String(quiz.instruction) : HEAR_TAP_INSTRUCTION;
     return drawn.map(function (item) {
       return {
         type: 'hear_and_tap',
-        instruction: HEAR_TAP_INSTRUCTION,
-        target_writing: HEAR_TAP_TARGET,
+        instruction: instruction,
+        target_writing: writing,
         sentence: String(item.sentence),
         mixed_sentence: item.mixed_sentence == null ? '' : String(item.mixed_sentence),
         audio: String(item.file),
@@ -5463,8 +5465,8 @@
       audio.src = slide.audio || '';
       hearTapAudio = audio;
       body.appendChild(audio);
-      body.appendChild(el('p', 'instruction', HEAR_TAP_INSTRUCTION));
-      var target = el('p', 'hear-tap-target', HEAR_TAP_TARGET);
+      body.appendChild(el('p', 'instruction', slide.instruction || HEAR_TAP_INSTRUCTION));
+      var target = el('p', 'hear-tap-target', slide.target_writing || HEAR_TAP_TARGET);
       body.appendChild(target);
       var sentenceEl = el('p', 'hear-tap-sentence', '');
       sentenceEl.hidden = true;

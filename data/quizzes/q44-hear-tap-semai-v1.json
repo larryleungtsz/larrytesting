@@ -1,0 +1,86 @@
+{
+  "status": "test_site",
+  "draft_only": true,
+  "not_published_prod_site": true,
+  "not_written_to_notion": true,
+  "not_written_to_lucid": true,
+  "ear_checked": false,
+  "drafted_at": "2026-12-14 Asia/Hong_Kong",
+  "audio_note": "Draft excerpt-start cuts. Not ear-checked. WAV bytes are the supplied draft files, unchanged.",
+  "quiz_id": "q44-hear-tap-semai-v1",
+  "q_number": "Q44",
+  "question_title": "聽到就撳",
+  "objective": "hear_and_tap",
+  "official_objective_id": null,
+  "objective_status": "pending-lock",
+  "objective_note": "獨立題，由 Q9 type 2「聽到就撳」抽出。官方 objective id 未鎖定。",
+  "objective_name": "聽到就撳",
+  "not_written_to_chunk_quiz_objectives": true,
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 2,
+    "text": "狭い",
+    "name": "狭い"
+  },
+  "instruction": "聽到呢個字就要撳",
+  "target_writing": "狭い",
+  "show_reading": false,
+  "draw_count": 2,
+  "rates": [
+    1,
+    0.5,
+    0.25
+  ],
+  "valid_window_rule": "Inclusive file seconds from valid_file_start through valid_file_end. valid_file_end is target end plus 0.5 seconds. Judge audio.currentTime, not wall clock.",
+  "cantonese_translation": null,
+  "translation_note": "A hit reveals mixed_sentence, that item's 廣日混合句. The Japanese sentence stays in sentence and is not shown. The full Cantonese对照 is not stored.",
+  "items": [
+    {
+      "n": 1,
+      "file": "audio/q44-semai/01-e9er_Ym7KsM-from-excerpt-start.wav",
+      "youtube_id": "e9er_Ym7KsM",
+      "sentence": "ここでは狭いので飛ばす事は出来ませんが",
+      "mixed_sentence": "呢度因為太狭い，所以飛唔到，不過……",
+      "valid_file_start": 0.64,
+      "valid_file_end": 1.96
+    },
+    {
+      "n": 2,
+      "file": "audio/q44-semai/02-O0FxgLshiE4-from-excerpt-start.wav",
+      "youtube_id": "O0FxgLshiE4",
+      "sentence": "歩くところは15cmとか20cmとか そんな砂利道の狭いところ",
+      "mixed_sentence": "行路嘅位得 15cm 或者 20cm 左右，就係嗰種石仔路好狭い嘅地方。",
+      "valid_file_start": 2.92,
+      "valid_file_end": 3.76
+    },
+    {
+      "n": 3,
+      "file": "audio/q44-semai/03-arDLkbSzwnM-from-excerpt-start.wav",
+      "youtube_id": "arDLkbSzwnM",
+      "sentence": "どこか狭いスペースを通り抜ける ようにドローンを飛行させると",
+      "mixed_sentence": "如果控制部無人機，好似要穿過某個狭い嘅空間咁飛嘅話，",
+      "valid_file_start": 0.42,
+      "valid_file_end": 1.4
+    },
+    {
+      "n": 4,
+      "file": "audio/q44-semai/04-D_tdPf2eTa8-from-excerpt-start.wav",
+      "youtube_id": "D_tdPf2eTa8",
+      "sentence": "家に帰ったら 狭いキッチンで料理をする",
+      "mixed_sentence": "返到屋企就會喺個狭い嘅廚房度煮飯。",
+      "valid_file_start": 0.84,
+      "valid_file_end": 1.94
+    },
+    {
+      "n": 5,
+      "file": "audio/q44-semai/05-zwW9qvs2M50-from-excerpt-start.wav",
+      "youtube_id": "zwW9qvs2M50",
+      "sentence": "かつて霊園は 砂利道や狭い道で",
+      "mixed_sentence": "以前墓園入面都係石仔路同埋狭い嘅路，",
+      "valid_file_start": 2.76,
+      "valid_file_end": 4.16
+    }
+  ]
+}

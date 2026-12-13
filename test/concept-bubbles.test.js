@@ -23,7 +23,7 @@ const PALACE = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/ma
 const INSTRUCTION = '請撳相關嘅概念';
 const FAIL = '唔啱';
 const JOINED = 'ひっそりとある';
-const CACHE = '20261217q44';
+const CACHE = '20261218q44';
 const PREVIOUS_CACHE = '20261213q43';
 const HOTSPOTS = {
   goku: { left: 5, top: 5, width: 15, height: 94 },
@@ -62,8 +62,30 @@ const CHUNKS = [
   ['miotoshiteshimau', 10, '見落としてしまう'],
 ];
 const Q43_IDS = CHUNKS.map(function (row) { return 'q43-concept-bubbles-' + row[0] + '-v1'; });
-const LIVE_IDS = ['pronunciation-contrast-aru-v1', 'q44-hear-tap-goku-v1'];
-const DUE_IDS = ['q44-hear-tap-goku-v1', 'pronunciation-contrast-aru-v1'];
+const LIVE_IDS = [
+  'pronunciation-contrast-aru-v1',
+  'q44-hear-tap-goku-v1',
+  'q44-hear-tap-semai-v1',
+  'q44-hear-tap-rojino-v1',
+  'q44-hear-tap-okuni-v1',
+  'q44-hear-tap-hissorito-v1',
+  'q44-hear-tap-aru-v1',
+  'q44-hear-tap-misede-v1',
+  'q44-hear-tap-sukoshidemo-v1',
+  'q44-hear-tap-kiwonukuto-v1',
+];
+const DUE_IDS = [
+  'q44-hear-tap-goku-v1',
+  'q44-hear-tap-semai-v1',
+  'q44-hear-tap-rojino-v1',
+  'q44-hear-tap-okuni-v1',
+  'q44-hear-tap-hissorito-v1',
+  'q44-hear-tap-aru-v1',
+  'pronunciation-contrast-aru-v1',
+  'q44-hear-tap-misede-v1',
+  'q44-hear-tap-sukoshidemo-v1',
+  'q44-hear-tap-kiwonukuto-v1',
+];
 const OFF = [
   'q39-cloze-speak-chunk-goku-v1',
   'q40-goku-mixed-chunk-meaning-v1',
