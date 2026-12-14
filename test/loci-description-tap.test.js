@@ -1,5 +1,5 @@
 /**
- * Q1 loci_description_tap is on goku-semai-roji for the ten split chunks.
+ * Q1 loci_description_tap stays on disk and off goku-semai-roji.
  * Official JSON is unchanged: prompt, then palace tap. No glued chunk.
  * pronunciation-contrast-aru-v1 stays. Q39–Q46 stay off.
  *   node test/loci-description-tap.test.js
@@ -14,19 +14,18 @@ const root = path.join(__dirname, '..');
 const QuizRunner = require(path.join(root, 'js/quiz-runner.js'));
 const Schedule = require(path.join(root, 'js/schedule.js'));
 
-const CACHE = '20261215q1on';
+const CACHE = '20261215q2on';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const CHUNKS = ['極く', '狭い', '路地の', '奥に', 'ひっそりと', 'ある', '店で', '少しでも', '気を抜くと', '見落としてしまう'];
 const GLUED = 'ひっそりとある';
 const PALACE = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/main/images/palace-roji.png';
-const LIVE = [
+const Q1_IDS = [
   'loci-roji-1-v1',
   'loci-roji-2-v1',
   'loci-roji-3-v1',
   'loci-roji-4-v1',
   'loci-roji-5-v1',
   'loci-roji-6-v1',
-  'pronunciation-contrast-aru-v1',
   'loci-roji-7-v1',
   'loci-roji-8-v1',
   'loci-roji-9-v1',
@@ -192,7 +191,7 @@ function installTimers() {
   };
 }
 
-test('ten official Q1 quizzes are registered and Q39–Q46 stay off', function () {
+test('ten official Q1 quizzes stay on disk and off the manifest; Q39–Q46 stay off', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
   const groups = JSON.parse(read('data/groups.json'));
@@ -203,7 +202,11 @@ test('ten official Q1 quizzes are registered and Q39–Q46 stay off', function (
   groups.groups[0].chunks.forEach(function (chunk) {
     assert.strictEqual(chunk.already_introduced, true);
   });
-  assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), LIVE);
+  Q1_IDS.forEach(function (id) {
+    assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
+    assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
+  });
+  assert.ok(!manifest.quizzes.some(function (meta) { return meta.objective === 'loci_description_tap'; }));
   assert.deepStrictEqual(schedule.chunk_schedule.loci_description_tap, ['T01', 'T02', 'T03', 'T1', 'T3', 'T6', 'T9']);
   OFF_PREFIXES.forEach(function (prefix) {
     assert.ok(!manifest.quizzes.some(function (meta) {
@@ -234,10 +237,7 @@ test('ten official Q1 quizzes are registered and Q39–Q46 stay off', function (
     assert.ok(!Object.prototype.hasOwnProperty.call(quiz, 'l1'));
     assert.ok(!Object.prototype.hasOwnProperty.call(quiz, 'audio'));
     assert.notStrictEqual(quiz.slides[0].text, GLUED);
-    assert.strictEqual(meta.kind, 'chunk');
-    assert.strictEqual(meta.chunk_id, n);
-    assert.strictEqual(meta.objective, 'loci_description_tap');
-    assert.strictEqual(meta.file, 'data/quizzes/loci-roji-' + n + '-v1.json');
+    assert.strictEqual(meta, undefined);
     assert.deepStrictEqual(QuizRunner.prepareSlides(quiz), quiz.slides);
   });
   const now = Date.parse('2026-12-15T12:00:00+08:00');
@@ -255,14 +255,16 @@ test('ten official Q1 quizzes are registered and Q39–Q46 stay off', function (
     }).length > 0;
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
-  assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), LIVE);
+  Q1_IDS.forEach(function (id) {
+    assert.ok(due.every(function (meta) { return meta.quiz_id !== id; }), id);
+  });
   assert.ok(Schedule.compareObjectives('loci_description_tap', 'pronunciation_contrast') < 0);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
   assert.ok(read('group.html').indexOf('js/group.js?v=' + CACHE) !== -1);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
   assert.ok(read('index.html').indexOf('js/app.js?v=' + CACHE) !== -1);
   const how = read('README.md').split('\n').filter(function (line) {
-    return line.indexOf('Q1 `loci_description_tap` 已登記') !== -1;
+    return line.indexOf('Q1 `loci_description_tap` 暫時下架') !== -1;
   });
   assert.strictEqual(how.length, 1);
   assert.ok(how[0].indexOf('group.html?slug=goku-semai-roji') === -1);

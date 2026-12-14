@@ -2,64 +2,64 @@
   "generated_at": null,
   "quizzes": [
     {
-      "quiz_id": "loci-roji-1-v1",
-      "objective": "loci_description_tap",
+      "quiz_id": "gloss-palace-roji-1-v1",
+      "objective": "gloss_to_palace_tap",
       "kind": "chunk",
       "level": 1,
       "variant": 1,
       "chunk_id": 1,
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
-      "file": "data/quizzes/loci-roji-1-v1.json"
+      "file": "data/quizzes/gloss-palace-roji-1-v1.json"
     },
     {
-      "quiz_id": "loci-roji-2-v1",
-      "objective": "loci_description_tap",
+      "quiz_id": "gloss-palace-roji-2-v1",
+      "objective": "gloss_to_palace_tap",
       "kind": "chunk",
       "level": 1,
       "variant": 1,
       "chunk_id": 2,
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
-      "file": "data/quizzes/loci-roji-2-v1.json"
+      "file": "data/quizzes/gloss-palace-roji-2-v1.json"
     },
     {
-      "quiz_id": "loci-roji-3-v1",
-      "objective": "loci_description_tap",
+      "quiz_id": "gloss-palace-roji-3-v1",
+      "objective": "gloss_to_palace_tap",
       "kind": "chunk",
       "level": 1,
       "variant": 1,
       "chunk_id": 3,
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
-      "file": "data/quizzes/loci-roji-3-v1.json"
+      "file": "data/quizzes/gloss-palace-roji-3-v1.json"
     },
     {
-      "quiz_id": "loci-roji-4-v1",
-      "objective": "loci_description_tap",
+      "quiz_id": "gloss-palace-roji-4-v1",
+      "objective": "gloss_to_palace_tap",
       "kind": "chunk",
       "level": 1,
       "variant": 1,
       "chunk_id": 4,
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
-      "file": "data/quizzes/loci-roji-4-v1.json"
+      "file": "data/quizzes/gloss-palace-roji-4-v1.json"
     },
     {
-      "quiz_id": "loci-roji-5-v1",
-      "objective": "loci_description_tap",
+      "quiz_id": "gloss-palace-roji-5-v1",
+      "objective": "gloss_to_palace_tap",
       "kind": "chunk",
       "level": 1,
       "variant": 1,
       "chunk_id": 5,
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
-      "file": "data/quizzes/loci-roji-5-v1.json"
+      "file": "data/quizzes/gloss-palace-roji-5-v1.json"
     },
     {
-      "quiz_id": "loci-roji-6-v1",
-      "objective": "loci_description_tap",
+      "quiz_id": "gloss-palace-roji-6-v1",
+      "objective": "gloss_to_palace_tap",
       "kind": "chunk",
       "level": 1,
       "variant": 1,
       "chunk_id": 6,
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
-      "file": "data/quizzes/loci-roji-6-v1.json"
+      "file": "data/quizzes/gloss-palace-roji-6-v1.json"
     },
     {
       "quiz_id": "pronunciation-contrast-aru-v1",
@@ -72,44 +72,44 @@
       "file": "data/quizzes/pronunciation-contrast-aru-v1.json"
     },
     {
-      "quiz_id": "loci-roji-7-v1",
-      "objective": "loci_description_tap",
+      "quiz_id": "gloss-palace-roji-7-v1",
+      "objective": "gloss_to_palace_tap",
       "kind": "chunk",
       "level": 1,
       "variant": 1,
       "chunk_id": 7,
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
-      "file": "data/quizzes/loci-roji-7-v1.json"
+      "file": "data/quizzes/gloss-palace-roji-7-v1.json"
     },
     {
-      "quiz_id": "loci-roji-8-v1",
-      "objective": "loci_description_tap",
+      "quiz_id": "gloss-palace-roji-8-v1",
+      "objective": "gloss_to_palace_tap",
       "kind": "chunk",
       "level": 1,
       "variant": 1,
       "chunk_id": 8,
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
-      "file": "data/quizzes/loci-roji-8-v1.json"
+      "file": "data/quizzes/gloss-palace-roji-8-v1.json"
     },
     {
-      "quiz_id": "loci-roji-9-v1",
-      "objective": "loci_description_tap",
+      "quiz_id": "gloss-palace-roji-9-v1",
+      "objective": "gloss_to_palace_tap",
       "kind": "chunk",
       "level": 1,
       "variant": 1,
       "chunk_id": 9,
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
-      "file": "data/quizzes/loci-roji-9-v1.json"
+      "file": "data/quizzes/gloss-palace-roji-9-v1.json"
     },
     {
-      "quiz_id": "loci-roji-10-v1",
-      "objective": "loci_description_tap",
+      "quiz_id": "gloss-palace-roji-10-v1",
+      "objective": "gloss_to_palace_tap",
       "kind": "chunk",
       "level": 1,
       "variant": 1,
       "chunk_id": 10,
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
-      "file": "data/quizzes/loci-roji-10-v1.json"
+      "file": "data/quizzes/gloss-palace-roji-10-v1.json"
     }
   ]
 }
