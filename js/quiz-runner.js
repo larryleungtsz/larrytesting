@@ -145,8 +145,8 @@
   // only that sentence's clips. A larger type 3 draw is not locked, so
   // this trial never draws more than one sentence. The slide is
   // type3_clip_choice, not the shared Q27 group_audio UI. The prompt is
-  // the target writing. The reading and the Japanese sentence stay off
-  // the slide.
+  // that quiz's target writing. The reading and the Japanese sentence stay
+  // off the slide.
   var TYPE3_OBJECTIVE = 'type3_same_utterance';
   var TYPE3_STEP_LABEL = '極く';
   var TYPE3_INSTRUCTION = '邊段有「極く」？';
@@ -227,7 +227,7 @@
     if (key === SOUNDING_MNEMONIC_OBJECTIVE) return SOUNDING_MNEMONIC_STEP_LABEL;
     if (key === CONCEPT_BUBBLES_OBJECTIVE) return CONCEPT_BUBBLES_STEP_LABEL;
     if (key === HEAR_TAP_OBJECTIVE) return HEAR_TAP_STEP_LABEL;
-    if (key === TYPE3_OBJECTIVE) return TYPE3_STEP_LABEL;
+    if (key === TYPE3_OBJECTIVE) return type3Writing(quiz);
     var named = quiz && (quiz.objective_name || quiz.objective_label || quiz.objective_title);
     if (named != null && String(named).trim()) named = String(named).trim();
     else named = OBJECTIVE_LABELS[key] || '';
@@ -2131,12 +2131,19 @@
     return pool[index];
   }
 
+  function type3Writing(quiz) {
+    if (quiz && typeof quiz.target_writing === 'string' && quiz.target_writing.trim()) {
+      return quiz.target_writing.trim();
+    }
+    if (quiz && quiz.chunk && quiz.chunk.text) return String(quiz.chunk.text);
+    return TYPE3_STEP_LABEL;
+  }
+
   function type3Instruction(quiz) {
     if (quiz && typeof quiz.instruction === 'string' && quiz.instruction.trim()) {
       return quiz.instruction.trim();
     }
-    var writing = quiz && quiz.target_writing ? String(quiz.target_writing) : TYPE3_STEP_LABEL;
-    return '邊段有「' + writing + '」？';
+    return '邊段有「' + type3Writing(quiz) + '」？';
   }
 
   function type3Boxes(quiz) {
@@ -4433,7 +4440,7 @@
       else if (quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE) objectiveText = SOUNDING_MNEMONIC_STEP_LABEL;
       else if (quiz.objective === CONCEPT_BUBBLES_OBJECTIVE) objectiveText = CONCEPT_BUBBLES_STEP_LABEL;
       else if (quiz.objective === HEAR_TAP_OBJECTIVE) objectiveText = HEAR_TAP_STEP_LABEL;
-      else if (quiz.objective === TYPE3_OBJECTIVE) objectiveText = TYPE3_STEP_LABEL;
+      else if (quiz.objective === TYPE3_OBJECTIVE) objectiveText = type3Writing(quiz);
       else if (quiz.objective === YUE_EXAMPLE_OBJECTIVE) objectiveText = YUE_EXAMPLE_STEP_LABEL;
       else if (quiz.objective === MIXED_PICK_OBJECTIVE) objectiveText = MIXED_PICK_STEP_LABEL;
       else if (quiz.objective === MIXED_CLASSIFY_OBJECTIVE) objectiveText = MIXED_CLASSIFY_STEP_LABEL;
@@ -6641,13 +6648,13 @@
         return;
       }
 
-      if (type === 'group_audio') {
-        mountGroupAudio(slide);
+      if (type === 'type3_clip_choice') {
+        mountType3ClipChoice(slide);
         return;
       }
 
-      if (type === 'type3_clip_choice') {
-        mountType3ClipChoice(slide);
+      if (type === 'group_audio') {
+        mountGroupAudio(slide);
         return;
       }
 

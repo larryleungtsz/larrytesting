@@ -23,7 +23,7 @@ const PALACE = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/ma
 const INSTRUCTION = '請撳相關嘅概念';
 const FAIL = '唔啱';
 const JOINED = 'ひっそりとある';
-const CACHE = '20261220q9clip';
+const CACHE = '20261220q9rest';
 const PREVIOUS_CACHE = '20261213q43';
 const HOTSPOTS = {
   goku: { left: 5, top: 5, width: 15, height: 94 },
@@ -64,10 +64,26 @@ const CHUNKS = [
 const Q43_IDS = CHUNKS.map(function (row) { return 'q43-concept-bubbles-' + row[0] + '-v1'; });
 const LIVE_IDS = [
   'q9-goku-type3-v1',
+  'q9-semai-type3-v1',
+  'q9-rojino-type3-v1',
+  'q9-okuni-type3-v1',
+  'q9-hissorito-type3-v1',
+  'q9-aru-type3-v1',
+  'q9-misede-type3-v1',
+  'q9-sukoshidemo-type3-v1',
+  'q9-kiwonukuto-type3-v1',
   'pronunciation-contrast-aru-v1',
 ];
 const DUE_IDS = [
   'q9-goku-type3-v1',
+  'q9-semai-type3-v1',
+  'q9-rojino-type3-v1',
+  'q9-okuni-type3-v1',
+  'q9-hissorito-type3-v1',
+  'q9-aru-type3-v1',
+  'q9-misede-type3-v1',
+  'q9-sukoshidemo-type3-v1',
+  'q9-kiwonukuto-type3-v1',
   'pronunciation-contrast-aru-v1',
 ];
 const OFF = [

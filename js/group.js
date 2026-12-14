@@ -19,8 +19,8 @@
       : Promise.resolve();
   const [groupsRes, manifestRes, scheduleRes] = await Promise.all([
     fetch('data/groups.json'),
-    fetch('data/manifest.json?v=20261220q9clip'),
-    fetch('data/schedule.json?v=20261220q9clip'),
+    fetch('data/manifest.json?v=20261220q9rest'),
+    fetch('data/schedule.json?v=20261220q9rest'),
     syncReady,
   ]);
   const groupsData = await groupsRes.json();
@@ -84,7 +84,7 @@
     else if (quiz && quiz.objective === 'sounding_to_sounding_mnemonic') titleEl.textContent = SOUNDING_MNEMONIC_HEADING;
     else if (quiz && quiz.objective === 'concept_bubbles') titleEl.textContent = CONCEPT_BUBBLES_HEADING;
     else if (quiz && quiz.objective === 'hear_and_tap') titleEl.textContent = HEAR_TAP_HEADING;
-    else if (quiz && quiz.objective === 'type3_same_utterance') titleEl.textContent = TYPE3_HEADING;
+    else if (quiz && quiz.objective === 'type3_same_utterance') titleEl.textContent = type3Heading(quiz);
     else if (quiz && quiz.objective === 'yifa_to_yue_example') titleEl.textContent = YUE_EXAMPLE_HEADING;
     else if (quiz && quiz.objective === 'yifa_to_mixed_sentence_pick') titleEl.textContent = MIXED_PICK_HEADING;
     else if (quiz && quiz.objective === 'mixed_sentence_to_yifa_classification') titleEl.textContent = MIXED_CLASSIFY_HEADING;
@@ -96,6 +96,17 @@
   const nowIso = new Date(nowMs).toISOString();
 
   const chunks = group.chunks || [];
+
+  function type3Heading(quiz) {
+    if (quiz && typeof quiz.target_writing === 'string' && quiz.target_writing) {
+      return quiz.target_writing;
+    }
+    if (quiz && quiz.chunk && quiz.chunk.text) return String(quiz.chunk.text);
+    const chunkId = quiz && quiz.chunk_id;
+    const row = chunks.find((chunk) => chunk && chunk.id === chunkId);
+    if (row && row.text) return String(row.text);
+    return TYPE3_HEADING;
+  }
   if (typeof Progress.reconcileEnteredT1 === 'function') {
     Progress.reconcileEnteredT1(groupsData);
   }
@@ -184,8 +195,9 @@
     // Same kind / level / chunk: explicit objective order, then quiz_id.
     // Q37 yifa_to_mixed_sentence_pick is before the older classify
     // objective, which is before Q36, which is before Q34, which is
-    // before Q33. Chunk id still comes first, so 極く (chunk 1) is
-    // reached before ある (chunk 6).
+    // before Q33. Q9 type 3 comes before that Q33 even when the Q33
+    // chunk id is lower, so the nine Q9 quizzes stay in passage order
+    // and ある Q33 is last. Two Q9 quizzes still follow chunk id.
     due.sort((a, b) => Schedule.compareDueQueueItems(a, b));
     return due;
   }
@@ -408,7 +420,7 @@
       else if (objectiveLabel === 'sounding_to_sounding_mnemonic') objectiveLabel = SOUNDING_MNEMONIC_HEADING;
       else if (objectiveLabel === 'concept_bubbles') objectiveLabel = CONCEPT_BUBBLES_HEADING;
       else if (objectiveLabel === 'hear_and_tap') objectiveLabel = HEAR_TAP_HEADING;
-      else if (objectiveLabel === 'type3_same_utterance') objectiveLabel = TYPE3_HEADING;
+      else if (objectiveLabel === 'type3_same_utterance') objectiveLabel = type3Heading(item.meta);
       else if (objectiveLabel === 'yifa_to_yue_example') objectiveLabel = YUE_EXAMPLE_HEADING;
       else if (objectiveLabel === 'yifa_to_mixed_sentence_pick') objectiveLabel = MIXED_PICK_HEADING;
       else if (objectiveLabel === 'mixed_sentence_to_yifa_classification') objectiveLabel = MIXED_CLASSIFY_HEADING;
@@ -489,12 +501,12 @@
     if (file.indexOf('q37-') !== -1 && file.indexOf('mixed-classify') !== -1) return '?v=20261208q37off';
     if (file.indexOf('q38-') !== -1) return '?v=20261211q40off';
     if (file.indexOf('q39-cloze-speak-chunk-') !== -1) return '?v=20261211q40off';
-    if (file.indexOf('q40-') !== -1 && file.indexOf('mixed-chunk-meaning-') !== -1) return '?v=20261220q9clip';
-    if (file.indexOf('q41-sounding-to-meaning-') !== -1) return '?v=20261220q9clip';
-    if (file.indexOf('q42-sounding-to-sounding-mnemonic-') !== -1) return '?v=20261220q9clip';
-    if (file.indexOf('q43-concept-bubbles-') !== -1) return '?v=20261220q9clip';
-    if (file.indexOf('q44-hear-tap-') !== -1) return '?v=20261220q9clip';
-    if (file.indexOf('q9-goku-type3-') !== -1) return '?v=20261220q9clip';
+    if (file.indexOf('q40-') !== -1 && file.indexOf('mixed-chunk-meaning-') !== -1) return '?v=20261220q9rest';
+    if (file.indexOf('q41-sounding-to-meaning-') !== -1) return '?v=20261220q9rest';
+    if (file.indexOf('q42-sounding-to-sounding-mnemonic-') !== -1) return '?v=20261220q9rest';
+    if (file.indexOf('q43-concept-bubbles-') !== -1) return '?v=20261220q9rest';
+    if (file.indexOf('q44-hear-tap-') !== -1) return '?v=20261220q9rest';
+    if (file.indexOf('q9-goku-type3-') !== -1 || (file.indexOf('q9-') !== -1 && file.indexOf('-type3-') !== -1)) return '?v=20261220q9rest';
     return '';
   }
 

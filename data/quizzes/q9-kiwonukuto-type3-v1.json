@@ -1,0 +1,319 @@
+{
+  "status": "test_site",
+  "draft_only": true,
+  "not_published_prod_site": true,
+  "not_written_to_notion": true,
+  "not_written_to_lucid": true,
+  "ear_checked": false,
+  "quiz_id": "q9-kiwonukuto-type3-v1",
+  "q_number": "Q9",
+  "objective": "type3_same_utterance",
+  "official_objective_id": null,
+  "objective_status": "pending-lock",
+  "objective_note": "Q9 after Q44 「聽到就撳」 was split out. This trial is type 3 only: six clips from one utterance, each marked 有 or 無. The official objective id is not locked.",
+  "not_written_to_chunk_quiz_objectives": true,
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 9,
+    "text": "気を抜くと",
+    "name": "気を抜くと"
+  },
+  "target_writing": "気を抜くと",
+  "show_reading": false,
+  "show_sentence": false,
+  "instruction": "邊段有「気を抜くと」？",
+  "draw_count": 1,
+  "draw_count_note": "This trial draws exactly 1 of the 5 sentences and shows only that sentence's 6 clips. A larger type 3 draw count is not locked, so the runner does not draw more than one sentence.",
+  "require_all_placed": true,
+  "shuffle_tiles": true,
+  "rate": 1,
+  "boxes": [
+    {
+      "id": "has",
+      "label": "有"
+    },
+    {
+      "id": "none",
+      "label": "無"
+    }
+  ],
+  "feedback": {
+    "on_wrong": "return_only_misplaced",
+    "on_cross": "retry"
+  },
+  "notes": "Draft only, test site. Clips are not ear-checked. Sentence 2 aIZ22lujbg0: ASR 「火を抜くと」 vs caption 気を抜くと. NCC passed. Needs an ear-check before any non-draft use. Each run draws exactly 1 sentence. Do not treat these notes as an ear-check.",
+  "sentences": [
+    {
+      "n": 1,
+      "youtube_id": "Z_ZYEW7s0uU",
+      "clips": [
+        {
+          "id": "1-has-head",
+          "role": "has-head",
+          "file": "audio/q9-kiwonukuto-type3/01-Z_ZYEW7s0uU/01-Z_ZYEW7s0uU-type3-has-head.wav",
+          "sha256": "5155fb67a9499975348d2bb21122f23713c0cea040747dfcc473c4d15a8dd856",
+          "bytes": 259278,
+          "correct_box": "has"
+        },
+        {
+          "id": "1-has-mid",
+          "role": "has-mid",
+          "file": "audio/q9-kiwonukuto-type3/01-Z_ZYEW7s0uU/01-Z_ZYEW7s0uU-type3-has-mid.wav",
+          "sha256": "09ce2617b067173cff927dc334bd065056b187c914a3ea6d2f2f0ea62bc24e7a",
+          "bytes": 259278,
+          "correct_box": "has"
+        },
+        {
+          "id": "1-has-end",
+          "role": "has-end",
+          "file": "audio/q9-kiwonukuto-type3/01-Z_ZYEW7s0uU/01-Z_ZYEW7s0uU-type3-has-end.wav",
+          "sha256": "49090150b21274dce3d80e9beec05d95306d17dcfffa42683a4ab6fb1cc26358",
+          "bytes": 259278,
+          "correct_box": "has"
+        },
+        {
+          "id": "1-foil-a",
+          "role": "foil-a",
+          "file": "audio/q9-kiwonukuto-type3/01-Z_ZYEW7s0uU/01-Z_ZYEW7s0uU-type3-foil-a.wav",
+          "sha256": "83fa040c4340ee90e836759a0c470f9a4125ac006f5fd1d59d29704d743a2ea9",
+          "bytes": 259278,
+          "correct_box": "none"
+        },
+        {
+          "id": "1-foil-b",
+          "role": "foil-b",
+          "file": "audio/q9-kiwonukuto-type3/01-Z_ZYEW7s0uU/01-Z_ZYEW7s0uU-type3-foil-b.wav",
+          "sha256": "b6a0e6e61ff56363324aac2c3e0f14c37f47a14b65a33124432a92154518c20c",
+          "bytes": 259278,
+          "correct_box": "none"
+        },
+        {
+          "id": "1-foil-c",
+          "role": "foil-c",
+          "file": "audio/q9-kiwonukuto-type3/01-Z_ZYEW7s0uU/01-Z_ZYEW7s0uU-type3-foil-c.wav",
+          "sha256": "a7a854d6f07a785161821381af9a332bc43d6b854e64e8aac6624dc649ec9e15",
+          "bytes": 259278,
+          "correct_box": "none"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "youtube_id": "aIZ22lujbg0",
+      "clips": [
+        {
+          "id": "2-has-head",
+          "role": "has-head",
+          "file": "audio/q9-kiwonukuto-type3/02-aIZ22lujbg0/02-aIZ22lujbg0-type3-has-head.wav",
+          "sha256": "db898cdf4aca7df30dac52e7adc1f1642fe9c5e688a9a01e24860d4c363e7ae3",
+          "bytes": 259278,
+          "correct_box": "has"
+        },
+        {
+          "id": "2-has-mid",
+          "role": "has-mid",
+          "file": "audio/q9-kiwonukuto-type3/02-aIZ22lujbg0/02-aIZ22lujbg0-type3-has-mid.wav",
+          "sha256": "6dc484662838a204a275d18f97366099de6837102d9439c803ae4505a9d0f5a1",
+          "bytes": 259278,
+          "correct_box": "has"
+        },
+        {
+          "id": "2-has-end",
+          "role": "has-end",
+          "file": "audio/q9-kiwonukuto-type3/02-aIZ22lujbg0/02-aIZ22lujbg0-type3-has-end.wav",
+          "sha256": "f04418f2b3a98ec7db84eba74e734d7de5d331d10f32a08815493feeef89b5e0",
+          "bytes": 259278,
+          "correct_box": "has"
+        },
+        {
+          "id": "2-foil-a",
+          "role": "foil-a",
+          "file": "audio/q9-kiwonukuto-type3/02-aIZ22lujbg0/02-aIZ22lujbg0-type3-foil-a.wav",
+          "sha256": "9e7803696a4a2d772ac7cdd11591398db431bcfb4e5f6fc9d9d7f9a77905a100",
+          "bytes": 259278,
+          "correct_box": "none"
+        },
+        {
+          "id": "2-foil-b",
+          "role": "foil-b",
+          "file": "audio/q9-kiwonukuto-type3/02-aIZ22lujbg0/02-aIZ22lujbg0-type3-foil-b.wav",
+          "sha256": "c57f062f2d170b7284b3355df4939c9b64dad8a7ee10f92c0c815d7f69f2b5bc",
+          "bytes": 259278,
+          "correct_box": "none"
+        },
+        {
+          "id": "2-foil-c",
+          "role": "foil-c",
+          "file": "audio/q9-kiwonukuto-type3/02-aIZ22lujbg0/02-aIZ22lujbg0-type3-foil-c.wav",
+          "sha256": "be1ea1bf35dbaacbf3f3c34b904de870ef07f75f42dea844549867d9dced400b",
+          "bytes": 259278,
+          "correct_box": "none"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "youtube_id": "hiWplSRkxrQ",
+      "clips": [
+        {
+          "id": "3-has-head",
+          "role": "has-head",
+          "file": "audio/q9-kiwonukuto-type3/03-hiWplSRkxrQ/03-hiWplSRkxrQ-type3-has-head.wav",
+          "sha256": "b3fc4901ccfb5376f98fc63c0f9ba0b5b56deeda2422cf70af95a1624f6cb424",
+          "bytes": 259278,
+          "correct_box": "has"
+        },
+        {
+          "id": "3-has-mid",
+          "role": "has-mid",
+          "file": "audio/q9-kiwonukuto-type3/03-hiWplSRkxrQ/03-hiWplSRkxrQ-type3-has-mid.wav",
+          "sha256": "2bd7ca8da2987986e49585303ed4d18d96e084f6133227ac6c75aee0f879f234",
+          "bytes": 259278,
+          "correct_box": "has"
+        },
+        {
+          "id": "3-has-end",
+          "role": "has-end",
+          "file": "audio/q9-kiwonukuto-type3/03-hiWplSRkxrQ/03-hiWplSRkxrQ-type3-has-end.wav",
+          "sha256": "453a465f8eb84265a9f797d31f0c88d4fbb4a652ee49310eed9544dcaf1d5539",
+          "bytes": 259278,
+          "correct_box": "has"
+        },
+        {
+          "id": "3-foil-a",
+          "role": "foil-a",
+          "file": "audio/q9-kiwonukuto-type3/03-hiWplSRkxrQ/03-hiWplSRkxrQ-type3-foil-a.wav",
+          "sha256": "cd7ffa8e2c6a7d8b1a8ee41544aaba29a657e5be1dc7aa36b9ed6df3ffbbec7f",
+          "bytes": 259278,
+          "correct_box": "none"
+        },
+        {
+          "id": "3-foil-b",
+          "role": "foil-b",
+          "file": "audio/q9-kiwonukuto-type3/03-hiWplSRkxrQ/03-hiWplSRkxrQ-type3-foil-b.wav",
+          "sha256": "64681ba0c3105e6518e3b99e996f6d769d490d011955d1cd27aecdf0a19c4c20",
+          "bytes": 259278,
+          "correct_box": "none"
+        },
+        {
+          "id": "3-foil-c",
+          "role": "foil-c",
+          "file": "audio/q9-kiwonukuto-type3/03-hiWplSRkxrQ/03-hiWplSRkxrQ-type3-foil-c.wav",
+          "sha256": "553ac9e168b345bbe4b5fec146c229e0c9efc5fb012f7cadb5e6a8bfa239f684",
+          "bytes": 259278,
+          "correct_box": "none"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "youtube_id": "a-TsrH5o_tU",
+      "clips": [
+        {
+          "id": "4-has-head",
+          "role": "has-head",
+          "file": "audio/q9-kiwonukuto-type3/04-a-TsrH5o_tU/04-a-TsrH5o_tU-type3-has-head.wav",
+          "sha256": "62fea7175ff45561c85c9bad7b9a396e0ddb9bd84a6505248bfd6189c0b4ae5b",
+          "bytes": 259278,
+          "correct_box": "has"
+        },
+        {
+          "id": "4-has-mid",
+          "role": "has-mid",
+          "file": "audio/q9-kiwonukuto-type3/04-a-TsrH5o_tU/04-a-TsrH5o_tU-type3-has-mid.wav",
+          "sha256": "2fcbf170ca0abb20971dc279e6b8e3697651cff3babf7206809bd6938e5c3ed8",
+          "bytes": 259278,
+          "correct_box": "has"
+        },
+        {
+          "id": "4-has-end",
+          "role": "has-end",
+          "file": "audio/q9-kiwonukuto-type3/04-a-TsrH5o_tU/04-a-TsrH5o_tU-type3-has-end.wav",
+          "sha256": "4e7f3cae766f43489b297a1736e31fb458007ed41e7e621ec44d022078799eed",
+          "bytes": 259278,
+          "correct_box": "has"
+        },
+        {
+          "id": "4-foil-a",
+          "role": "foil-a",
+          "file": "audio/q9-kiwonukuto-type3/04-a-TsrH5o_tU/04-a-TsrH5o_tU-type3-foil-a.wav",
+          "sha256": "e59522c42a51bdc134d3dae0eb8dc335dde2e8b38c7c8bcf365aff0d695f2a79",
+          "bytes": 259278,
+          "correct_box": "none"
+        },
+        {
+          "id": "4-foil-b",
+          "role": "foil-b",
+          "file": "audio/q9-kiwonukuto-type3/04-a-TsrH5o_tU/04-a-TsrH5o_tU-type3-foil-b.wav",
+          "sha256": "798e409c33dd10bbb9eab25df682e88562b44d68ef25322bb48df4754bd9b4c0",
+          "bytes": 259278,
+          "correct_box": "none"
+        },
+        {
+          "id": "4-foil-c",
+          "role": "foil-c",
+          "file": "audio/q9-kiwonukuto-type3/04-a-TsrH5o_tU/04-a-TsrH5o_tU-type3-foil-c.wav",
+          "sha256": "ee28f230b9dff0e26dffc5930c6dc624119094134cc87ee3cbdc85588c30453b",
+          "bytes": 259278,
+          "correct_box": "none"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "youtube_id": "Ho88wqvMyGk",
+      "clips": [
+        {
+          "id": "5-has-head",
+          "role": "has-head",
+          "file": "audio/q9-kiwonukuto-type3/05-Ho88wqvMyGk/05-Ho88wqvMyGk-type3-has-head.wav",
+          "sha256": "1ac7ae31ceae6b62af75c4a0a307ec90a823171a9c9a83491a61e5d1f85f3a41",
+          "bytes": 259278,
+          "correct_box": "has"
+        },
+        {
+          "id": "5-has-mid",
+          "role": "has-mid",
+          "file": "audio/q9-kiwonukuto-type3/05-Ho88wqvMyGk/05-Ho88wqvMyGk-type3-has-mid.wav",
+          "sha256": "f1ea656b961298374e7c173b258bc814f60e68f0ab1ee7952649273d6fb6df06",
+          "bytes": 259278,
+          "correct_box": "has"
+        },
+        {
+          "id": "5-has-end",
+          "role": "has-end",
+          "file": "audio/q9-kiwonukuto-type3/05-Ho88wqvMyGk/05-Ho88wqvMyGk-type3-has-end.wav",
+          "sha256": "2727ad347d325688f75af8d8e9603ca04ee7258731f9d66d2742c9c6bb7f1868",
+          "bytes": 259278,
+          "correct_box": "has"
+        },
+        {
+          "id": "5-foil-a",
+          "role": "foil-a",
+          "file": "audio/q9-kiwonukuto-type3/05-Ho88wqvMyGk/05-Ho88wqvMyGk-type3-foil-a.wav",
+          "sha256": "adebe4ee52d27715f070aaff22eabe0867e4bb32dd851dd297aa9fd899cc6db3",
+          "bytes": 259278,
+          "correct_box": "none"
+        },
+        {
+          "id": "5-foil-b",
+          "role": "foil-b",
+          "file": "audio/q9-kiwonukuto-type3/05-Ho88wqvMyGk/05-Ho88wqvMyGk-type3-foil-b.wav",
+          "sha256": "4ff65a9558404970e17ac07a07972a65bcfdefe99a5ecbe7d7b4fede3d116fc2",
+          "bytes": 259278,
+          "correct_box": "none"
+        },
+        {
+          "id": "5-foil-c",
+          "role": "foil-c",
+          "file": "audio/q9-kiwonukuto-type3/05-Ho88wqvMyGk/05-Ho88wqvMyGk-type3-foil-c.wav",
+          "sha256": "62da951cb8bb716541c28034fea5e92106b064cdcd79de7af8b2d44a0af30d7d",
+          "bytes": 259278,
+          "correct_box": "none"
+        }
+      ]
+    }
+  ]
+}
