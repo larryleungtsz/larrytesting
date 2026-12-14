@@ -364,14 +364,13 @@ test('legacy progress.sentences migrates on load and advance keeps the mirror', 
 test('manifest has no sentence-layer quizzes; a fresh sentence unit is still due at T01', function () {
   const now = Date.parse('2026-11-03T00:00:00.000Z');
   const fresh = { stageIndex: 0, lastCompletedAt: null };
-  assert.strictEqual(manifest.quizzes.length, 11);
+  assert.strictEqual(manifest.quizzes.length, 1);
   const liveObjectives = {};
   manifest.quizzes.forEach(function (q) {
     liveObjectives[q.objective] = true;
     assert.strictEqual(q.kind, 'chunk');
   });
   assert.deepStrictEqual(Object.keys(liveObjectives).sort(), [
-    'object_description_to_meaning',
     'pronunciation_contrast',
   ]);
   assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'type3_same_utterance'; }));
@@ -394,16 +393,6 @@ test('manifest has no sentence-layer quizzes; a fresh sentence unit is still due
   assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'mixed_sentence_to_yifa_classification'; }));
   assert.deepStrictEqual(manifest.quizzes.map(function (q) { return q.quiz_id; }), [
   'pronunciation-contrast-aru-v1',
-  'q45-goku-object-description-to-meaning-v1',
-  'q45-semai-object-description-to-meaning-v1',
-  'q45-rojino-object-description-to-meaning-v1',
-  'q45-okuni-object-description-to-meaning-v1',
-  'q45-hissorito-object-description-to-meaning-v1',
-  'q45-aru-object-description-to-meaning-v1',
-  'q45-misede-object-description-to-meaning-v1',
-  'q45-sukoshidemo-object-description-to-meaning-v1',
-  'q45-kiwonukuto-object-description-to-meaning-v1',
-  'q45-miotoshiteshimau-object-description-to-meaning-v1',
 ]);
   [
     'q37-goku-mixed-classify-v1',

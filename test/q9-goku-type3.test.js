@@ -20,7 +20,7 @@ const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少�
 const INSTRUCTION = '邊段有「極く」？';
 const TARGET = '極く';
 const READING = 'ごく';
-const CACHE = '20261214q45';
+const CACHE = '20261214q45off';
 const PREVIOUS_CACHE = '20261220q9rest';
 const ROLES = ['has-head', 'has-mid', 'has-end', 'foil-a', 'foil-b', 'foil-c'];
 const UTTERANCES = [
@@ -590,16 +590,6 @@ test('nine Q9 type 3 quizzes stay on disk and off the practice group', function 
   assert.strictEqual(groups.groups[0].slug, 'goku-semai-roji');
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
     'pronunciation-contrast-aru-v1',
-    'q45-goku-object-description-to-meaning-v1',
-    'q45-semai-object-description-to-meaning-v1',
-    'q45-rojino-object-description-to-meaning-v1',
-    'q45-okuni-object-description-to-meaning-v1',
-    'q45-hissorito-object-description-to-meaning-v1',
-    'q45-aru-object-description-to-meaning-v1',
-    'q45-misede-object-description-to-meaning-v1',
-    'q45-sukoshidemo-object-description-to-meaning-v1',
-    'q45-kiwonukuto-object-description-to-meaning-v1',
-    'q45-miotoshiteshimau-object-description-to-meaning-v1',
   ]);
   const ids = [
     QUIZ_ID,
@@ -638,7 +628,7 @@ test('nine Q9 type 3 quizzes stay on disk and off the practice group', function 
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
     assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
   });
-  ['q39-', 'q40-', 'q41-', 'q42-', 'q43-', 'q44-'].forEach(function (prefix) {
+  ['q39-', 'q40-', 'q41-', 'q42-', 'q43-', 'q44-', 'q45-'].forEach(function (prefix) {
     assert.ok(!manifest.quizzes.some(function (meta) {
       return String(meta.quiz_id).indexOf(prefix) === 0 || String(meta.file).indexOf(prefix) !== -1;
     }), prefix);
@@ -662,17 +652,7 @@ test('nine Q9 type 3 quizzes stay on disk and off the practice group', function 
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
-    'q45-goku-object-description-to-meaning-v1',
-    'q45-semai-object-description-to-meaning-v1',
-    'q45-rojino-object-description-to-meaning-v1',
-    'q45-okuni-object-description-to-meaning-v1',
-    'q45-hissorito-object-description-to-meaning-v1',
-    'q45-aru-object-description-to-meaning-v1',
     'pronunciation-contrast-aru-v1',
-    'q45-misede-object-description-to-meaning-v1',
-    'q45-sukoshidemo-object-description-to-meaning-v1',
-    'q45-kiwonukuto-object-description-to-meaning-v1',
-    'q45-miotoshiteshimau-object-description-to-meaning-v1',
   ]);
   const groupHtml = read('group.html');
   const groupJs = read('js/group.js');

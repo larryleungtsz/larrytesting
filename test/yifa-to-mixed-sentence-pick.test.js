@@ -60,7 +60,7 @@ function read(rel) {
 
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const PROMPT = '以下邊個正確';
-const CACHE = '20261214q45';
+const CACHE = '20261214q45off';
 const FAIL = '情況不對';
 const TITLE = '譯法 → 揀返日廣混合句';
 const CHUNKS = [
@@ -78,29 +78,9 @@ const CHUNKS = [
 const PICK_IDS = CHUNKS.map(function (row) { return 'q37-' + row[0] + '-mixed-pick-v2'; });
 const MANIFEST_IDS = [
   'pronunciation-contrast-aru-v1',
-  'q45-goku-object-description-to-meaning-v1',
-  'q45-semai-object-description-to-meaning-v1',
-  'q45-rojino-object-description-to-meaning-v1',
-  'q45-okuni-object-description-to-meaning-v1',
-  'q45-hissorito-object-description-to-meaning-v1',
-  'q45-aru-object-description-to-meaning-v1',
-  'q45-misede-object-description-to-meaning-v1',
-  'q45-sukoshidemo-object-description-to-meaning-v1',
-  'q45-kiwonukuto-object-description-to-meaning-v1',
-  'q45-miotoshiteshimau-object-description-to-meaning-v1',
 ];
 const PRACTICE_IDS = [
-  'q45-goku-object-description-to-meaning-v1',
-  'q45-semai-object-description-to-meaning-v1',
-  'q45-rojino-object-description-to-meaning-v1',
-  'q45-okuni-object-description-to-meaning-v1',
-  'q45-hissorito-object-description-to-meaning-v1',
-  'q45-aru-object-description-to-meaning-v1',
   'pronunciation-contrast-aru-v1',
-  'q45-misede-object-description-to-meaning-v1',
-  'q45-sukoshidemo-object-description-to-meaning-v1',
-  'q45-kiwonukuto-object-description-to-meaning-v1',
-  'q45-miotoshiteshimau-object-description-to-meaning-v1',
 ];
 const CLASSIFY_IDS = CHUNKS.map(function (row) { return 'q37-' + row[0] + '-mixed-classify-v1'; });
 
@@ -354,7 +334,7 @@ test('ten pick quizzes keep the draft pools and stay off the practice group', fu
     }), roman);
   });
   assert.strictEqual(pages, 56);
-  assert.strictEqual(manifest.quizzes.length, 11);
+  assert.strictEqual(manifest.quizzes.length, 1);
   assert.deepStrictEqual(manifest.quizzes.map(function (item) { return item.quiz_id; }), MANIFEST_IDS);
   PICK_IDS.forEach(function (pickId) {
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + pickId + '.json')), pickId);

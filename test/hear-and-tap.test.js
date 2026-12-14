@@ -41,7 +41,7 @@ const FULL_YUE = [
   '我作為工程師，寫出嚟嘅係極之普通嘅感受嚟㗎',
   '正如有寫到「非常貼近生活嘅小故事」咁',
 ];
-const CACHE = '20261214q45';
+const CACHE = '20261214q45off';
 const FILES = [
   '01-0jJLyvNn_to-type2-from-excerpt-start.wav',
   '02-3xs-XWk_oQA-type2-from-excerpt-start.wav',
@@ -679,16 +679,6 @@ test('nine Q44 quizzes stay on disk and off the practice group', function () {
   assert.strictEqual(groups.groups[0].slug, 'goku-semai-roji');
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
     'pronunciation-contrast-aru-v1',
-    'q45-goku-object-description-to-meaning-v1',
-    'q45-semai-object-description-to-meaning-v1',
-    'q45-rojino-object-description-to-meaning-v1',
-    'q45-okuni-object-description-to-meaning-v1',
-    'q45-hissorito-object-description-to-meaning-v1',
-    'q45-aru-object-description-to-meaning-v1',
-    'q45-misede-object-description-to-meaning-v1',
-    'q45-sukoshidemo-object-description-to-meaning-v1',
-    'q45-kiwonukuto-object-description-to-meaning-v1',
-    'q45-miotoshiteshimau-object-description-to-meaning-v1',
   ]);
   const ids = [QUIZ_ID].concat(REST.map(function (spec) { return spec.id; }));
   assert.strictEqual(ids.length, 9);
@@ -732,17 +722,7 @@ test('nine Q44 quizzes stay on disk and off the practice group', function () {
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
-    'q45-goku-object-description-to-meaning-v1',
-    'q45-semai-object-description-to-meaning-v1',
-    'q45-rojino-object-description-to-meaning-v1',
-    'q45-okuni-object-description-to-meaning-v1',
-    'q45-hissorito-object-description-to-meaning-v1',
-    'q45-aru-object-description-to-meaning-v1',
     'pronunciation-contrast-aru-v1',
-    'q45-misede-object-description-to-meaning-v1',
-    'q45-sukoshidemo-object-description-to-meaning-v1',
-    'q45-kiwonukuto-object-description-to-meaning-v1',
-    'q45-miotoshiteshimau-object-description-to-meaning-v1',
   ]);
   const groupJs = read('js/group.js');
   assert.ok(groupJs.indexOf("quiz.objective === 'hear_and_tap'") !== -1);
@@ -1184,8 +1164,10 @@ test('eight more Q44 quizzes keep their draft windows and mixed sentences', func
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.quiz_id === 'q44-hear-tap-miotoshiteshimau-v1';
   }));
-  assert.ok(manifest.quizzes.some(function (meta) {
-    return meta.quiz_id === 'q45-miotoshiteshimau-object-description-to-meaning-v1';
+  assert.ok(fs.existsSync(path.join(root, 'data/quizzes/q45-miotoshiteshimau-object-description-to-meaning-v1.json')));
+  assert.ok(!manifest.quizzes.some(function (meta) {
+    return meta.quiz_id === 'q45-miotoshiteshimau-object-description-to-meaning-v1' ||
+      meta.objective === 'object_description_to_meaning';
   }));
   REST.forEach(function (spec) {
     const rel = 'data/quizzes/' + spec.id + '.json';
