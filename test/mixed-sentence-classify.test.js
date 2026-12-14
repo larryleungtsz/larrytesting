@@ -364,17 +364,7 @@ test('the shipped Q37 quiz keeps the draft draw and stays off the hidden Cantone
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), [
-  'q45-goku-object-description-to-meaning-v1',
-  'q45-semai-object-description-to-meaning-v1',
-  'q45-rojino-object-description-to-meaning-v1',
-  'q45-okuni-object-description-to-meaning-v1',
-  'q45-hissorito-object-description-to-meaning-v1',
-  'q45-aru-object-description-to-meaning-v1',
   'pronunciation-contrast-aru-v1',
-  'q45-misede-object-description-to-meaning-v1',
-  'q45-sukoshidemo-object-description-to-meaning-v1',
-  'q45-kiwonukuto-object-description-to-meaning-v1',
-  'q45-miotoshiteshimau-object-description-to-meaning-v1',
 ]);
   [
     'q37-goku-mixed-classify-v1',

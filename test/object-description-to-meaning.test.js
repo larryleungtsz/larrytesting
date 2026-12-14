@@ -1,7 +1,7 @@
 /**
- * Q45 object_description_to_meaning on the test site.
+ * Q45 object_description_to_meaning stays on disk and off the test site.
  * Meaning object text, one locked short name plus three distractors.
- * Ten quizzes are on goku-semai-roji with pronunciation-contrast-aru-v1.
+ * Ten quizzes stay off goku-semai-roji. pronunciation-contrast-aru-v1 stays.
  * Q9 and Q39–Q44 stay on disk and stay off the manifest.
  *   node test/object-description-to-meaning.test.js
  */
@@ -18,7 +18,7 @@ const Schedule = require(path.join(root, 'js/schedule.js'));
 const QUIZ_ID = 'q45-goku-object-description-to-meaning-v1';
 const PROMPT = '以下邊個係啱？';
 const FAIL = '唔啱';
-const CACHE = '20261214q45';
+const CACHE = '20261214q45off';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const STEM = '一根巨大的溫度計雕像，裡面的紅色液柱頂穿了頂部的玻璃，瘋狂向上噴出一個寫著「MAX」的紅色小旗子，代表程度達到極限。';
 const DEMO = ['到咗…嘅話', '訂單', '極之', '諗好（場合：餐廳、咖啡店睇餐牌，指腦海中有決定）'];
@@ -35,20 +35,8 @@ const CHUNKS = [
   ['q45-kiwonukuto-object-description-to-meaning-v1', 9, '気を抜くと', 'kiwonukuto', '一唔留神就', '一根張得極緊、卻在中間出現裂痕並開始有些鬆弛鬆脫的粗麻繩，旁邊立著一個全身肌肉放鬆、垂頭喪氣的鬆懈草人雕像。'],
   ['q45-miotoshiteshimau-object-description-to-meaning-v1', 10, '見落としてしまう', 'miotoshiteshimau', '會唔小心睇漏', '一副鏡片被厚厚灰塵遮蔽的黑色黑框眼鏡，眼鏡前擺著一個打著紅色巨大大叉叉（✖）的眼球圖騰，代表眼睛掠過卻錯失目標。'],
 ];
-const MANIFEST_IDS = ['pronunciation-contrast-aru-v1'].concat(CHUNKS.map(function (row) { return row[0]; }));
-const DUE_IDS = [
-  'q45-goku-object-description-to-meaning-v1',
-  'q45-semai-object-description-to-meaning-v1',
-  'q45-rojino-object-description-to-meaning-v1',
-  'q45-okuni-object-description-to-meaning-v1',
-  'q45-hissorito-object-description-to-meaning-v1',
-  'q45-aru-object-description-to-meaning-v1',
-  'pronunciation-contrast-aru-v1',
-  'q45-misede-object-description-to-meaning-v1',
-  'q45-sukoshidemo-object-description-to-meaning-v1',
-  'q45-kiwonukuto-object-description-to-meaning-v1',
-  'q45-miotoshiteshimau-object-description-to-meaning-v1',
-];
+const MANIFEST_IDS = ['pronunciation-contrast-aru-v1'];
+const DUE_IDS = ['pronunciation-contrast-aru-v1'];
 const OFF_PREFIXES = ['q9-', 'q39-', 'q40-', 'q41-', 'q42-', 'q43-', 'q44-'];
 
 const failed = [];
@@ -208,7 +196,7 @@ function visibleText(rootNode) {
   return parts.join('\n');
 }
 
-test('ten Q45 quizzes are registered and keep the locked meaning objects', function () {
+test('ten Q45 quizzes stay on disk and off the practice group', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
   const groups = JSON.parse(read('data/groups.json'));
@@ -221,7 +209,8 @@ test('ten Q45 quizzes are registered and keep the locked meaning objects', funct
   CHUNKS.forEach(function (row) {
     const quiz = loadQuiz(row[0]);
     const raw = read('data/quizzes/' + row[0] + '.json');
-    const meta = manifest.quizzes.filter(function (item) { return item.quiz_id === row[0]; })[0];
+    assert.ok(!manifest.quizzes.some(function (item) { return item.quiz_id === row[0]; }), row[0]);
+    assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + row[0] + '.json')));
     assert.strictEqual(quiz.quiz_id, row[0]);
     assert.strictEqual(quiz.objective, 'object_description_to_meaning');
     assert.strictEqual(quiz.q_number, 'Q45');
@@ -279,12 +268,11 @@ test('ten Q45 quizzes are registered and keep the locked meaning objects', funct
     assert.deepStrictEqual(Object.keys(displays).filter(function (text) {
       return displays[text] > 1;
     }).sort(), ['叫', '請']);
-    assert.strictEqual(meta.objective, 'object_description_to_meaning');
-    assert.strictEqual(meta.kind, 'chunk');
-    assert.strictEqual(meta.chunk_id, row[1]);
-    assert.strictEqual(meta.file, 'data/quizzes/' + row[0] + '.json');
     assert.ok(!fs.existsSync(path.join(root, 'data/quizzes/q45-hissoritoaru-object-description-to-meaning-v1.json')));
   });
+  assert.ok(!manifest.quizzes.some(function (meta) {
+    return meta.objective === 'object_description_to_meaning';
+  }));
   OFF_PREFIXES.forEach(function (prefix) {
     assert.ok(!manifest.quizzes.some(function (meta) {
       return String(meta.quiz_id).indexOf(prefix) === 0;
@@ -313,6 +301,10 @@ test('ten Q45 quizzes are registered and keep the locked meaning objects', funct
     return line.indexOf('Q45 `' + QUIZ_ID + '`') === 0 && line.indexOf('點樣運作') !== -1;
   });
   assert.strictEqual(how.length, 1);
+  assert.ok(how[0].indexOf('暫時下架') !== -1);
+  assert.ok(how[0].indexOf('runner 仲喺') !== -1);
+  assert.ok(how[0].indexOf('冇寫入 `data/manifest.json`') !== -1);
+  assert.ok(how[0].indexOf('唔會出到呢個題型') !== -1);
   assert.ok(how[0].indexOf(PROMPT) !== -1);
   assert.ok(how[0].indexOf(FAIL) !== -1);
   assert.ok(how[0].indexOf(STEM) !== -1);
