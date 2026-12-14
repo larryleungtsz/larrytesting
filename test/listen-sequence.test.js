@@ -18,8 +18,11 @@ const QUIZ_ID = 'q46-listen-sequence-roji-v1';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const INSTRUCTION = '點對應嘅物件';
 const PLAY = '播放';
+const NEXT = '播下一個';
+const REPLAY = '重播';
+const OK = '啱';
 const FAIL = '順序錯了，從第一個再來';
-const CACHE = '20261214q46';
+const CACHE = '20261214q46ok';
 const PREVIOUS_CACHE = '20261214q45off';
 const CHUNKS = [
   '極く',
@@ -235,14 +238,36 @@ function tap(img, point) {
   });
 }
 
-function pressPlay(host) {
-  buttonByText(host, PLAY).click();
+function press(host, label) {
+  const btn = buttonByText(host, label);
+  assert.ok(btn, label);
+  btn.click();
   return Promise.resolve();
+}
+
+function okMark(host) {
+  return find(host, function (node) {
+    return String(node.className || '').indexOf('q46-ok') !== -1 && node.textContent === OK;
+  });
+}
+
+function hintBox(host) {
+  return find(host, function (node) { return node.className === 'hotspot-hint'; });
+}
+
+function assertHint(host, hotspot) {
+  const hint = hintBox(host);
+  assert.ok(hint);
+  assert.strictEqual(hint.style.left, hotspot.left + '%');
+  assert.strictEqual(hint.style.top, hotspot.top + '%');
+  assert.strictEqual(hint.style.width, hotspot.width + '%');
+  assert.strictEqual(hint.style.height, hotspot.height + '%');
+  assert.strictEqual(hint.title || '', '');
 }
 
 function assertHiddenWriting(host) {
   const text = visibleText(host);
-  assert.strictEqual(text.indexOf('下一個'), -1);
+  assert.strictEqual(text.indexOf('下一個：'), -1);
   assert.strictEqual(text.indexOf('對！'), -1);
   assert.strictEqual(text.indexOf(SENTENCE), -1);
   assert.strictEqual(text.indexOf(GLUED), -1);
@@ -380,13 +405,31 @@ test('Q46 is on goku-semai-roji and Q33 stays; Q39–Q45 stay off', function () 
   const seqAt = runner.indexOf("type === 'sequence_tap'");
   assert.ok(listenAt !== -1 && seqAt > listenAt);
   const listenBlock = runner.slice(listenAt, seqAt);
-  assert.strictEqual(listenBlock.indexOf('下一個'), -1);
+  assert.strictEqual(listenBlock.indexOf('seq-progress'), -1);
+  assert.strictEqual(listenBlock.indexOf("下一個：'"), -1);
   assert.strictEqual(listenBlock.indexOf('對！'), -1);
+  assert.ok(listenBlock.indexOf('LISTEN_SEQUENCE_NEXT_LABEL') !== -1);
+  assert.ok(listenBlock.indexOf('LISTEN_SEQUENCE_REPLAY_LABEL') !== -1);
+  assert.ok(listenBlock.indexOf('LISTEN_SEQUENCE_OK_MARK') !== -1);
+  assert.ok(listenBlock.indexOf('q46-ok') !== -1);
   const seqBlock = runner.slice(seqAt, seqAt + 4000);
   assert.ok(seqBlock.indexOf('下一個：') !== -1);
   assert.ok(seqBlock.indexOf('對！') !== -1);
   assert.strictEqual(QuizRunner.LISTEN_SEQUENCE_REVEAL_MS, 3000);
   assert.strictEqual(QuizRunner.LISTEN_SEQUENCE_FAIL_MESSAGE, FAIL);
+  assert.strictEqual(QuizRunner.LISTEN_SEQUENCE_NEXT_LABEL, NEXT);
+  assert.strictEqual(QuizRunner.LISTEN_SEQUENCE_REPLAY_LABEL, REPLAY);
+  assert.strictEqual(QuizRunner.LISTEN_SEQUENCE_OK_MARK, OK);
+  const css = read('css/app.css');
+  const pillAt = css.indexOf('.quiz-feedback.q42-fail');
+  const pill = css.slice(pillAt, pillAt + 700);
+  assert.ok(pill.indexOf('.quiz-feedback.q46-ok') !== -1 && pill.indexOf('.quiz-feedback.q46-ok') < 120);
+  assert.ok(pill.indexOf('position: fixed') !== -1);
+  assert.ok(pill.indexOf('left: 50%') !== -1);
+  assert.ok(pill.indexOf('border-radius: 999px') !== -1);
+  const okRule = css.slice(css.indexOf('/* Q46 correct tap'));
+  assert.ok(okRule.indexOf('border-color: var(--ok)') !== -1 && okRule.indexOf('border-color: var(--ok)') < 180);
+  assert.ok(okRule.indexOf('color: var(--ok)') !== -1 && okRule.indexOf('color: var(--ok)') < 220);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
   assert.ok(read('group.html').indexOf(PREVIOUS_CACHE) === -1);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
@@ -399,13 +442,17 @@ test('Q46 is on goku-semai-roji and Q33 stays; Q39–Q45 stay off', function () 
   assert.strictEqual(how.length, 1);
   assert.ok(how[0].indexOf(INSTRUCTION) !== -1);
   assert.ok(how[0].indexOf(PLAY) !== -1);
+  assert.ok(how[0].indexOf(NEXT) !== -1);
+  assert.ok(how[0].indexOf(REPLAY) !== -1);
+  assert.ok(how[0].indexOf('「' + OK + '」') !== -1);
   assert.ok(how[0].indexOf(FAIL) !== -1);
   assert.ok(how[0].indexOf('唔顯示「對！」') !== -1);
   assert.ok(how[0].indexOf(CACHE) !== -1);
+  assert.ok(how[0].indexOf(PREVIOUS_CACHE) === -1);
   assert.ok(how[0].indexOf('pronunciation-contrast-aru-v1') !== -1);
 });
 
-test('the learner hears one chunk, taps the palace, and a miss restarts without autoplay', function () {
+test('a correct tap shows the green box and 啱, then 播下一個 and 重播; a miss restarts at 播放', function () {
   const quiz = loadQuiz();
   const steps = quiz.slides[0].sequence;
   const timers = installTimers();
@@ -427,9 +474,14 @@ test('the learner hears one chunk, taps the palace, and a miss restarts without 
   }
   const img = imageNode(host);
   const audio = audioNode(host);
+  const emptyFeedback = function () {
+    return find(host, function (node) { return node.className === 'quiz-feedback'; });
+  };
   assert.strictEqual(visibleText(host).indexOf(INSTRUCTION) !== -1, true);
   assert.strictEqual(visibleText(host).indexOf('聽 Sequence Training') !== -1, true);
   assert.strictEqual(buttonByText(host, PLAY).textContent, PLAY);
+  assert.strictEqual(buttonByText(host, NEXT), null);
+  assert.strictEqual(buttonByText(host, REPLAY), null);
   assert.strictEqual(img.alt, '');
   assert.strictEqual(img.src, quiz.slides[0].image);
   assert.strictEqual(audio.controls, false);
@@ -438,74 +490,140 @@ test('the learner hears one chunk, taps the palace, and a miss restarts without 
   assertHiddenWriting(host);
   tap(img, center(steps[0].hotspot));
   assert.strictEqual(audio.playCalls || 0, 0);
-  assert.strictEqual(find(host, function (node) { return node.className === 'quiz-feedback'; }).textContent, '');
-  return pressPlay(host).then(function () {
+  assert.strictEqual(emptyFeedback().textContent, '');
+  assert.strictEqual(okMark(host), null);
+  return press(host, PLAY).then(function () {
     assert.strictEqual(audio.playCalls, 1);
     assert.strictEqual(audio.playbackRate, 1);
     assert.strictEqual(audio.getAttribute('src'), steps[0].audio_url);
     assert.strictEqual(audio.paused, false);
-    return pressPlay(host);
+    assert.strictEqual(buttonByText(host, PLAY).textContent, PLAY);
+    return press(host, PLAY);
   }).then(function () {
     assert.strictEqual(audio.playCalls, 2);
     assert.strictEqual(audio.getAttribute('src'), steps[0].audio_url);
     assert.strictEqual(audio.playbackRate, 1);
+    assert.strictEqual(buttonByText(host, PLAY).textContent, PLAY);
     tap(img, { x: 0, y: 0 });
-    assert.strictEqual(find(host, function (node) { return node.className === 'quiz-feedback bad'; }).textContent, FAIL);
-    const hint = find(host, function (node) { return node.className === 'hotspot-hint'; });
-    assert.ok(hint);
-    assert.strictEqual(hint.style.left, steps[0].hotspot.left + '%');
-    assert.strictEqual(hint.style.top, steps[0].hotspot.top + '%');
-    assert.strictEqual(hint.style.width, steps[0].hotspot.width + '%');
-    assert.strictEqual(hint.style.height, steps[0].hotspot.height + '%');
-    assert.strictEqual(hint.title || '', '');
+    const failNode = find(host, function (node) { return node.className === 'quiz-feedback bad'; });
+    assert.strictEqual(failNode.textContent, FAIL);
+    assert.ok(failNode.className.indexOf('q46-ok') === -1);
+    assert.strictEqual(okMark(host), null);
+    assertHint(host, steps[0].hotspot);
     assert.strictEqual(timers.pending.length, 1);
     assert.strictEqual(timers.pending[0].ms, 3000);
     const playsAtReveal = audio.playCalls;
     buttonByText(host, PLAY).click();
     tap(img, center(steps[0].hotspot));
     assert.strictEqual(audio.playCalls, playsAtReveal);
-    assert.ok(find(host, function (node) { return node.className === 'hotspot-hint'; }));
+    assert.ok(hintBox(host));
     timers.fire();
-    assert.strictEqual(find(host, function (node) { return node.className === 'hotspot-hint'; }), null);
-    assert.strictEqual(find(host, function (node) { return node.className === 'quiz-feedback'; }).textContent, '');
+    assert.strictEqual(hintBox(host), null);
+    assert.strictEqual(emptyFeedback().textContent, '');
+    assert.strictEqual(buttonByText(host, PLAY).textContent, PLAY);
     assert.strictEqual(audio.paused, true);
     tap(img, center(steps[0].hotspot));
     assert.strictEqual(audio.playCalls, playsAtReveal);
-    assert.strictEqual(find(host, function (node) { return node.className === 'quiz-feedback'; }).textContent, '');
-    return pressPlay(host);
+    assert.strictEqual(emptyFeedback().textContent, '');
+    return press(host, PLAY);
   }).then(function () {
     assert.strictEqual(audio.getAttribute('src'), steps[0].audio_url);
     assert.strictEqual(audio.playbackRate, 1);
     tap(img, center(steps[0].hotspot));
-    assert.strictEqual(find(host, function (node) { return node.className === 'quiz-feedback'; }).textContent, '');
+    assert.ok(okMark(host));
+    assert.strictEqual(okMark(host).textContent, OK);
+    assert.ok(okMark(host).className.indexOf('quiz-feedback ok q46-ok') !== -1);
+    assertHint(host, steps[0].hotspot);
+    assert.strictEqual(buttonByText(host, NEXT).textContent, NEXT);
+    assert.strictEqual(buttonByText(host, PLAY), null);
     assert.strictEqual(visibleText(host).indexOf('對！'), -1);
+    assert.strictEqual(visibleText(host).indexOf('下一個：'), -1);
     assert.strictEqual(audio.paused, true);
+    assert.strictEqual(audio.getAttribute('src'), steps[0].audio_url);
     const playsAfterCorrect = audio.playCalls;
-    return pressPlay(host).then(function () {
-      assert.strictEqual(audio.playCalls, playsAfterCorrect + 1);
+    tap(img, center(steps[1].hotspot));
+    tap(img, { x: 0, y: 0 });
+    assert.strictEqual(audio.playCalls, playsAfterCorrect);
+    assert.strictEqual(audio.getAttribute('src'), steps[0].audio_url);
+    assert.ok(okMark(host));
+    assertHint(host, steps[0].hotspot);
+    assert.strictEqual(buttonByText(host, NEXT).textContent, NEXT);
+    return press(host, NEXT);
+  }).then(function () {
+    assert.strictEqual(audio.playCalls, 4);
+    assert.strictEqual(audio.getAttribute('src'), steps[1].audio_url);
+    assert.strictEqual(audio.playbackRate, 1);
+    assert.strictEqual(audio.paused, false);
+    assert.strictEqual(buttonByText(host, REPLAY).textContent, REPLAY);
+    assert.strictEqual(buttonByText(host, NEXT), null);
+    assert.strictEqual(okMark(host), null);
+    assert.strictEqual(hintBox(host), null);
+    assert.strictEqual(emptyFeedback().textContent, '');
+    const playsBeforeReplay = audio.playCalls;
+    return press(host, REPLAY).then(function () {
+      assert.strictEqual(audio.playCalls, playsBeforeReplay + 1);
       assert.strictEqual(audio.getAttribute('src'), steps[1].audio_url);
+      assert.strictEqual(buttonByText(host, REPLAY).textContent, REPLAY);
       tap(img, { x: 0, y: 0 });
+      assert.strictEqual(find(host, function (node) { return node.className === 'quiz-feedback bad'; }).textContent, FAIL);
+      assert.strictEqual(okMark(host), null);
+      assertHint(host, steps[1].hotspot);
       assert.strictEqual(timers.pending.filter(function (item) { return !item.ran && !item.cleared; }).length, 1);
+      const playsAtReveal = audio.playCalls;
+      buttonByText(host, REPLAY).click();
+      assert.strictEqual(audio.playCalls, playsAtReveal);
       timers.fire();
-      return pressPlay(host);
+      assert.strictEqual(hintBox(host), null);
+      assert.strictEqual(emptyFeedback().textContent, '');
+      assert.strictEqual(buttonByText(host, PLAY).textContent, PLAY);
+      assert.strictEqual(buttonByText(host, REPLAY), null);
+      assert.strictEqual(buttonByText(host, NEXT), null);
+      assert.strictEqual(audio.paused, true);
+      tap(img, center(steps[0].hotspot));
+      assert.strictEqual(audio.playCalls, playsAtReveal);
+      return press(host, PLAY);
     });
   }).then(function () {
     assert.strictEqual(audio.getAttribute('src'), steps[0].audio_url);
     let chain = Promise.resolve();
     steps.forEach(function (step, index) {
       chain = chain.then(function () {
-        return pressPlay(host).then(function () {
+        const advance = index === 0 ? PLAY : NEXT;
+        return press(host, advance).then(function () {
           assert.strictEqual(audio.getAttribute('src'), step.audio_url, step.chunk);
           assert.strictEqual(audio.playbackRate, 1);
-          const before = audio.playCalls;
-          tap(img, center(step.hotspot));
-          assert.strictEqual(audio.playCalls, before);
-          assert.strictEqual(audio.paused, true);
-          assert.strictEqual(visibleText(host).indexOf('對！'), -1);
-          assert.strictEqual(visibleText(host).indexOf('正確！'), -1);
-          assert.strictEqual(passed.n, 0);
-          if (index < steps.length - 1) {
-            assert.notStrictEqual(audio.getAttribute('src'), steps[index + 1].audio_url);
+          const replayLabel = index === 0 ? PLAY : REPLAY;
+          assert.strictEqual(buttonByText(host, replayLabel).textContent, replayLabel);
+          if (index > 0) {
+            const beforeReplay = audio.playCalls;
+            return press(host, REPLAY).then(function () {
+              assert.strictEqual(audio.playCalls, beforeReplay + 1, step.chunk);
+              assert.strictEqual(audio.getAttribute('src'), step.audio_url, step.chunk);
+              return gradeStep();
+            });
+          }
+          return gradeStep();
+          function gradeStep() {
+            const before = audio.playCalls;
+            tap(img, center(step.hotspot));
+            assert.strictEqual(audio.playCalls, before, step.chunk);
+            assert.strictEqual(audio.paused, true, step.chunk);
+            assert.ok(okMark(host), step.chunk);
+            assert.strictEqual(okMark(host).textContent, OK);
+            assertHint(host, step.hotspot);
+            assert.strictEqual(visibleText(host).indexOf('對！'), -1);
+            assert.strictEqual(visibleText(host).indexOf('正確！'), -1);
+            assert.strictEqual(visibleText(host).indexOf('下一個：'), -1);
+            assert.strictEqual(passed.n, 0);
+            if (index < steps.length - 1) {
+              assert.strictEqual(buttonByText(host, NEXT).textContent, NEXT, step.chunk);
+              assert.strictEqual(audio.getAttribute('src'), step.audio_url, step.chunk);
+              assert.notStrictEqual(audio.getAttribute('src'), steps[index + 1].audio_url);
+            } else {
+              assert.strictEqual(buttonByText(host, REPLAY).textContent, REPLAY);
+              assert.strictEqual(buttonByText(host, NEXT), null);
+              assert.strictEqual(audio.getAttribute('src'), steps[steps.length - 1].audio_url);
+            }
           }
         });
       });
@@ -513,24 +631,35 @@ test('the learner hears one chunk, taps the palace, and a miss restarts without 
     return chain;
   }).then(function () {
     assert.strictEqual(passed.n, 0);
-    assert.strictEqual(buttonByText(host, PLAY).textContent, PLAY);
+    assert.strictEqual(buttonByText(host, REPLAY).textContent, REPLAY);
+    assert.strictEqual(buttonByText(host, NEXT), null);
     assert.strictEqual(buttonByText(host, '下一題'), null);
+    assert.ok(okMark(host));
+    assertHint(host, steps[9].hotspot);
     assert.ok(imageNode(host));
+    assert.strictEqual(imageNode(host).src, quiz.slides[0].image);
     assertHiddenWriting(host);
     const plays = audio.playCalls;
-    return pressPlay(host).then(function () {
+    return press(host, REPLAY).then(function () {
       assert.strictEqual(audio.playCalls, plays + 1);
       assert.strictEqual(audio.getAttribute('src'), steps[9].audio_url);
       assert.strictEqual(audio.playbackRate, 1);
+      assert.ok(okMark(host));
+      assertHint(host, steps[9].hotspot);
       tap(img, center(steps[9].hotspot));
       tap(img, { x: 0, y: 0 });
-      assert.strictEqual(find(host, function (node) { return node.className === 'quiz-feedback'; }).textContent, '');
+      assert.ok(okMark(host));
       assert.strictEqual(passed.n, 0);
-      return pressPlay(host);
+      assert.strictEqual(buttonByText(host, NEXT), null);
+      return press(host, REPLAY);
     });
   }).then(function () {
     assert.strictEqual(audio.getAttribute('src'), steps[9].audio_url);
     assertHiddenWriting(host);
+    CHUNKS.forEach(function (chunk) {
+      assert.strictEqual(visibleText(host).indexOf(chunk), -1, chunk);
+    });
+    assert.strictEqual(visibleText(host).indexOf(GLUED), -1);
     timers.restore();
   }, function (err) {
     timers.restore();
