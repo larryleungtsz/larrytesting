@@ -81,6 +81,16 @@ header h1 { font-size: 1.35rem; margin: 0; }
   font-size: 1.35rem;
   line-height: 1.9;
 }
+.object-description {
+  margin: 0.35rem 0 0.85rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  font-size: 1.2rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
 .mixed-stem-mark {
   background: #3d8bfd;
   color: #fff;

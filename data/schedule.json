@@ -181,6 +181,9 @@
     ],
     "yifa_grid_memory_palace": [
       "T01"
+    ],
+    "object_description_to_meaning": [
+      "T01"
     ]
   },
   "passage_schedule": {

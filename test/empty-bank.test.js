@@ -148,7 +148,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     assert.strictEqual(chunk.text, names[i]);
     assert.strictEqual(chunk.already_introduced, true);
   });
-  assert.strictEqual(manifest.quizzes.length, 1);
+  assert.strictEqual(manifest.quizzes.length, 11);
   const aruLive = manifest.quizzes.filter(function (q) {
     return q.quiz_id === 'pronunciation-contrast-aru-v1';
   })[0];
@@ -461,6 +461,16 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     'q44-hear-tap-misede-v1.json',
     'q44-hear-tap-sukoshidemo-v1.json',
     'q44-hear-tap-kiwonukuto-v1.json',
+    'q45-aru-object-description-to-meaning-v1.json',
+    'q45-goku-object-description-to-meaning-v1.json',
+    'q45-hissorito-object-description-to-meaning-v1.json',
+    'q45-kiwonukuto-object-description-to-meaning-v1.json',
+    'q45-miotoshiteshimau-object-description-to-meaning-v1.json',
+    'q45-misede-object-description-to-meaning-v1.json',
+    'q45-okuni-object-description-to-meaning-v1.json',
+    'q45-rojino-object-description-to-meaning-v1.json',
+    'q45-semai-object-description-to-meaning-v1.json',
+    'q45-sukoshidemo-object-description-to-meaning-v1.json',
     'yifa-to-spoken-target-goku-v1.json',
     'yifa-to-yue-example-goku-v1.json',
     'yifa-to-yue-example-semai-v1.json',
@@ -545,9 +555,19 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
       skipped: false,
     }).length > 0;
   });
-  assert.strictEqual(due.length, 1);
+  assert.strictEqual(due.length, 11);
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
   'pronunciation-contrast-aru-v1',
+  'q45-goku-object-description-to-meaning-v1',
+  'q45-semai-object-description-to-meaning-v1',
+  'q45-rojino-object-description-to-meaning-v1',
+  'q45-okuni-object-description-to-meaning-v1',
+  'q45-hissorito-object-description-to-meaning-v1',
+  'q45-aru-object-description-to-meaning-v1',
+  'q45-misede-object-description-to-meaning-v1',
+  'q45-sukoshidemo-object-description-to-meaning-v1',
+  'q45-kiwonukuto-object-description-to-meaning-v1',
+  'q45-miotoshiteshimau-object-description-to-meaning-v1',
 ]);
   q36Ids.forEach(function (id) {
     assert.ok(due.every(function (meta) { return meta.quiz_id !== id; }), id);
@@ -566,7 +586,17 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     return Schedule.compareDueQueueItems({ meta: a }, { meta: b });
   });
   assert.deepStrictEqual(practice.map(function (meta) { return meta.quiz_id; }), [
+  'q45-goku-object-description-to-meaning-v1',
+  'q45-semai-object-description-to-meaning-v1',
+  'q45-rojino-object-description-to-meaning-v1',
+  'q45-okuni-object-description-to-meaning-v1',
+  'q45-hissorito-object-description-to-meaning-v1',
+  'q45-aru-object-description-to-meaning-v1',
   'pronunciation-contrast-aru-v1',
+  'q45-misede-object-description-to-meaning-v1',
+  'q45-sukoshidemo-object-description-to-meaning-v1',
+  'q45-kiwonukuto-object-description-to-meaning-v1',
+  'q45-miotoshiteshimau-object-description-to-meaning-v1',
 ]);
   assert.ok(!practice.some(function (meta) { return meta.objective === 'name_to_spoken_target'; }));
   assert.ok(Schedule.compareObjectives('yifa_to_spoken_target', 'pronunciation_contrast') < 0);
@@ -665,7 +695,17 @@ test('fresh queue is ある Q33; Q44, Q43, Q42, Q41, Q40, Q39, Q38 palace, Q37 p
     return due.map(function (meta) { return meta.quiz_id; });
   }
   const liveQueue = [
+  'q45-goku-object-description-to-meaning-v1',
+  'q45-semai-object-description-to-meaning-v1',
+  'q45-rojino-object-description-to-meaning-v1',
+  'q45-okuni-object-description-to-meaning-v1',
+  'q45-hissorito-object-description-to-meaning-v1',
+  'q45-aru-object-description-to-meaning-v1',
   'pronunciation-contrast-aru-v1',
+  'q45-misede-object-description-to-meaning-v1',
+  'q45-sukoshidemo-object-description-to-meaning-v1',
+  'q45-kiwonukuto-object-description-to-meaning-v1',
+  'q45-miotoshiteshimau-object-description-to-meaning-v1',
 ];
   assert.deepStrictEqual(queue('fresh'), liveQueue);
   assert.deepStrictEqual(queue('t1'), liveQueue);
@@ -772,7 +812,9 @@ test('fresh queue is ある Q33; Q44, Q43, Q42, Q41, Q40, Q39, Q38 palace, Q37 p
       skipped: false,
     }).length > 0;
   });
-  assert.deepStrictEqual(chunk1Due.map(function (meta) { return meta.quiz_id; }), []);
+  assert.deepStrictEqual(chunk1Due.map(function (meta) { return meta.quiz_id; }), [
+    'q45-goku-object-description-to-meaning-v1',
+  ]);
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/q9-goku-type3-v1.json')));
   assert.ok(queue('fresh').indexOf('q9-goku-type3-v1') === -1);
   [
