@@ -364,7 +364,17 @@ test('the shipped Q37 quiz keeps the draft draw and stays off the hidden Cantone
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), [
+  'loci-roji-1-v1',
+  'loci-roji-2-v1',
+  'loci-roji-3-v1',
+  'loci-roji-4-v1',
+  'loci-roji-5-v1',
+  'loci-roji-6-v1',
   'pronunciation-contrast-aru-v1',
+  'loci-roji-7-v1',
+  'loci-roji-8-v1',
+  'loci-roji-9-v1',
+  'loci-roji-10-v1',
 ]);
   [
     'q37-goku-mixed-classify-v1',

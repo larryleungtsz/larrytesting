@@ -22,7 +22,7 @@ const NEXT = '播下一個';
 const REPLAY = '重播';
 const OK = '啱';
 const FAIL = '順序錯了，從第一個再來';
-const CACHE = '20261215q46off';
+const CACHE = '20261215q1on';
 const PREVIOUS_CACHE = '20261214q46next';
 const CHUNKS = [
   '極く',
@@ -317,15 +317,30 @@ test('Q46 stays on disk and off goku-semai-roji; Q33 stays; Q39–Q45 stay off',
   assert.strictEqual(groups.groups[0].chunks.length, 10);
   assert.ok(!groups.groups[0].sentences);
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
-    'pronunciation-contrast-aru-v1',
-  ]);
+  'loci-roji-1-v1',
+  'loci-roji-2-v1',
+  'loci-roji-3-v1',
+  'loci-roji-4-v1',
+  'loci-roji-5-v1',
+  'loci-roji-6-v1',
+  'pronunciation-contrast-aru-v1',
+  'loci-roji-7-v1',
+  'loci-roji-8-v1',
+  'loci-roji-9-v1',
+  'loci-roji-10-v1',
+]);
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.quiz_id === QUIZ_ID || meta.objective === 'listen_sequence_training';
   }));
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + QUIZ_ID + '.json')));
-  assert.strictEqual(manifest.quizzes[0].quiz_id, 'pronunciation-contrast-aru-v1');
+  assert.strictEqual(manifest.quizzes[0].quiz_id, 'loci-roji-1-v1');
   assert.strictEqual(manifest.quizzes[0].kind, 'chunk');
-  assert.strictEqual(manifest.quizzes[0].chunk_id, 6);
+  assert.strictEqual(manifest.quizzes[0].chunk_id, 1);
+  const aruLive = manifest.quizzes.filter(function (meta) {
+    return meta.quiz_id === 'pronunciation-contrast-aru-v1';
+  })[0];
+  assert.strictEqual(aruLive.kind, 'chunk');
+  assert.strictEqual(aruLive.chunk_id, 6);
   OFF_PREFIXES.forEach(function (prefix) {
     assert.ok(!manifest.quizzes.some(function (meta) {
       return String(meta.quiz_id).indexOf(prefix) === 0;
@@ -383,8 +398,18 @@ test('Q46 stays on disk and off goku-semai-roji; Q33 stays; Q39–Q45 stay off',
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
-    'pronunciation-contrast-aru-v1',
-  ]);
+  'loci-roji-1-v1',
+  'loci-roji-2-v1',
+  'loci-roji-3-v1',
+  'loci-roji-4-v1',
+  'loci-roji-5-v1',
+  'loci-roji-6-v1',
+  'pronunciation-contrast-aru-v1',
+  'loci-roji-7-v1',
+  'loci-roji-8-v1',
+  'loci-roji-9-v1',
+  'loci-roji-10-v1',
+]);
   const report = QuizRunner.formatReport(quiz, {
     groupTitle: SENTENCE,
     groupSlug: 'goku-semai-roji',
