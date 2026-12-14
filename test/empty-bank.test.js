@@ -347,6 +347,16 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
   assert.deepStrictEqual(quizFiles.slice().sort(byName), names.map(function (_, i) {
     return 'handwriting-roji-' + (i + 1) + '-v1.json';
   }).concat(FORM_IDS.map(function (id) { return id + '.json'; })).concat([
+    'gloss-palace-roji-1-v1.json',
+    'gloss-palace-roji-2-v1.json',
+    'gloss-palace-roji-3-v1.json',
+    'gloss-palace-roji-4-v1.json',
+    'gloss-palace-roji-5-v1.json',
+    'gloss-palace-roji-6-v1.json',
+    'gloss-palace-roji-7-v1.json',
+    'gloss-palace-roji-8-v1.json',
+    'gloss-palace-roji-9-v1.json',
+    'gloss-palace-roji-10-v1.json',
     'loci-roji-1-v1.json',
     'loci-roji-2-v1.json',
     'loci-roji-3-v1.json',
@@ -568,17 +578,17 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
   });
   assert.strictEqual(due.length, 11);
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
-  'loci-roji-1-v1',
-  'loci-roji-2-v1',
-  'loci-roji-3-v1',
-  'loci-roji-4-v1',
-  'loci-roji-5-v1',
-  'loci-roji-6-v1',
+  'gloss-palace-roji-1-v1',
+  'gloss-palace-roji-2-v1',
+  'gloss-palace-roji-3-v1',
+  'gloss-palace-roji-4-v1',
+  'gloss-palace-roji-5-v1',
+  'gloss-palace-roji-6-v1',
   'pronunciation-contrast-aru-v1',
-  'loci-roji-7-v1',
-  'loci-roji-8-v1',
-  'loci-roji-9-v1',
-  'loci-roji-10-v1',
+  'gloss-palace-roji-7-v1',
+  'gloss-palace-roji-8-v1',
+  'gloss-palace-roji-9-v1',
+  'gloss-palace-roji-10-v1',
 ]);
   q36Ids.forEach(function (id) {
     assert.ok(due.every(function (meta) { return meta.quiz_id !== id; }), id);
@@ -597,17 +607,17 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     return Schedule.compareDueQueueItems({ meta: a }, { meta: b });
   });
   assert.deepStrictEqual(practice.map(function (meta) { return meta.quiz_id; }), [
-  'loci-roji-1-v1',
-  'loci-roji-2-v1',
-  'loci-roji-3-v1',
-  'loci-roji-4-v1',
-  'loci-roji-5-v1',
-  'loci-roji-6-v1',
+  'gloss-palace-roji-1-v1',
+  'gloss-palace-roji-2-v1',
+  'gloss-palace-roji-3-v1',
+  'gloss-palace-roji-4-v1',
+  'gloss-palace-roji-5-v1',
+  'gloss-palace-roji-6-v1',
   'pronunciation-contrast-aru-v1',
-  'loci-roji-7-v1',
-  'loci-roji-8-v1',
-  'loci-roji-9-v1',
-  'loci-roji-10-v1',
+  'gloss-palace-roji-7-v1',
+  'gloss-palace-roji-8-v1',
+  'gloss-palace-roji-9-v1',
+  'gloss-palace-roji-10-v1',
 ]);
   assert.ok(!practice.some(function (meta) { return meta.objective === 'name_to_spoken_target'; }));
   assert.ok(Schedule.compareObjectives('yifa_to_spoken_target', 'pronunciation_contrast') < 0);
@@ -706,17 +716,17 @@ test('fresh queue is ある Q33; Q46, Q45, Q44, Q43, Q42, Q41, Q40, Q39, Q38 pal
     return due.map(function (meta) { return meta.quiz_id; });
   }
   const liveQueue = [
-  'loci-roji-1-v1',
-  'loci-roji-2-v1',
-  'loci-roji-3-v1',
-  'loci-roji-4-v1',
-  'loci-roji-5-v1',
-  'loci-roji-6-v1',
+  'gloss-palace-roji-1-v1',
+  'gloss-palace-roji-2-v1',
+  'gloss-palace-roji-3-v1',
+  'gloss-palace-roji-4-v1',
+  'gloss-palace-roji-5-v1',
+  'gloss-palace-roji-6-v1',
   'pronunciation-contrast-aru-v1',
-  'loci-roji-7-v1',
-  'loci-roji-8-v1',
-  'loci-roji-9-v1',
-  'loci-roji-10-v1',
+  'gloss-palace-roji-7-v1',
+  'gloss-palace-roji-8-v1',
+  'gloss-palace-roji-9-v1',
+  'gloss-palace-roji-10-v1',
 ];
   assert.deepStrictEqual(queue('fresh'), liveQueue);
   assert.deepStrictEqual(queue('t1'), liveQueue);
@@ -823,7 +833,7 @@ test('fresh queue is ある Q33; Q46, Q45, Q44, Q43, Q42, Q41, Q40, Q39, Q38 pal
       skipped: false,
     }).length > 0;
   });
-  assert.deepStrictEqual(chunk1Due.map(function (meta) { return meta.quiz_id; }), ['loci-roji-1-v1']);
+  assert.deepStrictEqual(chunk1Due.map(function (meta) { return meta.quiz_id; }), ['gloss-palace-roji-1-v1']);
   [
     'q45-goku-object-description-to-meaning-v1',
     'q45-semai-object-description-to-meaning-v1',
