@@ -51,6 +51,7 @@ const PASSAGE_OBJECTIVES = [
   'whole_sentence_listening',
   'sentence_segment_shadowing',
   'sequence_training',
+  'listen_sequence_training',
 ];
 
 function readProgress() {
@@ -262,9 +263,13 @@ test('live passage quizzes are due on kind passage and the smoke shell is not', 
   assert.deepStrictEqual(smoke, []);
 });
 
-test('shipped quiz bank has no passage or sentence quizzes', function () {
+test('shipped quiz bank has Q46 as the only passage quiz and no sentence quizzes', function () {
   assert.ok(groups.groups.length >= 1);
   manifest.quizzes.forEach(function (q) {
+    if (q.quiz_id === 'q46-listen-sequence-roji-v1') {
+      assert.strictEqual(q.kind, 'passage');
+      return;
+    }
     assert.ok(q.kind !== 'passage' && q.kind !== 'sentence', q.quiz_id);
   });
   const quizFiles = fs.readdirSync(path.join(root, 'data/quizzes')).filter(function (name) {
@@ -275,6 +280,11 @@ test('shipped quiz bank has no passage or sentence quizzes', function () {
     const quiz = JSON.parse(fs.readFileSync(path.join(root, 'data/quizzes', name), 'utf8'));
     assert.ok(quiz.objective !== 'whole_sentence_listening', name);
     assert.ok(quiz.objective !== 'sentence_segment_shadowing', name);
+    if (name === 'q46-listen-sequence-roji-v1.json') {
+      assert.strictEqual(quiz.objective, 'listen_sequence_training');
+      assert.strictEqual(quiz.slides[0].sequence.length, 10);
+      return;
+    }
     assert.ok(quiz.chunk && quiz.chunk.id != null, name);
   });
 });
@@ -364,13 +374,15 @@ test('legacy progress.sentences migrates on load and advance keeps the mirror', 
 test('manifest has no sentence-layer quizzes; a fresh sentence unit is still due at T01', function () {
   const now = Date.parse('2026-11-03T00:00:00.000Z');
   const fresh = { stageIndex: 0, lastCompletedAt: null };
-  assert.strictEqual(manifest.quizzes.length, 1);
+  assert.strictEqual(manifest.quizzes.length, 2);
   const liveObjectives = {};
   manifest.quizzes.forEach(function (q) {
     liveObjectives[q.objective] = true;
-    assert.strictEqual(q.kind, 'chunk');
+    if (q.quiz_id === 'q46-listen-sequence-roji-v1') assert.strictEqual(q.kind, 'passage');
+    else assert.strictEqual(q.kind, 'chunk');
   });
   assert.deepStrictEqual(Object.keys(liveObjectives).sort(), [
+    'listen_sequence_training',
     'pronunciation_contrast',
   ]);
   assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'type3_same_utterance'; }));
@@ -393,6 +405,7 @@ test('manifest has no sentence-layer quizzes; a fresh sentence unit is still due
   assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'mixed_sentence_to_yifa_classification'; }));
   assert.deepStrictEqual(manifest.quizzes.map(function (q) { return q.quiz_id; }), [
   'pronunciation-contrast-aru-v1',
+  'q46-listen-sequence-roji-v1',
 ]);
   [
     'q37-goku-mixed-classify-v1',
@@ -436,7 +449,10 @@ test('manifest has no sentence-layer quizzes; a fresh sentence unit is still due
   }).length, 0);
   assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'handwriting_shadowing'; }));
   assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'sentence_listen_to_l1'; }));
-  assert.ok(!manifest.quizzes.some(function (q) { return q.kind === 'sentence' || q.kind === 'passage'; }));
+  assert.deepStrictEqual(manifest.quizzes.filter(function (q) {
+    return q.kind === 'passage';
+  }).map(function (q) { return q.quiz_id; }), ['q46-listen-sequence-roji-v1']);
+  assert.ok(!manifest.quizzes.some(function (q) { return q.kind === 'sentence'; }));
   assert.deepStrictEqual(Schedule.dueStages({
     objective: 'sentence_listen_to_l1',
     kind: 'sentence',

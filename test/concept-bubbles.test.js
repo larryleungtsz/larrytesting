@@ -23,7 +23,7 @@ const PALACE = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/ma
 const INSTRUCTION = '請撳相關嘅概念';
 const FAIL = '唔啱';
 const JOINED = 'ひっそりとある';
-const CACHE = '20261214q45off';
+const CACHE = '20261214q46';
 const PREVIOUS_CACHE = '20261213q43';
 const HOTSPOTS = {
   goku: { left: 5, top: 5, width: 15, height: 94 },
@@ -64,9 +64,11 @@ const CHUNKS = [
 const Q43_IDS = CHUNKS.map(function (row) { return 'q43-concept-bubbles-' + row[0] + '-v1'; });
 const LIVE_IDS = [
   'pronunciation-contrast-aru-v1',
+  'q46-listen-sequence-roji-v1',
 ];
 const DUE_IDS = [
   'pronunciation-contrast-aru-v1',
+  'q46-listen-sequence-roji-v1',
 ];
 const OFF = [
   'q39-cloze-speak-chunk-goku-v1',

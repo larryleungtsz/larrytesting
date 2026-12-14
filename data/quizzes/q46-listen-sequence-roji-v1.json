@@ -1,0 +1,120 @@
+{
+  "quiz_id": "q46-listen-sequence-roji-v1",
+  "objective": "listen_sequence_training",
+  "official_objective_id": null,
+  "objective_status": "unlocked",
+  "objective_note": "官方 objective id 未鎖。listen_sequence_training 只係測試站內部鍵，唔好當成官方 id。",
+  "q_number": "Q46",
+  "question_title": "聽 Sequence Training",
+  "objective_name": "聽 Sequence Training",
+  "not_written_to_chunk_quiz_objectives": true,
+  "not_written_to_notion": true,
+  "not_written_to_lucid": true,
+  "not_published_prod_site": true,
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "sentence_shown_to_learner": false,
+  "slides": [
+    {
+      "type": "listen_sequence_tap",
+      "instruction": "點對應嘅物件",
+      "image": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/main/images/palace-roji.png",
+      "show_target_language_text": false,
+      "show_next_chunk_label": false,
+      "show_chunk_writing": false,
+      "sequence": [
+        {
+          "id": 1,
+          "chunk": "極く",
+          "audio_url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-goku.mp3",
+          "audio_speed": "normal",
+          "hotspot": { "left": 5, "top": 5, "width": 15, "height": 94, "unit": "percent" }
+        },
+        {
+          "id": 2,
+          "chunk": "狭い",
+          "audio_url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-semai.mp3",
+          "audio_speed": "normal",
+          "hotspot": { "left": 42, "top": 38, "width": 4, "height": 27, "unit": "percent" }
+        },
+        {
+          "id": 3,
+          "chunk": "路地の",
+          "audio_url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-rojino.mp3",
+          "audio_speed": "normal",
+          "hotspot": { "left": 84, "top": 6, "width": 15, "height": 50, "unit": "percent" }
+        },
+        {
+          "id": 4,
+          "chunk": "奥に",
+          "audio_url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-okuni.mp3",
+          "audio_speed": "normal",
+          "hotspot": { "left": 22, "top": 22, "width": 14, "height": 28, "unit": "percent" }
+        },
+        {
+          "id": 5,
+          "chunk": "ひっそりと",
+          "audio_url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/4bc4cf9c58f31df39548b5b584c66c11145a3578/audio/chunk-hissorito.mp3",
+          "audio_speed": "normal",
+          "hotspot": { "left": 34, "top": 42, "width": 8, "height": 24, "unit": "percent" }
+        },
+        {
+          "id": 6,
+          "chunk": "ある",
+          "audio_url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/audio/chunk-aru.mp3",
+          "audio_speed": "normal",
+          "hotspot": { "left": 50, "top": 69, "width": 15, "height": 14, "unit": "percent" }
+        },
+        {
+          "id": 7,
+          "chunk": "店で",
+          "audio_url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/audio/chunk-misede.mp3",
+          "audio_speed": "normal",
+          "hotspot": { "left": 53, "top": 12, "width": 22, "height": 32, "unit": "percent" }
+        },
+        {
+          "id": 8,
+          "chunk": "少しでも",
+          "audio_url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-sukoshidemo.mp3",
+          "audio_speed": "normal",
+          "hotspot": { "left": 78, "top": 46, "width": 9, "height": 18, "unit": "percent" }
+        },
+        {
+          "id": 9,
+          "chunk": "気を抜くと",
+          "audio_url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-kiwonukuto.mp3",
+          "audio_speed": "normal",
+          "hotspot": { "left": 65, "top": 36, "width": 14, "height": 60, "unit": "percent" }
+        },
+        {
+          "id": 10,
+          "chunk": "見落としてしまう",
+          "audio_url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-miotoshiteshimau.mp3",
+          "audio_speed": "normal",
+          "hotspot": { "left": 79, "top": 67, "width": 21, "height": 14, "unit": "percent" }
+        }
+      ]
+    }
+  ],
+  "playback": {
+    "play_button_label": "播放",
+    "autoplay_first_step": false,
+    "first_step_requires_play_tap": true,
+    "replay_current_step_after_playback": true,
+    "after_correct_tap_autoplay_next": false,
+    "after_correct_tap_requires_play_tap_for_next": true,
+    "after_restart_first_step_requires_play_tap": true,
+    "plays": "one_chunk_per_step"
+  },
+  "feedback": {
+    "on_wrong": "show_this_step_correct_position_3s_then_restart_from_beginning",
+    "on_wrong_show_correct_position_seconds": 3,
+    "on_wrong_then": "restart_from_beginning",
+    "on_wrong_follows": "Q11",
+    "on_mid_correct_show_dui": null,
+    "on_mid_correct_show_dui_status": "unlocked",
+    "after_last_correct": null,
+    "after_last_correct_status": "unlocked"
+  }
+}
