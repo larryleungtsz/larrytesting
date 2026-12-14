@@ -603,6 +603,16 @@
     const kb = rank(b.meta.kind);
     if (ka !== kb) return ka - kb;
     if (ka === 0) {
+      const oa = a.meta.objective || '';
+      const ob = b.meta.objective || '';
+      // Q9 type 3 is practiced in passage order across chunks, then the
+      // registered Q33. Chunk id still orders two type 3 quizzes.
+      if (
+        (oa === 'type3_same_utterance' && ob === 'pronunciation_contrast') ||
+        (ob === 'type3_same_utterance' && oa === 'pronunciation_contrast')
+      ) {
+        return oa === 'type3_same_utterance' ? -1 : 1;
+      }
       const la = a.meta.level ?? 99;
       const lb = b.meta.level ?? 99;
       if (la !== lb) return la - lb;

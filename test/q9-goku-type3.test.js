@@ -19,8 +19,8 @@ const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少�
 const INSTRUCTION = '邊段有「極く」？';
 const TARGET = '極く';
 const READING = 'ごく';
-const CACHE = '20261220q9clip';
-const PREVIOUS_CACHE = '20261219q9type3';
+const CACHE = '20261220q9rest';
+const PREVIOUS_CACHE = '20261220q9clip';
 const ROLES = ['has-head', 'has-mid', 'has-end', 'foil-a', 'foil-b', 'foil-c'];
 const UTTERANCES = [
   '実践したものはごく限られているんです',
@@ -588,6 +588,14 @@ test('the practice manifest serves this quiz and keeps Q33, with Q39–Q44 off',
   const groups = JSON.parse(read('data/groups.json'));
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
     QUIZ_ID,
+    'q9-semai-type3-v1',
+    'q9-rojino-type3-v1',
+    'q9-okuni-type3-v1',
+    'q9-hissorito-type3-v1',
+    'q9-aru-type3-v1',
+    'q9-misede-type3-v1',
+    'q9-sukoshidemo-type3-v1',
+    'q9-kiwonukuto-type3-v1',
     'pronunciation-contrast-aru-v1',
   ]);
   const q9 = manifest.quizzes[0];
@@ -596,7 +604,7 @@ test('the practice manifest serves this quiz and keeps Q33, with Q39–Q44 off',
   assert.strictEqual(q9.chunk_id, 1);
   assert.strictEqual(q9.sentence, groups.groups[0].sentence);
   assert.strictEqual(q9.file, 'data/quizzes/' + QUIZ_ID + '.json');
-  const aru = manifest.quizzes[1];
+  const aru = manifest.quizzes[9];
   assert.strictEqual(aru.quiz_id, 'pronunciation-contrast-aru-v1');
   assert.strictEqual(aru.objective, 'pronunciation_contrast');
   assert.strictEqual(aru.chunk_id, 6);
@@ -629,6 +637,14 @@ test('the practice manifest serves this quiz and keeps Q33, with Q39–Q44 off',
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
     QUIZ_ID,
+    'q9-semai-type3-v1',
+    'q9-rojino-type3-v1',
+    'q9-okuni-type3-v1',
+    'q9-hissorito-type3-v1',
+    'q9-aru-type3-v1',
+    'q9-misede-type3-v1',
+    'q9-sukoshidemo-type3-v1',
+    'q9-kiwonukuto-type3-v1',
     'pronunciation-contrast-aru-v1',
   ]);
   const groupHtml = read('group.html');
@@ -649,6 +665,88 @@ test('the practice manifest serves this quiz and keeps Q33, with Q39–Q44 off',
   assert.ok(how[0].indexOf('無') !== -1);
   assert.ok(how[0].indexOf(CACHE) !== -1);
   assert.ok(how[0].indexOf('未耳檢') !== -1);
+});
+
+
+const REST = [
+  ['q9-semai-type3-v1', '狭い', 2, 'audio/q9-semai-type3/', 'ASR heard meeting'],
+  ['q9-rojino-type3-v1', '路地の', 3, 'audio/q9-rojino-type3/', 'ASR often ロジの'],
+  ['q9-okuni-type3-v1', '奥に', 4, 'audio/q9-okuni-type3/', 'もっています'],
+  ['q9-hissorito-type3-v1', 'ひっそりと', 5, 'audio/q9-hissorito-type3/', '0.45 s core'],
+  ['q9-aru-type3-v1', 'ある', 6, 'audio/q9-aru-type3/', 'short token'],
+  ['q9-misede-type3-v1', '店で', 7, 'audio/q9-misede-type3/', '朝からやる'],
+  ['q9-sukoshidemo-type3-v1', '少しでも', 8, 'audio/q9-sukoshidemo-type3/', 'alias-fragment miss'],
+  ['q9-kiwonukuto-type3-v1', '気を抜くと', 9, 'audio/q9-kiwonukuto-type3/', 'ASR 「火を抜くと」 vs caption 気を抜くと'],
+];
+
+test('the other eight Q9 quizzes use the live clip row and their own writing', function () {
+  const manifest = JSON.parse(read('data/manifest.json'));
+  assert.ok(!fs.existsSync(path.join(root, 'data/quizzes/q9-miotoshiteshimau-type3-v1.json')));
+  const groupJs = read('js/group.js');
+  assert.ok(groupJs.indexOf('function type3Heading') !== -1);
+  assert.ok(groupJs.indexOf('quiz.target_writing') !== -1);
+  assert.ok(groupJs.indexOf('titleEl.textContent = TYPE3_HEADING') === -1);
+  REST.forEach(function (spec) {
+    const id = spec[0];
+    const writing = spec[1];
+    const chunkId = spec[2];
+    const audioPrefix = spec[3];
+    const caveat = spec[4];
+    const quiz = JSON.parse(read('data/quizzes/' + id + '.json'));
+    assert.strictEqual(quiz.quiz_id, id);
+    assert.strictEqual(quiz.draft_only, true);
+    assert.strictEqual(quiz.ear_checked, false);
+    assert.strictEqual(quiz.target_writing, writing);
+    assert.strictEqual(quiz.instruction, '邊段有「' + writing + '」？');
+    assert.strictEqual(quiz.chunk.id, chunkId);
+    assert.ok(quiz.notes.indexOf(caveat) !== -1, id);
+    assert.strictEqual(quiz.sentences.length, 5);
+    const seen = [];
+    quiz.sentences.forEach(function (sentence) {
+      assert.strictEqual(sentence.clips.length, 6);
+      sentence.clips.forEach(function (clip) {
+        const bytes = fs.readFileSync(path.join(root, clip.file));
+        const digest = crypto.createHash('sha256').update(bytes).digest('hex');
+        assert.strictEqual(digest, clip.sha256, clip.file);
+        assert.strictEqual(bytes.length, clip.bytes, clip.file);
+        assert.ok(clip.file.indexOf(audioPrefix) === 0, clip.file);
+        seen.push(clip.file);
+      });
+    });
+    assert.strictEqual(seen.length, 30);
+    installDom();
+    const host = global.document.createElement('div');
+    const original = Math.random;
+    Math.random = function () { return 0; };
+    try {
+      QuizRunner.run(quiz, host, {
+        context: {
+          groupTitle: SENTENCE,
+          groupSlug: 'goku-semai-roji',
+          kind: 'chunk',
+          chunkId: chunkId,
+          chunkText: writing,
+        },
+        onPass: function () {},
+      });
+    } finally {
+      Math.random = original;
+    }
+    const clips = findAll(host, function (node) { return hasClass(node, 'type3-clip'); });
+    assert.strictEqual(clips.length, 6, id);
+    clips.forEach(function (tile) {
+      const buttons = findAll(tile, function (node) {
+        return node.tagName === 'BUTTON' && node.getAttribute && node.getAttribute('data-box-id');
+      });
+      assert.deepStrictEqual(buttons.map(function (node) { return node.textContent; }), ['有', '無'], id);
+    });
+    const status = findAll(host, function (node) { return node.className === 'quiz-status'; })[0];
+    assert.ok(status.textContent.indexOf(writing) === 0, status.textContent + ' ' + id);
+    assert.ok(visibleText(host).indexOf('邊段有「' + writing + '」？') !== -1, id);
+    assert.strictEqual(findAll(host, function (node) {
+      return node.tagName === 'BUTTON' && (node.textContent === '確認' || node.textContent === '揀');
+    }).length, 0, id);
+  });
 });
 
 if (failed.length) {

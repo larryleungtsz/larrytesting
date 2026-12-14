@@ -12,6 +12,86 @@
       "file": "data/quizzes/q9-goku-type3-v1.json"
     },
     {
+      "quiz_id": "q9-semai-type3-v1",
+      "objective": "type3_same_utterance",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 2,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q9-semai-type3-v1.json"
+    },
+    {
+      "quiz_id": "q9-rojino-type3-v1",
+      "objective": "type3_same_utterance",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 3,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q9-rojino-type3-v1.json"
+    },
+    {
+      "quiz_id": "q9-okuni-type3-v1",
+      "objective": "type3_same_utterance",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 4,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q9-okuni-type3-v1.json"
+    },
+    {
+      "quiz_id": "q9-hissorito-type3-v1",
+      "objective": "type3_same_utterance",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 5,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q9-hissorito-type3-v1.json"
+    },
+    {
+      "quiz_id": "q9-aru-type3-v1",
+      "objective": "type3_same_utterance",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 6,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q9-aru-type3-v1.json"
+    },
+    {
+      "quiz_id": "q9-misede-type3-v1",
+      "objective": "type3_same_utterance",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 7,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q9-misede-type3-v1.json"
+    },
+    {
+      "quiz_id": "q9-sukoshidemo-type3-v1",
+      "objective": "type3_same_utterance",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 8,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q9-sukoshidemo-type3-v1.json"
+    },
+    {
+      "quiz_id": "q9-kiwonukuto-type3-v1",
+      "objective": "type3_same_utterance",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 9,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q9-kiwonukuto-type3-v1.json"
+    },
+    {
       "quiz_id": "pronunciation-contrast-aru-v1",
       "objective": "pronunciation_contrast",
       "kind": "chunk",
