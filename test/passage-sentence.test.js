@@ -263,13 +263,12 @@ test('live passage quizzes are due on kind passage and the smoke shell is not', 
   assert.deepStrictEqual(smoke, []);
 });
 
-test('shipped quiz bank has Q46 as the only passage quiz and no sentence quizzes', function () {
+test('shipped quiz bank keeps Q46 on disk and off the manifest, with no sentence quizzes', function () {
   assert.ok(groups.groups.length >= 1);
+  assert.ok(!manifest.quizzes.some(function (q) {
+    return q.quiz_id === 'q46-listen-sequence-roji-v1' || q.objective === 'listen_sequence_training';
+  }));
   manifest.quizzes.forEach(function (q) {
-    if (q.quiz_id === 'q46-listen-sequence-roji-v1') {
-      assert.strictEqual(q.kind, 'passage');
-      return;
-    }
     assert.ok(q.kind !== 'passage' && q.kind !== 'sentence', q.quiz_id);
   });
   const quizFiles = fs.readdirSync(path.join(root, 'data/quizzes')).filter(function (name) {
@@ -374,7 +373,7 @@ test('legacy progress.sentences migrates on load and advance keeps the mirror', 
 test('manifest has no sentence-layer quizzes; a fresh sentence unit is still due at T01', function () {
   const now = Date.parse('2026-11-03T00:00:00.000Z');
   const fresh = { stageIndex: 0, lastCompletedAt: null };
-  assert.strictEqual(manifest.quizzes.length, 2);
+  assert.strictEqual(manifest.quizzes.length, 1);
   const liveObjectives = {};
   manifest.quizzes.forEach(function (q) {
     liveObjectives[q.objective] = true;
@@ -382,7 +381,6 @@ test('manifest has no sentence-layer quizzes; a fresh sentence unit is still due
     else assert.strictEqual(q.kind, 'chunk');
   });
   assert.deepStrictEqual(Object.keys(liveObjectives).sort(), [
-    'listen_sequence_training',
     'pronunciation_contrast',
   ]);
   assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'type3_same_utterance'; }));
@@ -405,7 +403,6 @@ test('manifest has no sentence-layer quizzes; a fresh sentence unit is still due
   assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'mixed_sentence_to_yifa_classification'; }));
   assert.deepStrictEqual(manifest.quizzes.map(function (q) { return q.quiz_id; }), [
   'pronunciation-contrast-aru-v1',
-  'q46-listen-sequence-roji-v1',
 ]);
   [
     'q37-goku-mixed-classify-v1',
@@ -451,7 +448,7 @@ test('manifest has no sentence-layer quizzes; a fresh sentence unit is still due
   assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'sentence_listen_to_l1'; }));
   assert.deepStrictEqual(manifest.quizzes.filter(function (q) {
     return q.kind === 'passage';
-  }).map(function (q) { return q.quiz_id; }), ['q46-listen-sequence-roji-v1']);
+  }).map(function (q) { return q.quiz_id; }), []);
   assert.ok(!manifest.quizzes.some(function (q) { return q.kind === 'sentence'; }));
   assert.deepStrictEqual(Schedule.dueStages({
     objective: 'sentence_listen_to_l1',

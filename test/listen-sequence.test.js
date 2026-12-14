@@ -1,6 +1,6 @@
 /**
- * Q46 listen_sequence_tap for the roji sentence.
- * One quiz on goku-semai-roji. pronunciation-contrast-aru-v1 stays.
+ * Q46 listen_sequence_tap stays on disk and off the test site.
+ * pronunciation-contrast-aru-v1 stays on goku-semai-roji.
  * Q39–Q45 stay off the manifest.
  *   node test/listen-sequence.test.js
  */
@@ -22,8 +22,8 @@ const NEXT = '播下一個';
 const REPLAY = '重播';
 const OK = '啱';
 const FAIL = '順序錯了，從第一個再來';
-const CACHE = '20261214q46next';
-const PREVIOUS_CACHE = '20261214q46ok';
+const CACHE = '20261215q46off';
+const PREVIOUS_CACHE = '20261214q46next';
 const CHUNKS = [
   '極く',
   '狭い',
@@ -305,7 +305,7 @@ function installTimers() {
   };
 }
 
-test('Q46 is on goku-semai-roji and Q33 stays; Q39–Q45 stay off', function () {
+test('Q46 stays on disk and off goku-semai-roji; Q33 stays; Q39–Q45 stay off', function () {
   const quiz = loadQuiz();
   const raw = read('data/quizzes/' + QUIZ_ID + '.json');
   const manifest = JSON.parse(read('data/manifest.json'));
@@ -318,14 +318,11 @@ test('Q46 is on goku-semai-roji and Q33 stays; Q39–Q45 stay off', function () 
   assert.ok(!groups.groups[0].sentences);
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
     'pronunciation-contrast-aru-v1',
-    QUIZ_ID,
   ]);
-  const row = manifest.quizzes[1];
-  assert.strictEqual(row.objective, 'listen_sequence_training');
-  assert.strictEqual(row.kind, 'passage');
-  assert.strictEqual(row.level, 1);
-  assert.strictEqual(row.sentence, SENTENCE);
-  assert.strictEqual(row.file, 'data/quizzes/' + QUIZ_ID + '.json');
+  assert.ok(!manifest.quizzes.some(function (meta) {
+    return meta.quiz_id === QUIZ_ID || meta.objective === 'listen_sequence_training';
+  }));
+  assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + QUIZ_ID + '.json')));
   assert.strictEqual(manifest.quizzes[0].quiz_id, 'pronunciation-contrast-aru-v1');
   assert.strictEqual(manifest.quizzes[0].kind, 'chunk');
   assert.strictEqual(manifest.quizzes[0].chunk_id, 6);
@@ -387,7 +384,6 @@ test('Q46 is on goku-semai-roji and Q33 stays; Q39–Q45 stay off', function () 
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
     'pronunciation-contrast-aru-v1',
-    QUIZ_ID,
   ]);
   const report = QuizRunner.formatReport(quiz, {
     groupTitle: SENTENCE,
@@ -440,6 +436,10 @@ test('Q46 is on goku-semai-roji and Q33 stays; Q39–Q45 stay off', function () 
     return line.indexOf('Q46 `' + QUIZ_ID + '`') === 0 && line.indexOf('點樣運作') !== -1;
   });
   assert.strictEqual(how.length, 1);
+  assert.ok(how[0].indexOf('暫時下架') !== -1);
+  assert.ok(how[0].indexOf('runner 仲喺') !== -1);
+  assert.ok(how[0].indexOf('冇寫入 `data/manifest.json`') !== -1);
+  assert.ok(how[0].indexOf('唔會出到呢個題型') !== -1);
   assert.ok(how[0].indexOf(INSTRUCTION) !== -1);
   assert.ok(how[0].indexOf(PLAY) !== -1);
   assert.ok(how[0].indexOf(NEXT) !== -1);
