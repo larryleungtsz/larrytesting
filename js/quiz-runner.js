@@ -100,6 +100,15 @@
   var SOUNDING_MEANING_SUBMIT_LABEL = '提交';
   var SOUNDING_MEANING_REPLAY_LABEL = '重播';
   var SOUNDING_MEANING_AUDIO_URL = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-goku.mp3';
+  // Q45. Official objective id is still pending. This key is the test-site
+  // runner only. The stem is the Meaning object text. The chunk writing and
+  // the Object–meaning relation stay off the question. Each entry draws
+  // exactly three distractors from that quiz's pool.
+  var OBJECT_DESCRIPTION_OBJECTIVE = 'object_description_to_meaning';
+  var OBJECT_DESCRIPTION_STEP_LABEL = 'Object Description → 詞Meaning';
+  var OBJECT_DESCRIPTION_PROMPT = '以下邊個係啱？';
+  var OBJECT_DESCRIPTION_FAIL_MESSAGE = '唔啱';
+  var OBJECT_DESCRIPTION_SUBMIT_LABEL = '提交';
   // Q42. Official objective id is still pending. This key is the test-site
   // runner only. One chunk, one question, three slides. Independent of Q6
   // pronunciation_sounding_select: that opening label stays its own branch.
@@ -203,6 +212,7 @@
     cloze_speak_chunk: CLOZE_SPEAK_STEP_LABEL,
     mixed_stem_to_chunk_meaning: MIXED_STEM_STEP_LABEL,
     sounding_to_meaning: SOUNDING_MEANING_STEP_LABEL,
+    object_description_to_meaning: OBJECT_DESCRIPTION_STEP_LABEL,
     sounding_to_sounding_mnemonic: SOUNDING_MNEMONIC_STEP_LABEL,
     concept_bubbles: CONCEPT_BUBBLES_STEP_LABEL,
     hear_and_tap: HEAR_TAP_STEP_LABEL,
@@ -224,6 +234,7 @@
     if (key === CLOZE_SPEAK_OBJECTIVE) return CLOZE_SPEAK_STEP_LABEL;
     if (key === MIXED_STEM_OBJECTIVE) return MIXED_STEM_STEP_LABEL;
     if (key === SOUNDING_MEANING_OBJECTIVE) return SOUNDING_MEANING_STEP_LABEL;
+    if (key === OBJECT_DESCRIPTION_OBJECTIVE) return OBJECT_DESCRIPTION_STEP_LABEL;
     if (key === SOUNDING_MNEMONIC_OBJECTIVE) return SOUNDING_MNEMONIC_STEP_LABEL;
     if (key === CONCEPT_BUBBLES_OBJECTIVE) return CONCEPT_BUBBLES_STEP_LABEL;
     if (key === HEAR_TAP_OBJECTIVE) return HEAR_TAP_STEP_LABEL;
@@ -305,6 +316,15 @@
   }
 
   /**
+   * Q45's stem is the Meaning object. The chunk writing is not the prompt,
+   * and the passage sentence contains that writing, so both stay off the
+   * question and off the report. Translation options are not that writing.
+   */
+  function concealsObjectDescription(quiz) {
+    return !!(quiz && quiz.objective === OBJECT_DESCRIPTION_OBJECTIVE);
+  }
+
+  /**
    * Q42 slide 1 is chunk audio only. The written chunk and the passage
    * sentence both contain that chunk, so they stay off the question and
    * off the report. Combined images on slide 2 are not that writing.
@@ -324,7 +344,7 @@
   }
 
   function hidesChunkText(quiz, ctx) {
-    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz) || concealsClozeSpeak(quiz) || concealsYueExample(quiz) || concealsMixedPick(quiz) || concealsSoundingMeaning(quiz) || concealsSoundingMnemonic(quiz) || concealsConceptBubbles(quiz);
+    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz) || concealsClozeSpeak(quiz) || concealsYueExample(quiz) || concealsMixedPick(quiz) || concealsSoundingMeaning(quiz) || concealsSoundingMnemonic(quiz) || concealsConceptBubbles(quiz) || concealsObjectDescription(quiz);
   }
 
   /**
@@ -346,6 +366,7 @@
         quiz.objective === MIXED_PICK_OBJECTIVE ||
         quiz.objective === PALACE_OBJECTIVE ||
         quiz.objective === SOUNDING_MEANING_OBJECTIVE ||
+        quiz.objective === OBJECT_DESCRIPTION_OBJECTIVE ||
         quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE ||
         quiz.objective === CONCEPT_BUBBLES_OBJECTIVE ||
         quiz.objective === TYPE3_OBJECTIVE)
@@ -2206,6 +2227,7 @@
     else if (quiz.objective === CLOZE_SPEAK_OBJECTIVE) slides = clozeSpeakSlides(quiz);
     else if (quiz.objective === MIXED_STEM_OBJECTIVE) slides = mixedStemToChunkMeaningSlides(quiz);
     else if (quiz.objective === SOUNDING_MEANING_OBJECTIVE) slides = soundingToMeaningSlides(quiz);
+    else if (quiz.objective === OBJECT_DESCRIPTION_OBJECTIVE) slides = objectDescriptionToMeaningSlides(quiz);
     else if (quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE) slides = soundingToMnemonicSlides(quiz);
     else if (quiz.objective === CONCEPT_BUBBLES_OBJECTIVE) slides = conceptBubbleSlides(quiz);
     else if (quiz.objective === HEAR_TAP_OBJECTIVE) slides = hearTapSlides(quiz);
@@ -3194,6 +3216,109 @@
     });
     if (picked.length !== wanted.length) return false;
     return picked.every(function (item) { return wanted.indexOf(item) !== -1; });
+  }
+
+  function objectDescriptionCorrectText(quiz) {
+    var rule = quiz && quiz.correct_sampling_rule ? quiz.correct_sampling_rule : {};
+    var fixed = rule.fixed_option_display != null ? soundingMeaningVisible(rule.fixed_option_display) : '';
+    if (fixed) return fixed;
+    var answer = quiz && quiz.correct_answer && typeof quiz.correct_answer === 'object' ? quiz.correct_answer : {};
+    if (answer.option_display != null && String(answer.option_display) !== '') {
+      return soundingMeaningVisible(answer.option_display);
+    }
+    if (answer.yifa_short != null) return soundingMeaningVisible(answer.yifa_short);
+    return '';
+  }
+
+  /**
+   * One Q45 entry. The locked occasion short name is the only correct
+   * option. Exactly three distractors are drawn from this quiz's pool.
+   * Displayed wording is unique inside the question. The chunk's own
+   * translations are not distractors. The four options are shuffled.
+   * Demo sampling stored on the quiz is not read.
+   */
+  function sampleObjectDescriptionToMeaning(quiz, random) {
+    var rand = soundingMeaningRng(quiz, random);
+    var correctText = objectDescriptionCorrectText(quiz);
+    var ownChunk = soundingMeaningOwnChunk(quiz);
+    var seen = {};
+    if (correctText) seen[correctText] = true;
+    var blocked = quiz && Array.isArray(quiz.excluded_own_translations) ? quiz.excluded_own_translations : [];
+    blocked.forEach(function (text) {
+      var shown = soundingMeaningVisible(text);
+      if (shown) seen[shown] = true;
+    });
+    var candidates = [];
+    soundingMeaningList(quiz && quiz.distractor_pool).forEach(function (item) {
+      if (!soundingMeaningConfirmed(item)) return;
+      var display = soundingMeaningDisplay(item);
+      if (!display || seen[display]) return;
+      if (ownChunk && item.source_chunk != null && String(item.source_chunk) === ownChunk) return;
+      candidates.push(item);
+    });
+    var distractors = [];
+    soundingMeaningShuffle(candidates, rand).forEach(function (item) {
+      if (distractors.length >= 3) return;
+      var display = soundingMeaningDisplay(item);
+      if (seen[display]) return;
+      seen[display] = true;
+      distractors.push(item);
+    });
+    var correctItem = { option_display: correctText };
+    return {
+      k: correctText ? 1 : 0,
+      distractor_count: distractors.length,
+      correct: correctText ? [correctItem] : [],
+      distractors: distractors,
+      options: soundingMeaningShuffle((correctText ? [correctItem] : []).concat(distractors), rand),
+    };
+  }
+
+  function objectDescriptionPrompt(quiz) {
+    if (quiz && quiz.learner_facing_prompt != null && String(quiz.learner_facing_prompt) !== '') {
+      return String(quiz.learner_facing_prompt);
+    }
+    if (quiz && quiz.prompt != null && String(quiz.prompt) !== '') return String(quiz.prompt);
+    if (quiz && quiz.instruction != null && String(quiz.instruction) !== '') return String(quiz.instruction);
+    return OBJECT_DESCRIPTION_PROMPT;
+  }
+
+  /**
+   * Q45. One page. The Meaning object is the stem. The chunk writing and
+   * the Object–meaning relation are not on the slide. Options are
+   * resampled every time this slide is built.
+   */
+  function objectDescriptionToMeaningSlides(quiz, random) {
+    var drawn = sampleObjectDescriptionToMeaning(quiz, random);
+    var stimulus = quiz && quiz.stimulus && typeof quiz.stimulus === 'object' ? quiz.stimulus : {};
+    var grading = quiz && quiz.grading && typeof quiz.grading === 'object' ? quiz.grading : {};
+    var stem = stimulus.text != null ? String(stimulus.text) : '';
+    var fail = grading.on_fail_message != null && String(grading.on_fail_message) !== ''
+      ? String(grading.on_fail_message)
+      : OBJECT_DESCRIPTION_FAIL_MESSAGE;
+    return [{
+      type: 'object_description_to_meaning',
+      stem: stem,
+      show_chunk_text: false,
+      show_object_meaning_relation: false,
+      instruction: objectDescriptionPrompt(quiz),
+      selection: 'single',
+      correct: drawn.correct.map(soundingMeaningDisplay),
+      distractors: drawn.distractors.map(soundingMeaningDisplay),
+      options: drawn.options.map(soundingMeaningDisplay),
+      fail_message: fail,
+      reveal_answers: false,
+      draw_k: drawn.k,
+      distractor_count: drawn.distractor_count,
+    }];
+  }
+
+  function gradeObjectDescriptionSelection(selected, correct) {
+    if (selected == null || correct == null) return false;
+    var pick = String(selected);
+    var want = String(correct);
+    if (pick === '' || want === '') return false;
+    return pick === want;
   }
 
   function bytesToBase64(bytes) {
@@ -4437,6 +4562,7 @@
       else if (quiz.objective === CLOZE_SPEAK_OBJECTIVE) objectiveText = CLOZE_SPEAK_STEP_LABEL;
       else if (quiz.objective === MIXED_STEM_OBJECTIVE) objectiveText = MIXED_STEM_STEP_LABEL;
       else if (quiz.objective === SOUNDING_MEANING_OBJECTIVE) objectiveText = SOUNDING_MEANING_STEP_LABEL;
+      else if (quiz.objective === OBJECT_DESCRIPTION_OBJECTIVE) objectiveText = OBJECT_DESCRIPTION_STEP_LABEL;
       else if (quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE) objectiveText = SOUNDING_MNEMONIC_STEP_LABEL;
       else if (quiz.objective === CONCEPT_BUBBLES_OBJECTIVE) objectiveText = CONCEPT_BUBBLES_STEP_LABEL;
       else if (quiz.objective === HEAR_TAP_OBJECTIVE) objectiveText = HEAR_TAP_STEP_LABEL;
@@ -5715,6 +5841,60 @@
       body.appendChild(submit);
     }
 
+    /**
+     * Q45. Meaning object text only. No chunk writing and no
+     * Object–meaning relation. One option at a time. 提交 grades.
+     * A wrong or empty choice shows 唔啱 and stays. The correct option
+     * is not marked. The correct option advances to the next question.
+     */
+    function mountObjectDescriptionToMeaning(slide) {
+      if (slide.stem) body.appendChild(el('p', 'object-description', slide.stem));
+      if (slide.instruction) body.appendChild(el('p', 'instruction', slide.instruction));
+      var correct = slide.correct && slide.correct.length ? String(slide.correct[0]) : '';
+      var options = Array.isArray(slide.options) && slide.options.length
+        ? slide.options.map(function (text) { return String(text); })
+        : shuffle([correct].concat(slide.distractors || []));
+      var selected = '';
+      var buttons = [];
+      var list = el('div', 'choices');
+      var advancing = false;
+      options.forEach(function (opt) {
+        var b = el('button', 'btn choice', opt);
+        b.type = 'button';
+        b.addEventListener('click', function () {
+          if (advancing) return;
+          if (selected === opt) {
+            selected = '';
+            b.classList.remove('selected');
+          } else {
+            selected = opt;
+            buttons.forEach(function (other) {
+              if (other === b) other.classList.add('selected');
+              else other.classList.remove('selected');
+            });
+          }
+          clearFeedback();
+        });
+        buttons.push(b);
+        list.appendChild(b);
+      });
+      body.appendChild(list);
+      var submitLabel = OBJECT_DESCRIPTION_SUBMIT_LABEL;
+      var submit = el('button', 'btn btn-primary object-description-submit', submitLabel);
+      submit.type = 'button';
+      submit.addEventListener('click', function () {
+        if (advancing) return;
+        if (gradeObjectDescriptionSelection(selected, correct)) {
+          advancing = true;
+          idx++;
+          renderSlide();
+          return;
+        }
+        showFail(slide.fail_message || OBJECT_DESCRIPTION_FAIL_MESSAGE);
+      });
+      body.appendChild(submit);
+    }
+
     function mountHearAndTap(slide) {
       var rateIndex = 0;
       var activeGen = 0;
@@ -6684,6 +6864,11 @@
         return;
       }
 
+      if (type === 'object_description_to_meaning') {
+        mountObjectDescriptionToMeaning(slide);
+        return;
+      }
+
       if (type === 'yifa_yue_example' || type === 'yifa_mixed_pick') {
         mountYifaYueExample(slide);
         return;
@@ -7150,6 +7335,14 @@
     sampleSoundingToMeaning: sampleSoundingToMeaning,
     soundingToMeaningSlides: soundingToMeaningSlides,
     gradeSoundingToMeaningSelection: gradeSoundingToMeaningSelection,
+    OBJECT_DESCRIPTION_OBJECTIVE: OBJECT_DESCRIPTION_OBJECTIVE,
+    OBJECT_DESCRIPTION_STEP_LABEL: OBJECT_DESCRIPTION_STEP_LABEL,
+    OBJECT_DESCRIPTION_PROMPT: OBJECT_DESCRIPTION_PROMPT,
+    OBJECT_DESCRIPTION_FAIL_MESSAGE: OBJECT_DESCRIPTION_FAIL_MESSAGE,
+    OBJECT_DESCRIPTION_SUBMIT_LABEL: OBJECT_DESCRIPTION_SUBMIT_LABEL,
+    sampleObjectDescriptionToMeaning: sampleObjectDescriptionToMeaning,
+    objectDescriptionToMeaningSlides: objectDescriptionToMeaningSlides,
+    gradeObjectDescriptionSelection: gradeObjectDescriptionSelection,
     SOUNDING_MNEMONIC_OBJECTIVE: SOUNDING_MNEMONIC_OBJECTIVE,
     SOUNDING_MNEMONIC_STEP_LABEL: SOUNDING_MNEMONIC_STEP_LABEL,
     SOUNDING_MNEMONIC_FAIL_MESSAGE: SOUNDING_MNEMONIC_FAIL_MESSAGE,

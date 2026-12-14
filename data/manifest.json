@@ -10,6 +10,106 @@
       "chunk_id": 6,
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
       "file": "data/quizzes/pronunciation-contrast-aru-v1.json"
+    },
+    {
+      "quiz_id": "q45-goku-object-description-to-meaning-v1",
+      "objective": "object_description_to_meaning",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 1,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q45-goku-object-description-to-meaning-v1.json"
+    },
+    {
+      "quiz_id": "q45-semai-object-description-to-meaning-v1",
+      "objective": "object_description_to_meaning",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 2,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q45-semai-object-description-to-meaning-v1.json"
+    },
+    {
+      "quiz_id": "q45-rojino-object-description-to-meaning-v1",
+      "objective": "object_description_to_meaning",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 3,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q45-rojino-object-description-to-meaning-v1.json"
+    },
+    {
+      "quiz_id": "q45-okuni-object-description-to-meaning-v1",
+      "objective": "object_description_to_meaning",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 4,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q45-okuni-object-description-to-meaning-v1.json"
+    },
+    {
+      "quiz_id": "q45-hissorito-object-description-to-meaning-v1",
+      "objective": "object_description_to_meaning",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 5,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q45-hissorito-object-description-to-meaning-v1.json"
+    },
+    {
+      "quiz_id": "q45-aru-object-description-to-meaning-v1",
+      "objective": "object_description_to_meaning",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 6,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q45-aru-object-description-to-meaning-v1.json"
+    },
+    {
+      "quiz_id": "q45-misede-object-description-to-meaning-v1",
+      "objective": "object_description_to_meaning",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 7,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q45-misede-object-description-to-meaning-v1.json"
+    },
+    {
+      "quiz_id": "q45-sukoshidemo-object-description-to-meaning-v1",
+      "objective": "object_description_to_meaning",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 8,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q45-sukoshidemo-object-description-to-meaning-v1.json"
+    },
+    {
+      "quiz_id": "q45-kiwonukuto-object-description-to-meaning-v1",
+      "objective": "object_description_to_meaning",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 9,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q45-kiwonukuto-object-description-to-meaning-v1.json"
+    },
+    {
+      "quiz_id": "q45-miotoshiteshimau-object-description-to-meaning-v1",
+      "objective": "object_description_to_meaning",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 10,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q45-miotoshiteshimau-object-description-to-meaning-v1.json"
     }
   ]
 }
