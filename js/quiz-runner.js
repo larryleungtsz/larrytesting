@@ -155,6 +155,9 @@
   var LISTEN_SEQUENCE_STEP_LABEL = '聽 Sequence Training';
   var LISTEN_SEQUENCE_INSTRUCTION = '點對應嘅物件';
   var LISTEN_SEQUENCE_PLAY_LABEL = '播放';
+  var LISTEN_SEQUENCE_NEXT_LABEL = '播下一個';
+  var LISTEN_SEQUENCE_REPLAY_LABEL = '重播';
+  var LISTEN_SEQUENCE_OK_MARK = '啱';
   var LISTEN_SEQUENCE_FAIL_MESSAGE = '順序錯了，從第一個再來';
   var LISTEN_SEQUENCE_REVEAL_MS = 3000;
   // Q9 type 3, after Q44 took type 2 「聽到就撳」. Official objective id is
@@ -6429,11 +6432,12 @@
 
       if (type === 'listen_sequence_tap') {
         // Q46. Hear this step's one chunk, then tap its palace object.
-        // No next-chunk label, no chunk writing, and no sentence.
-        // The first step, the step after a correct tap, and the step after
-        // a restart all wait for the play button. Nothing autoplays.
-        // A correct tap that is not last does not show a correct mark.
-        // The last correct tap stays on this palace. It does not advance.
+        // No chunk writing, no sentence, and no 「下一個：」 line.
+        // The first step and the step after a restart wait for 播放.
+        // Nothing autoplays. A correct tap shows that step's green box
+        // and a floating 啱. Unless it is the last step, the button
+        // becomes 播下一個. That press plays the next chunk, then the
+        // button becomes 重播. The last correct tap stays on this palace.
         // A wrong tap follows Q11: show this step's box, then restart.
         var revealMs = LISTEN_SEQUENCE_REVEAL_MS;
         var fbListen = quiz.feedback || {};
@@ -6519,6 +6523,16 @@
           }
         }
 
+        function clearOkMark() {
+          feedback.textContent = '';
+          feedback.className = 'quiz-feedback';
+        }
+
+        function showOkMark() {
+          feedback.textContent = LISTEN_SEQUENCE_OK_MARK;
+          feedback.className = 'quiz-feedback ok q46-ok';
+        }
+
         function resetSequence() {
           revealLocked = false;
           listenSequenceTimer = null;
@@ -6526,12 +6540,18 @@
           step = 0;
           completed = false;
           heard = false;
+          playBtn.textContent = playLabel;
           try { audio.pause(); } catch (errPause) { /* the first step waits for 播放 */ }
-          feedback.textContent = '';
-          feedback.className = 'quiz-feedback';
+          clearOkMark();
         }
 
         playBtn.addEventListener('click', function () {
+          if (revealLocked) return;
+          if (playBtn.textContent === LISTEN_SEQUENCE_NEXT_LABEL) {
+            clearHint();
+            clearOkMark();
+            playBtn.textContent = LISTEN_SEQUENCE_REPLAY_LABEL;
+          }
           playCurrent();
         });
 
@@ -6540,9 +6560,9 @@
           var target = seq[step];
           if (!target) return;
           if (target.hotspot && hitTest(img, evt, target.hotspot)) {
-            feedback.textContent = '';
-            feedback.className = 'quiz-feedback';
-            try { audio.pause(); } catch (errOk) { /* the next chunk waits for 播放 */ }
+            try { audio.pause(); } catch (errOk) { /* the next chunk waits for 播下一個 */ }
+            showCorrectBox(target);
+            showOkMark();
             if (step >= seq.length - 1) {
               completed = true;
               heard = false;
@@ -6550,6 +6570,7 @@
             }
             step++;
             heard = false;
+            playBtn.textContent = LISTEN_SEQUENCE_NEXT_LABEL;
           } else {
             revealLocked = true;
             heard = false;
@@ -7612,6 +7633,9 @@
     LISTEN_SEQUENCE_STEP_LABEL: LISTEN_SEQUENCE_STEP_LABEL,
     LISTEN_SEQUENCE_INSTRUCTION: LISTEN_SEQUENCE_INSTRUCTION,
     LISTEN_SEQUENCE_PLAY_LABEL: LISTEN_SEQUENCE_PLAY_LABEL,
+    LISTEN_SEQUENCE_NEXT_LABEL: LISTEN_SEQUENCE_NEXT_LABEL,
+    LISTEN_SEQUENCE_REPLAY_LABEL: LISTEN_SEQUENCE_REPLAY_LABEL,
+    LISTEN_SEQUENCE_OK_MARK: LISTEN_SEQUENCE_OK_MARK,
     LISTEN_SEQUENCE_FAIL_MESSAGE: LISTEN_SEQUENCE_FAIL_MESSAGE,
     LISTEN_SEQUENCE_REVEAL_MS: LISTEN_SEQUENCE_REVEAL_MS,
   };

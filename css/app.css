@@ -604,9 +604,10 @@ header h1 { font-size: 1.35rem; margin: 0; }
 .ext-link { display: inline-block; margin: 0.25rem 0 0.75rem; }
 .quiz-status { color: var(--muted); font-size: 0.85rem; margin-bottom: 0.5rem; }
 .quiz-feedback { min-height: 1.4em; margin-top: 0.5rem; }
-/* Q42/Q43 「唔啱」 and Q44 「播放」 / miss note share one bottom-center pill. */
+/* Q42/Q43 「唔啱」, Q46 「啱」, and Q44 「播放」 / miss note share one bottom-center pill. */
 .quiz-feedback.q42-fail,
 .quiz-feedback.q43-fail,
+.quiz-feedback.q46-ok,
 .hear-tap-play,
 .hear-tap-miss {
   position: fixed;
@@ -624,6 +625,11 @@ header h1 { font-size: 1.35rem; margin: 0; }
   text-align: center;
   max-width: calc(100% - 2rem);
   pointer-events: none;
+}
+/* Q46 correct tap. Same pill as Q42 「唔啱」, with a green border and word. */
+.quiz-feedback.q46-ok {
+  border-color: var(--ok);
+  color: var(--ok);
 }
 .hear-tap-play {
   pointer-events: auto;
