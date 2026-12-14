@@ -22,8 +22,8 @@ const NEXT = '播下一個';
 const REPLAY = '重播';
 const OK = '啱';
 const FAIL = '順序錯了，從第一個再來';
-const CACHE = '20261214q46ok';
-const PREVIOUS_CACHE = '20261214q45off';
+const CACHE = '20261214q46next';
+const PREVIOUS_CACHE = '20261214q46ok';
 const CHUNKS = [
   '極く',
   '狭い',
@@ -447,6 +447,9 @@ test('Q46 is on goku-semai-roji and Q33 stays; Q39–Q45 stay off', function () 
   assert.ok(how[0].indexOf('「' + OK + '」') !== -1);
   assert.ok(how[0].indexOf(FAIL) !== -1);
   assert.ok(how[0].indexOf('唔顯示「對！」') !== -1);
+  assert.ok(how[0].indexOf('直接去下一題') !== -1);
+  assert.ok(how[0].indexOf('唔加「下一題」') !== -1);
+  assert.ok(how[0].indexOf('今次練習完成') !== -1);
   assert.ok(how[0].indexOf(CACHE) !== -1);
   assert.ok(how[0].indexOf(PREVIOUS_CACHE) === -1);
   assert.ok(how[0].indexOf('pronunciation-contrast-aru-v1') !== -1);
@@ -530,6 +533,8 @@ test('a correct tap shows the green box and 啱, then 播下一個 and 重播; a
     assert.strictEqual(audio.getAttribute('src'), steps[0].audio_url);
     assert.strictEqual(audio.playbackRate, 1);
     tap(img, center(steps[0].hotspot));
+    assert.strictEqual(passed.n, 0);
+    assert.strictEqual(timers.pending.filter(function (item) { return !item.ran && !item.cleared; }).length, 0);
     assert.ok(okMark(host));
     assert.strictEqual(okMark(host).textContent, OK);
     assert.ok(okMark(host).className.indexOf('quiz-feedback ok q46-ok') !== -1);
@@ -607,59 +612,48 @@ test('a correct tap shows the green box and 啱, then 播下一個 and 重播; a
             const before = audio.playCalls;
             tap(img, center(step.hotspot));
             assert.strictEqual(audio.playCalls, before, step.chunk);
-            assert.strictEqual(audio.paused, true, step.chunk);
-            assert.ok(okMark(host), step.chunk);
-            assert.strictEqual(okMark(host).textContent, OK);
-            assertHint(host, step.hotspot);
-            assert.strictEqual(visibleText(host).indexOf('對！'), -1);
-            assert.strictEqual(visibleText(host).indexOf('正確！'), -1);
-            assert.strictEqual(visibleText(host).indexOf('下一個：'), -1);
-            assert.strictEqual(passed.n, 0);
             if (index < steps.length - 1) {
+              assert.strictEqual(audio.paused, true, step.chunk);
+              assert.ok(okMark(host), step.chunk);
+              assert.strictEqual(okMark(host).textContent, OK);
+              assertHint(host, step.hotspot);
+              assert.strictEqual(visibleText(host).indexOf('對！'), -1);
+              assert.strictEqual(visibleText(host).indexOf('正確！'), -1);
+              assert.strictEqual(visibleText(host).indexOf('下一個：'), -1);
+              assert.strictEqual(passed.n, 0);
+              assert.strictEqual(timers.pending.filter(function (item) { return !item.ran && !item.cleared; }).length, 0);
               assert.strictEqual(buttonByText(host, NEXT).textContent, NEXT, step.chunk);
               assert.strictEqual(audio.getAttribute('src'), step.audio_url, step.chunk);
               assert.notStrictEqual(audio.getAttribute('src'), steps[index + 1].audio_url);
-            } else {
-              assert.strictEqual(buttonByText(host, REPLAY).textContent, REPLAY);
-              assert.strictEqual(buttonByText(host, NEXT), null);
-              assert.strictEqual(audio.getAttribute('src'), steps[steps.length - 1].audio_url);
+              return;
             }
+            assert.strictEqual(buttonByText(host, '下一題'), null);
+            assert.strictEqual(buttonByText(host, NEXT), null);
+            assert.strictEqual(imageNode(host), null);
+            assert.strictEqual(passed.n, 0);
+            const passTimer = timers.pending.filter(function (item) { return !item.ran && !item.cleared; });
+            assert.strictEqual(passTimer.length, 1);
+            assert.strictEqual(passTimer[0].ms, 400);
+            assert.strictEqual(find(host, function (node) { return node.className === 'quiz-feedback ok'; }).textContent, '正確！');
+            timers.fire();
+            assert.strictEqual(passed.n, 1);
+            timers.fire();
+            assert.strictEqual(passed.n, 1);
           }
         });
       });
     });
     return chain;
   }).then(function () {
-    assert.strictEqual(passed.n, 0);
-    assert.strictEqual(buttonByText(host, REPLAY).textContent, REPLAY);
-    assert.strictEqual(buttonByText(host, NEXT), null);
+    assert.strictEqual(passed.n, 1);
     assert.strictEqual(buttonByText(host, '下一題'), null);
-    assert.ok(okMark(host));
-    assertHint(host, steps[9].hotspot);
-    assert.ok(imageNode(host));
-    assert.strictEqual(imageNode(host).src, quiz.slides[0].image);
-    assertHiddenWriting(host);
-    const plays = audio.playCalls;
-    return press(host, REPLAY).then(function () {
-      assert.strictEqual(audio.playCalls, plays + 1);
-      assert.strictEqual(audio.getAttribute('src'), steps[9].audio_url);
-      assert.strictEqual(audio.playbackRate, 1);
-      assert.ok(okMark(host));
-      assertHint(host, steps[9].hotspot);
-      tap(img, center(steps[9].hotspot));
-      tap(img, { x: 0, y: 0 });
-      assert.ok(okMark(host));
-      assert.strictEqual(passed.n, 0);
-      assert.strictEqual(buttonByText(host, NEXT), null);
-      return press(host, REPLAY);
-    });
-  }).then(function () {
-    assert.strictEqual(audio.getAttribute('src'), steps[9].audio_url);
-    assertHiddenWriting(host);
+    assert.strictEqual(buttonByText(host, NEXT), null);
+    assert.strictEqual(imageNode(host), null);
     CHUNKS.forEach(function (chunk) {
       assert.strictEqual(visibleText(host).indexOf(chunk), -1, chunk);
     });
     assert.strictEqual(visibleText(host).indexOf(GLUED), -1);
+    assert.strictEqual(visibleText(host).indexOf(SENTENCE), -1);
     timers.restore();
   }, function (err) {
     timers.restore();
