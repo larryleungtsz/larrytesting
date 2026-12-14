@@ -6434,11 +6434,12 @@
         // Q46. Hear this step's one chunk, then tap its palace object.
         // No chunk writing, no sentence, and no 「下一個：」 line.
         // The first step and the step after a restart wait for 播放.
-        // Nothing autoplays. A correct tap shows that step's green box
-        // and a floating 啱. Unless it is the last step, the button
-        // becomes 播下一個. That press plays the next chunk, then the
-        // button becomes 重播. The last correct tap stays on this palace.
-        // A wrong tap follows Q11: show this step's box, then restart.
+        // Nothing autoplays. A correct tap that is not last shows that
+        // step's green box and a floating 啱, then the button becomes
+        // 播下一個. That press plays the next chunk, then the button
+        // becomes 重播. The last correct tap leaves this quiz through the
+        // shared pass. No extra button. A wrong tap follows Q11: show
+        // this step's box, then restart.
         var revealMs = LISTEN_SEQUENCE_REVEAL_MS;
         var fbListen = quiz.feedback || {};
         if (fbListen.on_wrong_show_correct_position_seconds != null) {
@@ -6566,6 +6567,8 @@
             if (step >= seq.length - 1) {
               completed = true;
               heard = false;
+              idx++;
+              renderSlide();
               return;
             }
             step++;
