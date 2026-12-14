@@ -1,5 +1,6 @@
 /**
- * Q9 type 3 for 極く on the test site.
+ * Q9 type 3 for 極く through 気を抜くと.
+ * Nine quizzes stay on disk and off goku-semai-roji. No 見落としてしまう quiz.
  * One sentence is drawn from five. Six clips sort into 有 / 無.
  *   node test/q9-goku-type3.test.js
  */
@@ -19,8 +20,8 @@ const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少�
 const INSTRUCTION = '邊段有「極く」？';
 const TARGET = '極く';
 const READING = 'ごく';
-const CACHE = '20261220q9rest';
-const PREVIOUS_CACHE = '20261220q9clip';
+const CACHE = '20261221q9off';
+const PREVIOUS_CACHE = '20261220q9rest';
 const ROLES = ['has-head', 'has-mid', 'has-end', 'foil-a', 'foil-b', 'foil-c'];
 const UTTERANCES = [
   '実践したものはごく限られているんです',
@@ -582,11 +583,15 @@ test('shared group_audio still uses 揀, the boxes, and 確認', function () {
   assert.strictEqual(passed.n, 1);
 });
 
-test('the practice manifest serves this quiz and keeps Q33, with Q39–Q44 off', function () {
+test('nine Q9 type 3 quizzes stay on disk and off the practice group', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
   const groups = JSON.parse(read('data/groups.json'));
+  assert.strictEqual(groups.groups[0].slug, 'goku-semai-roji');
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
+    'pronunciation-contrast-aru-v1',
+  ]);
+  const ids = [
     QUIZ_ID,
     'q9-semai-type3-v1',
     'q9-rojino-type3-v1',
@@ -596,18 +601,29 @@ test('the practice manifest serves this quiz and keeps Q33, with Q39–Q44 off',
     'q9-misede-type3-v1',
     'q9-sukoshidemo-type3-v1',
     'q9-kiwonukuto-type3-v1',
-    'pronunciation-contrast-aru-v1',
-  ]);
-  const q9 = manifest.quizzes[0];
-  assert.strictEqual(q9.objective, 'type3_same_utterance');
-  assert.strictEqual(q9.kind, 'chunk');
-  assert.strictEqual(q9.chunk_id, 1);
-  assert.strictEqual(q9.sentence, groups.groups[0].sentence);
-  assert.strictEqual(q9.file, 'data/quizzes/' + QUIZ_ID + '.json');
-  const aru = manifest.quizzes[9];
+  ];
+  assert.strictEqual(ids.length, 9);
+  ids.forEach(function (id) {
+    assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
+    const quiz = JSON.parse(read('data/quizzes/' + id + '.json'));
+    assert.strictEqual(quiz.quiz_id, id);
+    assert.strictEqual(quiz.objective, 'type3_same_utterance');
+    assert.strictEqual(quiz.sentence, groups.groups[0].sentence);
+    assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
+  });
+  assert.ok(!fs.existsSync(path.join(root, 'data/quizzes/q9-miotoshiteshimau-type3-v1.json')));
+  assert.ok(!manifest.quizzes.some(function (meta) {
+    return meta.objective === 'type3_same_utterance' || String(meta.quiz_id).indexOf('q9-') === 0;
+  }));
+  const goku = JSON.parse(read('data/quizzes/' + QUIZ_ID + '.json'));
+  assert.strictEqual(goku.chunk.id, 1);
+  const aru = manifest.quizzes[0];
   assert.strictEqual(aru.quiz_id, 'pronunciation-contrast-aru-v1');
   assert.strictEqual(aru.objective, 'pronunciation_contrast');
+  assert.strictEqual(aru.kind, 'chunk');
   assert.strictEqual(aru.chunk_id, 6);
+  assert.strictEqual(aru.sentence, groups.groups[0].sentence);
+  assert.strictEqual(aru.file, 'data/quizzes/pronunciation-contrast-aru-v1.json');
   OFF.forEach(function (id) {
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
     assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
@@ -636,15 +652,6 @@ test('the practice manifest serves this quiz and keeps Q33, with Q39–Q44 off',
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
-    QUIZ_ID,
-    'q9-semai-type3-v1',
-    'q9-rojino-type3-v1',
-    'q9-okuni-type3-v1',
-    'q9-hissorito-type3-v1',
-    'q9-aru-type3-v1',
-    'q9-misede-type3-v1',
-    'q9-sukoshidemo-type3-v1',
-    'q9-kiwonukuto-type3-v1',
     'pronunciation-contrast-aru-v1',
   ]);
   const groupHtml = read('group.html');
@@ -660,10 +667,14 @@ test('the practice manifest serves this quiz and keeps Q33, with Q39–Q44 off',
     return line.indexOf('Q9 `' + QUIZ_ID + '`') === 0 && line.indexOf('點樣運作') !== -1;
   });
   assert.strictEqual(how.length, 1);
+  assert.ok(how[0].indexOf('暫時下架') !== -1);
+  assert.ok(how[0].indexOf('冇寫入 `data/manifest.json`') !== -1);
+  assert.ok(how[0].indexOf('唔會出到呢個題型') !== -1);
   assert.ok(how[0].indexOf(INSTRUCTION) !== -1);
   assert.ok(how[0].indexOf('有') !== -1);
   assert.ok(how[0].indexOf('無') !== -1);
   assert.ok(how[0].indexOf(CACHE) !== -1);
+  assert.ok(how[0].indexOf(PREVIOUS_CACHE) === -1);
   assert.ok(how[0].indexOf('未耳檢') !== -1);
 });
 
@@ -694,6 +705,7 @@ test('the other eight Q9 quizzes use the live clip row and their own writing', f
     const caveat = spec[4];
     const quiz = JSON.parse(read('data/quizzes/' + id + '.json'));
     assert.strictEqual(quiz.quiz_id, id);
+    assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
     assert.strictEqual(quiz.draft_only, true);
     assert.strictEqual(quiz.ear_checked, false);
     assert.strictEqual(quiz.target_writing, writing);

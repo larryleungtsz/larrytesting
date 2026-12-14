@@ -148,7 +148,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     assert.strictEqual(chunk.text, names[i]);
     assert.strictEqual(chunk.already_introduced, true);
   });
-  assert.strictEqual(manifest.quizzes.length, 10);
+  assert.strictEqual(manifest.quizzes.length, 1);
   const aruLive = manifest.quizzes.filter(function (q) {
     return q.quiz_id === 'pronunciation-contrast-aru-v1';
   })[0];
@@ -545,17 +545,8 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
       skipped: false,
     }).length > 0;
   });
-  assert.strictEqual(due.length, 10);
+  assert.strictEqual(due.length, 1);
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
-  'q9-goku-type3-v1',
-  'q9-semai-type3-v1',
-  'q9-rojino-type3-v1',
-  'q9-okuni-type3-v1',
-  'q9-hissorito-type3-v1',
-  'q9-aru-type3-v1',
-  'q9-misede-type3-v1',
-  'q9-sukoshidemo-type3-v1',
-  'q9-kiwonukuto-type3-v1',
   'pronunciation-contrast-aru-v1',
 ]);
   q36Ids.forEach(function (id) {
@@ -575,15 +566,6 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     return Schedule.compareDueQueueItems({ meta: a }, { meta: b });
   });
   assert.deepStrictEqual(practice.map(function (meta) { return meta.quiz_id; }), [
-  'q9-goku-type3-v1',
-  'q9-semai-type3-v1',
-  'q9-rojino-type3-v1',
-  'q9-okuni-type3-v1',
-  'q9-hissorito-type3-v1',
-  'q9-aru-type3-v1',
-  'q9-misede-type3-v1',
-  'q9-sukoshidemo-type3-v1',
-  'q9-kiwonukuto-type3-v1',
   'pronunciation-contrast-aru-v1',
 ]);
   assert.ok(!practice.some(function (meta) { return meta.objective === 'name_to_spoken_target'; }));
@@ -683,15 +665,6 @@ test('fresh queue is ある Q33; Q44, Q43, Q42, Q41, Q40, Q39, Q38 palace, Q37 p
     return due.map(function (meta) { return meta.quiz_id; });
   }
   const liveQueue = [
-  'q9-goku-type3-v1',
-  'q9-semai-type3-v1',
-  'q9-rojino-type3-v1',
-  'q9-okuni-type3-v1',
-  'q9-hissorito-type3-v1',
-  'q9-aru-type3-v1',
-  'q9-misede-type3-v1',
-  'q9-sukoshidemo-type3-v1',
-  'q9-kiwonukuto-type3-v1',
   'pronunciation-contrast-aru-v1',
 ];
   assert.deepStrictEqual(queue('fresh'), liveQueue);
@@ -799,9 +772,9 @@ test('fresh queue is ある Q33; Q44, Q43, Q42, Q41, Q40, Q39, Q38 palace, Q37 p
       skipped: false,
     }).length > 0;
   });
-  assert.deepStrictEqual(chunk1Due.map(function (meta) { return meta.quiz_id; }), [
-    'q9-goku-type3-v1',
-  ]);
+  assert.deepStrictEqual(chunk1Due.map(function (meta) { return meta.quiz_id; }), []);
+  assert.ok(fs.existsSync(path.join(root, 'data/quizzes/q9-goku-type3-v1.json')));
+  assert.ok(queue('fresh').indexOf('q9-goku-type3-v1') === -1);
   [
     'q44-hear-tap-goku-v1',
     'q44-hear-tap-semai-v1',
