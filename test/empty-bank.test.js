@@ -148,7 +148,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     assert.strictEqual(chunk.text, names[i]);
     assert.strictEqual(chunk.already_introduced, true);
   });
-  assert.strictEqual(manifest.quizzes.length, 1);
+  assert.strictEqual(manifest.quizzes.length, 2);
   const aruLive = manifest.quizzes.filter(function (q) {
     return q.quiz_id === 'pronunciation-contrast-aru-v1';
   })[0];
@@ -471,6 +471,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     'q45-rojino-object-description-to-meaning-v1.json',
     'q45-semai-object-description-to-meaning-v1.json',
     'q45-sukoshidemo-object-description-to-meaning-v1.json',
+    'q46-listen-sequence-roji-v1.json',
     'yifa-to-spoken-target-goku-v1.json',
     'yifa-to-yue-example-goku-v1.json',
     'yifa-to-yue-example-semai-v1.json',
@@ -555,9 +556,10 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
       skipped: false,
     }).length > 0;
   });
-  assert.strictEqual(due.length, 1);
+  assert.strictEqual(due.length, 2);
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
   'pronunciation-contrast-aru-v1',
+  'q46-listen-sequence-roji-v1',
 ]);
   q36Ids.forEach(function (id) {
     assert.ok(due.every(function (meta) { return meta.quiz_id !== id; }), id);
@@ -577,6 +579,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
   });
   assert.deepStrictEqual(practice.map(function (meta) { return meta.quiz_id; }), [
   'pronunciation-contrast-aru-v1',
+  'q46-listen-sequence-roji-v1',
 ]);
   assert.ok(!practice.some(function (meta) { return meta.objective === 'name_to_spoken_target'; }));
   assert.ok(Schedule.compareObjectives('yifa_to_spoken_target', 'pronunciation_contrast') < 0);
@@ -676,6 +679,7 @@ test('fresh queue is ある Q33; Q45, Q44, Q43, Q42, Q41, Q40, Q39, Q38 palace, 
   }
   const liveQueue = [
   'pronunciation-contrast-aru-v1',
+  'q46-listen-sequence-roji-v1',
 ];
   assert.deepStrictEqual(queue('fresh'), liveQueue);
   assert.deepStrictEqual(queue('t1'), liveQueue);

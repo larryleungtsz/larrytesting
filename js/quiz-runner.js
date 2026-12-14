@@ -148,6 +148,15 @@
   var HEAR_TAP_MISS_QUARTER = '唔啱，而家用 0.25 速播';
   // Long enough to read the speed, then the play button returns to that spot.
   var HEAR_TAP_MISS_NOTE_MS = 1600;
+  // Q46. Official objective id is unlocked. listen_sequence_training is only
+  // the test-site runner key. One sentence, ten separate chunks. Hear a
+  // chunk, then tap the palace. No chunk writing and no sentence.
+  var LISTEN_SEQUENCE_OBJECTIVE = 'listen_sequence_training';
+  var LISTEN_SEQUENCE_STEP_LABEL = '聽 Sequence Training';
+  var LISTEN_SEQUENCE_INSTRUCTION = '點對應嘅物件';
+  var LISTEN_SEQUENCE_PLAY_LABEL = '播放';
+  var LISTEN_SEQUENCE_FAIL_MESSAGE = '順序錯了，從第一個再來';
+  var LISTEN_SEQUENCE_REVEAL_MS = 3000;
   // Q9 type 3, after Q44 took type 2 「聽到就撳」. Official objective id is
   // still pending. One utterance, six clips, classified on the clip itself.
   // The bank holds five sentences. Each run draws exactly one and shows
@@ -216,6 +225,7 @@
     sounding_to_sounding_mnemonic: SOUNDING_MNEMONIC_STEP_LABEL,
     concept_bubbles: CONCEPT_BUBBLES_STEP_LABEL,
     hear_and_tap: HEAR_TAP_STEP_LABEL,
+    listen_sequence_training: LISTEN_SEQUENCE_STEP_LABEL,
     type3_same_utterance: TYPE3_STEP_LABEL,
     yifa_to_yue_example: YUE_EXAMPLE_STEP_LABEL,
     yifa_grid_memory_palace: PALACE_STEP_LABEL,
@@ -369,7 +379,8 @@
         quiz.objective === OBJECT_DESCRIPTION_OBJECTIVE ||
         quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE ||
         quiz.objective === CONCEPT_BUBBLES_OBJECTIVE ||
-        quiz.objective === TYPE3_OBJECTIVE)
+        quiz.objective === TYPE3_OBJECTIVE ||
+        quiz.objective === LISTEN_SEQUENCE_OBJECTIVE)
     );
   }
 
@@ -4532,6 +4543,17 @@
     let soundingAudio = null;
     let hearTapAudio = null;
     let hearTapMissTimer = null;
+    let listenSequenceAudio = null;
+    let listenSequenceTimer = null;
+    function releaseListenSequence() {
+      if (listenSequenceTimer) {
+        clearTimeout(listenSequenceTimer);
+        listenSequenceTimer = null;
+      }
+      if (!listenSequenceAudio) return;
+      try { listenSequenceAudio.pause(); } catch (errListen) { /* leaving the question stops the chunk */ }
+      listenSequenceAudio = null;
+    }
     function releaseSoundingAudio() {
       if (!soundingAudio) return;
       try { soundingAudio.pause(); } catch (errAudio) { /* leaving the question stops the chunk */ }
@@ -4566,6 +4588,7 @@
       else if (quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE) objectiveText = SOUNDING_MNEMONIC_STEP_LABEL;
       else if (quiz.objective === CONCEPT_BUBBLES_OBJECTIVE) objectiveText = CONCEPT_BUBBLES_STEP_LABEL;
       else if (quiz.objective === HEAR_TAP_OBJECTIVE) objectiveText = HEAR_TAP_STEP_LABEL;
+      else if (quiz.objective === LISTEN_SEQUENCE_OBJECTIVE) objectiveText = LISTEN_SEQUENCE_STEP_LABEL;
       else if (quiz.objective === TYPE3_OBJECTIVE) objectiveText = type3Writing(quiz);
       else if (quiz.objective === YUE_EXAMPLE_OBJECTIVE) objectiveText = YUE_EXAMPLE_STEP_LABEL;
       else if (quiz.objective === MIXED_PICK_OBJECTIVE) objectiveText = MIXED_PICK_STEP_LABEL;
@@ -6083,6 +6106,7 @@
       releaseRecorder();
       releaseSoundingAudio();
       releaseHearTapAudio();
+      releaseListenSequence();
       if (disposeHighlight) {
         disposeHighlight();
         disposeHighlight = null;
@@ -6400,6 +6424,142 @@
           }
         });
         body.appendChild(wrap);
+        return;
+      }
+
+      if (type === 'listen_sequence_tap') {
+        // Q46. Hear this step's one chunk, then tap its palace object.
+        // No next-chunk label, no chunk writing, and no sentence.
+        // The first step, the step after a correct tap, and the step after
+        // a restart all wait for the play button. Nothing autoplays.
+        // A correct tap that is not last does not show a correct mark.
+        // The last correct tap stays on this palace. It does not advance.
+        // A wrong tap follows Q11: show this step's box, then restart.
+        var revealMs = LISTEN_SEQUENCE_REVEAL_MS;
+        var fbListen = quiz.feedback || {};
+        if (fbListen.on_wrong_show_correct_position_seconds != null) {
+          var parsedRevealSec = Number(fbListen.on_wrong_show_correct_position_seconds);
+          if (parsedRevealSec > 0) revealMs = parsedRevealSec * 1000;
+        }
+        var playLabel =
+          quiz.playback && quiz.playback.play_button_label
+            ? String(quiz.playback.play_button_label)
+            : LISTEN_SEQUENCE_PLAY_LABEL;
+        var seq = slide.sequence || [];
+        var step = 0;
+        var heard = false;
+        var completed = false;
+        var revealLocked = false;
+        var hint = null;
+        body.appendChild(el('p', 'instruction', slide.instruction || LISTEN_SEQUENCE_INSTRUCTION));
+        var playBtn = el('button', 'btn btn-primary listen-sequence-play', playLabel);
+        playBtn.type = 'button';
+        var audio = document.createElement('audio');
+        audio.className = 'listen-sequence-audio';
+        audio.preload = 'auto';
+        audio.controls = false;
+        audio.setAttribute('aria-hidden', 'true');
+        listenSequenceAudio = audio;
+        var wrap = el('div', 'tap-wrap');
+        var img = document.createElement('img');
+        img.src = slide.image || '';
+        img.alt = '';
+        img.className = 'tap-img';
+        wrap.appendChild(img);
+        body.appendChild(playBtn);
+        body.appendChild(audio);
+        body.appendChild(wrap);
+
+        function currentStep() {
+          if (!seq.length) return null;
+          if (completed) return seq[seq.length - 1];
+          return seq[step] || null;
+        }
+
+        function clearHint() {
+          if (hint) {
+            hint.remove();
+            hint = null;
+          }
+        }
+
+        function showCorrectBox(target) {
+          clearHint();
+          var hs = target && target.hotspot;
+          if (!hs) return;
+          hint = el('div', 'hotspot-hint');
+          hint.style.left = hs.left + '%';
+          hint.style.top = hs.top + '%';
+          hint.style.width = hs.width + '%';
+          hint.style.height = hs.height + '%';
+          wrap.appendChild(hint);
+        }
+
+        function markHeard() {
+          if (completed || revealLocked) return;
+          heard = true;
+        }
+
+        function playCurrent() {
+          if (revealLocked) return;
+          var target = currentStep();
+          var url = target && target.audio_url ? String(target.audio_url) : '';
+          if (!url) return;
+          if (audio.getAttribute('src') !== url) {
+            audio.src = url;
+            audio.setAttribute('src', url);
+          }
+          try { audio.currentTime = 0; } catch (errTime) { /* replay starts at the beginning */ }
+          audio.playbackRate = 1;
+          var started = audio.play();
+          if (started && typeof started.then === 'function') {
+            started.then(markHeard, function () { /* a blocked play does not unlock the tap */ });
+          } else {
+            markHeard();
+          }
+        }
+
+        function resetSequence() {
+          revealLocked = false;
+          listenSequenceTimer = null;
+          clearHint();
+          step = 0;
+          completed = false;
+          heard = false;
+          try { audio.pause(); } catch (errPause) { /* the first step waits for 播放 */ }
+          feedback.textContent = '';
+          feedback.className = 'quiz-feedback';
+        }
+
+        playBtn.addEventListener('click', function () {
+          playCurrent();
+        });
+
+        img.addEventListener('click', function (evt) {
+          if (revealLocked || completed || !heard) return;
+          var target = seq[step];
+          if (!target) return;
+          if (target.hotspot && hitTest(img, evt, target.hotspot)) {
+            feedback.textContent = '';
+            feedback.className = 'quiz-feedback';
+            try { audio.pause(); } catch (errOk) { /* the next chunk waits for 播放 */ }
+            if (step >= seq.length - 1) {
+              completed = true;
+              heard = false;
+              return;
+            }
+            step++;
+            heard = false;
+          } else {
+            revealLocked = true;
+            heard = false;
+            showFail(LISTEN_SEQUENCE_FAIL_MESSAGE);
+            showCorrectBox(target);
+            try { audio.pause(); } catch (errWrong) { /* the reveal is the correct box */ }
+            if (listenSequenceTimer) clearTimeout(listenSequenceTimer);
+            listenSequenceTimer = setTimeout(resetSequence, revealMs);
+          }
+        });
         return;
       }
 
@@ -7448,6 +7608,12 @@
     CONTRAST_NEXT_MESSAGE: CONTRAST_NEXT_MESSAGE,
     CONTRAST_DONE_MESSAGE: CONTRAST_DONE_MESSAGE,
     CONTRAST_NEXT_DELAY_MS: CONTRAST_NEXT_DELAY_MS,
+    LISTEN_SEQUENCE_OBJECTIVE: LISTEN_SEQUENCE_OBJECTIVE,
+    LISTEN_SEQUENCE_STEP_LABEL: LISTEN_SEQUENCE_STEP_LABEL,
+    LISTEN_SEQUENCE_INSTRUCTION: LISTEN_SEQUENCE_INSTRUCTION,
+    LISTEN_SEQUENCE_PLAY_LABEL: LISTEN_SEQUENCE_PLAY_LABEL,
+    LISTEN_SEQUENCE_FAIL_MESSAGE: LISTEN_SEQUENCE_FAIL_MESSAGE,
+    LISTEN_SEQUENCE_REVEAL_MS: LISTEN_SEQUENCE_REVEAL_MS,
   };
 
   if (typeof module === 'object' && module.exports) {
