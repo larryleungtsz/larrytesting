@@ -10,15 +10,6 @@
       "chunk_id": 6,
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
       "file": "data/quizzes/pronunciation-contrast-aru-v1.json"
-    },
-    {
-      "quiz_id": "q46-listen-sequence-roji-v1",
-      "objective": "listen_sequence_training",
-      "kind": "passage",
-      "level": 1,
-      "variant": 1,
-      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
-      "file": "data/quizzes/q46-listen-sequence-roji-v1.json"
     }
   ]
 }
