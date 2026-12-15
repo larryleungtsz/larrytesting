@@ -2267,17 +2267,25 @@
     const wholeListen = !!opts.whole_listen;
     const wrap = el('div', 'audio-wrap');
     const audio = document.createElement('audio');
-    // Segment shadowing and Q8: custom button only (no native scrub).
-    audio.controls = !segmentShadow && !speaker && !wholeListen;
+    // Q4 sets hide_native so only its labeled demo button remains.
+    // Segment shadowing, speaker tiles, and Q8 already hide the native bar.
+    const hideNative = !!opts.hide_native;
+    audio.controls = !segmentShadow && !speaker && !wholeListen && !hideNative;
     audio.preload = 'auto';
     audio.src = src;
-    if (speaker) audio.setAttribute('aria-hidden', 'true');
+    if (speaker || hideNative) audio.setAttribute('aria-hidden', 'true');
+    if (hideNative) audio.className = 'q4-demo-audio';
     const fixedRate = segmentShadow ? 0.75 : opts.rate;
     if (fixedRate != null) audio.playbackRate = fixedRate;
     wrap.appendChild(audio);
 
     const btns = el('div', 'audio-btns');
-    const play = el('button', speaker ? 'btn group-play' : 'btn', segmentShadow ? '重播' : '播放');
+    const playLabel = opts.play_label ? String(opts.play_label) : (segmentShadow ? '重播' : '播放');
+    const play = el(
+      'button',
+      speaker ? 'btn group-play' : (hideNative ? 'btn q4-demo-play' : 'btn'),
+      playLabel
+    );
     play.type = 'button';
     if (speaker) play.setAttribute('aria-label', '播放音檔');
     let clipListener = null;
@@ -2306,8 +2314,8 @@
     });
     btns.appendChild(play);
 
-    // No speed picker for Q18 (fixed 0.75×), Q8 (fixed 2.0×), or speaker tiles.
-    if (!segmentShadow && !speaker && !wholeListen && opts.rate_options) {
+    // No speed picker for Q18 (fixed 0.75×), Q8 (fixed 2.0×), speaker tiles, or Q4.
+    if (!segmentShadow && !speaker && !wholeListen && !hideNative && opts.rate_options) {
       opts.rate_options.forEach((r) => {
         const b = el('button', 'btn btn-ghost', r + '×');
         b.type = 'button';
@@ -2356,8 +2364,17 @@
    * In-session shadow take. The Blob and object URL never leave this closure:
    * nothing is written to progress, timing, or sync snapshots, and the take is
    * not scored.
+   * Q22/Q23 and Q7 call this with no options: 開始錄音 stays a plain .btn
+   * and 完成跟讀 stays the primary button outside this function.
+   * Q4 passes focusRecordUntilTake. 開始錄音 is primary until one take
+   * finishes. A later 再錄一次 that has not stopped does not clear that
+   * finished take, so the record button stays plain and onCompletedTake
+   * has already run.
    */
-  function mountEphemeralRecorder(parent) {
+  function mountEphemeralRecorder(parent, opts) {
+    opts = opts || {};
+    var focusRecord = !!opts.focusRecordUntilTake;
+    var completedTake = false;
     var rec = null;
     var chunks = [];
     var objectUrl = null;
@@ -2366,6 +2383,10 @@
     var status = el('p', 'record-status', '錄音只留喺呢次練習，唔會儲存，亦唔會評分。');
     var btn = el('button', 'btn', '開始錄音');
     btn.type = 'button';
+    function setRecordPrimary(primary) {
+      btn.className = primary ? 'btn btn-primary' : 'btn';
+    }
+    if (focusRecord) setRecordPrimary(true);
     var playback = el('div', 'record-playback');
 
     function revoke() {
@@ -2386,6 +2407,7 @@
     function unsupported(msg) {
       status.textContent = msg;
       btn.textContent = '開始錄音';
+      if (focusRecord) setRecordPrimary(!completedTake);
     }
 
     btn.addEventListener('click', function () {
@@ -2429,10 +2451,14 @@
           playback.appendChild(audio);
           status.textContent = '可以重聽自己。錄音唔會儲存，亦唔會評分。';
           btn.textContent = '再錄一次';
+          completedTake = true;
+          if (focusRecord) setRecordPrimary(false);
+          if (typeof opts.onCompletedTake === 'function') opts.onCompletedTake();
         };
         rec.start();
         btn.textContent = '停止錄音';
         status.textContent = '錄音中…';
+        if (focusRecord) setRecordPrimary(!completedTake);
       }, function () {
         if (!disposed) unsupported('未開到咪。可以照跟讀，然後完成。');
       });
@@ -6883,6 +6909,12 @@
           audioOpts.start_sec = null;
           audioOpts.end_sec = null;
         }
+        // Q4 only. Q7 keeps the native bar and the plain 「播放」 label.
+        const wordShadow = !!(quiz && quiz.objective === 'word_shadowing_025');
+        if (wordShadow) {
+          audioOpts.hide_native = true;
+          audioOpts.play_label = '播放 0.25× 示範';
+        }
         // Q42 slide 1 instruction is locked empty. An empty string must not
         // fall back to 「請聆聽」. Every other audio slide keeps that fallback.
         const mnemonicListen = quiz && quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE && type === 'audio_listen';
@@ -6909,14 +6941,28 @@
         if (plan.record.enabled) {
           // Same temporary take as Q22/Q23. Not uploaded, not scored.
           // self_check is not read here, omitted or otherwise.
-          disposeRecorder = mountEphemeralRecorder(body);
-          const done = el('button', 'btn btn-primary', '完成跟讀');
+          // Q4: 完成跟讀 stays pressable with no take, and still passes.
+          // It is secondary until one take has finished, then primary.
+          // Q7 and whole-sentence shadowing keep 完成跟讀 primary from the start.
+          const done = el('button', wordShadow ? 'btn' : 'btn btn-primary', '完成跟讀');
           done.type = 'button';
           done.addEventListener('click', () => {
             idx++;
             renderSlide();
           });
-          body.appendChild(done);
+          disposeRecorder = mountEphemeralRecorder(body, wordShadow ? {
+            focusRecordUntilTake: true,
+            onCompletedTake: function () {
+              done.className = 'btn btn-primary';
+            },
+          } : null);
+          if (wordShadow) {
+            const gap = el('div', 'q4-shadow-gap');
+            gap.appendChild(done);
+            body.appendChild(gap);
+          } else {
+            body.appendChild(done);
+          }
           return;
         }
         // Q8 passes with 「繼續」. The button is on the slide immediately;
