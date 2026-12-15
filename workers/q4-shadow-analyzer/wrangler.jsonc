@@ -1,0 +1,15 @@
+{
+  // Source only. Do not deploy until GEMINI_API_KEY is set with
+  // `wrangler secret put GEMINI_API_KEY`. Without that secret this
+  // worker returns not_configured and does not invent an analysis.
+  "name": "q4-shadow-analyzer",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}

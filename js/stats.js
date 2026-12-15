@@ -184,6 +184,32 @@
     });
   }
 
+  function shadowAnalysisHtml(quiz) {
+    if (!Timing.shadowAnalysisPresentation) return '';
+    var view = Timing.shadowAnalysisPresentation(quiz);
+    if (!view) return '';
+    if (view.kind === 'ready') {
+      return (
+        '<div class="q4-analysis">' +
+        '<div class="q4-analysis-status">' +
+        escapeHtml(view.heading) +
+        ' · ' +
+        escapeHtml(view.status) +
+        '</div>' +
+        '<p class="q4-analysis-line">' +
+        escapeHtml(view.comment) +
+        '</p>' +
+        '<p class="q4-analysis-line">下次：' +
+        escapeHtml(view.hint) +
+        '</p>' +
+        '</div>'
+      );
+    }
+    var line = view.lines && view.lines.length ? view.lines[0] : '';
+    if (!line) return '';
+    return '<div class="q4-analysis muted">' + escapeHtml(line) + '</div>';
+  }
+
   function renderDetail(id, opts) {
     const s = Timing.getSession(id);
     if (!s) {
@@ -267,6 +293,7 @@
         } else if (time.note) {
           html += '<div class="muted stats-sub">' + escapeHtml(time.note) + '</div>';
         }
+        html += shadowAnalysisHtml(q);
         html += '</li>';
       });
       html += '</ol>';
@@ -302,6 +329,11 @@
   }
 
   renderAll();
+
+  window.addEventListener('storage', (ev) => {
+    if (!ev || ev.key !== Timing.KEY) return;
+    renderAll({ scroll: false });
+  });
 
   window.addEventListener('sentence-group-sync', () => {
     if (groupsLoaded && Progress.reconcileEnteredT1) {
