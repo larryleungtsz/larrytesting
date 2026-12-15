@@ -1345,17 +1345,17 @@ test('路地の stays on disk and keeps the three-bin ship audio', function () {
   const schedule = JSON.parse(read('data/schedule.json'));
   assert.strictEqual(manifest.quizzes.length, 11);
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
-  'gloss-palace-roji-1-v1',
-  'gloss-palace-roji-2-v1',
-  'gloss-palace-roji-3-v1',
-  'gloss-palace-roji-4-v1',
-  'gloss-palace-roji-5-v1',
-  'gloss-palace-roji-6-v1',
+  'meaning-object-roji-1-v1',
+  'meaning-object-roji-2-v1',
+  'meaning-object-roji-3-v1',
+  'meaning-object-roji-4-v1',
+  'meaning-object-roji-5-v1',
+  'meaning-object-chashu-shittori-8-v1',
   'pronunciation-contrast-aru-v1',
-  'gloss-palace-roji-7-v1',
-  'gloss-palace-roji-8-v1',
-  'gloss-palace-roji-9-v1',
-  'gloss-palace-roji-10-v1',
+  'meaning-object-roji-7-v1',
+  'meaning-object-roji-8-v1',
+  'meaning-object-roji-9-v1',
+  'meaning-object-roji-10-v1',
 ]);
   [
     'yifa-to-yue-example-goku-v1',
@@ -1918,7 +1918,7 @@ test('気を抜くと stays on disk and keeps the two-pole ship audio', function
       9: 'q45-kiwonukuto-object-description-to-meaning-v1',
       10: 'q45-miotoshiteshimau-object-description-to-meaning-v1',
     };
-    var expectedIds = ['gloss-palace-roji-' + chunkId + '-v1'];
+    var expectedIds = [chunkId === 6 ? 'meaning-object-chashu-shittori-8-v1' : 'meaning-object-roji-' + chunkId + '-v1'];
     if (chunkId === 6) expectedIds.push('pronunciation-contrast-aru-v1');
     assert.deepStrictEqual(rows.map(function (meta) { return meta.quiz_id; }), expectedIds);
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + q45ByChunk[chunkId] + '.json')));

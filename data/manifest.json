@@ -2,64 +2,58 @@
   "generated_at": null,
   "quizzes": [
     {
-      "quiz_id": "gloss-palace-roji-1-v1",
-      "objective": "gloss_to_palace_tap",
-      "kind": "chunk",
+      "quiz_id": "meaning-object-roji-1-v1",
+      "file": "data/quizzes/meaning-object-roji-1-v1.json",
+      "objective": "meaning_object_select_and_tap",
       "level": 1,
-      "variant": 1,
-      "chunk_id": 1,
+      "kind": "chunk",
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
-      "file": "data/quizzes/gloss-palace-roji-1-v1.json"
+      "chunk_id": 1
     },
     {
-      "quiz_id": "gloss-palace-roji-2-v1",
-      "objective": "gloss_to_palace_tap",
-      "kind": "chunk",
+      "quiz_id": "meaning-object-roji-2-v1",
+      "file": "data/quizzes/meaning-object-roji-2-v1.json",
+      "objective": "meaning_object_select_and_tap",
       "level": 1,
-      "variant": 1,
-      "chunk_id": 2,
+      "kind": "chunk",
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
-      "file": "data/quizzes/gloss-palace-roji-2-v1.json"
+      "chunk_id": 2
     },
     {
-      "quiz_id": "gloss-palace-roji-3-v1",
-      "objective": "gloss_to_palace_tap",
-      "kind": "chunk",
+      "quiz_id": "meaning-object-roji-3-v1",
+      "file": "data/quizzes/meaning-object-roji-3-v1.json",
+      "objective": "meaning_object_select_and_tap",
       "level": 1,
-      "variant": 1,
-      "chunk_id": 3,
+      "kind": "chunk",
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
-      "file": "data/quizzes/gloss-palace-roji-3-v1.json"
+      "chunk_id": 3
     },
     {
-      "quiz_id": "gloss-palace-roji-4-v1",
-      "objective": "gloss_to_palace_tap",
-      "kind": "chunk",
+      "quiz_id": "meaning-object-roji-4-v1",
+      "file": "data/quizzes/meaning-object-roji-4-v1.json",
+      "objective": "meaning_object_select_and_tap",
       "level": 1,
-      "variant": 1,
-      "chunk_id": 4,
+      "kind": "chunk",
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
-      "file": "data/quizzes/gloss-palace-roji-4-v1.json"
+      "chunk_id": 4
     },
     {
-      "quiz_id": "gloss-palace-roji-5-v1",
-      "objective": "gloss_to_palace_tap",
-      "kind": "chunk",
+      "quiz_id": "meaning-object-roji-5-v1",
+      "file": "data/quizzes/meaning-object-roji-5-v1.json",
+      "objective": "meaning_object_select_and_tap",
       "level": 1,
-      "variant": 1,
-      "chunk_id": 5,
+      "kind": "chunk",
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
-      "file": "data/quizzes/gloss-palace-roji-5-v1.json"
+      "chunk_id": 5
     },
     {
-      "quiz_id": "gloss-palace-roji-6-v1",
-      "objective": "gloss_to_palace_tap",
-      "kind": "chunk",
+      "quiz_id": "meaning-object-chashu-shittori-8-v1",
+      "file": "data/quizzes/meaning-object-chashu-shittori-8-v1.json",
+      "objective": "meaning_object_select_and_tap",
       "level": 1,
-      "variant": 1,
-      "chunk_id": 6,
+      "kind": "chunk",
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
-      "file": "data/quizzes/gloss-palace-roji-6-v1.json"
+      "chunk_id": 6
     },
     {
       "quiz_id": "pronunciation-contrast-aru-v1",
@@ -72,44 +66,40 @@
       "file": "data/quizzes/pronunciation-contrast-aru-v1.json"
     },
     {
-      "quiz_id": "gloss-palace-roji-7-v1",
-      "objective": "gloss_to_palace_tap",
-      "kind": "chunk",
+      "quiz_id": "meaning-object-roji-7-v1",
+      "file": "data/quizzes/meaning-object-roji-7-v1.json",
+      "objective": "meaning_object_select_and_tap",
       "level": 1,
-      "variant": 1,
-      "chunk_id": 7,
+      "kind": "chunk",
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
-      "file": "data/quizzes/gloss-palace-roji-7-v1.json"
+      "chunk_id": 7
     },
     {
-      "quiz_id": "gloss-palace-roji-8-v1",
-      "objective": "gloss_to_palace_tap",
-      "kind": "chunk",
+      "quiz_id": "meaning-object-roji-8-v1",
+      "file": "data/quizzes/meaning-object-roji-8-v1.json",
+      "objective": "meaning_object_select_and_tap",
       "level": 1,
-      "variant": 1,
-      "chunk_id": 8,
+      "kind": "chunk",
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
-      "file": "data/quizzes/gloss-palace-roji-8-v1.json"
+      "chunk_id": 8
     },
     {
-      "quiz_id": "gloss-palace-roji-9-v1",
-      "objective": "gloss_to_palace_tap",
-      "kind": "chunk",
+      "quiz_id": "meaning-object-roji-9-v1",
+      "file": "data/quizzes/meaning-object-roji-9-v1.json",
+      "objective": "meaning_object_select_and_tap",
       "level": 1,
-      "variant": 1,
-      "chunk_id": 9,
+      "kind": "chunk",
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
-      "file": "data/quizzes/gloss-palace-roji-9-v1.json"
+      "chunk_id": 9
     },
     {
-      "quiz_id": "gloss-palace-roji-10-v1",
-      "objective": "gloss_to_palace_tap",
-      "kind": "chunk",
+      "quiz_id": "meaning-object-roji-10-v1",
+      "file": "data/quizzes/meaning-object-roji-10-v1.json",
+      "objective": "meaning_object_select_and_tap",
       "level": 1,
-      "variant": 1,
-      "chunk_id": 10,
+      "kind": "chunk",
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
-      "file": "data/quizzes/gloss-palace-roji-10-v1.json"
+      "chunk_id": 10
     }
   ]
 }
