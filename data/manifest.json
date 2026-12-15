@@ -2,58 +2,49 @@
   "generated_at": null,
   "quizzes": [
     {
-      "quiz_id": "meaning-object-roji-1-v1",
-      "file": "data/quizzes/meaning-object-roji-1-v1.json",
-      "objective": "meaning_object_select_and_tap",
+      "quiz_id": "shadow-025-roji-1-v1",
+      "file": "data/quizzes/shadow-025-roji-1-v1.json",
+      "objective": "word_shadowing_025",
       "level": 1,
       "kind": "chunk",
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
       "chunk_id": 1
     },
     {
-      "quiz_id": "meaning-object-roji-2-v1",
-      "file": "data/quizzes/meaning-object-roji-2-v1.json",
-      "objective": "meaning_object_select_and_tap",
+      "quiz_id": "shadow-025-roji-2-v1",
+      "file": "data/quizzes/shadow-025-roji-2-v1.json",
+      "objective": "word_shadowing_025",
       "level": 1,
       "kind": "chunk",
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
       "chunk_id": 2
     },
     {
-      "quiz_id": "meaning-object-roji-3-v1",
-      "file": "data/quizzes/meaning-object-roji-3-v1.json",
-      "objective": "meaning_object_select_and_tap",
+      "quiz_id": "shadow-025-roji-3-v1",
+      "file": "data/quizzes/shadow-025-roji-3-v1.json",
+      "objective": "word_shadowing_025",
       "level": 1,
       "kind": "chunk",
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
       "chunk_id": 3
     },
     {
-      "quiz_id": "meaning-object-roji-4-v1",
-      "file": "data/quizzes/meaning-object-roji-4-v1.json",
-      "objective": "meaning_object_select_and_tap",
+      "quiz_id": "shadow-025-roji-4-v1",
+      "file": "data/quizzes/shadow-025-roji-4-v1.json",
+      "objective": "word_shadowing_025",
       "level": 1,
       "kind": "chunk",
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
       "chunk_id": 4
     },
     {
-      "quiz_id": "meaning-object-roji-5-v1",
-      "file": "data/quizzes/meaning-object-roji-5-v1.json",
-      "objective": "meaning_object_select_and_tap",
+      "quiz_id": "shadow-025-roji-5-v1",
+      "file": "data/quizzes/shadow-025-roji-5-v1.json",
+      "objective": "word_shadowing_025",
       "level": 1,
       "kind": "chunk",
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
       "chunk_id": 5
-    },
-    {
-      "quiz_id": "meaning-object-chashu-shittori-8-v1",
-      "file": "data/quizzes/meaning-object-chashu-shittori-8-v1.json",
-      "objective": "meaning_object_select_and_tap",
-      "level": 1,
-      "kind": "chunk",
-      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
-      "chunk_id": 6
     },
     {
       "quiz_id": "pronunciation-contrast-aru-v1",
@@ -66,36 +57,45 @@
       "file": "data/quizzes/pronunciation-contrast-aru-v1.json"
     },
     {
-      "quiz_id": "meaning-object-roji-7-v1",
-      "file": "data/quizzes/meaning-object-roji-7-v1.json",
-      "objective": "meaning_object_select_and_tap",
+      "quiz_id": "shadow-025-chashu-shittori-8-v1",
+      "file": "data/quizzes/shadow-025-chashu-shittori-8-v1.json",
+      "objective": "word_shadowing_025",
+      "level": 1,
+      "kind": "chunk",
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "chunk_id": 6
+    },
+    {
+      "quiz_id": "shadow-025-roji-7-v1",
+      "file": "data/quizzes/shadow-025-roji-7-v1.json",
+      "objective": "word_shadowing_025",
       "level": 1,
       "kind": "chunk",
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
       "chunk_id": 7
     },
     {
-      "quiz_id": "meaning-object-roji-8-v1",
-      "file": "data/quizzes/meaning-object-roji-8-v1.json",
-      "objective": "meaning_object_select_and_tap",
+      "quiz_id": "shadow-025-roji-8-v1",
+      "file": "data/quizzes/shadow-025-roji-8-v1.json",
+      "objective": "word_shadowing_025",
       "level": 1,
       "kind": "chunk",
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
       "chunk_id": 8
     },
     {
-      "quiz_id": "meaning-object-roji-9-v1",
-      "file": "data/quizzes/meaning-object-roji-9-v1.json",
-      "objective": "meaning_object_select_and_tap",
+      "quiz_id": "shadow-025-roji-9-v1",
+      "file": "data/quizzes/shadow-025-roji-9-v1.json",
+      "objective": "word_shadowing_025",
       "level": 1,
       "kind": "chunk",
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
       "chunk_id": 9
     },
     {
-      "quiz_id": "meaning-object-roji-10-v1",
-      "file": "data/quizzes/meaning-object-roji-10-v1.json",
-      "objective": "meaning_object_select_and_tap",
+      "quiz_id": "shadow-025-roji-10-v1",
+      "file": "data/quizzes/shadow-025-roji-10-v1.json",
+      "objective": "word_shadowing_025",
       "level": 1,
       "kind": "chunk",
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",

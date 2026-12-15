@@ -1,8 +1,7 @@
 /**
- * Q3 meaning_object_select_and_tap is on goku-semai-roji.
+ * Q3 meaning_object_select_and_tap stays on disk and off goku-semai-roji.
  * Nine roji files plus the official shared ある row. No meaning-object-roji-6.
  * Quiz JSON is the official sentence-group file, byte for byte.
- * Official level is already 1, and T01 is already on the schedule.
  * pronunciation-contrast-aru-v1 stays. Q1, Q2, and Q39–Q46 stay off the manifest.
  *   node test/meaning-object-select-and-tap.test.js
  */
@@ -17,19 +16,18 @@ const root = path.join(__dirname, '..');
 const QuizRunner = require(path.join(root, 'js/quiz-runner.js'));
 const Schedule = require(path.join(root, 'js/schedule.js'));
 
-const CACHE = '20261215q3on';
+const CACHE = '20261216q4on';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const CHASHU_SENTENCE = '叉焼はめっちゃしっとりしてて、味も濃厚。ちょっと焦げ目もある。';
 const CHUNKS = ['極く', '狭い', '路地の', '奥に', 'ひっそりと', 'ある', '店で', '少しでも', '気を抜くと', '見落としてしまう'];
 const SHARED_ID = 'meaning-object-chashu-shittori-8-v1';
-const LIVE = [
+const Q3_IDS = [
   'meaning-object-roji-1-v1',
   'meaning-object-roji-2-v1',
   'meaning-object-roji-3-v1',
   'meaning-object-roji-4-v1',
   'meaning-object-roji-5-v1',
   SHARED_ID,
-  'pronunciation-contrast-aru-v1',
   'meaning-object-roji-7-v1',
   'meaning-object-roji-8-v1',
   'meaning-object-roji-9-v1',
@@ -71,32 +69,17 @@ function fileFor(n) {
   return 'data/quizzes/meaning-object-roji-' + n + '-v1.json';
 }
 
-function freshDue(manifest, schedule) {
-  const now = Date.parse('2026-12-15T12:00:00+08:00');
-  const fresh = { stageIndex: 0, lastCompletedAt: null };
-  const due = manifest.quizzes.filter(function (meta) {
-    return Schedule.dueStages({
-      objective: meta.objective,
-      kind: meta.kind,
-      schedule: schedule,
-      chunkState: fresh,
-      completedStages: [],
-      now: now,
-      admitted: true,
-      skipped: false,
-    }).length > 0;
-  });
-  due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
-  return due.map(function (meta) { return meta.quiz_id; });
-}
-
-test('a fresh open shows ten Q3 quizzes around the ある contrast quiz', function () {
+test('ten official Q3 quizzes stay on disk and off the manifest', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
   const groups = JSON.parse(read('data/groups.json'));
   assert.strictEqual(groups.groups[0].slug, 'goku-semai-roji');
-  assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), LIVE);
+  Q3_IDS.forEach(function (id) {
+    assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
+    assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
+  });
   assert.ok(!fs.existsSync(path.join(root, 'data/quizzes/meaning-object-roji-6-v1.json')));
+  assert.ok(!manifest.quizzes.some(function (meta) { return meta.objective === 'meaning_object_select_and_tap'; }));
   assert.deepStrictEqual(schedule.chunk_schedule.meaning_object_select_and_tap, [
     'T01', 'T02', 'T03', 'T1', 'T3', 'T6',
   ]);
@@ -106,7 +89,7 @@ test('a fresh open shows ten Q3 quizzes around the ある contrast quiz', functi
     schedule: schedule,
     chunkState: { stageIndex: 0, lastCompletedAt: null },
     completedStages: [],
-    now: Date.parse('2026-12-15T12:00:00+08:00'),
+    now: Date.parse('2026-12-16T12:00:00+08:00'),
     admitted: true,
     skipped: false,
   }), ['T01']);
@@ -120,7 +103,7 @@ test('a fresh open shows ten Q3 quizzes around the ある contrast quiz', functi
     schedule: withoutT01,
     chunkState: { stageIndex: 0, lastCompletedAt: null },
     completedStages: [],
-    now: Date.parse('2026-12-15T12:00:00+08:00'),
+    now: Date.parse('2026-12-16T12:00:00+08:00'),
     admitted: true,
     skipped: false,
   }), []);
@@ -130,17 +113,8 @@ test('a fresh open shows ten Q3 quizzes around the ある contrast quiz', functi
     }), prefix);
   });
   assert.ok(!manifest.quizzes.some(function (meta) { return meta.sentence === CHASHU_SENTENCE; }));
-  const sharedRows = manifest.quizzes.filter(function (meta) { return meta.quiz_id === SHARED_ID; });
-  assert.strictEqual(sharedRows.length, 1);
-  assert.deepStrictEqual(sharedRows[0], {
-    quiz_id: SHARED_ID,
-    file: 'data/quizzes/' + SHARED_ID + '.json',
-    objective: 'meaning_object_select_and_tap',
-    level: 1,
-    kind: 'chunk',
-    sentence: SENTENCE,
-    chunk_id: 6,
-  });
+  const aru = manifest.quizzes.filter(function (meta) { return meta.quiz_id === 'pronunciation-contrast-aru-v1'; });
+  assert.strictEqual(aru.length, 1);
   CHUNKS.forEach(function (text, index) {
     const n = index + 1;
     const rel = fileFor(n);
@@ -148,7 +122,7 @@ test('a fresh open shows ten Q3 quizzes around the ある contrast quiz', functi
     const hash = crypto.createHash('sha256').update(raw).digest('hex');
     assert.strictEqual(hash, SHA256[n], rel);
     const quiz = JSON.parse(raw.toString('utf8'));
-    const meta = manifest.quizzes.filter(function (row) { return row.file === rel; })[0];
+    const meta = manifest.quizzes.filter(function (row) { return row.quiz_id === quiz.quiz_id; })[0];
     assert.strictEqual(quiz.objective, 'meaning_object_select_and_tap');
     assert.strictEqual(quiz.level, 1);
     assert.strictEqual(quiz.chunk.text, text);
@@ -157,12 +131,7 @@ test('a fresh open shows ten Q3 quizzes around the ある contrast quiz', functi
     assert.notStrictEqual(quiz.slides[0].text, text);
     assert.strictEqual(quiz.slides[1].type, 'tap');
     assert.deepStrictEqual(quiz.feedback, { on_wrong: 'show_correct_box' });
-    assert.strictEqual(meta.objective, 'meaning_object_select_and_tap');
-    assert.strictEqual(meta.kind, 'chunk');
-    assert.strictEqual(meta.level, 1);
-    assert.strictEqual(meta.chunk_id, n);
-    assert.strictEqual(meta.sentence, SENTENCE);
-    assert.strictEqual(meta.file, rel);
+    assert.strictEqual(meta, undefined);
     if (n === 6) {
       assert.strictEqual(quiz.quiz_id, SHARED_ID);
       assert.strictEqual(quiz.chunk.id, 8);
@@ -174,18 +143,31 @@ test('a fresh open shows ten Q3 quizzes around the ある contrast quiz', functi
     }
     assert.deepStrictEqual(QuizRunner.prepareSlides(quiz), quiz.slides);
   });
-  assert.deepStrictEqual(freshDue(manifest, schedule), LIVE);
-  const raised = JSON.parse(JSON.stringify(manifest));
-  raised.quizzes.forEach(function (meta) {
-    if (meta.objective === 'meaning_object_select_and_tap') meta.level = 2;
+  const now = Date.parse('2026-12-16T12:00:00+08:00');
+  const fresh = { stageIndex: 0, lastCompletedAt: null };
+  const due = manifest.quizzes.filter(function (meta) {
+    return Schedule.dueStages({
+      objective: meta.objective,
+      kind: meta.kind,
+      schedule: schedule,
+      chunkState: fresh,
+      completedStages: [],
+      now: now,
+      admitted: true,
+      skipped: false,
+    }).length > 0;
   });
-  assert.strictEqual(freshDue(raised, schedule)[0], 'pronunciation-contrast-aru-v1');
+  Q3_IDS.forEach(function (id) {
+    assert.ok(due.every(function (meta) { return meta.quiz_id !== id; }), id);
+  });
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
   const how = read('README.md').split('\n').filter(function (line) {
-    return line.indexOf('Q3 `meaning_object_select_and_tap`') !== -1 && line.indexOf('已登記') !== -1;
+    return line.indexOf('Q3 `meaning_object_select_and_tap`') !== -1 && line.indexOf('暫時下架') !== -1;
   });
   assert.strictEqual(how.length, 1);
+  assert.ok(how[0].indexOf('已登記') === -1);
+  assert.ok(how[0].indexOf('冇寫入 `data/manifest.json`') !== -1);
   assert.ok(how[0].indexOf(CACHE) !== -1);
   assert.ok(how[0].indexOf('pronunciation-contrast-aru-v1') !== -1);
   assert.ok(how[0].indexOf('T01') !== -1);

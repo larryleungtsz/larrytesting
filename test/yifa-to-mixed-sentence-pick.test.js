@@ -60,7 +60,7 @@ function read(rel) {
 
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const PROMPT = '以下邊個正確';
-const CACHE = '20261215q3on';
+const CACHE = '20261216q4on';
 const FAIL = '情況不對';
 const TITLE = '譯法 → 揀返日廣混合句';
 const CHUNKS = [
@@ -77,30 +77,30 @@ const CHUNKS = [
 ];
 const PICK_IDS = CHUNKS.map(function (row) { return 'q37-' + row[0] + '-mixed-pick-v2'; });
 const MANIFEST_IDS = [
-  'meaning-object-roji-1-v1',
-  'meaning-object-roji-2-v1',
-  'meaning-object-roji-3-v1',
-  'meaning-object-roji-4-v1',
-  'meaning-object-roji-5-v1',
-  'meaning-object-chashu-shittori-8-v1',
+  'shadow-025-roji-1-v1',
+  'shadow-025-roji-2-v1',
+  'shadow-025-roji-3-v1',
+  'shadow-025-roji-4-v1',
+  'shadow-025-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'meaning-object-roji-7-v1',
-  'meaning-object-roji-8-v1',
-  'meaning-object-roji-9-v1',
-  'meaning-object-roji-10-v1',
+  'shadow-025-chashu-shittori-8-v1',
+  'shadow-025-roji-7-v1',
+  'shadow-025-roji-8-v1',
+  'shadow-025-roji-9-v1',
+  'shadow-025-roji-10-v1',
 ];
 const PRACTICE_IDS = [
-  'meaning-object-roji-1-v1',
-  'meaning-object-roji-2-v1',
-  'meaning-object-roji-3-v1',
-  'meaning-object-roji-4-v1',
-  'meaning-object-roji-5-v1',
-  'meaning-object-chashu-shittori-8-v1',
+  'shadow-025-roji-1-v1',
+  'shadow-025-roji-2-v1',
+  'shadow-025-roji-3-v1',
+  'shadow-025-roji-4-v1',
+  'shadow-025-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'meaning-object-roji-7-v1',
-  'meaning-object-roji-8-v1',
-  'meaning-object-roji-9-v1',
-  'meaning-object-roji-10-v1',
+  'shadow-025-chashu-shittori-8-v1',
+  'shadow-025-roji-7-v1',
+  'shadow-025-roji-8-v1',
+  'shadow-025-roji-9-v1',
+  'shadow-025-roji-10-v1',
 ];
 const CLASSIFY_IDS = CHUNKS.map(function (row) { return 'q37-' + row[0] + '-mixed-classify-v1'; });
 
@@ -605,7 +605,7 @@ test('each drawn k passes only the exact correct set, and the last page finishes
   }, Promise.resolve());
 });
 
-test('a fresh practice queue is ten Q3 quizzes and ある Q33; Q40, Q39, and the ten pick quizzes stay off', function () {
+test('a fresh practice queue is ten Q4 quizzes and ある Q33; Q40, Q39, and the ten pick quizzes stay off', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
   const now = Date.parse('2026-12-08T12:00:00+08:00');

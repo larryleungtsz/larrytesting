@@ -3,7 +3,7 @@
  * Q32 form_familiarity, Q34 yifa_to_spoken_target, Q36
  * yifa_to_yue_example, Q37 yifa_to_mixed_sentence_pick, and Q37
  * mixed_sentence_to_yifa_classification stay on disk and out of the
- * manifest. The practice queue serves the ten Q3 meaning-object quizzes and pronunciation-contrast-aru-v1 for ある.
+ * manifest. The practice queue serves the ten Q4 word-shadowing quizzes and pronunciation-contrast-aru-v1 for ある.
  * The ten Q42 sounding_to_sounding_mnemonic JSON files stay on disk and out of the
  * manifest. The ten Q41 sounding_to_meaning JSON files stay on disk and out of the
  * manifest. The ten Q40 mixed_stem_to_chunk_meaning JSON files stay on disk and out of the
@@ -367,6 +367,16 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     'meaning-object-roji-8-v1.json',
     'meaning-object-roji-9-v1.json',
     'meaning-object-roji-10-v1.json',
+    'shadow-025-chashu-shittori-8-v1.json',
+    'shadow-025-roji-1-v1.json',
+    'shadow-025-roji-2-v1.json',
+    'shadow-025-roji-3-v1.json',
+    'shadow-025-roji-4-v1.json',
+    'shadow-025-roji-5-v1.json',
+    'shadow-025-roji-7-v1.json',
+    'shadow-025-roji-8-v1.json',
+    'shadow-025-roji-9-v1.json',
+    'shadow-025-roji-10-v1.json',
     'loci-roji-1-v1.json',
     'loci-roji-2-v1.json',
     'loci-roji-3-v1.json',
@@ -588,17 +598,17 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
   });
   assert.strictEqual(due.length, 11);
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
-  'meaning-object-roji-1-v1',
-  'meaning-object-roji-2-v1',
-  'meaning-object-roji-3-v1',
-  'meaning-object-roji-4-v1',
-  'meaning-object-roji-5-v1',
-  'meaning-object-chashu-shittori-8-v1',
+  'shadow-025-roji-1-v1',
+  'shadow-025-roji-2-v1',
+  'shadow-025-roji-3-v1',
+  'shadow-025-roji-4-v1',
+  'shadow-025-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'meaning-object-roji-7-v1',
-  'meaning-object-roji-8-v1',
-  'meaning-object-roji-9-v1',
-  'meaning-object-roji-10-v1',
+  'shadow-025-chashu-shittori-8-v1',
+  'shadow-025-roji-7-v1',
+  'shadow-025-roji-8-v1',
+  'shadow-025-roji-9-v1',
+  'shadow-025-roji-10-v1',
 ]);
   q36Ids.forEach(function (id) {
     assert.ok(due.every(function (meta) { return meta.quiz_id !== id; }), id);
@@ -617,17 +627,17 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     return Schedule.compareDueQueueItems({ meta: a }, { meta: b });
   });
   assert.deepStrictEqual(practice.map(function (meta) { return meta.quiz_id; }), [
-  'meaning-object-roji-1-v1',
-  'meaning-object-roji-2-v1',
-  'meaning-object-roji-3-v1',
-  'meaning-object-roji-4-v1',
-  'meaning-object-roji-5-v1',
-  'meaning-object-chashu-shittori-8-v1',
+  'shadow-025-roji-1-v1',
+  'shadow-025-roji-2-v1',
+  'shadow-025-roji-3-v1',
+  'shadow-025-roji-4-v1',
+  'shadow-025-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'meaning-object-roji-7-v1',
-  'meaning-object-roji-8-v1',
-  'meaning-object-roji-9-v1',
-  'meaning-object-roji-10-v1',
+  'shadow-025-chashu-shittori-8-v1',
+  'shadow-025-roji-7-v1',
+  'shadow-025-roji-8-v1',
+  'shadow-025-roji-9-v1',
+  'shadow-025-roji-10-v1',
 ]);
   assert.ok(!practice.some(function (meta) { return meta.objective === 'name_to_spoken_target'; }));
   assert.ok(Schedule.compareObjectives('yifa_to_spoken_target', 'pronunciation_contrast') < 0);
@@ -679,7 +689,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
   assert.ok(readme.indexOf('js/sync-config.js') !== -1);
 });
 
-test('fresh queue is ten Q3 quizzes and ある Q33; Q46, Q45, Q44, Q43, Q42, Q41, Q40, Q39, Q38 palace, Q37 pick, classify, Q36, the other Q33s, Q35, and Q34 stay out', function () {
+test('fresh queue is ten Q4 quizzes and ある Q33; Q46, Q45, Q44, Q43, Q42, Q41, Q40, Q39, Q38 palace, Q37 pick, classify, Q36, the other Q33s, Q35, and Q34 stay out', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
   const now = Date.parse('2026-12-07T12:00:00+08:00');
@@ -726,17 +736,17 @@ test('fresh queue is ten Q3 quizzes and ある Q33; Q46, Q45, Q44, Q43, Q42, Q41
     return due.map(function (meta) { return meta.quiz_id; });
   }
   const liveQueue = [
-  'meaning-object-roji-1-v1',
-  'meaning-object-roji-2-v1',
-  'meaning-object-roji-3-v1',
-  'meaning-object-roji-4-v1',
-  'meaning-object-roji-5-v1',
-  'meaning-object-chashu-shittori-8-v1',
+  'shadow-025-roji-1-v1',
+  'shadow-025-roji-2-v1',
+  'shadow-025-roji-3-v1',
+  'shadow-025-roji-4-v1',
+  'shadow-025-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'meaning-object-roji-7-v1',
-  'meaning-object-roji-8-v1',
-  'meaning-object-roji-9-v1',
-  'meaning-object-roji-10-v1',
+  'shadow-025-chashu-shittori-8-v1',
+  'shadow-025-roji-7-v1',
+  'shadow-025-roji-8-v1',
+  'shadow-025-roji-9-v1',
+  'shadow-025-roji-10-v1',
 ];
   assert.deepStrictEqual(queue('fresh'), liveQueue);
   assert.deepStrictEqual(queue('t1'), liveQueue);
@@ -843,7 +853,7 @@ test('fresh queue is ten Q3 quizzes and ある Q33; Q46, Q45, Q44, Q43, Q42, Q41
       skipped: false,
     }).length > 0;
   });
-  assert.deepStrictEqual(chunk1Due.map(function (meta) { return meta.quiz_id; }), ['meaning-object-roji-1-v1']);
+  assert.deepStrictEqual(chunk1Due.map(function (meta) { return meta.quiz_id; }), ['shadow-025-roji-1-v1']);
   [
     'q45-goku-object-description-to-meaning-v1',
     'q45-semai-object-description-to-meaning-v1',
