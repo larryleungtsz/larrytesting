@@ -1255,7 +1255,8 @@ test('locked Q32 help copy is in the runner and the demo video is gone', functio
   assert.ok(!hasBytes(runnerBuf, 'website-manager-q32-help-seen-v1-test'));
   assert.ok(hasBytes(runnerBuf, 'website-manager-q32-help-seen-v2-test'));
   assert.ok(!hasBytes(runnerBuf, "createElement('video')"));
-  assert.ok(!hasBytes(runnerBuf, OLD_DEMO_LABEL));
+  // Q4's one demo button is 「播放 0.25× 示範」. Any other 示範 is still the old Q32 label.
+  assert.ok(runnerBuf.toString('utf8').split('播放 0.25× 示範').join('').indexOf(OLD_DEMO_LABEL) === -1);
   ['FORM_DEMO_SRC', 'FORM_DEMO_SEEN_KEY', 'FORM_DEMO_PLAY_SRC', 'FORM_DEMO_LABEL', 'form-demo-video'].forEach(function (token) {
     assert.ok(!hasBytes(runnerBuf, token), token);
   });
@@ -1263,11 +1264,11 @@ test('locked Q32 help copy is in the runner and the demo video is gone', functio
   const html = read('group.html');
   const scripts = html.match(/<script src="[^"]+"><\/script>/g);
   assert.ok(scripts && scripts.length);
-  assert.ok(scripts.some(function (tag) { return tag.indexOf('js/quiz-runner.js?v=20261216q4on') !== -1; }));
+  assert.ok(scripts.some(function (tag) { return tag.indexOf('js/quiz-runner.js?v=20261216q4focus') !== -1; }));
   assert.ok(html.indexOf('js/quiz-runner.js?v=20261208q37pickv2') === -1);
   assert.ok(html.indexOf('js/quiz-runner.js?v=20261208q37mixed') === -1);
   assert.ok(html.indexOf('js/quiz-runner.js?v=20261208q36blank') === -1);
-  assert.ok(html.indexOf('css/app.css?v=20261216q4on') !== -1);
+  assert.ok(html.indexOf('css/app.css?v=20261216q4focus') !== -1);
   assert.ok(html.indexOf('css/app.css?v=20261208q37pickv2') === -1);
   assert.ok(html.indexOf('css/app.css?v=20261208q37mixed') === -1);
   assert.ok(html.indexOf('css/app.css?v=20261211q34marks') === -1);
@@ -1299,7 +1300,7 @@ test('locked Q32 help copy is in the runner and the demo video is gone', functio
   assert.ok(readme.indexOf('放手先檢查') === -1);
   assert.ok(readme.indexOf('冇「' + SUBMIT_LABEL + '」按鈕') === -1);
   assert.ok(readme.indexOf('website-manager-q32-demo-seen-v1-test') === -1);
-  assert.ok(readme.indexOf(OLD_DEMO_LABEL) === -1);
+  assert.ok(readme.split('播放 0.25× 示範').join('').indexOf(OLD_DEMO_LABEL) === -1);
   assert.ok(readme.indexOf('q32-form-familiarity-demo') === -1);
   function walk(dir, out) {
     fs.readdirSync(dir).forEach(function (name) {

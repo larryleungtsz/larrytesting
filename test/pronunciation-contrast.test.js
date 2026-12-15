@@ -690,6 +690,16 @@ test('two classification slides share the draw and do not reveal a wrong bin', f
   }
 });
 
+function hasClass(node, name) {
+  return !!node && String(node.className || '').split(/\s+/).indexOf(name) !== -1;
+}
+
+function buttonText(root, text) {
+  return find(root, function (node) {
+    return node.tagName === 'BUTTON' && node.textContent === text;
+  });
+}
+
 test('Q4 0.25 playback still waits for 完成跟讀 and does not auto-advance', function () {
   installDom();
   const root = document.createElement('div');
@@ -708,6 +718,20 @@ test('Q4 0.25 playback still waits for 完成跟讀 and does not auto-advance', 
   }, root, { onPass: function () { passed += 1; } });
   const audio = audioOf(root);
   assert.strictEqual(audio.playbackRate, 0.25);
+  assert.strictEqual(audio.controls, false);
+  assert.strictEqual(audio.className, 'q4-demo-audio');
+  const play = buttonText(root, '播放 0.25× 示範');
+  assert.ok(play);
+  assert.ok(hasClass(play, 'q4-demo-play'));
+  assert.ok(!buttonText(root, '播放'));
+  assert.ok(!buttonText(root, '0.25×'));
+  const record = buttonText(root, '開始錄音');
+  const done = buttonText(root, '完成跟讀');
+  assert.ok(hasClass(record, 'btn-primary'));
+  assert.ok(!hasClass(done, 'btn-primary'));
+  assert.strictEqual(done.disabled, false);
+  assert.ok(find(root, function (node) { return node.className === 'q4-shadow-gap'; }));
+  assert.strictEqual(done.parentNode.className, 'q4-shadow-gap');
   fire(audio, 'ended');
   assert.strictEqual(passed, 0);
   assert.ok(find(root, function (node) { return node.textContent === '完成跟讀'; }));
@@ -716,7 +740,7 @@ test('Q4 0.25 playback still waits for 完成跟讀 and does not auto-advance', 
   const prevTimeout = global.setTimeout;
   global.setTimeout = function (fn) { fn(); return 0; };
   try {
-    click(find(root, function (node) { return node.textContent === '完成跟讀'; }));
+    click(done);
     assert.strictEqual(passed, 1);
     const q4Feedback = find(root, function (node) {
       return node.className && node.className.indexOf('quiz-feedback') !== -1;
@@ -725,6 +749,206 @@ test('Q4 0.25 playback still waits for 完成跟讀 and does not auto-advance', 
   } finally {
     global.setTimeout = prevTimeout;
   }
+});
+
+function installShadowRecorder() {
+  function FakeRecorder(stream, opts) {
+    this.stream = stream;
+    this.mimeType = (opts && opts.mimeType) || '';
+    this.state = 'inactive';
+    this.ondataavailable = null;
+    this.onstop = null;
+  }
+  FakeRecorder.isTypeSupported = function (type) { return type === 'audio/webm'; };
+  FakeRecorder.prototype.start = function () { this.state = 'recording'; };
+  FakeRecorder.prototype.stop = function () {
+    this.state = 'inactive';
+    const blob = new Blob(['take'], { type: 'audio/webm' });
+    if (this.ondataavailable) this.ondataavailable({ data: blob });
+    if (this.onstop) this.onstop();
+  };
+  const prevRecorder = global.MediaRecorder;
+  const prevCreate = URL.createObjectURL;
+  const prevRevoke = URL.revokeObjectURL;
+  const prevNav = Object.getOwnPropertyDescriptor(global, 'navigator');
+  global.MediaRecorder = FakeRecorder;
+  URL.createObjectURL = function () { return 'blob:q4-take'; };
+  URL.revokeObjectURL = function () {};
+  Object.defineProperty(global, 'navigator', {
+    configurable: true,
+    writable: true,
+    value: {
+      mediaDevices: {
+        getUserMedia: function () {
+          const stream = { getTracks: function () { return [{ stop: function () {} }]; } };
+          return {
+            then: function (ok, err) {
+              try { ok(stream); } catch (e) { if (err) err(e); }
+            },
+          };
+        },
+      },
+    },
+  });
+  return function restore() {
+    if (prevRecorder === undefined) delete global.MediaRecorder;
+    else global.MediaRecorder = prevRecorder;
+    URL.createObjectURL = prevCreate;
+    URL.revokeObjectURL = prevRevoke;
+    if (prevNav) Object.defineProperty(global, 'navigator', prevNav);
+    else delete global.navigator;
+  };
+}
+
+test('Q4 keeps one 0.25× demo button, and 完成跟讀 is primary only after a finished take', function () {
+  installDom();
+  const restore = installShadowRecorder();
+  try {
+    const quiz = JSON.parse(read('data/quizzes/shadow-025-roji-1-v1.json'));
+    const root = document.createElement('div');
+    let passed = 0;
+    QuizRunner.run(quiz, root, { onPass: function () { passed += 1; } });
+    const status = find(root, function (node) { return node.className === 'quiz-status'; });
+    assert.strictEqual(status.textContent, 'word_shadowing_025 · Level 1 · 步驟 1/1');
+    const instruction = find(root, function (node) { return node.className === 'instruction'; });
+    assert.strictEqual(instruction.textContent, '請聽 0.25× 詞塊示範，然後開始錄音跟讀。');
+    const demo = find(root, function (node) { return node.className === 'q4-demo-audio'; });
+    let plays = 0;
+    demo.play = function () { plays += 1; };
+    click(buttonText(root, '播放 0.25× 示範'));
+    assert.strictEqual(plays, 1);
+    assert.strictEqual(demo.playbackRate, 0.25);
+    assert.strictEqual(demo.controls, false);
+    assert.strictEqual(findAll(root, function (node) { return node.tagName === 'AUDIO'; }).length, 1);
+    assert.ok(!buttonText(root, '播放'));
+    assert.ok(!buttonText(root, '0.25×'));
+    assert.ok(!buttonText(root, '0.5×'));
+    assert.ok(!buttonText(root, '1×'));
+    const record = buttonText(root, '開始錄音');
+    const done = buttonText(root, '完成跟讀');
+    const recordStatus = find(root, function (node) { return node.className === 'record-status'; });
+    assert.strictEqual(recordStatus.textContent, '錄音只留喺呢次練習，唔會儲存，亦唔會評分。');
+    assert.ok(hasClass(record, 'btn-primary'));
+    assert.ok(!hasClass(done, 'btn-primary'));
+    assert.strictEqual(done.disabled, false);
+    click(record);
+    assert.strictEqual(record.textContent, '停止錄音');
+    assert.ok(hasClass(record, 'btn-primary'));
+    assert.ok(!hasClass(done, 'btn-primary'));
+    assert.strictEqual(recordStatus.textContent, '錄音中…');
+    click(record);
+    assert.strictEqual(record.textContent, '再錄一次');
+    assert.ok(!hasClass(record, 'btn-primary'));
+    assert.ok(hasClass(done, 'btn-primary'));
+    assert.strictEqual(done.disabled, false);
+    assert.strictEqual(recordStatus.textContent, '可以重聽自己。錄音唔會儲存，亦唔會評分。');
+    assert.ok(find(root, function (node) {
+      return node.className === 'hint' && node.textContent === '重聽自己';
+    }));
+    const after = findAll(root, function (node) { return node.tagName === 'AUDIO'; });
+    assert.strictEqual(after.length, 2);
+    assert.strictEqual(after[0], demo);
+    assert.strictEqual(after[0].controls, false);
+    assert.strictEqual(after[0].playbackRate, 0.25);
+    assert.strictEqual(after[1].controls, true);
+    click(record);
+    assert.strictEqual(record.textContent, '停止錄音');
+    assert.ok(!hasClass(record, 'btn-primary'));
+    assert.ok(hasClass(done, 'btn-primary'));
+    assert.strictEqual(recordStatus.textContent, '錄音中…');
+    assert.strictEqual(demo.controls, false);
+    assert.strictEqual(demo.playbackRate, 0.25);
+    assert.strictEqual(passed, 0);
+  } finally {
+    restore();
+  }
+});
+
+test('Q7 and other shadowing screens keep their own play control and primary 完成跟讀', function () {
+  installDom();
+  function screen(quiz) {
+    const root = document.createElement('div');
+    QuizRunner.run(quiz, root, { onPass: function () {} });
+    return root;
+  }
+  function assertSharedShadow(root, rate) {
+    const audio = audioOf(root);
+    assert.strictEqual(audio.controls, true);
+    assert.strictEqual(audio.playbackRate, rate);
+    assert.strictEqual(audio.className, '');
+    const play = buttonText(root, '播放');
+    assert.ok(play);
+    assert.ok(!hasClass(play, 'q4-demo-play'));
+    assert.ok(!buttonText(root, '播放 0.25× 示範'));
+    const record = buttonText(root, '開始錄音');
+    const done = buttonText(root, '完成跟讀');
+    assert.strictEqual(record.className, 'btn');
+    assert.strictEqual(done.className, 'btn btn-primary');
+    assert.strictEqual(done.parentNode.className, 'quiz-body');
+    assert.ok(!find(root, function (node) { return node.className === 'q4-shadow-gap'; }));
+    assert.ok(!find(root, function (node) { return node.className === 'q4-demo-audio'; }));
+  }
+  assertSharedShadow(screen({
+    objective: 'tone_shadowing_05',
+    level: 1,
+    slides: [{
+      type: 'audio_shadow',
+      audio: 'https://example.com/tone.wav',
+      rate: 0.5,
+      instruction: '請跟讀',
+    }],
+  }), 0.5);
+  assertSharedShadow(screen({
+    objective: 'sentence_shadowing_075',
+    level: 1,
+    slides: [{
+      type: 'audio_shadow',
+      audio: 'https://example.com/sentence.wav',
+      rate: 1,
+      instruction: '請跟讀成句',
+    }],
+  }), 0.75);
+  assertSharedShadow(screen({
+    objective: 'sentence_shadowing_125',
+    level: 1,
+    slides: [{
+      type: 'audio_shadow',
+      audio: 'https://example.com/sentence.wav',
+      rate: 1,
+      instruction: '請跟讀成句',
+    }],
+  }), 1.25);
+  const segment = screen({
+    objective: 'sentence_segment_shadowing',
+    slides: [{
+      type: 'audio_segment_shadow',
+      audio: 'https://example.com/seg.wav',
+      rate: 0.75,
+      start_sec: 0,
+      end_sec: 1,
+    }],
+  });
+  assert.strictEqual(audioOf(segment).controls, false);
+  assert.strictEqual(audioOf(segment).playbackRate, 0.75);
+  assert.ok(buttonText(segment, '重播'));
+  assert.ok(!buttonText(segment, '播放 0.25× 示範'));
+  assert.ok(!buttonText(segment, '完成跟讀'));
+  assert.ok(!find(segment, function (node) { return node.className === 'q4-demo-audio'; }));
+  const listen = screen({
+    objective: 'example_sentences_listening',
+    slides: [{
+      type: 'audio_listen',
+      audio: 'https://example.com/listen.wav',
+      rate: 1,
+      rate_options: [0.5, 1],
+    }],
+  });
+  assert.strictEqual(audioOf(listen).controls, true);
+  assert.ok(buttonText(listen, '播放'));
+  assert.ok(buttonText(listen, '0.5×'));
+  assert.ok(buttonText(listen, '1×'));
+  assert.ok(!buttonText(listen, '播放 0.25× 示範'));
+  assert.ok(!find(listen, function (node) { return node.className === 'q4-shadow-gap'; }));
 });
 
 const SEMAI_PIN = '935be02e1d4cfe72e67a08a340876637d2950a44';
