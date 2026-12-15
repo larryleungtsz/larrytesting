@@ -1,7 +1,6 @@
 /**
- * Q2 gloss_to_palace_tap is on goku-semai-roji for the ten split chunks.
+ * Q2 gloss_to_palace_tap stays on disk and off goku-semai-roji.
  * Quiz JSON is the official sentence-group file, byte for byte.
- * Test-site manifest level is 1 so the fresh queue matches the Q1 order.
  * pronunciation-contrast-aru-v1 stays. Q1 and Q39–Q46 stay off the manifest.
  *   node test/gloss-to-palace-tap.test.js
  */
@@ -16,18 +15,17 @@ const root = path.join(__dirname, '..');
 const QuizRunner = require(path.join(root, 'js/quiz-runner.js'));
 const Schedule = require(path.join(root, 'js/schedule.js'));
 
-const CACHE = '20261215q2on';
+const CACHE = '20261215q3on';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const CHUNKS = ['極く', '狭い', '路地の', '奥に', 'ひっそりと', 'ある', '店で', '少しでも', '気を抜くと', '見落としてしまう'];
 const PALACE = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/main/images/palace-roji.png';
-const LIVE = [
+const Q2_IDS = [
   'gloss-palace-roji-1-v1',
   'gloss-palace-roji-2-v1',
   'gloss-palace-roji-3-v1',
   'gloss-palace-roji-4-v1',
   'gloss-palace-roji-5-v1',
   'gloss-palace-roji-6-v1',
-  'pronunciation-contrast-aru-v1',
   'gloss-palace-roji-7-v1',
   'gloss-palace-roji-8-v1',
   'gloss-palace-roji-9-v1',
@@ -68,63 +66,26 @@ function loadQuiz(n) {
   return JSON.parse(read('data/quizzes/gloss-palace-roji-' + n + '-v1.json'));
 }
 
-function freshDue(manifest, schedule) {
-  const now = Date.parse('2026-12-15T12:00:00+08:00');
-  const fresh = { stageIndex: 0, lastCompletedAt: null };
-  const due = manifest.quizzes.filter(function (meta) {
-    return Schedule.dueStages({
-      objective: meta.objective,
-      kind: meta.kind,
-      schedule: schedule,
-      chunkState: fresh,
-      completedStages: [],
-      now: now,
-      admitted: true,
-      skipped: false,
-    }).length > 0;
-  });
-  due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
-  return due.map(function (meta) { return meta.quiz_id; });
-}
-
-test('a fresh open shows ten Q2 quizzes around the ある contrast quiz', function () {
+test('ten official Q2 quizzes stay on disk and off the manifest', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
   const groups = JSON.parse(read('data/groups.json'));
   assert.strictEqual(groups.groups[0].slug, 'goku-semai-roji');
-  assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), LIVE);
+  Q2_IDS.forEach(function (id) {
+    assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
+    assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
+  });
+  assert.ok(!manifest.quizzes.some(function (meta) { return meta.objective === 'gloss_to_palace_tap'; }));
   assert.deepStrictEqual(schedule.chunk_schedule.gloss_to_palace_tap, [
     'T01', 'T02', 'T03', 'T1', 'T4', 'T7', 'T10', 'T13', 'T16',
   ]);
-  assert.deepStrictEqual(Schedule.dueStages({
-    objective: 'gloss_to_palace_tap',
-    kind: 'chunk',
-    schedule: schedule,
-    chunkState: { stageIndex: 0, lastCompletedAt: null },
-    completedStages: [],
-    now: Date.parse('2026-12-15T12:00:00+08:00'),
-    admitted: true,
-    skipped: false,
-  }), ['T01']);
-  const withoutT01 = JSON.parse(JSON.stringify(schedule));
-  withoutT01.chunk_schedule.gloss_to_palace_tap = withoutT01.chunk_schedule.gloss_to_palace_tap.filter(function (label) {
-    return label !== 'T01';
-  });
-  assert.deepStrictEqual(Schedule.dueStages({
-    objective: 'gloss_to_palace_tap',
-    kind: 'chunk',
-    schedule: withoutT01,
-    chunkState: { stageIndex: 0, lastCompletedAt: null },
-    completedStages: [],
-    now: Date.parse('2026-12-15T12:00:00+08:00'),
-    admitted: true,
-    skipped: false,
-  }), []);
   OFF_PREFIXES.forEach(function (prefix) {
     assert.ok(!manifest.quizzes.some(function (meta) {
       return String(meta.quiz_id).indexOf(prefix) === 0;
     }), prefix);
   });
+  const aru = manifest.quizzes.filter(function (meta) { return meta.quiz_id === 'pronunciation-contrast-aru-v1'; });
+  assert.strictEqual(aru.length, 1);
   CHUNKS.forEach(function (text, index) {
     const n = index + 1;
     const rel = 'data/quizzes/gloss-palace-roji-' + n + '-v1.json';
@@ -146,26 +107,34 @@ test('a fresh open shows ten Q2 quizzes around the ある contrast quiz', functi
     assert.strictEqual(quiz.slides[1].type, 'tap');
     assert.strictEqual(quiz.slides[1].image, PALACE);
     assert.deepStrictEqual(quiz.feedback, { on_wrong: 'show_correct_box' });
-    assert.strictEqual(meta.objective, 'gloss_to_palace_tap');
-    assert.strictEqual(meta.kind, 'chunk');
-    assert.strictEqual(meta.level, 1);
-    assert.strictEqual(meta.chunk_id, n);
-    assert.strictEqual(meta.file, rel);
+    assert.strictEqual(meta, undefined);
     assert.deepStrictEqual(QuizRunner.prepareSlides(quiz), quiz.slides);
   });
-  assert.deepStrictEqual(freshDue(manifest, schedule), LIVE);
-  const officialLevel = JSON.parse(JSON.stringify(manifest));
-  officialLevel.quizzes.forEach(function (meta) {
-    if (meta.objective === 'gloss_to_palace_tap') meta.level = 2;
+  const now = Date.parse('2026-12-15T12:00:00+08:00');
+  const fresh = { stageIndex: 0, lastCompletedAt: null };
+  const due = manifest.quizzes.filter(function (meta) {
+    return Schedule.dueStages({
+      objective: meta.objective,
+      kind: meta.kind,
+      schedule: schedule,
+      chunkState: fresh,
+      completedStages: [],
+      now: now,
+      admitted: true,
+      skipped: false,
+    }).length > 0;
   });
-  const officialOrder = freshDue(officialLevel, schedule);
-  assert.strictEqual(officialOrder[0], 'pronunciation-contrast-aru-v1');
+  Q2_IDS.forEach(function (id) {
+    assert.ok(due.every(function (meta) { return meta.quiz_id !== id; }), id);
+  });
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
   const how = read('README.md').split('\n').filter(function (line) {
-    return line.indexOf('Q2 `gloss_to_palace_tap`') !== -1 && line.indexOf('已登記') !== -1;
+    return line.indexOf('Q2 `gloss_to_palace_tap`') !== -1 && line.indexOf('暫時下架') !== -1;
   });
   assert.strictEqual(how.length, 1);
+  assert.ok(how[0].indexOf('已登記') === -1);
+  assert.ok(how[0].indexOf('冇寫入 `data/manifest.json`') !== -1);
   assert.ok(how[0].indexOf(CACHE) !== -1);
   assert.ok(how[0].indexOf('pronunciation-contrast-aru-v1') !== -1);
   assert.ok(how[0].indexOf('T01') !== -1);

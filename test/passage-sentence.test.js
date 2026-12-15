@@ -381,7 +381,7 @@ test('manifest has no sentence-layer quizzes; a fresh sentence unit is still due
     else assert.strictEqual(q.kind, 'chunk');
   });
   assert.deepStrictEqual(Object.keys(liveObjectives).sort(), [
-    'gloss_to_palace_tap',
+    'meaning_object_select_and_tap',
     'pronunciation_contrast',
   ]);
   assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'type3_same_utterance'; }));
@@ -403,17 +403,17 @@ test('manifest has no sentence-layer quizzes; a fresh sentence unit is still due
   assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'yifa_to_yue_example'; }));
   assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'mixed_sentence_to_yifa_classification'; }));
   assert.deepStrictEqual(manifest.quizzes.map(function (q) { return q.quiz_id; }), [
-  'gloss-palace-roji-1-v1',
-  'gloss-palace-roji-2-v1',
-  'gloss-palace-roji-3-v1',
-  'gloss-palace-roji-4-v1',
-  'gloss-palace-roji-5-v1',
-  'gloss-palace-roji-6-v1',
+  'meaning-object-roji-1-v1',
+  'meaning-object-roji-2-v1',
+  'meaning-object-roji-3-v1',
+  'meaning-object-roji-4-v1',
+  'meaning-object-roji-5-v1',
+  'meaning-object-chashu-shittori-8-v1',
   'pronunciation-contrast-aru-v1',
-  'gloss-palace-roji-7-v1',
-  'gloss-palace-roji-8-v1',
-  'gloss-palace-roji-9-v1',
-  'gloss-palace-roji-10-v1',
+  'meaning-object-roji-7-v1',
+  'meaning-object-roji-8-v1',
+  'meaning-object-roji-9-v1',
+  'meaning-object-roji-10-v1',
 ]);
   [
     'q37-goku-mixed-classify-v1',
