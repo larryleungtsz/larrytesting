@@ -815,6 +815,14 @@ header h1 { font-size: 1.35rem; margin: 0; }
 .stats-val { color: var(--ok); margin-left: 0.35rem; }
 .stats-excluded { color: var(--muted); }
 .stats-sub { font-size: 0.8rem; margin-top: 0.1rem; }
+.q4-analysis {
+  margin-top: 0.35rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.q4-analysis-status { font-weight: 600; }
+.q4-analysis-line { margin: 0.2rem 0 0; }
 .stats-section-title { font-size: 1.05rem; margin: 1.25rem 0 0.55rem; }
 .stats-overview {
   display: grid;

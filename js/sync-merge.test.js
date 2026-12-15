@@ -580,6 +580,31 @@ test('legacy passage timing and a sentence unit do not share a bucket', function
   assert.strictEqual(byKey['s:s1'].kind, 'sentence');
 });
 
+test('a later shadow comment survives a timing merge that prefers the other duration', function () {
+  var local = quiz('shadow-025-roji-1-v1', 1000);
+  local.shadowAttempt = 'a1';
+  local.shadowAnalysis = { recorded: true, outcome: 'pending' };
+  var remote = quiz('shadow-025-roji-1-v1', 5000);
+  remote.endedAt = '2026-10-01T01:09:00.000Z';
+  remote.shadowAttempt = 'a1';
+  remote.shadowAnalysis = {
+    recorded: true,
+    outcome: 'ready',
+    status: 'retry',
+    comment: '中間個促音停得太短。',
+    hint: '再試一次，中間停一停。',
+  };
+  var merged = SM.mergeTiming(
+    { sessions: [session('s', [local])] },
+    { sessions: [session('s', [remote])] }
+  );
+  var row = merged.sessions[0].quizzes[0];
+  assert.strictEqual(row.durationMs, 5000);
+  assert.strictEqual(row.shadowAnalysis.outcome, 'ready');
+  assert.strictEqual(row.shadowAnalysis.comment, '中間個促音停得太短。');
+  assert.ok(!row.shadowAnalysis.audio);
+});
+
 if (failed) {
   console.error(failed + ' failed');
   process.exit(1);

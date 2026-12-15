@@ -185,14 +185,38 @@
     );
   }
 
+  function shadowRank(record) {
+    var analysis = record && record.shadowAnalysis;
+    if (!analysis || typeof analysis !== 'object') return 0;
+    if (analysis.outcome === 'ready') return 3;
+    if (analysis.recorded === false || analysis.outcome === 'unavailable') return 2;
+    if (analysis.outcome === 'pending') return 1;
+    return 1;
+  }
+
+  function withBetterShadow(winner, other) {
+    if (!winner || !other || shadowRank(other) <= shadowRank(winner)) return winner;
+    var copy = {};
+    Object.keys(winner).forEach(function (key) {
+      copy[key] = winner[key];
+    });
+    copy.shadowAnalysis = other.shadowAnalysis;
+    if (other.shadowAttempt && !copy.shadowAttempt) copy.shadowAttempt = other.shadowAttempt;
+    return copy;
+  }
+
   function preferQuiz(a, b) {
     var da = Number(a && a.durationMs) || 0;
     var db = Number(b && b.durationMs) || 0;
-    if (db > da) return b;
-    if (da > db) return a;
-    var ea = String((a && a.endedAt) || '');
-    var eb = String((b && b.endedAt) || '');
-    return eb > ea ? b : a;
+    var winner;
+    if (db > da) winner = b;
+    else if (da > db) winner = a;
+    else {
+      var ea = String((a && a.endedAt) || '');
+      var eb = String((b && b.endedAt) || '');
+      winner = eb > ea ? b : a;
+    }
+    return withBetterShadow(winner, winner === a ? b : a);
   }
 
   function mergeQuizLists(listA, listB) {

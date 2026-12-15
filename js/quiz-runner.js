@@ -183,6 +183,13 @@
   var NAME_SPOKEN_INSTRUCTION = '請讀出上面\u261D\uD83C\uDFFB呢個日文';
   /** Test-site relay only. No secret, no auth header, no other webhook. */
   var Q34_COMPLETION_RELAY_URL = 'https://q34-test-site-relay.larrytesting.workers.dev';
+  /**
+   * Separate from the Q34/Q35/Q39 email relay. Not deployed in this trial:
+   * there is no Gemini key, and this file does not contain one.
+   */
+  var Q4_SHADOW_ANALYZER_URL = 'https://q4-shadow-analyzer.larrytesting.workers.dev';
+  var Q4_SHARED_SENTENCE_QUIZ = 'shadow-025-chashu-shittori-8-v1';
+  var Q4_ANALYSIS_MAX_BYTES = 1500000;
 
   /** Friendly 題型 names. Unknown keys fall back to the objective key itself. */
   var OBJECTIVE_LABELS = {
@@ -2353,9 +2360,241 @@
   }
 
   /**
-   * In-session shadow take. The Blob and object URL never leave this closure:
-   * nothing is written to progress, timing, or sync snapshots, and the take is
-   * not scored.
+   * Q4 request fields. The shared ある file's sentence is the chashu line,
+   * so it is not sent as context. No kana reading is invented. 0.25 is the
+   * playback rate; the demo file stays normal speed.
+   */
+  function q4AnalysisFields(quiz) {
+    var slide = quiz && quiz.slides && quiz.slides[0];
+    var audio = slide && slide.audio;
+    var demoUrl = '';
+    if (typeof audio === 'string') demoUrl = audio;
+    else if (audio && typeof audio === 'object') demoUrl = audio.url || audio.src || '';
+    var quizId = quiz && quiz.quiz_id != null ? String(quiz.quiz_id) : '';
+    var sentence = '';
+    if (quizId !== Q4_SHARED_SENTENCE_QUIZ && quiz && quiz.sentence) sentence = String(quiz.sentence);
+    var target = '';
+    if (quiz && quiz.chunk && quiz.chunk.text != null) target = String(quiz.chunk.text);
+    return {
+      quizId: quizId,
+      target: target,
+      demoUrl: String(demoUrl || ''),
+      sentence: sentence,
+      demoSpeed: 'normal',
+      playedAt: 0.25,
+      readingSupplied: false,
+    };
+  }
+
+  function q4CleanMime(mime) {
+    var base = String(mime || '').toLowerCase().split(';')[0].trim();
+    if (
+      base === 'audio/webm' ||
+      base === 'audio/mp4' ||
+      base === 'audio/wav' ||
+      base === 'audio/mpeg' ||
+      base === 'audio/ogg' ||
+      base === 'audio/mp3'
+    ) {
+      return base === 'audio/mp3' ? 'audio/mpeg' : base;
+    }
+    return 'application/octet-stream';
+  }
+
+  function q4PcmToWav(pcm, sampleRate) {
+    var dataLen = pcm.length * 2;
+    var buffer = new ArrayBuffer(44 + dataLen);
+    var view = new DataView(buffer);
+    function writeStr(offset, text) {
+      for (var i = 0; i < text.length; i++) view.setUint8(offset + i, text.charCodeAt(i));
+    }
+    writeStr(0, 'RIFF');
+    view.setUint32(4, 36 + dataLen, true);
+    writeStr(8, 'WAVE');
+    writeStr(12, 'fmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    writeStr(36, 'data');
+    view.setUint32(40, dataLen, true);
+    var offset = 44;
+    for (var s = 0; s < pcm.length; s++, offset += 2) view.setInt16(offset, pcm[s], true);
+    return new Uint8Array(buffer);
+  }
+
+  function q4AudioBufferToWav(audioBuffer) {
+    var rate = 16000;
+    var srcRate = audioBuffer.sampleRate || rate;
+    var channels = audioBuffer.numberOfChannels || 1;
+    var length = audioBuffer.length || 0;
+    var mixed = new Float32Array(length);
+    for (var c = 0; c < channels; c++) {
+      var data = audioBuffer.getChannelData(c);
+      for (var i = 0; i < length; i++) mixed[i] += data[i] / channels;
+    }
+    var outLen = Math.max(1, Math.round(length * rate / srcRate));
+    var cap = rate * 20;
+    if (outLen > cap) outLen = cap;
+    var pcm = new Int16Array(outLen);
+    var last = Math.max(0, length - 1);
+    for (var j = 0; j < outLen; j++) {
+      var pos = j * srcRate / rate;
+      var i0 = Math.floor(pos);
+      if (i0 > last) i0 = last;
+      var i1 = Math.min(i0 + 1, last);
+      var frac = pos - i0;
+      var sample = mixed[i0] * (1 - frac) + mixed[i1] * frac;
+      if (sample > 1) sample = 1;
+      if (sample < -1) sample = -1;
+      pcm[j] = sample < 0 ? Math.round(sample * 32768) : Math.round(sample * 32767);
+    }
+    return q4PcmToWav(pcm, rate);
+  }
+
+  function q4BlobPayload(blob, mime) {
+    return blobToBase64(blob).then(function (audio) {
+      return { audio: audio, mime: mime || q4CleanMime(blob && blob.type) };
+    });
+  }
+
+  /**
+   * 16 kHz mono wav when the browser can decode the take. Otherwise the
+   * original bytes, with the codec suffix removed. The blob is not kept.
+   */
+  function q4LearnerAudio(blob) {
+    if (!blob || blob.size > Q4_ANALYSIS_MAX_BYTES) {
+      return Promise.reject({ reason: 'too_large' });
+    }
+    var Ctx = global.AudioContext || global.webkitAudioContext;
+    if (!Ctx || typeof blob.arrayBuffer !== 'function') return q4BlobPayload(blob, q4CleanMime(blob.type));
+    var ctx = null;
+    try { ctx = new Ctx(); } catch (err) { ctx = null; }
+    if (!ctx || typeof ctx.decodeAudioData !== 'function') return q4BlobPayload(blob, q4CleanMime(blob.type));
+    return blob.arrayBuffer().then(function (buf) {
+      var copy = buf && typeof buf.slice === 'function' ? buf.slice(0) : buf;
+      return Promise.resolve(ctx.decodeAudioData(copy)).then(function (audioBuffer) {
+        try { if (ctx.close) ctx.close(); } catch (e1) { /* released after decode */ }
+        var wav = q4AudioBufferToWav(audioBuffer);
+        if (wav.byteLength > Q4_ANALYSIS_MAX_BYTES) return Promise.reject({ reason: 'too_large' });
+        return { audio: bytesToBase64(wav), mime: 'audio/wav' };
+      }, function () {
+        try { if (ctx.close) ctx.close(); } catch (e2) { /* fall back to the original take */ }
+        return q4BlobPayload(blob, q4CleanMime(blob.type));
+      });
+    }, function () {
+      try { if (ctx && ctx.close) ctx.close(); } catch (e3) { /* ignore */ }
+      return Promise.reject({ reason: 'request_failed' });
+    });
+  }
+
+  function q4AnalysisAttemptId() {
+    return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+  }
+
+  function q4PostAnalysis(fields, audio) {
+    var relayFetch = global.fetch;
+    if (typeof relayFetch !== 'function') return Promise.reject({ reason: 'no_fetch' });
+    var payload = {
+      quiz_id: fields.quizId,
+      target: fields.target,
+      demo_url: fields.demoUrl,
+      demo_speed: fields.demoSpeed,
+      played_at: fields.playedAt,
+      reading_supplied: false,
+      audio: audio.audio,
+      mime: audio.mime,
+    };
+    if (fields.sentence) payload.sentence = fields.sentence;
+    var sent;
+    try {
+      sent = relayFetch(Q4_SHADOW_ANALYZER_URL, {
+        method: 'POST',
+        credentials: 'omit',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+    } catch (err) {
+      return Promise.reject({ reason: 'request_failed' });
+    }
+    return Promise.resolve(sent).then(function (res) {
+      if (!res || typeof res.json !== 'function') return Promise.reject({ reason: 'invalid_json' });
+      return res.json().then(function (body) {
+        if (!res.ok || !body || body.ok !== true) {
+          var reason = body && body.error ? body.error : 'http_' + (res && res.status ? res.status : 0);
+          return Promise.reject({ reason: reason });
+        }
+        return {
+          recorded: true,
+          outcome: 'ready',
+          status: body.status,
+          comment: body.comment,
+          hint: body.hint,
+        };
+      }, function () {
+        return Promise.reject({ reason: 'invalid_json' });
+      });
+    }, function () {
+      return Promise.reject({ reason: 'request_failed' });
+    });
+  }
+
+  /**
+   * Start Q4 analysis without waiting for it and without drawing it.
+   * 「完成跟讀」 has already been asked to pass. No recording is stored.
+   * A missing analyzer response is an unavailable marker, not a comment.
+   */
+  function beginQ4ShadowAnalysis(quiz, take, hooks) {
+    try {
+      if (!quiz || quiz.objective !== 'word_shadowing_025') return Promise.resolve();
+      var sessionId = hooks && hooks.context && hooks.context.sessionId
+        ? String(hooks.context.sessionId)
+        : '';
+      var quizId = quiz.quiz_id != null ? String(quiz.quiz_id) : '';
+      var timing = global.Timing;
+      if (!sessionId || !quizId || !timing || typeof timing.writeShadowAnalysis !== 'function') {
+        return Promise.resolve();
+      }
+      var attemptId = q4AnalysisAttemptId();
+      if (typeof timing.armShadowAttempt === 'function') {
+        timing.armShadowAttempt(sessionId, quizId, attemptId);
+      }
+      var blob = take && take.blob && take.blob.size ? take.blob : null;
+      if (take && take.blob) take.blob = null;
+      if (!blob) {
+        timing.writeShadowAnalysis(sessionId, quizId, { recorded: false }, attemptId);
+        return Promise.resolve();
+      }
+      timing.writeShadowAnalysis(sessionId, quizId, { recorded: true, outcome: 'pending' }, attemptId);
+      var fields = q4AnalysisFields(quiz);
+      var held = blob;
+      function release() { held = null; blob = null; }
+      return q4LearnerAudio(held).then(function (audio) {
+        release();
+        return q4PostAnalysis(fields, audio);
+      }).then(function (result) {
+        timing.writeShadowAnalysis(sessionId, quizId, result, attemptId);
+      }, function (err) {
+        release();
+        timing.writeShadowAnalysis(sessionId, quizId, {
+          recorded: true,
+          outcome: 'unavailable',
+          reason: err && err.reason ? err.reason : 'request_failed',
+        }, attemptId);
+      });
+    } catch (errBegin) {
+      return Promise.resolve();
+    }
+  }
+
+  /**
+   * In-session shadow take. The Blob and object URL are not written to
+   * progress, timing, or sync snapshots. Q4 may read the latest completed
+   * take when 「完成跟讀」 is pressed, then drop it after the request.
+   * Q22/Q23/Q7 do not read it. A retake clears the previous take immediately.
    */
   function mountEphemeralRecorder(parent) {
     var rec = null;
@@ -2363,6 +2602,7 @@
     var objectUrl = null;
     var stream = null;
     var disposed = false;
+    var lastTake = null;
     var status = el('p', 'record-status', '錄音只留喺呢次練習，唔會儲存，亦唔會評分。');
     var btn = el('button', 'btn', '開始錄音');
     btn.type = 'button';
@@ -2394,6 +2634,8 @@
         try { rec.stop(); } catch (e) { unsupported('停唔到錄音。可以照跟讀，然後完成。'); }
         return;
       }
+      // 「再錄一次」drops the previous take before the new one exists.
+      lastTake = null;
       var devices = navigator.mediaDevices;
       if (!devices || typeof devices.getUserMedia !== 'function' || typeof MediaRecorder === 'undefined') {
         unsupported('呢個瀏覽器未支援錄音。可以照跟讀，然後完成。');
@@ -2429,6 +2671,7 @@
           playback.appendChild(audio);
           status.textContent = '可以重聽自己。錄音唔會儲存，亦唔會評分。';
           btn.textContent = '再錄一次';
+          lastTake = { blob: blob, mimeType: mimeType };
         };
         rec.start();
         btn.textContent = '停止錄音';
@@ -2444,7 +2687,7 @@
     box.appendChild(playback);
     parent.appendChild(box);
 
-    return function dispose() {
+    function dispose() {
       disposed = true;
       chunks = [];
       if (rec && rec.state === 'recording') {
@@ -2458,7 +2701,9 @@
       }
       revoke();
       playback.innerHTML = '';
-    };
+    }
+    dispose.completedTake = function () { return lastTake; };
+    return dispose;
   }
 
   /**
@@ -6913,6 +7158,15 @@
           const done = el('button', 'btn btn-primary', '完成跟讀');
           done.type = 'button';
           done.addEventListener('click', () => {
+            if (quiz && quiz.objective === 'word_shadowing_025') {
+              var shadowTake = null;
+              try {
+                if (disposeRecorder && typeof disposeRecorder.completedTake === 'function') {
+                  shadowTake = disposeRecorder.completedTake();
+                }
+              } catch (errTake) { shadowTake = null; }
+              try { beginQ4ShadowAnalysis(quiz, shadowTake, hooks); } catch (errShadow) { /* pass still proceeds */ }
+            }
             idx++;
             renderSlide();
           });
@@ -7621,6 +7875,9 @@
     YIFA_REPLAY_LABEL: YIFA_REPLAY_LABEL,
     YIFA_MAX_RECORDING_MS: YIFA_MAX_RECORDING_MS,
     Q34_COMPLETION_RELAY_URL: Q34_COMPLETION_RELAY_URL,
+    Q4_SHADOW_ANALYZER_URL: Q4_SHADOW_ANALYZER_URL,
+    q4AnalysisFields: q4AnalysisFields,
+    beginQ4ShadowAnalysis: beginQ4ShadowAnalysis,
     formatHktStamp: formatHktStamp,
     recordingExtension: recordingExtension,
     contrastSentencesDiffer: contrastSentencesDiffer,

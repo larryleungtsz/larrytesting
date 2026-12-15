@@ -267,6 +267,158 @@
     return s + ' 秒';
   }
 
+  /**
+   * Trial display shape for a Q4 shadow result. Not a locked rubric.
+   * Three statuses, one short comment, one next-try hint. No percentage.
+   */
+  var SHADOW_STATUS_LABELS = {
+    close: '讀得幾準',
+    retry: '差少少，建議再試',
+    unclear: '聽唔清楚／似讀錯字',
+  };
+
+  function shadowLine(value) {
+    var text = String(value == null ? '' : value).replace(/\s+/g, ' ').trim();
+    if (text.length > 180) text = text.slice(0, 180);
+    return text;
+  }
+
+  function shadowLooksScored(text) {
+    return /\d+\s*%/.test(text) || /百分/.test(text) || /\/\s*100/.test(text);
+  }
+
+  function shadowReason(value) {
+    var reason = String(value == null ? '' : value).trim();
+    if (!/^[a-z0-9_]{1,40}$/.test(reason)) return 'request_failed';
+    return reason;
+  }
+
+  /**
+   * Text only. Audio, demo bytes, and numeric scores are dropped.
+   * No recording stays a marker, not a made-up comment.
+   */
+  function sanitizeShadowAnalysis(input) {
+    if (!input || typeof input !== 'object' || Array.isArray(input)) return null;
+    if (input.recorded === false) return { recorded: false };
+    if (input.outcome === 'pending') return { recorded: true, outcome: 'pending' };
+    if (input.outcome === 'unavailable') {
+      return { recorded: true, outcome: 'unavailable', reason: shadowReason(input.reason) };
+    }
+    if (input.outcome !== 'ready') return null;
+    var status = input.status;
+    if (!Object.prototype.hasOwnProperty.call(SHADOW_STATUS_LABELS, status)) {
+      return { recorded: true, outcome: 'unavailable', reason: 'invalid_result' };
+    }
+    var comment = shadowLine(input.comment);
+    var hint = shadowLine(input.hint);
+    if (!comment || !hint || shadowLooksScored(comment) || shadowLooksScored(hint)) {
+      return { recorded: true, outcome: 'unavailable', reason: 'rejected_result' };
+    }
+    return { recorded: true, outcome: 'ready', status: status, comment: comment, hint: hint };
+  }
+
+  function shadowAnalysisPresentation(quiz) {
+    var analysis = quiz && quiz.shadowAnalysis;
+    if (!analysis || typeof analysis !== 'object') return null;
+    if (analysis.recorded === false) {
+      return { kind: 'none', heading: 'Q4 跟讀', lines: ['呢題冇錄音，所以冇分析。'] };
+    }
+    if (analysis.outcome === 'pending') {
+      return {
+        kind: 'pending',
+        heading: 'Q4 跟讀',
+        lines: ['有錄音。分析結果未返到，所以暫時冇評語。'],
+      };
+    }
+    if (analysis.outcome === 'ready' && SHADOW_STATUS_LABELS[analysis.status]) {
+      return {
+        kind: 'ready',
+        heading: 'Q4 跟讀',
+        status: SHADOW_STATUS_LABELS[analysis.status],
+        comment: analysis.comment,
+        hint: analysis.hint,
+      };
+    }
+    if (analysis.outcome === 'unavailable') {
+      return {
+        kind: 'unavailable',
+        heading: 'Q4 跟讀',
+        lines: ['有錄音，但讀音分析未接通，所以冇評語。'],
+      };
+    }
+    return null;
+  }
+
+  var liveSessions = Object.create(null);
+
+  function shadowQuizMatches(record, quizId, attemptId) {
+    if (!record || record.quizId !== quizId) return false;
+    if (!attemptId) return true;
+    return record.shadowAttempt === attemptId;
+  }
+
+  function patchSavedShadow(sessionId, quizId, attemptId, analysis) {
+    var all = loadAll();
+    var sessions = all.sessions || [];
+    var session = null;
+    for (var i = 0; i < sessions.length; i++) {
+      if (sessions[i] && sessions[i].id === sessionId) {
+        session = sessions[i];
+        break;
+      }
+    }
+    if (!session || !Array.isArray(session.quizzes)) return false;
+    for (var q = session.quizzes.length - 1; q >= 0; q--) {
+      if (!shadowQuizMatches(session.quizzes[q], quizId, attemptId)) continue;
+      session.quizzes[q].shadowAnalysis = analysis;
+      if (attemptId) session.quizzes[q].shadowAttempt = attemptId;
+      saveAll(all);
+      return true;
+    }
+    return false;
+  }
+
+  /**
+   * Bind a Q4 text result to one practice session and one quiz attempt.
+   * The live session is updated before it is saved. After finalize, the
+   * same attempt is patched in localStorage. The recording is not stored.
+   */
+  function writeShadowAnalysis(sessionId, quizId, raw, attemptId) {
+    var analysis = sanitizeShadowAnalysis(raw);
+    if (!analysis || !sessionId || !quizId) return false;
+    var live = liveSessions[sessionId];
+    if (live) {
+      var open = live._openQuiz;
+      if (open && shadowQuizMatches(open, quizId, attemptId)) {
+        open.shadowAnalysis = analysis;
+        if (attemptId) open.shadowAttempt = attemptId;
+        return true;
+      }
+      var quizzes = live.quizzes || [];
+      for (var i = quizzes.length - 1; i >= 0; i--) {
+        if (!shadowQuizMatches(quizzes[i], quizId, attemptId)) continue;
+        quizzes[i].shadowAnalysis = analysis;
+        if (attemptId) quizzes[i].shadowAttempt = attemptId;
+        if (live._persisted) patchSavedShadow(sessionId, quizId, attemptId, analysis);
+        return true;
+      }
+      if (attemptId) {
+        live._shadowWait = live._shadowWait || Object.create(null);
+        live._shadowWait[attemptId] = { quizId: quizId, analysis: analysis };
+        return true;
+      }
+    }
+    return patchSavedShadow(sessionId, quizId, attemptId, analysis);
+  }
+
+  function armShadowAttempt(sessionId, quizId, attemptId) {
+    var live = liveSessions[sessionId];
+    if (!live || !attemptId || !live._openQuiz) return false;
+    if (live._openQuiz.quizId !== quizId) return false;
+    live._openQuiz.shadowAttempt = attemptId;
+    return true;
+  }
+
   function formatHKT(ms) {
     if (typeof Schedule !== 'undefined' && Schedule.formatHKT) {
       return Schedule.formatHKT(ms);
@@ -303,7 +455,10 @@
       _excludedMs: 0,
       _heldMs: 0,
       _heldAt: null,
+      _persisted: false,
+      _shadowWait: null,
     };
+    liveSessions[session.id] = session;
 
     function pendingHold(from, now) {
       if (from == null) return 0;
@@ -384,6 +539,13 @@
         durationMs: timingValid ? elapsedMs : null,
         timingValid: timingValid,
       };
+      var waited = session._shadowWait && open.shadowAttempt
+        ? session._shadowWait[open.shadowAttempt]
+        : null;
+      if (open.shadowAttempt) record.shadowAttempt = open.shadowAttempt;
+      if (open.shadowAnalysis) record.shadowAnalysis = open.shadowAnalysis;
+      else if (waited && waited.quizId === open.quizId) record.shadowAnalysis = waited.analysis;
+      if (waited && open.shadowAttempt) delete session._shadowWait[open.shadowAttempt];
       session.quizzes.push(record);
       session._openQuiz = null;
       if (!timingValid) session._excludedMs += elapsedMs;
@@ -416,6 +578,7 @@
       if (saved.quizCount === 0) {
         return null; // don't persist empty sessions
       }
+      session._persisted = true;
       const all = loadAll();
       all.sessions.unshift(saved);
       if (all.sessions.length > MAX_SESSIONS) {
@@ -464,6 +627,10 @@
     excludedQuizCount,
     chunksForSession,
     quizTimePresentation,
+    sanitizeShadowAnalysis,
+    shadowAnalysisPresentation,
+    writeShadowAnalysis,
+    armShadowAttempt,
     createSession,
     listSessions,
     getSession,
