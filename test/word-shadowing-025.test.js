@@ -18,7 +18,7 @@ const root = path.join(__dirname, '..');
 const QuizRunner = require(path.join(root, 'js/quiz-runner.js'));
 const Schedule = require(path.join(root, 'js/schedule.js'));
 
-const CACHE = '20261216q4on';
+const CACHE = '20261216q4mail';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const CHASHU_SENTENCE = '叉焼はめっちゃしっとりしてて、味も濃厚。ちょっと焦げ目もある。';
 const INSTRUCTION = '請聽 0.25× 詞塊示範，然後開始錄音跟讀。';
@@ -56,16 +56,40 @@ const OFF_PREFIXES = [
 ];
 
 const failed = [];
+const queue = [];
 
 function test(name, fn) {
-  try {
-    fn();
-    console.log('ok  ' + name);
-  } catch (err) {
-    failed.push(name);
-    console.error('FAIL ' + name);
-    console.error(err && err.stack ? err.stack : err);
+  queue.push({ name: name, fn: fn });
+}
+
+function runQueue() {
+  function next() {
+    if (!queue.length) return Promise.resolve();
+    const item = queue.shift();
+    let result;
+    try {
+      result = item.fn();
+    } catch (err) {
+      failed.push(item.name);
+      console.error('FAIL ' + item.name);
+      console.error(err && err.stack ? err.stack : err);
+      return next();
+    }
+    if (result && typeof result.then === 'function') {
+      return result.then(function () {
+        console.log('ok  ' + item.name);
+        return next();
+      }, function (err) {
+        failed.push(item.name);
+        console.error('FAIL ' + item.name);
+        console.error(err && err.stack ? err.stack : err);
+        return next();
+      });
+    }
+    console.log('ok  ' + item.name);
+    return next();
   }
+  return next();
 }
 
 function read(rel) {
@@ -205,6 +229,14 @@ test('a fresh open queues ten Q4 quizzes with the ある contrast before Q4 あ�
   assert.ok(how[0].indexOf('冇 `shadow-025-roji-6-v1`') !== -1);
   assert.ok(how[0].indexOf('說明跟正式站 JSON，一字不改') !== -1);
   assert.ok(how[0].indexOf('冇改 `data/schedule.json`') !== -1);
+  assert.ok(how[0].indexOf('https://q34-test-site-relay.larrytesting.workers.dev') !== -1);
+  assert.ok(how[0].indexOf('Q4_{目標詞}_{yyyyMMdd-HHmmss}_HKT.{ext}') !== -1);
+  assert.ok(how[0].indexOf('完成跟讀') !== -1);
+  assert.ok(how[0].indexOf('再錄一次') !== -1);
+  assert.ok(how[0].indexOf('ある嗰題係「ある」') !== -1);
+  assert.ok(how[0].indexOf('題面唔顯示分析') !== -1);
+  assert.ok(how[0].indexOf('Q7 同其他跟讀唔會寄') !== -1);
+  assert.ok(how[0].indexOf('測試站冇改 runner') === -1);
   assert.ok(how[0].indexOf('chunk 1–5，然後 `pronunciation-contrast-aru-v1`，然後 `shadow-025-chashu-shittori-8-v1`，然後 chunk 7–10') !== -1);
   LIVE.forEach(function (id) {
     if (id === 'pronunciation-contrast-aru-v1') return;
@@ -212,8 +244,413 @@ test('a fresh open queues ten Q4 quizzes with the ある contrast before Q4 あ�
   });
 });
 
-if (failed.length) {
-  console.error(failed.length + ' failed');
-  process.exit(1);
+function installDom() {
+  function Node(tag) {
+    this.tagName = String(tag || 'div').toUpperCase();
+    this.className = '';
+    this.id = '';
+    this.hidden = false;
+    this.type = '';
+    this.value = '';
+    this.disabled = false;
+    this.children = [];
+    this.parentNode = null;
+    this.style = {};
+    this.listeners = {};
+    this.attributes = {};
+    this._text = '';
+    this.controls = false;
+    this.loop = false;
+    this.preload = '';
+    this.src = '';
+    this.playbackRate = 1;
+    this.playsInline = false;
+    const self = this;
+    this.classList = {
+      add: function (name) {
+        const parts = self.className.split(/\s+/).filter(Boolean);
+        if (parts.indexOf(name) === -1) parts.push(name);
+        self.className = parts.join(' ');
+      },
+      remove: function (name) {
+        self.className = self.className.split(/\s+/).filter(function (part) {
+          return part && part !== name;
+        }).join(' ');
+      },
+      contains: function (name) {
+        return self.className.split(/\s+/).indexOf(name) !== -1;
+      },
+    };
+  }
+  Object.defineProperty(Node.prototype, 'textContent', {
+    get: function () { return this._text; },
+    set: function (v) { this._text = v == null ? '' : String(v); },
+  });
+  Object.defineProperty(Node.prototype, 'innerHTML', {
+    get: function () { return ''; },
+    set: function () {
+      this.children.forEach(function (child) { child.parentNode = null; });
+      this.children = [];
+    },
+  });
+  Node.prototype.setAttribute = function (name, value) {
+    this.attributes[name] = value == null ? '' : String(value);
+  };
+  Node.prototype.getAttribute = function (name) {
+    return Object.prototype.hasOwnProperty.call(this.attributes, name) ? this.attributes[name] : null;
+  };
+  Node.prototype.addEventListener = function (type, fn) {
+    if (!this.listeners[type]) this.listeners[type] = [];
+    this.listeners[type].push(fn);
+  };
+  Node.prototype.appendChild = function (child) {
+    if (child.parentNode && child.parentNode.children) {
+      const old = child.parentNode.children;
+      const at = old.indexOf(child);
+      if (at !== -1) old.splice(at, 1);
+    }
+    child.parentNode = this;
+    this.children.push(child);
+    return child;
+  };
+  Node.prototype.remove = function () {
+    if (!this.parentNode) return;
+    const list = this.parentNode.children;
+    const at = list.indexOf(this);
+    if (at !== -1) list.splice(at, 1);
+    this.parentNode = null;
+  };
+  global.document = {
+    createElement: function (tag) { return new Node(tag); },
+    body: new Node('body'),
+  };
 }
-console.log('all word-shadowing-025 tests passed');
+
+function walk(node, fn) {
+  if (!node) return;
+  fn(node);
+  (node.children || []).forEach(function (child) { walk(child, fn); });
+}
+
+function find(rootNode, pred) {
+  let found = null;
+  walk(rootNode, function (node) {
+    if (!found && pred(node)) found = node;
+  });
+  return found;
+}
+
+function click(node) {
+  (node.listeners.click || []).slice().forEach(function (fn) {
+    fn({ type: 'click', preventDefault: function () {} });
+  });
+}
+
+function visibleText(rootNode) {
+  const parts = [];
+  walk(rootNode, function (node) {
+    if (node._text) parts.push(node._text);
+  });
+  return parts.join('\n');
+}
+
+function flush() {
+  return new Promise(function (resolve) { setImmediate(resolve); });
+}
+
+function installClock(startMs) {
+  const Real = Date;
+  let now = startMs;
+  function FakeDate(a, b, c, d, e, f, g) {
+    if (!(this instanceof FakeDate)) return Real();
+    if (arguments.length === 0) return new Real(now);
+    if (arguments.length === 1) return new Real(a);
+    return new Real(a, b, c, d, e, f, g);
+  }
+  FakeDate.prototype = Real.prototype;
+  FakeDate.now = function () { return now; };
+  FakeDate.parse = Real.parse;
+  FakeDate.UTC = Real.UTC;
+  global.Date = FakeDate;
+  return {
+    advance: function (ms) { now += ms; },
+    restore: function () { global.Date = Real; },
+  };
+}
+
+function installRecorder() {
+  let n = 0;
+  function FakeRecorder(stream, opts) {
+    this.stream = stream;
+    this.mimeType = (opts && opts.mimeType) || '';
+    this.state = 'inactive';
+    this.ondataavailable = null;
+    this.onstop = null;
+  }
+  FakeRecorder.isTypeSupported = function (type) { return type === 'audio/webm'; };
+  FakeRecorder.prototype.start = function () {
+    this.state = 'recording';
+    if (this.mimeType === 'audio/webm') this.mimeType = 'audio/webm;codecs=opus';
+  };
+  FakeRecorder.prototype.stop = function () {
+    this.state = 'inactive';
+    n += 1;
+    const blob = new Blob(['take-' + n], { type: 'audio/webm' });
+    if (this.ondataavailable) this.ondataavailable({ data: blob });
+    if (this.onstop) this.onstop();
+  };
+  global.MediaRecorder = FakeRecorder;
+  Object.defineProperty(global, 'navigator', {
+    configurable: true,
+    writable: true,
+    value: {
+      mediaDevices: {
+        getUserMedia: function () {
+          return Promise.resolve({
+            getTracks: function () { return [{ stop: function () {} }]; },
+          });
+        },
+      },
+    },
+  });
+  if (typeof URL.createObjectURL !== 'function') {
+    URL.createObjectURL = function () { return 'blob:q4-take'; };
+  }
+  if (typeof URL.revokeObjectURL !== 'function') {
+    URL.revokeObjectURL = function () {};
+  }
+}
+
+function recordButton(rootNode) {
+  return find(rootNode, function (node) {
+    return node.tagName === 'BUTTON' && node.className === 'btn' &&
+      (node.textContent === '開始錄音' || node.textContent === '停止錄音' || node.textContent === '再錄一次');
+  });
+}
+
+function doneButton(rootNode) {
+  return find(rootNode, function (node) {
+    return node.tagName === 'BUTTON' && node.textContent === '完成跟讀';
+  });
+}
+
+function q4Quiz(overrides) {
+  const quiz = JSON.parse(read('data/quizzes/shadow-025-roji-1-v1.json'));
+  Object.keys(overrides || {}).forEach(function (key) { quiz[key] = overrides[key]; });
+  return quiz;
+}
+
+test('完成跟讀 emails only the last completed Q4 take', async function () {
+  installDom();
+  installRecorder();
+  const hkt = installClock(Date.parse('2026-12-07T07:30:45.000Z'));
+  const prevTimeout = global.setTimeout;
+  global.setTimeout = function (fn) { fn(); return 0; };
+  const calls = [];
+  global.fetch = function (url, init) {
+    calls.push({ url: url, init: init });
+    return Promise.resolve({ ok: true, status: 200 });
+  };
+  global.Sync = { currentUser: function () { return 'learner@example.com'; } };
+  const quiz = q4Quiz();
+  const rootNode = document.createElement('div');
+  let passed = 0;
+  try {
+    QuizRunner.run(quiz, rootNode, { onPass: function () { passed += 1; } });
+    const record = recordButton(rootNode);
+    const done = doneButton(rootNode);
+    assert.strictEqual(record.textContent, '開始錄音');
+    assert.strictEqual(done.textContent, '完成跟讀');
+    click(done);
+    await flush();
+    assert.strictEqual(passed, 1);
+    assert.strictEqual(calls.length, 0);
+
+    passed = 0;
+    const again = document.createElement('div');
+    QuizRunner.run(quiz, again, { onPass: function () { passed += 1; } });
+    click(recordButton(again));
+    await flush();
+    assert.strictEqual(recordButton(again).textContent, '停止錄音');
+    assert.strictEqual(calls.length, 0);
+    click(recordButton(again));
+    await flush();
+    assert.strictEqual(recordButton(again).textContent, '再錄一次');
+    assert.strictEqual(calls.length, 0);
+    assert.ok(visibleText(again).indexOf('可以重聽自己。錄音唔會儲存，亦唔會評分。') !== -1);
+    assert.strictEqual(visibleText(again).indexOf('寄去分析'), -1);
+    assert.strictEqual(visibleText(again).indexOf(CHASHU_SENTENCE), -1);
+    hkt.advance(2000);
+    click(recordButton(again));
+    await flush();
+    assert.strictEqual(recordButton(again).textContent, '停止錄音');
+    assert.strictEqual(calls.length, 0);
+    hkt.advance(3000);
+    click(doneButton(again));
+    await flush();
+    await flush();
+    assert.strictEqual(passed, 1);
+    assert.strictEqual(calls.length, 1);
+    assert.strictEqual(calls[0].url, QuizRunner.Q34_COMPLETION_RELAY_URL);
+    assert.strictEqual(calls[0].init.method, 'POST');
+    assert.strictEqual(calls[0].init.credentials, 'omit');
+    const payload = JSON.parse(calls[0].init.body);
+    assert.deepStrictEqual(Object.keys(payload).sort(), [
+      'audio', 'chunk', 'filename', 'mime', 'objective', 'prompt', 'q_number', 'quiz_id', 'time_hkt', 'user',
+    ]);
+    assert.strictEqual(payload.filename, 'Q4_極く_20261207-153045_HKT.webm');
+    assert.strictEqual(payload.chunk, '極く');
+    assert.strictEqual(payload.prompt, '極く');
+    assert.strictEqual(payload.q_number, 'Q4');
+    assert.strictEqual(payload.objective, 'word_shadowing_025');
+    assert.strictEqual(payload.quiz_id, 'shadow-025-roji-1-v1');
+    assert.strictEqual(payload.time_hkt, '20261207-153050 HKT');
+    assert.strictEqual(payload.user, 'learner@example.com');
+    assert.strictEqual(payload.mime, 'audio/webm;codecs=opus');
+    assert.strictEqual(Buffer.from(payload.audio, 'base64').toString(), 'take-1');
+    assert.ok(!Object.prototype.hasOwnProperty.call(payload, 'yifa'));
+    assert.ok(!Object.prototype.hasOwnProperty.call(payload, 'session_id'));
+    assert.ok(!Object.prototype.hasOwnProperty.call(payload, 'sentence'));
+    assert.ok(JSON.stringify(payload).indexOf(SENTENCE) === -1);
+    assert.ok(JSON.stringify(payload).indexOf(CHASHU_SENTENCE) === -1);
+
+    calls.length = 0;
+    passed = 0;
+    hkt.advance(5000);
+    const both = document.createElement('div');
+    QuizRunner.run(quiz, both, { onPass: function () { passed += 1; } });
+    click(recordButton(both));
+    await flush();
+    click(recordButton(both));
+    await flush();
+    hkt.advance(2000);
+    click(recordButton(both));
+    await flush();
+    click(recordButton(both));
+    await flush();
+    click(doneButton(both));
+    await flush();
+    await flush();
+    assert.strictEqual(passed, 1);
+    assert.strictEqual(calls.length, 1);
+    const second = JSON.parse(calls[0].init.body);
+    assert.strictEqual(second.filename, 'Q4_極く_20261207-153057_HKT.webm');
+    assert.strictEqual(Buffer.from(second.audio, 'base64').toString(), 'take-4');
+    assert.notStrictEqual(Buffer.from(second.audio, 'base64').toString(), 'take-3');
+  } finally {
+    hkt.restore();
+    global.setTimeout = prevTimeout;
+    delete global.Sync;
+    delete global.fetch;
+  }
+});
+
+test('a failed Q4 send still advances, and Q7 does not email', async function () {
+  installDom();
+  installRecorder();
+  const prevTimeout = global.setTimeout;
+  global.setTimeout = function (fn) { fn(); return 0; };
+  const calls = [];
+  global.fetch = function (url, init) {
+    calls.push({ url: url, init: init });
+    return Promise.reject(new Error('offline'));
+  };
+  const quiz = JSON.parse(read('data/quizzes/' + SHARED_ID + '.json'));
+  const aru = document.createElement('div');
+  let passed = 0;
+  try {
+    QuizRunner.run(quiz, aru, { onPass: function () { passed += 1; } });
+    click(recordButton(aru));
+    await flush();
+    click(recordButton(aru));
+    await flush();
+    assert.strictEqual(visibleText(aru).indexOf('寄去分析'), -1);
+    assert.ok(visibleText(aru).indexOf('可以重聽自己。錄音唔會儲存，亦唔會評分。') !== -1);
+    click(doneButton(aru));
+    await flush();
+    await flush();
+    assert.strictEqual(passed, 1);
+    assert.strictEqual(calls.length, 1);
+    const payload = JSON.parse(calls[0].init.body);
+    assert.strictEqual(payload.chunk, 'ある');
+    assert.strictEqual(payload.prompt, 'ある');
+    assert.strictEqual(payload.q_number, 'Q4');
+    assert.strictEqual(payload.quiz_id, SHARED_ID);
+    assert.strictEqual(payload.objective, 'word_shadowing_025');
+    assert.ok(!Object.prototype.hasOwnProperty.call(payload, 'user'));
+    assert.ok(!Object.prototype.hasOwnProperty.call(payload, 'session_id'));
+    assert.ok(JSON.stringify(payload).indexOf(CHASHU_SENTENCE) === -1);
+    assert.ok(payload.filename.indexOf('Q4_ある_') === 0);
+    assert.strictEqual(visibleText(aru).indexOf('寄去分析'), -1);
+
+    const q7calls = [];
+    global.fetch = function () {
+      q7calls.push(1);
+      return Promise.resolve({ ok: true });
+    };
+    const q7 = document.createElement('div');
+    let q7Passed = 0;
+    QuizRunner.run({
+      quiz_id: 'tone-shadow-sample',
+      objective: 'tone_shadowing_05',
+      level: 1,
+      chunk: { id: 1, text: '極く' },
+      slides: [{
+        type: 'audio_shadow',
+        audio: 'https://example.com/tone.mp3',
+        rate: 0.5,
+      }],
+    }, q7, { onPass: function () { q7Passed += 1; } });
+    click(recordButton(q7));
+    await flush();
+    click(recordButton(q7));
+    await flush();
+    click(doneButton(q7));
+    await flush();
+    await flush();
+    assert.strictEqual(q7Passed, 1);
+    assert.strictEqual(q7calls.length, 0);
+
+    const sentenceCalls = [];
+    global.fetch = function () {
+      sentenceCalls.push(1);
+      return Promise.resolve({ ok: true });
+    };
+    const sentence = document.createElement('div');
+    let sentencePassed = 0;
+    QuizRunner.run({
+      quiz_id: 'sentence-shadow-sample',
+      objective: 'sentence_shadowing_125',
+      slides: [{
+        type: 'audio_shadow',
+        audio: 'https://example.com/sentence.mp3',
+        rate: 0.75,
+      }],
+    }, sentence, { onPass: function () { sentencePassed += 1; } });
+    click(recordButton(sentence));
+    await flush();
+    click(recordButton(sentence));
+    await flush();
+    click(doneButton(sentence));
+    await flush();
+    assert.strictEqual(sentencePassed, 1);
+    assert.strictEqual(sentenceCalls.length, 0);
+  } finally {
+    global.setTimeout = prevTimeout;
+    delete global.fetch;
+    delete global.Sync;
+  }
+});
+
+function finish() {
+  if (failed.length) {
+    console.error(failed.length + ' failed');
+    process.exit(1);
+  }
+  console.log('all word-shadowing-025 tests passed');
+}
+
+runQueue().then(finish, function (err) {
+  console.error(err && err.stack ? err.stack : err);
+  process.exit(1);
+});

@@ -2353,16 +2353,20 @@
   }
 
   /**
-   * In-session shadow take. The Blob and object URL never leave this closure:
-   * nothing is written to progress, timing, or sync snapshots, and the take is
-   * not scored.
+   * In-session shadow take. Nothing is written to progress, timing, or sync
+   * snapshots, and the take is not scored. The last stopped take stays
+   * available through completedTake. Starting 再錄一次 does not clear it.
+   * An in-progress retake is not a completed take. Only Q4 reads that take,
+   * and only when 完成跟讀 is pressed.
    */
-  function mountEphemeralRecorder(parent) {
+  function mountEphemeralRecorder(parent, spec) {
+    spec = spec || {};
     var rec = null;
     var chunks = [];
     var objectUrl = null;
     var stream = null;
     var disposed = false;
+    var lastTake = null;
     var status = el('p', 'record-status', '錄音只留喺呢次練習，唔會儲存，亦唔會評分。');
     var btn = el('button', 'btn', '開始錄音');
     btn.type = 'button';
@@ -2429,6 +2433,22 @@
           playback.appendChild(audio);
           status.textContent = '可以重聽自己。錄音唔會儲存，亦唔會評分。';
           btn.textContent = '再錄一次';
+          var recorded = {
+            blob: blob,
+            mimeType: mimeType,
+          };
+          if (spec.qNumber) {
+            var targetWord = spec.chunkName == null ? '' : String(spec.chunkName);
+            recorded.filename = yifaRecordingFilename({
+              qNumber: spec.qNumber,
+              chunkName: targetWord,
+              nameOnly: true,
+              mimeType: mimeType,
+            });
+            recorded.chunkName = targetWord;
+            recorded.prompt = targetWord;
+          }
+          lastTake = recorded;
         };
         rec.start();
         btn.textContent = '停止錄音';
@@ -2444,7 +2464,7 @@
     box.appendChild(playback);
     parent.appendChild(box);
 
-    return function dispose() {
+    function dispose() {
       disposed = true;
       chunks = [];
       if (rec && rec.state === 'recording') {
@@ -2458,7 +2478,9 @@
       }
       revoke();
       playback.innerHTML = '';
-    };
+    }
+    dispose.completedTake = function () { return lastTake; };
+    return dispose;
   }
 
   /**
@@ -3402,9 +3424,11 @@
   }
 
   /**
-   * Fire-and-forget POST of the take used for 完成. Stop, the 5s auto-stop,
-   * and 再錄一次 do not call this. A network or HTTP failure is ignored so
-   * the quiz still passes. The response body is never read or shown.
+   * Fire-and-forget POST of the take used for 完成 or Q4 完成跟讀.
+   * Stop, the 5s auto-stop, and 再錄一次 do not call this. Q4 posts only
+   * the last stopped take: an unfinished retake is not this take. A missing
+   * take posts nothing. A network or HTTP failure is ignored so the quiz
+   * still passes. The response body is never read or shown.
    */
   function postQ34Completion(quiz, take) {
     if (!take || !take.blob) return;
@@ -3412,7 +3436,8 @@
     var isQ34 = quiz.objective === 'yifa_to_spoken_target';
     var isQ35 = quiz.objective === 'name_to_spoken_target';
     var isQ39 = quiz.objective === CLOZE_SPEAK_OBJECTIVE;
-    if (!isQ34 && !isQ35 && !isQ39) return;
+    var isQ4 = quiz.objective === 'word_shadowing_025';
+    if (!isQ34 && !isQ35 && !isQ39 && !isQ4) return;
     var quizId = quiz.quiz_id == null ? '' : String(quiz.quiz_id);
     var filename = take.filename == null ? '' : String(take.filename);
     if (isQ34) {
@@ -3421,6 +3446,9 @@
     } else if (isQ39) {
       if (quizId.indexOf('q39-cloze-speak-chunk-') !== 0) return;
       if (filename.indexOf('Q39_') !== 0) return;
+    } else if (isQ4) {
+      if (quizId.indexOf('shadow-025-') !== 0) return;
+      if (filename.indexOf('Q4_') !== 0) return;
     } else {
       if (quizId.indexOf('name-to-spoken-target-') !== 0) return;
       if (filename.indexOf('Q35_') !== 0) return;
@@ -3446,6 +3474,10 @@
           payload.q_number = quiz.q_number == null ? 'Q39' : String(quiz.q_number);
           payload.objective = quiz.objective;
           payload.prompt = take.prompt == null ? '' : String(take.prompt);
+        } else if (isQ4) {
+          payload.q_number = 'Q4';
+          payload.objective = 'word_shadowing_025';
+          payload.prompt = take.chunkName == null ? '' : String(take.chunkName);
         } else {
           payload.q_number = quiz.q_number == null ? 'Q35' : String(quiz.q_number);
           payload.objective = quiz.objective;
@@ -6907,12 +6939,28 @@
         }
         body.appendChild(makeAudio(audioSrc, audioOpts));
         if (plan.record.enabled) {
-          // Same temporary take as Q22/Q23. Not uploaded, not scored.
-          // self_check is not read here, omitted or otherwise.
-          disposeRecorder = mountEphemeralRecorder(body);
+          // Q22/Q23/Q7 keep the take in the slide. Q4 完成跟讀 posts the
+          // last stopped take to the same relay as Q34. Stop and 再錄一次
+          // do not post. An unfinished retake is not posted. No recording
+          // still advances. A failed post still advances. The slide does
+          // not show analysis. self_check is not read here.
+          var shadowChunk = quiz.chunk && typeof quiz.chunk === 'object' ? quiz.chunk : {};
+          var shadowTarget = shadowChunk.text || shadowChunk.name || '';
+          disposeRecorder = mountEphemeralRecorder(
+            body,
+            quiz.objective === 'word_shadowing_025'
+              ? { qNumber: 'Q4', chunkName: shadowTarget }
+              : null
+          );
           const done = el('button', 'btn btn-primary', '完成跟讀');
           done.type = 'button';
           done.addEventListener('click', () => {
+            if (quiz.objective === 'word_shadowing_025') {
+              var q4Take = disposeRecorder && typeof disposeRecorder.completedTake === 'function'
+                ? disposeRecorder.completedTake()
+                : null;
+              try { postQ34Completion(quiz, q4Take); } catch (eQ4) { /* relay must not block 完成跟讀 */ }
+            }
             idx++;
             renderSlide();
           });
