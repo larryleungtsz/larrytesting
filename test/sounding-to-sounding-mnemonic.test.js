@@ -22,7 +22,7 @@ const PALACE = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/ma
 const GOKU_IMAGE = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/goku-combined-v1.jpeg';
 const ARU_IMAGE = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/2547574ef92cd0cb0258e42a6d2847a147ab81c5/images/aru-combined.jpg';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
-const CACHE = '20261216q6ask';
+const CACHE = '20261216q6side';
 const PREVIOUS_CACHE = '20261212q42off';
 const CHUNK_NAMES = ['極く', '狭い', '路地の', '奥に', 'ひっそりと', 'ある', '店で', '少しでも', '気を抜くと', '見落としてしまう'];
 const Q39 = [
@@ -566,7 +566,7 @@ test('Q6 says 已記住讀音 and other quizzes keep their own labels', function
   });
   assert.ok(texts(q6.host).indexOf('請聆聽') !== -1);
   assert.ok(buttonByText(q6.host, '已記住讀音'));
-  assert.strictEqual(buttonByText(q6.host, '已記住讀音').disabled, true);
+  assert.strictEqual(buttonByText(q6.host, '已記住讀音').hidden, true);
   assert.ok(buttonByText(q6.host, '播放'));
   assert.ok(!buttonByText(q6.host, '記住咗'));
   assert.ok(!buttonByText(q6.host, '下一題'));

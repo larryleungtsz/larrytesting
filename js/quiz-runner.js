@@ -732,8 +732,9 @@
   /**
    * Advance label when an audio slide has no ✓/✗ bar.
    * Q6 opening only: pronunciation_sounding_select, idx 0, audio_listen,
-   * self_check === false → 「已記住讀音」. The button stays disabled until
-   * the play control has started the chunk. slide.button is ignored.
+   * self_check === false → 「已記住讀音」. That button stays hidden until
+   * the play control has started the chunk, then sits beside 「重播」.
+   * slide.button is ignored.
    * Q9 opening stays 「繼續」. Every other case stays 「下一題」.
    */
   function audioListenAdvanceLabel(quiz, slide, type, idx) {
@@ -2351,21 +2352,27 @@
   }
 
   /**
-   * Q6 slide 1. One play button, then 「已記住讀音」.
+   * Q6 slide 1. One play button. 「已記住讀音」 is absent until playback.
    * The play button starts as 「播放」. The press restarts the chunk at
-   * slide.rate and that same button becomes 「重播」. Until that press,
-   * 「已記住讀音」 cannot be pressed. There is no recorder and no ✓/✗.
+   * slide.rate, that same button becomes 「重播」, and 「已記住讀音」
+   * appears beside it on the same row. There is no recorder and no ✓/✗.
    */
   function mountQ6OpeningListen(parent, src, opts, onRemember) {
     var played = false;
     var remember = el('button', 'btn btn-primary q6-remember', Q6_REMEMBER_LABEL);
     remember.type = 'button';
-    remember.disabled = true;
-    remember.setAttribute('aria-disabled', 'true');
+    remember.hidden = true;
+    remember.setAttribute('hidden', '');
     remember.addEventListener('click', function () {
-      if (!played || remember.disabled) return;
+      if (!played || remember.hidden) return;
       if (typeof onRemember === 'function') onRemember();
     });
+    function showRemember() {
+      played = true;
+      remember.hidden = false;
+      if (typeof remember.removeAttribute === 'function') remember.removeAttribute('hidden');
+      else if (remember.attributes) delete remember.attributes.hidden;
+    }
     parent.appendChild(makeAudio(src, {
       start_sec: 0,
       end_sec: opts && opts.end_sec,
@@ -2376,13 +2383,11 @@
       button_row_class: 'q6-listen-row',
       play_label: Q6_PLAY_LABEL,
       replay_label: Q6_REPLAY_LABEL,
-      onPlay: function () {
-        played = true;
-        remember.disabled = false;
-        remember.setAttribute('aria-disabled', 'false');
+      decorateRow: function (row) {
+        row.appendChild(remember);
       },
+      onPlay: showRemember,
     }));
-    parent.appendChild(remember);
   }
 
   function selfCheckBar(onPass, onRetry) {
