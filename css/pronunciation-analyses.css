@@ -1,0 +1,30 @@
+/* Pronunciation analyses on the stats page. Same card chrome as .stats-card. */
+.pronunciation-entry {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.9rem 1.05rem;
+  margin-bottom: 0.65rem;
+}
+.pronunciation-field {
+  margin: 0 0 0.55rem;
+}
+.pronunciation-field:last-child {
+  margin-bottom: 0;
+}
+.pronunciation-field-label {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.pronunciation-field-value {
+  word-break: break-word;
+}
+.pronunciation-name {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+.pronunciation-comment {
+  margin: 0.15rem 0 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}

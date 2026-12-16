@@ -6,6 +6,7 @@
   const emptyEl = document.getElementById('stats-empty');
   const clearBtn = document.getElementById('clear-timing');
   const noteEl = document.getElementById('stats-metric-note');
+  const analysesEl = document.getElementById('pronunciation-analyses');
 
   const params = new URLSearchParams(location.search);
   const focusId = params.get('session');
@@ -22,6 +23,70 @@
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+  }
+
+  function pronunciationField(label, value, key, isName, isComment) {
+    const body = isComment
+      ? '<p class="pronunciation-comment">' + escapeHtml(value) + '</p>'
+      : '<div class="pronunciation-field-value' +
+        (isName ? ' pronunciation-name' : '') +
+        '">' +
+        escapeHtml(value) +
+        '</div>';
+    return (
+      '<div class="pronunciation-field" data-field="' +
+      key +
+      '"><div class="pronunciation-field-label">' +
+      escapeHtml(label) +
+      '</div>' +
+      body +
+      '</div>'
+    );
+  }
+
+  function renderPronunciationAnalyses(entries) {
+    if (!analysesEl) return;
+    const sorted =
+      window.PronunciationAnalyses && typeof PronunciationAnalyses.sortedEntries === 'function'
+        ? PronunciationAnalyses.sortedEntries(entries)
+        : entries || [];
+    if (!sorted.length) {
+      analysesEl.innerHTML = '<p class="muted">未有讀音分析。</p>';
+      return;
+    }
+    analysesEl.innerHTML = sorted
+      .map(function (entry) {
+        const shown =
+          window.PronunciationAnalyses && typeof PronunciationAnalyses.present === 'function'
+            ? PronunciationAnalyses.present(entry)
+            : {
+                time: entry && entry.time,
+                targetWord: entry && entry.target_word,
+                question: entry && entry.question,
+                comment: entry && entry.comment,
+              };
+        return (
+          '<article class="pronunciation-entry">' +
+          pronunciationField('時間', shown.time, 'time') +
+          pronunciationField('目標詞', shown.targetWord, 'target-word', true) +
+          pronunciationField('題目', shown.question, 'question') +
+          pronunciationField('分析', shown.comment, 'comment', false, true) +
+          '</article>'
+        );
+      })
+      .join('');
+  }
+
+  async function loadPronunciationAnalyses() {
+    try {
+      const res = await fetch('data/pronunciation-analyses.json?v=20261216pron');
+      if (!res || !res.ok) throw new Error('unreadable');
+      const data = await res.json();
+      const entries = data && Array.isArray(data.entries) ? data.entries : [];
+      renderPronunciationAnalyses(entries);
+    } catch (e) {
+      if (analysesEl) analysesEl.innerHTML = '<p class="muted">讀唔到讀音分析。</p>';
+    }
   }
 
   function groupIndex(data) {
@@ -285,6 +350,8 @@
     renderList();
     if (focusId) renderDetail(focusId, opts);
   }
+
+  loadPronunciationAnalyses();
 
   try {
     const syncReady =
