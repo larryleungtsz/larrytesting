@@ -2488,9 +2488,9 @@
    * If the microphone cannot be used, 提交 stays available and there is no take.
    */
   function mountQ4WordShadow(parent, src, opts, onSubmit) {
-    var STATUS_IDLE = '錄音只留喺呢次練習，唔會儲存，亦唔會評分。';
+    var STATUS_IDLE = '錄音將會分析你嘅語言能力';
     var STATUS_REC = '錄音中…';
-    var STATUS_DONE = '可以重聽自己。錄音唔會儲存，亦唔會評分。';
+    var STATUS_DONE = '可以重聽自己。錄音將會分析你嘅語言能力';
     var STATUS_UNSUPPORTED = '呢個瀏覽器未支援錄音。可以照跟讀，然後完成。';
     var STATUS_NO_MIC = '未開到咪。可以照跟讀，然後完成。';
     var STATUS_NO_STOP = '停唔到錄音。可以照跟讀，然後完成。';

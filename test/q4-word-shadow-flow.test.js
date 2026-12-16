@@ -12,11 +12,13 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 const QuizRunner = require(path.join(root, 'js/quiz-runner.js'));
 
-const CACHE = '20261216q4submit';
+const CACHE = '20261216q4copy';
 const INSTRUCTION = '請聽 0.25× 詞塊示範，然後開始錄音跟讀。';
-const STATUS_IDLE = '錄音只留喺呢次練習，唔會儲存，亦唔會評分。';
+const STATUS_IDLE = '錄音將會分析你嘅語言能力';
 const STATUS_REC = '錄音中…';
-const STATUS_DONE = '可以重聽自己。錄音唔會儲存，亦唔會評分。';
+const STATUS_DONE = '可以重聽自己。錄音將會分析你嘅語言能力';
+const OTHER_STATUS_IDLE = '錄音只留喺呢次練習，唔會儲存，亦唔會評分。';
+const OTHER_STATUS_DONE = '可以重聽自己。錄音唔會儲存，亦唔會評分。';
 const STATUS_UNSUPPORTED = '呢個瀏覽器未支援錄音。可以照跟讀，然後完成。';
 const STATUS_NO_MIC = '未開到咪。可以照跟讀，然後完成。';
 const STATUS_NO_STOP = '停唔到錄音。可以照跟讀，然後完成。';
@@ -549,7 +551,7 @@ test('Q7 and whole-sentence shadowing still show 完成跟讀 and are unchanged'
     assert.ok(!recordButton(rootNode), objective);
     assert.ok(!buttonText(rootNode, '提交'), objective);
     assert.ok(!buttonText(rootNode, '重新錄'), objective);
-    assert.strictEqual(statusNode(rootNode).textContent, STATUS_IDLE, objective);
+    assert.strictEqual(statusNode(rootNode).textContent, OTHER_STATUS_IDLE, objective);
     return rootNode;
   }
   const q7 = runOther('tone_shadowing_05', 0.5, 0.5);
@@ -920,13 +922,16 @@ test('Q7 and other shadowing quizzes do not email when 完成跟讀 is pressed',
       return { rootNode: rootNode, passed: function () { return passed; } };
     }
     const q7 = runShadow('tone_shadowing_05', 0.5);
+    assert.strictEqual(statusNode(q7.rootNode).textContent, OTHER_STATUS_IDLE);
     const q7Record = find(q7.rootNode, function (node) {
       return node.tagName === 'BUTTON' && node.textContent === '開始錄音';
     });
     click(q7Record);
     await flush();
+    assert.strictEqual(statusNode(q7.rootNode).textContent, STATUS_REC);
     click(q7Record);
     await flush();
+    assert.strictEqual(statusNode(q7.rootNode).textContent, OTHER_STATUS_DONE);
     assert.strictEqual(calls.length, 0);
     click(buttonText(q7.rootNode, '完成跟讀'));
     await flush();
@@ -936,6 +941,7 @@ test('Q7 and other shadowing quizzes do not email when 完成跟讀 is pressed',
     assert.ok(!buttonText(q7.rootNode, '提交'));
 
     const sentence = runShadow('sentence_shadowing_075', 1);
+    assert.strictEqual(statusNode(sentence.rootNode).textContent, OTHER_STATUS_IDLE);
     const sentenceRecord = find(sentence.rootNode, function (node) {
       return node.tagName === 'BUTTON' && node.textContent === '開始錄音';
     });
@@ -943,6 +949,7 @@ test('Q7 and other shadowing quizzes do not email when 完成跟讀 is pressed',
     await flush();
     click(sentenceRecord);
     await flush();
+    assert.strictEqual(statusNode(sentence.rootNode).textContent, OTHER_STATUS_DONE);
     click(buttonText(sentence.rootNode, '完成跟讀'));
     await flush();
     assert.strictEqual(sentence.passed(), 1);
