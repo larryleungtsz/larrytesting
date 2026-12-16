@@ -1,6 +1,7 @@
 /**
  * Q4 word_shadowing_025 play, then record, then 提交.
- * Other shadowing quizzes keep 完成跟讀.
+ * Q7 tone_shadowing_05 uses that same screen and emails as Q7.
+ * Whole-sentence shadowing keeps 完成跟讀.
  *   node test/q4-word-shadow-flow.test.js
  */
 'use strict';
@@ -12,7 +13,7 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 const QuizRunner = require(path.join(root, 'js/quiz-runner.js'));
 
-const CACHE = '20261216q7on';
+const CACHE = '20261216q7step';
 const INSTRUCTION = '請聽 0.25× 詞塊示範，然後開始錄音跟讀。';
 const STATUS_IDLE = '錄音將會分析你嘅語言能力';
 const STATUS_REC = '錄音中…';
@@ -520,7 +521,7 @@ test('Q4 follows the slide rate instead of a fixed override', function () {
   assert.strictEqual(buttonText(rootNode, '重播').textContent, '重播');
 });
 
-test('Q7 and whole-sentence shadowing still show 完成跟讀 and are unchanged', function () {
+test('whole-sentence shadowing still shows 完成跟讀 and is unchanged', function () {
   installDom();
   function runOther(objective, jsonRate, expectedRate) {
     const rootNode = document.createElement('div');
@@ -553,22 +554,6 @@ test('Q7 and whole-sentence shadowing still show 完成跟讀 and are unchanged'
     assert.ok(!buttonText(rootNode, '重新錄'), objective);
     assert.strictEqual(statusNode(rootNode).textContent, OTHER_STATUS_IDLE, objective);
     return rootNode;
-  }
-  const q7 = runOther('tone_shadowing_05', 0.5, 0.5);
-  let passed = 0;
-  QuizRunner.run({
-    quiz_id: 'q7-pass',
-    objective: 'tone_shadowing_05',
-    level: 1,
-    slides: [{ type: 'audio_shadow', audio: 'https://example.com/tone.wav', rate: 0.5 }],
-  }, q7, { onPass: function () { passed += 1; } });
-  const prevTimeout = global.setTimeout;
-  global.setTimeout = function (fn) { fn(); return 0; };
-  try {
-    click(buttonText(q7, '完成跟讀'));
-    assert.strictEqual(passed, 1);
-  } finally {
-    global.setTimeout = prevTimeout;
   }
   runOther('sentence_shadowing_075', 1, 0.75);
   runOther('sentence_shadowing_125', 1, 1.25);
@@ -898,61 +883,199 @@ test('a microphone that cannot be used does not email, and a failed send still a
   }
 });
 
-test('Q7 and other shadowing quizzes do not email when 完成跟讀 is pressed', async function () {
+test('Q7 emails the finished take as Q7, and a missing or failed send still advances', async function () {
+  installDom();
+  installMailRecorder();
+  const hkt = installClock(Date.parse('2026-12-16T03:17:00.000Z'));
+  const calls = captureFetch();
+  global.Sync = { currentUser: function () { return 'learner@example.com'; } };
+  const sentence = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
+  const chashu = '叉焼はめっちゃしっとりしてて、味も濃厚。ちょっと焦げ目もある。';
+  const prevTimeout = global.setTimeout;
+  global.setTimeout = function (fn) { fn(); return 0; };
+  try {
+    const quiz = JSON.parse(read('data/quizzes/shadow-05-roji-1-v1.json'));
+    quiz.slides[0].text = '極く';
+    quiz.slides[0].gloss = '極其';
+    quiz.slides.push({ type: 'prompt', text: '第二頁' });
+    const rootNode = document.createElement('div');
+    let passed = 0;
+    QuizRunner.run(quiz, rootNode, { onPass: function () { passed += 1; } });
+    assert.strictEqual(find(rootNode, function (node) { return node.className === 'instruction'; }).textContent, '請聽 0.5× 詞塊示範，然後開始錄音跟讀。');
+    assert.strictEqual(demoAudio(rootNode).controls, false);
+    assert.strictEqual(demoAudio(rootNode).playbackRate, 0.5);
+    const bodyBits = [];
+    walk(find(rootNode, function (node) { return node.className === 'quiz-body'; }), function (node) {
+      if (node._text) bodyBits.push(node._text);
+    });
+    assert.ok(bodyBits.indexOf('極く') === -1);
+    assert.ok(bodyBits.indexOf('極其') === -1);
+    assert.deepStrictEqual(visibleButtons(rootNode).map(function (node) { return node.textContent; }), ['播放']);
+    assert.strictEqual(buttonText(rootNode, '提交').hidden, true);
+    assert.ok(!buttonText(rootNode, '完成跟讀'));
+    click(buttonText(rootNode, '提交'));
+    await flush();
+    assert.strictEqual(calls.length, 0);
+    assert.strictEqual(passed, 0);
+    click(buttonText(rootNode, '播放'));
+    assert.strictEqual(demoAudio(rootNode).playedRate, 0.5);
+    assert.strictEqual(buttonText(rootNode, '重播').textContent, '重播');
+    assert.strictEqual(recordButton(rootNode).hidden, false);
+    assert.ok(recordButton(rootNode).className.indexOf('q4-record') !== -1);
+    assert.strictEqual(statusNode(rootNode).textContent, STATUS_IDLE);
+    click(recordButton(rootNode));
+    await flush();
+    assert.strictEqual(recordButton(rootNode).textContent, '停止錄音');
+    assert.strictEqual(buttonText(rootNode, '提交').hidden, true);
+    click(buttonText(rootNode, '提交'));
+    await flush();
+    assert.strictEqual(calls.length, 0);
+    assert.strictEqual(find(rootNode, function (node) { return node.className === 'prompt' && node.textContent === '第二頁'; }), null);
+    click(recordButton(rootNode));
+    assert.strictEqual(recordButton(rootNode).textContent, '重新錄');
+    assert.strictEqual(statusNode(rootNode).textContent, STATUS_DONE);
+    assert.strictEqual(playbackNode(rootNode).children[0].textContent, '重聽自己');
+    assert.strictEqual(playbackNode(rootNode).children[1].tagName, 'AUDIO');
+    assert.strictEqual(buttonText(rootNode, '提交').hidden, false);
+    assert.ok(comesBefore(rootNode, playbackNode(rootNode).children[1], buttonText(rootNode, '提交')));
+    assert.deepStrictEqual(visibleButtons(rootNode).map(function (node) { return node.textContent; }), ['重播', '重新錄', '提交']);
+    assert.ok(!buttonText(rootNode, '完成跟讀'));
+    click(buttonText(rootNode, '提交'));
+    assert.strictEqual(find(rootNode, function (node) { return node.className === 'prompt'; }).textContent, '第二頁');
+    assert.strictEqual(passed, 0);
+    await flush();
+    await flush();
+    assert.strictEqual(calls.length, 1);
+    assert.strictEqual(calls[0].url, QuizRunner.Q34_COMPLETION_RELAY_URL);
+    assert.strictEqual(calls[0].init.method, 'POST');
+    assert.strictEqual(calls[0].init.credentials, 'omit');
+    const payload = JSON.parse(calls[0].init.body);
+    assert.deepStrictEqual(Object.keys(payload).sort(), [
+      'audio', 'chunk', 'filename', 'mime', 'objective', 'prompt', 'q_number', 'quiz_id', 'time_hkt', 'user',
+    ]);
+    assert.strictEqual(payload.filename, 'Q7_極く_20261216-111700_HKT.webm');
+    assert.strictEqual(payload.chunk, '極く');
+    assert.strictEqual(payload.prompt, '極く');
+    assert.strictEqual(payload.q_number, 'Q7');
+    assert.strictEqual(payload.objective, 'tone_shadowing_05');
+    assert.strictEqual(payload.quiz_id, 'shadow-05-roji-1-v1');
+    assert.strictEqual(payload.time_hkt, '20261216-111700 HKT');
+    assert.strictEqual(payload.user, 'learner@example.com');
+    assert.strictEqual(payload.mime, 'audio/webm;codecs=opus');
+    assert.strictEqual(Buffer.from(payload.audio, 'base64').toString(), 'take-1');
+    assert.ok(payload.filename.indexOf('Q4_') !== 0);
+    assert.ok(!Object.prototype.hasOwnProperty.call(payload, 'yifa'));
+    assert.ok(JSON.stringify(payload).indexOf(sentence) === -1);
+    assert.ok(JSON.stringify(payload).indexOf(chashu) === -1);
+
+    calls.length = 0;
+    delete global.Sync;
+    installDom();
+    installMailRecorder();
+    const aruCalls = captureFetch();
+    const aruQuiz = JSON.parse(read('data/quizzes/shadow-05-chashu-shittori-8-v1.json'));
+    const aru = document.createElement('div');
+    let aruPassed = 0;
+    QuizRunner.run(aruQuiz, aru, { onPass: function () { aruPassed += 1; } });
+    await recordTake(aru);
+    click(buttonText(aru, '提交'));
+    assert.strictEqual(find(aru, function (node) {
+      return node.className && node.className.indexOf('quiz-feedback') !== -1;
+    }).textContent, '正確！');
+    assert.strictEqual(aruPassed, 1);
+    await flush();
+    await flush();
+    assert.strictEqual(aruCalls.length, 1);
+    const aruPayload = JSON.parse(aruCalls[0].init.body);
+    assert.strictEqual(aruPayload.chunk, 'ある');
+    assert.strictEqual(aruPayload.prompt, 'ある');
+    assert.strictEqual(aruPayload.q_number, 'Q7');
+    assert.strictEqual(aruPayload.objective, 'tone_shadowing_05');
+    assert.strictEqual(aruPayload.quiz_id, 'shadow-05-chashu-shittori-8-v1');
+    assert.ok(aruPayload.filename.indexOf('Q7_ある_') === 0);
+    assert.ok(aruPayload.filename.indexOf('_HKT.webm') !== -1);
+    assert.ok(JSON.stringify(aruPayload).indexOf(chashu) === -1);
+    assert.ok(!Object.prototype.hasOwnProperty.call(aruPayload, 'user'));
+
+    installDom();
+    installRecorder();
+    const deniedCalls = captureFetch();
+    let deniedPassed = 0;
+    const deniedQuiz = JSON.parse(read('data/quizzes/shadow-05-roji-1-v1.json'));
+    const denied = document.createElement('div');
+    QuizRunner.run(deniedQuiz, denied, { onPass: function () { deniedPassed += 1; } });
+    click(buttonText(denied, '播放'));
+    global.navigator.mediaDevices.getUserMedia = function () {
+      return Promise.reject(new Error('denied'));
+    };
+    click(recordButton(denied));
+    await flush();
+    assert.strictEqual(statusNode(denied).textContent, STATUS_NO_MIC);
+    assert.strictEqual(buttonText(denied, '提交').hidden, false);
+    click(buttonText(denied, '提交'));
+    assert.strictEqual(deniedPassed, 1);
+    assert.strictEqual(deniedCalls.length, 0);
+
+    installDom();
+    installMailRecorder();
+    const failCalls = [];
+    global.fetch = function (url, init) {
+      failCalls.push({ url: url, init: init });
+      return Promise.reject(new Error('offline'));
+    };
+    let failPassed = 0;
+    const failedQuiz = JSON.parse(read('data/quizzes/shadow-05-roji-1-v1.json'));
+    failedQuiz.slides.push({ type: 'prompt', text: '第二頁' });
+    const failedSend = document.createElement('div');
+    QuizRunner.run(failedQuiz, failedSend, { onPass: function () { failPassed += 1; } });
+    await recordTake(failedSend);
+    click(buttonText(failedSend, '提交'));
+    assert.strictEqual(find(failedSend, function (node) { return node.className === 'prompt'; }).textContent, '第二頁');
+    assert.strictEqual(failPassed, 0);
+    await flush();
+    await flush();
+    assert.strictEqual(failCalls.length, 1);
+    assert.strictEqual(JSON.parse(failCalls[0].init.body).q_number, 'Q7');
+  } finally {
+    hkt.restore();
+    global.setTimeout = prevTimeout;
+    delete global.Sync;
+    delete global.fetch;
+  }
+});
+
+test('whole-sentence shadowing does not email when 完成跟讀 is pressed', async function () {
   installDom();
   installRecorder();
   const calls = captureFetch();
   const prevTimeout = global.setTimeout;
   global.setTimeout = function (fn) { fn(); return 0; };
   try {
-    function runShadow(objective, rate) {
-      const rootNode = document.createElement('div');
-      let passed = 0;
-      QuizRunner.run({
-        quiz_id: 'other-' + objective,
-        objective: objective,
-        level: 1,
-        chunk: { id: 1, text: '極く' },
-        slides: [{
-          type: 'audio_shadow',
-          audio: 'https://example.com/sentence.wav',
-          rate: rate,
-        }],
-      }, rootNode, { onPass: function () { passed += 1; } });
-      return { rootNode: rootNode, passed: function () { return passed; } };
-    }
-    const q7 = runShadow('tone_shadowing_05', 0.5);
-    assert.strictEqual(statusNode(q7.rootNode).textContent, OTHER_STATUS_IDLE);
-    const q7Record = find(q7.rootNode, function (node) {
-      return node.tagName === 'BUTTON' && node.textContent === '開始錄音';
-    });
-    click(q7Record);
-    await flush();
-    assert.strictEqual(statusNode(q7.rootNode).textContent, STATUS_REC);
-    click(q7Record);
-    await flush();
-    assert.strictEqual(statusNode(q7.rootNode).textContent, OTHER_STATUS_DONE);
-    assert.strictEqual(calls.length, 0);
-    click(buttonText(q7.rootNode, '完成跟讀'));
-    await flush();
-    await flush();
-    assert.strictEqual(q7.passed(), 1);
-    assert.strictEqual(calls.length, 0);
-    assert.ok(!buttonText(q7.rootNode, '提交'));
-
-    const sentence = runShadow('sentence_shadowing_075', 1);
-    assert.strictEqual(statusNode(sentence.rootNode).textContent, OTHER_STATUS_IDLE);
-    const sentenceRecord = find(sentence.rootNode, function (node) {
+    const sentence = document.createElement('div');
+    let passed = 0;
+    QuizRunner.run({
+      quiz_id: 'other-sentence_shadowing_075',
+      objective: 'sentence_shadowing_075',
+      level: 1,
+      chunk: { id: 1, text: '極く' },
+      slides: [{
+        type: 'audio_shadow',
+        audio: 'https://example.com/sentence.wav',
+        rate: 1,
+      }],
+    }, sentence, { onPass: function () { passed += 1; } });
+    assert.strictEqual(statusNode(sentence).textContent, OTHER_STATUS_IDLE);
+    const sentenceRecord = find(sentence, function (node) {
       return node.tagName === 'BUTTON' && node.textContent === '開始錄音';
     });
     click(sentenceRecord);
     await flush();
     click(sentenceRecord);
     await flush();
-    assert.strictEqual(statusNode(sentence.rootNode).textContent, OTHER_STATUS_DONE);
-    click(buttonText(sentence.rootNode, '完成跟讀'));
+    assert.strictEqual(statusNode(sentence).textContent, OTHER_STATUS_DONE);
+    click(buttonText(sentence, '完成跟讀'));
     await flush();
-    assert.strictEqual(sentence.passed(), 1);
+    assert.strictEqual(passed, 1);
     assert.strictEqual(calls.length, 0);
   } finally {
     global.setTimeout = prevTimeout;

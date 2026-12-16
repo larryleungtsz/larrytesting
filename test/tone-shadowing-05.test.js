@@ -5,8 +5,9 @@
  * The manifest row for shadow-05-chashu-shittori-8-v1 uses the roji sentence
  * and chunk_id 6. The schedule already includes T01, so it is not changed.
  * A fresh open and a chunk past T01 both show Q7 (the later one by catch-up).
- * The screen stays the shared recorder: native audio bar, 播放, 開始錄音,
- * the ephemeral status, and 完成跟讀. It does not use the Q4 submit flow.
+ * The screen is the Q4 stepwise flow at the JSON 0.5× rate: 播放, then
+ * 重播 and red 開始錄音, then 重聽自己, 重新錄, and 提交. No 完成跟讀.
+ * 提交 emails Q7, not Q4. The question does not show the chunk writing.
  * pronunciation-contrast-aru-v1 stays. Q1–Q6 and Q39–Q46 stay off.
  *   node test/tone-shadowing-05.test.js
  */
@@ -21,11 +22,11 @@ const root = path.join(__dirname, '..');
 const QuizRunner = require(path.join(root, 'js/quiz-runner.js'));
 const Schedule = require(path.join(root, 'js/schedule.js'));
 
-const CACHE = '20261216q7on';
+const CACHE = '20261216q7step';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const CHASHU_SENTENCE = '叉焼はめっちゃしっとりしてて、味も濃厚。ちょっと焦げ目もある。';
 const INSTRUCTION = '請聽 0.5× 詞塊示範，然後開始錄音跟讀。';
-const STATUS = '錄音只留喺呢次練習，唔會儲存，亦唔會評分。';
+const STATUS_IDLE = '錄音將會分析你嘅語言能力';
 const CHUNKS = ['極く', '狭い', '路地の', '奥に', 'ひっそりと', 'ある', '店で', '少しでも', '気を抜くと', '見落としてしまう'];
 const SHARED_ID = 'shadow-05-chashu-shittori-8-v1';
 const SCHEDULE_SHA256 = '48b336aa6db8b7d4de845822eb870c1b5b036e611d87884dafbe1b450d1b4787';
@@ -242,12 +243,30 @@ test('a fresh open queues ten Q7 quizzes, and a chunk past T01 still catches up'
   assert.ok(how[0].indexOf('catch-up') !== -1);
   assert.ok(how[0].indexOf('說明跟正式站 JSON，一字不改') !== -1);
   assert.ok(how[0].indexOf('rate 係 0.5') !== -1);
-  assert.ok(how[0].indexOf('原生音訊條') !== -1);
-  assert.ok(how[0].indexOf('「播放」') !== -1);
-  assert.ok(how[0].indexOf('「開始錄音」') !== -1);
-  assert.ok(how[0].indexOf(STATUS) !== -1);
-  assert.ok(how[0].indexOf('「完成跟讀」') !== -1);
-  assert.ok(how[0].indexOf('唔會寄錄音') !== -1);
+  assert.ok(how[0].indexOf('唔改做 0.25') !== -1);
+  assert.ok(how[0].indexOf('開始只得「播放」') !== -1);
+  assert.ok(how[0].indexOf('冇原生音訊條') !== -1);
+  assert.ok(how[0].indexOf('冇目標詞寫法') !== -1);
+  assert.ok(how[0].indexOf('紅色「開始錄音」') !== -1);
+  assert.ok(how[0].indexOf('「重聽自己」') !== -1);
+  assert.ok(how[0].indexOf('「重新錄」') !== -1);
+  assert.ok(how[0].indexOf('「提交」') !== -1);
+  assert.ok(how[0].indexOf('冇「完成跟讀」') !== -1);
+  assert.ok(how[0].indexOf(STATUS_IDLE) !== -1);
+  assert.ok(how[0].indexOf('可以重聽自己。錄音將會分析你嘅語言能力') !== -1);
+  assert.ok(how[0].indexOf('Q7_{目標詞}_{yyyyMMdd-HHmmss}_HKT.{ext}') !== -1);
+  assert.ok(how[0].indexOf('q_number 係 Q7') !== -1);
+  assert.ok(how[0].indexOf('ある嗰題目標詞係「ある」') !== -1);
+  assert.ok(how[0].indexOf('invalid_quiz') !== -1);
+  assert.ok(how[0].indexOf('唔會靜靜丟低') !== -1);
+  assert.ok(how[0].indexOf('唔會自動分析') !== -1);
+  assert.ok(how[0].indexOf('只比較語調') !== -1);
+  assert.ok(how[0].indexOf('嗯嗯嗯嗯') !== -1);
+  assert.ok(how[0].indexOf('評語可以寫目標詞') !== -1);
+  assert.ok(how[0].indexOf('唔開新欄') !== -1);
+  assert.ok(how[0].indexOf('唔改「讀音分析」個名') !== -1);
+  assert.ok(how[0].indexOf('錄音只留喺呢次練習') === -1);
+  assert.ok(how[0].indexOf('唔會寄錄音') === -1);
   assert.ok(how[0].indexOf('冇 `shadow-05-roji-6-v1`') !== -1);
   assert.ok(how[0].indexOf('byte for byte') !== -1);
   assert.ok(how[0].indexOf(CHASHU_SENTENCE) !== -1);
@@ -292,7 +311,14 @@ function installDom() {
     this.playbackRate = 1;
     this.preload = '';
     this.src = '';
+    this.playCalls = 0;
   }
+  Node.prototype.play = function () {
+    this.playCalls += 1;
+    this.playedRate = this.playbackRate;
+    return Promise.resolve();
+  };
+  Node.prototype.removeEventListener = function () {};
   Object.defineProperty(Node.prototype, 'textContent', {
     get: function () { return this._text; },
     set: function (v) { this._text = v == null ? '' : String(v); },
@@ -345,32 +371,64 @@ function buttonByText(rootNode, text) {
   })[0] || null;
 }
 
-test('極く opens on the shared recorder, not the Q4 submit screen', function () {
+function click(node) {
+  (node.listeners.click || []).forEach(function (fn) {
+    fn({ type: 'click', preventDefault: function () {} });
+  });
+}
+
+function visibleButtons(rootNode) {
+  return findAll(rootNode, function (node) {
+    return node.tagName === 'BUTTON' && !node.hidden && node.className.indexOf('report-') === -1;
+  });
+}
+
+test('極く starts with only 播放, then 重播 and red 開始錄音, and hides the word', function () {
   installDom();
   const quiz = JSON.parse(read(fileFor(1)));
+  quiz.slides[0].text = '極く';
+  quiz.slides[0].gloss = '極其';
+  quiz.example_l1 = '極其';
   const host = document.createElement('div');
   QuizRunner.run(quiz, host, {
     context: { groupSlug: 'goku-semai-roji', kind: 'chunk', chunkId: 1, chunkText: '極く' },
   });
-  const texts = [];
-  walk(host, function (node) {
-    if (node._text) texts.push(node._text);
+  const body = findAll(host, function (node) { return node.className === 'quiz-body'; })[0];
+  const bodyText = [];
+  walk(body, function (node) {
+    if (node._text) bodyText.push(node._text);
   });
-  assert.ok(texts.indexOf(INSTRUCTION) !== -1);
-  assert.ok(texts.indexOf(STATUS) !== -1);
-  assert.ok(texts.indexOf('請跟讀成句（0.5×）') === -1);
+  assert.ok(bodyText.indexOf(INSTRUCTION) !== -1);
+  assert.ok(bodyText.indexOf('請跟讀成句（0.5×）') === -1);
+  assert.ok(bodyText.indexOf('極く') === -1);
+  assert.ok(bodyText.indexOf('極其') === -1);
+  assert.ok(!findAll(body, function (node) { return node.className === 'prompt'; }).length);
+  assert.ok(!findAll(body, function (node) { return node.className && node.className.indexOf('gloss') !== -1; }).length);
   const audio = findAll(host, function (node) { return node.tagName === 'AUDIO'; })[0];
   assert.ok(audio);
-  assert.strictEqual(audio.controls, true);
+  assert.strictEqual(audio.controls, false);
   assert.strictEqual(audio.src, AUDIO[1]);
   assert.strictEqual(audio.playbackRate, 0.5);
-  assert.ok(buttonByText(host, '播放'));
-  assert.ok(buttonByText(host, '開始錄音'));
-  assert.ok(buttonByText(host, '完成跟讀'));
-  assert.ok(!buttonByText(host, '提交'));
+  assert.deepStrictEqual(visibleButtons(host).map(function (node) { return node.textContent; }), ['播放']);
+  const record = buttonByText(host, '開始錄音');
+  const submit = buttonByText(host, '提交');
+  assert.strictEqual(record.hidden, true);
+  assert.ok(record.className.indexOf('q4-record') !== -1);
+  assert.strictEqual(submit.hidden, true);
+  assert.ok(!buttonByText(host, '完成跟讀'));
   assert.ok(!buttonByText(host, '已記住讀音'));
   assert.ok(!buttonByText(host, '重播'));
-  assert.ok(!buttonByText(host, '停止錄音'));
+  click(buttonByText(host, '播放'));
+  assert.strictEqual(buttonByText(host, '重播').textContent, '重播');
+  assert.strictEqual(audio.playCalls, 1);
+  assert.strictEqual(audio.playedRate, 0.5);
+  assert.strictEqual(record.hidden, false);
+  assert.strictEqual(record.parentNode, buttonByText(host, '重播').parentNode);
+  assert.strictEqual(submit.hidden, true);
+  const status = findAll(host, function (node) { return node.className === 'record-status'; })[0];
+  assert.strictEqual(status.textContent, STATUS_IDLE);
+  assert.deepStrictEqual(visibleButtons(host).map(function (node) { return node.textContent; }), ['重播', '開始錄音']);
+  assert.ok(!buttonByText(host, '完成跟讀'));
 });
 
 if (failed.length) {
