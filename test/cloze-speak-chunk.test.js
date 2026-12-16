@@ -63,7 +63,7 @@ const NAME = '極く';
 const AUDIO = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-goku.mp3';
 const LEXICON = 'https://app.notion.com/p/4113b2a72956817db787d2b54c94a30e';
 const QUIZ_ID = 'q39-cloze-speak-chunk-goku-v1';
-const CACHE = '20261216q6each';
+const CACHE = '20261216q7on';
 const OLD_SOFT = '間舖匿喺條___窄嘅巷仔最入面，行過唔留神就會睇漏。';
 const IDLE_STATUS = '錄完唔會評分。撳「完成」之後會寄去分析。';
 const AFTER_STATUS = '可以重聽自己。撳「完成」之後會寄去分析，唔會評分。';
@@ -386,17 +386,17 @@ test('the pure Cantonese cloze stays on disk and off the practice queue for 極�
   assert.ok(!schedule.sentence_schedule.cloze_speak_chunk);
   const live = manifest.quizzes.map(function (meta) { return meta.quiz_id; });
   assert.deepStrictEqual(live, [
-  'sounding-roji-1-v1',
-  'sounding-roji-2-v1',
-  'sounding-roji-3-v1',
-  'sounding-roji-4-v1',
-  'sounding-roji-5-v1',
+  'shadow-05-roji-1-v1',
+  'shadow-05-roji-2-v1',
+  'shadow-05-roji-3-v1',
+  'shadow-05-roji-4-v1',
+  'shadow-05-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'sounding-chashu-shittori-8-v1',
-  'sounding-roji-7-v1',
-  'sounding-roji-8-v1',
-  'sounding-roji-9-v1',
-  'sounding-roji-10-v1',
+  'shadow-05-chashu-shittori-8-v1',
+  'shadow-05-roji-7-v1',
+  'shadow-05-roji-8-v1',
+  'shadow-05-roji-9-v1',
+  'shadow-05-roji-10-v1',
 ]);
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + QUIZ_ID + '.json')));
   assert.ok(!manifest.quizzes.some(function (meta) {
@@ -434,17 +434,17 @@ test('the pure Cantonese cloze stays on disk and off the practice queue for 極�
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
-  'sounding-roji-1-v1',
-  'sounding-roji-2-v1',
-  'sounding-roji-3-v1',
-  'sounding-roji-4-v1',
-  'sounding-roji-5-v1',
+  'shadow-05-roji-1-v1',
+  'shadow-05-roji-2-v1',
+  'shadow-05-roji-3-v1',
+  'shadow-05-roji-4-v1',
+  'shadow-05-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'sounding-chashu-shittori-8-v1',
-  'sounding-roji-7-v1',
-  'sounding-roji-8-v1',
-  'sounding-roji-9-v1',
-  'sounding-roji-10-v1',
+  'shadow-05-chashu-shittori-8-v1',
+  'shadow-05-roji-7-v1',
+  'shadow-05-roji-8-v1',
+  'shadow-05-roji-9-v1',
+  'shadow-05-roji-10-v1',
 ]);
   const slides = QuizRunner.clozeSpeakSlides(quiz);
   assert.strictEqual(slides.length, 1);

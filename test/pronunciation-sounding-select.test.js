@@ -1,12 +1,11 @@
 /**
- * Q6 pronunciation_sounding_select is on goku-semai-roji.
+ * Q6 pronunciation_sounding_select stays on disk and off goku-semai-roji.
  * Nine roji files plus the official shared ある row. No sounding-roji-6.
  * Slide 2 keeps the official sounding string and distractors.
  * Slide 3 asks one piece at a time, using the accepted descriptions.
- * The manifest row for sounding-chashu-shittori-8-v1 uses the roji sentence
- * and chunk_id 6. The schedule already includes T01, so it is not changed.
- * A fresh open and a chunk past T01 both show Q6 (the later one by catch-up).
- * pronunciation-contrast-aru-v1 stays. Q1–Q5 and Q39–Q46 stay off.
+ * The JSON stays, including the redesigned slides and the runner.
+ * Those rows are not in the manifest. pronunciation-contrast-aru-v1 stays.
+ * Q1–Q5 and Q39–Q46 stay off. Q7 tone_shadowing_05 is the live queue.
  *   node test/pronunciation-sounding-select.test.js
  */
 'use strict';
@@ -20,7 +19,7 @@ const root = path.join(__dirname, '..');
 const QuizRunner = require(path.join(root, 'js/quiz-runner.js'));
 const Schedule = require(path.join(root, 'js/schedule.js'));
 
-const CACHE = '20261216q6each';
+const CACHE = '20261216q7on';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const CHASHU_SENTENCE = '叉焼はめっちゃしっとりしてて、味も濃厚。ちょっと焦げ目もある。';
 const CHUNKS = ['極く', '狭い', '路地の', '奥に', 'ひっそりと', 'ある', '店で', '少しでも', '気を抜くと', '見落としてしまう'];
@@ -133,7 +132,7 @@ function objectiveDue(schedule, chunkState, completedStages) {
   });
 }
 
-test('a fresh open queues ten Q6 quizzes, and a chunk past T01 still catches up', function () {
+test('ten Q6 quizzes stay on disk and off the manifest', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const scheduleBytes = fs.readFileSync(path.join(root, 'data/schedule.json'));
   const schedule = JSON.parse(scheduleBytes.toString('utf8'));
@@ -143,7 +142,15 @@ test('a fresh open queues ten Q6 quizzes, and a chunk past T01 still catches up'
   assert.deepStrictEqual(schedule.chunk_schedule.pronunciation_sounding_select, [
     'T01', 'T02', 'T03', 'T1', 'T5', 'T8',
   ]);
-  assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), LIVE);
+  LIVE.forEach(function (id) {
+    if (id === 'pronunciation-contrast-aru-v1') {
+      assert.ok(manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
+      return;
+    }
+    assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
+    assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
+  });
+  assert.ok(!manifest.quizzes.some(function (meta) { return meta.objective === 'pronunciation_sounding_select'; }));
   assert.ok(!fs.existsSync(path.join(root, 'data/quizzes/sounding-roji-6-v1.json')));
   assert.deepStrictEqual(objectiveDue(schedule, { stageIndex: 0, lastCompletedAt: null }), ['T01']);
   assert.deepStrictEqual(objectiveDue(schedule, { stageIndex: 1, lastCompletedAt: null }), ['T01']);
@@ -168,17 +175,7 @@ test('a fresh open queues ten Q6 quizzes, and a chunk past T01 still catches up'
   });
   assert.ok(!manifest.quizzes.some(function (meta) { return meta.sentence === CHASHU_SENTENCE; }));
   assert.ok(!manifest.quizzes.some(function (meta) { return meta.objective === 'story_select_image'; }));
-  const sharedRows = manifest.quizzes.filter(function (meta) { return meta.quiz_id === SHARED_ID; });
-  assert.strictEqual(sharedRows.length, 1);
-  assert.deepStrictEqual(sharedRows[0], {
-    quiz_id: SHARED_ID,
-    file: 'data/quizzes/' + SHARED_ID + '.json',
-    objective: 'pronunciation_sounding_select',
-    level: 1,
-    kind: 'chunk',
-    sentence: SENTENCE,
-    chunk_id: 6,
-  });
+  assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === SHARED_ID; }));
   CHUNKS.forEach(function (text, index) {
     const n = index + 1;
     const rel = fileFor(n);
@@ -201,10 +198,7 @@ test('a fresh open queues ten Q6 quizzes, and a chunk past T01 still catches up'
     assert.strictEqual(quiz.slides[1].correct, SLIDE2[n].correct);
     assert.deepStrictEqual(quiz.slides[1].distractors, SLIDE2[n].distractors);
     assert.deepStrictEqual(quiz.feedback, { on_wrong: 'show_correct' });
-    assert.strictEqual(meta.objective, 'pronunciation_sounding_select');
-    assert.strictEqual(meta.level, 1);
-    assert.strictEqual(meta.chunk_id, n);
-    assert.strictEqual(meta.sentence, SENTENCE);
+    assert.strictEqual(meta, undefined);
     assert.strictEqual(quiz.slides.length, 3);
     assert.strictEqual(quiz.slides[2].type, 'sounding_piece');
     assert.strictEqual(quiz.slides[2].shuffle, false);
@@ -229,23 +223,36 @@ test('a fresh open queues ten Q6 quizzes, and a chunk past T01 still catches up'
     }
     assert.deepStrictEqual(QuizRunner.prepareSlides(quiz), quiz.slides);
   });
-  assert.deepStrictEqual(dueIds(manifest, schedule, { stageIndex: 0, lastCompletedAt: null }), LIVE);
-  assert.deepStrictEqual(dueIds(manifest, schedule, {
+  const freshDue = dueIds(manifest, schedule, { stageIndex: 0, lastCompletedAt: null });
+  const caughtUp = dueIds(manifest, schedule, {
     stageIndex: Schedule.T1_STAGE_INDEX,
     lastCompletedAt: new Date(NOW - 60 * 1000).toISOString(),
-  }), LIVE);
+  });
+  LIVE.forEach(function (id) {
+    if (id === 'pronunciation-contrast-aru-v1') {
+      assert.ok(freshDue.indexOf(id) !== -1, id);
+      assert.ok(caughtUp.indexOf(id) !== -1, id);
+      return;
+    }
+    assert.strictEqual(freshDue.indexOf(id), -1, id);
+    assert.strictEqual(caughtUp.indexOf(id), -1, id);
+  });
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('sounding-roji-') !== -1 || file.indexOf('sounding-chashu-shittori-') !== -1") !== -1);
   assert.ok(read('data/schedule.json').indexOf(CACHE) === -1);
   const how = read('README.md').split('\n').filter(function (line) {
-    return line.indexOf('Q6 `pronunciation_sounding_select`') !== -1 && line.indexOf('已登記') !== -1;
+    return line.indexOf('十題 Q6 `pronunciation_sounding_select`') === 0 && line.indexOf('暫時下架') !== -1;
   });
   assert.strictEqual(how.length, 1);
+  assert.ok(how[0].indexOf('已登記') === -1);
+  assert.ok(how[0].indexOf('冇寫入 `data/manifest.json`') !== -1);
+  assert.ok(how[0].indexOf('開始練習唔會載入') !== -1);
+  assert.ok(how[0].indexOf('時間表唔會自己發明題目') !== -1);
   assert.ok(how[0].indexOf(CACHE) !== -1);
   assert.ok(how[0].indexOf('pronunciation-contrast-aru-v1') !== -1);
   assert.ok(how[0].indexOf('冇改 `data/schedule.json`') !== -1);
-  assert.ok(how[0].indexOf('catch-up') !== -1);
+  assert.ok(how[0].indexOf('catch-up') === -1);
   assert.ok(how[0].indexOf('已記住讀音') !== -1);
   assert.ok(how[0].indexOf('記住咗') === -1);
   assert.ok(how[0].indexOf('播放') !== -1);
@@ -266,7 +273,7 @@ test('a fresh open queues ten Q6 quizzes, and a chunk past T01 still catches up'
   assert.ok(how[0].indexOf('待對圖確認') === -1);
   assert.ok(how[0].indexOf('暫擬') === -1);
   assert.ok(how[0].indexOf(CHASHU_SENTENCE) !== -1);
-  assert.ok(how[0].indexOf('chunk 1–5，然後 `pronunciation-contrast-aru-v1`，然後 `sounding-chashu-shittori-8-v1`，然後 chunk 7–10') !== -1);
+  assert.ok(how[0].indexOf('chunk 1–5，然後 `pronunciation-contrast-aru-v1`，然後 `sounding-chashu-shittori-8-v1`，然後 chunk 7–10') === -1);
   LIVE.forEach(function (id) {
     if (id === 'pronunciation-contrast-aru-v1') return;
     assert.ok(how[0].indexOf(id) !== -1, id);

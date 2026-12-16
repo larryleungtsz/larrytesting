@@ -22,7 +22,7 @@ const PALACE = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/ma
 const GOKU_IMAGE = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/goku-combined-v1.jpeg';
 const ARU_IMAGE = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/2547574ef92cd0cb0258e42a6d2847a147ab81c5/images/aru-combined.jpg';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
-const CACHE = '20261216q6each';
+const CACHE = '20261216q7on';
 const PREVIOUS_CACHE = '20261212q42off';
 const CHUNK_NAMES = ['極く', '狭い', '路地の', '奥に', 'ひっそりと', 'ある', '店で', '少しでも', '気を抜くと', '見落としてしまう'];
 const Q39 = [
@@ -361,14 +361,14 @@ test('published 極く quiz keeps the locked slides and stays off the practice g
   });
   assert.ok(!manifest.quizzes.some(function (meta) { return meta.objective === 'sounding_to_sounding_mnemonic'; }));
   assert.strictEqual(manifest.quizzes.length, 11);
-  assert.strictEqual(manifest.quizzes[0].quiz_id, 'sounding-roji-1-v1');
+  assert.strictEqual(manifest.quizzes[0].quiz_id, 'shadow-05-roji-1-v1');
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.objective === 'cloze_speak_chunk' ||
       meta.objective === 'mixed_stem_to_chunk_meaning' ||
       meta.objective === 'sounding_to_meaning';
   }));
   assert.ok(manifest.quizzes.some(function (meta) {
-    return meta.objective === 'pronunciation_sounding_select';
+    return meta.objective === 'tone_shadowing_05';
   }));
   const now = Date.parse('2026-12-12T04:00:00.000Z');
   const fresh = { stageIndex: 0, lastCompletedAt: null };
@@ -386,17 +386,17 @@ test('published 極く quiz keeps the locked slides and stays off the practice g
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
-  'sounding-roji-1-v1',
-  'sounding-roji-2-v1',
-  'sounding-roji-3-v1',
-  'sounding-roji-4-v1',
-  'sounding-roji-5-v1',
+  'shadow-05-roji-1-v1',
+  'shadow-05-roji-2-v1',
+  'shadow-05-roji-3-v1',
+  'shadow-05-roji-4-v1',
+  'shadow-05-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'sounding-chashu-shittori-8-v1',
-  'sounding-roji-7-v1',
-  'sounding-roji-8-v1',
-  'sounding-roji-9-v1',
-  'sounding-roji-10-v1',
+  'shadow-05-chashu-shittori-8-v1',
+  'shadow-05-roji-7-v1',
+  'shadow-05-roji-8-v1',
+  'shadow-05-roji-9-v1',
+  'shadow-05-roji-10-v1',
 ]);
   assert.strictEqual(QuizRunner.audioListenAdvanceLabel(
     { objective: 'pronunciation_sounding_select' },

@@ -41,7 +41,7 @@ const FULL_YUE = [
   '我作為工程師，寫出嚟嘅係極之普通嘅感受嚟㗎',
   '正如有寫到「非常貼近生活嘅小故事」咁',
 ];
-const CACHE = '20261216q6each';
+const CACHE = '20261216q7on';
 const FILES = [
   '01-0jJLyvNn_to-type2-from-excerpt-start.wav',
   '02-3xs-XWk_oQA-type2-from-excerpt-start.wav',
@@ -678,17 +678,17 @@ test('nine Q44 quizzes stay on disk and off the practice group', function () {
   const groups = JSON.parse(read('data/groups.json'));
   assert.strictEqual(groups.groups[0].slug, 'goku-semai-roji');
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
-  'sounding-roji-1-v1',
-  'sounding-roji-2-v1',
-  'sounding-roji-3-v1',
-  'sounding-roji-4-v1',
-  'sounding-roji-5-v1',
+  'shadow-05-roji-1-v1',
+  'shadow-05-roji-2-v1',
+  'shadow-05-roji-3-v1',
+  'shadow-05-roji-4-v1',
+  'shadow-05-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'sounding-chashu-shittori-8-v1',
-  'sounding-roji-7-v1',
-  'sounding-roji-8-v1',
-  'sounding-roji-9-v1',
-  'sounding-roji-10-v1',
+  'shadow-05-chashu-shittori-8-v1',
+  'shadow-05-roji-7-v1',
+  'shadow-05-roji-8-v1',
+  'shadow-05-roji-9-v1',
+  'shadow-05-roji-10-v1',
 ]);
   const ids = [QUIZ_ID].concat(REST.map(function (spec) { return spec.id; }));
   assert.strictEqual(ids.length, 9);
@@ -732,17 +732,17 @@ test('nine Q44 quizzes stay on disk and off the practice group', function () {
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
-  'sounding-roji-1-v1',
-  'sounding-roji-2-v1',
-  'sounding-roji-3-v1',
-  'sounding-roji-4-v1',
-  'sounding-roji-5-v1',
+  'shadow-05-roji-1-v1',
+  'shadow-05-roji-2-v1',
+  'shadow-05-roji-3-v1',
+  'shadow-05-roji-4-v1',
+  'shadow-05-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'sounding-chashu-shittori-8-v1',
-  'sounding-roji-7-v1',
-  'sounding-roji-8-v1',
-  'sounding-roji-9-v1',
-  'sounding-roji-10-v1',
+  'shadow-05-chashu-shittori-8-v1',
+  'shadow-05-roji-7-v1',
+  'shadow-05-roji-8-v1',
+  'shadow-05-roji-9-v1',
+  'shadow-05-roji-10-v1',
 ]);
   const groupJs = read('js/group.js');
   assert.ok(groupJs.indexOf("quiz.objective === 'hear_and_tap'") !== -1);

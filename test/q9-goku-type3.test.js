@@ -20,7 +20,7 @@ const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少�
 const INSTRUCTION = '邊段有「極く」？';
 const TARGET = '極く';
 const READING = 'ごく';
-const CACHE = '20261216q6each';
+const CACHE = '20261216q7on';
 const PREVIOUS_CACHE = '20261220q9rest';
 const ROLES = ['has-head', 'has-mid', 'has-end', 'foil-a', 'foil-b', 'foil-c'];
 const UTTERANCES = [
@@ -589,17 +589,17 @@ test('nine Q9 type 3 quizzes stay on disk and off the practice group', function 
   const groups = JSON.parse(read('data/groups.json'));
   assert.strictEqual(groups.groups[0].slug, 'goku-semai-roji');
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
-  'sounding-roji-1-v1',
-  'sounding-roji-2-v1',
-  'sounding-roji-3-v1',
-  'sounding-roji-4-v1',
-  'sounding-roji-5-v1',
+  'shadow-05-roji-1-v1',
+  'shadow-05-roji-2-v1',
+  'shadow-05-roji-3-v1',
+  'shadow-05-roji-4-v1',
+  'shadow-05-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'sounding-chashu-shittori-8-v1',
-  'sounding-roji-7-v1',
-  'sounding-roji-8-v1',
-  'sounding-roji-9-v1',
-  'sounding-roji-10-v1',
+  'shadow-05-chashu-shittori-8-v1',
+  'shadow-05-roji-7-v1',
+  'shadow-05-roji-8-v1',
+  'shadow-05-roji-9-v1',
+  'shadow-05-roji-10-v1',
 ]);
   const ids = [
     QUIZ_ID,
@@ -664,17 +664,17 @@ test('nine Q9 type 3 quizzes stay on disk and off the practice group', function 
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
-  'sounding-roji-1-v1',
-  'sounding-roji-2-v1',
-  'sounding-roji-3-v1',
-  'sounding-roji-4-v1',
-  'sounding-roji-5-v1',
+  'shadow-05-roji-1-v1',
+  'shadow-05-roji-2-v1',
+  'shadow-05-roji-3-v1',
+  'shadow-05-roji-4-v1',
+  'shadow-05-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'sounding-chashu-shittori-8-v1',
-  'sounding-roji-7-v1',
-  'sounding-roji-8-v1',
-  'sounding-roji-9-v1',
-  'sounding-roji-10-v1',
+  'shadow-05-chashu-shittori-8-v1',
+  'shadow-05-roji-7-v1',
+  'shadow-05-roji-8-v1',
+  'shadow-05-roji-9-v1',
+  'shadow-05-roji-10-v1',
 ]);
   const groupHtml = read('group.html');
   const groupJs = read('js/group.js');
