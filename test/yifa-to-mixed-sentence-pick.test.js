@@ -60,7 +60,7 @@ function read(rel) {
 
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const PROMPT = '以下邊個正確';
-const CACHE = '20261216q6each';
+const CACHE = '20261216q7on';
 const FAIL = '情況不對';
 const TITLE = '譯法 → 揀返日廣混合句';
 const CHUNKS = [
@@ -77,30 +77,30 @@ const CHUNKS = [
 ];
 const PICK_IDS = CHUNKS.map(function (row) { return 'q37-' + row[0] + '-mixed-pick-v2'; });
 const MANIFEST_IDS = [
-  'sounding-roji-1-v1',
-  'sounding-roji-2-v1',
-  'sounding-roji-3-v1',
-  'sounding-roji-4-v1',
-  'sounding-roji-5-v1',
+  'shadow-05-roji-1-v1',
+  'shadow-05-roji-2-v1',
+  'shadow-05-roji-3-v1',
+  'shadow-05-roji-4-v1',
+  'shadow-05-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'sounding-chashu-shittori-8-v1',
-  'sounding-roji-7-v1',
-  'sounding-roji-8-v1',
-  'sounding-roji-9-v1',
-  'sounding-roji-10-v1',
+  'shadow-05-chashu-shittori-8-v1',
+  'shadow-05-roji-7-v1',
+  'shadow-05-roji-8-v1',
+  'shadow-05-roji-9-v1',
+  'shadow-05-roji-10-v1',
 ];
 const PRACTICE_IDS = [
-  'sounding-roji-1-v1',
-  'sounding-roji-2-v1',
-  'sounding-roji-3-v1',
-  'sounding-roji-4-v1',
-  'sounding-roji-5-v1',
+  'shadow-05-roji-1-v1',
+  'shadow-05-roji-2-v1',
+  'shadow-05-roji-3-v1',
+  'shadow-05-roji-4-v1',
+  'shadow-05-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'sounding-chashu-shittori-8-v1',
-  'sounding-roji-7-v1',
-  'sounding-roji-8-v1',
-  'sounding-roji-9-v1',
-  'sounding-roji-10-v1',
+  'shadow-05-chashu-shittori-8-v1',
+  'shadow-05-roji-7-v1',
+  'shadow-05-roji-8-v1',
+  'shadow-05-roji-9-v1',
+  'shadow-05-roji-10-v1',
 ];
 const CLASSIFY_IDS = CHUNKS.map(function (row) { return 'q37-' + row[0] + '-mixed-classify-v1'; });
 
