@@ -79,7 +79,7 @@
 
   async function loadPronunciationAnalyses() {
     try {
-      const res = await fetch('data/pronunciation-analyses.json?v=20261216pron');
+      const res = await fetch('data/pronunciation-analyses.json?v=20261217q7pron');
       if (!res || !res.ok) throw new Error('unreadable');
       const data = await res.json();
       const entries = data && Array.isArray(data.entries) ? data.entries : [];
