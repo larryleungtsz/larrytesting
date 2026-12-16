@@ -5514,10 +5514,11 @@
      * Q6 slide 3. Ask one sounding piece at a time, in pieces order.
      * The prompt is that piece. Options are the descriptions only, in the
      * listed order, and they stay on screen. A wrong pick does not reveal
-     * the correct description. A correct pick that is not the last asks the
-     * next piece. The last correct pick stays on this slide and floats 「啱」.
-     * 「下一題」 appears about 800ms later. Leaving the slide first cancels
-     * that wait. A one-option slide (ある) is that last pick.
+     * the correct description. Every correct pick first floats 「啱」.
+     * If it is not the last piece, 「下一題」 appears about 800ms later and
+     * only that press asks the next piece. The last piece has no 「下一題」;
+     * about 800ms later the quiz moves on. Leaving the slide cancels that
+     * wait. A one-option slide (ある) is a last piece.
      * slide.instruction is not read, so the old ordering sentence stays off.
      */
     function mountSoundingPieces(slide) {
@@ -5525,7 +5526,7 @@
       var options = Array.isArray(slide.options) ? slide.options : [];
       var count = pieces.length < options.length ? pieces.length : options.length;
       var step = 0;
-      var finished = false;
+      var holding = false;
       var prompt = el('p', 'prompt sounding-piece', count ? String(pieces[0]) : '');
       body.appendChild(prompt);
       var list = el('div', 'choices');
@@ -5535,29 +5536,33 @@
           var button = el('button', 'btn choice', label);
           button.type = 'button';
           button.addEventListener('click', function () {
-            if (finished) return;
-            if (step >= count || index !== step) {
+            if (holding) return;
+            if (index !== step) {
               showFail(Q6_PIECE_WRONG);
               return;
             }
             clearFeedback();
-            step += 1;
-            if (step < count) {
-              prompt.textContent = String(pieces[step]);
-              return;
-            }
-            finished = true;
+            holding = true;
+            var isLast = step + 1 >= count;
             feedback.textContent = Q6_PIECE_DONE;
             feedback.className = 'quiz-feedback ok q6-ok';
             var epoch = q6Epoch;
             q6NextTimer = setTimeout(function () {
               q6NextTimer = null;
-              if (epoch !== q6Epoch) return;
+              if (epoch !== q6Epoch || !list.parentNode) return;
+              if (isLast) {
+                idx = slides.length;
+                finishPass(0);
+                return;
+              }
               var next = el('button', 'btn btn-primary q6-next', Q6_NEXT_LABEL);
               next.type = 'button';
               next.addEventListener('click', function () {
-                idx++;
-                renderSlide();
+                if (next.parentNode) next.remove();
+                holding = false;
+                clearFeedback();
+                step += 1;
+                if (step < pieces.length) prompt.textContent = String(pieces[step]);
               });
               body.appendChild(next);
             }, Q6_NEXT_DELAY_MS);
