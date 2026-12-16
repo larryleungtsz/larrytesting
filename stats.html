@@ -6,6 +6,7 @@
   <meta name="robots" content="noindex" />
   <title>TEST / 測試 · 練習統計</title>
   <link rel="stylesheet" href="css/app.css?v=20261216q4copy" />
+  <link rel="stylesheet" href="css/pronunciation-analyses.css?v=20261216pron" />
 </head>
 <body>
   <div class="test-site-banner" role="status">TEST / 測試 · larrytesting · 測試題庫 · 唔係正式練習站</div>
@@ -31,6 +32,10 @@
     <p id="stats-empty" class="muted" hidden>未有練習記錄。做完一個 session 就會出現喺度。</p>
     <div id="session-list"></div>
     <div id="session-detail" class="stats-detail" hidden></div>
+
+    <h2 class="stats-section-title">讀音分析</h2>
+    <p class="muted">每項顯示時間、目標詞、題目同分析評語。目標詞係跟讀嗰個詞。按時間由早到遲排。</p>
+    <div id="pronunciation-analyses"><p class="muted">載入中…</p></div>
   </div>
   <script src="js/sync-config.example.js?v=20261102chrome"></script>
   <script src="js/sync-merge.js?v=20261103passage"></script>
@@ -39,6 +44,7 @@
   <script src="js/timing.js?v=20261103passage"></script>
   <script src="js/progress.js?v=20261103passage"></script>
   <script src="js/sync.js?v=20261209q34relay"></script>
-  <script src="js/stats.js?v=20261103passage"></script>
+  <script src="js/pronunciation-analyses.js?v=20261216pron"></script>
+  <script src="js/stats.js?v=20261216pron"></script>
 </body>
 </html>
