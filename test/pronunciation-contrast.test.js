@@ -690,7 +690,7 @@ test('two classification slides share the draw and do not reveal a wrong bin', f
   }
 });
 
-test('Q4 0.25 playback still waits for 完成跟讀 and does not auto-advance', function () {
+test('Q4 0.25 playback does not auto-advance and does not show 完成跟讀', function () {
   installDom();
   const root = document.createElement('div');
   let passed = 0;
@@ -708,23 +708,19 @@ test('Q4 0.25 playback still waits for 完成跟讀 and does not auto-advance', 
   }, root, { onPass: function () { passed += 1; } });
   const audio = audioOf(root);
   assert.strictEqual(audio.playbackRate, 0.25);
+  assert.strictEqual(audio.controls, false);
   fire(audio, 'ended');
   assert.strictEqual(passed, 0);
-  assert.ok(find(root, function (node) { return node.textContent === '完成跟讀'; }));
-  assert.ok(find(root, function (node) { return node.className === 'record-box'; }));
+  assert.ok(!find(root, function (node) { return node.textContent === '完成跟讀'; }));
+  assert.ok(find(root, function (node) { return node.tagName === 'BUTTON' && node.textContent === '播放' && !node.hidden; }));
+  const record = find(root, function (node) { return node.className && node.className.indexOf('q4-record') !== -1; });
+  assert.ok(record);
+  assert.strictEqual(record.hidden, true);
+  const submit = find(root, function (node) { return node.textContent === '提交'; });
+  assert.ok(submit);
+  assert.strictEqual(submit.hidden, true);
+  assert.ok(find(root, function (node) { return node.className === 'record-box q4-record-box'; }));
   assert.ok(!find(root, function (node) { return node.className === 'self-check'; }));
-  const prevTimeout = global.setTimeout;
-  global.setTimeout = function (fn) { fn(); return 0; };
-  try {
-    click(find(root, function (node) { return node.textContent === '完成跟讀'; }));
-    assert.strictEqual(passed, 1);
-    const q4Feedback = find(root, function (node) {
-      return node.className && node.className.indexOf('quiz-feedback') !== -1;
-    });
-    assert.strictEqual(q4Feedback.textContent, '正確！');
-  } finally {
-    global.setTimeout = prevTimeout;
-  }
 });
 
 const SEMAI_PIN = '935be02e1d4cfe72e67a08a340876637d2950a44';
