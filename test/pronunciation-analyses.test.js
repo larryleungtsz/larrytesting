@@ -93,7 +93,7 @@ test('stats reads the site file and does not store analyses in localStorage or s
   const lib = read('js/pronunciation-analyses.js');
   assert.ok(html.indexOf('id="pronunciation-analyses"') !== -1);
   assert.ok(html.indexOf('讀音分析') !== -1);
-  assert.ok(html.indexOf('css/app.css?v=20261216q6wait') !== -1);
+  assert.ok(html.indexOf('css/app.css?v=20261216q6each') !== -1);
   assert.ok(html.indexOf('js/sync.js?v=20261209q34relay') !== -1);
   assert.ok(html.indexOf('js/sync-config.js') === -1);
   assert.ok(html.indexOf('js/pronunciation-analyses.js?v=20261216pron') !== -1);

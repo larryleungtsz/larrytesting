@@ -22,7 +22,7 @@ const NEXT = '播下一個';
 const REPLAY = '重播';
 const OK = '啱';
 const FAIL = '順序錯了，從第一個再來';
-const CACHE = '20261216q6wait';
+const CACHE = '20261216q6each';
 const PREVIOUS_CACHE = '20261214q46next';
 const CHUNKS = [
   '極く',
