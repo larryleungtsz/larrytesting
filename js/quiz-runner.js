@@ -6500,11 +6500,7 @@
             (slide.distractors || []).map((u) => ({ url: u, ok: false }))
           )
         );
-        const grid = el('div', quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE
-          ? 'img-grid q42-img-grid'
-          : quiz.objective === 'story_select_image'
-            ? 'img-grid q5-img-grid'
-            : 'img-grid');
+        const grid = el('div', quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE ? 'img-grid q42-img-grid' : 'img-grid');
         imgs.forEach((item) => {
           const b = el('button', 'img-choice');
           b.type = 'button';
