@@ -19,6 +19,10 @@ const TIMES = [
   '2026-12-16 16:25:50 HKT',
   '2026-12-16 16:26:43 HKT',
 ];
+const Q7_TIME = '2026-12-17 01:09:35 HKT';
+const Q7_QUESTION = 'shadow-05-roji-1-v1 (Q7, tone_shadowing_05)';
+const Q7_COMMENT =
+  '「極く」嘅音高走勢掌握得準確，整體做到頭高型嘅前高後低對比：第一拍處於高位並帶輕微上揚，與示範音嘅高拍走向相符；第二拍明顯落低並向下收尾，雖然示範音尾拍本身無聲化而學習者尾拍拉落得稍長，但純以聲調走勢而言與示範一致。';
 
 const failed = [];
 
@@ -37,11 +41,11 @@ function read(rel) {
   return fs.readFileSync(path.join(root, rel), 'utf8');
 }
 
-test('the site file lists the three Q4 results by received time', function () {
+test('the site file lists the three Q4 results by received time, then the Q7 result', function () {
   const data = JSON.parse(read('data/pronunciation-analyses.json'));
   assert.deepStrictEqual(Object.keys(data), ['entries']);
-  assert.strictEqual(data.entries.length, 3);
-  data.entries.forEach(function (entry, index) {
+  assert.strictEqual(data.entries.length, 4);
+  data.entries.slice(0, 3).forEach(function (entry, index) {
     assert.deepStrictEqual(Object.keys(entry), PA.FIELDS);
     assert.strictEqual(entry.time, TIMES[index]);
     assert.strictEqual(entry.target_word, '極く');
@@ -51,6 +55,19 @@ test('the site file lists the three Q4 results by received time', function () {
   assert.strictEqual(data.entries[1].comment, PA.UNANALYZED);
   assert.strictEqual(data.entries[2].comment, COMMENT);
   assert.notStrictEqual(data.entries[2].comment, PA.UNANALYZED);
+  const q7 = data.entries[3];
+  assert.deepStrictEqual(Object.keys(q7), PA.FIELDS);
+  assert.strictEqual(q7.time, Q7_TIME);
+  assert.strictEqual(q7.target_word, '極く');
+  assert.strictEqual(q7.question, Q7_QUESTION);
+  assert.strictEqual(q7.comment, Q7_COMMENT);
+  assert.strictEqual(PA.timeMs(TIMES[2]) < PA.timeMs(Q7_TIME), true);
+  assert.deepStrictEqual(
+    PA.sortedEntries(data.entries).map(function (entry) {
+      return entry.time;
+    }),
+    TIMES.concat([Q7_TIME])
+  );
   const blob = JSON.stringify(data);
   ['session', 'recording', 'audio', 'localStorage', 'supabase', 'user', 'email'].forEach(function (word) {
     assert.strictEqual(blob.toLowerCase().indexOf(word), -1, word);
@@ -97,7 +114,11 @@ test('stats reads the site file and does not store analyses in localStorage or s
   assert.ok(html.indexOf('js/sync.js?v=20261209q34relay') !== -1);
   assert.ok(html.indexOf('js/sync-config.js') === -1);
   assert.ok(html.indexOf('js/pronunciation-analyses.js?v=20261216pron') !== -1);
-  assert.ok(stats.indexOf("fetch('data/pronunciation-analyses.json?v=20261216pron')") !== -1);
+  assert.ok(html.indexOf('css/pronunciation-analyses.css?v=20261216pron') !== -1);
+  assert.ok(html.indexOf('js/stats.js?v=20261217q7pron') !== -1);
+  assert.ok(html.indexOf('js/stats.js?v=20261216pron') === -1);
+  assert.ok(stats.indexOf("fetch('data/pronunciation-analyses.json?v=20261217q7pron')") !== -1);
+  assert.ok(stats.indexOf('20261216pron') === -1);
   assert.ok(stats.indexOf('entry.comment') !== -1);
   assert.ok(stats.indexOf('localStorage') === -1);
   assert.ok(lib.indexOf('localStorage') === -1);
