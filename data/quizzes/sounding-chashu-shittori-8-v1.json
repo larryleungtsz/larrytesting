@@ -26,6 +26,16 @@
         "𦣇call"
       ],
       "shuffle": true
+    },
+    {
+      "type": "sounding_piece",
+      "pieces": [
+        "壓路"
+      ],
+      "options": [
+        "輾過路面的重型壓路機"
+      ],
+      "shuffle": false
     }
   ],
   "feedback": {

@@ -710,24 +710,35 @@
     );
   }
 
+  var Q6_PLAY_LABEL = '播放';
+  var Q6_REPLAY_LABEL = '重播';
+  var Q6_REMEMBER_LABEL = '已記住讀音';
+  var Q6_PIECE_WRONG = '唔啱';
+
   /**
-   * Advance label when an audio slide has no ✓/✗ bar.
-   * Q6 opening only: pronunciation_sounding_select, idx 0, audio_listen,
-   * self_check === false → 「記住咗」 (咗 = U+5497). slide.button is ignored.
-   * Q9 opening stays 「繼續」. Every other case stays 「下一題」.
+   * Q6 opening only. No recorder and no ✓/✗. slide.button is ignored.
    */
-  function audioListenAdvanceLabel(quiz, slide, type, idx) {
-    if (
+  function isQ6OpeningListen(quiz, slide, type, idx) {
+    return !!(
       quiz &&
       quiz.objective === 'pronunciation_sounding_select' &&
       idx === 0 &&
       type === 'audio_listen' &&
       slide &&
       slide.self_check === false
-    ) {
-      return '記住咗';
-    }
-    // Q42 opening only. Q6 above is unchanged and still ignores slide.button.
+    );
+  }
+
+  /**
+   * Advance label when an audio slide has no ✓/✗ bar.
+   * Q6 opening only: pronunciation_sounding_select, idx 0, audio_listen,
+   * self_check === false → 「已記住讀音」. The button stays disabled until
+   * the play control has started the chunk. slide.button is ignored.
+   * Q9 opening stays 「繼續」. Every other case stays 「下一題」.
+   */
+  function audioListenAdvanceLabel(quiz, slide, type, idx) {
+    if (isQ6OpeningListen(quiz, slide, type, idx)) return Q6_REMEMBER_LABEL;
+    // Q42 opening only. It still ignores slide.button and stays 「記住咗」.
     if (
       quiz &&
       quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE &&
@@ -2268,7 +2279,9 @@
     const wholeListen = !!opts.whole_listen;
     // Q4: custom play button only. The native demo bar stays off. Other callers omit this.
     const buttonOnly = !!opts.button_only;
-    const wrap = el('div', buttonOnly ? 'audio-wrap q4-demo' : 'audio-wrap');
+    const buttonWrapClass = opts.button_wrap_class || 'q4-demo';
+    const buttonRowClass = opts.button_row_class || 'q4-demo-row';
+    const wrap = el('div', buttonOnly ? 'audio-wrap ' + buttonWrapClass : 'audio-wrap');
     const audio = document.createElement('audio');
     // Segment shadowing, Q8, and Q4: custom button only (no native scrub).
     audio.controls = !segmentShadow && !speaker && !wholeListen && !buttonOnly;
@@ -2279,8 +2292,8 @@
     if (fixedRate != null) audio.playbackRate = fixedRate;
     wrap.appendChild(audio);
 
-    const btns = el('div', buttonOnly ? 'audio-btns q4-demo-row' : 'audio-btns');
-    const play = el('button', speaker ? 'btn group-play' : 'btn', segmentShadow ? '重播' : '播放');
+    const btns = el('div', buttonOnly ? 'audio-btns ' + buttonRowClass : 'audio-btns');
+    const play = el('button', speaker ? 'btn group-play' : 'btn', segmentShadow ? '重播' : (opts.play_label || '播放'));
     play.type = 'button';
     if (speaker) play.setAttribute('aria-label', '播放音檔');
     let clipListener = null;
@@ -2335,6 +2348,41 @@
     if (buttonOnly && typeof opts.decorateRow === 'function') opts.decorateRow(btns);
     wrap.appendChild(btns);
     return wrap;
+  }
+
+  /**
+   * Q6 slide 1. One play button, then 「已記住讀音」.
+   * The play button starts as 「播放」. The press restarts the chunk at
+   * slide.rate and that same button becomes 「重播」. Until that press,
+   * 「已記住讀音」 cannot be pressed. There is no recorder and no ✓/✗.
+   */
+  function mountQ6OpeningListen(parent, src, opts, onRemember) {
+    var played = false;
+    var remember = el('button', 'btn btn-primary q6-remember', Q6_REMEMBER_LABEL);
+    remember.type = 'button';
+    remember.disabled = true;
+    remember.setAttribute('aria-disabled', 'true');
+    remember.addEventListener('click', function () {
+      if (!played || remember.disabled) return;
+      if (typeof onRemember === 'function') onRemember();
+    });
+    parent.appendChild(makeAudio(src, {
+      start_sec: 0,
+      end_sec: opts && opts.end_sec,
+      rate: opts && opts.rate,
+      rate_options: null,
+      button_only: true,
+      button_wrap_class: 'q6-listen',
+      button_row_class: 'q6-listen-row',
+      play_label: Q6_PLAY_LABEL,
+      replay_label: Q6_REPLAY_LABEL,
+      onPlay: function () {
+        played = true;
+        remember.disabled = false;
+        remember.setAttribute('aria-disabled', 'false');
+      },
+    }));
+    parent.appendChild(remember);
   }
 
   function selfCheckBar(onPass, onRetry) {
@@ -5446,6 +5494,46 @@
     }
 
     /**
+     * Q6 slide 3. Ask one sounding piece at a time, in pieces order.
+     * The prompt is that piece. Options are the descriptions only, in the
+     * listed order, and they stay on screen. A wrong pick does not reveal
+     * the correct description. A one-option slide (ある) is shown.
+     * slide.instruction is not read, so the old ordering sentence stays off.
+     */
+    function mountSoundingPieces(slide) {
+      var pieces = Array.isArray(slide.pieces) ? slide.pieces : [];
+      var options = Array.isArray(slide.options) ? slide.options : [];
+      var count = pieces.length < options.length ? pieces.length : options.length;
+      var step = 0;
+      var prompt = el('p', 'prompt sounding-piece', count ? String(pieces[0]) : '');
+      body.appendChild(prompt);
+      var list = el('div', 'choices');
+      for (var i = 0; i < count; i++) {
+        (function (index) {
+          var label = options[index] == null ? '' : String(cleanChoiceText(options[index]));
+          var button = el('button', 'btn choice', label);
+          button.type = 'button';
+          button.addEventListener('click', function () {
+            if (step >= count || index !== step) {
+              showFail(Q6_PIECE_WRONG);
+              return;
+            }
+            clearFeedback();
+            step += 1;
+            if (step >= count) {
+              idx++;
+              renderSlide();
+              return;
+            }
+            prompt.textContent = String(pieces[step]);
+          });
+          list.appendChild(button);
+        })(i);
+      }
+      body.appendChild(list);
+    }
+
+    /**
      * order_text: put every option into correct_order (indexes into options).
      * No extra distractors. shuffle false keeps options order; otherwise shuffle.
      * on_wrong show_correct / show_correct_box / show_correct_sequence reveals
@@ -7140,6 +7228,14 @@
         if (l1Text && !mnemonicListen) {
           body.appendChild(el('p', 'example-l1 gloss', l1Text));
         }
+        if (isQ6OpeningListen(quiz, slide, type, idx)) {
+          // Custom play button only. No native bar, no recorder, no ✓/✗.
+          mountQ6OpeningListen(body, audioSrc, audioOpts, function () {
+            idx++;
+            renderSlide();
+          });
+          return;
+        }
         if (plan.record.enabled && quiz && quiz.objective === 'word_shadowing_025') {
           // Q4 only. 提交 posts the finished take that is on screen, then
           // advances. No recording posts nothing. A failed post still
@@ -7195,8 +7291,8 @@
             )
           );
         } else {
-          // Q6 opening 「記住咗」. Q9 opening 「繼續」. Otherwise 「下一題」.
-          // slide.button is not read.
+          // Q9 opening 「繼續」. Otherwise 「下一題」.
+          // Q6 opening returned above. slide.button is not read.
           const nextLabel = audioListenAdvanceLabel(quiz, slide, type, idx);
           const next = el('button', 'btn btn-primary', nextLabel);
           next.type = 'button';
@@ -7267,6 +7363,11 @@
 
       if (type === 'group_audio') {
         mountGroupAudio(slide);
+        return;
+      }
+
+      if (type === 'sounding_piece') {
+        mountSoundingPieces(slide);
         return;
       }
 

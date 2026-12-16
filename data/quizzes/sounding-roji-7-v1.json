@@ -28,19 +28,18 @@
       "shuffle": true
     },
     {
-      "type": "order_text",
-      "instruction": "將各截諧音排成正確次序。",
+      "type": "sounding_piece",
+      "pieces": [
+        "meat",
+        "蛇",
+        "掟"
+      ],
       "options": [
-        "meat = 一塊被掟走、停在半空的舊生牛扒",
-        "蛇 = 正好一條大隻蛇，盤在石路上，張口面向舊生牛扒",
-        "掟 = 大隻蛇將舊生牛扒掟走，牛扒停在半空、介乎蛇同店鋪之間"
+        "一塊未煮的生牛扒",
+        "盤在石路上、張開嘴的大蛇",
+        "拋向店鋪、停在半空的投擲動作"
       ],
-      "correct_order": [
-        0,
-        1,
-        2
-      ],
-      "shuffle": true
+      "shuffle": false
     }
   ],
   "feedback": {

@@ -28,17 +28,16 @@
       "shuffle": true
     },
     {
-      "type": "order_text",
-      "instruction": "將各截諧音排成正確次序。",
+      "type": "sounding_piece",
+      "pieces": [
+        "哥",
+        "拳"
+      ],
       "options": [
-        "哥 = 同一畫面右邊站住的綠色尖耳哥布林",
-        "拳 = 同一畫面哥布林高舉的超巨型綠色拳頭"
+        "綠色尖耳哥布林",
+        "超巨型綠色拳頭"
       ],
-      "correct_order": [
-        0,
-        1
-      ],
-      "shuffle": true
+      "shuffle": false
     }
   ],
   "feedback": {

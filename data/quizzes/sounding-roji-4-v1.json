@@ -28,19 +28,18 @@
       "shuffle": true
     },
     {
-      "type": "order_text",
-      "instruction": "將各截諧音排成正確次序。",
+      "type": "sounding_piece",
+      "pieces": [
+        "鱷",
+        "拳",
+        "梨"
+      ],
       "options": [
-        "鱷 = 正好一條鱷魚，站在走廊模型旁邊",
-        "拳 = 鱷魚一隻戴住拳套、握實的拳頭，打到卡通梨",
-        "梨 = 一顆被拳頭打到的卡通梨，面部暈眩、身體後傾，腳幾乎離地"
+        "站在走廊模型旁的鱷魚",
+        "戴住拳套、握實揮出的拳頭",
+        "表情暈眩、身體後傾的卡通梨"
       ],
-      "correct_order": [
-        0,
-        1,
-        2
-      ],
-      "shuffle": true
+      "shuffle": false
     }
   ],
   "feedback": {

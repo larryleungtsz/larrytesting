@@ -28,21 +28,20 @@
       "shuffle": true
     },
     {
-      "type": "order_text",
-      "instruction": "將各截諧音排成正確次序。",
+      "type": "sounding_piece",
+      "pieces": [
+        "squat",
+        "獅",
+        "釘",
+        "磨"
+      ],
       "options": [
-        "squat = 正好一隻正在squat嘅 獅子，蹲在豆腐磨機上面",
-        "獅 = 正好一隻獅子",
-        "釘 = 一粒釘，豎在豆腐磨機上，正被打緊",
-        "磨 = 一部豆腐磨機，石磨放在木座上"
+        "屈膝下蹲的深蹲姿勢",
+        "一隻獅子",
+        "垂直豎立、正被敲打的一粒釘",
+        "放在木座上的石製豆腐磨機"
       ],
-      "correct_order": [
-        0,
-        1,
-        2,
-        3
-      ],
-      "shuffle": true
+      "shuffle": false
     }
   ],
   "feedback": {

@@ -12,7 +12,7 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 const QuizRunner = require(path.join(root, 'js/quiz-runner.js'));
 
-const CACHE = '20261216q6copy';
+const CACHE = '20261216q6ask';
 const INSTRUCTION = '請聽 0.25× 詞塊示範，然後開始錄音跟讀。';
 const STATUS_IDLE = '錄音將會分析你嘅語言能力';
 const STATUS_REC = '錄音中…';
