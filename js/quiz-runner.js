@@ -714,6 +714,8 @@
   var Q6_REPLAY_LABEL = '重播';
   var Q6_REMEMBER_LABEL = '已記住讀音';
   var Q6_PIECE_WRONG = '唔啱';
+  var Q6_PIECE_DONE = '啱';
+  var Q6_NEXT_LABEL = '下一題';
 
   /**
    * Q6 opening only. No recorder and no ✓/✗. slide.button is ignored.
@@ -5502,7 +5504,9 @@
      * Q6 slide 3. Ask one sounding piece at a time, in pieces order.
      * The prompt is that piece. Options are the descriptions only, in the
      * listed order, and they stay on screen. A wrong pick does not reveal
-     * the correct description. A one-option slide (ある) is shown.
+     * the correct description. A correct pick that is not the last asks the
+     * next piece. The last correct pick stays on this slide, floats 「啱」,
+     * then shows 「下一題」. A one-option slide (ある) is that last pick.
      * slide.instruction is not read, so the old ordering sentence stays off.
      */
     function mountSoundingPieces(slide) {
@@ -5510,6 +5514,7 @@
       var options = Array.isArray(slide.options) ? slide.options : [];
       var count = pieces.length < options.length ? pieces.length : options.length;
       var step = 0;
+      var finished = false;
       var prompt = el('p', 'prompt sounding-piece', count ? String(pieces[0]) : '');
       body.appendChild(prompt);
       var list = el('div', 'choices');
@@ -5519,18 +5524,27 @@
           var button = el('button', 'btn choice', label);
           button.type = 'button';
           button.addEventListener('click', function () {
+            if (finished) return;
             if (step >= count || index !== step) {
               showFail(Q6_PIECE_WRONG);
               return;
             }
             clearFeedback();
             step += 1;
-            if (step >= count) {
-              idx++;
-              renderSlide();
+            if (step < count) {
+              prompt.textContent = String(pieces[step]);
               return;
             }
-            prompt.textContent = String(pieces[step]);
+            finished = true;
+            feedback.textContent = Q6_PIECE_DONE;
+            feedback.className = 'quiz-feedback ok q6-ok';
+            var next = el('button', 'btn btn-primary q6-next', Q6_NEXT_LABEL);
+            next.type = 'button';
+            next.addEventListener('click', function () {
+              idx++;
+              renderSlide();
+            });
+            body.appendChild(next);
           });
           list.appendChild(button);
         })(i);

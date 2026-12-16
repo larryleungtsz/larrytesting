@@ -20,7 +20,7 @@ const root = path.join(__dirname, '..');
 const QuizRunner = require(path.join(root, 'js/quiz-runner.js'));
 const Schedule = require(path.join(root, 'js/schedule.js'));
 
-const CACHE = '20261216q6side';
+const CACHE = '20261216q6next';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const CHASHU_SENTENCE = '叉焼はめっちゃしっとりしてて、味も濃厚。ちょっと焦げ目もある。';
 const CHUNKS = ['極く', '狭い', '路地の', '奥に', 'ひっそりと', 'ある', '店で', '少しでも', '気を抜くと', '見落としてしまう'];
@@ -252,6 +252,8 @@ test('a fresh open queues ten Q6 quizzes, and a chunk past T01 still catches up'
   assert.ok(how[0].indexOf('重播') !== -1);
   assert.ok(how[0].indexOf('未播之前唔顯示「已記住讀音」') !== -1);
   assert.ok(how[0].indexOf('隔離同一行') !== -1);
+  assert.ok(how[0].indexOf('最後一截揀啱先浮出「啱」') !== -1);
+  assert.ok(how[0].indexOf('撳「下一題」先去下一題') !== -1);
   assert.ok(how[0].indexOf('請聆聽。') !== -1);
   assert.ok(how[0].indexOf('選出正確的諧音串。') !== -1);
   assert.ok(how[0].indexOf('唔再顯示「將各截諧音排成正確次序。」') !== -1);
@@ -490,13 +492,24 @@ test('極く slide 3 asks 哥 then 拳 and keeps both descriptions', function ()
       return node.className.indexOf('sounding-piece') !== -1;
     })[0].textContent, '拳');
     assert.ok(texts(view.host).indexOf('唔啱') === -1);
+    assert.strictEqual(texts(view.host).indexOf('啱'), -1);
+    assert.ok(!buttonByText(view.host, '下一題'));
     assert.deepStrictEqual(choiceButtons(view.host).map(function (button) { return button.textContent; }), PIECES[1].options);
     buttonByText(view.host, '綠色尖耳哥布林').click();
     assert.strictEqual(findAll(view.host, function (node) {
       return node.className.indexOf('sounding-piece') !== -1;
     })[0].textContent, '拳');
     assert.ok(texts(view.host).indexOf('唔啱') !== -1);
+    assert.ok(!buttonByText(view.host, '下一題'));
     buttonByText(view.host, '超巨型綠色拳頭').click();
+    const done = findAll(view.host, function (node) { return node.textContent === '啱'; })[0];
+    assert.ok(done.className.indexOf('q6-ok') !== -1);
+    assert.ok(done.className.indexOf('quiz-feedback') !== -1);
+    assert.ok(buttonByText(view.host, '下一題'));
+    assert.strictEqual(texts(view.host).indexOf('正確！'), -1);
+    assert.deepStrictEqual(choiceButtons(view.host).map(function (button) { return button.textContent; }), PIECES[1].options);
+    assert.strictEqual(view.passed.n, 0);
+    buttonByText(view.host, '下一題').click();
     assert.ok(texts(view.host).indexOf('正確！') !== -1);
   }
   assert.strictEqual(new Set(orders).size, 1);
@@ -511,6 +524,12 @@ test('ある slide 3 shows one description for 壓路', function () {
   assert.deepStrictEqual(choiceButtons(view.host).map(function (button) { return button.textContent; }), PIECES[6].options);
   assert.ok(texts(view.host).indexOf('將各截諧音排成正確次序。') === -1);
   buttonByText(view.host, '輾過路面的重型壓路機').click();
+  const done = findAll(view.host, function (node) { return node.textContent === '啱'; })[0];
+  assert.ok(done.className.indexOf('q6-ok') !== -1);
+  assert.ok(buttonByText(view.host, '下一題'));
+  assert.strictEqual(texts(view.host).indexOf('正確！'), -1);
+  assert.deepStrictEqual(choiceButtons(view.host).map(function (button) { return button.textContent; }), PIECES[6].options);
+  buttonByText(view.host, '下一題').click();
   assert.ok(texts(view.host).indexOf('正確！') !== -1);
 });
 

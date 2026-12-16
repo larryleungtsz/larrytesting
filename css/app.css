@@ -653,6 +653,7 @@ header h1 { font-size: 1.35rem; margin: 0; }
 .quiz-feedback.q42-fail,
 .quiz-feedback.q43-fail,
 .quiz-feedback.q46-ok,
+.quiz-feedback.q6-ok,
 .hear-tap-play,
 .hear-tap-miss {
   position: fixed;
@@ -673,6 +674,10 @@ header h1 { font-size: 1.35rem; margin: 0; }
 }
 /* Q46 correct tap. Same pill as Q42 「唔啱」, with a green border and word. */
 .quiz-feedback.q46-ok {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+.quiz-feedback.q6-ok {
   border-color: var(--ok);
   color: var(--ok);
 }
