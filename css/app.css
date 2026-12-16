@@ -410,6 +410,13 @@ header h1 { font-size: 1.35rem; margin: 0; }
 @media (max-width: 520px) {
   .q42-img-grid { grid-template-columns: 1fr; }
 }
+/* Q5 story_select_image only. Wider than 520px is 3 per row. Phone widths, including under 520px, stay at 2. */
+.q5-img-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 520px) {
+  .q5-img-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .img-choice {
   padding: 0;
   border: 2px solid var(--border);

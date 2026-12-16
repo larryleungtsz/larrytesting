@@ -20,7 +20,7 @@ const root = path.join(__dirname, '..');
 const QuizRunner = require(path.join(root, 'js/quiz-runner.js'));
 const Schedule = require(path.join(root, 'js/schedule.js'));
 
-const CACHE = '20261216q5copy';
+const CACHE = '20261216q5grid';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const CHASHU_SENTENCE = '叉焼はめっちゃしっとりしてて、味も濃厚。ちょっと焦げ目もある。';
 const CHUNKS = ['極く', '狭い', '路地の', '奥に', 'ひっそりと', 'ある', '店で', '少しでも', '気を抜くと', '見落としてしまう'];
@@ -248,7 +248,20 @@ test('a fresh open queues ten Q5 quizzes with the ある contrast before Q5 あ�
     'pronunciation-contrast-aru-v1',
   ]);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
+  assert.ok(read('group.html').indexOf('css/app.css?v=' + CACHE) !== -1);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
+  const runner = read('js/quiz-runner.js');
+  const gridLine = runner.slice(runner.indexOf("type === 'select_image'"));
+  assert.ok(gridLine.indexOf("quiz.objective === 'story_select_image'") !== -1);
+  assert.ok(gridLine.indexOf("'img-grid q5-img-grid'") !== -1);
+  assert.ok(gridLine.indexOf("'img-grid q42-img-grid'") !== -1);
+  assert.ok(gridLine.indexOf('圖片不對') !== -1);
+  const css = read('css/app.css');
+  assert.ok(css.indexOf('.q42-img-grid {\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n}') !== -1);
+  assert.ok(css.indexOf('@media (max-width: 520px) {\n  .q42-img-grid { grid-template-columns: 1fr; }\n}') !== -1);
+  assert.ok(css.indexOf('.q5-img-grid {\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n}') !== -1);
+  assert.ok(css.indexOf('@media (max-width: 520px) {\n  .q5-img-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }\n}') !== -1);
+  assert.ok(css.indexOf('.img-grid {\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: 0.75rem;\n}') !== -1);
   const how = read('README.md').split('\n').filter(function (line) {
     return line.indexOf('Q5 `story_select_image`') !== -1 && line.indexOf('已登記') !== -1;
   });
@@ -259,6 +272,11 @@ test('a fresh open queues ten Q5 quizzes with the ある contrast before Q5 あ�
   assert.ok(how[0].indexOf(SHARED_ID) !== -1);
   assert.ok(how[0].indexOf('冇 `story-roji-6-v1`') !== -1);
   assert.ok(how[0].indexOf('故事、圖同干擾一字不改') !== -1);
+  assert.ok(how[0].indexOf('520px 或以下') !== -1);
+  assert.ok(how[0].indexOf('每行 2 張') !== -1);
+  assert.ok(how[0].indexOf('每行 3 張') !== -1);
+  assert.ok(how[0].indexOf('唔會收成每行 1 張') !== -1);
+  assert.ok(how[0].indexOf('`.q42-img-grid`') !== -1);
   assert.ok(how[0].indexOf('其他 objective 嘅 schedule 冇改') !== -1);
   assert.ok(how[0].indexOf('chunk 1–5，然後 `pronunciation-contrast-aru-v1`，然後 `story-aru-8-v1`，然後 chunk 7–10') !== -1);
   assert.ok(how[0].indexOf(CHASHU_SENTENCE) !== -1);
