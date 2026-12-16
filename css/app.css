@@ -476,13 +476,11 @@ header h1 { font-size: 1.35rem; margin: 0; }
 }
 .q6-listen-row {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 0.5rem;
 }
 .q6-listen-row .btn { margin: 0; }
-.q6-remember { margin-top: 0.75rem; }
-.q6-remember:disabled { opacity: 0.45; cursor: not-allowed; }
 .sounding-piece {
   margin: 0.35rem 0 0.85rem;
   font-size: 2rem;
@@ -655,6 +653,7 @@ header h1 { font-size: 1.35rem; margin: 0; }
 .quiz-feedback.q42-fail,
 .quiz-feedback.q43-fail,
 .quiz-feedback.q46-ok,
+.quiz-feedback.q6-ok,
 .hear-tap-play,
 .hear-tap-miss {
   position: fixed;
@@ -675,6 +674,10 @@ header h1 { font-size: 1.35rem; margin: 0; }
 }
 /* Q46 correct tap. Same pill as Q42 「唔啱」, with a green border and word. */
 .quiz-feedback.q46-ok {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+.quiz-feedback.q6-ok {
   border-color: var(--ok);
   color: var(--ok);
 }

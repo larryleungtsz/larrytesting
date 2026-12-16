@@ -714,6 +714,9 @@
   var Q6_REPLAY_LABEL = '重播';
   var Q6_REMEMBER_LABEL = '已記住讀音';
   var Q6_PIECE_WRONG = '唔啱';
+  var Q6_PIECE_DONE = '啱';
+  var Q6_NEXT_LABEL = '下一題';
+  var Q6_NEXT_DELAY_MS = 800;
 
   /**
    * Q6 opening only. No recorder and no ✓/✗. slide.button is ignored.
@@ -732,8 +735,9 @@
   /**
    * Advance label when an audio slide has no ✓/✗ bar.
    * Q6 opening only: pronunciation_sounding_select, idx 0, audio_listen,
-   * self_check === false → 「已記住讀音」. The button stays disabled until
-   * the play control has started the chunk. slide.button is ignored.
+   * self_check === false → 「已記住讀音」. That button stays hidden until
+   * the play control has started the chunk, then sits beside 「重播」.
+   * slide.button is ignored.
    * Q9 opening stays 「繼續」. Every other case stays 「下一題」.
    */
   function audioListenAdvanceLabel(quiz, slide, type, idx) {
@@ -2351,21 +2355,27 @@
   }
 
   /**
-   * Q6 slide 1. One play button, then 「已記住讀音」.
+   * Q6 slide 1. One play button. 「已記住讀音」 is absent until playback.
    * The play button starts as 「播放」. The press restarts the chunk at
-   * slide.rate and that same button becomes 「重播」. Until that press,
-   * 「已記住讀音」 cannot be pressed. There is no recorder and no ✓/✗.
+   * slide.rate, that same button becomes 「重播」, and 「已記住讀音」
+   * appears beside it on the same row. There is no recorder and no ✓/✗.
    */
   function mountQ6OpeningListen(parent, src, opts, onRemember) {
     var played = false;
     var remember = el('button', 'btn btn-primary q6-remember', Q6_REMEMBER_LABEL);
     remember.type = 'button';
-    remember.disabled = true;
-    remember.setAttribute('aria-disabled', 'true');
+    remember.hidden = true;
+    remember.setAttribute('hidden', '');
     remember.addEventListener('click', function () {
-      if (!played || remember.disabled) return;
+      if (!played || remember.hidden) return;
       if (typeof onRemember === 'function') onRemember();
     });
+    function showRemember() {
+      played = true;
+      remember.hidden = false;
+      if (typeof remember.removeAttribute === 'function') remember.removeAttribute('hidden');
+      else if (remember.attributes) delete remember.attributes.hidden;
+    }
     parent.appendChild(makeAudio(src, {
       start_sec: 0,
       end_sec: opts && opts.end_sec,
@@ -2376,13 +2386,11 @@
       button_row_class: 'q6-listen-row',
       play_label: Q6_PLAY_LABEL,
       replay_label: Q6_REPLAY_LABEL,
-      onPlay: function () {
-        played = true;
-        remember.disabled = false;
-        remember.setAttribute('aria-disabled', 'false');
+      decorateRow: function (row) {
+        row.appendChild(remember);
       },
+      onPlay: showRemember,
     }));
-    parent.appendChild(remember);
   }
 
   function selfCheckBar(onPass, onRetry) {
@@ -4830,6 +4838,15 @@
     let hearTapMissTimer = null;
     let listenSequenceAudio = null;
     let listenSequenceTimer = null;
+    let q6NextTimer = null;
+    let q6Epoch = 0;
+    function cancelQ6Next() {
+      q6Epoch += 1;
+      if (q6NextTimer != null) {
+        clearTimeout(q6NextTimer);
+        q6NextTimer = null;
+      }
+    }
     function releaseListenSequence() {
       if (listenSequenceTimer) {
         clearTimeout(listenSequenceTimer);
@@ -5497,7 +5514,10 @@
      * Q6 slide 3. Ask one sounding piece at a time, in pieces order.
      * The prompt is that piece. Options are the descriptions only, in the
      * listed order, and they stay on screen. A wrong pick does not reveal
-     * the correct description. A one-option slide (ある) is shown.
+     * the correct description. A correct pick that is not the last asks the
+     * next piece. The last correct pick stays on this slide and floats 「啱」.
+     * 「下一題」 appears about 800ms later. Leaving the slide first cancels
+     * that wait. A one-option slide (ある) is that last pick.
      * slide.instruction is not read, so the old ordering sentence stays off.
      */
     function mountSoundingPieces(slide) {
@@ -5505,6 +5525,7 @@
       var options = Array.isArray(slide.options) ? slide.options : [];
       var count = pieces.length < options.length ? pieces.length : options.length;
       var step = 0;
+      var finished = false;
       var prompt = el('p', 'prompt sounding-piece', count ? String(pieces[0]) : '');
       body.appendChild(prompt);
       var list = el('div', 'choices');
@@ -5514,18 +5535,32 @@
           var button = el('button', 'btn choice', label);
           button.type = 'button';
           button.addEventListener('click', function () {
+            if (finished) return;
             if (step >= count || index !== step) {
               showFail(Q6_PIECE_WRONG);
               return;
             }
             clearFeedback();
             step += 1;
-            if (step >= count) {
-              idx++;
-              renderSlide();
+            if (step < count) {
+              prompt.textContent = String(pieces[step]);
               return;
             }
-            prompt.textContent = String(pieces[step]);
+            finished = true;
+            feedback.textContent = Q6_PIECE_DONE;
+            feedback.className = 'quiz-feedback ok q6-ok';
+            var epoch = q6Epoch;
+            q6NextTimer = setTimeout(function () {
+              q6NextTimer = null;
+              if (epoch !== q6Epoch) return;
+              var next = el('button', 'btn btn-primary q6-next', Q6_NEXT_LABEL);
+              next.type = 'button';
+              next.addEventListener('click', function () {
+                idx++;
+                renderSlide();
+              });
+              body.appendChild(next);
+            }, Q6_NEXT_DELAY_MS);
           });
           list.appendChild(button);
         })(i);
@@ -6428,6 +6463,7 @@
     }
 
     function renderSlide() {
+      cancelQ6Next();
       releaseRecorder();
       releaseSoundingAudio();
       releaseHearTapAudio();
@@ -7825,6 +7861,7 @@
     placementAfterReturnMisplaced: placementAfterReturnMisplaced,
     hotspotRect: hotspotRect,
     audioListenAdvanceLabel: audioListenAdvanceLabel,
+    Q6_NEXT_DELAY_MS: Q6_NEXT_DELAY_MS,
     gradeInputMethod: gradeInputMethod,
     gradeSoundingToWriting: gradeSoundingToWriting,
     gradeHighlightSelection: gradeHighlightSelection,
