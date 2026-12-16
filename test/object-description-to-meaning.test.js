@@ -18,7 +18,7 @@ const Schedule = require(path.join(root, 'js/schedule.js'));
 const QUIZ_ID = 'q45-goku-object-description-to-meaning-v1';
 const PROMPT = '以下邊個係啱？';
 const FAIL = '唔啱';
-const CACHE = '20261216q4copy';
+const CACHE = '20261216q5copy';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const STEM = '一根巨大的溫度計雕像，裡面的紅色液柱頂穿了頂部的玻璃，瘋狂向上噴出一個寫著「MAX」的紅色小旗子，代表程度達到極限。';
 const DEMO = ['到咗…嘅話', '訂單', '極之', '諗好（場合：餐廳、咖啡店睇餐牌，指腦海中有決定）'];
@@ -36,30 +36,30 @@ const CHUNKS = [
   ['q45-miotoshiteshimau-object-description-to-meaning-v1', 10, '見落としてしまう', 'miotoshiteshimau', '會唔小心睇漏', '一副鏡片被厚厚灰塵遮蔽的黑色黑框眼鏡，眼鏡前擺著一個打著紅色巨大大叉叉（✖）的眼球圖騰，代表眼睛掠過卻錯失目標。'],
 ];
 const MANIFEST_IDS = [
-  'shadow-025-roji-1-v1',
-  'shadow-025-roji-2-v1',
-  'shadow-025-roji-3-v1',
-  'shadow-025-roji-4-v1',
-  'shadow-025-roji-5-v1',
+  'story-roji-1-v1',
+  'story-roji-2-v1',
+  'story-roji-3-v1',
+  'story-roji-4-v1',
+  'story-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'shadow-025-chashu-shittori-8-v1',
-  'shadow-025-roji-7-v1',
-  'shadow-025-roji-8-v1',
-  'shadow-025-roji-9-v1',
-  'shadow-025-roji-10-v1',
+  'story-aru-8-v1',
+  'story-roji-7-v1',
+  'story-roji-8-v1',
+  'story-roji-9-v1',
+  'story-roji-10-v1',
 ];
 const DUE_IDS = [
-  'shadow-025-roji-1-v1',
-  'shadow-025-roji-2-v1',
-  'shadow-025-roji-3-v1',
-  'shadow-025-roji-4-v1',
-  'shadow-025-roji-5-v1',
+  'story-roji-1-v1',
+  'story-roji-2-v1',
+  'story-roji-3-v1',
+  'story-roji-4-v1',
+  'story-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'shadow-025-chashu-shittori-8-v1',
-  'shadow-025-roji-7-v1',
-  'shadow-025-roji-8-v1',
-  'shadow-025-roji-9-v1',
-  'shadow-025-roji-10-v1',
+  'story-aru-8-v1',
+  'story-roji-7-v1',
+  'story-roji-8-v1',
+  'story-roji-9-v1',
+  'story-roji-10-v1',
 ];
 const OFF_PREFIXES = ['q9-', 'q39-', 'q40-', 'q41-', 'q42-', 'q43-', 'q44-'];
 

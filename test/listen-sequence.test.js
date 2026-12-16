@@ -22,7 +22,7 @@ const NEXT = '播下一個';
 const REPLAY = '重播';
 const OK = '啱';
 const FAIL = '順序錯了，從第一個再來';
-const CACHE = '20261216q4copy';
+const CACHE = '20261216q5copy';
 const PREVIOUS_CACHE = '20261214q46next';
 const CHUNKS = [
   '極く',
@@ -317,23 +317,23 @@ test('Q46 stays on disk and off goku-semai-roji; Q33 stays; Q39–Q45 stay off',
   assert.strictEqual(groups.groups[0].chunks.length, 10);
   assert.ok(!groups.groups[0].sentences);
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
-  'shadow-025-roji-1-v1',
-  'shadow-025-roji-2-v1',
-  'shadow-025-roji-3-v1',
-  'shadow-025-roji-4-v1',
-  'shadow-025-roji-5-v1',
+  'story-roji-1-v1',
+  'story-roji-2-v1',
+  'story-roji-3-v1',
+  'story-roji-4-v1',
+  'story-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'shadow-025-chashu-shittori-8-v1',
-  'shadow-025-roji-7-v1',
-  'shadow-025-roji-8-v1',
-  'shadow-025-roji-9-v1',
-  'shadow-025-roji-10-v1',
+  'story-aru-8-v1',
+  'story-roji-7-v1',
+  'story-roji-8-v1',
+  'story-roji-9-v1',
+  'story-roji-10-v1',
 ]);
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.quiz_id === QUIZ_ID || meta.objective === 'listen_sequence_training';
   }));
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + QUIZ_ID + '.json')));
-  assert.strictEqual(manifest.quizzes[0].quiz_id, 'shadow-025-roji-1-v1');
+  assert.strictEqual(manifest.quizzes[0].quiz_id, 'story-roji-1-v1');
   assert.strictEqual(manifest.quizzes[0].kind, 'chunk');
   assert.strictEqual(manifest.quizzes[0].chunk_id, 1);
   const aruLive = manifest.quizzes.filter(function (meta) {
@@ -398,17 +398,17 @@ test('Q46 stays on disk and off goku-semai-roji; Q33 stays; Q39–Q45 stay off',
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
-  'shadow-025-roji-1-v1',
-  'shadow-025-roji-2-v1',
-  'shadow-025-roji-3-v1',
-  'shadow-025-roji-4-v1',
-  'shadow-025-roji-5-v1',
+  'story-roji-1-v1',
+  'story-roji-2-v1',
+  'story-roji-3-v1',
+  'story-roji-4-v1',
+  'story-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'shadow-025-chashu-shittori-8-v1',
-  'shadow-025-roji-7-v1',
-  'shadow-025-roji-8-v1',
-  'shadow-025-roji-9-v1',
-  'shadow-025-roji-10-v1',
+  'story-aru-8-v1',
+  'story-roji-7-v1',
+  'story-roji-8-v1',
+  'story-roji-9-v1',
+  'story-roji-10-v1',
 ]);
   const report = QuizRunner.formatReport(quiz, {
     groupTitle: SENTENCE,
