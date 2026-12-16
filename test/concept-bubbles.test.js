@@ -23,7 +23,7 @@ const PALACE = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/ma
 const INSTRUCTION = '請撳相關嘅概念';
 const FAIL = '唔啱';
 const JOINED = 'ひっそりとある';
-const CACHE = '20261216q5row';
+const CACHE = '20261216q6copy';
 const PREVIOUS_CACHE = '20261213q43';
 const HOTSPOTS = {
   goku: { left: 5, top: 5, width: 15, height: 94 },
@@ -63,30 +63,30 @@ const CHUNKS = [
 ];
 const Q43_IDS = CHUNKS.map(function (row) { return 'q43-concept-bubbles-' + row[0] + '-v1'; });
 const LIVE_IDS = [
-  'story-roji-1-v1',
-  'story-roji-2-v1',
-  'story-roji-3-v1',
-  'story-roji-4-v1',
-  'story-roji-5-v1',
+  'sounding-roji-1-v1',
+  'sounding-roji-2-v1',
+  'sounding-roji-3-v1',
+  'sounding-roji-4-v1',
+  'sounding-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'story-aru-8-v1',
-  'story-roji-7-v1',
-  'story-roji-8-v1',
-  'story-roji-9-v1',
-  'story-roji-10-v1',
+  'sounding-chashu-shittori-8-v1',
+  'sounding-roji-7-v1',
+  'sounding-roji-8-v1',
+  'sounding-roji-9-v1',
+  'sounding-roji-10-v1',
 ];
 const DUE_IDS = [
-  'story-roji-1-v1',
-  'story-roji-2-v1',
-  'story-roji-3-v1',
-  'story-roji-4-v1',
-  'story-roji-5-v1',
+  'sounding-roji-1-v1',
+  'sounding-roji-2-v1',
+  'sounding-roji-3-v1',
+  'sounding-roji-4-v1',
+  'sounding-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'story-aru-8-v1',
-  'story-roji-7-v1',
-  'story-roji-8-v1',
-  'story-roji-9-v1',
-  'story-roji-10-v1',
+  'sounding-chashu-shittori-8-v1',
+  'sounding-roji-7-v1',
+  'sounding-roji-8-v1',
+  'sounding-roji-9-v1',
+  'sounding-roji-10-v1',
 ];
 const OFF = [
   'q39-cloze-speak-chunk-goku-v1',
@@ -341,7 +341,7 @@ test('ten Q43 quizzes stay on disk and off the practice group', function () {
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), DUE_IDS);
-  assert.strictEqual(due[0].quiz_id, 'story-roji-1-v1');
+  assert.strictEqual(due[0].quiz_id, 'sounding-roji-1-v1');
 });
 
 test('stored slides match the reviewed v2 drafts', function () {
