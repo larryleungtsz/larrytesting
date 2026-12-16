@@ -2479,16 +2479,18 @@
    * Q4 word_shadowing_025 only. The question opens with one demo play button.
    * The first press plays at the slide rate and reveals a red record button
    * beside 重播. A finished take shows the learner's player, 重新錄, and 提交
-   * under that player. 提交 is the old 完成跟讀 advance. Q7 and whole-sentence
-   * shadowing do not use this.
+   * under that player. 提交 advances, and when that player is showing a
+   * finished take it also hands that take to onSubmit. A missing take still
+   * advances and passes null. Q7 and whole-sentence shadowing do not use this.
    * Stop is the same button again (停止錄音). There is no separate stop control
    * and no auto-stop. A new take hides 提交 and the previous player only after
-   * recording has started. If the microphone cannot be used, 提交 stays available.
+   * recording has started, and that hidden take is no longer the one 提交 sends.
+   * If the microphone cannot be used, 提交 stays available and there is no take.
    */
   function mountQ4WordShadow(parent, src, opts, onSubmit) {
-    var STATUS_IDLE = '錄音只留喺呢次練習，唔會儲存，亦唔會評分。';
+    var STATUS_IDLE = '錄音將會分析你嘅語言能力';
     var STATUS_REC = '錄音中…';
-    var STATUS_DONE = '可以重聽自己。錄音唔會儲存，亦唔會評分。';
+    var STATUS_DONE = '可以重聽自己。錄音將會分析你嘅語言能力';
     var STATUS_UNSUPPORTED = '呢個瀏覽器未支援錄音。可以照跟讀，然後完成。';
     var STATUS_NO_MIC = '未開到咪。可以照跟讀，然後完成。';
     var STATUS_NO_STOP = '停唔到錄音。可以照跟讀，然後完成。';
@@ -2504,6 +2506,8 @@
     var hasTake = false;
     var micBlocked = false;
     var submitted = false;
+    var finishedTake = null;
+    var targetWord = opts && opts.targetWord != null ? String(opts.targetWord) : '';
     var status = el('p', 'record-status', STATUS_IDLE);
     var recordBtn = el('button', 'btn q4-record', LABEL_RECORD);
     recordBtn.type = 'button';
@@ -2600,6 +2604,18 @@
           playback.appendChild(taken);
           status.textContent = STATUS_DONE;
           recordBtn.textContent = LABEL_REDO;
+          finishedTake = {
+            blob: blob,
+            mimeType: mimeType,
+            chunkName: targetWord,
+            prompt: targetWord,
+            filename: yifaRecordingFilename({
+              qNumber: 'Q4',
+              chunkName: targetWord,
+              nameOnly: true,
+              mimeType: mimeType,
+            }),
+          };
           hasTake = true;
           micBlocked = false;
           showSubmit();
@@ -2614,6 +2630,7 @@
         }
         rec = nextRec;
         hasTake = false;
+        finishedTake = null;
         micBlocked = false;
         hideSubmit();
         revoke();
@@ -2630,7 +2647,8 @@
       if (submitted || submit.hidden) return;
       if (!hasTake && !micBlocked) return;
       submitted = true;
-      if (typeof onSubmit === 'function') onSubmit();
+      var take = hasTake && finishedTake ? finishedTake : null;
+      if (typeof onSubmit === 'function') onSubmit(take);
     });
 
     var audioOpts = {
@@ -3607,9 +3625,12 @@
   }
 
   /**
-   * Fire-and-forget POST of the take used for 完成. Stop, the 5s auto-stop,
-   * and 再錄一次 do not call this. A network or HTTP failure is ignored so
-   * the quiz still passes. The response body is never read or shown.
+   * Fire-and-forget POST of the take used for 完成, or of the finished Q4
+   * take shown when 提交 is pressed. Stop, the 5s auto-stop, and 再錄一次
+   * do not call this. Q4 posts only the take currently shown: an unfinished
+   * recording is not this take, and a missing take posts nothing. A network
+   * or HTTP failure is ignored so the quiz still passes. The response body
+   * is never read or shown.
    */
   function postQ34Completion(quiz, take) {
     if (!take || !take.blob) return;
@@ -3617,7 +3638,8 @@
     var isQ34 = quiz.objective === 'yifa_to_spoken_target';
     var isQ35 = quiz.objective === 'name_to_spoken_target';
     var isQ39 = quiz.objective === CLOZE_SPEAK_OBJECTIVE;
-    if (!isQ34 && !isQ35 && !isQ39) return;
+    var isQ4 = quiz.objective === 'word_shadowing_025';
+    if (!isQ34 && !isQ35 && !isQ39 && !isQ4) return;
     var quizId = quiz.quiz_id == null ? '' : String(quiz.quiz_id);
     var filename = take.filename == null ? '' : String(take.filename);
     if (isQ34) {
@@ -3626,6 +3648,9 @@
     } else if (isQ39) {
       if (quizId.indexOf('q39-cloze-speak-chunk-') !== 0) return;
       if (filename.indexOf('Q39_') !== 0) return;
+    } else if (isQ4) {
+      if (quizId.indexOf('shadow-025-') !== 0) return;
+      if (filename.indexOf('Q4_') !== 0) return;
     } else {
       if (quizId.indexOf('name-to-spoken-target-') !== 0) return;
       if (filename.indexOf('Q35_') !== 0) return;
@@ -3651,6 +3676,10 @@
           payload.q_number = quiz.q_number == null ? 'Q39' : String(quiz.q_number);
           payload.objective = quiz.objective;
           payload.prompt = take.prompt == null ? '' : String(take.prompt);
+        } else if (isQ4) {
+          payload.q_number = 'Q4';
+          payload.objective = 'word_shadowing_025';
+          payload.prompt = take.chunkName == null ? '' : String(take.chunkName);
         } else {
           payload.q_number = quiz.q_number == null ? 'Q35' : String(quiz.q_number);
           payload.objective = quiz.objective;
@@ -7112,8 +7141,13 @@
           body.appendChild(el('p', 'example-l1 gloss', l1Text));
         }
         if (plan.record.enabled && quiz && quiz.objective === 'word_shadowing_025') {
-          // Q4 only. Q7 still uses the shared recorder and 完成跟讀 below.
-          disposeRecorder = mountQ4WordShadow(body, audioSrc, audioOpts, function () {
+          // Q4 only. 提交 posts the finished take that is on screen, then
+          // advances. No recording posts nothing. A failed post still
+          // advances. Q7 still uses the shared recorder and 完成跟讀 below.
+          var q4Chunk = quiz.chunk && typeof quiz.chunk === 'object' ? quiz.chunk : {};
+          audioOpts.targetWord = q4Chunk.text || q4Chunk.name || '';
+          disposeRecorder = mountQ4WordShadow(body, audioSrc, audioOpts, function (take) {
+            try { postQ34Completion(quiz, take); } catch (eQ4) { /* relay must not block 提交 */ }
             idx++;
             renderSlide();
           });
