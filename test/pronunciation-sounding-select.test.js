@@ -20,7 +20,7 @@ const root = path.join(__dirname, '..');
 const QuizRunner = require(path.join(root, 'js/quiz-runner.js'));
 const Schedule = require(path.join(root, 'js/schedule.js'));
 
-const CACHE = '20261216q6next';
+const CACHE = '20261216q6wait';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const CHASHU_SENTENCE = '叉焼はめっちゃしっとりしてて、味も濃厚。ちょっと焦げ目もある。';
 const CHUNKS = ['極く', '狭い', '路地の', '奥に', 'ひっそりと', 'ある', '店で', '少しでも', '気を抜くと', '見落としてしまう'];
@@ -253,6 +253,7 @@ test('a fresh open queues ten Q6 quizzes, and a chunk past T01 still catches up'
   assert.ok(how[0].indexOf('未播之前唔顯示「已記住讀音」') !== -1);
   assert.ok(how[0].indexOf('隔離同一行') !== -1);
   assert.ok(how[0].indexOf('最後一截揀啱先浮出「啱」') !== -1);
+  assert.ok(how[0].indexOf('800ms') !== -1);
   assert.ok(how[0].indexOf('撳「下一題」先去下一題') !== -1);
   assert.ok(how[0].indexOf('請聆聽。') !== -1);
   assert.ok(how[0].indexOf('選出正確的諧音串。') !== -1);
@@ -365,9 +366,24 @@ function installDom() {
     createElement: function (tag) { return new Node(tag); },
     body: new Node('body'),
   };
-  global.setTimeout = function (fn) {
-    return fn;
+  const timers = [];
+  global.setTimeout = function (fn, ms) {
+    const item = { fn: fn, ms: ms, cleared: false };
+    timers.push(item);
+    return item;
   };
+  global.clearTimeout = function (id) {
+    if (id) id.cleared = true;
+  };
+  global.__flushQ6 = function (ms) {
+    timers.slice().forEach(function (item) {
+      if (item.cleared) return;
+      if (ms != null && item.ms !== ms) return;
+      item.cleared = true;
+      item.fn();
+    });
+  };
+  global.__q6Timers = timers;
 }
 
 function walk(node, fn) {
@@ -505,12 +521,16 @@ test('極く slide 3 asks 哥 then 拳 and keeps both descriptions', function ()
     const done = findAll(view.host, function (node) { return node.textContent === '啱'; })[0];
     assert.ok(done.className.indexOf('q6-ok') !== -1);
     assert.ok(done.className.indexOf('quiz-feedback') !== -1);
-    assert.ok(buttonByText(view.host, '下一題'));
+    assert.ok(!buttonByText(view.host, '下一題'));
     assert.strictEqual(texts(view.host).indexOf('正確！'), -1);
     assert.deepStrictEqual(choiceButtons(view.host).map(function (button) { return button.textContent; }), PIECES[1].options);
     assert.strictEqual(view.passed.n, 0);
+    global.__flushQ6(QuizRunner.Q6_NEXT_DELAY_MS);
+    assert.ok(buttonByText(view.host, '下一題'));
+    assert.strictEqual(findAll(view.host, function (node) { return node.textContent === '啱'; })[0].textContent, '啱');
     buttonByText(view.host, '下一題').click();
     assert.ok(texts(view.host).indexOf('正確！') !== -1);
+    assert.ok(!buttonByText(view.host, '下一題'));
   }
   assert.strictEqual(new Set(orders).size, 1);
 });
@@ -526,11 +546,35 @@ test('ある slide 3 shows one description for 壓路', function () {
   buttonByText(view.host, '輾過路面的重型壓路機').click();
   const done = findAll(view.host, function (node) { return node.textContent === '啱'; })[0];
   assert.ok(done.className.indexOf('q6-ok') !== -1);
-  assert.ok(buttonByText(view.host, '下一題'));
+  assert.ok(!buttonByText(view.host, '下一題'));
   assert.strictEqual(texts(view.host).indexOf('正確！'), -1);
+  global.__flushQ6(QuizRunner.Q6_NEXT_DELAY_MS);
+  assert.ok(buttonByText(view.host, '下一題'));
+  assert.strictEqual(findAll(view.host, function (node) { return node.textContent === '啱'; })[0].textContent, '啱');
   assert.deepStrictEqual(choiceButtons(view.host).map(function (button) { return button.textContent; }), PIECES[6].options);
   buttonByText(view.host, '下一題').click();
   assert.ok(texts(view.host).indexOf('正確！') !== -1);
+});
+
+test('leaving slide 3 before the pause does not add 下一題', function () {
+  const view = openSlide3(6);
+  buttonByText(view.host, '輾過路面的重型壓路機').click();
+  const waiting = global.__q6Timers.filter(function (item) {
+    return !item.cleared && item.ms === QuizRunner.Q6_NEXT_DELAY_MS;
+  });
+  assert.strictEqual(waiting.length, 1);
+  assert.ok(!buttonByText(view.host, '下一題'));
+  const runner = read('js/quiz-runner.js');
+  const renderAt = runner.indexOf('function renderSlide()');
+  assert.ok(runner.slice(renderAt, renderAt + 220).indexOf('cancelQ6Next()') !== -1);
+  waiting[0].cleared = true;
+  waiting[0].fn = function () {
+    throw new Error('cleared wait must not run');
+  };
+  global.__flushQ6(QuizRunner.Q6_NEXT_DELAY_MS);
+  assert.ok(!buttonByText(view.host, '下一題'));
+  const mark = findAll(view.host, function (node) { return node.textContent === '啱'; })[0];
+  assert.ok(mark.className.indexOf('q6-ok') !== -1);
 });
 
 if (failed.length) {

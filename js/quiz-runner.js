@@ -716,6 +716,7 @@
   var Q6_PIECE_WRONG = '唔啱';
   var Q6_PIECE_DONE = '啱';
   var Q6_NEXT_LABEL = '下一題';
+  var Q6_NEXT_DELAY_MS = 800;
 
   /**
    * Q6 opening only. No recorder and no ✓/✗. slide.button is ignored.
@@ -4837,6 +4838,15 @@
     let hearTapMissTimer = null;
     let listenSequenceAudio = null;
     let listenSequenceTimer = null;
+    let q6NextTimer = null;
+    let q6Epoch = 0;
+    function cancelQ6Next() {
+      q6Epoch += 1;
+      if (q6NextTimer != null) {
+        clearTimeout(q6NextTimer);
+        q6NextTimer = null;
+      }
+    }
     function releaseListenSequence() {
       if (listenSequenceTimer) {
         clearTimeout(listenSequenceTimer);
@@ -5505,8 +5515,9 @@
      * The prompt is that piece. Options are the descriptions only, in the
      * listed order, and they stay on screen. A wrong pick does not reveal
      * the correct description. A correct pick that is not the last asks the
-     * next piece. The last correct pick stays on this slide, floats 「啱」,
-     * then shows 「下一題」. A one-option slide (ある) is that last pick.
+     * next piece. The last correct pick stays on this slide and floats 「啱」.
+     * 「下一題」 appears about 800ms later. Leaving the slide first cancels
+     * that wait. A one-option slide (ある) is that last pick.
      * slide.instruction is not read, so the old ordering sentence stays off.
      */
     function mountSoundingPieces(slide) {
@@ -5538,13 +5549,18 @@
             finished = true;
             feedback.textContent = Q6_PIECE_DONE;
             feedback.className = 'quiz-feedback ok q6-ok';
-            var next = el('button', 'btn btn-primary q6-next', Q6_NEXT_LABEL);
-            next.type = 'button';
-            next.addEventListener('click', function () {
-              idx++;
-              renderSlide();
-            });
-            body.appendChild(next);
+            var epoch = q6Epoch;
+            q6NextTimer = setTimeout(function () {
+              q6NextTimer = null;
+              if (epoch !== q6Epoch) return;
+              var next = el('button', 'btn btn-primary q6-next', Q6_NEXT_LABEL);
+              next.type = 'button';
+              next.addEventListener('click', function () {
+                idx++;
+                renderSlide();
+              });
+              body.appendChild(next);
+            }, Q6_NEXT_DELAY_MS);
           });
           list.appendChild(button);
         })(i);
@@ -6447,6 +6463,7 @@
     }
 
     function renderSlide() {
+      cancelQ6Next();
       releaseRecorder();
       releaseSoundingAudio();
       releaseHearTapAudio();
@@ -7844,6 +7861,7 @@
     placementAfterReturnMisplaced: placementAfterReturnMisplaced,
     hotspotRect: hotspotRect,
     audioListenAdvanceLabel: audioListenAdvanceLabel,
+    Q6_NEXT_DELAY_MS: Q6_NEXT_DELAY_MS,
     gradeInputMethod: gradeInputMethod,
     gradeSoundingToWriting: gradeSoundingToWriting,
     gradeHighlightSelection: gradeHighlightSelection,
