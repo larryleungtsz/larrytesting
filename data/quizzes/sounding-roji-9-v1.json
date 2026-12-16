@@ -28,19 +28,18 @@
       "shuffle": true
     },
     {
-      "type": "order_text",
-      "instruction": "將各截諧音排成正確次序。",
+      "type": "sounding_piece",
+      "pieces": [
+        "企鵝",
+        "碌cool",
+        "丼"
+      ],
       "options": [
-        "企鵝 = 正好一隻企鵝，喺個結左冰嘅丼飯上面碌來碌去",
-        "碌cool = 企鵝喺個結左冰嘅丼飯上面碌來碌去",
-        "丼 = 一個結左冰嘅丼飯"
+        "一隻黑白身軀的企鵝",
+        "在冰面上不停翻滾滑動的動作",
+        "一碗丼飯"
       ],
-      "correct_order": [
-        0,
-        1,
-        2
-      ],
-      "shuffle": true
+      "shuffle": false
     }
   ],
   "feedback": {

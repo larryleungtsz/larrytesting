@@ -28,19 +28,18 @@
       "shuffle": true
     },
     {
-      "type": "order_text",
-      "instruction": "將各截諧音排成正確次序。",
+      "type": "sounding_piece",
+      "pieces": [
+        "攞",
+        "氈",
+        "螺"
+      ],
       "options": [
-        "攞 = 正好 1隻卡通螺伸手去高櫃，手碰到櫃頂向外垂下的一張有流蘇的氈",
-        "氈 = 高櫃頂向外垂下的一張有流蘇的氈",
-        "螺 = 正好 1隻卡通螺，站在高櫃旁邊，面向上方"
+        "伸手向高處抓取的動作",
+        "向外垂下的流蘇長氈",
+        "仰頭向上望的卡通螺"
       ],
-      "correct_order": [
-        0,
-        1,
-        2
-      ],
-      "shuffle": true
+      "shuffle": false
     }
   ],
   "feedback": {

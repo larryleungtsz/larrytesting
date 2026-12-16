@@ -22,7 +22,7 @@ const PALACE = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/ma
 const GOKU_IMAGE = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/goku-combined-v1.jpeg';
 const ARU_IMAGE = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/2547574ef92cd0cb0258e42a6d2847a147ab81c5/images/aru-combined.jpg';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
-const CACHE = '20261216q6copy';
+const CACHE = '20261216q6ask';
 const PREVIOUS_CACHE = '20261212q42off';
 const CHUNK_NAMES = ['極く', '狭い', '路地の', '奥に', 'ひっそりと', 'ある', '店で', '少しでも', '気を抜くと', '見落としてしまう'];
 const Q39 = [
@@ -403,7 +403,7 @@ test('published 極く quiz keeps the locked slides and stays off the practice g
     { self_check: false },
     'audio_listen',
     0
-  ), '記住咗');
+  ), '已記住讀音');
   assert.strictEqual(QuizRunner.audioListenAdvanceLabel(
     { objective: 'sounding_to_sounding_mnemonic' },
     { self_check: false },
@@ -464,6 +464,7 @@ test('slide 1 is a blank listen page, then pick and tap check immediately', func
   assert.strictEqual(audios[0].src, AUDIO);
   assert.strictEqual(audios[0].playbackRate, 1);
   assert.ok(buttonByText(host, '記住咗'));
+  assert.ok(!buttonByText(host, '已記住讀音'));
   assert.ok(!buttonByText(host, '下一題'));
   assert.ok(!buttonByText(host, '提交'));
   assert.ok(!buttonByText(host, '確認'));
@@ -550,7 +551,7 @@ test('Q42 does not reveal the locus even if feedback would show the box', functi
   }).length, 0);
 });
 
-test('Q6 still says 記住咗 and other quizzes keep their wrong text', function () {
+test('Q6 says 已記住讀音 and other quizzes keep their own labels', function () {
   const q6 = runQuiz({
     objective: 'pronunciation_sounding_select',
     level: 1,
@@ -564,7 +565,10 @@ test('Q6 still says 記住咗 and other quizzes keep their wrong text', function
     }],
   });
   assert.ok(texts(q6.host).indexOf('請聆聽') !== -1);
-  assert.ok(buttonByText(q6.host, '記住咗'));
+  assert.ok(buttonByText(q6.host, '已記住讀音'));
+  assert.strictEqual(buttonByText(q6.host, '已記住讀音').disabled, true);
+  assert.ok(buttonByText(q6.host, '播放'));
+  assert.ok(!buttonByText(q6.host, '記住咗'));
   assert.ok(!buttonByText(q6.host, '下一題'));
   const other = runQuiz({
     objective: 'example_sentences_listening',
@@ -579,6 +583,7 @@ test('Q6 still says 記住咗 and other quizzes keep their wrong text', function
   assert.ok(texts(other.host).indexOf('請聆聽') !== -1);
   assert.ok(buttonByText(other.host, '下一題'));
   assert.ok(!buttonByText(other.host, '記住咗'));
+  assert.ok(!buttonByText(other.host, '已記住讀音'));
   const imageQuiz = runQuiz({
     objective: 'story_select_image',
     slides: [{

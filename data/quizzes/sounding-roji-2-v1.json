@@ -28,17 +28,16 @@
       "shuffle": true
     },
     {
-      "type": "order_text",
-      "instruction": "將各截諧音排成正確次序。",
+      "type": "sounding_piece",
+      "pieces": [
+        "蛇",
+        "賣"
+      ],
       "options": [
-        "蛇 = 正好一條蛇，身體盤起、頭部抬起，在開檔賣雜貨",
-        "賣 = 一個掛在右牆的小型木製雜貨檔，檔上放有罐子、盆、摺好的布同其他雜貨"
+        "盤起身體、抬高頭的蛇",
+        "掛牆小型木製雜貨檔"
       ],
-      "correct_order": [
-        0,
-        1
-      ],
-      "shuffle": true
+      "shuffle": false
     }
   ],
   "feedback": {

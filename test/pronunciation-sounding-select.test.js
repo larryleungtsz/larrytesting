@@ -1,7 +1,8 @@
 /**
  * Q6 pronunciation_sounding_select is on goku-semai-roji.
  * Nine roji files plus the official shared ある row. No sounding-roji-6.
- * Quiz JSON is the official sentence-group file, byte for byte.
+ * Slide 2 keeps the official sounding string and distractors.
+ * Slide 3 asks one piece at a time, using the accepted descriptions.
  * The manifest row for sounding-chashu-shittori-8-v1 uses the roji sentence
  * and chunk_id 6. The schedule already includes T01, so it is not changed.
  * A fresh open and a chunk past T01 both show Q6 (the later one by catch-up).
@@ -19,7 +20,7 @@ const root = path.join(__dirname, '..');
 const QuizRunner = require(path.join(root, 'js/quiz-runner.js'));
 const Schedule = require(path.join(root, 'js/schedule.js'));
 
-const CACHE = '20261216q6copy';
+const CACHE = '20261216q6ask';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const CHASHU_SENTENCE = '叉焼はめっちゃしっとりしてて、味も濃厚。ちょっと焦げ目もある。';
 const CHUNKS = ['極く', '狭い', '路地の', '奥に', 'ひっそりと', 'ある', '店で', '少しでも', '気を抜くと', '見落としてしまう'];
@@ -39,17 +40,41 @@ const LIVE = [
   'sounding-roji-9-v1',
   'sounding-roji-10-v1',
 ];
-const SHA256 = {
-  1: '733f75c13e620cfc0ae83e697ccc2f31dcff70a47c01eb87e30263b3e05acb96',
-  2: '389f71e24e1851643445c07048747b9914e3c5109224626d25030dcc34c757f7',
-  3: 'c7ec047485b8543adb5fd59b4389b8082a0488e7751d23fc49a459844b4a6ad3',
-  4: 'b91758044babb1b0937607acab07e965e08767e272c7f74333d0f8a7bb716d8f',
-  5: '3d5bf99112710d8f0909c65c79e646ae4a1c9ad867a91fb734c855b6ab21b008',
-  6: 'e058cfbcb5e9b1eb81150d3613609402c4c62144e8b42eb270b074608f14bb4d',
-  7: '898c498cf40a09440153a17798803e294ee070471f7d1d0be4a0eb93dabe2392',
-  8: '6840e9522b0646799483a76df46dc04dd4e89d0ea12f13842b808241910f9a45',
-  9: '29f058052a8a971087a6e5aa5972168ee8ffcf60e42ddb6b2037c3c20c787b1a',
-  10: '8e6f785f4a7eab2865c23cfc474cbddb90d124f81736258b05222438ffafd881',
+const AUDIO = {
+  1: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-goku.mp3',
+  2: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-semai.mp3',
+  3: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-rojino.mp3',
+  4: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-okuni.mp3',
+  5: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/4bc4cf9c58f31df39548b5b584c66c11145a3578/audio/chunk-hissorito.mp3',
+  6: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/audio/chunk-aru.mp3',
+  7: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/audio/chunk-misede.mp3',
+  8: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-sukoshidemo.mp3',
+  9: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-kiwonukuto.mp3',
+  10: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-miotoshiteshimau.mp3',
+};
+const SLIDE2 = {
+  1: { correct: '哥拳', distractors: ['蛇賣', '攞氈螺', '鱷拳梨'] },
+  2: { correct: '蛇賣', distractors: ['攞氈螺', '鱷拳梨', 'Heat鎖裂駝'] },
+  3: { correct: '攞氈螺', distractors: ['鱷拳梨', 'Heat鎖裂駝', '壓路'] },
+  4: { correct: '鱷拳梨', distractors: ['Heat鎖裂駝', '壓路', 'meat蛇掟'] },
+  5: { correct: 'Heat鎖裂駝', distractors: ['壓路', 'meat蛇掟', 'squat獅釘磨'] },
+  6: { correct: '壓路', distractors: ['call機咩毛', '座多', '𦣇call'] },
+  7: { correct: 'meat蛇掟', distractors: ['squat獅釘磨', '企鵝碌cool丼', '米鵝dog舌釘獅馬烏'] },
+  8: { correct: 'squat獅釘磨', distractors: ['企鵝碌cool丼', '米鵝dog舌釘獅馬烏', 'meat蛇掟'] },
+  9: { correct: '企鵝碌cool丼', distractors: ['米鵝dog舌釘獅馬烏', 'squat獅釘磨', 'meat蛇掟'] },
+  10: { correct: '米鵝dog舌釘獅馬烏', distractors: ['企鵝碌cool丼', 'squat獅釘磨', 'meat蛇掟'] },
+};
+const PIECES = {
+  1: { pieces: ['哥', '拳'], options: ['綠色尖耳哥布林', '超巨型綠色拳頭'] },
+  2: { pieces: ['蛇', '賣'], options: ['盤起身體、抬高頭的蛇', '掛牆小型木製雜貨檔'] },
+  3: { pieces: ['攞', '氈', '螺'], options: ['伸手向高處抓取的動作', '向外垂下的流蘇長氈', '仰頭向上望的卡通螺'] },
+  4: { pieces: ['鱷', '拳', '梨'], options: ['站在走廊模型旁的鱷魚', '戴住拳套、握實揮出的拳頭', '表情暈眩、身體後傾的卡通梨'] },
+  5: { pieces: ['Heat鎖', '裂駝'], options: ['蹲在明火 gas 爐旁、手持鎖鏈的人形', '身體出現裂紋的駱駝'] },
+  6: { pieces: ['壓路'], options: ['輾過路面的重型壓路機'] },
+  7: { pieces: ['meat', '蛇', '掟'], options: ['一塊未煮的生牛扒', '盤在石路上、張開嘴的大蛇', '拋向店鋪、停在半空的投擲動作'] },
+  8: { pieces: ['squat', '獅', '釘', '磨'], options: ['屈膝下蹲的深蹲姿勢', '一隻獅子', '垂直豎立、正被敲打的一粒釘', '放在木座上的石製豆腐磨機'] },
+  9: { pieces: ['企鵝', '碌cool', '丼'], options: ['一隻黑白身軀的企鵝', '在冰面上不停翻滾滑動的動作', '一碗丼飯'] },
+  10: { pieces: ['米鵝', 'dog', '舌釘', '獅馬烏'], options: ['全身羽毛變成米粒的鵝', '一隻站立的狗', '嘴前端的一粒銀色圓珠', '皮膚偏黑、獅上身馬下身、背部融合光頭男上身的動物'] },
 };
 const OFF_PREFIXES = [
   'q39-', 'q40-', 'q41-', 'q42-', 'q43-', 'q44-', 'q45-', 'q46-',
@@ -158,9 +183,9 @@ test('a fresh open queues ten Q6 quizzes, and a chunk past T01 still catches up'
     const n = index + 1;
     const rel = fileFor(n);
     const raw = fs.readFileSync(path.join(root, rel));
-    assert.strictEqual(crypto.createHash('sha256').update(raw).digest('hex'), SHA256[n], rel);
     const quiz = JSON.parse(raw.toString('utf8'));
     const meta = manifest.quizzes.filter(function (row) { return row.file === rel; })[0];
+    const piece = PIECES[n];
     assert.strictEqual(quiz.objective, 'pronunciation_sounding_select');
     assert.strictEqual(quiz.level, 1);
     assert.strictEqual(quiz.variant, 1);
@@ -169,25 +194,38 @@ test('a fresh open queues ten Q6 quizzes, and a chunk past T01 still catches up'
     assert.strictEqual(quiz.slides[0].instruction, '請聆聽。');
     assert.strictEqual(quiz.slides[0].self_check, false);
     assert.strictEqual(quiz.slides[0].rate, 1);
+    assert.strictEqual(quiz.slides[0].audio, AUDIO[n]);
     assert.strictEqual(quiz.slides[1].type, 'select_text');
     assert.strictEqual(quiz.slides[1].instruction, '選出正確的諧音串。');
+    assert.strictEqual(quiz.slides[1].shuffle, true);
+    assert.strictEqual(quiz.slides[1].correct, SLIDE2[n].correct);
+    assert.deepStrictEqual(quiz.slides[1].distractors, SLIDE2[n].distractors);
     assert.deepStrictEqual(quiz.feedback, { on_wrong: 'show_correct' });
     assert.strictEqual(meta.objective, 'pronunciation_sounding_select');
     assert.strictEqual(meta.level, 1);
     assert.strictEqual(meta.chunk_id, n);
     assert.strictEqual(meta.sentence, SENTENCE);
+    assert.strictEqual(quiz.slides.length, 3);
+    assert.strictEqual(quiz.slides[2].type, 'sounding_piece');
+    assert.strictEqual(quiz.slides[2].shuffle, false);
+    assert.strictEqual(quiz.slides[2].instruction, undefined);
+    assert.deepStrictEqual(quiz.slides[2].pieces, piece.pieces);
+    assert.deepStrictEqual(quiz.slides[2].options, piece.options);
+    assert.strictEqual(quiz.slides[2].options.length, quiz.slides[2].pieces.length);
+    quiz.slides[2].options.forEach(function (option) {
+      assert.ok(option.indexOf(' = ') === -1, option);
+      assert.ok(option.indexOf('待對圖確認') === -1, option);
+      assert.ok(option.indexOf('暫擬') === -1, option);
+    });
     if (n === 6) {
       assert.strictEqual(quiz.quiz_id, SHARED_ID);
       assert.strictEqual(quiz.chunk.id, 8);
       assert.strictEqual(quiz.sentence, CHASHU_SENTENCE);
-      assert.strictEqual(quiz.slides.length, 2);
+      assert.strictEqual(quiz.slides[2].options.length, 1);
     } else {
       assert.strictEqual(quiz.quiz_id, 'sounding-roji-' + n + '-v1');
       assert.strictEqual(quiz.chunk.id, n);
       assert.strictEqual(quiz.sentence, SENTENCE);
-      assert.strictEqual(quiz.slides.length, 3);
-      assert.strictEqual(quiz.slides[2].type, 'order_text');
-      assert.strictEqual(quiz.slides[2].instruction, '將各截諧音排成正確次序。');
     }
     assert.deepStrictEqual(QuizRunner.prepareSlides(quiz), quiz.slides);
   });
@@ -198,6 +236,8 @@ test('a fresh open queues ten Q6 quizzes, and a chunk past T01 still catches up'
   }), LIVE);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
+  assert.ok(read('js/group.js').indexOf("file.indexOf('sounding-roji-') !== -1 || file.indexOf('sounding-chashu-shittori-') !== -1") !== -1);
+  assert.ok(read('data/schedule.json').indexOf(CACHE) === -1);
   const how = read('README.md').split('\n').filter(function (line) {
     return line.indexOf('Q6 `pronunciation_sounding_select`') !== -1 && line.indexOf('已登記') !== -1;
   });
@@ -206,12 +246,20 @@ test('a fresh open queues ten Q6 quizzes, and a chunk past T01 still catches up'
   assert.ok(how[0].indexOf('pronunciation-contrast-aru-v1') !== -1);
   assert.ok(how[0].indexOf('冇改 `data/schedule.json`') !== -1);
   assert.ok(how[0].indexOf('catch-up') !== -1);
-  assert.ok(how[0].indexOf('記住咗') !== -1);
+  assert.ok(how[0].indexOf('已記住讀音') !== -1);
+  assert.ok(how[0].indexOf('記住咗') === -1);
+  assert.ok(how[0].indexOf('播放') !== -1);
+  assert.ok(how[0].indexOf('重播') !== -1);
   assert.ok(how[0].indexOf('請聆聽。') !== -1);
   assert.ok(how[0].indexOf('選出正確的諧音串。') !== -1);
-  assert.ok(how[0].indexOf('將各截諧音排成正確次序。') !== -1);
+  assert.ok(how[0].indexOf('唔再顯示「將各截諧音排成正確次序。」') !== -1);
   assert.ok(how[0].indexOf('冇 `sounding-roji-6-v1`') !== -1);
-  assert.ok(how[0].indexOf('諧音、音檔同干擾一字不改') !== -1);
+  assert.ok(how[0].indexOf('音檔同干擾一字不改') !== -1);
+  assert.ok(how[0].indexOf('綠色尖耳哥布林') !== -1);
+  assert.ok(how[0].indexOf('超巨型綠色拳頭') !== -1);
+  assert.ok(how[0].indexOf('輾過路面的重型壓路機') !== -1);
+  assert.ok(how[0].indexOf('待對圖確認') === -1);
+  assert.ok(how[0].indexOf('暫擬') === -1);
   assert.ok(how[0].indexOf(CHASHU_SENTENCE) !== -1);
   assert.ok(how[0].indexOf('chunk 1–5，然後 `pronunciation-contrast-aru-v1`，然後 `sounding-chashu-shittori-8-v1`，然後 chunk 7–10') !== -1);
   LIVE.forEach(function (id) {
@@ -223,6 +271,241 @@ test('a fresh open queues ten Q6 quizzes, and a chunk past T01 still catches up'
     const correct = quiz.slides.filter(function (slide) { return slide.type === 'select_text'; })[0].correct;
     assert.ok(how[0].indexOf(correct) !== -1, quiz.quiz_id);
   });
+});
+
+function installDom() {
+  function ClassList(node) {
+    this.node = node;
+  }
+  ClassList.prototype._parts = function () {
+    return String(this.node.className || '').split(/\s+/).filter(Boolean);
+  };
+  ClassList.prototype.add = function (name) {
+    const parts = this._parts();
+    if (parts.indexOf(name) === -1) parts.push(name);
+    this.node.className = parts.join(' ');
+  };
+  ClassList.prototype.remove = function (name) {
+    this.node.className = this._parts().filter(function (part) { return part !== name; }).join(' ');
+  };
+  ClassList.prototype.contains = function (name) {
+    return this._parts().indexOf(name) !== -1;
+  };
+  function Node(tag) {
+    this.tagName = String(tag || 'div').toUpperCase();
+    this.className = '';
+    this.classList = new ClassList(this);
+    this.children = [];
+    this.parentNode = null;
+    this.hidden = false;
+    this.disabled = false;
+    this.attributes = {};
+    this.listeners = {};
+    this.style = {};
+    this._text = '';
+    this.playCalls = 0;
+    this.controls = false;
+    this.playbackRate = 1;
+    this.currentTime = 0;
+  }
+  Object.defineProperty(Node.prototype, 'textContent', {
+    get: function () { return this._text; },
+    set: function (v) { this._text = v == null ? '' : String(v); },
+  });
+  Object.defineProperty(Node.prototype, 'innerHTML', {
+    get: function () { return ''; },
+    set: function () {
+      this.children.forEach(function (child) { child.parentNode = null; });
+      this.children = [];
+    },
+  });
+  Node.prototype.setAttribute = function (name, value) {
+    this.attributes[name] = value == null ? '' : String(value);
+  };
+  Node.prototype.getAttribute = function (name) {
+    return Object.prototype.hasOwnProperty.call(this.attributes, name) ? this.attributes[name] : null;
+  };
+  Node.prototype.addEventListener = function (type, fn) {
+    if (!this.listeners[type]) this.listeners[type] = [];
+    this.listeners[type].push(fn);
+  };
+  Node.prototype.removeEventListener = function () {};
+  Node.prototype.appendChild = function (child) {
+    if (child.parentNode && child.parentNode.children) {
+      const old = child.parentNode.children;
+      const at = old.indexOf(child);
+      if (at !== -1) old.splice(at, 1);
+    }
+    child.parentNode = this;
+    this.children.push(child);
+    return child;
+  };
+  Node.prototype.remove = function () {
+    if (!this.parentNode || !this.parentNode.children) return;
+    const at = this.parentNode.children.indexOf(this);
+    if (at !== -1) this.parentNode.children.splice(at, 1);
+    this.parentNode = null;
+  };
+  Node.prototype.click = function () {
+    (this.listeners.click || []).slice().forEach(function (fn) {
+      fn({ type: 'click', preventDefault: function () {} });
+    });
+  };
+  Node.prototype.play = function () {
+    this.playCalls += 1;
+    this.playedRate = this.playbackRate;
+    return { catch: function () {} };
+  };
+  Node.prototype.pause = function () {};
+  global.document = {
+    createElement: function (tag) { return new Node(tag); },
+    body: new Node('body'),
+  };
+  global.setTimeout = function (fn) {
+    return fn;
+  };
+}
+
+function walk(node, fn) {
+  if (!node) return;
+  fn(node);
+  (node.children || []).forEach(function (child) { walk(child, fn); });
+}
+
+function findAll(rootNode, pred) {
+  const found = [];
+  walk(rootNode, function (node) {
+    if (pred(node)) found.push(node);
+  });
+  return found;
+}
+
+function buttonByText(rootNode, text) {
+  return findAll(rootNode, function (node) {
+    return node.tagName === 'BUTTON' && node.textContent === text;
+  })[0] || null;
+}
+
+function texts(rootNode) {
+  const out = [];
+  walk(rootNode, function (node) {
+    if (node._text) out.push(node._text);
+  });
+  return out;
+}
+
+function choiceButtons(rootNode) {
+  return findAll(rootNode, function (node) {
+    return node.tagName === 'BUTTON' && node.className.indexOf('choice') !== -1;
+  });
+}
+
+function loadQuiz(n) {
+  return JSON.parse(read(fileFor(n)));
+}
+
+function runQuiz(quiz) {
+  installDom();
+  const host = global.document.createElement('div');
+  const passed = { n: 0 };
+  QuizRunner.run(quiz, host, {
+    context: { groupSlug: 'goku-semai-roji', kind: 'chunk', chunkId: 1, chunkText: '極く' },
+    onPass: function () { passed.n += 1; },
+  });
+  return { host: host, passed: passed };
+}
+
+function openSlide3(n) {
+  const view = runQuiz(loadQuiz(n));
+  const remember = buttonByText(view.host, '已記住讀音');
+  remember.disabled = false;
+  buttonByText(view.host, '播放').click();
+  remember.click();
+  buttonByText(view.host, SLIDE2[n].correct).click();
+  return view;
+}
+
+test('極く slide 1 plays once before 已記住讀音 can advance', function () {
+  const view = runQuiz(loadQuiz(1));
+  const host = view.host;
+  assert.ok(texts(host).indexOf('請聆聽。') !== -1);
+  const play = buttonByText(host, '播放');
+  const remember = buttonByText(host, '已記住讀音');
+  assert.ok(play);
+  assert.ok(remember);
+  assert.strictEqual(remember.disabled, true);
+  assert.strictEqual(remember.getAttribute('aria-disabled'), 'true');
+  assert.ok(!buttonByText(host, '記住咗'));
+  assert.ok(!buttonByText(host, '開始錄音'));
+  assert.ok(!buttonByText(host, '完成跟讀'));
+  assert.ok(!buttonByText(host, '✓ 通過'));
+  assert.ok(!buttonByText(host, '✗ 再試'));
+  const audio = findAll(host, function (node) { return node.tagName === 'AUDIO'; })[0];
+  assert.strictEqual(audio.controls, false);
+  assert.strictEqual(audio.src, AUDIO[1]);
+  remember.click();
+  assert.ok(texts(host).indexOf('選出正確的諧音串。') === -1);
+  assert.strictEqual(buttonByText(host, '播放'), play);
+  play.click();
+  assert.strictEqual(play.textContent, '重播');
+  assert.strictEqual(audio.playCalls, 1);
+  assert.strictEqual(audio.playedRate, 1);
+  assert.strictEqual(audio.currentTime, 0);
+  assert.strictEqual(remember.disabled, false);
+  assert.strictEqual(remember.getAttribute('aria-disabled'), 'false');
+  play.click();
+  assert.strictEqual(play.textContent, '重播');
+  assert.strictEqual(audio.playCalls, 2);
+  assert.strictEqual(audio.currentTime, 0);
+  remember.click();
+  assert.ok(texts(host).indexOf('選出正確的諧音串。') !== -1);
+  assert.ok(buttonByText(host, '哥拳'));
+});
+
+test('極く slide 3 asks 哥 then 拳 and keeps both descriptions', function () {
+  const orders = [];
+  for (var i = 0; i < 6; i++) {
+    const view = openSlide3(1);
+    const labels = choiceButtons(view.host).map(function (button) { return button.textContent; });
+    orders.push(labels.join('|'));
+    assert.deepStrictEqual(labels, PIECES[1].options);
+    assert.ok(texts(view.host).indexOf('哥') !== -1);
+    assert.ok(texts(view.host).indexOf('將各截諧音排成正確次序。') === -1);
+    assert.ok(!buttonByText(view.host, '確認'));
+    buttonByText(view.host, '超巨型綠色拳頭').click();
+    assert.ok(texts(view.host).indexOf('唔啱') !== -1);
+    assert.ok(texts(view.host).indexOf('正確') === -1);
+    assert.strictEqual(findAll(view.host, function (node) {
+      return node.className.indexOf('sounding-piece') !== -1;
+    })[0].textContent, '哥');
+    assert.deepStrictEqual(choiceButtons(view.host).map(function (button) { return button.textContent; }), PIECES[1].options);
+    buttonByText(view.host, '綠色尖耳哥布林').click();
+    assert.strictEqual(findAll(view.host, function (node) {
+      return node.className.indexOf('sounding-piece') !== -1;
+    })[0].textContent, '拳');
+    assert.ok(texts(view.host).indexOf('唔啱') === -1);
+    assert.deepStrictEqual(choiceButtons(view.host).map(function (button) { return button.textContent; }), PIECES[1].options);
+    buttonByText(view.host, '綠色尖耳哥布林').click();
+    assert.strictEqual(findAll(view.host, function (node) {
+      return node.className.indexOf('sounding-piece') !== -1;
+    })[0].textContent, '拳');
+    assert.ok(texts(view.host).indexOf('唔啱') !== -1);
+    buttonByText(view.host, '超巨型綠色拳頭').click();
+    assert.ok(texts(view.host).indexOf('正確！') !== -1);
+  }
+  assert.strictEqual(new Set(orders).size, 1);
+});
+
+test('ある slide 3 shows one description for 壓路', function () {
+  const view = openSlide3(6);
+  const prompt = findAll(view.host, function (node) {
+    return node.className.indexOf('sounding-piece') !== -1;
+  })[0];
+  assert.strictEqual(prompt.textContent, '壓路');
+  assert.deepStrictEqual(choiceButtons(view.host).map(function (button) { return button.textContent; }), PIECES[6].options);
+  assert.ok(texts(view.host).indexOf('將各截諧音排成正確次序。') === -1);
+  buttonByText(view.host, '輾過路面的重型壓路機').click();
+  assert.ok(texts(view.host).indexOf('正確！') !== -1);
 });
 
 if (failed.length) {

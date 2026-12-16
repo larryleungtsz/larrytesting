@@ -28,17 +28,16 @@
       "shuffle": true
     },
     {
-      "type": "order_text",
-      "instruction": "將各截諧音排成正確次序。",
+      "type": "sounding_piece",
+      "pieces": [
+        "Heat鎖",
+        "裂駝"
+      ],
       "options": [
-        "Heat鎖 = 正好一個人形蹲在開着左有火嘅gas爐旁，手上用鎖鏈綁住裂左嘅駱駝",
-        "裂駝 = 一隻裂左嘅駱駝，頸上套住鎖鏈，站在爐旁邊"
+        "蹲在明火 gas 爐旁、手持鎖鏈的人形",
+        "身體出現裂紋的駱駝"
       ],
-      "correct_order": [
-        0,
-        1
-      ],
-      "shuffle": true
+      "shuffle": false
     }
   ],
   "feedback": {
