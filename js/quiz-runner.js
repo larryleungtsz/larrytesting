@@ -661,9 +661,10 @@
 
   /**
    * Q4 word_shadowing_025 and Q7 tone_shadowing_05 are not Q18 segment
-   * chrome, even at 0.75× with a clip window. Q7 reuses the Q22/Q23
-   * ephemeral recorder. Q4 uses mountQ4WordShadow instead. Rate stays
-   * the quiz JSON value for both.
+   * chrome, even at 0.75× with a clip window. Both use mountQ4WordShadow.
+   * Q7 passes qNumber Q7 so the relay filename is not a Q4 name. Rate stays
+   * the quiz JSON value for both. Whole-sentence shadowing keeps the
+   * ephemeral recorder.
    */
   function isChunkEphemeralShadow(objective) {
     return objective === 'word_shadowing_025' || objective === 'tone_shadowing_05';
@@ -784,7 +785,7 @@
   /**
    * Playback plan for an audio slide.
    * Q22/Q23: fixed whole-sentence rate, ephemeral recorder, no self-check score.
-   * Q4/Q7: the same recorder. Rate is the quiz JSON rate (not a fixed override).
+   * Q4/Q7: mountQ4WordShadow. Rate is the quiz JSON rate (not a fixed override).
    * Absent start_sec / end_sec are left unset so playback is the whole file.
    * The recording plan is `{ enabled, persist: false, score: false }` — the
    * Blob stays in the slide closure and is never written to progress, timing,
@@ -2532,16 +2533,18 @@
   }
 
   /**
-   * Q4 word_shadowing_025 only. The question opens with one demo play button.
-   * The first press plays at the slide rate and reveals a red record button
-   * beside 重播. A finished take shows the learner's player, 重新錄, and 提交
-   * under that player. 提交 advances, and when that player is showing a
-   * finished take it also hands that take to onSubmit. A missing take still
-   * advances and passes null. Q7 and whole-sentence shadowing do not use this.
-   * Stop is the same button again (停止錄音). There is no separate stop control
-   * and no auto-stop. A new take hides 提交 and the previous player only after
-   * recording has started, and that hidden take is no longer the one 提交 sends.
-   * If the microphone cannot be used, 提交 stays available and there is no take.
+   * Q4 word_shadowing_025 and Q7 tone_shadowing_05. The question opens with
+   * one demo play button. The first press plays at the slide rate and reveals
+   * a red record button beside 重播. A finished take shows the learner's
+   * player, 重新錄, and 提交 under that player. 提交 advances, and when that
+   * player is showing a finished take it also hands that take to onSubmit.
+   * A missing take still advances and passes null. opts.qNumber defaults to
+   * Q4, so a Q4 take is still named Q4_. Q7 passes Q7. Whole-sentence
+   * shadowing does not use this. Stop is the same button again (停止錄音).
+   * There is no separate stop control and no auto-stop. A new take hides 提交
+   * and the previous player only after recording has started, and that hidden
+   * take is no longer the one 提交 sends. If the microphone cannot be used,
+   * 提交 stays available and there is no take.
    */
   function mountQ4WordShadow(parent, src, opts, onSubmit) {
     var STATUS_IDLE = '錄音將會分析你嘅語言能力';
@@ -2564,6 +2567,7 @@
     var submitted = false;
     var finishedTake = null;
     var targetWord = opts && opts.targetWord != null ? String(opts.targetWord) : '';
+    var qNumber = opts && opts.qNumber ? String(opts.qNumber) : 'Q4';
     var status = el('p', 'record-status', STATUS_IDLE);
     var recordBtn = el('button', 'btn q4-record', LABEL_RECORD);
     recordBtn.type = 'button';
@@ -2666,7 +2670,7 @@
             chunkName: targetWord,
             prompt: targetWord,
             filename: yifaRecordingFilename({
-              qNumber: 'Q4',
+              qNumber: qNumber,
               chunkName: targetWord,
               nameOnly: true,
               mimeType: mimeType,
@@ -3682,11 +3686,14 @@
 
   /**
    * Fire-and-forget POST of the take used for 完成, or of the finished Q4
-   * take shown when 提交 is pressed. Stop, the 5s auto-stop, and 再錄一次
-   * do not call this. Q4 posts only the take currently shown: an unfinished
-   * recording is not this take, and a missing take posts nothing. A network
-   * or HTTP failure is ignored so the quiz still passes. The response body
-   * is never read or shown.
+   * or Q7 take shown when 提交 is pressed. Stop, the 5s auto-stop, and 再錄一次
+   * do not call this. Q4 and Q7 post only the take currently shown: an
+   * unfinished recording is not this take, and a missing take posts nothing.
+   * Q7 is q_number Q7, objective tone_shadowing_05, and a Q7_ filename.
+   * It is not labeled as Q4. A network or HTTP failure is ignored so the
+   * quiz still passes. The response body is never read or shown. The live
+   * relay currently accepts only Q34, Q35, and Q4, so a Q7 post can come
+   * back invalid_quiz. That rejection is not a reason to skip the post.
    */
   function postQ34Completion(quiz, take) {
     if (!take || !take.blob) return;
@@ -3695,7 +3702,8 @@
     var isQ35 = quiz.objective === 'name_to_spoken_target';
     var isQ39 = quiz.objective === CLOZE_SPEAK_OBJECTIVE;
     var isQ4 = quiz.objective === 'word_shadowing_025';
-    if (!isQ34 && !isQ35 && !isQ39 && !isQ4) return;
+    var isQ7 = quiz.objective === 'tone_shadowing_05';
+    if (!isQ34 && !isQ35 && !isQ39 && !isQ4 && !isQ7) return;
     var quizId = quiz.quiz_id == null ? '' : String(quiz.quiz_id);
     var filename = take.filename == null ? '' : String(take.filename);
     if (isQ34) {
@@ -3707,6 +3715,9 @@
     } else if (isQ4) {
       if (quizId.indexOf('shadow-025-') !== 0) return;
       if (filename.indexOf('Q4_') !== 0) return;
+    } else if (isQ7) {
+      if (quizId.indexOf('shadow-05-') !== 0) return;
+      if (filename.indexOf('Q7_') !== 0) return;
     } else {
       if (quizId.indexOf('name-to-spoken-target-') !== 0) return;
       if (filename.indexOf('Q35_') !== 0) return;
@@ -3735,6 +3746,10 @@
         } else if (isQ4) {
           payload.q_number = 'Q4';
           payload.objective = 'word_shadowing_025';
+          payload.prompt = take.chunkName == null ? '' : String(take.chunkName);
+        } else if (isQ7) {
+          payload.q_number = 'Q7';
+          payload.objective = 'tone_shadowing_05';
           payload.prompt = take.chunkName == null ? '' : String(take.chunkName);
         } else {
           payload.q_number = quiz.q_number == null ? 'Q35' : String(quiz.q_number);
@@ -7226,9 +7241,9 @@
         const audioOpts = resolved.opts;
         // Q18 (and any non-whitelisted 0.75× clip) keeps segment chrome.
         // Q22/Q23 force their whole-sentence rate and never set segment_shadow.
-        // Q7 reuses that recorder. Q4 uses its own play-then-record screen.
-        // Both keep the JSON rate, and an omitted self_check does not fall
-        // through to `!== false`.
+        // Q4 and Q7 use the play-then-record screen. Q7 keeps the JSON 0.5×
+        // rate and does not show the chunk writing. An omitted self_check
+        // does not fall through to `!== false`.
         const plan = shadowSlidePlan(quiz, type, audioOpts);
         if (plan.segmentShadow) {
           audioOpts.segment_shadow = true;
@@ -7256,7 +7271,13 @@
             ? (slide.instruction == null ? '' : String(slide.instruction))
             : (slide.instruction || '請聆聽');
         if (instruction) body.appendChild(el('p', 'instruction', instruction));
-        if (plan.record.enabled && (slide.text || slide.prompt)) {
+        // Q7 must not show the target writing or a gloss. Q4 still shows
+        // slide.text when a slide actually has one.
+        if (
+          plan.record.enabled &&
+          !(quiz && quiz.objective === 'tone_shadowing_05') &&
+          (slide.text || slide.prompt)
+        ) {
           body.appendChild(el('p', 'prompt', slide.text || slide.prompt));
         }
         // Example L1 (Chinese gloss) — Lexicon / quiz.example_l1 / slide.l1|gloss
@@ -7266,7 +7287,7 @@
           quiz.example_l1 ||
           quiz.l1 ||
           '';
-        if (l1Text && !mnemonicListen) {
+        if (l1Text && !mnemonicListen && !(quiz && quiz.objective === 'tone_shadowing_05')) {
           body.appendChild(el('p', 'example-l1 gloss', l1Text));
         }
         if (isQ6OpeningListen(quiz, slide, type, idx)) {
@@ -7280,11 +7301,25 @@
         if (plan.record.enabled && quiz && quiz.objective === 'word_shadowing_025') {
           // Q4 only. 提交 posts the finished take that is on screen, then
           // advances. No recording posts nothing. A failed post still
-          // advances. Q7 still uses the shared recorder and 完成跟讀 below.
+          // advances. qNumber stays the Q4 default.
           var q4Chunk = quiz.chunk && typeof quiz.chunk === 'object' ? quiz.chunk : {};
           audioOpts.targetWord = q4Chunk.text || q4Chunk.name || '';
           disposeRecorder = mountQ4WordShadow(body, audioSrc, audioOpts, function (take) {
             try { postQ34Completion(quiz, take); } catch (eQ4) { /* relay must not block 提交 */ }
+            idx++;
+            renderSlide();
+          });
+          return;
+        }
+        if (plan.record.enabled && quiz && quiz.objective === 'tone_shadowing_05') {
+          // Same screen as Q4. Demo rate stays the JSON rate (0.5×). The
+          // take is labeled Q7, not Q4. A missing take posts nothing. A
+          // failed post, including a relay invalid_quiz, still advances.
+          var q7Chunk = quiz.chunk && typeof quiz.chunk === 'object' ? quiz.chunk : {};
+          audioOpts.targetWord = q7Chunk.text || q7Chunk.name || '';
+          audioOpts.qNumber = 'Q7';
+          disposeRecorder = mountQ4WordShadow(body, audioSrc, audioOpts, function (take) {
+            try { postQ34Completion(quiz, take); } catch (eQ7) { /* relay must not block 提交 */ }
             idx++;
             renderSlide();
           });
