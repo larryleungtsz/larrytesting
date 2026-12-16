@@ -469,17 +469,17 @@ test('the shipped Q35 quiz keeps the locked name, instruction, and filename', fu
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), [
-  'shadow-025-roji-1-v1',
-  'shadow-025-roji-2-v1',
-  'shadow-025-roji-3-v1',
-  'shadow-025-roji-4-v1',
-  'shadow-025-roji-5-v1',
+  'story-roji-1-v1',
+  'story-roji-2-v1',
+  'story-roji-3-v1',
+  'story-roji-4-v1',
+  'story-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'shadow-025-chashu-shittori-8-v1',
-  'shadow-025-roji-7-v1',
-  'shadow-025-roji-8-v1',
-  'shadow-025-roji-9-v1',
-  'shadow-025-roji-10-v1',
+  'story-aru-8-v1',
+  'story-roji-7-v1',
+  'story-roji-8-v1',
+  'story-roji-9-v1',
+  'story-roji-10-v1',
 ]);
   [
     'q37-goku-mixed-classify-v1',

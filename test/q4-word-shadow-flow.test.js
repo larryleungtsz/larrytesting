@@ -12,7 +12,7 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 const QuizRunner = require(path.join(root, 'js/quiz-runner.js'));
 
-const CACHE = '20261216q4copy';
+const CACHE = '20261216q5copy';
 const INSTRUCTION = '請聽 0.25× 詞塊示範，然後開始錄音跟讀。';
 const STATUS_IDLE = '錄音將會分析你嘅語言能力';
 const STATUS_REC = '錄音中…';
@@ -808,7 +808,7 @@ test('提交 emails the finished Q4 take on screen, including ある, and not an
     assert.ok(!Object.prototype.hasOwnProperty.call(aruPayload, 'session_id'));
     assert.ok(!Object.prototype.hasOwnProperty.call(aruPayload, 'user'));
     const how = read('README.md').split('\n').filter(function (line) {
-      return line.indexOf('Q4 `word_shadowing_025`') !== -1 && line.indexOf('已登記') !== -1;
+      return line.indexOf('Q4 `word_shadowing_025`') !== -1 && line.indexOf('暫時下架') !== -1;
     });
     assert.strictEqual(how.length, 1);
     assert.ok(how[0].indexOf('https://q34-test-site-relay.larrytesting.workers.dev') !== -1);

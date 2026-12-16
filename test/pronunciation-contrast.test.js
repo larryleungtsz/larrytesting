@@ -1341,17 +1341,17 @@ test('路地の stays on disk and keeps the three-bin ship audio', function () {
   const schedule = JSON.parse(read('data/schedule.json'));
   assert.strictEqual(manifest.quizzes.length, 11);
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
-  'shadow-025-roji-1-v1',
-  'shadow-025-roji-2-v1',
-  'shadow-025-roji-3-v1',
-  'shadow-025-roji-4-v1',
-  'shadow-025-roji-5-v1',
+  'story-roji-1-v1',
+  'story-roji-2-v1',
+  'story-roji-3-v1',
+  'story-roji-4-v1',
+  'story-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'shadow-025-chashu-shittori-8-v1',
-  'shadow-025-roji-7-v1',
-  'shadow-025-roji-8-v1',
-  'shadow-025-roji-9-v1',
-  'shadow-025-roji-10-v1',
+  'story-aru-8-v1',
+  'story-roji-7-v1',
+  'story-roji-8-v1',
+  'story-roji-9-v1',
+  'story-roji-10-v1',
 ]);
   [
     'yifa-to-yue-example-goku-v1',
@@ -1915,8 +1915,8 @@ test('気を抜くと stays on disk and keeps the two-pole ship audio', function
       10: 'q45-miotoshiteshimau-object-description-to-meaning-v1',
     };
     var expectedIds = chunkId === 6
-      ? ['pronunciation-contrast-aru-v1', 'shadow-025-chashu-shittori-8-v1']
-      : ['shadow-025-roji-' + chunkId + '-v1'];
+      ? ['pronunciation-contrast-aru-v1', 'story-aru-8-v1']
+      : ['story-roji-' + chunkId + '-v1'];
     assert.deepStrictEqual(rows.map(function (meta) { return meta.quiz_id; }), expectedIds);
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + q45ByChunk[chunkId] + '.json')));
     assert.ok(!rows.some(function (meta) { return meta.quiz_id === q45ByChunk[chunkId]; }));

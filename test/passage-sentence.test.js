@@ -382,7 +382,7 @@ test('manifest has no sentence-layer quizzes; a fresh sentence unit is still due
   });
   assert.deepStrictEqual(Object.keys(liveObjectives).sort(), [
     'pronunciation_contrast',
-    'word_shadowing_025',
+    'story_select_image',
   ]);
   assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'type3_same_utterance'; }));
   assert.deepStrictEqual(schedule.chunk_schedule.type3_same_utterance, ['T01']);
@@ -403,17 +403,17 @@ test('manifest has no sentence-layer quizzes; a fresh sentence unit is still due
   assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'yifa_to_yue_example'; }));
   assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'mixed_sentence_to_yifa_classification'; }));
   assert.deepStrictEqual(manifest.quizzes.map(function (q) { return q.quiz_id; }), [
-  'shadow-025-roji-1-v1',
-  'shadow-025-roji-2-v1',
-  'shadow-025-roji-3-v1',
-  'shadow-025-roji-4-v1',
-  'shadow-025-roji-5-v1',
+  'story-roji-1-v1',
+  'story-roji-2-v1',
+  'story-roji-3-v1',
+  'story-roji-4-v1',
+  'story-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'shadow-025-chashu-shittori-8-v1',
-  'shadow-025-roji-7-v1',
-  'shadow-025-roji-8-v1',
-  'shadow-025-roji-9-v1',
-  'shadow-025-roji-10-v1',
+  'story-aru-8-v1',
+  'story-roji-7-v1',
+  'story-roji-8-v1',
+  'story-roji-9-v1',
+  'story-roji-10-v1',
 ]);
   [
     'q37-goku-mixed-classify-v1',
