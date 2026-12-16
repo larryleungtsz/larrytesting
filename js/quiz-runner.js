@@ -660,9 +660,10 @@
   }
 
   /**
-   * Q4 word_shadowing_025 and Q7 tone_shadowing_05 reuse the Q22/Q23
-   * ephemeral recorder. Rate stays the quiz JSON value. They are not Q18
-   * segment chrome, even at 0.75× with a clip window.
+   * Q4 word_shadowing_025 and Q7 tone_shadowing_05 are not Q18 segment
+   * chrome, even at 0.75× with a clip window. Q7 reuses the Q22/Q23
+   * ephemeral recorder. Q4 uses mountQ4WordShadow instead. Rate stays
+   * the quiz JSON value for both.
    */
   function isChunkEphemeralShadow(objective) {
     return objective === 'word_shadowing_025' || objective === 'tone_shadowing_05';
@@ -2265,18 +2266,20 @@
     const speaker = !!opts.speaker;
     // Q8: one 播放, no native scrubber, no speed picker. Other callers omit this.
     const wholeListen = !!opts.whole_listen;
-    const wrap = el('div', 'audio-wrap');
+    // Q4: custom play button only. The native demo bar stays off. Other callers omit this.
+    const buttonOnly = !!opts.button_only;
+    const wrap = el('div', buttonOnly ? 'audio-wrap q4-demo' : 'audio-wrap');
     const audio = document.createElement('audio');
-    // Segment shadowing and Q8: custom button only (no native scrub).
-    audio.controls = !segmentShadow && !speaker && !wholeListen;
+    // Segment shadowing, Q8, and Q4: custom button only (no native scrub).
+    audio.controls = !segmentShadow && !speaker && !wholeListen && !buttonOnly;
     audio.preload = 'auto';
     audio.src = src;
-    if (speaker) audio.setAttribute('aria-hidden', 'true');
+    if (speaker || buttonOnly) audio.setAttribute('aria-hidden', 'true');
     const fixedRate = segmentShadow ? 0.75 : opts.rate;
     if (fixedRate != null) audio.playbackRate = fixedRate;
     wrap.appendChild(audio);
 
-    const btns = el('div', 'audio-btns');
+    const btns = el('div', buttonOnly ? 'audio-btns q4-demo-row' : 'audio-btns');
     const play = el('button', speaker ? 'btn group-play' : 'btn', segmentShadow ? '重播' : '播放');
     play.type = 'button';
     if (speaker) play.setAttribute('aria-label', '播放音檔');
@@ -2290,7 +2293,17 @@
       if (wholeListen || opts.start_sec != null || segmentShadow) audio.currentTime = start;
       const useRate = segmentShadow ? 0.75 : opts.rate;
       if (useRate != null) audio.playbackRate = useRate;
-      audio.play();
+      if (buttonOnly) {
+        // The same button becomes 重播 after the first press, even if playback is blocked.
+        if (opts.replay_label) play.textContent = opts.replay_label;
+        if (typeof opts.onPlay === 'function') opts.onPlay();
+        try {
+          var playing = audio.play();
+          if (playing && typeof playing.catch === 'function') playing.catch(function () {});
+        } catch (ePlay) { /* the press still reveals recording */ }
+      } else {
+        audio.play();
+      }
       if (!wholeListen && opts.end_sec != null) {
         clipListener = () => {
           if (audio.currentTime >= opts.end_sec) {
@@ -2319,6 +2332,7 @@
         btns.appendChild(b);
       });
     }
+    if (buttonOnly && typeof opts.decorateRow === 'function') opts.decorateRow(btns);
     wrap.appendChild(btns);
     return wrap;
   }
@@ -2443,6 +2457,197 @@
     box.appendChild(btn);
     box.appendChild(playback);
     parent.appendChild(box);
+
+    return function dispose() {
+      disposed = true;
+      chunks = [];
+      if (rec && rec.state === 'recording') {
+        rec.ondataavailable = null;
+        var stopped = rec;
+        rec = null;
+        stopped.onstop = function () { stopTracks(); };
+        try { stopped.stop(); } catch (e) { stopTracks(); }
+      } else {
+        stopTracks();
+      }
+      revoke();
+      playback.innerHTML = '';
+    };
+  }
+
+  /**
+   * Q4 word_shadowing_025 only. The question opens with one demo play button.
+   * The first press plays at the slide rate and reveals a red record button
+   * beside 重播. A finished take shows the learner's player, 重新錄, and 提交
+   * under that player. 提交 is the old 完成跟讀 advance. Q7 and whole-sentence
+   * shadowing do not use this.
+   * Stop is the same button again (停止錄音). There is no separate stop control
+   * and no auto-stop. A new take hides 提交 and the previous player only after
+   * recording has started. If the microphone cannot be used, 提交 stays available.
+   */
+  function mountQ4WordShadow(parent, src, opts, onSubmit) {
+    var STATUS_IDLE = '錄音只留喺呢次練習，唔會儲存，亦唔會評分。';
+    var STATUS_REC = '錄音中…';
+    var STATUS_DONE = '可以重聽自己。錄音唔會儲存，亦唔會評分。';
+    var STATUS_UNSUPPORTED = '呢個瀏覽器未支援錄音。可以照跟讀，然後完成。';
+    var STATUS_NO_MIC = '未開到咪。可以照跟讀，然後完成。';
+    var STATUS_NO_STOP = '停唔到錄音。可以照跟讀，然後完成。';
+    var LABEL_RECORD = '開始錄音';
+    var LABEL_STOP = '停止錄音';
+    var LABEL_REDO = '重新錄';
+    var rec = null;
+    var chunks = [];
+    var objectUrl = null;
+    var stream = null;
+    var disposed = false;
+    var arming = false;
+    var hasTake = false;
+    var micBlocked = false;
+    var submitted = false;
+    var status = el('p', 'record-status', STATUS_IDLE);
+    var recordBtn = el('button', 'btn q4-record', LABEL_RECORD);
+    recordBtn.type = 'button';
+    recordBtn.hidden = true;
+    var playback = el('div', 'record-playback');
+    var recordBox = el('div', 'record-box q4-record-box');
+    recordBox.hidden = true;
+    var submit = el('button', 'btn btn-primary q4-submit', '提交');
+    submit.type = 'button';
+    submit.hidden = true;
+
+    function revoke() {
+      if (objectUrl) {
+        try { URL.revokeObjectURL(objectUrl); } catch (e) { /* already gone */ }
+        objectUrl = null;
+      }
+    }
+
+    function stopTracks() {
+      if (!stream) return;
+      try {
+        stream.getTracks().forEach(function (track) { track.stop(); });
+      } catch (e) { /* ignore */ }
+      stream = null;
+    }
+
+    function showSubmit() {
+      submit.hidden = false;
+    }
+
+    function hideSubmit() {
+      submit.hidden = true;
+    }
+
+    function revealRecord() {
+      recordBtn.hidden = false;
+      recordBox.hidden = false;
+    }
+
+    function failMic(msg) {
+      status.textContent = msg;
+      micBlocked = true;
+      recordBtn.hidden = false;
+      recordBox.hidden = false;
+      recordBtn.textContent = hasTake ? LABEL_REDO : LABEL_RECORD;
+      showSubmit();
+    }
+
+    recordBtn.addEventListener('click', function () {
+      if (disposed || arming) return;
+      if (rec && rec.state === 'recording') {
+        try { rec.stop(); } catch (e) { failMic(STATUS_NO_STOP); }
+        return;
+      }
+      var devices = navigator.mediaDevices;
+      if (!devices || typeof devices.getUserMedia !== 'function' || typeof MediaRecorder === 'undefined') {
+        failMic(STATUS_UNSUPPORTED);
+        return;
+      }
+      arming = true;
+      devices.getUserMedia({ audio: true }).then(function (nextStream) {
+        arming = false;
+        if (disposed) {
+          try { nextStream.getTracks().forEach(function (track) { track.stop(); }); } catch (e) { /* ignore */ }
+          return;
+        }
+        stopTracks();
+        stream = nextStream;
+        var nextRec;
+        try {
+          nextRec = createAudioRecorder(nextStream);
+        } catch (eCreate) {
+          stopTracks();
+          failMic(STATUS_UNSUPPORTED);
+          return;
+        }
+        chunks = [];
+        nextRec.ondataavailable = function (event) {
+          if (event.data && event.data.size) chunks.push(event.data);
+        };
+        nextRec.onstop = function () {
+          var mimeType = nextRec && nextRec.mimeType ? nextRec.mimeType : 'audio/webm';
+          var take = chunks.slice();
+          chunks = [];
+          stopTracks();
+          if (disposed) return;
+          var blob = new Blob(take, { type: mimeType });
+          revoke();
+          objectUrl = URL.createObjectURL(blob);
+          var taken = document.createElement('audio');
+          taken.controls = true;
+          taken.src = objectUrl;
+          playback.appendChild(el('p', 'hint', '重聽自己'));
+          playback.appendChild(taken);
+          status.textContent = STATUS_DONE;
+          recordBtn.textContent = LABEL_REDO;
+          hasTake = true;
+          micBlocked = false;
+          showSubmit();
+        };
+        try {
+          nextRec.start();
+        } catch (eStart) {
+          rec = null;
+          stopTracks();
+          failMic(STATUS_NO_MIC);
+          return;
+        }
+        rec = nextRec;
+        hasTake = false;
+        micBlocked = false;
+        hideSubmit();
+        revoke();
+        playback.innerHTML = '';
+        recordBtn.textContent = LABEL_STOP;
+        status.textContent = STATUS_REC;
+      }, function () {
+        arming = false;
+        if (!disposed) failMic(STATUS_NO_MIC);
+      });
+    });
+
+    submit.addEventListener('click', function () {
+      if (submitted || submit.hidden) return;
+      if (!hasTake && !micBlocked) return;
+      submitted = true;
+      if (typeof onSubmit === 'function') onSubmit();
+    });
+
+    var audioOpts = {
+      start_sec: opts && opts.start_sec,
+      end_sec: opts && opts.end_sec,
+      rate: opts && opts.rate,
+      rate_options: null,
+      button_only: true,
+      replay_label: '重播',
+      onPlay: revealRecord,
+      decorateRow: function (row) { row.appendChild(recordBtn); },
+    };
+    parent.appendChild(makeAudio(src, audioOpts));
+    recordBox.appendChild(status);
+    recordBox.appendChild(playback);
+    parent.appendChild(recordBox);
+    parent.appendChild(submit);
 
     return function dispose() {
       disposed = true;
@@ -6863,8 +7068,9 @@
         const audioOpts = resolved.opts;
         // Q18 (and any non-whitelisted 0.75× clip) keeps segment chrome.
         // Q22/Q23 force their whole-sentence rate and never set segment_shadow.
-        // Q4/Q7 reuse that recorder; their rate stays the JSON value, and an
-        // omitted self_check does not fall through to `!== false`.
+        // Q7 reuses that recorder. Q4 uses its own play-then-record screen.
+        // Both keep the JSON rate, and an omitted self_check does not fall
+        // through to `!== false`.
         const plan = shadowSlidePlan(quiz, type, audioOpts);
         if (plan.segmentShadow) {
           audioOpts.segment_shadow = true;
@@ -6904,6 +7110,14 @@
           '';
         if (l1Text && !mnemonicListen) {
           body.appendChild(el('p', 'example-l1 gloss', l1Text));
+        }
+        if (plan.record.enabled && quiz && quiz.objective === 'word_shadowing_025') {
+          // Q4 only. Q7 still uses the shared recorder and 完成跟讀 below.
+          disposeRecorder = mountQ4WordShadow(body, audioSrc, audioOpts, function () {
+            idx++;
+            renderSlide();
+          });
+          return;
         }
         body.appendChild(makeAudio(audioSrc, audioOpts));
         if (plan.record.enabled) {

@@ -466,6 +466,29 @@ header h1 { font-size: 1.35rem; margin: 0; }
 .record-status[hidden] { display: none; }
 .record-playback { margin-top: 0.4rem; }
 .record-playback audio { width: 100%; }
+.q4-demo audio {
+  display: block;
+  width: 0;
+  height: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.q4-demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.q4-demo-row .btn { margin: 0; }
+.btn.q4-record {
+  background: #e03131;
+  border-color: #e03131;
+  color: #fff;
+  font-weight: 700;
+}
+.q4-record-box[hidden] { display: none !important; }
+.q4-submit { margin-top: 0.75rem; }
 .audio-wrap { margin: 0.5rem 0; }
 .contrast-divider {
   border: 0;
