@@ -1,0 +1,130 @@
+{
+  "quiz_id": "q47-goku-native-meaning-to-meaning-object-v1",
+  "objective": "native_meaning_to_meaning_object",
+  "official_objective_id": null,
+  "objective_status": "未鎖",
+  "objective_note": "官方 objective id 未定。native_meaning_to_meaning_object 只係測試站 runner 內部鍵，唔好當成官方 id。",
+  "q_number": "Q47",
+  "question_number": 47,
+  "title": "母語意思 → 意思物件",
+  "question_title": "母語意思 → 意思物件",
+  "direction": "母語意思 → 意思物件",
+  "bridge": "第一條橋",
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "page_count": 1,
+  "one_chunk_one_item": true,
+  "not_written_to_chunk_quiz_objectives": true,
+  "not_written_to_notion": true,
+  "not_written_to_official_cqo": true,
+  "not_written_to_lucid": true,
+  "not_published_prod_site": true,
+  "soft_test_site_only": true,
+  "chunk": {
+    "id": 1,
+    "text": "極く",
+    "name": "極く",
+    "roman": "goku",
+    "show_on_question": false
+  },
+  "layout": {
+    "pages": 1,
+    "stimulus": "極其",
+    "options": "4 段意思物件描述，4 選 1",
+    "show_chunk_text": false
+  },
+  "stimulus": {
+    "kind": "q2_native_meaning",
+    "text": "極其",
+    "show_chunk_text": false
+  },
+  "instruction": null,
+  "answer_mode": "single_choice_4",
+  "correct_answer": {
+    "text": "一根巨大的溫度計雕像，裡面的紅色液柱頂穿了頂部的玻璃，瘋狂向上噴出一個寫著「MAX」的紅色小旗子，代表程度達到極限。",
+    "source_chunk": "極く"
+  },
+  "distractor_rule": {
+    "count": 3,
+    "count_rule": "干擾正好 3 個",
+    "source_rule": "同 passage 其他詞塊嘅 Q3 意思物件描述，每次進入題目隨機抽 3 個。",
+    "exclude": [
+      "本 chunk 極く 自己嘅 Q3 意思物件描述"
+    ],
+    "sampling": "每次進入題目由池 9 段入面隨機抽 3 段"
+  },
+  "distractor_pool": {
+    "count": 9,
+    "entries": [
+      {
+        "pool_id": "MO2",
+        "source_chunk": "狭い",
+        "source_chunk_id": 2,
+        "text": "兩面極度靠近、夾縫寬度僅能容下一個掌心的垂直混凝土牆壁，牆中間塞著一把被壓得扁扁的量尺。"
+      },
+      {
+        "pool_id": "MO3",
+        "source_chunk": "路地の",
+        "source_chunk_id": 3,
+        "text": "一塊復古的金屬路牌，上面描繪著兩側高樓夾著細長小巷的圖案，下方懸掛著一個鎖頭連結環（代表「的」的屬性連結）。"
+      },
+      {
+        "pool_id": "MO4",
+        "source_chunk": "奥に",
+        "source_chunk_id": 4,
+        "text": "一個長長的深邃木走廊模型，盡頭有一顆發光的紅色目標圓點，邊緣帶有箭頭指著漆黑的最底端。"
+      },
+      {
+        "pool_id": "MO5",
+        "source_chunk": "ひっそりと",
+        "source_chunk_id": 5,
+        "text": "一個戴著黑色口罩的石膏人頭雕像，唇前豎著一根白皙的手指，正做出標準的「噓——（靜音）」靜態手勢。"
+      },
+      {
+        "pool_id": "MO6",
+        "source_chunk": "ある",
+        "source_chunk_id": 6,
+        "text": "空掌向上攤開、掌心剛托住一件小物停住"
+      },
+      {
+        "pool_id": "MO7",
+        "source_chunk": "店で",
+        "source_chunk_id": 7,
+        "text": "一座帶有紅白相間遮陽棚的古典小店鋪模型，門口掛著一塊厚重的圓形「LOCATION / 在此處」地標定位針立牌。"
+      },
+      {
+        "pool_id": "MO8",
+        "source_chunk": "少しでも",
+        "source_chunk_id": 8,
+        "text": "一柄金屬精密滴管，管口正懸掛著一滴小到幾乎看不見、極其微小的晶瑩水珠，滴管旁還刻著「0.001 ml」的微量標記。"
+      },
+      {
+        "pool_id": "MO9",
+        "source_chunk": "気を抜くと",
+        "source_chunk_id": 9,
+        "text": "一根張得極緊、卻在中間出現裂痕並開始有些鬆弛鬆脫的粗麻繩，旁邊立著一個全身肌肉放鬆、垂頭喪氣的鬆懈草人雕像。"
+      },
+      {
+        "pool_id": "MO10",
+        "source_chunk": "見落としてしまう",
+        "source_chunk_id": 10,
+        "text": "一副鏡片被厚厚灰塵遮蔽的黑色黑框眼鏡，眼鏡前擺著一個打著紅色巨大大叉叉（✖）的眼球圖騰，代表眼睛掠過卻錯失目標。"
+      }
+    ]
+  },
+  "grading": {
+    "answer_mode": "single_choice_4",
+    "pass_requires": "揀中 Q3 極く 嘅意思物件描述",
+    "on_fail_message": "唔啱",
+    "on_fail_allow_retry": true,
+    "on_fail_do_not_reveal_answers": true
+  },
+  "demo_sampling_locked": false,
+  "notes": [
+    "一次一題。只出極く。",
+    "第二條橋未開始，唔上站。",
+    "說明文字留空。",
+    "未鎖，測試站沿用現有四選一：要撳「提交」先核對；四個選項打亂；答啱顯示「正確！」然後去下一題；「唔啱」用原位回饋，唔用底部置中橢圓。"
+  ]
+}

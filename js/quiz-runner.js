@@ -109,6 +109,14 @@
   var OBJECT_DESCRIPTION_PROMPT = '以下邊個係啱？';
   var OBJECT_DESCRIPTION_FAIL_MESSAGE = '唔啱';
   var OBJECT_DESCRIPTION_SUBMIT_LABEL = '提交';
+  // Q47. Official objective id is still unlocked. This key is the test-site
+  // runner only. One chunk, 極く. The stem is the Q2 native meaning 「極其」.
+  // The chunk writing and the rest of the Q2 sentence stay off the question.
+  // Each entry draws exactly three distractors from the other nine
+  // same-passage Q3 descriptions. The draft demo sample is not read.
+  var NATIVE_MEANING_OBJECTIVE = 'native_meaning_to_meaning_object';
+  var NATIVE_MEANING_STEP_LABEL = '母語意思 → 意思物件';
+  var NATIVE_MEANING_FAIL_MESSAGE = '唔啱';
   // Q42. Official objective id is still pending. This key is the test-site
   // runner only. One chunk, one question, three slides. Independent of Q6
   // pronunciation_sounding_select: that opening label stays its own branch.
@@ -225,6 +233,7 @@
     mixed_stem_to_chunk_meaning: MIXED_STEM_STEP_LABEL,
     sounding_to_meaning: SOUNDING_MEANING_STEP_LABEL,
     object_description_to_meaning: OBJECT_DESCRIPTION_STEP_LABEL,
+    native_meaning_to_meaning_object: NATIVE_MEANING_STEP_LABEL,
     sounding_to_sounding_mnemonic: SOUNDING_MNEMONIC_STEP_LABEL,
     concept_bubbles: CONCEPT_BUBBLES_STEP_LABEL,
     hear_and_tap: HEAR_TAP_STEP_LABEL,
@@ -248,6 +257,7 @@
     if (key === MIXED_STEM_OBJECTIVE) return MIXED_STEM_STEP_LABEL;
     if (key === SOUNDING_MEANING_OBJECTIVE) return SOUNDING_MEANING_STEP_LABEL;
     if (key === OBJECT_DESCRIPTION_OBJECTIVE) return OBJECT_DESCRIPTION_STEP_LABEL;
+    if (key === NATIVE_MEANING_OBJECTIVE) return NATIVE_MEANING_STEP_LABEL;
     if (key === SOUNDING_MNEMONIC_OBJECTIVE) return SOUNDING_MNEMONIC_STEP_LABEL;
     if (key === CONCEPT_BUBBLES_OBJECTIVE) return CONCEPT_BUBBLES_STEP_LABEL;
     if (key === HEAR_TAP_OBJECTIVE) return HEAR_TAP_STEP_LABEL;
@@ -338,6 +348,16 @@
   }
 
   /**
+   * Q47's stem is the native meaning 「極其」. The chunk writing is not the
+   * prompt, and the passage sentence contains that writing, so both stay
+   * off the question and off the report. Meaning-object options are not
+   * that writing.
+   */
+  function concealsNativeMeaning(quiz) {
+    return !!(quiz && quiz.objective === NATIVE_MEANING_OBJECTIVE);
+  }
+
+  /**
    * Q42 slide 1 is chunk audio only. The written chunk and the passage
    * sentence both contain that chunk, so they stay off the question and
    * off the report. Combined images on slide 2 are not that writing.
@@ -357,7 +377,7 @@
   }
 
   function hidesChunkText(quiz, ctx) {
-    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz) || concealsClozeSpeak(quiz) || concealsYueExample(quiz) || concealsMixedPick(quiz) || concealsSoundingMeaning(quiz) || concealsSoundingMnemonic(quiz) || concealsConceptBubbles(quiz) || concealsObjectDescription(quiz);
+    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz) || concealsClozeSpeak(quiz) || concealsYueExample(quiz) || concealsMixedPick(quiz) || concealsSoundingMeaning(quiz) || concealsSoundingMnemonic(quiz) || concealsConceptBubbles(quiz) || concealsObjectDescription(quiz) || concealsNativeMeaning(quiz);
   }
 
   /**
@@ -380,6 +400,7 @@
         quiz.objective === PALACE_OBJECTIVE ||
         quiz.objective === SOUNDING_MEANING_OBJECTIVE ||
         quiz.objective === OBJECT_DESCRIPTION_OBJECTIVE ||
+        quiz.objective === NATIVE_MEANING_OBJECTIVE ||
         quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE ||
         quiz.objective === CONCEPT_BUBBLES_OBJECTIVE ||
         quiz.objective === TYPE3_OBJECTIVE ||
@@ -2259,6 +2280,7 @@
     else if (quiz.objective === MIXED_STEM_OBJECTIVE) slides = mixedStemToChunkMeaningSlides(quiz);
     else if (quiz.objective === SOUNDING_MEANING_OBJECTIVE) slides = soundingToMeaningSlides(quiz);
     else if (quiz.objective === OBJECT_DESCRIPTION_OBJECTIVE) slides = objectDescriptionToMeaningSlides(quiz);
+    else if (quiz.objective === NATIVE_MEANING_OBJECTIVE) slides = nativeMeaningToMeaningObjectSlides(quiz);
     else if (quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE) slides = soundingToMnemonicSlides(quiz);
     else if (quiz.objective === CONCEPT_BUBBLES_OBJECTIVE) slides = conceptBubbleSlides(quiz);
     else if (quiz.objective === HEAR_TAP_OBJECTIVE) slides = hearTapSlides(quiz);
@@ -3618,6 +3640,93 @@
     return pick === want;
   }
 
+  function nativeMeaningText(item) {
+    if (item == null) return '';
+    if (typeof item === 'string') return item;
+    if (item.text != null && String(item.text) !== '') return String(item.text);
+    if (item.option_display != null && String(item.option_display) !== '') return String(item.option_display);
+    return '';
+  }
+
+  function nativeMeaningCorrectText(quiz) {
+    var answer = quiz && quiz.correct_answer;
+    return nativeMeaningText(answer);
+  }
+
+  /**
+   * One Q47 entry. The locked Q3 description for 極く is the only correct
+   * option. Exactly three distractors are drawn from this quiz's pool of
+   * the other nine same-passage Q3 descriptions. The 極く description is
+   * not a distractor. The four options are shuffled. A demo sample stored
+   * on the quiz is not read.
+   */
+  function sampleNativeMeaningToMeaningObject(quiz, random) {
+    var rand = soundingMeaningRng(quiz, random);
+    var correctText = nativeMeaningCorrectText(quiz);
+    var ownChunk = quiz && quiz.chunk && quiz.chunk.text != null ? String(quiz.chunk.text) : '';
+    var seen = {};
+    if (correctText) seen[correctText] = true;
+    var candidates = [];
+    soundingMeaningList(quiz && quiz.distractor_pool).forEach(function (item) {
+      var text = nativeMeaningText(item);
+      if (!text || seen[text]) return;
+      if (ownChunk && item && item.source_chunk != null && String(item.source_chunk) === ownChunk) return;
+      candidates.push({
+        text: text,
+        source_chunk: item && item.source_chunk != null ? String(item.source_chunk) : '',
+        pool_id: item && item.pool_id != null ? String(item.pool_id) : '',
+      });
+    });
+    var distractors = [];
+    soundingMeaningShuffle(candidates, rand).forEach(function (item) {
+      if (distractors.length >= 3) return;
+      if (seen[item.text]) return;
+      seen[item.text] = true;
+      distractors.push(item);
+    });
+    var correctItem = { text: correctText, source_chunk: ownChunk };
+    var options = soundingMeaningShuffle((correctText ? [correctItem] : []).concat(distractors), rand);
+    return {
+      k: correctText ? 1 : 0,
+      distractor_count: distractors.length,
+      correct: correctText ? [correctItem] : [],
+      distractors: distractors,
+      options: options,
+    };
+  }
+
+  /**
+   * Q47. One page. The native meaning is the stem. Instruction stays empty
+   * unless the quiz itself has one. Options are resampled every time this
+   * slide is built. The slide type reuses the existing four-choice check.
+   */
+  function nativeMeaningToMeaningObjectSlides(quiz, random) {
+    var drawn = sampleNativeMeaningToMeaningObject(quiz, random);
+    var stimulus = quiz && quiz.stimulus && typeof quiz.stimulus === 'object' ? quiz.stimulus : {};
+    var grading = quiz && quiz.grading && typeof quiz.grading === 'object' ? quiz.grading : {};
+    var stem = stimulus.text != null ? String(stimulus.text) : '';
+    var instruction = quiz && quiz.instruction != null && String(quiz.instruction) !== ''
+      ? String(quiz.instruction)
+      : '';
+    var fail = grading.on_fail_message != null && String(grading.on_fail_message) !== ''
+      ? String(grading.on_fail_message)
+      : NATIVE_MEANING_FAIL_MESSAGE;
+    return [{
+      type: 'object_description_to_meaning',
+      stem: stem,
+      show_chunk_text: false,
+      instruction: instruction,
+      selection: 'single',
+      correct: drawn.correct.map(function (item) { return item.text; }),
+      distractors: drawn.distractors.map(function (item) { return item.text; }),
+      options: drawn.options.map(function (item) { return item.text; }),
+      fail_message: fail,
+      reveal_answers: grading.on_fail_do_not_reveal_answers === false,
+      draw_k: drawn.k,
+      distractor_count: drawn.distractor_count,
+    }];
+  }
+
   function bytesToBase64(bytes) {
     var alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
     var out = '';
@@ -4902,6 +5011,7 @@
       else if (quiz.objective === MIXED_STEM_OBJECTIVE) objectiveText = MIXED_STEM_STEP_LABEL;
       else if (quiz.objective === SOUNDING_MEANING_OBJECTIVE) objectiveText = SOUNDING_MEANING_STEP_LABEL;
       else if (quiz.objective === OBJECT_DESCRIPTION_OBJECTIVE) objectiveText = OBJECT_DESCRIPTION_STEP_LABEL;
+      else if (quiz.objective === NATIVE_MEANING_OBJECTIVE) objectiveText = NATIVE_MEANING_STEP_LABEL;
       else if (quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE) objectiveText = SOUNDING_MNEMONIC_STEP_LABEL;
       else if (quiz.objective === CONCEPT_BUBBLES_OBJECTIVE) objectiveText = CONCEPT_BUBBLES_STEP_LABEL;
       else if (quiz.objective === HEAR_TAP_OBJECTIVE) objectiveText = HEAR_TAP_STEP_LABEL;
@@ -7953,6 +8063,11 @@
     sampleObjectDescriptionToMeaning: sampleObjectDescriptionToMeaning,
     objectDescriptionToMeaningSlides: objectDescriptionToMeaningSlides,
     gradeObjectDescriptionSelection: gradeObjectDescriptionSelection,
+    NATIVE_MEANING_OBJECTIVE: NATIVE_MEANING_OBJECTIVE,
+    NATIVE_MEANING_STEP_LABEL: NATIVE_MEANING_STEP_LABEL,
+    NATIVE_MEANING_FAIL_MESSAGE: NATIVE_MEANING_FAIL_MESSAGE,
+    sampleNativeMeaningToMeaningObject: sampleNativeMeaningToMeaningObject,
+    nativeMeaningToMeaningObjectSlides: nativeMeaningToMeaningObjectSlides,
     SOUNDING_MNEMONIC_OBJECTIVE: SOUNDING_MNEMONIC_OBJECTIVE,
     SOUNDING_MNEMONIC_STEP_LABEL: SOUNDING_MNEMONIC_STEP_LABEL,
     SOUNDING_MNEMONIC_FAIL_MESSAGE: SOUNDING_MNEMONIC_FAIL_MESSAGE,

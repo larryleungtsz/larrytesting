@@ -354,7 +354,7 @@ test('極く Q41 stays on disk and off the practice group', function () {
     assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
   });
   assert.ok(!manifest.quizzes.some(function (meta) { return meta.objective === 'sounding_to_meaning'; }));
-  assert.strictEqual(manifest.quizzes.length, 1);
+  assert.strictEqual(manifest.quizzes.length, 2);
   assert.strictEqual(manifest.quizzes[0].quiz_id, 'pronunciation-contrast-aru-v1');
   Q39.concat(Q40).forEach(function (id) {
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
@@ -379,11 +379,12 @@ test('極く Q41 stays on disk and off the practice group', function () {
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
+  'q47-goku-native-meaning-to-meaning-object-v1',
   'pronunciation-contrast-aru-v1',
 ]);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261217q47') !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + PREVIOUS_CACHE) === -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261217q7off') !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261217q47') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q41-sounding-to-meaning-') !== -1") !== -1);
   const q41How = read('README.md').split('\n').filter(function (line) {
     return line.indexOf(QUIZ_ID) !== -1 && line.indexOf('點樣運作') !== -1;

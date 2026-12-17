@@ -27,7 +27,7 @@ const INSTRUCTION = '請聽 0.5× 詞塊示範，然後開始錄音跟讀。';
 const STATUS_IDLE = '錄音將會分析你嘅語言能力';
 const CHUNKS = ['極く', '狭い', '路地の', '奥に', 'ひっそりと', 'ある', '店で', '少しでも', '気を抜くと', '見落としてしまう'];
 const SHARED_ID = 'shadow-05-chashu-shittori-8-v1';
-const SCHEDULE_SHA256 = '48b336aa6db8b7d4de845822eb870c1b5b036e611d87884dafbe1b450d1b4787';
+const SCHEDULE_SHA256 = '3f427ab1f32616aea749b7a66ccc52cecd733119d26019b67a341b6da55976a0';
 const NOW = Date.parse('2026-12-16T12:00:00+08:00');
 const LIVE = [
   'shadow-05-roji-1-v1',
@@ -121,7 +121,7 @@ test('ten Q7 quizzes stay on disk and off the manifest', function () {
   assert.deepStrictEqual(schedule.chunk_schedule.tone_shadowing_05, [
     'T01', 'T02', 'T03', 'T2', 'T5', 'T8', 'T13',
   ]);
-  assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), ['pronunciation-contrast-aru-v1']);
+  assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), ['pronunciation-contrast-aru-v1', 'q47-goku-native-meaning-to-meaning-object-v1']);
   LIVE.forEach(function (id) {
     if (id === 'pronunciation-contrast-aru-v1') {
       assert.ok(manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
@@ -232,8 +232,8 @@ test('ten Q7 quizzes stay on disk and off the manifest', function () {
     assert.strictEqual(freshDue.indexOf(id), -1, id);
     assert.strictEqual(caughtUp.indexOf(id), -1, id);
   });
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261217q7off') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261217q47') !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261217q47') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('shadow-05-roji-') !== -1 || file.indexOf('shadow-05-chashu-shittori-') !== -1") !== -1);
   assert.ok(read('data/schedule.json').indexOf(CACHE) === -1);
   const how = read('README.md').split('\n').filter(function (line) {
@@ -245,7 +245,7 @@ test('ten Q7 quizzes stay on disk and off the manifest', function () {
   assert.ok(how[0].indexOf('開始練習唔會載入') !== -1);
   assert.ok(how[0].indexOf('時間表唔會自己發明題目') !== -1);
   assert.ok(how[0].indexOf(CACHE) !== -1);
-  assert.ok(how[0].indexOf('20261217q7off') !== -1);
+  assert.ok(how[0].indexOf('20261217q47') !== -1);
   assert.ok(how[0].indexOf('pronunciation-contrast-aru-v1') !== -1);
   assert.ok(how[0].indexOf('冇改 `data/schedule.json`') !== -1);
   assert.ok(how[0].indexOf('catch-up') === -1);
