@@ -19,8 +19,8 @@
       : Promise.resolve();
   const [groupsRes, manifestRes, scheduleRes] = await Promise.all([
     fetch('data/groups.json'),
-    fetch('data/manifest.json?v=20261217q7off'),
-    fetch('data/schedule.json?v=20261216q7step'),
+    fetch('data/manifest.json?v=20261217q47'),
+    fetch('data/schedule.json?v=20261217q47'),
     syncReady,
   ]);
   const groupsData = await groupsRes.json();
@@ -42,6 +42,7 @@
   const MIXED_STEM_HEADING = '日廣混合體 → 目標chunk意思';
   const SOUNDING_MEANING_HEADING = '音 Sounding → 詞meaning';
   const OBJECT_DESCRIPTION_HEADING = 'Object Description → 詞Meaning';
+  const NATIVE_MEANING_HEADING = '母語意思 → 意思物件';
   const SOUNDING_MNEMONIC_HEADING = 'Sounding → Sounding Mnemonic';
   const CONCEPT_BUBBLES_HEADING = '概念 Bubbles';
   const HEAR_TAP_HEADING = '聽到就撳';
@@ -84,6 +85,7 @@
     else if (quiz && quiz.objective === 'mixed_stem_to_chunk_meaning') titleEl.textContent = MIXED_STEM_HEADING;
     else if (quiz && quiz.objective === 'sounding_to_meaning') titleEl.textContent = SOUNDING_MEANING_HEADING;
     else if (quiz && quiz.objective === 'object_description_to_meaning') titleEl.textContent = OBJECT_DESCRIPTION_HEADING;
+    else if (quiz && quiz.objective === 'native_meaning_to_meaning_object') titleEl.textContent = NATIVE_MEANING_HEADING;
     else if (quiz && quiz.objective === 'sounding_to_sounding_mnemonic') titleEl.textContent = SOUNDING_MNEMONIC_HEADING;
     else if (quiz && quiz.objective === 'concept_bubbles') titleEl.textContent = CONCEPT_BUBBLES_HEADING;
     else if (quiz && quiz.objective === 'hear_and_tap') titleEl.textContent = HEAR_TAP_HEADING;
@@ -422,6 +424,7 @@
       else if (objectiveLabel === 'mixed_stem_to_chunk_meaning') objectiveLabel = MIXED_STEM_HEADING;
       else if (objectiveLabel === 'sounding_to_meaning') objectiveLabel = SOUNDING_MEANING_HEADING;
       else if (objectiveLabel === 'object_description_to_meaning') objectiveLabel = OBJECT_DESCRIPTION_HEADING;
+      else if (objectiveLabel === 'native_meaning_to_meaning_object') objectiveLabel = NATIVE_MEANING_HEADING;
       else if (objectiveLabel === 'sounding_to_sounding_mnemonic') objectiveLabel = SOUNDING_MNEMONIC_HEADING;
       else if (objectiveLabel === 'concept_bubbles') objectiveLabel = CONCEPT_BUBBLES_HEADING;
       else if (objectiveLabel === 'hear_and_tap') objectiveLabel = HEAR_TAP_HEADING;
@@ -515,6 +518,7 @@
     if (file.indexOf('q44-hear-tap-') !== -1) return '?v=20261216q7step';
     if (file.indexOf('q9-goku-type3-') !== -1 || (file.indexOf('q9-') !== -1 && file.indexOf('-type3-') !== -1)) return '?v=20261216q7step';
     if (file.indexOf('q46-listen-sequence-') !== -1) return '?v=20261216q7step';
+    if (file.indexOf('q47-goku-native-meaning-to-meaning-object-') !== -1) return '?v=20261217q47';
     if (file.indexOf('sounding-roji-') !== -1 || file.indexOf('sounding-chashu-shittori-') !== -1) return '?v=20261216q7step';
     if (file.indexOf('shadow-05-roji-') !== -1 || file.indexOf('shadow-05-chashu-shittori-') !== -1) return '?v=20261216q7step';
     return '';
@@ -668,6 +672,7 @@
       firstObjective === 'yifa_grid_memory_palace' ||
       firstObjective === 'sounding_to_meaning' ||
       firstObjective === 'object_description_to_meaning' ||
+      firstObjective === 'native_meaning_to_meaning_object' ||
       firstObjective === 'sounding_to_sounding_mnemonic' ||
       firstObjective === 'concept_bubbles' ||
       firstObjective === 'hear_and_tap' ||

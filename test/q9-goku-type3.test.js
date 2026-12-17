@@ -590,6 +590,7 @@ test('nine Q9 type 3 quizzes stay on disk and off the practice group', function 
   assert.strictEqual(groups.groups[0].slug, 'goku-semai-roji');
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
   'pronunciation-contrast-aru-v1',
+  'q47-goku-native-meaning-to-meaning-object-v1',
 ]);
   const ids = [
     QUIZ_ID,
@@ -654,13 +655,14 @@ test('nine Q9 type 3 quizzes stay on disk and off the practice group', function 
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
+  'q47-goku-native-meaning-to-meaning-object-v1',
   'pronunciation-contrast-aru-v1',
 ]);
   const groupHtml = read('group.html');
   const groupJs = read('js/group.js');
-  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261217q47') !== -1);
   assert.ok(groupHtml.indexOf('css/app.css?v=' + CACHE) !== -1);
-  assert.ok(groupJs.indexOf('data/manifest.json?v=20261217q7off') !== -1);
+  assert.ok(groupJs.indexOf('data/manifest.json?v=20261217q47') !== -1);
   assert.ok(groupJs.indexOf("file.indexOf('q9-goku-type3-') !== -1") !== -1);
   assert.ok(groupHtml.indexOf(PREVIOUS_CACHE) === -1);
   assert.ok(groupJs.indexOf(PREVIOUS_CACHE) === -1);

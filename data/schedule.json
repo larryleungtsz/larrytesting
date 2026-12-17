@@ -186,6 +186,9 @@
     ],
     "object_description_to_meaning": [
       "T01"
+    ],
+    "native_meaning_to_meaning_object": [
+      "T01"
     ]
   },
   "passage_schedule": {
