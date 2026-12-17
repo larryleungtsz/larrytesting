@@ -63,30 +63,10 @@ const CHUNKS = [
 ];
 const Q43_IDS = CHUNKS.map(function (row) { return 'q43-concept-bubbles-' + row[0] + '-v1'; });
 const LIVE_IDS = [
-  'shadow-05-roji-1-v1',
-  'shadow-05-roji-2-v1',
-  'shadow-05-roji-3-v1',
-  'shadow-05-roji-4-v1',
-  'shadow-05-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'shadow-05-chashu-shittori-8-v1',
-  'shadow-05-roji-7-v1',
-  'shadow-05-roji-8-v1',
-  'shadow-05-roji-9-v1',
-  'shadow-05-roji-10-v1',
 ];
 const DUE_IDS = [
-  'shadow-05-roji-1-v1',
-  'shadow-05-roji-2-v1',
-  'shadow-05-roji-3-v1',
-  'shadow-05-roji-4-v1',
-  'shadow-05-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'shadow-05-chashu-shittori-8-v1',
-  'shadow-05-roji-7-v1',
-  'shadow-05-roji-8-v1',
-  'shadow-05-roji-9-v1',
-  'shadow-05-roji-10-v1',
 ];
 const OFF = [
   'q39-cloze-speak-chunk-goku-v1',
@@ -341,7 +321,7 @@ test('ten Q43 quizzes stay on disk and off the practice group', function () {
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), DUE_IDS);
-  assert.strictEqual(due[0].quiz_id, 'shadow-05-roji-1-v1');
+  assert.strictEqual(due[0].quiz_id, 'pronunciation-contrast-aru-v1');
 });
 
 test('stored slides match the reviewed v2 drafts', function () {
@@ -591,7 +571,7 @@ test('iPhone Chrome cache, tap target, and floating 唔啱 style are in the prac
   assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
   assert.ok(groupHtml.indexOf('css/app.css?v=' + CACHE) !== -1);
   assert.ok(groupHtml.indexOf(PREVIOUS_CACHE) === -1);
-  assert.ok(groupJs.indexOf('data/manifest.json?v=' + CACHE) !== -1);
+  assert.ok(groupJs.indexOf('data/manifest.json?v=20261217q7off') !== -1);
   assert.ok(groupJs.indexOf("file.indexOf('q43-concept-bubbles-') !== -1") !== -1);
   assert.ok(groupJs.indexOf("quiz.objective === 'concept_bubbles'") !== -1);
   assert.ok(groupJs.indexOf("firstObjective === 'concept_bubbles'") !== -1);

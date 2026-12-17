@@ -317,25 +317,15 @@ test('Q46 stays on disk and off goku-semai-roji; Q33 stays; Q39–Q45 stay off',
   assert.strictEqual(groups.groups[0].chunks.length, 10);
   assert.ok(!groups.groups[0].sentences);
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
-  'shadow-05-roji-1-v1',
-  'shadow-05-roji-2-v1',
-  'shadow-05-roji-3-v1',
-  'shadow-05-roji-4-v1',
-  'shadow-05-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'shadow-05-chashu-shittori-8-v1',
-  'shadow-05-roji-7-v1',
-  'shadow-05-roji-8-v1',
-  'shadow-05-roji-9-v1',
-  'shadow-05-roji-10-v1',
 ]);
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.quiz_id === QUIZ_ID || meta.objective === 'listen_sequence_training';
   }));
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + QUIZ_ID + '.json')));
-  assert.strictEqual(manifest.quizzes[0].quiz_id, 'shadow-05-roji-1-v1');
+  assert.strictEqual(manifest.quizzes[0].quiz_id, 'pronunciation-contrast-aru-v1');
   assert.strictEqual(manifest.quizzes[0].kind, 'chunk');
-  assert.strictEqual(manifest.quizzes[0].chunk_id, 1);
+  assert.strictEqual(manifest.quizzes[0].chunk_id, 6);
   const aruLive = manifest.quizzes.filter(function (meta) {
     return meta.quiz_id === 'pronunciation-contrast-aru-v1';
   })[0];
@@ -398,17 +388,7 @@ test('Q46 stays on disk and off goku-semai-roji; Q33 stays; Q39–Q45 stay off',
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
-  'shadow-05-roji-1-v1',
-  'shadow-05-roji-2-v1',
-  'shadow-05-roji-3-v1',
-  'shadow-05-roji-4-v1',
-  'shadow-05-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'shadow-05-chashu-shittori-8-v1',
-  'shadow-05-roji-7-v1',
-  'shadow-05-roji-8-v1',
-  'shadow-05-roji-9-v1',
-  'shadow-05-roji-10-v1',
 ]);
   const report = QuizRunner.formatReport(quiz, {
     groupTitle: SENTENCE,
@@ -453,7 +433,7 @@ test('Q46 stays on disk and off goku-semai-roji; Q33 stays; Q39–Q45 stay off',
   assert.ok(okRule.indexOf('color: var(--ok)') !== -1 && okRule.indexOf('color: var(--ok)') < 220);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
   assert.ok(read('group.html').indexOf(PREVIOUS_CACHE) === -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261217q7off') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q46-listen-sequence-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf("return '?v=" + CACHE + "'") !== -1);
   assert.ok(read('js/group.js').indexOf("titleEl.textContent = LISTEN_SEQUENCE_HEADING") !== -1);

@@ -386,17 +386,7 @@ test('the pure Cantonese cloze stays on disk and off the practice queue for 極�
   assert.ok(!schedule.sentence_schedule.cloze_speak_chunk);
   const live = manifest.quizzes.map(function (meta) { return meta.quiz_id; });
   assert.deepStrictEqual(live, [
-  'shadow-05-roji-1-v1',
-  'shadow-05-roji-2-v1',
-  'shadow-05-roji-3-v1',
-  'shadow-05-roji-4-v1',
-  'shadow-05-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'shadow-05-chashu-shittori-8-v1',
-  'shadow-05-roji-7-v1',
-  'shadow-05-roji-8-v1',
-  'shadow-05-roji-9-v1',
-  'shadow-05-roji-10-v1',
 ]);
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + QUIZ_ID + '.json')));
   assert.ok(!manifest.quizzes.some(function (meta) {
@@ -434,17 +424,7 @@ test('the pure Cantonese cloze stays on disk and off the practice queue for 極�
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
-  'shadow-05-roji-1-v1',
-  'shadow-05-roji-2-v1',
-  'shadow-05-roji-3-v1',
-  'shadow-05-roji-4-v1',
-  'shadow-05-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'shadow-05-chashu-shittori-8-v1',
-  'shadow-05-roji-7-v1',
-  'shadow-05-roji-8-v1',
-  'shadow-05-roji-9-v1',
-  'shadow-05-roji-10-v1',
 ]);
   const slides = QuizRunner.clozeSpeakSlides(quiz);
   assert.strictEqual(slides.length, 1);
@@ -459,8 +439,8 @@ test('the pure Cantonese cloze stays on disk and off the practice queue for 極�
   assert.strictEqual(slides[0].scoring, false);
   assert.strictEqual(QuizRunner.CLOZE_SPEAK_STEP_LABEL, '比1句 → 讀番句 chunk');
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
-  assert.ok(read('js/app.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261217q7off') !== -1);
+  assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261217q7off') !== -1);
   assert.ok(read('js/group.js').indexOf("return '?v=" + CACHE + "'") !== -1);
   ['group.html', 'index.html', 'stats.html', 'js/app.js', 'js/group.js'].forEach(function (rel) {
     const src = read(rel);

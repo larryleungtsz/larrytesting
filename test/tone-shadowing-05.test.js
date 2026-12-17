@@ -1,14 +1,12 @@
 /**
- * Q7 tone_shadowing_05 is on goku-semai-roji.
+ * Q7 tone_shadowing_05 stays on disk and off goku-semai-roji.
  * Nine roji files plus the official shared ある row. No shadow-05-roji-6.
  * Quiz JSON is the official sentence-group file, byte for byte.
- * The manifest row for shadow-05-chashu-shittori-8-v1 uses the roji sentence
- * and chunk_id 6. The schedule already includes T01, so it is not changed.
- * A fresh open and a chunk past T01 both show Q7 (the later one by catch-up).
+ * The Q4 stepwise flow and the Q7 runner stay. Those rows are not in the
+ * manifest. pronunciation-contrast-aru-v1 stays. Q1–Q6 and Q39–Q46 stay off.
  * The screen is the Q4 stepwise flow at the JSON 0.5× rate: 播放, then
  * 重播 and red 開始錄音, then 重聽自己, 重新錄, and 提交. No 完成跟讀.
  * 提交 emails Q7, not Q4. The question does not show the chunk writing.
- * pronunciation-contrast-aru-v1 stays. Q1–Q6 and Q39–Q46 stay off.
  *   node test/tone-shadowing-05.test.js
  */
 'use strict';
@@ -113,7 +111,7 @@ function dueIds(manifest, schedule, chunkState, completedStages) {
   return due.map(function (meta) { return meta.quiz_id; });
 }
 
-test('a fresh open queues ten Q7 quizzes, and a chunk past T01 still catches up', function () {
+test('ten Q7 quizzes stay on disk and off the manifest', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const scheduleBytes = fs.readFileSync(path.join(root, 'data/schedule.json'));
   const schedule = JSON.parse(scheduleBytes.toString('utf8'));
@@ -123,7 +121,16 @@ test('a fresh open queues ten Q7 quizzes, and a chunk past T01 still catches up'
   assert.deepStrictEqual(schedule.chunk_schedule.tone_shadowing_05, [
     'T01', 'T02', 'T03', 'T2', 'T5', 'T8', 'T13',
   ]);
-  assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), LIVE);
+  assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), ['pronunciation-contrast-aru-v1']);
+  LIVE.forEach(function (id) {
+    if (id === 'pronunciation-contrast-aru-v1') {
+      assert.ok(manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
+      return;
+    }
+    assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
+    assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
+  });
+  assert.ok(!manifest.quizzes.some(function (meta) { return meta.objective === 'tone_shadowing_05'; }));
   assert.ok(!fs.existsSync(path.join(root, 'data/quizzes/shadow-05-roji-6-v1.json')));
   assert.deepStrictEqual(Schedule.dueStages({
     objective: 'tone_shadowing_05',
@@ -181,17 +188,7 @@ test('a fresh open queues ten Q7 quizzes, and a chunk past T01 still catches up'
   assert.ok(!manifest.quizzes.some(function (meta) { return meta.sentence === CHASHU_SENTENCE; }));
   assert.ok(!manifest.quizzes.some(function (meta) { return meta.objective === 'pronunciation_sounding_select'; }));
   assert.ok(!manifest.quizzes.some(function (meta) { return meta.objective === 'word_shadowing_025'; }));
-  const sharedRows = manifest.quizzes.filter(function (meta) { return meta.quiz_id === SHARED_ID; });
-  assert.strictEqual(sharedRows.length, 1);
-  assert.deepStrictEqual(sharedRows[0], {
-    quiz_id: SHARED_ID,
-    file: 'data/quizzes/' + SHARED_ID + '.json',
-    objective: 'tone_shadowing_05',
-    level: 1,
-    kind: 'chunk',
-    sentence: SENTENCE,
-    chunk_id: 6,
-  });
+  assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === SHARED_ID; }));
   CHUNKS.forEach(function (text, index) {
     const n = index + 1;
     const rel = fileFor(n);
@@ -209,10 +206,7 @@ test('a fresh open queues ten Q7 quizzes, and a chunk past T01 still catches up'
     assert.strictEqual(quiz.slides[0].rate, 0.5);
     assert.strictEqual(quiz.slides[0].audio, AUDIO[n]);
     assert.deepStrictEqual(quiz.feedback, { on_complete: 'pass' });
-    assert.strictEqual(meta.objective, 'tone_shadowing_05');
-    assert.strictEqual(meta.level, 1);
-    assert.strictEqual(meta.chunk_id, n);
-    assert.strictEqual(meta.sentence, SENTENCE);
+    assert.strictEqual(meta, undefined);
     if (n === 6) {
       assert.strictEqual(quiz.quiz_id, SHARED_ID);
       assert.strictEqual(quiz.chunk.id, 8);
@@ -224,23 +218,37 @@ test('a fresh open queues ten Q7 quizzes, and a chunk past T01 still catches up'
     }
     assert.deepStrictEqual(QuizRunner.prepareSlides(quiz), quiz.slides);
   });
-  assert.deepStrictEqual(dueIds(manifest, schedule, { stageIndex: 0, lastCompletedAt: null }), LIVE);
-  assert.deepStrictEqual(dueIds(manifest, schedule, {
+  const freshDue = dueIds(manifest, schedule, { stageIndex: 0, lastCompletedAt: null });
+  const caughtUp = dueIds(manifest, schedule, {
     stageIndex: Schedule.T1_STAGE_INDEX,
     lastCompletedAt: new Date(NOW - 60 * 1000).toISOString(),
-  }), LIVE);
+  });
+  LIVE.forEach(function (id) {
+    if (id === 'pronunciation-contrast-aru-v1') {
+      assert.ok(freshDue.indexOf(id) !== -1, id);
+      assert.ok(caughtUp.indexOf(id) !== -1, id);
+      return;
+    }
+    assert.strictEqual(freshDue.indexOf(id), -1, id);
+    assert.strictEqual(caughtUp.indexOf(id), -1, id);
+  });
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261217q7off') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('shadow-05-roji-') !== -1 || file.indexOf('shadow-05-chashu-shittori-') !== -1") !== -1);
   assert.ok(read('data/schedule.json').indexOf(CACHE) === -1);
   const how = read('README.md').split('\n').filter(function (line) {
-    return line.indexOf('十題 Q7 `tone_shadowing_05`') === 0 && line.indexOf('已登記') !== -1;
+    return line.indexOf('十題 Q7 `tone_shadowing_05`') === 0 && line.indexOf('暫時下架') !== -1;
   });
   assert.strictEqual(how.length, 1);
+  assert.ok(how[0].indexOf('已登記') === -1);
+  assert.ok(how[0].indexOf('冇寫入 `data/manifest.json`') !== -1);
+  assert.ok(how[0].indexOf('開始練習唔會載入') !== -1);
+  assert.ok(how[0].indexOf('時間表唔會自己發明題目') !== -1);
   assert.ok(how[0].indexOf(CACHE) !== -1);
+  assert.ok(how[0].indexOf('20261217q7off') !== -1);
   assert.ok(how[0].indexOf('pronunciation-contrast-aru-v1') !== -1);
   assert.ok(how[0].indexOf('冇改 `data/schedule.json`') !== -1);
-  assert.ok(how[0].indexOf('catch-up') !== -1);
+  assert.ok(how[0].indexOf('catch-up') === -1);
   assert.ok(how[0].indexOf('說明跟正式站 JSON，一字不改') !== -1);
   assert.ok(how[0].indexOf('rate 係 0.5') !== -1);
   assert.ok(how[0].indexOf('唔改做 0.25') !== -1);
@@ -270,7 +278,7 @@ test('a fresh open queues ten Q7 quizzes, and a chunk past T01 still catches up'
   assert.ok(how[0].indexOf('冇 `shadow-05-roji-6-v1`') !== -1);
   assert.ok(how[0].indexOf('byte for byte') !== -1);
   assert.ok(how[0].indexOf(CHASHU_SENTENCE) !== -1);
-  assert.ok(how[0].indexOf('chunk 1–5，然後 `pronunciation-contrast-aru-v1`，然後 `shadow-05-chashu-shittori-8-v1`，然後 chunk 7–10') !== -1);
+  assert.ok(how[0].indexOf('chunk 1–5，然後 `pronunciation-contrast-aru-v1`，然後 `shadow-05-chashu-shittori-8-v1`，然後 chunk 7–10') === -1);
   LIVE.forEach(function (id) {
     if (id === 'pronunciation-contrast-aru-v1') return;
     assert.ok(how[0].indexOf(id) !== -1, id);

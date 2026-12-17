@@ -5,7 +5,7 @@
  * Slide 3 asks one piece at a time, using the accepted descriptions.
  * The JSON stays, including the redesigned slides and the runner.
  * Those rows are not in the manifest. pronunciation-contrast-aru-v1 stays.
- * Q1–Q5 and Q39–Q46 stay off. Q7 tone_shadowing_05 is the live queue.
+ * Q1–Q5 and Q39–Q46 stay off. pronunciation-contrast-aru-v1 is the live queue.
  *   node test/pronunciation-sounding-select.test.js
  */
 'use strict';
@@ -238,7 +238,7 @@ test('ten Q6 quizzes stay on disk and off the manifest', function () {
     assert.strictEqual(caughtUp.indexOf(id), -1, id);
   });
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261217q7off') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('sounding-roji-') !== -1 || file.indexOf('sounding-chashu-shittori-') !== -1") !== -1);
   assert.ok(read('data/schedule.json').indexOf(CACHE) === -1);
   const how = read('README.md').split('\n').filter(function (line) {

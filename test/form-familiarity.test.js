@@ -385,9 +385,11 @@ test('the shipped quiz keeps the gold Name, prompts, passages, and code points',
   assert.ok(chunk1.every(function (q) {
     return q.objective !== 'form_familiarity' && q.objective !== 'handwriting_shadowing';
   }));
-  assert.strictEqual(chunk1.length, 1);
-  assert.strictEqual(chunk1[0].quiz_id, 'shadow-05-roji-1-v1');
-  assert.strictEqual(chunk1[0].objective, 'tone_shadowing_05');
+  assert.strictEqual(chunk1.length, 0);
+  assert.ok(fs.existsSync(path.join(root, 'data/quizzes/shadow-05-roji-1-v1.json')));
+  assert.ok(!manifest.quizzes.some(function (q) {
+    return q.quiz_id === 'shadow-05-roji-1-v1' || q.objective === 'tone_shadowing_05';
+  }));
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/q9-goku-type3-v1.json')));
   assert.ok(!manifest.quizzes.some(function (q) {
     return q.quiz_id === 'q9-goku-type3-v1' || q.objective === 'type3_same_utterance';

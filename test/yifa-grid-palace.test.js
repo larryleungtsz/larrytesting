@@ -231,17 +231,7 @@ test('極く palace stays on disk, off the practice group, and keeps the fixed g
   });
   const ids = manifest.quizzes.map(function (meta) { return meta.quiz_id; });
   assert.deepStrictEqual(ids, [
-  'shadow-05-roji-1-v1',
-  'shadow-05-roji-2-v1',
-  'shadow-05-roji-3-v1',
-  'shadow-05-roji-4-v1',
-  'shadow-05-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'shadow-05-chashu-shittori-8-v1',
-  'shadow-05-roji-7-v1',
-  'shadow-05-roji-8-v1',
-  'shadow-05-roji-9-v1',
-  'shadow-05-roji-10-v1',
 ]);
   assert.strictEqual(manifest.quizzes.filter(function (meta) {
     return meta.objective === 'yifa_grid_memory_palace' ||
