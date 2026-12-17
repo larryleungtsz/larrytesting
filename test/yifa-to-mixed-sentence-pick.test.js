@@ -77,30 +77,10 @@ const CHUNKS = [
 ];
 const PICK_IDS = CHUNKS.map(function (row) { return 'q37-' + row[0] + '-mixed-pick-v2'; });
 const MANIFEST_IDS = [
-  'shadow-05-roji-1-v1',
-  'shadow-05-roji-2-v1',
-  'shadow-05-roji-3-v1',
-  'shadow-05-roji-4-v1',
-  'shadow-05-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'shadow-05-chashu-shittori-8-v1',
-  'shadow-05-roji-7-v1',
-  'shadow-05-roji-8-v1',
-  'shadow-05-roji-9-v1',
-  'shadow-05-roji-10-v1',
 ];
 const PRACTICE_IDS = [
-  'shadow-05-roji-1-v1',
-  'shadow-05-roji-2-v1',
-  'shadow-05-roji-3-v1',
-  'shadow-05-roji-4-v1',
-  'shadow-05-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'shadow-05-chashu-shittori-8-v1',
-  'shadow-05-roji-7-v1',
-  'shadow-05-roji-8-v1',
-  'shadow-05-roji-9-v1',
-  'shadow-05-roji-10-v1',
 ];
 const CLASSIFY_IDS = CHUNKS.map(function (row) { return 'q37-' + row[0] + '-mixed-classify-v1'; });
 
@@ -354,7 +334,7 @@ test('ten pick quizzes keep the draft pools and stay off the practice group', fu
     }), roman);
   });
   assert.strictEqual(pages, 56);
-  assert.strictEqual(manifest.quizzes.length, 11);
+  assert.strictEqual(manifest.quizzes.length, 1);
   assert.deepStrictEqual(manifest.quizzes.map(function (item) { return item.quiz_id; }), MANIFEST_IDS);
   PICK_IDS.forEach(function (pickId) {
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + pickId + '.json')), pickId);
@@ -605,7 +585,7 @@ test('each drawn k passes only the exact correct set, and the last page finishes
   }, Promise.resolve());
 });
 
-test('a fresh practice queue is ten Q4 quizzes and ある Q33; Q40, Q39, and the ten pick quizzes stay off', function () {
+test('a fresh practice queue is ある Q33; Q7, Q40, Q39, and the ten pick quizzes stay off', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
   const now = Date.parse('2026-12-08T12:00:00+08:00');

@@ -360,14 +360,14 @@ test('published 極く quiz keeps the locked slides and stays off the practice g
     assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
   });
   assert.ok(!manifest.quizzes.some(function (meta) { return meta.objective === 'sounding_to_sounding_mnemonic'; }));
-  assert.strictEqual(manifest.quizzes.length, 11);
-  assert.strictEqual(manifest.quizzes[0].quiz_id, 'shadow-05-roji-1-v1');
+  assert.strictEqual(manifest.quizzes.length, 1);
+  assert.strictEqual(manifest.quizzes[0].quiz_id, 'pronunciation-contrast-aru-v1');
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.objective === 'cloze_speak_chunk' ||
       meta.objective === 'mixed_stem_to_chunk_meaning' ||
       meta.objective === 'sounding_to_meaning';
   }));
-  assert.ok(manifest.quizzes.some(function (meta) {
+  assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.objective === 'tone_shadowing_05';
   }));
   const now = Date.parse('2026-12-12T04:00:00.000Z');
@@ -386,17 +386,7 @@ test('published 極く quiz keeps the locked slides and stays off the practice g
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
-  'shadow-05-roji-1-v1',
-  'shadow-05-roji-2-v1',
-  'shadow-05-roji-3-v1',
-  'shadow-05-roji-4-v1',
-  'shadow-05-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'shadow-05-chashu-shittori-8-v1',
-  'shadow-05-roji-7-v1',
-  'shadow-05-roji-8-v1',
-  'shadow-05-roji-9-v1',
-  'shadow-05-roji-10-v1',
 ]);
   assert.strictEqual(QuizRunner.audioListenAdvanceLabel(
     { objective: 'pronunciation_sounding_select' },
@@ -431,7 +421,7 @@ test('published 極く quiz keeps the locked slides and stays off the practice g
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + PREVIOUS_CACHE) === -1);
   assert.ok(read('group.html').indexOf('css/app.css?v=' + CACHE) !== -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261217q7off') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q42-sounding-to-sounding-mnemonic-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf("quiz.objective === 'sounding_to_sounding_mnemonic'") !== -1);
   const q42How = read('README.md').split('\n').filter(function (line) {

@@ -36,30 +36,10 @@ const CHUNKS = [
   ['q45-miotoshiteshimau-object-description-to-meaning-v1', 10, '見落としてしまう', 'miotoshiteshimau', '會唔小心睇漏', '一副鏡片被厚厚灰塵遮蔽的黑色黑框眼鏡，眼鏡前擺著一個打著紅色巨大大叉叉（✖）的眼球圖騰，代表眼睛掠過卻錯失目標。'],
 ];
 const MANIFEST_IDS = [
-  'shadow-05-roji-1-v1',
-  'shadow-05-roji-2-v1',
-  'shadow-05-roji-3-v1',
-  'shadow-05-roji-4-v1',
-  'shadow-05-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'shadow-05-chashu-shittori-8-v1',
-  'shadow-05-roji-7-v1',
-  'shadow-05-roji-8-v1',
-  'shadow-05-roji-9-v1',
-  'shadow-05-roji-10-v1',
 ];
 const DUE_IDS = [
-  'shadow-05-roji-1-v1',
-  'shadow-05-roji-2-v1',
-  'shadow-05-roji-3-v1',
-  'shadow-05-roji-4-v1',
-  'shadow-05-roji-5-v1',
   'pronunciation-contrast-aru-v1',
-  'shadow-05-chashu-shittori-8-v1',
-  'shadow-05-roji-7-v1',
-  'shadow-05-roji-8-v1',
-  'shadow-05-roji-9-v1',
-  'shadow-05-roji-10-v1',
 ];
 const OFF_PREFIXES = ['q9-', 'q39-', 'q40-', 'q41-', 'q42-', 'q43-', 'q44-'];
 
@@ -319,7 +299,7 @@ test('ten Q45 quizzes stay on disk and off the practice group', function () {
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), DUE_IDS);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261217q7off') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q45-') !== -1 && file.indexOf('object-description-to-meaning-') !== -1") !== -1);
   const how = read('README.md').split('\n').filter(function (line) {
     return line.indexOf('Q45 `' + QUIZ_ID + '`') === 0 && line.indexOf('點樣運作') !== -1;
