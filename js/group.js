@@ -19,8 +19,8 @@
       : Promise.resolve();
   const [groupsRes, manifestRes, scheduleRes] = await Promise.all([
     fetch('data/groups.json'),
-    fetch('data/manifest.json?v=20261218q49btn'),
-    fetch('data/schedule.json?v=20261218q49btn'),
+    fetch('data/manifest.json?v=20261218q50'),
+    fetch('data/schedule.json?v=20261218q50'),
     syncReady,
   ]);
   const groupsData = await groupsRes.json();
@@ -46,6 +46,7 @@
   const COMBINED_IMAGE_HEADING = 'Sounding Mnemonic → Combined Image';
   const SOUNDING_MNEMONIC_HEADING = 'Sounding → Sounding Mnemonic';
   const CONCEPT_BUBBLES_HEADING = '概念 Bubbles';
+  const COMBINED_MEANING_HEADING = 'combined image → 意思物件';
   const HEAR_TAP_HEADING = '聽到就撳';
   const LISTEN_SEQUENCE_HEADING = '聽 Sequence Training';
   const TYPE3_HEADING = '極く';
@@ -90,6 +91,7 @@
     else if (quiz && quiz.objective === 'sounding_mnemonic_to_combined_image') titleEl.textContent = COMBINED_IMAGE_HEADING;
     else if (quiz && quiz.objective === 'sounding_to_sounding_mnemonic') titleEl.textContent = SOUNDING_MNEMONIC_HEADING;
     else if (quiz && quiz.objective === 'concept_bubbles') titleEl.textContent = CONCEPT_BUBBLES_HEADING;
+    else if (quiz && quiz.objective === 'combined_image_to_meaning_object') titleEl.textContent = COMBINED_MEANING_HEADING;
     else if (quiz && quiz.objective === 'hear_and_tap') titleEl.textContent = HEAR_TAP_HEADING;
     else if (quiz && quiz.objective === 'listen_sequence_training') titleEl.textContent = LISTEN_SEQUENCE_HEADING;
     else if (quiz && quiz.objective === 'type3_same_utterance') titleEl.textContent = type3Heading(quiz);
@@ -430,6 +432,7 @@
       else if (objectiveLabel === 'sounding_mnemonic_to_combined_image') objectiveLabel = COMBINED_IMAGE_HEADING;
       else if (objectiveLabel === 'sounding_to_sounding_mnemonic') objectiveLabel = SOUNDING_MNEMONIC_HEADING;
       else if (objectiveLabel === 'concept_bubbles') objectiveLabel = CONCEPT_BUBBLES_HEADING;
+      else if (objectiveLabel === 'combined_image_to_meaning_object') objectiveLabel = COMBINED_MEANING_HEADING;
       else if (objectiveLabel === 'hear_and_tap') objectiveLabel = HEAR_TAP_HEADING;
       else if (objectiveLabel === 'listen_sequence_training') objectiveLabel = LISTEN_SEQUENCE_HEADING;
       else if (objectiveLabel === 'type3_same_utterance') objectiveLabel = type3Heading(item.meta);
@@ -521,8 +524,9 @@
     if (file.indexOf('q44-hear-tap-') !== -1) return '?v=20261216q7step';
     if (file.indexOf('q9-goku-type3-') !== -1 || (file.indexOf('q9-') !== -1 && file.indexOf('-type3-') !== -1)) return '?v=20261216q7step';
     if (file.indexOf('q46-listen-sequence-') !== -1) return '?v=20261216q7step';
-    if (file.indexOf('q47-goku-native-meaning-to-meaning-object-') !== -1) return '?v=20261218q49btn';
-    if (file.indexOf('q49-goku-sounding-mnemonic-to-combined-image-') !== -1) return '?v=20261218q49btn';
+    if (file.indexOf('q47-goku-native-meaning-to-meaning-object-') !== -1) return '?v=20261218q50';
+    if (file.indexOf('q49-goku-sounding-mnemonic-to-combined-image-') !== -1) return '?v=20261218q50';
+    if (file.indexOf('q50-goku-combined-image-to-meaning-object-') !== -1) return '?v=20261218q50';
     if (file.indexOf('sounding-roji-') !== -1 || file.indexOf('sounding-chashu-shittori-') !== -1) return '?v=20261216q7step';
     if (file.indexOf('shadow-05-roji-') !== -1 || file.indexOf('shadow-05-chashu-shittori-') !== -1) return '?v=20261216q7step';
     return '';
@@ -680,6 +684,7 @@
       firstObjective === 'sounding_mnemonic_to_combined_image' ||
       firstObjective === 'sounding_to_sounding_mnemonic' ||
       firstObjective === 'concept_bubbles' ||
+      firstObjective === 'combined_image_to_meaning_object' ||
       firstObjective === 'hear_and_tap' ||
       firstObjective === 'type3_same_utterance'
     ) {

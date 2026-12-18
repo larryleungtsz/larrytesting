@@ -192,6 +192,9 @@
     ],
     "sounding_mnemonic_to_combined_image": [
       "T01"
+    ],
+    "combined_image_to_meaning_object": [
+      "T01"
     ]
   },
   "passage_schedule": {

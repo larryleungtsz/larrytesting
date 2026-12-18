@@ -388,6 +388,7 @@ test('the pure Cantonese cloze stays on disk and off the practice queue for 極�
   assert.deepStrictEqual(live, [
   'pronunciation-contrast-aru-v1',
   'q49-goku-sounding-mnemonic-to-combined-image-v1',
+  'q50-goku-combined-image-to-meaning-object-v1',
 ]);
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + QUIZ_ID + '.json')));
   assert.ok(!manifest.quizzes.some(function (meta) {
@@ -426,6 +427,7 @@ test('the pure Cantonese cloze stays on disk and off the practice queue for 極�
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
   'q49-goku-sounding-mnemonic-to-combined-image-v1',
+  'q50-goku-combined-image-to-meaning-object-v1',
   'pronunciation-contrast-aru-v1',
 ]);
   const slides = QuizRunner.clozeSpeakSlides(quiz);
@@ -440,9 +442,9 @@ test('the pure Cantonese cloze stays on disk and off the practice queue for 極�
   assert.strictEqual(slides[0].asr, false);
   assert.strictEqual(slides[0].scoring, false);
   assert.strictEqual(QuizRunner.CLOZE_SPEAK_STEP_LABEL, '比1句 → 讀番句 chunk');
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261218q49btn') !== -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261218q49btn') !== -1);
-  assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261218q49btn') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261218q50') !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261218q50') !== -1);
+  assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261218q50') !== -1);
   assert.ok(read('js/group.js').indexOf("return '?v=" + CACHE + "'") !== -1);
   ['group.html', 'index.html', 'stats.html', 'js/group.js'].forEach(function (rel) {
     const src = read(rel);

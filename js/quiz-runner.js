@@ -149,6 +149,14 @@
   var CONCEPT_BUBBLES_PREVIEW_BUTTON = '下一步';
   var CONCEPT_BUBBLES_INSTRUCTION = '請撳相關嘅概念';
   var CONCEPT_BUBBLES_FAIL_MESSAGE = '唔啱';
+  // Q50. Official objective id is still unlocked. This key is the test-site
+  // runner only. One chunk, 極く. Slide 1 is the combined image with the
+  // meaning-object hotspot already drawn. The instruction is empty. The
+  // learner does not tap the picture. Slide 2 reuses the Q43 bubbles,
+  // without a target language and without translation bubbles.
+  var COMBINED_MEANING_OBJECTIVE = 'combined_image_to_meaning_object';
+  var COMBINED_MEANING_STEP_LABEL = 'combined image → 意思物件';
+  var COMBINED_MEANING_REMEMBER_LABEL = '已記住張圖';
   // Q44. Independent of Q9 type 2 「聽到就撳」. Official objective id is
   // still pending. Each chunk is its own question. Each run draws 2 of 5
   // excerpt-start clips. The prompt is that quiz's target_writing; the
@@ -251,6 +259,7 @@
     sounding_mnemonic_to_combined_image: COMBINED_IMAGE_STEP_LABEL,
     sounding_to_sounding_mnemonic: SOUNDING_MNEMONIC_STEP_LABEL,
     concept_bubbles: CONCEPT_BUBBLES_STEP_LABEL,
+    combined_image_to_meaning_object: COMBINED_MEANING_STEP_LABEL,
     hear_and_tap: HEAR_TAP_STEP_LABEL,
     listen_sequence_training: LISTEN_SEQUENCE_STEP_LABEL,
     type3_same_utterance: TYPE3_STEP_LABEL,
@@ -276,6 +285,7 @@
     if (key === COMBINED_IMAGE_OBJECTIVE) return COMBINED_IMAGE_STEP_LABEL;
     if (key === SOUNDING_MNEMONIC_OBJECTIVE) return SOUNDING_MNEMONIC_STEP_LABEL;
     if (key === CONCEPT_BUBBLES_OBJECTIVE) return CONCEPT_BUBBLES_STEP_LABEL;
+    if (key === COMBINED_MEANING_OBJECTIVE) return COMBINED_MEANING_STEP_LABEL;
     if (key === HEAR_TAP_OBJECTIVE) return HEAR_TAP_STEP_LABEL;
     if (key === TYPE3_OBJECTIVE) return type3Writing(quiz);
     var named = quiz && (quiz.objective_name || quiz.objective_label || quiz.objective_title);
@@ -401,8 +411,18 @@
     return !!(quiz && quiz.objective === CONCEPT_BUBBLES_OBJECTIVE);
   }
 
+  /**
+   * Q50 slide 1 is the combined image with the meaning hotspot already
+   * drawn. Slide 2 is bubbles. The chunk writing is not on either slide,
+   * and the passage sentence contains that writing, so both stay off the
+   * question and off the report.
+   */
+  function concealsCombinedMeaning(quiz) {
+    return !!(quiz && quiz.objective === COMBINED_MEANING_OBJECTIVE);
+  }
+
   function hidesChunkText(quiz, ctx) {
-    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz) || concealsClozeSpeak(quiz) || concealsYueExample(quiz) || concealsMixedPick(quiz) || concealsSoundingMeaning(quiz) || concealsSoundingMnemonic(quiz) || concealsConceptBubbles(quiz) || concealsObjectDescription(quiz) || concealsNativeMeaning(quiz) || concealsCombinedImage(quiz);
+    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz) || concealsClozeSpeak(quiz) || concealsYueExample(quiz) || concealsMixedPick(quiz) || concealsSoundingMeaning(quiz) || concealsSoundingMnemonic(quiz) || concealsConceptBubbles(quiz) || concealsObjectDescription(quiz) || concealsNativeMeaning(quiz) || concealsCombinedImage(quiz) || concealsCombinedMeaning(quiz);
   }
 
   /**
@@ -429,6 +449,7 @@
         quiz.objective === COMBINED_IMAGE_OBJECTIVE ||
         quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE ||
         quiz.objective === CONCEPT_BUBBLES_OBJECTIVE ||
+        quiz.objective === COMBINED_MEANING_OBJECTIVE ||
         quiz.objective === TYPE3_OBJECTIVE ||
         quiz.objective === LISTEN_SEQUENCE_OBJECTIVE)
     );
@@ -2069,12 +2090,14 @@
             unit: rawHs.unit || 'percent',
           };
         }
-        var previewInstruction = slide.instruction != null && String(slide.instruction) !== ''
-          ? String(slide.instruction)
-          : CONCEPT_BUBBLES_PREVIEW_INSTRUCTION;
+        var previewInstruction = CONCEPT_BUBBLES_PREVIEW_INSTRUCTION;
+        if (slide.instruction_shown === false) previewInstruction = '';
+        else if (slide.instruction != null && String(slide.instruction) !== '') previewInstruction = String(slide.instruction);
         var previewButton = slide.button != null && String(slide.button) !== ''
           ? String(slide.button)
-          : CONCEPT_BUBBLES_PREVIEW_BUTTON;
+          : (quiz && quiz.objective === COMBINED_MEANING_OBJECTIVE
+            ? COMBINED_MEANING_REMEMBER_LABEL
+            : CONCEPT_BUBBLES_PREVIEW_BUTTON);
         slides.push({
           type: 'palace_hotspot_preview',
           instruction: previewInstruction,
@@ -2309,7 +2332,7 @@
     else if (quiz.objective === NATIVE_MEANING_OBJECTIVE) slides = nativeMeaningToMeaningObjectSlides(quiz);
     else if (quiz.objective === COMBINED_IMAGE_OBJECTIVE) slides = soundingMnemonicCombinedSlides(quiz);
     else if (quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE) slides = soundingToMnemonicSlides(quiz);
-    else if (quiz.objective === CONCEPT_BUBBLES_OBJECTIVE) slides = conceptBubbleSlides(quiz);
+    else if (quiz.objective === CONCEPT_BUBBLES_OBJECTIVE || quiz.objective === COMBINED_MEANING_OBJECTIVE) slides = conceptBubbleSlides(quiz);
     else if (quiz.objective === HEAR_TAP_OBJECTIVE) slides = hearTapSlides(quiz);
     else if (quiz.objective === TYPE3_OBJECTIVE) slides = type3GroupAudioSlides(quiz);
     else if (quiz.objective === YUE_EXAMPLE_OBJECTIVE) slides = yifaToYueExampleSlides(quiz);
@@ -5106,6 +5129,7 @@
       else if (quiz.objective === COMBINED_IMAGE_OBJECTIVE) objectiveText = COMBINED_IMAGE_STEP_LABEL;
       else if (quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE) objectiveText = SOUNDING_MNEMONIC_STEP_LABEL;
       else if (quiz.objective === CONCEPT_BUBBLES_OBJECTIVE) objectiveText = CONCEPT_BUBBLES_STEP_LABEL;
+      else if (quiz.objective === COMBINED_MEANING_OBJECTIVE) objectiveText = COMBINED_MEANING_STEP_LABEL;
       else if (quiz.objective === HEAR_TAP_OBJECTIVE) objectiveText = HEAR_TAP_STEP_LABEL;
       else if (quiz.objective === LISTEN_SEQUENCE_OBJECTIVE) objectiveText = LISTEN_SEQUENCE_STEP_LABEL;
       else if (quiz.objective === TYPE3_OBJECTIVE) objectiveText = type3Writing(quiz);
@@ -5141,7 +5165,7 @@
       // Ten combined images are taller than the screen. Keep 「唔啱」 in view
       // for this quiz only. Other quizzes keep the in-flow feedback line.
       if (quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE) feedback.classList.add('q42-fail');
-      if (quiz.objective === CONCEPT_BUBBLES_OBJECTIVE) feedback.classList.add('q43-fail');
+      if (quiz.objective === CONCEPT_BUBBLES_OBJECTIVE || quiz.objective === COMBINED_MEANING_OBJECTIVE) feedback.classList.add('q43-fail');
       const fb = quiz.feedback || {};
       if (fb.on_wrong === 'show_correct' || fb.on_wrong === 'show_correct_box' || fb.on_wrong === 'show_correct_sequence') {
         // stay on slide; user can retry
@@ -8142,8 +8166,12 @@
       if (type === 'palace_hotspot_preview') {
         // The hotspot is already drawn around the locus. No tap handler:
         // a tap on the picture does not grade and does not advance.
-        // click only on 「下一步」, same as the bubble buttons.
-        body.appendChild(el('p', 'instruction', slide.instruction || CONCEPT_BUBBLES_PREVIEW_INSTRUCTION));
+        // click only on the preview button, same as the bubble buttons.
+        // An empty instruction stays off the slide. Q43 still fills its
+        // locked preview sentence before this render.
+        var previewText = slide.instruction;
+        if (previewText == null || previewText === undefined) previewText = CONCEPT_BUBBLES_PREVIEW_INSTRUCTION;
+        if (previewText) body.appendChild(el('p', 'instruction', previewText));
         var previewWrap = el('div', 'tap-wrap q43-palace-preview');
         var previewImg = el('img', 'tap-img');
         var previewSrc = slide.image || '';
@@ -8336,6 +8364,9 @@
     CONCEPT_BUBBLES_INSTRUCTION: CONCEPT_BUBBLES_INSTRUCTION,
     CONCEPT_BUBBLES_FAIL_MESSAGE: CONCEPT_BUBBLES_FAIL_MESSAGE,
     conceptBubbleSlides: conceptBubbleSlides,
+    COMBINED_MEANING_OBJECTIVE: COMBINED_MEANING_OBJECTIVE,
+    COMBINED_MEANING_STEP_LABEL: COMBINED_MEANING_STEP_LABEL,
+    COMBINED_MEANING_REMEMBER_LABEL: COMBINED_MEANING_REMEMBER_LABEL,
     HEAR_TAP_OBJECTIVE: HEAR_TAP_OBJECTIVE,
     HEAR_TAP_STEP_LABEL: HEAR_TAP_STEP_LABEL,
     HEAR_TAP_INSTRUCTION: HEAR_TAP_INSTRUCTION,
