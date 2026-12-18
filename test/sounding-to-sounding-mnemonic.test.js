@@ -360,7 +360,7 @@ test('published 極く quiz keeps the locked slides and stays off the practice g
     assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
   });
   assert.ok(!manifest.quizzes.some(function (meta) { return meta.objective === 'sounding_to_sounding_mnemonic'; }));
-  assert.strictEqual(manifest.quizzes.length, 3);
+  assert.strictEqual(manifest.quizzes.length, 4);
   assert.strictEqual(manifest.quizzes[0].quiz_id, 'pronunciation-contrast-aru-v1');
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.objective === 'cloze_speak_chunk' ||
@@ -388,6 +388,7 @@ test('published 極く quiz keeps the locked slides and stays off the practice g
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
   'q49-goku-sounding-mnemonic-to-combined-image-v1',
   'q50-goku-combined-image-to-meaning-object-v1',
+  'q51-goku-yifa-to-meaning-object-link-v1',
   'pronunciation-contrast-aru-v1',
 ]);
   assert.strictEqual(QuizRunner.audioListenAdvanceLabel(
@@ -420,10 +421,10 @@ test('published 極く quiz keeps the locked slides and stays off the practice g
   assert.ok(report.indexOf('Chunk: id 1') !== -1);
   assert.strictEqual(report.indexOf('極く'), -1);
   assert.strictEqual(report.indexOf(SENTENCE), -1);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261218q50') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261218q51') !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + PREVIOUS_CACHE) === -1);
-  assert.ok(read('group.html').indexOf('css/app.css?v=' + CACHE) !== -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261218q50') !== -1);
+  assert.ok(read('group.html').indexOf('css/app.css?v=20261218q51') !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261218q51') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q42-sounding-to-sounding-mnemonic-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf("quiz.objective === 'sounding_to_sounding_mnemonic'") !== -1);
   const q42How = read('README.md').split('\n').filter(function (line) {

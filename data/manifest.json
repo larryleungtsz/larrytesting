@@ -30,6 +30,16 @@
       "chunk_id": 1,
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
       "file": "data/quizzes/q50-goku-combined-image-to-meaning-object-v1.json"
+    },
+    {
+      "quiz_id": "q51-goku-yifa-to-meaning-object-link-v1",
+      "objective": "yifa_to_meaning_object_link",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 1,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q51-goku-yifa-to-meaning-object-link-v1.json"
     }
   ]
 }
