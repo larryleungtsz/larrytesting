@@ -1342,7 +1342,7 @@ test('路地の stays on disk and keeps the three-bin ship audio', function () {
   assert.strictEqual(manifest.quizzes.length, 2);
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
   'pronunciation-contrast-aru-v1',
-  'q47-goku-native-meaning-to-meaning-object-v1',
+  'q49-goku-sounding-mnemonic-to-combined-image-v1',
 ]);
   [
     'yifa-to-yue-example-goku-v1',
@@ -1908,7 +1908,7 @@ test('気を抜くと stays on disk and keeps the two-pole ship audio', function
     var expectedIds = chunkId === 6
       ? ['pronunciation-contrast-aru-v1']
       : chunkId === 1
-        ? ['q47-goku-native-meaning-to-meaning-object-v1']
+        ? ['q49-goku-sounding-mnemonic-to-combined-image-v1']
         : [];
     assert.deepStrictEqual(rows.map(function (meta) { return meta.quiz_id; }), expectedIds);
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + q45ByChunk[chunkId] + '.json')));

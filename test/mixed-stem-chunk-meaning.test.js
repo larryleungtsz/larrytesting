@@ -263,15 +263,15 @@ test('極く Q40 stays on disk under Soft locks and off the practice group', fun
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   const ids = due.map(function (meta) { return meta.quiz_id; });
   assert.deepStrictEqual(ids, [
-  'q47-goku-native-meaning-to-meaning-object-v1',
+  'q49-goku-sounding-mnemonic-to-combined-image-v1',
   'pronunciation-contrast-aru-v1',
 ]);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261217q47') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261218q49') !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + PREVIOUS_CACHE) === -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261209q39rest9') === -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261209q39ans') === -1);
-  assert.ok(read('index.html').indexOf('js/app.js?v=20261217q47') !== -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261217q47') !== -1);
+  assert.ok(read('index.html').indexOf('js/app.js?v=20261218q49') !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261218q49') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q40-') !== -1 && file.indexOf('mixed-chunk-meaning-') !== -1") !== -1);
   const q40How = read('README.md').split('\n').filter(function (line) {
     return line.indexOf(QUIZ_ID) !== -1 && line.indexOf('點樣運作') !== -1;
@@ -429,7 +429,7 @@ test('nine split Q40 quizzes stay on disk and Q39 stays unregistered', function 
   const ids = manifest.quizzes.map(function (meta) { return meta.quiz_id; });
   assert.deepStrictEqual(ids, [
   'pronunciation-contrast-aru-v1',
-  'q47-goku-native-meaning-to-meaning-object-v1',
+  'q49-goku-sounding-mnemonic-to-combined-image-v1',
 ]);
   assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === QUIZ_ID; }));
   REST.forEach(function (spec) {

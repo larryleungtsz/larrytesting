@@ -381,9 +381,11 @@ test('manifest has no sentence-layer quizzes; a fresh sentence unit is still due
     else assert.strictEqual(q.kind, 'chunk');
   });
   assert.deepStrictEqual(Object.keys(liveObjectives).sort(), [
-    'native_meaning_to_meaning_object',
     'pronunciation_contrast',
+    'sounding_mnemonic_to_combined_image',
   ]);
+  assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'native_meaning_to_meaning_object'; }));
+  assert.deepStrictEqual(schedule.chunk_schedule.native_meaning_to_meaning_object, ['T01']);
   assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'type3_same_utterance'; }));
   assert.deepStrictEqual(schedule.chunk_schedule.type3_same_utterance, ['T01']);
   assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'hear_and_tap'; }));
@@ -404,7 +406,7 @@ test('manifest has no sentence-layer quizzes; a fresh sentence unit is still due
   assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'mixed_sentence_to_yifa_classification'; }));
   assert.deepStrictEqual(manifest.quizzes.map(function (q) { return q.quiz_id; }), [
   'pronunciation-contrast-aru-v1',
-  'q47-goku-native-meaning-to-meaning-object-v1',
+  'q49-goku-sounding-mnemonic-to-combined-image-v1',
 ]);
   [
     'q37-goku-mixed-classify-v1',

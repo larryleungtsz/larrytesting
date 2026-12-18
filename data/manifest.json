@@ -12,14 +12,14 @@
       "file": "data/quizzes/pronunciation-contrast-aru-v1.json"
     },
     {
-      "quiz_id": "q47-goku-native-meaning-to-meaning-object-v1",
-      "objective": "native_meaning_to_meaning_object",
+      "quiz_id": "q49-goku-sounding-mnemonic-to-combined-image-v1",
+      "objective": "sounding_mnemonic_to_combined_image",
       "kind": "chunk",
       "level": 1,
       "variant": 1,
       "chunk_id": 1,
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
-      "file": "data/quizzes/q47-goku-native-meaning-to-meaning-object-v1.json"
+      "file": "data/quizzes/q49-goku-sounding-mnemonic-to-combined-image-v1.json"
     }
   ]
 }

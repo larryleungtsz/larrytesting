@@ -543,6 +543,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     'q45-sukoshidemo-object-description-to-meaning-v1.json',
     'q46-listen-sequence-roji-v1.json',
     'q47-goku-native-meaning-to-meaning-object-v1.json',
+    'q49-goku-sounding-mnemonic-to-combined-image-v1.json',
     'yifa-to-spoken-target-goku-v1.json',
     'yifa-to-yue-example-goku-v1.json',
     'yifa-to-yue-example-semai-v1.json',
@@ -630,7 +631,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
   assert.strictEqual(due.length, 2);
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
   'pronunciation-contrast-aru-v1',
-  'q47-goku-native-meaning-to-meaning-object-v1',
+  'q49-goku-sounding-mnemonic-to-combined-image-v1',
 ]);
   q36Ids.forEach(function (id) {
     assert.ok(due.every(function (meta) { return meta.quiz_id !== id; }), id);
@@ -649,7 +650,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     return Schedule.compareDueQueueItems({ meta: a }, { meta: b });
   });
   assert.deepStrictEqual(practice.map(function (meta) { return meta.quiz_id; }), [
-  'q47-goku-native-meaning-to-meaning-object-v1',
+  'q49-goku-sounding-mnemonic-to-combined-image-v1',
   'pronunciation-contrast-aru-v1',
 ]);
   assert.ok(!practice.some(function (meta) { return meta.objective === 'name_to_spoken_target'; }));
@@ -749,7 +750,7 @@ test('fresh queue is ある Q33; Q7, Q46, Q45, Q44, Q43, Q42, Q41, Q40, Q39, Q38
     return due.map(function (meta) { return meta.quiz_id; });
   }
   const liveQueue = [
-  'q47-goku-native-meaning-to-meaning-object-v1',
+  'q49-goku-sounding-mnemonic-to-combined-image-v1',
   'pronunciation-contrast-aru-v1',
 ];
   assert.deepStrictEqual(queue('fresh'), liveQueue);
@@ -857,7 +858,7 @@ test('fresh queue is ある Q33; Q7, Q46, Q45, Q44, Q43, Q42, Q41, Q40, Q39, Q38
       skipped: false,
     }).length > 0;
   });
-  assert.deepStrictEqual(chunk1Due.map(function (meta) { return meta.quiz_id; }), ['q47-goku-native-meaning-to-meaning-object-v1']);
+  assert.deepStrictEqual(chunk1Due.map(function (meta) { return meta.quiz_id; }), ['q49-goku-sounding-mnemonic-to-combined-image-v1']);
   [
     'q45-goku-object-description-to-meaning-v1',
     'q45-semai-object-description-to-meaning-v1',
