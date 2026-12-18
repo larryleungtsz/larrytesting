@@ -157,6 +157,18 @@
   var COMBINED_MEANING_OBJECTIVE = 'combined_image_to_meaning_object';
   var COMBINED_MEANING_STEP_LABEL = 'combined image → 意思物件';
   var COMBINED_MEANING_REMEMBER_LABEL = '已記住張圖';
+  // Q51. Official objective id is still unlocked. This key is the test-site
+  // runner only. One chunk, 極く. Left column is passage occasion
+  // translations. Right column is shortened Meaning object descriptions.
+  // Each visit draws 4, 5, or 6 pairs, always including this chunk, and
+  // the rest from the other nine chunks of the same passage. The two
+  // columns are shuffled separately. Grade the whole set on 提交 only.
+  // A wrong line stays, names that left translation, and does not reveal
+  // the correct partner. A fully correct submit goes straight on. No
+  // success word and no 下一題 button.
+  var YIFA_LINK_OBJECTIVE = 'yifa_to_meaning_object_link';
+  var YIFA_LINK_STEP_LABEL = 'passage 譯法 → Meaning object 連線';
+  var YIFA_LINK_SUBMIT_LABEL = '提交';
   // Q44. Independent of Q9 type 2 「聽到就撳」. Official objective id is
   // still pending. Each chunk is its own question. Each run draws 2 of 5
   // excerpt-start clips. The prompt is that quiz's target_writing; the
@@ -260,6 +272,7 @@
     sounding_to_sounding_mnemonic: SOUNDING_MNEMONIC_STEP_LABEL,
     concept_bubbles: CONCEPT_BUBBLES_STEP_LABEL,
     combined_image_to_meaning_object: COMBINED_MEANING_STEP_LABEL,
+    yifa_to_meaning_object_link: YIFA_LINK_STEP_LABEL,
     hear_and_tap: HEAR_TAP_STEP_LABEL,
     listen_sequence_training: LISTEN_SEQUENCE_STEP_LABEL,
     type3_same_utterance: TYPE3_STEP_LABEL,
@@ -286,6 +299,7 @@
     if (key === SOUNDING_MNEMONIC_OBJECTIVE) return SOUNDING_MNEMONIC_STEP_LABEL;
     if (key === CONCEPT_BUBBLES_OBJECTIVE) return CONCEPT_BUBBLES_STEP_LABEL;
     if (key === COMBINED_MEANING_OBJECTIVE) return COMBINED_MEANING_STEP_LABEL;
+    if (key === YIFA_LINK_OBJECTIVE) return YIFA_LINK_STEP_LABEL;
     if (key === HEAR_TAP_OBJECTIVE) return HEAR_TAP_STEP_LABEL;
     if (key === TYPE3_OBJECTIVE) return type3Writing(quiz);
     var named = quiz && (quiz.objective_name || quiz.objective_label || quiz.objective_title);
@@ -421,8 +435,17 @@
     return !!(quiz && quiz.objective === COMBINED_MEANING_OBJECTIVE);
   }
 
+  /**
+   * Q51's columns are the occasion translation and the shortened meaning
+   * object. The chunk writing is not the prompt, and the passage sentence
+   * contains that writing, so both stay off the question and off the report.
+   */
+  function concealsYifaMeaningLink(quiz) {
+    return !!(quiz && quiz.objective === YIFA_LINK_OBJECTIVE);
+  }
+
   function hidesChunkText(quiz, ctx) {
-    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz) || concealsClozeSpeak(quiz) || concealsYueExample(quiz) || concealsMixedPick(quiz) || concealsSoundingMeaning(quiz) || concealsSoundingMnemonic(quiz) || concealsConceptBubbles(quiz) || concealsObjectDescription(quiz) || concealsNativeMeaning(quiz) || concealsCombinedImage(quiz) || concealsCombinedMeaning(quiz);
+    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz) || concealsClozeSpeak(quiz) || concealsYueExample(quiz) || concealsMixedPick(quiz) || concealsSoundingMeaning(quiz) || concealsSoundingMnemonic(quiz) || concealsConceptBubbles(quiz) || concealsObjectDescription(quiz) || concealsNativeMeaning(quiz) || concealsCombinedImage(quiz) || concealsCombinedMeaning(quiz) || concealsYifaMeaningLink(quiz);
   }
 
   /**
@@ -450,6 +473,7 @@
         quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE ||
         quiz.objective === CONCEPT_BUBBLES_OBJECTIVE ||
         quiz.objective === COMBINED_MEANING_OBJECTIVE ||
+        quiz.objective === YIFA_LINK_OBJECTIVE ||
         quiz.objective === TYPE3_OBJECTIVE ||
         quiz.objective === LISTEN_SEQUENCE_OBJECTIVE)
     );
@@ -2316,6 +2340,103 @@
     }];
   }
 
+  function yifaLinkPair(item) {
+    if (!item) return null;
+    var id = item.id != null ? String(item.id) : '';
+    var left = item.left != null ? String(item.left) : '';
+    var right = item.right != null ? String(item.right) : '';
+    if (!id || !left || !right) return null;
+    return {
+      id: id,
+      chunk: item.chunk != null ? String(item.chunk) : '',
+      chunk_id: item.chunk_id != null ? item.chunk_id : null,
+      left: left,
+      right: right,
+      required: item.required === true,
+    };
+  }
+
+  /**
+   * Q51 draw. group count is 4, 5, or 6. Required pairs stay in. The rest
+   * come from this quiz's own pair list, which is one passage. Left and
+   * right orders are separate shuffles.
+   */
+  function sampleYifaMeaningLink(quiz, random) {
+    var rand = soundingMeaningRng(quiz, random);
+    var required = [];
+    var pool = [];
+    var raw = quiz && Array.isArray(quiz.pairs) ? quiz.pairs : [];
+    raw.forEach(function (item) {
+      var pair = yifaLinkPair(item);
+      if (!pair) return;
+      if (pair.required) required.push(pair);
+      else pool.push(pair);
+    });
+    var counts = [4, 5, 6];
+    if (quiz && Array.isArray(quiz.group_counts) && quiz.group_counts.length) {
+      var parsed = [];
+      quiz.group_counts.forEach(function (n) {
+        var value = Number(n);
+        if (value > 0) parsed.push(value);
+      });
+      if (parsed.length) counts = parsed;
+    }
+    var count = counts[Math.floor(rand() * counts.length)];
+    var need = count - required.length;
+    if (need < 0) need = 0;
+    if (need > pool.length) need = pool.length;
+    var drawn = soundingMeaningShuffle(pool, rand).slice(0, need);
+    var chosen = required.concat(drawn);
+    return {
+      group_count: chosen.length,
+      pairs: chosen,
+      left: soundingMeaningShuffle(chosen, rand),
+      right: soundingMeaningShuffle(chosen, rand),
+    };
+  }
+
+  function yifaMeaningLinkSlides(quiz, random) {
+    var drawn = sampleYifaMeaningLink(quiz, random);
+    var submit = quiz && quiz.submit_label != null && String(quiz.submit_label) !== ''
+      ? String(quiz.submit_label)
+      : YIFA_LINK_SUBMIT_LABEL;
+    return [{
+      type: 'yifa_meaning_link',
+      instruction: '',
+      submit_label: submit,
+      left: drawn.left,
+      right: drawn.right,
+      pair_count: drawn.pairs.length,
+    }];
+  }
+
+  /**
+   * Whole-set grade. Incomplete sets are not graded. A link is correct
+   * only when the left pair id meets the same pair id on the right.
+   */
+  function gradeYifaMeaningLinks(links, pairIds) {
+    var ids = Array.isArray(pairIds) ? pairIds.map(function (id) { return String(id); }) : [];
+    var map = links && typeof links === 'object' ? links : {};
+    var wrongIds = [];
+    var seenRight = {};
+    var filled = 0;
+    ids.forEach(function (id) {
+      var rightId = map[id];
+      if (rightId == null || rightId === '') return;
+      filled += 1;
+      var rightKey = String(rightId);
+      if (seenRight[rightKey]) wrongIds.push(id);
+      seenRight[rightKey] = true;
+      if (rightKey !== id) wrongIds.push(id);
+    });
+    var complete = ids.length > 0 && filled === ids.length && Object.keys(map).length === ids.length;
+    return {
+      complete: complete,
+      correct: complete && wrongIds.length === 0,
+      wrongIds: wrongIds,
+    };
+  }
+
   function prepareSlides(quiz) {
     if (!quiz) return [];
     var slides;
@@ -2333,6 +2454,7 @@
     else if (quiz.objective === COMBINED_IMAGE_OBJECTIVE) slides = soundingMnemonicCombinedSlides(quiz);
     else if (quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE) slides = soundingToMnemonicSlides(quiz);
     else if (quiz.objective === CONCEPT_BUBBLES_OBJECTIVE || quiz.objective === COMBINED_MEANING_OBJECTIVE) slides = conceptBubbleSlides(quiz);
+    else if (quiz.objective === YIFA_LINK_OBJECTIVE) slides = yifaMeaningLinkSlides(quiz);
     else if (quiz.objective === HEAR_TAP_OBJECTIVE) slides = hearTapSlides(quiz);
     else if (quiz.objective === TYPE3_OBJECTIVE) slides = type3GroupAudioSlides(quiz);
     else if (quiz.objective === YUE_EXAMPLE_OBJECTIVE) slides = yifaToYueExampleSlides(quiz);
@@ -5071,6 +5193,7 @@
     let q6Epoch = 0;
     let combinedImageTimer = null;
     let combinedImageEpoch = 0;
+    let linkObserver = null;
     function cancelQ6Next() {
       q6Epoch += 1;
       if (q6NextTimer != null) {
@@ -5130,6 +5253,7 @@
       else if (quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE) objectiveText = SOUNDING_MNEMONIC_STEP_LABEL;
       else if (quiz.objective === CONCEPT_BUBBLES_OBJECTIVE) objectiveText = CONCEPT_BUBBLES_STEP_LABEL;
       else if (quiz.objective === COMBINED_MEANING_OBJECTIVE) objectiveText = COMBINED_MEANING_STEP_LABEL;
+      else if (quiz.objective === YIFA_LINK_OBJECTIVE) objectiveText = YIFA_LINK_STEP_LABEL;
       else if (quiz.objective === HEAR_TAP_OBJECTIVE) objectiveText = HEAR_TAP_STEP_LABEL;
       else if (quiz.objective === LISTEN_SEQUENCE_OBJECTIVE) objectiveText = LISTEN_SEQUENCE_STEP_LABEL;
       else if (quiz.objective === TYPE3_OBJECTIVE) objectiveText = type3Writing(quiz);
@@ -6854,9 +6978,226 @@
       });
     }
 
+    function svgNode(name) {
+      if (document.createElementNS) {
+        return document.createElementNS('http://www.w3.org/2000/svg', name);
+      }
+      return document.createElement(name);
+    }
+
+    function mountYifaMeaningLink(slide) {
+      var instruction = el('p', 'instruction q51-instruction', '');
+      instruction.setAttribute('data-instruction', '');
+      body.appendChild(instruction);
+      var board = el('div', 'q51-board');
+      var leftCol = el('div', 'q51-col q51-left');
+      var rightCol = el('div', 'q51-col q51-right');
+      var svg = svgNode('svg');
+      svg.setAttribute('class', 'q51-lines');
+      svg.setAttribute('aria-hidden', 'true');
+      var leftItems = Array.isArray(slide.left) ? slide.left : [];
+      var rightItems = Array.isArray(slide.right) ? slide.right : [];
+      var leftButtons = [];
+      var rightButtons = [];
+      var leftById = {};
+      var rightById = {};
+      var links = {};
+      var selected = null;
+      var wrongIds = {};
+      var advancing = false;
+      var namesEl = el('div', 'q51-wrong-names');
+      namesEl.hidden = true;
+      leftItems.forEach(function (item) {
+        if (!item) return;
+        var button = el('button', 'btn q51-item', item.left);
+        button.type = 'button';
+        button.setAttribute('data-side', 'left');
+        button.setAttribute('data-pair-id', item.id);
+        leftById[item.id] = button;
+        leftButtons.push(button);
+        leftCol.appendChild(button);
+      });
+      rightItems.forEach(function (item) {
+        if (!item) return;
+        var button = el('button', 'btn q51-item', item.right);
+        button.type = 'button';
+        button.setAttribute('data-side', 'right');
+        button.setAttribute('data-pair-id', item.id);
+        rightById[item.id] = button;
+        rightButtons.push(button);
+        rightCol.appendChild(button);
+      });
+      board.appendChild(leftCol);
+      board.appendChild(rightCol);
+      board.appendChild(svg);
+      body.appendChild(board);
+      body.appendChild(namesEl);
+      var submit = el('button', 'btn btn-primary q51-submit', slide.submit_label || YIFA_LINK_SUBMIT_LABEL);
+      submit.type = 'button';
+      submit.disabled = true;
+      body.appendChild(submit);
+
+      function anchor(node, edge) {
+        if (!node || typeof node.getBoundingClientRect !== 'function') return null;
+        if (typeof board.getBoundingClientRect !== 'function') return null;
+        var itemBox = node.getBoundingClientRect();
+        var boardBox = board.getBoundingClientRect();
+        if (!itemBox || !boardBox || !itemBox.height) return null;
+        return {
+          x: (edge === 'right' ? itemBox.right : itemBox.left) - boardBox.left,
+          y: (itemBox.top + itemBox.height / 2) - boardBox.top,
+        };
+      }
+
+      function clearSvg() {
+        if (svg.children && svg.children.length) {
+          while (svg.children.length) svg.children[0].remove();
+          return;
+        }
+        svg.textContent = '';
+      }
+
+      function paintLinks() {
+        leftButtons.forEach(function (button) {
+          var id = button.getAttribute('data-pair-id');
+          var linked = Object.prototype.hasOwnProperty.call(links, id);
+          if (linked) button.classList.add('linked');
+          else button.classList.remove('linked');
+          if (wrongIds[id]) button.classList.add('q51-wrong');
+          else button.classList.remove('q51-wrong');
+        });
+        rightButtons.forEach(function (button) {
+          var id = button.getAttribute('data-pair-id');
+          var linked = false;
+          var bad = false;
+          Object.keys(links).forEach(function (leftId) {
+            if (links[leftId] !== id) return;
+            linked = true;
+            if (wrongIds[leftId]) bad = true;
+          });
+          if (linked) button.classList.add('linked');
+          else button.classList.remove('linked');
+          if (bad) button.classList.add('q51-wrong');
+          else button.classList.remove('q51-wrong');
+        });
+        clearSvg();
+        Object.keys(links).forEach(function (leftId) {
+          var rightId = links[leftId];
+          var line = svgNode('line');
+          var bad = !!wrongIds[leftId];
+          line.setAttribute('class', bad ? 'q51-line q51-wrong' : 'q51-line');
+          line.setAttribute('data-link-left', leftId);
+          line.setAttribute('data-link-right', rightId);
+          line.setAttribute('stroke', bad ? '#f07178' : '#3d8bfd');
+          line.setAttribute('stroke-width', '3');
+          line.setAttribute('stroke-linecap', 'round');
+          var from = anchor(leftById[leftId], 'right');
+          var to = anchor(rightById[rightId], 'left');
+          if (from && to) {
+            line.setAttribute('x1', String(from.x));
+            line.setAttribute('y1', String(from.y));
+            line.setAttribute('x2', String(to.x));
+            line.setAttribute('y2', String(to.y));
+          }
+          svg.appendChild(line);
+        });
+        submit.disabled = Object.keys(links).length !== leftButtons.length || !leftButtons.length;
+      }
+
+      function clearWrongMarks() {
+        wrongIds = {};
+        namesEl.hidden = true;
+        namesEl.textContent = '';
+      }
+
+      function selectItem(side, id, button) {
+        if (selected && selected.button) selected.button.classList.remove('selected');
+        selected = { side: side, id: id, button: button };
+        button.classList.add('selected');
+      }
+
+      function connect(leftId, rightId) {
+        delete links[leftId];
+        Object.keys(links).forEach(function (otherLeft) {
+          if (links[otherLeft] === rightId) delete links[otherLeft];
+        });
+        links[leftId] = rightId;
+        if (selected && selected.button) selected.button.classList.remove('selected');
+        selected = null;
+        clearWrongMarks();
+        paintLinks();
+      }
+
+      function onItem(side, id, button) {
+        if (advancing) return;
+        if (selected && selected.side === side && selected.id === id) {
+          button.classList.remove('selected');
+          selected = null;
+          return;
+        }
+        if (!selected || selected.side === side) {
+          selectItem(side, id, button);
+          return;
+        }
+        var leftId = side === 'left' ? id : selected.id;
+        var rightId = side === 'right' ? id : selected.id;
+        connect(leftId, rightId);
+      }
+
+      leftButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          onItem('left', button.getAttribute('data-pair-id'), button);
+        });
+      });
+      rightButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          onItem('right', button.getAttribute('data-pair-id'), button);
+        });
+      });
+      submit.addEventListener('click', function () {
+        if (advancing || submit.disabled) return;
+        var pairIds = leftButtons.map(function (button) { return button.getAttribute('data-pair-id'); });
+        var result = gradeYifaMeaningLinks(links, pairIds);
+        if (!result.complete) return;
+        if (result.correct) {
+          advancing = true;
+          clearFeedback();
+          feedback.textContent = '';
+          if (linkObserver) {
+            linkObserver.disconnect();
+            linkObserver = null;
+          }
+          if (hooks.onPass) hooks.onPass(quiz);
+          return;
+        }
+        wrongIds = {};
+        var names = [];
+        result.wrongIds.forEach(function (id) {
+          if (wrongIds[id]) return;
+          wrongIds[id] = true;
+          if (leftById[id]) names.push(leftById[id].textContent);
+        });
+        namesEl.hidden = false;
+        namesEl.textContent = names.join('\n');
+        paintLinks();
+      });
+      paintLinks();
+      if (typeof ResizeObserver === 'function') {
+        if (linkObserver) linkObserver.disconnect();
+        linkObserver = new ResizeObserver(function () { paintLinks(); });
+        linkObserver.observe(board);
+      } else if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(function () { paintLinks(); });
+      }
+    }
+
     function renderSlide() {
       cancelQ6Next();
       cancelCombinedImage();
+      if (linkObserver) {
+        linkObserver.disconnect();
+        linkObserver = null;
+      }
       releaseRecorder();
       releaseSoundingAudio();
       releaseHearTapAudio();
@@ -8201,6 +8542,14 @@
         return;
       }
 
+      if (type === 'yifa_meaning_link') {
+        // Tap one column, then the other. click only, so iPhone Chrome
+        // does not count one tap twice. 提交 grades the whole set once.
+        // Wrong lines stay on this question. A full match leaves at once.
+        mountYifaMeaningLink(slide);
+        return;
+      }
+
       if (type === 'hear_and_tap') {
         // Excerpt-start clip. Tap is judged on file time. A miss slows
         // the next play and floats that speed. 「播放」 restarts at the
@@ -8367,6 +8716,12 @@
     COMBINED_MEANING_OBJECTIVE: COMBINED_MEANING_OBJECTIVE,
     COMBINED_MEANING_STEP_LABEL: COMBINED_MEANING_STEP_LABEL,
     COMBINED_MEANING_REMEMBER_LABEL: COMBINED_MEANING_REMEMBER_LABEL,
+    YIFA_LINK_OBJECTIVE: YIFA_LINK_OBJECTIVE,
+    YIFA_LINK_STEP_LABEL: YIFA_LINK_STEP_LABEL,
+    YIFA_LINK_SUBMIT_LABEL: YIFA_LINK_SUBMIT_LABEL,
+    sampleYifaMeaningLink: sampleYifaMeaningLink,
+    yifaMeaningLinkSlides: yifaMeaningLinkSlides,
+    gradeYifaMeaningLinks: gradeYifaMeaningLinks,
     HEAR_TAP_OBJECTIVE: HEAR_TAP_OBJECTIVE,
     HEAR_TAP_STEP_LABEL: HEAR_TAP_STEP_LABEL,
     HEAR_TAP_INSTRUCTION: HEAR_TAP_INSTRUCTION,

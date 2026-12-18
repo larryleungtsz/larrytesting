@@ -320,6 +320,7 @@ test('Q46 stays on disk and off goku-semai-roji; Q33 stays; Q39–Q45 stay off',
   'pronunciation-contrast-aru-v1',
   'q49-goku-sounding-mnemonic-to-combined-image-v1',
   'q50-goku-combined-image-to-meaning-object-v1',
+  'q51-goku-yifa-to-meaning-object-link-v1',
 ]);
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.quiz_id === QUIZ_ID || meta.objective === 'listen_sequence_training';
@@ -392,6 +393,7 @@ test('Q46 stays on disk and off goku-semai-roji; Q33 stays; Q39–Q45 stay off',
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
   'q49-goku-sounding-mnemonic-to-combined-image-v1',
   'q50-goku-combined-image-to-meaning-object-v1',
+  'q51-goku-yifa-to-meaning-object-link-v1',
   'pronunciation-contrast-aru-v1',
 ]);
   const report = QuizRunner.formatReport(quiz, {
@@ -435,9 +437,9 @@ test('Q46 stays on disk and off goku-semai-roji; Q33 stays; Q39–Q45 stay off',
   const okRule = css.slice(css.indexOf('/* Q46 correct tap'));
   assert.ok(okRule.indexOf('border-color: var(--ok)') !== -1 && okRule.indexOf('border-color: var(--ok)') < 180);
   assert.ok(okRule.indexOf('color: var(--ok)') !== -1 && okRule.indexOf('color: var(--ok)') < 220);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261218q50') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261218q51') !== -1);
   assert.ok(read('group.html').indexOf(PREVIOUS_CACHE) === -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261218q50') !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261218q51') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q46-listen-sequence-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf("return '?v=" + CACHE + "'") !== -1);
   assert.ok(read('js/group.js').indexOf("titleEl.textContent = LISTEN_SEQUENCE_HEADING") !== -1);
