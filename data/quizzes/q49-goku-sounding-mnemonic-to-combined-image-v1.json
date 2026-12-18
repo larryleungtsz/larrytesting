@@ -51,7 +51,7 @@
         "height": 93.75,
         "unit": "percent"
       },
-      "on_correct_message": "啱 下一題",
+      "on_correct_message": "啱",
       "on_correct": "next_prompt"
     },
     {
@@ -93,10 +93,11 @@
     "on_redo_clear_outline": true
   },
   "feedback": {
-    "placement": "bottom_center_pill",
     "wrong": "錯咗",
-    "correct_continue": "啱 下一題",
-    "correct_last": "啱"
+    "wrong_placement": "bottom_center_pill",
+    "correct_mark": "啱",
+    "correct_button": "下一題",
+    "correct_box": "current_prompt_hotspot"
   },
   "notes": [
     "一次一題。只出極く。",
@@ -106,6 +107,6 @@
     "第一提示「綠色尖耳哥布林」只睇哥熱區。哥矩形包住拳矩形，所以撳中拳頭都算啱。",
     "第二提示「超巨型綠色拳頭」只睇拳熱區。同時喺哥矩形入面唔算數。",
     "意思物件溫度計唔係正解。",
-    "答緊嗰陣結合圖冇框。答錯先畫出而家呢個提示嘅框，重做之前收起。"
+    "答緊嗰陣結合圖冇框。答啱畫出而家呢個提示嘅綠色框，圖下面係「啱」同行下面嘅「下一題」，要撳掣先至去。兩個提示都係「啱」，唔會自動跳。答錯浮出「錯咗」並畫出而家呢個提示嘅框，重做之前收起。"
   ]
 }

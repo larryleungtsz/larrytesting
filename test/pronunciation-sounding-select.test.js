@@ -237,8 +237,8 @@ test('ten Q6 quizzes stay on disk and off the manifest', function () {
     assert.strictEqual(freshDue.indexOf(id), -1, id);
     assert.strictEqual(caughtUp.indexOf(id), -1, id);
   });
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261218q49') !== -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261218q49') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261218q49btn') !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261218q49btn') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('sounding-roji-') !== -1 || file.indexOf('sounding-chashu-shittori-') !== -1") !== -1);
   assert.ok(read('data/schedule.json').indexOf(CACHE) === -1);
   const how = read('README.md').split('\n').filter(function (line) {

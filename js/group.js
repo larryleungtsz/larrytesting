@@ -19,8 +19,8 @@
       : Promise.resolve();
   const [groupsRes, manifestRes, scheduleRes] = await Promise.all([
     fetch('data/groups.json'),
-    fetch('data/manifest.json?v=20261218q49'),
-    fetch('data/schedule.json?v=20261218q49'),
+    fetch('data/manifest.json?v=20261218q49btn'),
+    fetch('data/schedule.json?v=20261218q49btn'),
     syncReady,
   ]);
   const groupsData = await groupsRes.json();
@@ -521,8 +521,8 @@
     if (file.indexOf('q44-hear-tap-') !== -1) return '?v=20261216q7step';
     if (file.indexOf('q9-goku-type3-') !== -1 || (file.indexOf('q9-') !== -1 && file.indexOf('-type3-') !== -1)) return '?v=20261216q7step';
     if (file.indexOf('q46-listen-sequence-') !== -1) return '?v=20261216q7step';
-    if (file.indexOf('q47-goku-native-meaning-to-meaning-object-') !== -1) return '?v=20261218q49';
-    if (file.indexOf('q49-goku-sounding-mnemonic-to-combined-image-') !== -1) return '?v=20261218q49';
+    if (file.indexOf('q47-goku-native-meaning-to-meaning-object-') !== -1) return '?v=20261218q49btn';
+    if (file.indexOf('q49-goku-sounding-mnemonic-to-combined-image-') !== -1) return '?v=20261218q49btn';
     if (file.indexOf('sounding-roji-') !== -1 || file.indexOf('sounding-chashu-shittori-') !== -1) return '?v=20261216q7step';
     if (file.indexOf('shadow-05-roji-') !== -1 || file.indexOf('shadow-05-chashu-shittori-') !== -1) return '?v=20261216q7step';
     return '';

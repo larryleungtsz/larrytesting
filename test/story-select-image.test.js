@@ -123,7 +123,7 @@ test('ten official Q5 quizzes stay on disk and off the manifest', function () {
   assert.ok(css.indexOf('q5-img-grid') === -1);
   assert.ok(runner.indexOf("quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE ? 'img-grid q42-img-grid' : 'img-grid'") !== -1);
   assert.ok(css.indexOf('.img-grid {\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: 0.75rem;\n}') !== -1);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261218q49') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261218q49btn') !== -1);
   assert.ok(read('group.html').indexOf('css/app.css?v=' + CACHE) !== -1);
   const how = read('README.md').split('\n').filter(function (line) {
     return line.indexOf('Q5 `story_select_image`') !== -1 && line.indexOf('暫時下架') !== -1;

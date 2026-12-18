@@ -381,13 +381,13 @@ test('ten pick quizzes keep the draft pools and stay off the practice group', fu
   assert.strictEqual(QuizRunner.MIXED_PICK_FAIL_MESSAGE, FAIL);
   assert.strictEqual(QuizRunner.MIXED_PICK_SENSE_LABEL, '譯法');
   assert.ok(read('js/group.js').indexOf(TITLE) !== -1);
-  assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261218q49') !== -1);
+  assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261218q49btn') !== -1);
   ['js/group.js', 'group.html', 'index.html', 'stats.html'].forEach(function (rel) {
     const src = read(rel);
     assert.ok(src.indexOf(CACHE) !== -1, rel);
     assert.strictEqual(src.split(CACHE).join('').indexOf('20261208q37pick'), -1, rel);
   });
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261218q49') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261218q49btn') !== -1);
   assert.ok(read('js/group.js').indexOf("return '?v=" + CACHE + "'") !== -1);
   assert.ok(read('css/app.css').indexOf('.choice { text-align: left; width: 100%; white-space: normal; }') !== -1);
 });
