@@ -469,7 +469,7 @@ test('the shipped Q35 quiz keeps the locked name, instruction, and filename', fu
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), [
-  'q47-goku-native-meaning-to-meaning-object-v1',
+  'q49-goku-sounding-mnemonic-to-combined-image-v1',
   'pronunciation-contrast-aru-v1',
 ]);
   [

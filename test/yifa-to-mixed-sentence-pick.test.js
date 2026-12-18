@@ -78,10 +78,10 @@ const CHUNKS = [
 const PICK_IDS = CHUNKS.map(function (row) { return 'q37-' + row[0] + '-mixed-pick-v2'; });
 const MANIFEST_IDS = [
   'pronunciation-contrast-aru-v1',
-  'q47-goku-native-meaning-to-meaning-object-v1',
+  'q49-goku-sounding-mnemonic-to-combined-image-v1',
 ];
 const PRACTICE_IDS = [
-  'q47-goku-native-meaning-to-meaning-object-v1',
+  'q49-goku-sounding-mnemonic-to-combined-image-v1',
   'pronunciation-contrast-aru-v1',
 ];
 const CLASSIFY_IDS = CHUNKS.map(function (row) { return 'q37-' + row[0] + '-mixed-classify-v1'; });
@@ -381,13 +381,13 @@ test('ten pick quizzes keep the draft pools and stay off the practice group', fu
   assert.strictEqual(QuizRunner.MIXED_PICK_FAIL_MESSAGE, FAIL);
   assert.strictEqual(QuizRunner.MIXED_PICK_SENSE_LABEL, '譯法');
   assert.ok(read('js/group.js').indexOf(TITLE) !== -1);
-  assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261217q47') !== -1);
+  assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261218q49') !== -1);
   ['js/group.js', 'group.html', 'index.html', 'stats.html'].forEach(function (rel) {
     const src = read(rel);
     assert.ok(src.indexOf(CACHE) !== -1, rel);
     assert.strictEqual(src.split(CACHE).join('').indexOf('20261208q37pick'), -1, rel);
   });
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261217q47') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261218q49') !== -1);
   assert.ok(read('js/group.js').indexOf("return '?v=" + CACHE + "'") !== -1);
   assert.ok(read('css/app.css').indexOf('.choice { text-align: left; width: 100%; white-space: normal; }') !== -1);
 });

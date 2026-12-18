@@ -649,11 +649,13 @@ header h1 { font-size: 1.35rem; margin: 0; }
 .ext-link { display: inline-block; margin: 0.25rem 0 0.75rem; }
 .quiz-status { color: var(--muted); font-size: 0.85rem; margin-bottom: 0.5rem; }
 .quiz-feedback { min-height: 1.4em; margin-top: 0.5rem; }
-/* Q42/Q43 「唔啱」, Q46 「啱」, and Q44 「播放」 / miss note share one bottom-center pill. */
+/* Q42/Q43 「唔啱」, Q46 「啱」, Q49 「啱」 / 「錯咗」, and Q44 「播放」 / miss note share one bottom-center pill. */
 .quiz-feedback.q42-fail,
 .quiz-feedback.q43-fail,
+.quiz-feedback.q49-fail,
 .quiz-feedback.q46-ok,
 .quiz-feedback.q6-ok,
+.quiz-feedback.q49-ok,
 .hear-tap-play,
 .hear-tap-miss {
   position: fixed;
@@ -677,9 +679,13 @@ header h1 { font-size: 1.35rem; margin: 0; }
   border-color: var(--ok);
   color: var(--ok);
 }
-.quiz-feedback.q6-ok {
+.quiz-feedback.q6-ok,
+.quiz-feedback.q49-ok {
   border-color: var(--ok);
   color: var(--ok);
+}
+.quiz-feedback.q49-fail {
+  color: var(--bad);
 }
 .hear-tap-play {
   pointer-events: auto;

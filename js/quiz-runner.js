@@ -117,6 +117,22 @@
   var NATIVE_MEANING_OBJECTIVE = 'native_meaning_to_meaning_object';
   var NATIVE_MEANING_STEP_LABEL = '母語意思 → 意思物件';
   var NATIVE_MEANING_FAIL_MESSAGE = '唔啱';
+  // Q49. Official objective id is still unlocked. This key is the test-site
+  // runner only. One chunk, 極く. Two prompts on the same combined image.
+  // The prompt is that piece's Q6 short description only. Sounding
+  // characters are not the prompt. Each tap is graded against that
+  // prompt's own hotspot, including when the rectangles overlap.
+  var COMBINED_IMAGE_OBJECTIVE = 'sounding_mnemonic_to_combined_image';
+  var COMBINED_IMAGE_STEP_LABEL = 'Sounding Mnemonic → Combined Image';
+  var COMBINED_IMAGE_INSTRUCTION = '請點圖中相應既物件';
+  var COMBINED_IMAGE_FAIL_MESSAGE = '錯咗';
+  var COMBINED_IMAGE_NEXT_MESSAGE = '啱 下一題';
+  var COMBINED_IMAGE_DONE_MESSAGE = '啱';
+  // Long enough to read the floating pill, then the next prompt or question.
+  var COMBINED_IMAGE_ADVANCE_MS = 800;
+  // Long enough to see the outlined hotspot, then the image is unmarked
+  // again before the same prompt accepts another tap.
+  var COMBINED_IMAGE_REVEAL_MS = 1200;
   // Q42. Official objective id is still pending. This key is the test-site
   // runner only. One chunk, one question, three slides. Independent of Q6
   // pronunciation_sounding_select: that opening label stays its own branch.
@@ -234,6 +250,7 @@
     sounding_to_meaning: SOUNDING_MEANING_STEP_LABEL,
     object_description_to_meaning: OBJECT_DESCRIPTION_STEP_LABEL,
     native_meaning_to_meaning_object: NATIVE_MEANING_STEP_LABEL,
+    sounding_mnemonic_to_combined_image: COMBINED_IMAGE_STEP_LABEL,
     sounding_to_sounding_mnemonic: SOUNDING_MNEMONIC_STEP_LABEL,
     concept_bubbles: CONCEPT_BUBBLES_STEP_LABEL,
     hear_and_tap: HEAR_TAP_STEP_LABEL,
@@ -258,6 +275,7 @@
     if (key === SOUNDING_MEANING_OBJECTIVE) return SOUNDING_MEANING_STEP_LABEL;
     if (key === OBJECT_DESCRIPTION_OBJECTIVE) return OBJECT_DESCRIPTION_STEP_LABEL;
     if (key === NATIVE_MEANING_OBJECTIVE) return NATIVE_MEANING_STEP_LABEL;
+    if (key === COMBINED_IMAGE_OBJECTIVE) return COMBINED_IMAGE_STEP_LABEL;
     if (key === SOUNDING_MNEMONIC_OBJECTIVE) return SOUNDING_MNEMONIC_STEP_LABEL;
     if (key === CONCEPT_BUBBLES_OBJECTIVE) return CONCEPT_BUBBLES_STEP_LABEL;
     if (key === HEAR_TAP_OBJECTIVE) return HEAR_TAP_STEP_LABEL;
@@ -358,6 +376,15 @@
   }
 
   /**
+   * Q49's prompts are the Q6 short descriptions. The chunk writing is not
+   * the prompt, and the passage sentence contains that writing, so both
+   * stay off the question and off the report.
+   */
+  function concealsCombinedImage(quiz) {
+    return !!(quiz && quiz.objective === COMBINED_IMAGE_OBJECTIVE);
+  }
+
+  /**
    * Q42 slide 1 is chunk audio only. The written chunk and the passage
    * sentence both contain that chunk, so they stay off the question and
    * off the report. Combined images on slide 2 are not that writing.
@@ -377,7 +404,7 @@
   }
 
   function hidesChunkText(quiz, ctx) {
-    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz) || concealsClozeSpeak(quiz) || concealsYueExample(quiz) || concealsMixedPick(quiz) || concealsSoundingMeaning(quiz) || concealsSoundingMnemonic(quiz) || concealsConceptBubbles(quiz) || concealsObjectDescription(quiz) || concealsNativeMeaning(quiz);
+    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz) || concealsClozeSpeak(quiz) || concealsYueExample(quiz) || concealsMixedPick(quiz) || concealsSoundingMeaning(quiz) || concealsSoundingMnemonic(quiz) || concealsConceptBubbles(quiz) || concealsObjectDescription(quiz) || concealsNativeMeaning(quiz) || concealsCombinedImage(quiz);
   }
 
   /**
@@ -401,6 +428,7 @@
         quiz.objective === SOUNDING_MEANING_OBJECTIVE ||
         quiz.objective === OBJECT_DESCRIPTION_OBJECTIVE ||
         quiz.objective === NATIVE_MEANING_OBJECTIVE ||
+        quiz.objective === COMBINED_IMAGE_OBJECTIVE ||
         quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE ||
         quiz.objective === CONCEPT_BUBBLES_OBJECTIVE ||
         quiz.objective === TYPE3_OBJECTIVE ||
@@ -2281,6 +2309,7 @@
     else if (quiz.objective === SOUNDING_MEANING_OBJECTIVE) slides = soundingToMeaningSlides(quiz);
     else if (quiz.objective === OBJECT_DESCRIPTION_OBJECTIVE) slides = objectDescriptionToMeaningSlides(quiz);
     else if (quiz.objective === NATIVE_MEANING_OBJECTIVE) slides = nativeMeaningToMeaningObjectSlides(quiz);
+    else if (quiz.objective === COMBINED_IMAGE_OBJECTIVE) slides = soundingMnemonicCombinedSlides(quiz);
     else if (quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE) slides = soundingToMnemonicSlides(quiz);
     else if (quiz.objective === CONCEPT_BUBBLES_OBJECTIVE) slides = conceptBubbleSlides(quiz);
     else if (quiz.objective === HEAR_TAP_OBJECTIVE) slides = hearTapSlides(quiz);
@@ -3727,6 +3756,66 @@
     }];
   }
 
+  /**
+   * A tap is correct only when it is inside this prompt's own rectangle.
+   * Overlap with another prompt, or with the meaning object, is ignored.
+   * Edges are inclusive, same as hitTest.
+   */
+  function gradeCombinedImageTap(point, hotspot) {
+    return pointInHotspot(point, hotspot);
+  }
+
+  /**
+   * Q49. One page, two prompts, one combined image. The slide copies the
+   * short description and that prompt's hotspot only. Sounding characters
+   * stay off the slide. The meaning hotspot is not a target.
+   */
+  function soundingMnemonicCombinedSlides(quiz) {
+    var prompts = [];
+    var list = quiz && Array.isArray(quiz.prompts) ? quiz.prompts : [];
+    list.forEach(function (item) {
+      if (!item) return;
+      var hs = item.hotspot && typeof item.hotspot === 'object' ? item.hotspot : null;
+      var rect = null;
+      if (hs && hs.left != null && hs.top != null && hs.width != null && hs.height != null) {
+        rect = {
+          left: Number(hs.left),
+          top: Number(hs.top),
+          width: Number(hs.width),
+          height: Number(hs.height),
+          unit: 'percent',
+        };
+      }
+      var onward = item.on_correct != null ? String(item.on_correct) : '';
+      var message = item.on_correct_message != null ? String(item.on_correct_message) : '';
+      if (!message) {
+        message = onward === 'next_question' ? COMBINED_IMAGE_DONE_MESSAGE : COMBINED_IMAGE_NEXT_MESSAGE;
+      }
+      prompts.push({
+        id: item.id != null ? String(item.id) : '',
+        prompt: item.prompt != null ? String(item.prompt) : '',
+        hotspot: rect,
+        on_correct: onward || (prompts.length + 1 >= list.length ? 'next_question' : 'next_prompt'),
+        on_correct_message: message,
+      });
+    });
+    var grading = quiz && quiz.grading && typeof quiz.grading === 'object' ? quiz.grading : {};
+    var fail = grading.on_fail_message != null && String(grading.on_fail_message) !== ''
+      ? String(grading.on_fail_message)
+      : COMBINED_IMAGE_FAIL_MESSAGE;
+    var instruction = quiz && quiz.instruction != null && String(quiz.instruction) !== ''
+      ? String(quiz.instruction)
+      : COMBINED_IMAGE_INSTRUCTION;
+    return [{
+      type: 'sounding_mnemonic_combined_tap',
+      instruction: instruction,
+      image: quiz && quiz.image != null ? String(quiz.image) : '',
+      prompts: prompts,
+      fail_message: fail,
+      show_hotspots_while_answering: false,
+    }];
+  }
+
   function bytesToBase64(bytes) {
     var alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
     var out = '';
@@ -4964,11 +5053,20 @@
     let listenSequenceTimer = null;
     let q6NextTimer = null;
     let q6Epoch = 0;
+    let combinedImageTimer = null;
+    let combinedImageEpoch = 0;
     function cancelQ6Next() {
       q6Epoch += 1;
       if (q6NextTimer != null) {
         clearTimeout(q6NextTimer);
         q6NextTimer = null;
+      }
+    }
+    function cancelCombinedImage() {
+      combinedImageEpoch += 1;
+      if (combinedImageTimer != null) {
+        clearTimeout(combinedImageTimer);
+        combinedImageTimer = null;
       }
     }
     function releaseListenSequence() {
@@ -5012,6 +5110,7 @@
       else if (quiz.objective === SOUNDING_MEANING_OBJECTIVE) objectiveText = SOUNDING_MEANING_STEP_LABEL;
       else if (quiz.objective === OBJECT_DESCRIPTION_OBJECTIVE) objectiveText = OBJECT_DESCRIPTION_STEP_LABEL;
       else if (quiz.objective === NATIVE_MEANING_OBJECTIVE) objectiveText = NATIVE_MEANING_STEP_LABEL;
+      else if (quiz.objective === COMBINED_IMAGE_OBJECTIVE) objectiveText = COMBINED_IMAGE_STEP_LABEL;
       else if (quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE) objectiveText = SOUNDING_MNEMONIC_STEP_LABEL;
       else if (quiz.objective === CONCEPT_BUBBLES_OBJECTIVE) objectiveText = CONCEPT_BUBBLES_STEP_LABEL;
       else if (quiz.objective === HEAR_TAP_OBJECTIVE) objectiveText = HEAR_TAP_STEP_LABEL;
@@ -6592,8 +6691,110 @@
       try { audio.currentTime = 0; } catch (errSeek) { /* metadata may not be ready yet */ }
     }
 
+    /**
+     * Q49. Instruction, then only the current Q6 short description, then
+     * the unmarked combined image. A correct tap that is not last floats
+     * 「啱 下一題」 and moves on by itself. The last correct tap floats
+     * 「啱」 and leaves this quiz. A miss floats 「錯咗」, outlines this
+     * prompt's hotspot, then clears that outline before the same prompt
+     * can be answered again. No 「下一題」 button, and no 「正確！」.
+     */
+    function mountCombinedImageTap(slide) {
+      var prompts = Array.isArray(slide.prompts) ? slide.prompts : [];
+      var step = 0;
+      var locked = false;
+      var hint = null;
+      body.appendChild(el('p', 'instruction', slide.instruction || COMBINED_IMAGE_INSTRUCTION));
+      var promptEl = el('p', 'prompt q49-prompt', prompts[0] && prompts[0].prompt ? prompts[0].prompt : '');
+      body.appendChild(promptEl);
+      var wrap = el('div', 'tap-wrap q49-combined');
+      var img = document.createElement('img');
+      var src = slide.image || '';
+      img.src = src;
+      img.alt = '';
+      img.className = 'tap-img';
+      img.draggable = false;
+      img.setAttribute('src', src);
+      img.setAttribute('alt', '');
+      wrap.appendChild(img);
+      body.appendChild(wrap);
+
+      function currentPrompt() {
+        return prompts[step] || null;
+      }
+
+      function clearHint() {
+        if (hint) {
+          hint.remove();
+          hint = null;
+        }
+      }
+
+      function showHint(hotspot) {
+        clearHint();
+        if (!hotspot) return;
+        hint = el('div', 'hotspot-hint q49-hotspot');
+        hint.style.left = hotspot.left + '%';
+        hint.style.top = hotspot.top + '%';
+        hint.style.width = hotspot.width + '%';
+        hint.style.height = hotspot.height + '%';
+        wrap.appendChild(hint);
+      }
+
+      img.addEventListener('click', function (evt) {
+        if (locked) return;
+        var target = currentPrompt();
+        if (!target || !target.hotspot) return;
+        var rect = img.getBoundingClientRect();
+        var point = {
+          x: ((evt.clientX - rect.left) / rect.width) * 100,
+          y: ((evt.clientY - rect.top) / rect.height) * 100,
+        };
+        if (gradeCombinedImageTap(point, target.hotspot)) {
+          locked = true;
+          clearHint();
+          var isLast = target.on_correct === 'next_question' || step + 1 >= prompts.length;
+          feedback.textContent = target.on_correct_message || (isLast ? COMBINED_IMAGE_DONE_MESSAGE : COMBINED_IMAGE_NEXT_MESSAGE);
+          feedback.className = 'quiz-feedback ok q6-ok q49-ok';
+          var token = combinedImageEpoch;
+          if (combinedImageTimer != null) clearTimeout(combinedImageTimer);
+          combinedImageTimer = setTimeout(function () {
+            combinedImageTimer = null;
+            if (token !== combinedImageEpoch || !promptEl.parentNode) return;
+            if (isLast) {
+              if (hooks.onPass) hooks.onPass(quiz);
+              return;
+            }
+            step += 1;
+            var next = currentPrompt();
+            promptEl.textContent = next && next.prompt ? next.prompt : '';
+            clearHint();
+            clearFeedback();
+            locked = false;
+          }, COMBINED_IMAGE_ADVANCE_MS);
+          return;
+        }
+        locked = true;
+        clearHint();
+        feedback.textContent = slide.fail_message || COMBINED_IMAGE_FAIL_MESSAGE;
+        feedback.className = 'quiz-feedback bad q42-fail q49-fail';
+        showHint(target.hotspot);
+        if (hooks.onFail) hooks.onFail(quiz);
+        var missToken = combinedImageEpoch;
+        if (combinedImageTimer != null) clearTimeout(combinedImageTimer);
+        combinedImageTimer = setTimeout(function () {
+          combinedImageTimer = null;
+          if (missToken !== combinedImageEpoch || !promptEl.parentNode) return;
+          clearHint();
+          clearFeedback();
+          locked = false;
+        }, COMBINED_IMAGE_REVEAL_MS);
+      });
+    }
+
     function renderSlide() {
       cancelQ6Next();
+      cancelCombinedImage();
       releaseRecorder();
       releaseSoundingAudio();
       releaseHearTapAudio();
@@ -6876,6 +7077,11 @@
           }
         });
         body.appendChild(wrap);
+        return;
+      }
+
+      if (type === 'sounding_mnemonic_combined_tap') {
+        mountCombinedImageTap(slide);
         return;
       }
 
@@ -8066,6 +8272,16 @@
     NATIVE_MEANING_OBJECTIVE: NATIVE_MEANING_OBJECTIVE,
     NATIVE_MEANING_STEP_LABEL: NATIVE_MEANING_STEP_LABEL,
     NATIVE_MEANING_FAIL_MESSAGE: NATIVE_MEANING_FAIL_MESSAGE,
+    COMBINED_IMAGE_OBJECTIVE: COMBINED_IMAGE_OBJECTIVE,
+    COMBINED_IMAGE_STEP_LABEL: COMBINED_IMAGE_STEP_LABEL,
+    COMBINED_IMAGE_INSTRUCTION: COMBINED_IMAGE_INSTRUCTION,
+    COMBINED_IMAGE_FAIL_MESSAGE: COMBINED_IMAGE_FAIL_MESSAGE,
+    COMBINED_IMAGE_NEXT_MESSAGE: COMBINED_IMAGE_NEXT_MESSAGE,
+    COMBINED_IMAGE_DONE_MESSAGE: COMBINED_IMAGE_DONE_MESSAGE,
+    COMBINED_IMAGE_ADVANCE_MS: COMBINED_IMAGE_ADVANCE_MS,
+    COMBINED_IMAGE_REVEAL_MS: COMBINED_IMAGE_REVEAL_MS,
+    gradeCombinedImageTap: gradeCombinedImageTap,
+    soundingMnemonicCombinedSlides: soundingMnemonicCombinedSlides,
     sampleNativeMeaningToMeaningObject: sampleNativeMeaningToMeaningObject,
     nativeMeaningToMeaningObjectSlides: nativeMeaningToMeaningObjectSlides,
     SOUNDING_MNEMONIC_OBJECTIVE: SOUNDING_MNEMONIC_OBJECTIVE,

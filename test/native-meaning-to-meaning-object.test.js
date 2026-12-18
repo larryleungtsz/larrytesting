@@ -3,7 +3,8 @@
  * One question. The stem is 「極其」. The correct option is the Q3 極く
  * description. Three distractors are drawn from the other nine same-passage
  * Q3 descriptions each time the question is entered.
- * pronunciation-contrast-aru-v1 stays. The second bridge stays off the site.
+ * pronunciation-contrast-aru-v1 stays. Q47 is off the practice list.
+ * The JSON and the runner stay. The second bridge stays off the site.
  *   node test/native-meaning-to-meaning-object.test.js
  */
 'use strict';
@@ -17,7 +18,7 @@ const QuizRunner = require(path.join(root, 'js/quiz-runner.js'));
 const Schedule = require(path.join(root, 'js/schedule.js'));
 
 const QUIZ_ID = 'q47-goku-native-meaning-to-meaning-object-v1';
-const CACHE = '20261217q47';
+const CACHE = '20261218q49';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const STEM = '極其';
 const Q2_TAIL = '請點選與這個詞相關的物件同區域。';
@@ -40,12 +41,13 @@ const DEMO = [
   '一個戴著黑色口罩的石膏人頭雕像，唇前豎著一根白皙的手指，正做出標準的「噓——（靜音）」靜態手勢。',
   '一個長長的深邃木走廊模型，盡頭有一顆發光的紅色目標圓點，邊緣帶有箭頭指著漆黑的最底端。',
 ];
+const LIVE_ID = 'q49-goku-sounding-mnemonic-to-combined-image-v1';
 const MANIFEST_IDS = [
   'pronunciation-contrast-aru-v1',
-  QUIZ_ID,
+  LIVE_ID,
 ];
 const DUE_IDS = [
-  QUIZ_ID,
+  LIVE_ID,
   'pronunciation-contrast-aru-v1',
 ];
 
@@ -206,7 +208,7 @@ function visibleText(rootNode) {
   return parts.join('\n');
 }
 
-test('極く Q47 is on the practice group beside ある Q33', function () {
+test('極く Q47 stays on disk and off the practice group beside ある Q33', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
   const groups = JSON.parse(read('data/groups.json'));
@@ -214,15 +216,19 @@ test('極く Q47 is on the practice group beside ある Q33', function () {
   const raw = read('data/quizzes/' + QUIZ_ID + '.json');
   assert.strictEqual(groups.groups[0].slug, 'goku-semai-roji');
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), MANIFEST_IDS);
-  const q47 = manifest.quizzes[1];
-  assert.strictEqual(q47.quiz_id, QUIZ_ID);
-  assert.strictEqual(q47.objective, 'native_meaning_to_meaning_object');
-  assert.strictEqual(q47.kind, 'chunk');
-  assert.strictEqual(q47.level, 1);
-  assert.strictEqual(q47.variant, 1);
-  assert.strictEqual(q47.chunk_id, 1);
-  assert.strictEqual(q47.sentence, SENTENCE);
-  assert.strictEqual(q47.file, 'data/quizzes/' + QUIZ_ID + '.json');
+  assert.ok(!manifest.quizzes.some(function (meta) {
+    return meta.quiz_id === QUIZ_ID || meta.objective === 'native_meaning_to_meaning_object';
+  }));
+  assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + QUIZ_ID + '.json')));
+  const live = manifest.quizzes[1];
+  assert.strictEqual(live.quiz_id, LIVE_ID);
+  assert.strictEqual(live.objective, 'sounding_mnemonic_to_combined_image');
+  assert.strictEqual(live.kind, 'chunk');
+  assert.strictEqual(live.level, 1);
+  assert.strictEqual(live.variant, 1);
+  assert.strictEqual(live.chunk_id, 1);
+  assert.strictEqual(live.sentence, SENTENCE);
+  assert.strictEqual(live.file, 'data/quizzes/' + LIVE_ID + '.json');
   const aru = manifest.quizzes[0];
   assert.strictEqual(aru.quiz_id, 'pronunciation-contrast-aru-v1');
   assert.strictEqual(aru.objective, 'pronunciation_contrast');
@@ -294,7 +300,7 @@ test('極く Q47 is on the practice group beside ある Q33', function () {
   assert.ok(read('js/group.js').indexOf("file.indexOf('q47-goku-native-meaning-to-meaning-object-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf("return '?v=" + CACHE + "'") !== -1);
   assert.ok(read('group.html').indexOf('js/group.js?v=' + CACHE) !== -1);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261217q47') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261218q49') !== -1);
   assert.ok(read('index.html').indexOf('js/app.js?v=' + CACHE) !== -1);
   assert.ok(read('js/group.js').indexOf("quiz.objective === 'native_meaning_to_meaning_object'") !== -1);
   assert.strictEqual(read('data/pronunciation-analyses.json').indexOf(QUIZ_ID), -1);
@@ -309,6 +315,9 @@ test('極く Q47 is on the practice group beside ある Q33', function () {
   assert.ok(how[0].indexOf(CACHE) !== -1);
   assert.ok(how[0].indexOf('說明文字留空') !== -1);
   assert.ok(how[0].indexOf('未鎖') !== -1);
+  assert.ok(how[0].indexOf('暫時下架') !== -1);
+  assert.ok(how[0].indexOf('冇寫入 `data/manifest.json`') !== -1);
+  assert.ok(read('js/quiz-runner.js').indexOf("var NATIVE_MEANING_OBJECTIVE = 'native_meaning_to_meaning_object'") !== -1);
 });
 
 test('each entry draws exactly three other Q3 descriptions and does not freeze the demo', function () {

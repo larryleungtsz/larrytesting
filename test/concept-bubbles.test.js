@@ -64,10 +64,10 @@ const CHUNKS = [
 const Q43_IDS = CHUNKS.map(function (row) { return 'q43-concept-bubbles-' + row[0] + '-v1'; });
 const LIVE_IDS = [
   'pronunciation-contrast-aru-v1',
-  'q47-goku-native-meaning-to-meaning-object-v1',
+  'q49-goku-sounding-mnemonic-to-combined-image-v1',
 ];
 const DUE_IDS = [
-  'q47-goku-native-meaning-to-meaning-object-v1',
+  'q49-goku-sounding-mnemonic-to-combined-image-v1',
   'pronunciation-contrast-aru-v1',
 ];
 const OFF = [
@@ -323,7 +323,7 @@ test('ten Q43 quizzes stay on disk and off the practice group', function () {
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), DUE_IDS);
-  assert.strictEqual(due[0].quiz_id, 'q47-goku-native-meaning-to-meaning-object-v1');
+  assert.strictEqual(due[0].quiz_id, 'q49-goku-sounding-mnemonic-to-combined-image-v1');
   assert.strictEqual(due[1].quiz_id, 'pronunciation-contrast-aru-v1');
 });
 
@@ -571,10 +571,10 @@ test('iPhone Chrome cache, tap target, and floating 唔啱 style are in the prac
   const css = read('css/app.css');
   const groupJs = read('js/group.js');
   assert.ok(groupHtml.indexOf('viewport-fit=cover') !== -1);
-  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261217q47') !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261218q49') !== -1);
   assert.ok(groupHtml.indexOf('css/app.css?v=' + CACHE) !== -1);
   assert.ok(groupHtml.indexOf(PREVIOUS_CACHE) === -1);
-  assert.ok(groupJs.indexOf('data/manifest.json?v=20261217q47') !== -1);
+  assert.ok(groupJs.indexOf('data/manifest.json?v=20261218q49') !== -1);
   assert.ok(groupJs.indexOf("file.indexOf('q43-concept-bubbles-') !== -1") !== -1);
   assert.ok(groupJs.indexOf("quiz.objective === 'concept_bubbles'") !== -1);
   assert.ok(groupJs.indexOf("firstObjective === 'concept_bubbles'") !== -1);
