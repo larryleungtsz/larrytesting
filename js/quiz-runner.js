@@ -126,10 +126,8 @@
   var COMBINED_IMAGE_STEP_LABEL = 'Sounding Mnemonic → Combined Image';
   var COMBINED_IMAGE_INSTRUCTION = '請點圖中相應既物件';
   var COMBINED_IMAGE_FAIL_MESSAGE = '錯咗';
-  var COMBINED_IMAGE_NEXT_MESSAGE = '啱 下一題';
-  var COMBINED_IMAGE_DONE_MESSAGE = '啱';
-  // Long enough to read the floating pill, then the next prompt or question.
-  var COMBINED_IMAGE_ADVANCE_MS = 800;
+  var COMBINED_IMAGE_OK_MARK = '啱';
+  var COMBINED_IMAGE_NEXT_LABEL = '下一題';
   // Long enough to see the outlined hotspot, then the image is unmarked
   // again before the same prompt accepts another tap.
   var COMBINED_IMAGE_REVEAL_MS = 1200;
@@ -3787,16 +3785,11 @@
         };
       }
       var onward = item.on_correct != null ? String(item.on_correct) : '';
-      var message = item.on_correct_message != null ? String(item.on_correct_message) : '';
-      if (!message) {
-        message = onward === 'next_question' ? COMBINED_IMAGE_DONE_MESSAGE : COMBINED_IMAGE_NEXT_MESSAGE;
-      }
       prompts.push({
         id: item.id != null ? String(item.id) : '',
         prompt: item.prompt != null ? String(item.prompt) : '',
         hotspot: rect,
         on_correct: onward || (prompts.length + 1 >= list.length ? 'next_question' : 'next_prompt'),
-        on_correct_message: message,
       });
     });
     var grading = quiz && quiz.grading && typeof quiz.grading === 'object' ? quiz.grading : {};
@@ -6693,17 +6686,23 @@
 
     /**
      * Q49. Instruction, then only the current Q6 short description, then
-     * the unmarked combined image. A correct tap that is not last floats
-     * 「啱 下一題」 and moves on by itself. The last correct tap floats
-     * 「啱」 and leaves this quiz. A miss floats 「錯咗」, outlines this
-     * prompt's hotspot, then clears that outline before the same prompt
-     * can be answered again. No 「下一題」 button, and no 「正確！」.
+     * the unmarked combined image. A correct tap draws that prompt's
+     * stored rectangle in green and waits. Below the image, 「啱」 sits on
+     * the line above 「下一題」. Both prompts use that same pair. The
+     * button is the only way forward. The first press asks the next
+     * prompt on an unmarked image. The last press leaves this quiz.
+     * A miss still floats 「錯咗」, outlines this prompt's hotspot, then
+     * clears that outline before the same prompt can be answered again.
+     * No 「正確！」.
      */
     function mountCombinedImageTap(slide) {
       var prompts = Array.isArray(slide.prompts) ? slide.prompts : [];
       var step = 0;
       var locked = false;
       var hint = null;
+      var correctBox = null;
+      var correctMark = null;
+      var correctBtn = null;
       body.appendChild(el('p', 'instruction', slide.instruction || COMBINED_IMAGE_INSTRUCTION));
       var promptEl = el('p', 'prompt q49-prompt', prompts[0] && prompts[0].prompt ? prompts[0].prompt : '');
       body.appendChild(promptEl);
@@ -6730,15 +6729,73 @@
         }
       }
 
+      function clearCorrectUi() {
+        if (correctBox) {
+          correctBox.remove();
+          correctBox = null;
+        }
+        if (correctMark) {
+          correctMark.remove();
+          correctMark = null;
+        }
+        if (correctBtn) {
+          correctBtn.remove();
+          correctBtn = null;
+        }
+      }
+
+      function paintBox(hotspot, className) {
+        if (!hotspot) return null;
+        var box = el('div', className);
+        box.style.left = hotspot.left + '%';
+        box.style.top = hotspot.top + '%';
+        box.style.width = hotspot.width + '%';
+        box.style.height = hotspot.height + '%';
+        wrap.appendChild(box);
+        return box;
+      }
+
       function showHint(hotspot) {
         clearHint();
-        if (!hotspot) return;
-        hint = el('div', 'hotspot-hint q49-hotspot');
-        hint.style.left = hotspot.left + '%';
-        hint.style.top = hotspot.top + '%';
-        hint.style.width = hotspot.width + '%';
-        hint.style.height = hotspot.height + '%';
-        wrap.appendChild(hint);
+        hint = paintBox(hotspot, 'hotspot-hint q49-hotspot');
+      }
+
+      function showCorrect(target) {
+        var isLast = target.on_correct === 'next_question' || step + 1 >= prompts.length;
+        locked = true;
+        clearHint();
+        clearCorrectUi();
+        clearFeedback();
+        if (combinedImageTimer != null) {
+          clearTimeout(combinedImageTimer);
+          combinedImageTimer = null;
+        }
+        correctBox = paintBox(target.hotspot, 'hotspot-selected q49-correct-box');
+        correctMark = el('p', 'q49-ok-line', COMBINED_IMAGE_OK_MARK);
+        correctMark.style.color = 'var(--ok)';
+        correctMark.style.fontWeight = '800';
+        correctMark.style.textAlign = 'center';
+        correctMark.style.margin = '0.75rem 0 0.35rem';
+        correctBtn = el('button', 'btn btn-primary q49-next', COMBINED_IMAGE_NEXT_LABEL);
+        correctBtn.type = 'button';
+        correctBtn.style.width = '100%';
+        correctBtn.style.minHeight = '48px';
+        correctBtn.addEventListener('click', function () {
+          if (!correctBtn || !correctBtn.parentNode) return;
+          if (isLast) {
+            if (hooks.onPass) hooks.onPass(quiz);
+            return;
+          }
+          step += 1;
+          var next = currentPrompt();
+          promptEl.textContent = next && next.prompt ? next.prompt : '';
+          clearCorrectUi();
+          clearHint();
+          clearFeedback();
+          locked = false;
+        });
+        body.appendChild(correctMark);
+        body.appendChild(correctBtn);
       }
 
       img.addEventListener('click', function (evt) {
@@ -6751,31 +6808,12 @@
           y: ((evt.clientY - rect.top) / rect.height) * 100,
         };
         if (gradeCombinedImageTap(point, target.hotspot)) {
-          locked = true;
-          clearHint();
-          var isLast = target.on_correct === 'next_question' || step + 1 >= prompts.length;
-          feedback.textContent = target.on_correct_message || (isLast ? COMBINED_IMAGE_DONE_MESSAGE : COMBINED_IMAGE_NEXT_MESSAGE);
-          feedback.className = 'quiz-feedback ok q6-ok q49-ok';
-          var token = combinedImageEpoch;
-          if (combinedImageTimer != null) clearTimeout(combinedImageTimer);
-          combinedImageTimer = setTimeout(function () {
-            combinedImageTimer = null;
-            if (token !== combinedImageEpoch || !promptEl.parentNode) return;
-            if (isLast) {
-              if (hooks.onPass) hooks.onPass(quiz);
-              return;
-            }
-            step += 1;
-            var next = currentPrompt();
-            promptEl.textContent = next && next.prompt ? next.prompt : '';
-            clearHint();
-            clearFeedback();
-            locked = false;
-          }, COMBINED_IMAGE_ADVANCE_MS);
+          showCorrect(target);
           return;
         }
         locked = true;
         clearHint();
+        clearCorrectUi();
         feedback.textContent = slide.fail_message || COMBINED_IMAGE_FAIL_MESSAGE;
         feedback.className = 'quiz-feedback bad q42-fail q49-fail';
         showHint(target.hotspot);
@@ -8276,9 +8314,8 @@
     COMBINED_IMAGE_STEP_LABEL: COMBINED_IMAGE_STEP_LABEL,
     COMBINED_IMAGE_INSTRUCTION: COMBINED_IMAGE_INSTRUCTION,
     COMBINED_IMAGE_FAIL_MESSAGE: COMBINED_IMAGE_FAIL_MESSAGE,
-    COMBINED_IMAGE_NEXT_MESSAGE: COMBINED_IMAGE_NEXT_MESSAGE,
-    COMBINED_IMAGE_DONE_MESSAGE: COMBINED_IMAGE_DONE_MESSAGE,
-    COMBINED_IMAGE_ADVANCE_MS: COMBINED_IMAGE_ADVANCE_MS,
+    COMBINED_IMAGE_OK_MARK: COMBINED_IMAGE_OK_MARK,
+    COMBINED_IMAGE_NEXT_LABEL: COMBINED_IMAGE_NEXT_LABEL,
     COMBINED_IMAGE_REVEAL_MS: COMBINED_IMAGE_REVEAL_MS,
     gradeCombinedImageTap: gradeCombinedImageTap,
     soundingMnemonicCombinedSlides: soundingMnemonicCombinedSlides,

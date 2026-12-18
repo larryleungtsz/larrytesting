@@ -17,13 +17,13 @@ const Schedule = require(path.join(root, 'js/schedule.js'));
 
 const QUIZ_ID = 'q49-goku-sounding-mnemonic-to-combined-image-v1';
 const Q47_ID = 'q47-goku-native-meaning-to-meaning-object-v1';
-const CACHE = '20261218q49';
+const CACHE = '20261218q49btn';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const INSTRUCTION = '請點圖中相應既物件';
 const PROMPT_GO = '綠色尖耳哥布林';
 const PROMPT_FIST = '超巨型綠色拳頭';
-const NEXT = '啱 下一題';
-const DONE = '啱';
+const OK_MARK = '啱';
+const NEXT_LABEL = '下一題';
 const FAIL = '錯咗';
 const IMAGE = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/goku-combined-v1.jpeg';
 const GO = { left: 52.33, top: 5.73, width: 38.37, height: 93.75 };
@@ -156,7 +156,11 @@ function installDom() {
     if (at !== -1) this.parentNode.children.splice(at, 1);
     this.parentNode = null;
   };
-  Node.prototype.click = function () {};
+  Node.prototype.click = function () {
+    (this.listeners.click || []).slice().forEach(function (fn) {
+      fn({ type: 'click', preventDefault: function () {} });
+    });
+  };
   global.document = {
     createElement: function (tag) { return new Node(tag); },
     body: new Node('body'),
@@ -280,10 +284,10 @@ test('極く Q49 is on the practice list and Q47 stays off it', function () {
   assert.deepStrictEqual(quiz.prompts[0].hotspot.top, GO.top);
   assert.deepStrictEqual(quiz.prompts[0].hotspot.width, GO.width);
   assert.deepStrictEqual(quiz.prompts[0].hotspot.height, GO.height);
-  assert.strictEqual(quiz.prompts[0].on_correct_message, NEXT);
+  assert.strictEqual(quiz.prompts[0].on_correct_message, OK_MARK);
   assert.strictEqual(quiz.prompts[1].prompt, PROMPT_FIST);
   assert.strictEqual(quiz.prompts[1].sounding, '拳');
-  assert.strictEqual(quiz.prompts[1].on_correct_message, DONE);
+  assert.strictEqual(quiz.prompts[1].on_correct_message, OK_MARK);
   assert.deepStrictEqual(quiz.prompts[1].hotspot.left, FIST.left);
   assert.deepStrictEqual(quiz.meaning_hotspot.role, 'not_a_target');
   assert.deepStrictEqual(quiz.meaning_hotspot.hotspot.left, MEANING.left);
@@ -325,8 +329,9 @@ test('極く Q49 is on the practice list and Q47 stays off it', function () {
   assert.ok(how[0].indexOf(INSTRUCTION) !== -1);
   assert.ok(how[0].indexOf(PROMPT_GO) !== -1);
   assert.ok(how[0].indexOf(PROMPT_FIST) !== -1);
-  assert.ok(how[0].indexOf(NEXT) !== -1);
-  assert.ok(how[0].indexOf(DONE) !== -1);
+  assert.ok(how[0].indexOf(OK_MARK) !== -1);
+  assert.ok(how[0].indexOf(NEXT_LABEL) !== -1);
+  assert.ok(how[0].indexOf('唔會自動') !== -1);
   assert.ok(how[0].indexOf(FAIL) !== -1);
   assert.ok(how[0].indexOf(CACHE) !== -1);
   assert.ok(how[0].indexOf('暫時下架') !== -1);
@@ -386,30 +391,61 @@ test('the question shows only the short description on an unmarked image', funct
   assert.ok(report.indexOf('Sounding Mnemonic → Combined Image') !== -1, report);
 });
 
-test('a fist tap passes the first prompt and moves on without a button', function () {
+function nextButtons(host) {
+  return findAll(host, function (node) {
+    return node.tagName === 'BUTTON' && node._text === NEXT_LABEL;
+  });
+}
+
+function correctBoxes(host) {
+  return findAll(host, function (node) {
+    return node.className && String(node.className).indexOf('q49-correct-box') !== -1;
+  });
+}
+
+test('a correct first tap keeps the goblin box until 下一題', function () {
   const view = mount();
   tap(view.img, 77.035, 27.605);
-  assert.strictEqual(view.feedback.textContent, NEXT);
-  assert.ok(view.feedback.className.indexOf('q49-ok') !== -1);
-  assert.ok(view.feedback.className.indexOf('q6-ok') !== -1);
+  assert.strictEqual(view.feedback.textContent, '');
   assert.strictEqual(view.passed.n, 0);
   assert.ok(visibleText(view.host).indexOf(PROMPT_GO) !== -1);
+  assert.ok(visibleText(view.host).indexOf(PROMPT_FIST) === -1);
+  const mark = find(view.host, function (node) {
+    return node.className && String(node.className).indexOf('q49-ok-line') !== -1;
+  });
+  assert.strictEqual(mark.textContent, OK_MARK);
+  const button = nextButtons(view.host);
+  assert.strictEqual(button.length, 1);
+  const box = correctBoxes(view.host);
+  assert.strictEqual(box.length, 1);
+  assert.strictEqual(box[0].style.left, GO.left + '%');
+  assert.strictEqual(box[0].style.top, GO.top + '%');
+  assert.strictEqual(box[0].style.width, GO.width + '%');
+  assert.strictEqual(box[0].style.height, GO.height + '%');
   assert.strictEqual(hints(view.host).length, 0);
-  flush(QuizRunner.COMBINED_IMAGE_ADVANCE_MS);
+  tap(view.img, 10, 10);
+  assert.strictEqual(view.passed.n, 0);
+  assert.ok(visibleText(view.host).indexOf(PROMPT_GO) !== -1);
+  assert.strictEqual(correctBoxes(view.host).length, 1);
+  flush(QuizRunner.COMBINED_IMAGE_REVEAL_MS);
+  assert.ok(visibleText(view.host).indexOf(PROMPT_GO) !== -1);
+  assert.strictEqual(view.passed.n, 0);
+  button[0].click();
   assert.strictEqual(view.passed.n, 0);
   assert.ok(visibleText(view.host).indexOf(PROMPT_FIST) !== -1);
   assert.ok(visibleText(view.host).indexOf(PROMPT_GO) === -1);
-  assert.strictEqual(view.feedback.textContent, '');
+  assert.strictEqual(correctBoxes(view.host).length, 0);
   assert.strictEqual(hints(view.host).length, 0);
-  assert.strictEqual(findAll(view.host, function (node) {
-    return node.tagName === 'BUTTON' && node._text && node._text.indexOf('下一題') !== -1;
-  }).length, 0);
+  assert.strictEqual(nextButtons(view.host).length, 0);
+  assert.strictEqual(find(view.host, function (node) {
+    return node.className && String(node.className).indexOf('q49-ok-line') !== -1;
+  }), null);
 });
 
 test('the second prompt ignores the goblin body and accepts only the fist', function () {
   const view = mount();
   tap(view.img, 77.035, 27.605);
-  flush(QuizRunner.COMBINED_IMAGE_ADVANCE_MS);
+  nextButtons(view.host)[0].click();
   tap(view.img, 55, 30);
   assert.strictEqual(view.feedback.textContent, FAIL);
   assert.ok(view.feedback.className.indexOf('q49-fail') !== -1);
@@ -428,11 +464,21 @@ test('the second prompt ignores the goblin body and accepts only the fist', func
   assert.strictEqual(view.feedback.textContent, '');
   assert.ok(visibleText(view.host).indexOf(PROMPT_FIST) !== -1);
   tap(view.img, 77.035, 27.605);
-  assert.strictEqual(view.feedback.textContent, DONE);
-  assert.ok(view.feedback.textContent.indexOf('下一題') === -1);
-  assert.ok(view.feedback.textContent.indexOf('正確') === -1);
+  assert.strictEqual(view.feedback.textContent, '');
   assert.strictEqual(view.passed.n, 0);
-  flush(QuizRunner.COMBINED_IMAGE_ADVANCE_MS);
+  const kept = correctBoxes(view.host);
+  assert.strictEqual(kept.length, 1);
+  assert.strictEqual(kept[0].style.left, FIST.left + '%');
+  assert.strictEqual(kept[0].style.width, FIST.width + '%');
+  assert.strictEqual(kept[0].style.height, FIST.height + '%');
+  const mark = find(view.host, function (node) {
+    return node.className && String(node.className).indexOf('q49-ok-line') !== -1;
+  });
+  assert.strictEqual(mark.textContent, OK_MARK);
+  const button = nextButtons(view.host);
+  assert.strictEqual(button.length, 1);
+  assert.ok(visibleText(view.host).indexOf('正確') === -1);
+  button[0].click();
   assert.strictEqual(view.passed.n, 1);
 });
 
