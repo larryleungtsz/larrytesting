@@ -38,9 +38,11 @@ const CHUNKS = [
 const MANIFEST_IDS = [
   'pronunciation-contrast-aru-v1',
   'q49-goku-sounding-mnemonic-to-combined-image-v1',
+  'q50-goku-combined-image-to-meaning-object-v1',
 ];
 const DUE_IDS = [
   'q49-goku-sounding-mnemonic-to-combined-image-v1',
+  'q50-goku-combined-image-to-meaning-object-v1',
   'pronunciation-contrast-aru-v1',
 ];
 const OFF_PREFIXES = ['q9-', 'q39-', 'q40-', 'q41-', 'q42-', 'q43-', 'q44-'];
@@ -300,8 +302,8 @@ test('ten Q45 quizzes stay on disk and off the practice group', function () {
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), DUE_IDS);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261218q49btn') !== -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261218q49btn') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261218q50') !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261218q50') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q45-') !== -1 && file.indexOf('object-description-to-meaning-') !== -1") !== -1);
   const how = read('README.md').split('\n').filter(function (line) {
     return line.indexOf('Q45 `' + QUIZ_ID + '`') === 0 && line.indexOf('點樣運作') !== -1;

@@ -568,10 +568,12 @@
    * Q37 mixed_sentence_to_yifa_classification, which stays ahead of
    * Q36 yifa_to_yue_example, which stays ahead of Q34
    * yifa_to_spoken_target, which stays ahead of Q33
-   * pronunciation_contrast. Alphabetical localeCompare would put Q33
-   * first. Objectives outside this list, and a listed objective
-   * compared with an unlisted one, keep localeCompare, so unrelated
-   * objectives stay where they were.
+   * pronunciation_contrast. On the same chunk, Q49
+   * sounding_mnemonic_to_combined_image stays ahead of Q50
+   * combined_image_to_meaning_object. Alphabetical localeCompare would
+   * put Q33 first, and would put Q50 ahead of Q49. Objectives outside
+   * this list, and a listed objective compared with an unlisted one,
+   * keep localeCompare, so unrelated objectives stay where they were.
    */
   const OBJECTIVE_PRACTICE_ORDER = [
     'yifa_to_mixed_sentence_pick',
@@ -579,6 +581,8 @@
     'yifa_to_yue_example',
     'yifa_to_spoken_target',
     'pronunciation_contrast',
+    'sounding_mnemonic_to_combined_image',
+    'combined_image_to_meaning_object',
   ];
 
   function compareObjectives(a, b) {

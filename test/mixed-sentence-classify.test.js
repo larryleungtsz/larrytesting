@@ -365,6 +365,7 @@ test('the shipped Q37 quiz keeps the draft draw and stays off the hidden Cantone
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), [
   'q49-goku-sounding-mnemonic-to-combined-image-v1',
+  'q50-goku-combined-image-to-meaning-object-v1',
   'pronunciation-contrast-aru-v1',
 ]);
   [
