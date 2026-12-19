@@ -368,6 +368,7 @@ test('the shipped Q37 quiz keeps the draft draw and stays off the hidden Cantone
   assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), [
   'q54-goku-sounding-mnemonic-to-spoken-japanese-v1',
   'q55-goku-combined-image-to-sounding-short-bubbles-v1',
+  'q56-goku-listen-sounding-pieces-combined-image-v1',
 ]);
   [
     'q37-goku-mixed-classify-v1',

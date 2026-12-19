@@ -18,7 +18,7 @@ const Schedule = require(path.join(root, 'js/schedule.js'));
 const QUIZ_ID = 'q55-goku-combined-image-to-sounding-short-bubbles-v1';
 const Q54_ID = 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1';
 const Q47_ID = 'q47-goku-native-meaning-to-meaning-object-v1';
-const CACHE = '20261220q55';
+const CACHE = '20261220q56';
 const PREVIOUS_CACHE = '20261219q54only';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const INTERNAL_LABEL = 'combined image → sounding 短描述 bubbles';
@@ -47,10 +47,12 @@ const OTHER_CHUNKS = Object.keys(POOL);
 const MANIFEST_IDS = [
   'q54-goku-sounding-mnemonic-to-spoken-japanese-v1',
   'q55-goku-combined-image-to-sounding-short-bubbles-v1',
+  'q56-goku-listen-sounding-pieces-combined-image-v1',
 ];
 const DUE_IDS = [
   'q54-goku-sounding-mnemonic-to-spoken-japanese-v1',
   'q55-goku-combined-image-to-sounding-short-bubbles-v1',
+  'q56-goku-listen-sounding-pieces-combined-image-v1',
 ];
 const OFF_IDS = [
   'pronunciation-contrast-aru-v1',
