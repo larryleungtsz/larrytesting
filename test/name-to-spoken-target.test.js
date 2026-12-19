@@ -472,6 +472,7 @@ test('the shipped Q35 quiz keeps the locked name, instruction, and filename', fu
   'q49-goku-sounding-mnemonic-to-combined-image-v1',
   'q50-goku-combined-image-to-meaning-object-v1',
   'q51-goku-yifa-to-meaning-object-link-v1',
+  'q52-goku-sounding-short-to-sounding-split-link-v1',
   'pronunciation-contrast-aru-v1',
 ]);
   [

@@ -1,0 +1,285 @@
+{
+  "quiz_id": "q52-goku-sounding-short-to-sounding-split-link-v1",
+  "objective": "sounding_short_to_sounding_split_link",
+  "official_objective_id": null,
+  "objective_status": "未鎖",
+  "objective_note": "官方 objective id 未定。sounding_short_to_sounding_split_link 只係測試站 runner 內部鍵，唔好當成官方 id。",
+  "q_number": "Q52",
+  "question_number": 52,
+  "title": "sounding 短描述 → sounding split 連線",
+  "question_title": "sounding 短描述 → sounding split 連線",
+  "direction": "sounding 短描述 → sounding split 連線",
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "passage_slug": "goku-semai-roji",
+  "page_count": 1,
+  "one_chunk_one_item": true,
+  "not_written_to_chunk_quiz_objectives": true,
+  "not_written_to_notion": true,
+  "not_written_to_official_cqo": true,
+  "not_written_to_lucid": true,
+  "not_written_to_miro": true,
+  "not_published_prod_site": true,
+  "soft_test_site_only": true,
+  "chunk": {
+    "id": 1,
+    "text": "極く",
+    "name": "極く",
+    "roman": "goku",
+    "show_on_question": false
+  },
+  "unit": "one_chunk_one_question",
+  "show_chunk_text": false,
+  "show_target_language": false,
+  "instruction": "左邊連去右邊",
+  "instruction_shown": true,
+  "submit_label": "提交",
+  "extra_chunk_counts": [1, 2],
+  "sampling": {
+    "always_include_required": true,
+    "draw_from": "same_passage_only",
+    "never_draw": ["奥に", "極く"],
+    "forbid_together": [["狭い", "店で"]],
+    "include_every_piece_of_drawn_chunk": true,
+    "shuffle_columns": "independent"
+  },
+  "grading": {
+    "grade_on_submit_only": true,
+    "require_all_connected": true,
+    "one_to_one": true,
+    "on_wrong": "mark_wrong_lines_and_name_left",
+    "reveal_correct_pairing": false,
+    "on_correct": "next_question",
+    "success_text": "",
+    "success_button": ""
+  },
+  "chunks": [
+    {
+      "id": "goku",
+      "chunk": "極く",
+      "chunk_id": 1,
+      "required": true,
+      "never_draw": false,
+      "pieces": [
+        {
+          "id": "goku-goblin",
+          "left": "綠色尖耳哥布林",
+          "right": "哥"
+        },
+        {
+          "id": "goku-fist",
+          "left": "超巨型綠色拳頭",
+          "right": "拳"
+        }
+      ]
+    },
+    {
+      "id": "semai",
+      "chunk": "狭い",
+      "chunk_id": 2,
+      "required": false,
+      "never_draw": false,
+      "pieces": [
+        {
+          "id": "semai-snake",
+          "left": "盤起身體、抬高頭的蛇",
+          "right": "蛇"
+        },
+        {
+          "id": "semai-shop",
+          "left": "掛牆小型木製雜貨檔",
+          "right": "賣"
+        }
+      ]
+    },
+    {
+      "id": "rojino",
+      "chunk": "路地の",
+      "chunk_id": 3,
+      "required": false,
+      "never_draw": false,
+      "pieces": [
+        {
+          "id": "rojino-grab",
+          "left": "伸手向高處抓取的動作",
+          "right": "攞"
+        },
+        {
+          "id": "rojino-felt",
+          "left": "向外垂下的流蘇長氈",
+          "right": "氈"
+        },
+        {
+          "id": "rojino-snail",
+          "left": "仰頭向上望的卡通螺",
+          "right": "螺"
+        }
+      ]
+    },
+    {
+      "id": "okuni",
+      "chunk": "奥に",
+      "chunk_id": 4,
+      "required": false,
+      "never_draw": true,
+      "never_draw_note": "奥に shares 拳 with 極く, so this chunk is never drawn.",
+      "pieces": [
+        {
+          "id": "okuni-croc",
+          "left": "站在走廊模型旁的鱷魚",
+          "right": "鱷"
+        },
+        {
+          "id": "okuni-fist",
+          "left": "戴住拳套、握實揮出的拳頭",
+          "right": "拳"
+        },
+        {
+          "id": "okuni-pear",
+          "left": "表情暈眩、身體後傾的卡通梨",
+          "right": "梨"
+        }
+      ]
+    },
+    {
+      "id": "hissorito",
+      "chunk": "ひっそりと",
+      "chunk_id": 5,
+      "required": false,
+      "never_draw": false,
+      "pieces": [
+        {
+          "id": "hissorito-heatlock",
+          "left": "蹲在明火 gas 爐旁、手持鎖鏈的人形",
+          "right": "Heat鎖"
+        },
+        {
+          "id": "hissorito-camel",
+          "left": "身體出現裂紋的駱駝",
+          "right": "裂駝"
+        }
+      ]
+    },
+    {
+      "id": "aru",
+      "chunk": "ある",
+      "chunk_id": 6,
+      "required": false,
+      "never_draw": false,
+      "pieces": [
+        {
+          "id": "aru-roller",
+          "left": "輾過路面的重型壓路機",
+          "right": "壓路"
+        }
+      ]
+    },
+    {
+      "id": "misede",
+      "chunk": "店で",
+      "chunk_id": 7,
+      "required": false,
+      "never_draw": false,
+      "pieces": [
+        {
+          "id": "misede-meat",
+          "left": "一塊未煮的生牛扒",
+          "right": "meat"
+        },
+        {
+          "id": "misede-snake",
+          "left": "盤在石路上、張開嘴的大蛇",
+          "right": "蛇"
+        },
+        {
+          "id": "misede-throw",
+          "left": "拋向店鋪、停在半空的投擲動作",
+          "right": "掟"
+        }
+      ]
+    },
+    {
+      "id": "sukoshidemo",
+      "chunk": "少しでも",
+      "chunk_id": 8,
+      "required": false,
+      "never_draw": false,
+      "pieces": [
+        {
+          "id": "sukoshidemo-squat",
+          "left": "屈膝下蹲的深蹲姿勢",
+          "right": "squat"
+        },
+        {
+          "id": "sukoshidemo-lion",
+          "left": "一隻獅子",
+          "right": "獅"
+        },
+        {
+          "id": "sukoshidemo-nail",
+          "left": "垂直豎立、正被敲打的一粒釘",
+          "right": "釘"
+        },
+        {
+          "id": "sukoshidemo-mill",
+          "left": "放在木座上的石製豆腐磨機",
+          "right": "磨"
+        }
+      ]
+    },
+    {
+      "id": "kiwonukuto",
+      "chunk": "気を抜くと",
+      "chunk_id": 9,
+      "required": false,
+      "never_draw": false,
+      "pieces": [
+        {
+          "id": "kiwonukuto-penguin",
+          "left": "一隻黑白身軀的企鵝",
+          "right": "企鵝"
+        },
+        {
+          "id": "kiwonukuto-roll",
+          "left": "在冰面上不停翻滾滑動的動作",
+          "right": "碌cool"
+        },
+        {
+          "id": "kiwonukuto-bowl",
+          "left": "一碗丼飯",
+          "right": "丼"
+        }
+      ]
+    },
+    {
+      "id": "miotoshiteshimau",
+      "chunk": "見落としてしまう",
+      "chunk_id": 10,
+      "required": false,
+      "never_draw": false,
+      "pieces": [
+        {
+          "id": "miotoshiteshimau-ricegoose",
+          "left": "全身羽毛變成米粒的鵝",
+          "right": "米鵝"
+        },
+        {
+          "id": "miotoshiteshimau-dog",
+          "left": "一隻站立的狗",
+          "right": "dog"
+        },
+        {
+          "id": "miotoshiteshimau-stud",
+          "left": "嘴前端的一粒銀色圓珠",
+          "right": "舌釘"
+        },
+        {
+          "id": "miotoshiteshimau-hybrid",
+          "left": "皮膚偏黑、獅上身馬下身、背部融合光頭男上身的動物",
+          "right": "獅馬烏"
+        }
+      ]
+    }
+  ]
+}

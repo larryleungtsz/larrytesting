@@ -169,6 +169,20 @@
   var YIFA_LINK_OBJECTIVE = 'yifa_to_meaning_object_link';
   var YIFA_LINK_STEP_LABEL = 'passage 譯法 → Meaning object 連線';
   var YIFA_LINK_SUBMIT_LABEL = '提交';
+  // Q52. Official objective id is still unlocked. This key is the test-site
+  // runner only. One chunk, 極く. Left column is sounding short descriptions.
+  // Right column is the sounding split piece. Each visit always includes both
+  // 極く pieces, then draws 1 or 2 extra chunks from the same passage. 奥に
+  // is never drawn. 狭い and 店で are not drawn together, because both have
+  // 蛇. Every piece of a drawn chunk is shown. Columns shuffle separately.
+  // The instruction 左邊連去右邊 is shown in title-sized type. Grade the
+  // whole set on 提交 only. A wrong line stays, names that left short
+  // description, and does not reveal the correct partner. A fully correct
+  // submit goes straight on. No success word and no 下一題 button.
+  var SOUNDING_SPLIT_LINK_OBJECTIVE = 'sounding_short_to_sounding_split_link';
+  var SOUNDING_SPLIT_LINK_STEP_LABEL = 'sounding 短描述 → sounding split 連線';
+  var SOUNDING_SPLIT_LINK_INSTRUCTION = '左邊連去右邊';
+  var SOUNDING_SPLIT_LINK_SUBMIT_LABEL = '提交';
   // Q44. Independent of Q9 type 2 「聽到就撳」. Official objective id is
   // still pending. Each chunk is its own question. Each run draws 2 of 5
   // excerpt-start clips. The prompt is that quiz's target_writing; the
@@ -273,6 +287,7 @@
     concept_bubbles: CONCEPT_BUBBLES_STEP_LABEL,
     combined_image_to_meaning_object: COMBINED_MEANING_STEP_LABEL,
     yifa_to_meaning_object_link: YIFA_LINK_STEP_LABEL,
+    sounding_short_to_sounding_split_link: SOUNDING_SPLIT_LINK_STEP_LABEL,
     hear_and_tap: HEAR_TAP_STEP_LABEL,
     listen_sequence_training: LISTEN_SEQUENCE_STEP_LABEL,
     type3_same_utterance: TYPE3_STEP_LABEL,
@@ -300,6 +315,7 @@
     if (key === CONCEPT_BUBBLES_OBJECTIVE) return CONCEPT_BUBBLES_STEP_LABEL;
     if (key === COMBINED_MEANING_OBJECTIVE) return COMBINED_MEANING_STEP_LABEL;
     if (key === YIFA_LINK_OBJECTIVE) return YIFA_LINK_STEP_LABEL;
+    if (key === SOUNDING_SPLIT_LINK_OBJECTIVE) return SOUNDING_SPLIT_LINK_STEP_LABEL;
     if (key === HEAR_TAP_OBJECTIVE) return HEAR_TAP_STEP_LABEL;
     if (key === TYPE3_OBJECTIVE) return type3Writing(quiz);
     var named = quiz && (quiz.objective_name || quiz.objective_label || quiz.objective_title);
@@ -444,8 +460,18 @@
     return !!(quiz && quiz.objective === YIFA_LINK_OBJECTIVE);
   }
 
+  /**
+   * Q52's columns are the sounding short description and the sounding
+   * split piece. The chunk writing is not the prompt, and the passage
+   * sentence contains that writing, so both stay off the question and
+   * off the report.
+   */
+  function concealsSoundingSplitLink(quiz) {
+    return !!(quiz && quiz.objective === SOUNDING_SPLIT_LINK_OBJECTIVE);
+  }
+
   function hidesChunkText(quiz, ctx) {
-    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz) || concealsClozeSpeak(quiz) || concealsYueExample(quiz) || concealsMixedPick(quiz) || concealsSoundingMeaning(quiz) || concealsSoundingMnemonic(quiz) || concealsConceptBubbles(quiz) || concealsObjectDescription(quiz) || concealsNativeMeaning(quiz) || concealsCombinedImage(quiz) || concealsCombinedMeaning(quiz) || concealsYifaMeaningLink(quiz);
+    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz) || concealsClozeSpeak(quiz) || concealsYueExample(quiz) || concealsMixedPick(quiz) || concealsSoundingMeaning(quiz) || concealsSoundingMnemonic(quiz) || concealsConceptBubbles(quiz) || concealsObjectDescription(quiz) || concealsNativeMeaning(quiz) || concealsCombinedImage(quiz) || concealsCombinedMeaning(quiz) || concealsYifaMeaningLink(quiz) || concealsSoundingSplitLink(quiz);
   }
 
   /**
@@ -474,6 +500,7 @@
         quiz.objective === CONCEPT_BUBBLES_OBJECTIVE ||
         quiz.objective === COMBINED_MEANING_OBJECTIVE ||
         quiz.objective === YIFA_LINK_OBJECTIVE ||
+        quiz.objective === SOUNDING_SPLIT_LINK_OBJECTIVE ||
         quiz.objective === TYPE3_OBJECTIVE ||
         quiz.objective === LISTEN_SEQUENCE_OBJECTIVE)
     );
@@ -2410,6 +2437,115 @@
     }];
   }
 
+  function soundingSplitPiece(item, chunkRow) {
+    if (!item) return null;
+    var id = item.id != null ? String(item.id) : '';
+    var left = item.left != null ? String(item.left) : '';
+    var right = item.right != null ? String(item.right) : '';
+    if (!id || !left || !right) return null;
+    return {
+      id: id,
+      chunk: chunkRow && chunkRow.chunk != null ? String(chunkRow.chunk) : '',
+      chunk_id: chunkRow && chunkRow.chunk_id != null ? chunkRow.chunk_id : null,
+      chunk_key: chunkRow && chunkRow.id != null ? String(chunkRow.id) : '',
+      left: left,
+      right: right,
+      required: !!(chunkRow && chunkRow.required === true),
+    };
+  }
+
+  function soundingSplitChunksConflict(leftKey, rightKey) {
+    return (leftKey === 'semai' && rightKey === 'misede') ||
+      (leftKey === 'misede' && rightKey === 'semai');
+  }
+
+  /**
+   * Q52 draw. Both 極く pieces always stay in. Then 1 or 2 extra chunks
+   * from this quiz's own passage list. 奥に is never drawn. 狭い and 店で
+   * are not drawn together. Every piece of a drawn chunk is included.
+   * Left and right orders are separate shuffles.
+   */
+  function sampleSoundingSplitLink(quiz, random) {
+    var rand = soundingMeaningRng(quiz, random);
+    var required = [];
+    var eligible = [];
+    var raw = quiz && Array.isArray(quiz.chunks) ? quiz.chunks : [];
+    raw.forEach(function (chunkRow) {
+      if (!chunkRow) return;
+      var pieces = [];
+      (Array.isArray(chunkRow.pieces) ? chunkRow.pieces : []).forEach(function (item) {
+        var piece = soundingSplitPiece(item, chunkRow);
+        if (piece) pieces.push(piece);
+      });
+      if (!pieces.length) return;
+      var key = chunkRow.id != null ? String(chunkRow.id) : '';
+      var name = chunkRow.chunk != null ? String(chunkRow.chunk) : '';
+      if (chunkRow.required === true) {
+        required = required.concat(pieces);
+        return;
+      }
+      if (chunkRow.never_draw === true) return;
+      if (name === '奥に' || name === '極く' || key === 'okuni' || key === 'goku') return;
+      eligible.push({
+        id: key,
+        chunk: name,
+        pieces: pieces,
+      });
+    });
+    var counts = [1, 2];
+    if (quiz && Array.isArray(quiz.extra_chunk_counts) && quiz.extra_chunk_counts.length) {
+      var parsed = [];
+      quiz.extra_chunk_counts.forEach(function (n) {
+        var value = Number(n);
+        if (value > 0) parsed.push(value);
+      });
+      if (parsed.length) counts = parsed;
+    }
+    var extraCount = counts[Math.floor(rand() * counts.length)];
+    var shuffled = soundingMeaningShuffle(eligible, rand);
+    var picked = [];
+    var pickedIds = {};
+    shuffled.forEach(function (row) {
+      if (picked.length >= extraCount) return;
+      var blocked = picked.some(function (chosen) {
+        return soundingSplitChunksConflict(chosen.id, row.id);
+      });
+      if (blocked) return;
+      picked.push(row);
+      pickedIds[row.id] = true;
+    });
+    var chosen = required.slice();
+    picked.forEach(function (row) {
+      chosen = chosen.concat(row.pieces);
+    });
+    return {
+      extra_count: extraCount,
+      extra_chunks: picked.map(function (row) { return row.chunk; }),
+      pairs: chosen,
+      left: soundingMeaningShuffle(chosen, rand),
+      right: soundingMeaningShuffle(chosen, rand),
+    };
+  }
+
+  function soundingSplitLinkSlides(quiz, random) {
+    var drawn = sampleSoundingSplitLink(quiz, random);
+    var submit = quiz && quiz.submit_label != null && String(quiz.submit_label) !== ''
+      ? String(quiz.submit_label)
+      : SOUNDING_SPLIT_LINK_SUBMIT_LABEL;
+    var instruction = quiz && quiz.instruction != null && String(quiz.instruction) !== ''
+      ? String(quiz.instruction)
+      : SOUNDING_SPLIT_LINK_INSTRUCTION;
+    return [{
+      type: 'sounding_split_link',
+      instruction: instruction,
+      submit_label: submit,
+      left: drawn.left,
+      right: drawn.right,
+      pair_count: drawn.pairs.length,
+      extra_chunks: drawn.extra_chunks,
+    }];
+  }
+
   /**
    * Whole-set grade. Incomplete sets are not graded. A link is correct
    * only when the left pair id meets the same pair id on the right.
@@ -2455,6 +2591,7 @@
     else if (quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE) slides = soundingToMnemonicSlides(quiz);
     else if (quiz.objective === CONCEPT_BUBBLES_OBJECTIVE || quiz.objective === COMBINED_MEANING_OBJECTIVE) slides = conceptBubbleSlides(quiz);
     else if (quiz.objective === YIFA_LINK_OBJECTIVE) slides = yifaMeaningLinkSlides(quiz);
+    else if (quiz.objective === SOUNDING_SPLIT_LINK_OBJECTIVE) slides = soundingSplitLinkSlides(quiz);
     else if (quiz.objective === HEAR_TAP_OBJECTIVE) slides = hearTapSlides(quiz);
     else if (quiz.objective === TYPE3_OBJECTIVE) slides = type3GroupAudioSlides(quiz);
     else if (quiz.objective === YUE_EXAMPLE_OBJECTIVE) slides = yifaToYueExampleSlides(quiz);
@@ -5254,6 +5391,7 @@
       else if (quiz.objective === CONCEPT_BUBBLES_OBJECTIVE) objectiveText = CONCEPT_BUBBLES_STEP_LABEL;
       else if (quiz.objective === COMBINED_MEANING_OBJECTIVE) objectiveText = COMBINED_MEANING_STEP_LABEL;
       else if (quiz.objective === YIFA_LINK_OBJECTIVE) objectiveText = YIFA_LINK_STEP_LABEL;
+      else if (quiz.objective === SOUNDING_SPLIT_LINK_OBJECTIVE) objectiveText = SOUNDING_SPLIT_LINK_STEP_LABEL;
       else if (quiz.objective === HEAR_TAP_OBJECTIVE) objectiveText = HEAR_TAP_STEP_LABEL;
       else if (quiz.objective === LISTEN_SEQUENCE_OBJECTIVE) objectiveText = LISTEN_SEQUENCE_STEP_LABEL;
       else if (quiz.objective === TYPE3_OBJECTIVE) objectiveText = type3Writing(quiz);
@@ -6986,7 +7124,11 @@
     }
 
     function mountYifaMeaningLink(slide) {
-      var instruction = el('p', 'instruction q51-instruction', '');
+      var instructionText = slide && slide.instruction != null ? String(slide.instruction) : '';
+      var instructionClass = slide && slide.type === 'sounding_split_link'
+        ? 'instruction q52-instruction'
+        : 'instruction q51-instruction';
+      var instruction = el('p', instructionClass, instructionText);
       instruction.setAttribute('data-instruction', '');
       body.appendChild(instruction);
       var board = el('div', 'q51-board');
@@ -8542,7 +8684,7 @@
         return;
       }
 
-      if (type === 'yifa_meaning_link') {
+      if (type === 'yifa_meaning_link' || type === 'sounding_split_link') {
         // Tap one column, then the other. click only, so iPhone Chrome
         // does not count one tap twice. 提交 grades the whole set once.
         // Wrong lines stay on this question. A full match leaves at once.
@@ -8722,6 +8864,12 @@
     sampleYifaMeaningLink: sampleYifaMeaningLink,
     yifaMeaningLinkSlides: yifaMeaningLinkSlides,
     gradeYifaMeaningLinks: gradeYifaMeaningLinks,
+    SOUNDING_SPLIT_LINK_OBJECTIVE: SOUNDING_SPLIT_LINK_OBJECTIVE,
+    SOUNDING_SPLIT_LINK_STEP_LABEL: SOUNDING_SPLIT_LINK_STEP_LABEL,
+    SOUNDING_SPLIT_LINK_INSTRUCTION: SOUNDING_SPLIT_LINK_INSTRUCTION,
+    SOUNDING_SPLIT_LINK_SUBMIT_LABEL: SOUNDING_SPLIT_LINK_SUBMIT_LABEL,
+    sampleSoundingSplitLink: sampleSoundingSplitLink,
+    soundingSplitLinkSlides: soundingSplitLinkSlides,
     HEAR_TAP_OBJECTIVE: HEAR_TAP_OBJECTIVE,
     HEAR_TAP_STEP_LABEL: HEAR_TAP_STEP_LABEL,
     HEAR_TAP_INSTRUCTION: HEAR_TAP_INSTRUCTION,
