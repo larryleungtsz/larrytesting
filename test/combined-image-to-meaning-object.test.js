@@ -18,7 +18,7 @@ const Schedule = require(path.join(root, 'js/schedule.js'));
 const QUIZ_ID = 'q50-goku-combined-image-to-meaning-object-v1';
 const Q49_ID = 'q49-goku-sounding-mnemonic-to-combined-image-v1';
 const Q47_ID = 'q47-goku-native-meaning-to-meaning-object-v1';
-const CACHE = '20261219q53';
+const CACHE = '20261219q54';
 const PREVIOUS_CACHE = '20261218q49btn';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const TITLE = 'combined image → 意思物件';
@@ -48,6 +48,7 @@ const MANIFEST_IDS = [
   Q51_ID,
   'q52-goku-sounding-short-to-sounding-split-link-v1',
   'q53-goku-sounding-object-description-to-sounding-split-v1',
+  'q54-goku-sounding-mnemonic-to-spoken-japanese-v1',
 ];
 const DUE_IDS = [
   Q49_ID,
@@ -55,6 +56,7 @@ const DUE_IDS = [
   Q51_ID,
   'q52-goku-sounding-short-to-sounding-split-link-v1',
   'q53-goku-sounding-object-description-to-sounding-split-v1',
+  'q54-goku-sounding-mnemonic-to-spoken-japanese-v1',
   'pronunciation-contrast-aru-v1',
 ];
 

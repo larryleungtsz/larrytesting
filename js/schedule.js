@@ -573,7 +573,8 @@
    * combined_image_to_meaning_object, which stays ahead of Q51
    * yifa_to_meaning_object_link, which stays ahead of Q52
    * sounding_short_to_sounding_split_link, which stays ahead of Q53
-   * sounding_object_description_to_sounding_split. Alphabetical localeCompare would
+   * sounding_object_description_to_sounding_split, which stays ahead of Q54
+   * sounding_mnemonic_to_spoken_japanese. Alphabetical localeCompare would
    * put Q33 first, and would put Q50 ahead of Q49. Objectives outside
    * this list, and a listed objective compared with an unlisted one,
    * keep localeCompare, so unrelated objectives stay where they were.
@@ -589,6 +590,7 @@
     'yifa_to_meaning_object_link',
     'sounding_short_to_sounding_split_link',
     'sounding_object_description_to_sounding_split',
+    'sounding_mnemonic_to_spoken_japanese',
   ];
 
   function compareObjectives(a, b) {

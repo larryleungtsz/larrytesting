@@ -209,6 +209,28 @@
     '企鵝碌cool丼',
     '米鵝dog舌釘獅馬烏',
   ];
+  // Q54. Official objective id is still unlocked. This key is the test-site
+  // runner only. One chunk, 極く. One screen. The prompt is 哥拳, with no
+  // slash and not split into 哥 and 拳. Instruction is 請讀出對應既日文.
+  // Recording follows Q4/Q7, except there is no model playback. 提交
+  // passes immediately and posts the current take. The written Japanese
+  // stays off the screen. 聽正確答案 plays the official chunk file; after
+  // that playback finishes the label becomes 再聽 and a green 下一題 appears.
+  var SOUNDING_SPEAK_OBJECTIVE = 'sounding_mnemonic_to_spoken_japanese';
+  var SOUNDING_SPEAK_STEP_LABEL = 'sounding mnemonic → 讀出日文';
+  var SOUNDING_SPEAK_PROMPT = '哥拳';
+  var SOUNDING_SPEAK_INSTRUCTION = '請讀出對應既日文';
+  var SOUNDING_SPEAK_AUDIO_URL = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-goku.mp3';
+  var SOUNDING_SPEAK_RECORD_LABEL = '開始錄音';
+  var SOUNDING_SPEAK_STOP_LABEL = '停止錄音';
+  var SOUNDING_SPEAK_REDO_LABEL = '重新錄';
+  var SOUNDING_SPEAK_SUBMIT_LABEL = '提交';
+  var SOUNDING_SPEAK_HEAR_LABEL = '聽正確答案';
+  var SOUNDING_SPEAK_HEAR_AGAIN_LABEL = '再聽';
+  var SOUNDING_SPEAK_NEXT_LABEL = '下一題';
+  var SOUNDING_SPEAK_STATUS_IDLE = '錄音將會分析你嘅語言能力';
+  var SOUNDING_SPEAK_STATUS_REC = '錄音中…';
+  var SOUNDING_SPEAK_STATUS_DONE = '可以重聽自己。錄音將會分析你嘅語言能力';
   // Q44. Independent of Q9 type 2 「聽到就撳」. Official objective id is
   // still pending. Each chunk is its own question. Each run draws 2 of 5
   // excerpt-start clips. The prompt is that quiz's target_writing; the
@@ -315,6 +337,7 @@
     yifa_to_meaning_object_link: YIFA_LINK_STEP_LABEL,
     sounding_short_to_sounding_split_link: SOUNDING_SPLIT_LINK_STEP_LABEL,
     sounding_object_description_to_sounding_split: SOUNDING_SPLIT_CHOICE_STEP_LABEL,
+    sounding_mnemonic_to_spoken_japanese: SOUNDING_SPEAK_STEP_LABEL,
     hear_and_tap: HEAR_TAP_STEP_LABEL,
     listen_sequence_training: LISTEN_SEQUENCE_STEP_LABEL,
     type3_same_utterance: TYPE3_STEP_LABEL,
@@ -344,6 +367,7 @@
     if (key === YIFA_LINK_OBJECTIVE) return YIFA_LINK_STEP_LABEL;
     if (key === SOUNDING_SPLIT_LINK_OBJECTIVE) return SOUNDING_SPLIT_LINK_STEP_LABEL;
     if (key === SOUNDING_SPLIT_CHOICE_OBJECTIVE) return SOUNDING_SPLIT_CHOICE_STEP_LABEL;
+    if (key === SOUNDING_SPEAK_OBJECTIVE) return SOUNDING_SPEAK_STEP_LABEL;
     if (key === HEAR_TAP_OBJECTIVE) return HEAR_TAP_STEP_LABEL;
     if (key === TYPE3_OBJECTIVE) return type3Writing(quiz);
     var named = quiz && (quiz.objective_name || quiz.objective_label || quiz.objective_title);
@@ -508,8 +532,17 @@
     return !!(quiz && quiz.objective === SOUNDING_SPLIT_CHOICE_OBJECTIVE);
   }
 
+  /**
+   * Q54 prompt is the sounding mnemonic 哥拳. The chunk writing is the
+   * spoken answer, and the passage sentence contains that writing, so
+   * both stay off the question and off the report.
+   */
+  function concealsSoundingSpeak(quiz) {
+    return !!(quiz && quiz.objective === SOUNDING_SPEAK_OBJECTIVE);
+  }
+
   function hidesChunkText(quiz, ctx) {
-    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz) || concealsClozeSpeak(quiz) || concealsYueExample(quiz) || concealsMixedPick(quiz) || concealsSoundingMeaning(quiz) || concealsSoundingMnemonic(quiz) || concealsConceptBubbles(quiz) || concealsObjectDescription(quiz) || concealsNativeMeaning(quiz) || concealsCombinedImage(quiz) || concealsCombinedMeaning(quiz) || concealsYifaMeaningLink(quiz) || concealsSoundingSplitLink(quiz) || concealsSoundingSplitChoice(quiz);
+    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz) || concealsClozeSpeak(quiz) || concealsYueExample(quiz) || concealsMixedPick(quiz) || concealsSoundingMeaning(quiz) || concealsSoundingMnemonic(quiz) || concealsConceptBubbles(quiz) || concealsObjectDescription(quiz) || concealsNativeMeaning(quiz) || concealsCombinedImage(quiz) || concealsCombinedMeaning(quiz) || concealsYifaMeaningLink(quiz) || concealsSoundingSplitLink(quiz) || concealsSoundingSplitChoice(quiz) || concealsSoundingSpeak(quiz);
   }
 
   /**
@@ -540,6 +573,7 @@
         quiz.objective === YIFA_LINK_OBJECTIVE ||
         quiz.objective === SOUNDING_SPLIT_LINK_OBJECTIVE ||
         quiz.objective === SOUNDING_SPLIT_CHOICE_OBJECTIVE ||
+        quiz.objective === SOUNDING_SPEAK_OBJECTIVE ||
         quiz.objective === TYPE3_OBJECTIVE ||
         quiz.objective === LISTEN_SEQUENCE_OBJECTIVE)
     );
@@ -2664,6 +2698,37 @@
     ];
   }
 
+  function soundingMnemonicSpeakSlides(quiz) {
+    var chunk = quiz && quiz.chunk && typeof quiz.chunk === 'object' ? quiz.chunk : {};
+    var page = quiz && Array.isArray(quiz.pages) && quiz.pages[0] ? quiz.pages[0] : {};
+    var rules = quiz && quiz.runtime_rules ? quiz.runtime_rules : {};
+    var prompt = SOUNDING_SPEAK_PROMPT;
+    if (quiz && quiz.prompt != null && String(quiz.prompt) !== '') prompt = String(quiz.prompt);
+    else if (page.prompt != null && String(page.prompt) !== '') prompt = String(page.prompt);
+    var audioUrl = SOUNDING_SPEAK_AUDIO_URL;
+    if (chunk.audio_url != null && String(chunk.audio_url) !== '') audioUrl = String(chunk.audio_url);
+    else if (quiz && quiz.chunk_audio_url != null && String(quiz.chunk_audio_url) !== '') {
+      audioUrl = String(quiz.chunk_audio_url);
+    }
+    return [{
+      type: 'sounding_mnemonic_prompt_and_record',
+      prompt: prompt,
+      instruction: page.instruction || rules.instruction || (quiz && quiz.instruction) || SOUNDING_SPEAK_INSTRUCTION,
+      show_name: false,
+      autoplay: false,
+      play_audio_on_prompt: false,
+      play_model_audio_before_recording: false,
+      play_official_chunk_audio_after_recording: false,
+      play_official_chunk_audio_on_pass: false,
+      chunk_audio_url: audioUrl,
+      recording: true,
+      self_check: false,
+      asr: false,
+      scoring: false,
+      check_recording: false,
+    }];
+  }
+
   /**
    * Whole-set grade. Incomplete sets are not graded. A link is correct
    * only when the left pair id meets the same pair id on the right.
@@ -2711,6 +2776,7 @@
     else if (quiz.objective === YIFA_LINK_OBJECTIVE) slides = yifaMeaningLinkSlides(quiz);
     else if (quiz.objective === SOUNDING_SPLIT_LINK_OBJECTIVE) slides = soundingSplitLinkSlides(quiz);
     else if (quiz.objective === SOUNDING_SPLIT_CHOICE_OBJECTIVE) slides = soundingSplitChoiceSlides(quiz);
+    else if (quiz.objective === SOUNDING_SPEAK_OBJECTIVE) slides = soundingMnemonicSpeakSlides(quiz);
     else if (quiz.objective === HEAR_TAP_OBJECTIVE) slides = hearTapSlides(quiz);
     else if (quiz.objective === TYPE3_OBJECTIVE) slides = type3GroupAudioSlides(quiz);
     else if (quiz.objective === YUE_EXAMPLE_OBJECTIVE) slides = yifaToYueExampleSlides(quiz);
@@ -3192,6 +3258,195 @@
       revoke();
       playback.innerHTML = '';
     };
+  }
+
+  /**
+   * Q54 recorder. Same labels and status notes as Q4/Q7, except there is
+   * no model play button and the red 開始錄音 is on screen at open.
+   * Stop is the same button (停止錄音). There is no auto-stop. A finished
+   * take shows 重聽自己, 重新錄, and 提交. 提交 is hidden until the first
+   * finished take. A new take hides 提交 and the previous player only
+   * after recording has started. If the microphone cannot be used, 提交
+   * stays available and there is no take, matching Q4/Q7.
+   */
+  function mountQ54Recorder(parent, spec, onSubmit) {
+    spec = spec || {};
+    var STATUS_IDLE = SOUNDING_SPEAK_STATUS_IDLE;
+    var STATUS_REC = SOUNDING_SPEAK_STATUS_REC;
+    var STATUS_DONE = SOUNDING_SPEAK_STATUS_DONE;
+    var STATUS_UNSUPPORTED = '呢個瀏覽器未支援錄音。可以照讀，然後提交。';
+    var STATUS_NO_MIC = '未開到咪。可以照讀，然後提交。';
+    var STATUS_NO_STOP = '停唔到錄音。可以照讀，然後提交。';
+    var rec = null;
+    var chunks = [];
+    var objectUrl = null;
+    var stream = null;
+    var disposed = false;
+    var arming = false;
+    var hasTake = false;
+    var micBlocked = false;
+    var submitted = false;
+    var finishedTake = null;
+    var targetWord = spec.chunkName != null ? String(spec.chunkName) : '';
+    var promptText = spec.prompt != null ? String(spec.prompt) : SOUNDING_SPEAK_PROMPT;
+    var status = el('p', 'record-status', STATUS_IDLE);
+    var recordBtn = el('button', 'btn q4-record q54-record', SOUNDING_SPEAK_RECORD_LABEL);
+    recordBtn.type = 'button';
+    var playback = el('div', 'record-playback');
+    var recordBox = el('div', 'record-box q4-record-box q54-record-box');
+    var submit = el('button', 'btn btn-primary q4-submit q54-submit', SOUNDING_SPEAK_SUBMIT_LABEL);
+    submit.type = 'button';
+    submit.hidden = true;
+
+    function revoke() {
+      if (objectUrl) {
+        try { URL.revokeObjectURL(objectUrl); } catch (e) { /* already gone */ }
+        objectUrl = null;
+      }
+    }
+
+    function stopTracks() {
+      if (!stream) return;
+      try {
+        stream.getTracks().forEach(function (track) { track.stop(); });
+      } catch (e) { /* ignore */ }
+      stream = null;
+    }
+
+    function showSubmit() {
+      submit.hidden = false;
+    }
+
+    function hideSubmit() {
+      submit.hidden = true;
+    }
+
+    function failMic(msg) {
+      status.textContent = msg;
+      micBlocked = true;
+      recordBtn.textContent = hasTake ? SOUNDING_SPEAK_REDO_LABEL : SOUNDING_SPEAK_RECORD_LABEL;
+      showSubmit();
+    }
+
+    recordBtn.addEventListener('click', function () {
+      if (disposed || arming || submitted) return;
+      if (rec && rec.state === 'recording') {
+        try { rec.stop(); } catch (e) { failMic(STATUS_NO_STOP); }
+        return;
+      }
+      var devices = navigator.mediaDevices;
+      if (!devices || typeof devices.getUserMedia !== 'function' || typeof MediaRecorder === 'undefined') {
+        failMic(STATUS_UNSUPPORTED);
+        return;
+      }
+      arming = true;
+      devices.getUserMedia({ audio: true }).then(function (nextStream) {
+        arming = false;
+        if (disposed) {
+          try { nextStream.getTracks().forEach(function (track) { track.stop(); }); } catch (e) { /* ignore */ }
+          return;
+        }
+        stopTracks();
+        stream = nextStream;
+        var nextRec;
+        try {
+          nextRec = createAudioRecorder(nextStream);
+        } catch (eCreate) {
+          stopTracks();
+          failMic(STATUS_UNSUPPORTED);
+          return;
+        }
+        chunks = [];
+        nextRec.ondataavailable = function (event) {
+          if (event.data && event.data.size) chunks.push(event.data);
+        };
+        nextRec.onstop = function () {
+          var mimeType = nextRec && nextRec.mimeType ? nextRec.mimeType : 'audio/webm';
+          var take = chunks.slice();
+          chunks = [];
+          stopTracks();
+          if (disposed) return;
+          var blob = new Blob(take, { type: mimeType });
+          revoke();
+          objectUrl = URL.createObjectURL(blob);
+          var taken = document.createElement('audio');
+          taken.controls = true;
+          taken.src = objectUrl;
+          playback.appendChild(el('p', 'hint', '重聽自己'));
+          playback.appendChild(taken);
+          status.textContent = STATUS_DONE;
+          recordBtn.textContent = SOUNDING_SPEAK_REDO_LABEL;
+          finishedTake = {
+            blob: blob,
+            mimeType: mimeType,
+            chunkName: targetWord,
+            prompt: promptText,
+            filename: yifaRecordingFilename({
+              qNumber: 'Q54',
+              chunkName: targetWord,
+              nameOnly: true,
+              mimeType: mimeType,
+            }),
+          };
+          hasTake = true;
+          micBlocked = false;
+          showSubmit();
+        };
+        try {
+          nextRec.start();
+        } catch (eStart) {
+          rec = null;
+          stopTracks();
+          failMic(STATUS_NO_MIC);
+          return;
+        }
+        rec = nextRec;
+        hasTake = false;
+        finishedTake = null;
+        micBlocked = false;
+        hideSubmit();
+        revoke();
+        playback.innerHTML = '';
+        recordBtn.textContent = SOUNDING_SPEAK_STOP_LABEL;
+        status.textContent = STATUS_REC;
+      }, function () {
+        arming = false;
+        if (!disposed) failMic(STATUS_NO_MIC);
+      });
+    });
+
+    submit.addEventListener('click', function () {
+      if (submitted || submit.hidden) return;
+      if (!hasTake && !micBlocked) return;
+      submitted = true;
+      var take = hasTake && finishedTake ? finishedTake : null;
+      if (typeof onSubmit === 'function') onSubmit(take);
+    });
+
+    recordBox.appendChild(status);
+    recordBox.appendChild(playback);
+    recordBox.appendChild(recordBtn);
+    parent.appendChild(recordBox);
+    parent.appendChild(submit);
+
+    function dispose() {
+      disposed = true;
+      chunks = [];
+      if (rec && rec.state === 'recording') {
+        rec.ondataavailable = null;
+        var stopped = rec;
+        rec = null;
+        stopped.onstop = function () { stopTracks(); };
+        try { stopped.stop(); } catch (e) { stopTracks(); }
+      } else {
+        stopTracks();
+      }
+      revoke();
+      playback.innerHTML = '';
+    }
+    dispose.box = recordBox;
+    dispose.submit = submit;
+    return dispose;
   }
 
   /**
@@ -4295,7 +4550,8 @@
     var isQ39 = quiz.objective === CLOZE_SPEAK_OBJECTIVE;
     var isQ4 = quiz.objective === 'word_shadowing_025';
     var isQ7 = quiz.objective === 'tone_shadowing_05';
-    if (!isQ34 && !isQ35 && !isQ39 && !isQ4 && !isQ7) return;
+    var isQ54 = quiz.objective === SOUNDING_SPEAK_OBJECTIVE;
+    if (!isQ34 && !isQ35 && !isQ39 && !isQ4 && !isQ7 && !isQ54) return;
     var quizId = quiz.quiz_id == null ? '' : String(quiz.quiz_id);
     var filename = take.filename == null ? '' : String(take.filename);
     if (isQ34) {
@@ -4310,6 +4566,9 @@
     } else if (isQ7) {
       if (quizId.indexOf('shadow-05-') !== 0) return;
       if (filename.indexOf('Q7_') !== 0) return;
+    } else if (isQ54) {
+      if (quizId.indexOf('q54-goku-sounding-mnemonic-to-spoken-japanese-') !== 0) return;
+      if (filename.indexOf('Q54_') !== 0) return;
     } else {
       if (quizId.indexOf('name-to-spoken-target-') !== 0) return;
       if (filename.indexOf('Q35_') !== 0) return;
@@ -4343,6 +4602,10 @@
           payload.q_number = 'Q7';
           payload.objective = 'tone_shadowing_05';
           payload.prompt = take.chunkName == null ? '' : String(take.chunkName);
+        } else if (isQ54) {
+          payload.q_number = quiz.q_number == null ? 'Q54' : String(quiz.q_number);
+          payload.objective = quiz.objective;
+          payload.prompt = take.prompt == null ? '' : String(take.prompt);
         } else {
           payload.q_number = quiz.q_number == null ? 'Q35' : String(quiz.q_number);
           payload.objective = quiz.objective;
@@ -5439,6 +5702,8 @@
     if (typeof document !== 'undefined' && document.body && document.body.classList) {
       if (quiz && quiz.objective === SOUNDING_SPLIT_CHOICE_OBJECTIVE) document.body.classList.add('q53-quiz');
       else document.body.classList.remove('q53-quiz');
+      if (quiz && quiz.objective === SOUNDING_SPEAK_OBJECTIVE) document.body.classList.add('q54-quiz');
+      else document.body.classList.remove('q54-quiz');
     }
     const slides = prepareSlides(quiz);
     let idx = 0;
@@ -5516,6 +5781,7 @@
       else if (quiz.objective === YIFA_LINK_OBJECTIVE) objectiveText = YIFA_LINK_STEP_LABEL;
       else if (quiz.objective === SOUNDING_SPLIT_LINK_OBJECTIVE) objectiveText = SOUNDING_SPLIT_LINK_STEP_LABEL;
       else if (quiz.objective === SOUNDING_SPLIT_CHOICE_OBJECTIVE) objectiveText = SOUNDING_SPLIT_CHOICE_STEP_LABEL;
+      else if (quiz.objective === SOUNDING_SPEAK_OBJECTIVE) objectiveText = SOUNDING_SPEAK_STEP_LABEL;
       else if (quiz.objective === HEAR_TAP_OBJECTIVE) objectiveText = HEAR_TAP_STEP_LABEL;
       else if (quiz.objective === LISTEN_SEQUENCE_OBJECTIVE) objectiveText = LISTEN_SEQUENCE_STEP_LABEL;
       else if (quiz.objective === TYPE3_OBJECTIVE) objectiveText = type3Writing(quiz);
@@ -8635,6 +8901,106 @@
         return;
       }
 
+      if (type === 'sounding_mnemonic_prompt_and_record') {
+        // One screen. Prompt is 哥拳. Instruction is 請讀出對應既日文.
+        // No model playback. Recording follows Q4/Q7. 提交 passes at once,
+        // posts the current take, and does not play the official chunk.
+        // 聽正確答案 plays that file. After playback finishes the label
+        // becomes 再聽 and a green 下一題 appears. The written Japanese
+        // stays off this slide.
+        var speakPrompt = slide.prompt != null ? String(slide.prompt) : SOUNDING_SPEAK_PROMPT;
+        var speakInstruction = slide.instruction != null ? String(slide.instruction) : SOUNDING_SPEAK_INSTRUCTION;
+        var speakChunk = quiz.chunk && typeof quiz.chunk === 'object' ? quiz.chunk : {};
+        var speakName = speakChunk.name || speakChunk.text || '';
+        var speakUi = quiz.recording_ui && typeof quiz.recording_ui === 'object' ? quiz.recording_ui : {};
+        var speakNextLabel = speakUi.continue_label ? String(speakUi.continue_label) : SOUNDING_SPEAK_NEXT_LABEL;
+        var speakCanReplay = !!slide.chunk_audio_url;
+        body.appendChild(el('p', 'prompt q54-prompt', speakPrompt));
+        body.appendChild(el('p', 'instruction q54-instruction', speakInstruction));
+        var speakOfficial = null;
+        if (speakCanReplay) {
+          speakOfficial = document.createElement('audio');
+          speakOfficial.controls = false;
+          speakOfficial.hidden = true;
+          speakOfficial.preload = 'auto';
+          speakOfficial.autoplay = false;
+          speakOfficial.loop = false;
+          speakOfficial.src = slide.chunk_audio_url;
+          speakOfficial.setAttribute('data-official-chunk-audio', '1');
+          speakOfficial.setAttribute('aria-label', SOUNDING_SPEAK_HEAR_LABEL);
+          try { speakOfficial.playsInline = true; } catch (eSpeakInline) { /* ignore */ }
+          try { speakOfficial.setAttribute('playsinline', ''); } catch (eSpeakInlineAttr) { /* ignore */ }
+          if (typeof speakOfficial.load === 'function') {
+            try { speakOfficial.load(); } catch (eSpeakLoad) { /* 聽正確答案 still calls play() */ }
+          }
+        }
+        var speakPassed = false;
+        var speakLeft = false;
+        var speakHeard = false;
+        var speakHearWrap = el('div', 'q54-after-submit cloze-after-submit');
+        speakHearWrap.hidden = true;
+        var speakHearBtn = null;
+        var speakNext = el('button', 'btn q54-next cloze-next', speakNextLabel);
+        speakNext.type = 'button';
+        speakNext.hidden = true;
+        function revealSpeakAfterPlayback() {
+          if (!speakPassed || speakLeft) return;
+          speakHeard = true;
+          if (speakHearBtn) speakHearBtn.textContent = SOUNDING_SPEAK_HEAR_AGAIN_LABEL;
+          speakNext.hidden = false;
+        }
+        if (speakOfficial && typeof speakOfficial.addEventListener === 'function') {
+          speakOfficial.addEventListener('ended', revealSpeakAfterPlayback);
+        }
+        if (speakCanReplay) {
+          speakHearBtn = el('button', 'btn btn-primary q54-hear cloze-hear', SOUNDING_SPEAK_HEAR_LABEL);
+          speakHearBtn.type = 'button';
+          speakHearBtn.addEventListener('click', function () {
+            if (!speakPassed || speakLeft) return;
+            try { replayOfficialChunk(speakOfficial); } catch (eSpeakHear) { /* 再聽 stays after a finished play */ }
+          });
+          speakHearWrap.appendChild(speakHearBtn);
+        }
+        speakHearWrap.appendChild(speakNext);
+        if (speakOfficial) speakHearWrap.appendChild(speakOfficial);
+        speakNext.addEventListener('click', function () {
+          if (!speakPassed || speakLeft) return;
+          if (speakCanReplay && !speakHeard) return;
+          speakLeft = true;
+          if (speakOfficial && typeof speakOfficial.pause === 'function') {
+            try { speakOfficial.pause(); } catch (eSpeakPause) { /* ignore */ }
+          }
+          try {
+            if (typeof global.scrollTo === 'function') global.scrollTo(0, 0);
+          } catch (eSpeakScroll) { /* ignore */ }
+          if (typeof hooks.onLeave === 'function') hooks.onLeave(quiz);
+        });
+        disposeRecorder = mountQ54Recorder(body, {
+          chunkName: speakName,
+          prompt: speakPrompt,
+        }, function (take) {
+          if (speakPassed || speakLeft) return;
+          speakPassed = true;
+          if (disposeRecorder && disposeRecorder.box) disposeRecorder.box.hidden = true;
+          if (disposeRecorder && disposeRecorder.submit) disposeRecorder.submit.hidden = true;
+          speakHearWrap.hidden = false;
+          if (!speakCanReplay) speakNext.hidden = false;
+          var speakFocus = speakHearBtn || speakNext;
+          if (speakFocus && typeof speakFocus.scrollIntoView === 'function') {
+            try {
+              speakFocus.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            } catch (eSpeakFocus) {
+              try { speakFocus.scrollIntoView(false); } catch (eSpeakFocus2) { /* ignore */ }
+            }
+          }
+          releaseRecorder();
+          try { postQ34Completion(quiz, take); } catch (eSpeakPost) { /* relay must not block 提交 */ }
+          if (hooks.onPass) hooks.onPass(quiz);
+        });
+        body.appendChild(speakHearWrap);
+        return;
+      }
+
       if (type === 'cloze_prompt_and_record') {
         // The pure Cantonese cloze is the only prompt. The chunk Name, the
         // translation, and the full gloss stay off this slide. The recorder,
@@ -9062,6 +9428,19 @@
     SOUNDING_SPLIT_CHOICE_POOL: SOUNDING_SPLIT_CHOICE_POOL,
     sampleSoundingSplitChoice: sampleSoundingSplitChoice,
     soundingSplitChoiceSlides: soundingSplitChoiceSlides,
+    SOUNDING_SPEAK_OBJECTIVE: SOUNDING_SPEAK_OBJECTIVE,
+    SOUNDING_SPEAK_STEP_LABEL: SOUNDING_SPEAK_STEP_LABEL,
+    SOUNDING_SPEAK_PROMPT: SOUNDING_SPEAK_PROMPT,
+    SOUNDING_SPEAK_INSTRUCTION: SOUNDING_SPEAK_INSTRUCTION,
+    SOUNDING_SPEAK_AUDIO_URL: SOUNDING_SPEAK_AUDIO_URL,
+    SOUNDING_SPEAK_RECORD_LABEL: SOUNDING_SPEAK_RECORD_LABEL,
+    SOUNDING_SPEAK_STOP_LABEL: SOUNDING_SPEAK_STOP_LABEL,
+    SOUNDING_SPEAK_REDO_LABEL: SOUNDING_SPEAK_REDO_LABEL,
+    SOUNDING_SPEAK_SUBMIT_LABEL: SOUNDING_SPEAK_SUBMIT_LABEL,
+    SOUNDING_SPEAK_HEAR_LABEL: SOUNDING_SPEAK_HEAR_LABEL,
+    SOUNDING_SPEAK_HEAR_AGAIN_LABEL: SOUNDING_SPEAK_HEAR_AGAIN_LABEL,
+    SOUNDING_SPEAK_NEXT_LABEL: SOUNDING_SPEAK_NEXT_LABEL,
+    soundingMnemonicSpeakSlides: soundingMnemonicSpeakSlides,
     HEAR_TAP_OBJECTIVE: HEAR_TAP_OBJECTIVE,
     HEAR_TAP_STEP_LABEL: HEAR_TAP_STEP_LABEL,
     HEAR_TAP_INSTRUCTION: HEAR_TAP_INSTRUCTION,

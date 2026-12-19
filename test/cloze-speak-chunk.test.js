@@ -392,6 +392,7 @@ test('the pure Cantonese cloze stays on disk and off the practice queue for 極�
   'q51-goku-yifa-to-meaning-object-link-v1',
   'q52-goku-sounding-short-to-sounding-split-link-v1',
   'q53-goku-sounding-object-description-to-sounding-split-v1',
+  'q54-goku-sounding-mnemonic-to-spoken-japanese-v1',
 ]);
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + QUIZ_ID + '.json')));
   assert.ok(!manifest.quizzes.some(function (meta) {
@@ -434,6 +435,7 @@ test('the pure Cantonese cloze stays on disk and off the practice queue for 極�
   'q51-goku-yifa-to-meaning-object-link-v1',
   'q52-goku-sounding-short-to-sounding-split-link-v1',
   'q53-goku-sounding-object-description-to-sounding-split-v1',
+  'q54-goku-sounding-mnemonic-to-spoken-japanese-v1',
   'pronunciation-contrast-aru-v1',
 ]);
   const slides = QuizRunner.clozeSpeakSlides(quiz);
@@ -448,13 +450,13 @@ test('the pure Cantonese cloze stays on disk and off the practice queue for 極�
   assert.strictEqual(slides[0].asr, false);
   assert.strictEqual(slides[0].scoring, false);
   assert.strictEqual(QuizRunner.CLOZE_SPEAK_STEP_LABEL, '比1句 → 讀番句 chunk');
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261219q53') !== -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261219q53') !== -1);
-  assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261219q53') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261219q54') !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261219q54') !== -1);
+  assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261219q54') !== -1);
   assert.ok(read('js/group.js').indexOf("return '?v=" + CACHE + "'") !== -1);
   ['group.html', 'index.html', 'stats.html', 'js/group.js'].forEach(function (rel) {
     const src = read(rel);
-    if (rel === 'group.html') assert.ok(src.indexOf('20261219q53') !== -1, rel);
+    if (rel === 'group.html') assert.ok(src.indexOf('20261219q54') !== -1, rel);
     else assert.ok(src.indexOf(CACHE) !== -1, rel);
     assert.ok(src.indexOf('20261209q40rest') === -1, rel);
     assert.ok(src.indexOf('20261209q39hear') === -1, rel);
