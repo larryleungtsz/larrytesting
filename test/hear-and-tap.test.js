@@ -684,6 +684,7 @@ test('nine Q44 quizzes stay on disk and off the practice group', function () {
   'q51-goku-yifa-to-meaning-object-link-v1',
   'q52-goku-sounding-short-to-sounding-split-link-v1',
   'q53-goku-sounding-object-description-to-sounding-split-v1',
+  'q54-goku-sounding-mnemonic-to-spoken-japanese-v1',
 ]);
   const ids = [QUIZ_ID].concat(REST.map(function (spec) { return spec.id; }));
   assert.strictEqual(ids.length, 9);
@@ -732,6 +733,7 @@ test('nine Q44 quizzes stay on disk and off the practice group', function () {
   'q51-goku-yifa-to-meaning-object-link-v1',
   'q52-goku-sounding-short-to-sounding-split-link-v1',
   'q53-goku-sounding-object-description-to-sounding-split-v1',
+  'q54-goku-sounding-mnemonic-to-spoken-japanese-v1',
   'pronunciation-contrast-aru-v1',
 ]);
   const groupJs = read('js/group.js');
@@ -1160,8 +1162,8 @@ test('the play button is a tappable bottom-center pill and the page cache is bum
   assert.ok(playRule.indexOf('pointer-events: auto') !== -1 && playRule.indexOf('pointer-events: auto') < 80);
   assert.ok(playRule.indexOf('touch-action: manipulation') !== -1);
   assert.ok(playRule.indexOf('min-height: 44px') !== -1);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261219q53') !== -1);
-  assert.ok(read('group.html').indexOf('css/app.css?v=20261219q53') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261219q54') !== -1);
+  assert.ok(read('group.html').indexOf('css/app.css?v=20261219q54') !== -1);
   assert.ok(read('group.html').indexOf('20261216q44') === -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q44-hear-tap-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf("return '?v=" + CACHE + "'") !== -1);
