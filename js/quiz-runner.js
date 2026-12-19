@@ -8194,10 +8194,17 @@
         }
       }
 
+      function clearExplainNodes() {
+        namesEl.textContent = '';
+        if (namesEl.children && namesEl.children.length) {
+          while (namesEl.children.length) namesEl.children[0].remove();
+        }
+      }
+
       function clearWrongMarks() {
         wrongIds = {};
         namesEl.hidden = true;
-        namesEl.textContent = '';
+        clearExplainNodes();
         if (q51Review && reviewMode === 'wrong') reviewMode = '';
       }
 
@@ -8206,15 +8213,14 @@
         leftItems.forEach(function (item) {
           if (item && item.id != null) byId[String(item.id)] = item;
         });
-        var blocks = [];
+        clearExplainNodes();
         wrongList.forEach(function (id) {
           var item = byId[id];
           if (!item) return;
-          var pairing = String(item.left || '') + ' → ' + String(item.right || '');
-          var reason = item.reason != null ? String(item.reason) : '';
-          blocks.push(reason ? pairing + '\n' + reason : pairing);
+          var sentence = item.reason != null ? String(item.reason) : '';
+          if (!sentence) return;
+          namesEl.appendChild(el('p', 'q51-wrong-explain-item', sentence));
         });
-        return blocks.join('\n');
       }
 
       function selectItem(side, id, button) {
@@ -8310,7 +8316,9 @@
         namesEl.hidden = false;
         if (q51Review) {
           reviewMode = 'wrong';
-          namesEl.textContent = q51WrongExplain(Object.keys(wrongIds));
+          q51WrongExplain(leftButtons.map(function (button) {
+            return button.getAttribute('data-pair-id');
+          }).filter(function (id) { return wrongIds[id]; }));
         } else {
           namesEl.textContent = names.join('\n');
         }
