@@ -2,14 +2,14 @@
   "generated_at": null,
   "quizzes": [
     {
-      "quiz_id": "yifa-to-yue-example-goku-v1",
-      "objective": "yifa_to_yue_example",
+      "quiz_id": "q59-goku-passage-yifa-to-yue-example-v1",
+      "objective": "passage_yifa_to_yue_example",
       "kind": "chunk",
       "level": 1,
       "variant": 1,
       "chunk_id": 1,
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
-      "file": "data/quizzes/yifa-to-yue-example-goku-v1.json"
+      "file": "data/quizzes/q59-goku-passage-yifa-to-yue-example-v1.json"
     }
   ]
 }

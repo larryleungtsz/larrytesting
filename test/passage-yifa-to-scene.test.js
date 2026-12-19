@@ -19,7 +19,7 @@ const Q54_ID = 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1';
 const Q55_ID = 'q55-goku-combined-image-to-sounding-short-bubbles-v1';
 const Q56_ID = 'q56-goku-listen-sounding-pieces-combined-image-v1';
 const Q57_ID = 'q57-goku-combined-image-to-sounding-object-v1';
-const CACHE = '20261220q36goku';
+const CACHE = '20261220q59';
 const PREVIOUS_CACHE = '20261220q58';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const TITLE = 'passage 譯法 → 場景';
@@ -42,7 +42,7 @@ const POOL = [
   '張緊卻裂開鬆脫的粗麻繩，旁立垂頭草人像',
   '鏡片蒙厚灰的黑框眼鏡，前擺紅叉眼球圖騰',
 ];
-const LIVE_ID = 'yifa-to-yue-example-goku-v1';
+const LIVE_ID = 'q59-goku-passage-yifa-to-yue-example-v1';
 const MANIFEST_IDS = [LIVE_ID];
 const OFF_IDS = [
   QUIZ_ID,
@@ -298,7 +298,7 @@ function wrongOption(view) {
   return choiceButtons(view.host).filter(function (node) { return node._text !== CORRECT; })[0]._text;
 }
 
-test('Q58 stays on disk off the list, and only Q36 極く is live', function () {
+test('Q58 stays on disk off the list, and only Q59 極く is live', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
   const groups = JSON.parse(read('data/groups.json'));
@@ -306,7 +306,7 @@ test('Q58 stays on disk off the list, and only Q36 極く is live', function () 
   assert.strictEqual(groups.groups[0].slug, 'goku-semai-roji');
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), MANIFEST_IDS);
   assert.strictEqual(manifest.quizzes[0].quiz_id, LIVE_ID);
-  assert.strictEqual(manifest.quizzes[0].objective, 'yifa_to_yue_example');
+  assert.strictEqual(manifest.quizzes[0].objective, 'passage_yifa_to_yue_example');
   assert.strictEqual(manifest.quizzes[0].file, 'data/quizzes/' + LIVE_ID + '.json');
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + QUIZ_ID + '.json')));
   assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === QUIZ_ID; }));

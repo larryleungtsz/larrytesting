@@ -599,6 +599,7 @@
     'listen_sounding_pieces_combined_image',
     'combined_image_to_sounding_object',
     'passage_yifa_to_scene',
+    'passage_yifa_to_yue_example',
   ];
 
   function compareObjectives(a, b) {

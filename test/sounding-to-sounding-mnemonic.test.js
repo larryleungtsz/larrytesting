@@ -361,7 +361,7 @@ test('published 極く quiz keeps the locked slides and stays off the practice g
   });
   assert.ok(!manifest.quizzes.some(function (meta) { return meta.objective === 'sounding_to_sounding_mnemonic'; }));
   assert.strictEqual(manifest.quizzes.length, 1);
-  assert.strictEqual(manifest.quizzes[0].quiz_id, 'yifa-to-yue-example-goku-v1');
+  assert.strictEqual(manifest.quizzes[0].quiz_id, 'q59-goku-passage-yifa-to-yue-example-v1');
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.objective === 'cloze_speak_chunk' ||
       meta.objective === 'mixed_stem_to_chunk_meaning' ||
@@ -385,7 +385,7 @@ test('published 極く quiz keeps the locked slides and stays off the practice g
     }).length > 0;
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
-  assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), ['yifa-to-yue-example-goku-v1']);
+  assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), ['q59-goku-passage-yifa-to-yue-example-v1']);
   assert.strictEqual(QuizRunner.audioListenAdvanceLabel(
     { objective: 'pronunciation_sounding_select' },
     { self_check: false },
@@ -416,10 +416,10 @@ test('published 極く quiz keeps the locked slides and stays off the practice g
   assert.ok(report.indexOf('Chunk: id 1') !== -1);
   assert.strictEqual(report.indexOf('極く'), -1);
   assert.strictEqual(report.indexOf(SENTENCE), -1);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220q36goku') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220q59') !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + PREVIOUS_CACHE) === -1);
-  assert.ok(read('group.html').indexOf('css/app.css?v=20261220q36goku') !== -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261220q36goku') !== -1);
+  assert.ok(read('group.html').indexOf('css/app.css?v=20261220q59') !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261220q59') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q42-sounding-to-sounding-mnemonic-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf("quiz.objective === 'sounding_to_sounding_mnemonic'") !== -1);
   const q42How = read('README.md').split('\n').filter(function (line) {

@@ -42,6 +42,10 @@
   // test-site runner only. The learner-facing title does not show it.
   var YUE_EXAMPLE_OBJECTIVE = 'yifa_to_yue_example';
   var YUE_EXAMPLE_STEP_LABEL = '譯法 → 揀返廣東話例子 (Q36)';
+  // Q59 reuses the Q36 interaction. The draft key is not an official id.
+  var PASSAGE_YUE_EXAMPLE_OBJECTIVE = 'passage_yifa_to_yue_example';
+  var PASSAGE_YUE_EXAMPLE_QUIZ_ID = 'q59-goku-passage-yifa-to-yue-example-v1';
+  var PASSAGE_YUE_EXAMPLE_STEP_LABEL = '譯法 → 揀返廣東話例子 (Q59)';
   var MIXED_CLASSIFY_OBJECTIVE = 'mixed_sentence_to_yifa_classification';
   var MIXED_CLASSIFY_STEP_LABEL = '廣日混合句 → 分類去唔同譯法';
   var MIXED_CLASSIFY_INSTRUCTION = '以下混合句分去啱嘅譯法';
@@ -409,6 +413,7 @@
     listen_sequence_training: LISTEN_SEQUENCE_STEP_LABEL,
     type3_same_utterance: TYPE3_STEP_LABEL,
     yifa_to_yue_example: YUE_EXAMPLE_STEP_LABEL,
+    passage_yifa_to_yue_example: PASSAGE_YUE_EXAMPLE_STEP_LABEL,
     yifa_grid_memory_palace: PALACE_STEP_LABEL,
     youglish_listen: 'YouGlish 聆聽',
   };
@@ -420,6 +425,7 @@
   function objectiveDisplay(quiz) {
     var key = quiz && quiz.objective ? String(quiz.objective) : '';
     if (key === YUE_EXAMPLE_OBJECTIVE) return YUE_EXAMPLE_STEP_LABEL;
+    if (key === PASSAGE_YUE_EXAMPLE_OBJECTIVE) return PASSAGE_YUE_EXAMPLE_STEP_LABEL;
     if (key === MIXED_PICK_OBJECTIVE) return MIXED_PICK_STEP_LABEL;
     if (key === PALACE_OBJECTIVE) return PALACE_STEP_LABEL;
     if (key === CLOZE_SPEAK_OBJECTIVE) return CLOZE_SPEAK_STEP_LABEL;
@@ -494,8 +500,25 @@
    * Q36 stem is the translation short name. The Japanese chunk name and
    * the passage sentence stay off the question and off the report.
    */
+  function isYueExampleQuiz(quiz) {
+    if (!quiz) return false;
+    var objective = quiz.objective != null ? String(quiz.objective) : '';
+    if (objective === YUE_EXAMPLE_OBJECTIVE || objective === PASSAGE_YUE_EXAMPLE_OBJECTIVE) return true;
+    if (quiz.q_number === 'Q59') return true;
+    if (String(quiz.quiz_id || '') === PASSAGE_YUE_EXAMPLE_QUIZ_ID) return true;
+    return false;
+  }
+
+  function yueExampleStepLabel(quiz) {
+    if (!quiz) return YUE_EXAMPLE_STEP_LABEL;
+    if (quiz.q_number === 'Q59') return PASSAGE_YUE_EXAMPLE_STEP_LABEL;
+    if (quiz.objective === PASSAGE_YUE_EXAMPLE_OBJECTIVE) return PASSAGE_YUE_EXAMPLE_STEP_LABEL;
+    if (String(quiz.quiz_id || '') === PASSAGE_YUE_EXAMPLE_QUIZ_ID) return PASSAGE_YUE_EXAMPLE_STEP_LABEL;
+    return YUE_EXAMPLE_STEP_LABEL;
+  }
+
   function concealsYueExample(quiz) {
-    return !!(quiz && quiz.objective === YUE_EXAMPLE_OBJECTIVE);
+    return isYueExampleQuiz(quiz);
   }
 
   /**
@@ -677,7 +700,7 @@
         quiz.objective === 'yifa_to_spoken_target' ||
         quiz.objective === 'name_to_spoken_target' ||
         quiz.objective === CLOZE_SPEAK_OBJECTIVE ||
-        quiz.objective === YUE_EXAMPLE_OBJECTIVE ||
+        isYueExampleQuiz(quiz) ||
         quiz.objective === MIXED_PICK_OBJECTIVE ||
         quiz.objective === PALACE_OBJECTIVE ||
         quiz.objective === SOUNDING_MEANING_OBJECTIVE ||
@@ -3105,7 +3128,7 @@
     else if (quiz.objective === SOUNDING_SPEAK_OBJECTIVE) slides = soundingMnemonicSpeakSlides(quiz);
     else if (quiz.objective === HEAR_TAP_OBJECTIVE) slides = hearTapSlides(quiz);
     else if (quiz.objective === TYPE3_OBJECTIVE) slides = type3GroupAudioSlides(quiz);
-    else if (quiz.objective === YUE_EXAMPLE_OBJECTIVE) slides = yifaToYueExampleSlides(quiz);
+    else if (isYueExampleQuiz(quiz)) slides = yifaToYueExampleSlides(quiz);
     else if (quiz.objective === MIXED_PICK_OBJECTIVE) slides = yifaToMixedPickSlides(quiz);
     else if (quiz.objective === PALACE_OBJECTIVE) slides = yifaGridPalaceSlides(quiz);
     else slides = quiz.slides || [];
@@ -6153,7 +6176,7 @@
       else if (quiz.objective === HEAR_TAP_OBJECTIVE) objectiveText = HEAR_TAP_STEP_LABEL;
       else if (quiz.objective === LISTEN_SEQUENCE_OBJECTIVE) objectiveText = LISTEN_SEQUENCE_STEP_LABEL;
       else if (quiz.objective === TYPE3_OBJECTIVE) objectiveText = type3Writing(quiz);
-      else if (quiz.objective === YUE_EXAMPLE_OBJECTIVE) objectiveText = YUE_EXAMPLE_STEP_LABEL;
+      else if (isYueExampleQuiz(quiz)) objectiveText = yueExampleStepLabel(quiz);
       else if (quiz.objective === MIXED_PICK_OBJECTIVE) objectiveText = MIXED_PICK_STEP_LABEL;
       else if (quiz.objective === MIXED_CLASSIFY_OBJECTIVE) objectiveText = MIXED_CLASSIFY_STEP_LABEL;
       else if (quiz.objective === PALACE_OBJECTIVE) objectiveText = PALACE_STEP_LABEL;
@@ -10115,6 +10138,10 @@
     MIXED_PICK_PROMPT: MIXED_PICK_PROMPT,
     YUE_EXAMPLE_OBJECTIVE: YUE_EXAMPLE_OBJECTIVE,
     YUE_EXAMPLE_STEP_LABEL: YUE_EXAMPLE_STEP_LABEL,
+    PASSAGE_YUE_EXAMPLE_OBJECTIVE: PASSAGE_YUE_EXAMPLE_OBJECTIVE,
+    PASSAGE_YUE_EXAMPLE_QUIZ_ID: PASSAGE_YUE_EXAMPLE_QUIZ_ID,
+    PASSAGE_YUE_EXAMPLE_STEP_LABEL: PASSAGE_YUE_EXAMPLE_STEP_LABEL,
+    isYueExampleQuiz: isYueExampleQuiz,
     YUE_EXAMPLE_SENSE_LABEL: YUE_EXAMPLE_SENSE_LABEL,
     YUE_EXAMPLE_SUBMIT_LABEL: YUE_EXAMPLE_SUBMIT_LABEL,
     YUE_EXAMPLE_FAIL_MESSAGE: YUE_EXAMPLE_FAIL_MESSAGE,
