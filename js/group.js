@@ -19,8 +19,8 @@
       : Promise.resolve();
   const [groupsRes, manifestRes, scheduleRes] = await Promise.all([
     fetch('data/groups.json'),
-    fetch('data/manifest.json?v=20261220q57'),
-    fetch('data/schedule.json?v=20261220q57'),
+    fetch('data/manifest.json?v=20261220q58'),
+    fetch('data/schedule.json?v=20261220q58'),
     syncReady,
   ]);
   const groupsData = await groupsRes.json();
@@ -54,6 +54,7 @@
   const COMBINED_SOUNDING_BUBBLES_HEADING = 'combined image → sounding 短描述 bubbles';
   const LISTEN_SOUNDING_PIECES_HEADING = '聽讀音 → 諧音串 → 逐截短描述 → 結合圖';
   const COMBINED_SOUNDING_OBJECT_HEADING = 'combined image → sounding object';
+  const PASSAGE_YIFA_SCENE_HEADING = 'passage 譯法 → 場景';
   const HEAR_TAP_HEADING = '聽到就撳';
   const LISTEN_SEQUENCE_HEADING = '聽 Sequence Training';
   const TYPE3_HEADING = '極く';
@@ -106,6 +107,7 @@
     else if (quiz && quiz.objective === 'combined_image_to_sounding_short_bubbles') titleEl.textContent = COMBINED_SOUNDING_BUBBLES_HEADING;
     else if (quiz && quiz.objective === 'listen_sounding_pieces_combined_image') titleEl.textContent = LISTEN_SOUNDING_PIECES_HEADING;
     else if (quiz && quiz.objective === 'combined_image_to_sounding_object') titleEl.textContent = COMBINED_SOUNDING_OBJECT_HEADING;
+    else if (quiz && quiz.objective === 'passage_yifa_to_scene') titleEl.textContent = PASSAGE_YIFA_SCENE_HEADING;
     else if (quiz && quiz.objective === 'hear_and_tap') titleEl.textContent = HEAR_TAP_HEADING;
     else if (quiz && quiz.objective === 'listen_sequence_training') titleEl.textContent = LISTEN_SEQUENCE_HEADING;
     else if (quiz && quiz.objective === 'type3_same_utterance') titleEl.textContent = type3Heading(quiz);
@@ -454,6 +456,7 @@
       else if (objectiveLabel === 'combined_image_to_sounding_short_bubbles') objectiveLabel = COMBINED_SOUNDING_BUBBLES_HEADING;
       else if (objectiveLabel === 'listen_sounding_pieces_combined_image') objectiveLabel = LISTEN_SOUNDING_PIECES_HEADING;
       else if (objectiveLabel === 'combined_image_to_sounding_object') objectiveLabel = COMBINED_SOUNDING_OBJECT_HEADING;
+      else if (objectiveLabel === 'passage_yifa_to_scene') objectiveLabel = PASSAGE_YIFA_SCENE_HEADING;
       else if (objectiveLabel === 'hear_and_tap') objectiveLabel = HEAR_TAP_HEADING;
       else if (objectiveLabel === 'listen_sequence_training') objectiveLabel = LISTEN_SEQUENCE_HEADING;
       else if (objectiveLabel === 'type3_same_utterance') objectiveLabel = type3Heading(item.meta);
@@ -555,6 +558,7 @@
     if (file.indexOf('q55-goku-combined-image-to-sounding-short-bubbles-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q56-goku-listen-sounding-pieces-combined-image-') !== -1) return '?v=20261220q57';
     if (file.indexOf('q57-goku-combined-image-to-sounding-object-') !== -1) return '?v=20261220q57';
+    if (file.indexOf('q58-goku-passage-yifa-to-scene-') !== -1) return '?v=20261220q58';
     if (file.indexOf('sounding-roji-') !== -1 || file.indexOf('sounding-chashu-shittori-') !== -1) return '?v=20261216q7step';
     if (file.indexOf('shadow-05-roji-') !== -1 || file.indexOf('shadow-05-chashu-shittori-') !== -1) return '?v=20261216q7step';
     return '';
@@ -743,6 +747,7 @@
       firstObjective === 'combined_image_to_sounding_short_bubbles' ||
       firstObjective === 'listen_sounding_pieces_combined_image' ||
       firstObjective === 'combined_image_to_sounding_object' ||
+      firstObjective === 'passage_yifa_to_scene' ||
       firstObjective === 'hear_and_tap' ||
       firstObjective === 'type3_same_utterance'
     ) {

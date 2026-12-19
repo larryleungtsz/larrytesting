@@ -188,6 +188,38 @@
   var COMBINED_SOUNDING_OBJECT_OBJECTIVE = 'combined_image_to_sounding_object';
   var COMBINED_SOUNDING_OBJECT_STEP_LABEL = 'combined image → sounding object';
   var COMBINED_SOUNDING_OBJECT_INSTRUCTION = '喺張圖點番同發音有關既物件';
+  // Q58. Official objective id is still unlocked. This key is the test-site
+  // runner only. One chunk, 極く. Slide 1 shows only the locked passage
+  // occasion translation 「極之」. No instruction. Button is 我已經記好.
+  // Slide 2 does not keep 「極之」 and does not show 「極く」. Instruction is
+  // 揀啱既場景. Four options: 極く's Q51 short description plus 3
+  // distractors drawn from the other nine chunks. Choosing does not grade.
+  // 提交 grades. Empty submit is not an answer. Wrong shows
+  // 「錯 請再提交答案」 above 提交 and stays until the next submit.
+  // Correct shows 「啱」 above 「下一題」 and waits. Title is not locked;
+  // the provisional label is internal only.
+  var PASSAGE_YIFA_SCENE_OBJECTIVE = 'passage_yifa_to_scene';
+  var PASSAGE_YIFA_SCENE_STEP_LABEL = 'passage 譯法 → 場景';
+  var PASSAGE_YIFA_SCENE_YIFA = '極之';
+  var PASSAGE_YIFA_SCENE_REMEMBER_LABEL = '我已經記好';
+  var PASSAGE_YIFA_SCENE_INSTRUCTION = '揀啱既場景';
+  var PASSAGE_YIFA_SCENE_CORRECT = '巨大溫度計紅液頂穿玻璃，噴出MAX紅旗';
+  var PASSAGE_YIFA_SCENE_SUBMIT_LABEL = '提交';
+  var PASSAGE_YIFA_SCENE_FAIL_MESSAGE = '錯 請再提交答案';
+  var PASSAGE_YIFA_SCENE_OK_MARK = '啱';
+  var PASSAGE_YIFA_SCENE_NEXT_LABEL = '下一題';
+  var PASSAGE_YIFA_SCENE_DISTRACTOR_COUNT = 3;
+  var PASSAGE_YIFA_SCENE_POOL = [
+    '兩面極近的混凝土牆，夾縫塞著壓扁的量尺',
+    '復古金屬路牌繪高樓小巷，下掛鎖頭連結環',
+    '深長木走廊模型，箭頭指向盡頭發光紅圓點',
+    '戴黑口罩的石膏人頭雕像，唇前豎一根手指',
+    '空掌向上攤開，掌心托住一件小物停住',
+    '紅白遮陽棚小店模型，門口掛圓形定位針牌',
+    '金屬滴管刻0.001ml，管口懸極小水珠',
+    '張緊卻裂開鬆脫的粗麻繩，旁立垂頭草人像',
+    '鏡片蒙厚灰的黑框眼鏡，前擺紅叉眼球圖騰',
+  ];
   // Q51. Official objective id is still unlocked. This key is the test-site
   // runner only. One chunk, 極く. Left column is passage occasion
   // translations. Right column is shortened Meaning object descriptions.
@@ -368,6 +400,7 @@
     combined_image_to_sounding_short_bubbles: COMBINED_SOUNDING_BUBBLES_STEP_LABEL,
     listen_sounding_pieces_combined_image: LISTEN_SOUNDING_PIECES_STEP_LABEL,
     combined_image_to_sounding_object: COMBINED_SOUNDING_OBJECT_STEP_LABEL,
+    passage_yifa_to_scene: PASSAGE_YIFA_SCENE_STEP_LABEL,
     yifa_to_meaning_object_link: YIFA_LINK_STEP_LABEL,
     sounding_short_to_sounding_split_link: SOUNDING_SPLIT_LINK_STEP_LABEL,
     sounding_object_description_to_sounding_split: SOUNDING_SPLIT_CHOICE_STEP_LABEL,
@@ -401,6 +434,7 @@
     if (key === COMBINED_SOUNDING_BUBBLES_OBJECTIVE) return COMBINED_SOUNDING_BUBBLES_STEP_LABEL;
     if (key === LISTEN_SOUNDING_PIECES_OBJECTIVE) return LISTEN_SOUNDING_PIECES_STEP_LABEL;
     if (key === COMBINED_SOUNDING_OBJECT_OBJECTIVE) return COMBINED_SOUNDING_OBJECT_STEP_LABEL;
+    if (key === PASSAGE_YIFA_SCENE_OBJECTIVE) return PASSAGE_YIFA_SCENE_STEP_LABEL;
     if (key === YIFA_LINK_OBJECTIVE) return YIFA_LINK_STEP_LABEL;
     if (key === SOUNDING_SPLIT_LINK_OBJECTIVE) return SOUNDING_SPLIT_LINK_STEP_LABEL;
     if (key === SOUNDING_SPLIT_CHOICE_OBJECTIVE) return SOUNDING_SPLIT_CHOICE_STEP_LABEL;
@@ -568,6 +602,16 @@
     return !!(quiz && quiz.objective === COMBINED_SOUNDING_OBJECT_OBJECTIVE);
   }
 
+  /**
+   * Q58 slide 1 is the passage occasion translation 「極之」. Slide 2 is
+   * the scene choice. The chunk writing is not the prompt, and the
+   * passage sentence contains that writing, so both stay off the
+   * question and off the report.
+   */
+  function concealsPassageYifaScene(quiz) {
+    return !!(quiz && quiz.objective === PASSAGE_YIFA_SCENE_OBJECTIVE);
+  }
+
   function usesCombinedImagePick(quiz) {
     return !!(
       quiz &&
@@ -615,7 +659,7 @@
   }
 
   function hidesChunkText(quiz, ctx) {
-    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz) || concealsClozeSpeak(quiz) || concealsYueExample(quiz) || concealsMixedPick(quiz) || concealsSoundingMeaning(quiz) || concealsSoundingMnemonic(quiz) || concealsConceptBubbles(quiz) || concealsObjectDescription(quiz) || concealsNativeMeaning(quiz) || concealsCombinedImage(quiz) || concealsCombinedMeaning(quiz) || concealsCombinedSoundingBubbles(quiz) || concealsListenSoundingPieces(quiz) || concealsCombinedSoundingObject(quiz) || concealsYifaMeaningLink(quiz) || concealsSoundingSplitLink(quiz) || concealsSoundingSplitChoice(quiz) || concealsSoundingSpeak(quiz);
+    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz) || concealsClozeSpeak(quiz) || concealsYueExample(quiz) || concealsMixedPick(quiz) || concealsSoundingMeaning(quiz) || concealsSoundingMnemonic(quiz) || concealsConceptBubbles(quiz) || concealsObjectDescription(quiz) || concealsNativeMeaning(quiz) || concealsCombinedImage(quiz) || concealsCombinedMeaning(quiz) || concealsCombinedSoundingBubbles(quiz) || concealsListenSoundingPieces(quiz) || concealsCombinedSoundingObject(quiz) || concealsPassageYifaScene(quiz) || concealsYifaMeaningLink(quiz) || concealsSoundingSplitLink(quiz) || concealsSoundingSplitChoice(quiz) || concealsSoundingSpeak(quiz);
   }
 
   /**
@@ -646,6 +690,7 @@
         quiz.objective === COMBINED_SOUNDING_BUBBLES_OBJECTIVE ||
         quiz.objective === LISTEN_SOUNDING_PIECES_OBJECTIVE ||
         quiz.objective === COMBINED_SOUNDING_OBJECT_OBJECTIVE ||
+        quiz.objective === PASSAGE_YIFA_SCENE_OBJECTIVE ||
         quiz.objective === YIFA_LINK_OBJECTIVE ||
         quiz.objective === SOUNDING_SPLIT_LINK_OBJECTIVE ||
         quiz.objective === SOUNDING_SPLIT_CHOICE_OBJECTIVE ||
@@ -2872,6 +2917,110 @@
     ];
   }
 
+  function passageYifaSceneText(value) {
+    if (value == null) return '';
+    if (typeof value === 'object' && value.text != null) return String(value.text);
+    return String(value);
+  }
+
+  function passageYifaScenePool(quiz) {
+    var slide = quiz && Array.isArray(quiz.slides) ? quiz.slides[1] : null;
+    var source = slide && Array.isArray(slide.distractor_pool) && slide.distractor_pool.length
+      ? slide.distractor_pool
+      : (quiz && Array.isArray(quiz.distractor_pool) && quiz.distractor_pool.length
+        ? quiz.distractor_pool
+        : PASSAGE_YIFA_SCENE_POOL);
+    var pool = [];
+    var seen = {};
+    var correct = passageYifaSceneCorrect(quiz);
+    source.forEach(function (item) {
+      var text = passageYifaSceneText(item);
+      if (!text) return;
+      if (text === correct) return;
+      if (item && typeof item === 'object' && item.chunk === '極く') return;
+      if (seen[text]) return;
+      seen[text] = true;
+      pool.push(text);
+    });
+    return pool;
+  }
+
+  function passageYifaSceneCorrect(quiz) {
+    var slide = quiz && Array.isArray(quiz.slides) ? quiz.slides[1] : null;
+    if (slide && slide.correct_option && slide.correct_option.text) {
+      return String(slide.correct_option.text);
+    }
+    if (quiz && quiz.correct != null && String(quiz.correct) !== '') return String(quiz.correct);
+    return PASSAGE_YIFA_SCENE_CORRECT;
+  }
+
+  /**
+   * Q58 draw. Correct is always 極く's Q51 short description. Each visit
+   * draws 3 different shortened scene descriptions from the other nine
+   * chunks, then shuffles the four options. 極く's own description stays out
+   * of the distractor pool.
+   */
+  function samplePassageYifaScene(quiz, random) {
+    var rand = soundingMeaningRng(quiz, random);
+    var correct = passageYifaSceneCorrect(quiz);
+    var pool = passageYifaScenePool(quiz);
+    var count = PASSAGE_YIFA_SCENE_DISTRACTOR_COUNT;
+    var slide = quiz && Array.isArray(quiz.slides) ? quiz.slides[1] : null;
+    if (slide && slide.distractor_count != null && Number(slide.distractor_count) > 0) {
+      count = Number(slide.distractor_count);
+    } else if (quiz && quiz.distractor_count != null && Number(quiz.distractor_count) > 0) {
+      count = Number(quiz.distractor_count);
+    }
+    var drawn = soundingMeaningShuffle(pool, rand).slice(0, count);
+    var options = soundingMeaningShuffle([correct].concat(drawn), rand);
+    return {
+      correct: correct,
+      distractors: drawn,
+      options: options,
+    };
+  }
+
+  function passageYifaSceneSlides(quiz, random) {
+    var drawn = samplePassageYifaScene(quiz, random);
+    var raw = (quiz && quiz.slides) || [];
+    var first = raw[0] || {};
+    var second = raw[1] || {};
+    var yifa = first.shown_text != null && String(first.shown_text) !== ''
+      ? String(first.shown_text)
+      : (quiz && quiz.passage_yifa != null && String(quiz.passage_yifa) !== ''
+        ? String(quiz.passage_yifa)
+        : PASSAGE_YIFA_SCENE_YIFA);
+    var remember = first.button != null && String(first.button) !== ''
+      ? String(first.button)
+      : PASSAGE_YIFA_SCENE_REMEMBER_LABEL;
+    var instruction = second.instruction != null && String(second.instruction) !== ''
+      ? String(second.instruction)
+      : PASSAGE_YIFA_SCENE_INSTRUCTION;
+    var submit = second.submit_label != null && String(second.submit_label) !== ''
+      ? String(second.submit_label)
+      : PASSAGE_YIFA_SCENE_SUBMIT_LABEL;
+    var fail = second.feedback && second.feedback.wrong_message
+      ? String(second.feedback.wrong_message)
+      : PASSAGE_YIFA_SCENE_FAIL_MESSAGE;
+    return [
+      {
+        type: 'passage_yifa_preview',
+        instruction: '',
+        text: yifa,
+        button: remember,
+      },
+      {
+        type: 'single_choice_scene',
+        instruction: instruction,
+        correct: drawn.correct,
+        options: drawn.options,
+        distractors: drawn.distractors,
+        submit_label: submit,
+        fail_message: fail,
+      },
+    ];
+  }
+
   function soundingMnemonicSpeakSlides(quiz) {
     var chunk = quiz && quiz.chunk && typeof quiz.chunk === 'object' ? quiz.chunk : {};
     var page = quiz && Array.isArray(quiz.pages) && quiz.pages[0] ? quiz.pages[0] : {};
@@ -2949,6 +3098,7 @@
     else if (quiz.objective === CONCEPT_BUBBLES_OBJECTIVE || quiz.objective === COMBINED_MEANING_OBJECTIVE) slides = conceptBubbleSlides(quiz);
     else if (quiz.objective === COMBINED_SOUNDING_BUBBLES_OBJECTIVE) slides = combinedSoundingBubbleSlides(quiz);
     else if (quiz.objective === COMBINED_SOUNDING_OBJECT_OBJECTIVE) slides = combinedSoundingObjectSlides(quiz);
+    else if (quiz.objective === PASSAGE_YIFA_SCENE_OBJECTIVE) slides = passageYifaSceneSlides(quiz);
     else if (quiz.objective === YIFA_LINK_OBJECTIVE) slides = yifaMeaningLinkSlides(quiz);
     else if (quiz.objective === SOUNDING_SPLIT_LINK_OBJECTIVE) slides = soundingSplitLinkSlides(quiz);
     else if (quiz.objective === SOUNDING_SPLIT_CHOICE_OBJECTIVE) slides = soundingSplitChoiceSlides(quiz);
@@ -5916,6 +6066,8 @@
       else document.body.classList.remove('q53-quiz');
       if (quiz && quiz.objective === SOUNDING_SPEAK_OBJECTIVE) document.body.classList.add('q54-quiz');
       else document.body.classList.remove('q54-quiz');
+      if (quiz && quiz.objective === PASSAGE_YIFA_SCENE_OBJECTIVE) document.body.classList.add('q58-quiz');
+      else document.body.classList.remove('q58-quiz');
     }
     const slides = prepareSlides(quiz);
     let idx = 0;
@@ -5993,6 +6145,7 @@
       else if (quiz.objective === COMBINED_SOUNDING_BUBBLES_OBJECTIVE) objectiveText = COMBINED_SOUNDING_BUBBLES_STEP_LABEL;
       else if (quiz.objective === LISTEN_SOUNDING_PIECES_OBJECTIVE) objectiveText = LISTEN_SOUNDING_PIECES_STEP_LABEL;
       else if (quiz.objective === COMBINED_SOUNDING_OBJECT_OBJECTIVE) objectiveText = COMBINED_SOUNDING_OBJECT_STEP_LABEL;
+      else if (quiz.objective === PASSAGE_YIFA_SCENE_OBJECTIVE) objectiveText = PASSAGE_YIFA_SCENE_STEP_LABEL;
       else if (quiz.objective === YIFA_LINK_OBJECTIVE) objectiveText = YIFA_LINK_STEP_LABEL;
       else if (quiz.objective === SOUNDING_SPLIT_LINK_OBJECTIVE) objectiveText = SOUNDING_SPLIT_LINK_STEP_LABEL;
       else if (quiz.objective === SOUNDING_SPLIT_CHOICE_OBJECTIVE) objectiveText = SOUNDING_SPLIT_CHOICE_STEP_LABEL;
@@ -9539,6 +9692,95 @@
         return;
       }
 
+      if (type === 'passage_yifa_preview') {
+        // Slide 1. Exact passage occasion translation only. Empty
+        // instruction stays off the slide. 「我已經記好」 goes to slide 2.
+        // click only, so iPhone Chrome does not count one tap twice.
+        if (slide.text) body.appendChild(el('p', 'q58-yifa', slide.text));
+        var rememberYifa = el(
+          'button',
+          'btn btn-primary q58-remember',
+          slide.button || PASSAGE_YIFA_SCENE_REMEMBER_LABEL
+        );
+        rememberYifa.type = 'button';
+        rememberYifa.addEventListener('click', function () {
+          idx++;
+          renderSlide();
+        });
+        body.appendChild(rememberYifa);
+        return;
+      }
+
+      if (type === 'single_choice_scene') {
+        // Slide 2. Do not keep 「極之」. Instruction is 揀啱既場景.
+        // Choosing does not grade. 提交 grades. Empty submit is ignored.
+        // Wrong shows 「錯 請再提交答案」 above 提交 until the next submit.
+        // Correct shows 「啱」 above 「下一題」 and waits.
+        body.appendChild(el(
+          'p',
+          'instruction',
+          slide.instruction || PASSAGE_YIFA_SCENE_INSTRUCTION
+        ));
+        var sceneCorrect = slide.correct != null ? String(slide.correct) : PASSAGE_YIFA_SCENE_CORRECT;
+        var sceneOptions = Array.isArray(slide.options) && slide.options.length
+          ? slide.options.map(function (text) { return String(text); })
+          : [sceneCorrect];
+        var sceneSelected = '';
+        var sceneButtons = [];
+        var sceneList = el('div', 'choices q58-choices');
+        var sceneLocked = false;
+        sceneOptions.forEach(function (opt) {
+          var sceneBtn = el('button', 'btn choice q58-choice', opt);
+          sceneBtn.type = 'button';
+          sceneBtn.addEventListener('click', function () {
+            if (sceneLocked) return;
+            sceneSelected = opt;
+            sceneButtons.forEach(function (other) {
+              if (other === sceneBtn) other.classList.add('selected');
+              else other.classList.remove('selected');
+            });
+          });
+          sceneButtons.push(sceneBtn);
+          sceneList.appendChild(sceneBtn);
+        });
+        body.appendChild(sceneList);
+        var sceneFail = el('p', 'q58-fail');
+        sceneFail.hidden = true;
+        sceneFail.setAttribute('aria-live', 'polite');
+        body.appendChild(sceneFail);
+        var sceneSubmit = el(
+          'button',
+          'btn btn-primary q58-submit',
+          slide.submit_label || PASSAGE_YIFA_SCENE_SUBMIT_LABEL
+        );
+        sceneSubmit.type = 'button';
+        sceneSubmit.addEventListener('click', function () {
+          if (sceneLocked) return;
+          if (!sceneSelected) return;
+          if (sceneSelected === sceneCorrect) {
+            sceneLocked = true;
+            sceneFail.hidden = true;
+            sceneFail.textContent = '';
+            sceneSubmit.hidden = true;
+            sceneButtons.forEach(function (btn) { btn.disabled = true; });
+            var okMark = el('p', 'q58-ok', PASSAGE_YIFA_SCENE_OK_MARK);
+            var nextBtn = el('button', 'btn btn-primary q58-next', PASSAGE_YIFA_SCENE_NEXT_LABEL);
+            nextBtn.type = 'button';
+            nextBtn.addEventListener('click', function () {
+              if (hooks.onPass) hooks.onPass(quiz);
+            });
+            body.appendChild(okMark);
+            body.appendChild(nextBtn);
+            return;
+          }
+          sceneFail.hidden = false;
+          sceneFail.textContent = slide.fail_message || PASSAGE_YIFA_SCENE_FAIL_MESSAGE;
+          if (hooks.onFail) hooks.onFail(quiz);
+        });
+        body.appendChild(sceneSubmit);
+        return;
+      }
+
       if (type === 'sounding_object_description') {
         // Slide 1. Exact description only. Empty instruction stays off
         // the slide. 「已經記好」 goes to slide 2. click only, so iPhone
@@ -9780,6 +10022,19 @@
     COMBINED_SOUNDING_OBJECT_OBJECTIVE: COMBINED_SOUNDING_OBJECT_OBJECTIVE,
     COMBINED_SOUNDING_OBJECT_STEP_LABEL: COMBINED_SOUNDING_OBJECT_STEP_LABEL,
     COMBINED_SOUNDING_OBJECT_INSTRUCTION: COMBINED_SOUNDING_OBJECT_INSTRUCTION,
+    PASSAGE_YIFA_SCENE_OBJECTIVE: PASSAGE_YIFA_SCENE_OBJECTIVE,
+    PASSAGE_YIFA_SCENE_STEP_LABEL: PASSAGE_YIFA_SCENE_STEP_LABEL,
+    PASSAGE_YIFA_SCENE_YIFA: PASSAGE_YIFA_SCENE_YIFA,
+    PASSAGE_YIFA_SCENE_REMEMBER_LABEL: PASSAGE_YIFA_SCENE_REMEMBER_LABEL,
+    PASSAGE_YIFA_SCENE_INSTRUCTION: PASSAGE_YIFA_SCENE_INSTRUCTION,
+    PASSAGE_YIFA_SCENE_CORRECT: PASSAGE_YIFA_SCENE_CORRECT,
+    PASSAGE_YIFA_SCENE_SUBMIT_LABEL: PASSAGE_YIFA_SCENE_SUBMIT_LABEL,
+    PASSAGE_YIFA_SCENE_FAIL_MESSAGE: PASSAGE_YIFA_SCENE_FAIL_MESSAGE,
+    PASSAGE_YIFA_SCENE_OK_MARK: PASSAGE_YIFA_SCENE_OK_MARK,
+    PASSAGE_YIFA_SCENE_NEXT_LABEL: PASSAGE_YIFA_SCENE_NEXT_LABEL,
+    PASSAGE_YIFA_SCENE_POOL: PASSAGE_YIFA_SCENE_POOL,
+    samplePassageYifaScene: samplePassageYifaScene,
+    passageYifaSceneSlides: passageYifaSceneSlides,
     combinedSoundingObjectSlides: combinedSoundingObjectSlides,
     sampleCombinedSoundingBubbles: sampleCombinedSoundingBubbles,
     combinedSoundingBubbleSlides: combinedSoundingBubbleSlides,

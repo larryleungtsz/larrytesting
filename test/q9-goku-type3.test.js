@@ -588,12 +588,7 @@ test('nine Q9 type 3 quizzes stay on disk and off the practice group', function 
   const schedule = JSON.parse(read('data/schedule.json'));
   const groups = JSON.parse(read('data/groups.json'));
   assert.strictEqual(groups.groups[0].slug, 'goku-semai-roji');
-  assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
-  'q54-goku-sounding-mnemonic-to-spoken-japanese-v1',
-  'q55-goku-combined-image-to-sounding-short-bubbles-v1',
-  'q56-goku-listen-sounding-pieces-combined-image-v1',
-  'q57-goku-combined-image-to-sounding-object-v1',
-]);
+  assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), ['q58-goku-passage-yifa-to-scene-v1']);
   const ids = [
     QUIZ_ID,
     'q9-semai-type3-v1',
@@ -621,14 +616,14 @@ test('nine Q9 type 3 quizzes stay on disk and off the practice group', function 
   const goku = JSON.parse(read('data/quizzes/' + QUIZ_ID + '.json'));
   assert.strictEqual(goku.chunk.id, 1);
   const live = manifest.quizzes.filter(function (meta) {
-    return meta.quiz_id === 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1';
+    return meta.quiz_id === 'q58-goku-passage-yifa-to-scene-v1';
   })[0];
-  assert.strictEqual(live.quiz_id, 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1');
-  assert.strictEqual(live.objective, 'sounding_mnemonic_to_spoken_japanese');
+  assert.strictEqual(live.quiz_id, 'q58-goku-passage-yifa-to-scene-v1');
+  assert.strictEqual(live.objective, 'passage_yifa_to_scene');
   assert.strictEqual(live.kind, 'chunk');
   assert.strictEqual(live.chunk_id, 1);
   assert.strictEqual(live.sentence, groups.groups[0].sentence);
-  assert.strictEqual(live.file, 'data/quizzes/q54-goku-sounding-mnemonic-to-spoken-japanese-v1.json');
+  assert.strictEqual(live.file, 'data/quizzes/q58-goku-passage-yifa-to-scene-v1.json');
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/pronunciation-contrast-aru-v1.json')));
   assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === 'pronunciation-contrast-aru-v1'; }));
   OFF.forEach(function (id) {
@@ -658,17 +653,12 @@ test('nine Q9 type 3 quizzes stay on disk and off the practice group', function 
     }).length > 0;
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
-  assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
-  'q54-goku-sounding-mnemonic-to-spoken-japanese-v1',
-  'q55-goku-combined-image-to-sounding-short-bubbles-v1',
-  'q56-goku-listen-sounding-pieces-combined-image-v1',
-  'q57-goku-combined-image-to-sounding-object-v1',
-]);
+  assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), ['q58-goku-passage-yifa-to-scene-v1']);
   const groupHtml = read('group.html');
   const groupJs = read('js/group.js');
-  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261220q57') !== -1);
-  assert.ok(groupHtml.indexOf('css/app.css?v=20261220q57') !== -1);
-  assert.ok(groupJs.indexOf('data/manifest.json?v=20261220q57') !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261220q58') !== -1);
+  assert.ok(groupHtml.indexOf('css/app.css?v=20261220q58') !== -1);
+  assert.ok(groupJs.indexOf('data/manifest.json?v=20261220q58') !== -1);
   assert.ok(groupJs.indexOf("file.indexOf('q9-goku-type3-') !== -1") !== -1);
   assert.ok(groupHtml.indexOf(PREVIOUS_CACHE) === -1);
   assert.ok(groupJs.indexOf(PREVIOUS_CACHE) === -1);

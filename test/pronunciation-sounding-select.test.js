@@ -24,7 +24,7 @@ const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少�
 const CHASHU_SENTENCE = '叉焼はめっちゃしっとりしてて、味も濃厚。ちょっと焦げ目もある。';
 const CHUNKS = ['極く', '狭い', '路地の', '奥に', 'ひっそりと', 'ある', '店で', '少しでも', '気を抜くと', '見落としてしまう'];
 const SHARED_ID = 'sounding-chashu-shittori-8-v1';
-const SCHEDULE_SHA256 = 'db61b5bb04383d277d0b7482f24a68fbb7b5b47e3447ad1b41fb90eec73b7e78';
+const SCHEDULE_SHA256 = '5d61190a0a2026c7620506916b49809e0e55318b0cfec0e616bc3a980d305d0c';
 const NOW = Date.parse('2026-12-16T12:00:00+08:00');
 const LIVE = [
   'sounding-roji-1-v1',
@@ -32,7 +32,7 @@ const LIVE = [
   'sounding-roji-3-v1',
   'sounding-roji-4-v1',
   'sounding-roji-5-v1',
-  'q54-goku-sounding-mnemonic-to-spoken-japanese-v1',
+  'q58-goku-passage-yifa-to-scene-v1',
   SHARED_ID,
   'sounding-roji-7-v1',
   'sounding-roji-8-v1',
@@ -143,7 +143,7 @@ test('ten Q6 quizzes stay on disk and off the manifest', function () {
     'T01', 'T02', 'T03', 'T1', 'T5', 'T8',
   ]);
   LIVE.forEach(function (id) {
-    if (id === 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1') {
+    if (id === 'q58-goku-passage-yifa-to-scene-v1') {
       assert.ok(manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
       return;
     }
@@ -229,7 +229,7 @@ test('ten Q6 quizzes stay on disk and off the manifest', function () {
     lastCompletedAt: new Date(NOW - 60 * 1000).toISOString(),
   });
   LIVE.forEach(function (id) {
-    if (id === 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1') {
+    if (id === 'q58-goku-passage-yifa-to-scene-v1') {
       assert.ok(freshDue.indexOf(id) !== -1, id);
       assert.ok(caughtUp.indexOf(id) !== -1, id);
       return;
@@ -237,8 +237,8 @@ test('ten Q6 quizzes stay on disk and off the manifest', function () {
     assert.strictEqual(freshDue.indexOf(id), -1, id);
     assert.strictEqual(caughtUp.indexOf(id), -1, id);
   });
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220q57') !== -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261220q57') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220q58') !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261220q58') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('sounding-roji-') !== -1 || file.indexOf('sounding-chashu-shittori-') !== -1") !== -1);
   assert.ok(read('data/schedule.json').indexOf(CACHE) === -1);
   const how = read('README.md').split('\n').filter(function (line) {
@@ -275,7 +275,7 @@ test('ten Q6 quizzes stay on disk and off the manifest', function () {
   assert.ok(how[0].indexOf(CHASHU_SENTENCE) !== -1);
   assert.ok(how[0].indexOf('chunk 1–5，然後 `pronunciation-contrast-aru-v1`，然後 `sounding-chashu-shittori-8-v1`，然後 chunk 7–10') === -1);
   LIVE.forEach(function (id) {
-    if (id === 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1') return;
+    if (id === 'q58-goku-passage-yifa-to-scene-v1') return;
     assert.ok(how[0].indexOf(id) !== -1, id);
   });
   CHUNKS.forEach(function (_, index) {
