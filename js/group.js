@@ -19,8 +19,8 @@
       : Promise.resolve();
   const [groupsRes, manifestRes, scheduleRes] = await Promise.all([
     fetch('data/groups.json'),
-    fetch('data/manifest.json?v=20261220q56'),
-    fetch('data/schedule.json?v=20261220q56'),
+    fetch('data/manifest.json?v=20261220q56b'),
+    fetch('data/schedule.json?v=20261220q56b'),
     syncReady,
   ]);
   const groupsData = await groupsRes.json();
@@ -550,7 +550,7 @@
     if (file.indexOf('q53-goku-sounding-object-description-to-sounding-split-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q54-goku-sounding-mnemonic-to-spoken-japanese-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q55-goku-combined-image-to-sounding-short-bubbles-') !== -1) return '?v=20261220q55';
-    if (file.indexOf('q56-goku-listen-sounding-pieces-combined-image-') !== -1) return '?v=20261220q56';
+    if (file.indexOf('q56-goku-listen-sounding-pieces-combined-image-') !== -1) return '?v=20261220q56b';
     if (file.indexOf('sounding-roji-') !== -1 || file.indexOf('sounding-chashu-shittori-') !== -1) return '?v=20261216q7step';
     if (file.indexOf('shadow-05-roji-') !== -1 || file.indexOf('shadow-05-chashu-shittori-') !== -1) return '?v=20261216q7step';
     return '';

@@ -6568,8 +6568,10 @@
      * about 800ms later the quiz moves on. Leaving the slide cancels that
      * wait. A one-option slide (ある) is a last piece.
      * Q56 reuses this slide, except the last piece also waits for 「下一題」
-     * and that press goes to slide 4. Q6 last-piece ending stays unchanged.
-     * slide.instruction is not read, so the old ordering sentence stays off.
+     * and that press goes to slide 4. Q56 also keeps 「啱」 in the page flow,
+     * below the options and above 「下一題」. Q6 still floats 「啱」 and keeps
+     * its last-piece ending. slide.instruction is not read, so the old
+     * ordering sentence stays off.
      */
     function mountSoundingPieces(slide) {
       var pieces = Array.isArray(slide.pieces) ? slide.pieces : [];
@@ -6594,13 +6596,21 @@
             clearFeedback();
             holding = true;
             var isLast = step + 1 >= count;
-            feedback.textContent = Q6_PIECE_DONE;
-            feedback.className = 'quiz-feedback ok q6-ok';
+            var q56Pieces = quiz && quiz.objective === LISTEN_SOUNDING_PIECES_OBJECTIVE;
+            var okMark = null;
+            if (q56Pieces) {
+              // Q56 slide 3 only. Keep 「啱」 in the page, not the Q6 bottom pill.
+              okMark = el('p', 'q56-ok', Q6_PIECE_DONE);
+              body.appendChild(okMark);
+            } else {
+              feedback.textContent = Q6_PIECE_DONE;
+              feedback.className = 'quiz-feedback ok q6-ok';
+            }
             var epoch = q6Epoch;
             q6NextTimer = setTimeout(function () {
               q6NextTimer = null;
               if (epoch !== q6Epoch || !list.parentNode) return;
-              var q56LastToImage = isLast && quiz && quiz.objective === LISTEN_SOUNDING_PIECES_OBJECTIVE;
+              var q56LastToImage = isLast && q56Pieces;
               if (isLast && !q56LastToImage) {
                 idx = slides.length;
                 finishPass(0);
@@ -6610,6 +6620,7 @@
               next.type = 'button';
               next.addEventListener('click', function () {
                 if (next.parentNode) next.remove();
+                if (okMark && okMark.parentNode) okMark.remove();
                 holding = false;
                 clearFeedback();
                 if (q56LastToImage) {

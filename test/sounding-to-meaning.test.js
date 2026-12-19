@@ -383,9 +383,9 @@ test('極く Q41 stays on disk and off the practice group', function () {
   'q55-goku-combined-image-to-sounding-short-bubbles-v1',
   'q56-goku-listen-sounding-pieces-combined-image-v1',
 ]);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220q56') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220q56b') !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + PREVIOUS_CACHE) === -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261220q56') !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261220q56b') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q41-sounding-to-meaning-') !== -1") !== -1);
   const q41How = read('README.md').split('\n').filter(function (line) {
     return line.indexOf(QUIZ_ID) !== -1 && line.indexOf('點樣運作') !== -1;
