@@ -324,9 +324,9 @@ test('the shipped Q37 quiz keeps the draft draw and stays off the hidden Cantone
       row.file === 'data/quizzes/q37-goku-mixed-classify-v1.json' ||
       row.objective === 'mixed_sentence_to_yifa_classification';
   }));
-  const live = manifest.quizzes.filter(function (row) { return row.quiz_id === 'yifa-to-yue-example-goku-v1'; });
+  const live = manifest.quizzes.filter(function (row) { return row.quiz_id === 'q59-goku-passage-yifa-to-yue-example-v1'; });
   assert.strictEqual(live.length, 1);
-  assert.strictEqual(live[0].objective, 'yifa_to_yue_example');
+  assert.strictEqual(live[0].objective, 'passage_yifa_to_yue_example');
   assert.strictEqual(live[0].chunk_id, 1);
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/pronunciation-contrast-aru-v1.json')));
   assert.ok(!manifest.quizzes.some(function (row) { return row.quiz_id === 'pronunciation-contrast-aru-v1'; }));
@@ -365,7 +365,7 @@ test('the shipped Q37 quiz keeps the draft draw and stays off the hidden Cantone
     }).length > 0;
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
-  assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), ['yifa-to-yue-example-goku-v1']);
+  assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), ['q59-goku-passage-yifa-to-yue-example-v1']);
   [
     'q37-goku-mixed-classify-v1',
     'q37-semai-mixed-classify-v1',

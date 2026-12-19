@@ -27,7 +27,7 @@ const INSTRUCTION = '請聽 0.5× 詞塊示範，然後開始錄音跟讀。';
 const STATUS_IDLE = '錄音將會分析你嘅語言能力';
 const CHUNKS = ['極く', '狭い', '路地の', '奥に', 'ひっそりと', 'ある', '店で', '少しでも', '気を抜くと', '見落としてしまう'];
 const SHARED_ID = 'shadow-05-chashu-shittori-8-v1';
-const SCHEDULE_SHA256 = '5d61190a0a2026c7620506916b49809e0e55318b0cfec0e616bc3a980d305d0c';
+const SCHEDULE_SHA256 = '30458b8d76a6bc4fed6f6dfce9c2bf1237d8588068bf093826e608354081ae84';
 const NOW = Date.parse('2026-12-16T12:00:00+08:00');
 const LIVE = [
   'shadow-05-roji-1-v1',
@@ -35,7 +35,7 @@ const LIVE = [
   'shadow-05-roji-3-v1',
   'shadow-05-roji-4-v1',
   'shadow-05-roji-5-v1',
-  'yifa-to-yue-example-goku-v1',
+  'q59-goku-passage-yifa-to-yue-example-v1',
   SHARED_ID,
   'shadow-05-roji-7-v1',
   'shadow-05-roji-8-v1',
@@ -121,9 +121,9 @@ test('ten Q7 quizzes stay on disk and off the manifest', function () {
   assert.deepStrictEqual(schedule.chunk_schedule.tone_shadowing_05, [
     'T01', 'T02', 'T03', 'T2', 'T5', 'T8', 'T13',
   ]);
-  assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), ['yifa-to-yue-example-goku-v1']);
+  assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), ['q59-goku-passage-yifa-to-yue-example-v1']);
   LIVE.forEach(function (id) {
-    if (id === 'yifa-to-yue-example-goku-v1') {
+    if (id === 'q59-goku-passage-yifa-to-yue-example-v1') {
       assert.ok(manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
       return;
     }
@@ -224,7 +224,7 @@ test('ten Q7 quizzes stay on disk and off the manifest', function () {
     lastCompletedAt: new Date(NOW - 60 * 1000).toISOString(),
   });
   LIVE.forEach(function (id) {
-    if (id === 'yifa-to-yue-example-goku-v1') {
+    if (id === 'q59-goku-passage-yifa-to-yue-example-v1') {
       assert.ok(freshDue.indexOf(id) !== -1, id);
       assert.ok(caughtUp.indexOf(id) !== -1, id);
       return;
@@ -232,8 +232,8 @@ test('ten Q7 quizzes stay on disk and off the manifest', function () {
     assert.strictEqual(freshDue.indexOf(id), -1, id);
     assert.strictEqual(caughtUp.indexOf(id), -1, id);
   });
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220q36goku') !== -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261220q36goku') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220q59') !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261220q59') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('shadow-05-roji-') !== -1 || file.indexOf('shadow-05-chashu-shittori-') !== -1") !== -1);
   assert.ok(read('data/schedule.json').indexOf(CACHE) === -1);
   const how = read('README.md').split('\n').filter(function (line) {
@@ -245,7 +245,7 @@ test('ten Q7 quizzes stay on disk and off the manifest', function () {
   assert.ok(how[0].indexOf('開始練習唔會載入') !== -1);
   assert.ok(how[0].indexOf('時間表唔會自己發明題目') !== -1);
   assert.ok(how[0].indexOf(CACHE) !== -1);
-  assert.ok(how[0].indexOf('20261220q36goku') !== -1);
+  assert.ok(how[0].indexOf('20261220q59') !== -1);
   assert.ok(how[0].indexOf('pronunciation-contrast-aru-v1') !== -1);
   assert.ok(how[0].indexOf('冇改 `data/schedule.json`') !== -1);
   assert.ok(how[0].indexOf('catch-up') === -1);
@@ -280,7 +280,7 @@ test('ten Q7 quizzes stay on disk and off the manifest', function () {
   assert.ok(how[0].indexOf(CHASHU_SENTENCE) !== -1);
   assert.ok(how[0].indexOf('chunk 1–5，然後 `pronunciation-contrast-aru-v1`，然後 `shadow-05-chashu-shittori-8-v1`，然後 chunk 7–10') === -1);
   LIVE.forEach(function (id) {
-    if (id === 'yifa-to-yue-example-goku-v1') return;
+    if (id === 'q59-goku-passage-yifa-to-yue-example-v1') return;
     assert.ok(how[0].indexOf(id) !== -1, id);
   });
 });

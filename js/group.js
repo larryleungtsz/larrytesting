@@ -19,8 +19,8 @@
       : Promise.resolve();
   const [groupsRes, manifestRes, scheduleRes] = await Promise.all([
     fetch('data/groups.json'),
-    fetch('data/manifest.json?v=20261220q36goku'),
-    fetch('data/schedule.json?v=20261220q36goku'),
+    fetch('data/manifest.json?v=20261220q59'),
+    fetch('data/schedule.json?v=20261220q59'),
     syncReady,
   ]);
   const groupsData = await groupsRes.json();
@@ -59,6 +59,7 @@
   const LISTEN_SEQUENCE_HEADING = '聽 Sequence Training';
   const TYPE3_HEADING = '極く';
   const YUE_EXAMPLE_HEADING = '譯法 → 揀返廣東話例子 (Q36)';
+  const PASSAGE_YUE_EXAMPLE_HEADING = '譯法 → 揀返廣東話例子 (Q59)';
   const MIXED_PICK_HEADING = '譯法 → 揀返日廣混合句';
   const MIXED_CLASSIFY_HEADING = '廣日混合句 → 分類去唔同譯法';
   const PALACE_HEADING = '譯法格 → Memory Palace';
@@ -112,6 +113,7 @@
     else if (quiz && quiz.objective === 'listen_sequence_training') titleEl.textContent = LISTEN_SEQUENCE_HEADING;
     else if (quiz && quiz.objective === 'type3_same_utterance') titleEl.textContent = type3Heading(quiz);
     else if (quiz && quiz.objective === 'yifa_to_yue_example') titleEl.textContent = YUE_EXAMPLE_HEADING;
+    else if (quiz && (quiz.objective === 'passage_yifa_to_yue_example' || quiz.q_number === 'Q59' || quiz.quiz_id === 'q59-goku-passage-yifa-to-yue-example-v1')) titleEl.textContent = PASSAGE_YUE_EXAMPLE_HEADING;
     else if (quiz && quiz.objective === 'yifa_to_mixed_sentence_pick') titleEl.textContent = MIXED_PICK_HEADING;
     else if (quiz && quiz.objective === 'mixed_sentence_to_yifa_classification') titleEl.textContent = MIXED_CLASSIFY_HEADING;
     else if (quiz && quiz.objective === 'yifa_grid_memory_palace') titleEl.textContent = PALACE_HEADING;
@@ -461,6 +463,7 @@
       else if (objectiveLabel === 'listen_sequence_training') objectiveLabel = LISTEN_SEQUENCE_HEADING;
       else if (objectiveLabel === 'type3_same_utterance') objectiveLabel = type3Heading(item.meta);
       else if (objectiveLabel === 'yifa_to_yue_example') objectiveLabel = YUE_EXAMPLE_HEADING;
+      else if (objectiveLabel === 'passage_yifa_to_yue_example') objectiveLabel = PASSAGE_YUE_EXAMPLE_HEADING;
       else if (objectiveLabel === 'yifa_to_mixed_sentence_pick') objectiveLabel = MIXED_PICK_HEADING;
       else if (objectiveLabel === 'mixed_sentence_to_yifa_classification') objectiveLabel = MIXED_CLASSIFY_HEADING;
       else if (objectiveLabel === 'yifa_grid_memory_palace') objectiveLabel = PALACE_HEADING;
@@ -535,7 +538,8 @@
 
   function quizCacheQuery(meta) {
     const file = meta && meta.file ? String(meta.file) : '';
-    if (file.indexOf('yifa-to-yue-example-') !== -1) return '?v=20261220q36goku';
+    if (file.indexOf('yifa-to-yue-example-') !== -1) return '?v=20261220q59';
+    if (file.indexOf('q59-goku-passage-yifa-to-yue-example-') !== -1) return '?v=20261220q59';
     if (file.indexOf('q37-') !== -1 && file.indexOf('mixed-pick') !== -1) return '?v=20261211q40off';
     if (file.indexOf('q37-') !== -1 && file.indexOf('mixed-classify') !== -1) return '?v=20261208q37off';
     if (file.indexOf('q38-') !== -1) return '?v=20261211q40off';
@@ -558,7 +562,7 @@
     if (file.indexOf('q55-goku-combined-image-to-sounding-short-bubbles-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q56-goku-listen-sounding-pieces-combined-image-') !== -1) return '?v=20261220q57';
     if (file.indexOf('q57-goku-combined-image-to-sounding-object-') !== -1) return '?v=20261220q57';
-    if (file.indexOf('q58-goku-passage-yifa-to-scene-') !== -1) return '?v=20261220q36goku';
+    if (file.indexOf('q58-goku-passage-yifa-to-scene-') !== -1) return '?v=20261220q59';
     if (file.indexOf('sounding-roji-') !== -1 || file.indexOf('sounding-chashu-shittori-') !== -1) return '?v=20261216q7step';
     if (file.indexOf('shadow-05-roji-') !== -1 || file.indexOf('shadow-05-chashu-shittori-') !== -1) return '?v=20261216q7step';
     return '';
@@ -731,6 +735,7 @@
       firstObjective === 'name_to_spoken_target' ||
       firstObjective === 'cloze_speak_chunk' ||
       firstObjective === 'yifa_to_yue_example' ||
+      firstObjective === 'passage_yifa_to_yue_example' ||
       firstObjective === 'yifa_to_mixed_sentence_pick' ||
       firstObjective === 'yifa_grid_memory_palace' ||
       firstObjective === 'sounding_to_meaning' ||

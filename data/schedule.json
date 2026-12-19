@@ -219,6 +219,9 @@
     ],
     "passage_yifa_to_scene": [
       "T01"
+    ],
+    "passage_yifa_to_yue_example": [
+      "T01"
     ]
   },
   "passage_schedule": {
