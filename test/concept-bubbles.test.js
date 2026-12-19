@@ -68,12 +68,14 @@ const LIVE_IDS = [
   'q50-goku-combined-image-to-meaning-object-v1',
   'q51-goku-yifa-to-meaning-object-link-v1',
   'q52-goku-sounding-short-to-sounding-split-link-v1',
+  'q53-goku-sounding-object-description-to-sounding-split-v1',
 ];
 const DUE_IDS = [
   'q49-goku-sounding-mnemonic-to-combined-image-v1',
   'q50-goku-combined-image-to-meaning-object-v1',
   'q51-goku-yifa-to-meaning-object-link-v1',
   'q52-goku-sounding-short-to-sounding-split-link-v1',
+  'q53-goku-sounding-object-description-to-sounding-split-v1',
   'pronunciation-contrast-aru-v1',
 ];
 const OFF = [
@@ -296,6 +298,7 @@ test('ten Q43 quizzes stay on disk and off the practice group', function () {
     'combined_image_to_meaning_object',
     'yifa_to_meaning_object_link',
     'sounding_short_to_sounding_split_link',
+    'sounding_object_description_to_sounding_split',
   ]);
   Q43_IDS.forEach(function (id) {
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
@@ -337,7 +340,8 @@ test('ten Q43 quizzes stay on disk and off the practice group', function () {
   assert.strictEqual(due[1].quiz_id, 'q50-goku-combined-image-to-meaning-object-v1');
   assert.strictEqual(due[2].quiz_id, 'q51-goku-yifa-to-meaning-object-link-v1');
   assert.strictEqual(due[3].quiz_id, 'q52-goku-sounding-short-to-sounding-split-link-v1');
-  assert.strictEqual(due[4].quiz_id, 'pronunciation-contrast-aru-v1');
+  assert.strictEqual(due[4].quiz_id, 'q53-goku-sounding-object-description-to-sounding-split-v1');
+  assert.strictEqual(due[5].quiz_id, 'pronunciation-contrast-aru-v1');
 });
 
 test('stored slides match the reviewed v2 drafts', function () {
@@ -584,10 +588,10 @@ test('iPhone Chrome cache, tap target, and floating 唔啱 style are in the prac
   const css = read('css/app.css');
   const groupJs = read('js/group.js');
   assert.ok(groupHtml.indexOf('viewport-fit=cover') !== -1);
-  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261219q52') !== -1);
-  assert.ok(groupHtml.indexOf('css/app.css?v=20261219q52') !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261219q53') !== -1);
+  assert.ok(groupHtml.indexOf('css/app.css?v=20261219q53') !== -1);
   assert.ok(groupHtml.indexOf(PREVIOUS_CACHE) === -1);
-  assert.ok(groupJs.indexOf('data/manifest.json?v=20261219q52') !== -1);
+  assert.ok(groupJs.indexOf('data/manifest.json?v=20261219q53') !== -1);
   assert.ok(groupJs.indexOf("file.indexOf('q43-concept-bubbles-') !== -1") !== -1);
   assert.ok(groupJs.indexOf("quiz.objective === 'concept_bubbles'") !== -1);
   assert.ok(groupJs.indexOf("firstObjective === 'concept_bubbles'") !== -1);

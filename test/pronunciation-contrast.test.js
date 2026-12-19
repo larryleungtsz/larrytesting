@@ -369,7 +369,7 @@ test('the shipped quiz keeps the commit-pin audio and the two fixed classificati
   assert.ok(runner.indexOf("showFail(slide.fail_message || CONTRAST_FAIL_MESSAGE)") !== -1);
   assert.ok(runner.indexOf('握') === -1);
   assert.ok(runner.indexOf('撿') === -1);
-  assert.strictEqual(manifest.quizzes.length, 5);
+  assert.strictEqual(manifest.quizzes.length, 6);
   assert.ok(manifest.quizzes.some(function (meta) {
     return meta.quiz_id === 'pronunciation-contrast-aru-v1' && meta.objective === 'pronunciation_contrast';
   }));
@@ -815,7 +815,7 @@ test('狭い stays on disk and matches the reviewed ship audio', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 5);
+  assert.strictEqual(manifest.quizzes.length, 6);
   assert.ok(manifest.quizzes.some(function (meta) {
     return meta.quiz_id === 'pronunciation-contrast-aru-v1';
   }));
@@ -1339,13 +1339,14 @@ test('路地の stays on disk and keeps the three-bin ship audio', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 5);
+  assert.strictEqual(manifest.quizzes.length, 6);
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
   'pronunciation-contrast-aru-v1',
   'q49-goku-sounding-mnemonic-to-combined-image-v1',
   'q50-goku-combined-image-to-meaning-object-v1',
   'q51-goku-yifa-to-meaning-object-link-v1',
   'q52-goku-sounding-short-to-sounding-split-link-v1',
+  'q53-goku-sounding-object-description-to-sounding-split-v1',
 ]);
   [
     'yifa-to-yue-example-goku-v1',
@@ -1797,7 +1798,7 @@ test('気を抜くと stays on disk and keeps the two-pole ship audio', function
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 5);
+  assert.strictEqual(manifest.quizzes.length, 6);
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/pronunciation-contrast-kiwonukuto-v1.json')));
   assert.deepStrictEqual(manifest.quizzes.filter(function (meta) {
     return meta.objective === 'pronunciation_contrast';
@@ -1911,7 +1912,7 @@ test('気を抜くと stays on disk and keeps the two-pole ship audio', function
     var expectedIds = chunkId === 6
       ? ['pronunciation-contrast-aru-v1']
       : chunkId === 1
-        ? ['q49-goku-sounding-mnemonic-to-combined-image-v1', 'q50-goku-combined-image-to-meaning-object-v1', 'q51-goku-yifa-to-meaning-object-link-v1', 'q52-goku-sounding-short-to-sounding-split-link-v1']
+        ? ['q49-goku-sounding-mnemonic-to-combined-image-v1', 'q50-goku-combined-image-to-meaning-object-v1', 'q51-goku-yifa-to-meaning-object-link-v1', 'q52-goku-sounding-short-to-sounding-split-link-v1', 'q53-goku-sounding-object-description-to-sounding-split-v1']
         : [];
     assert.deepStrictEqual(rows.map(function (meta) { return meta.quiz_id; }), expectedIds);
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + q45ByChunk[chunkId] + '.json')));
@@ -2189,7 +2190,7 @@ test('ある is the only practice-queue Q33 and keeps the four pinned clips', fu
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 5);
+  assert.strictEqual(manifest.quizzes.length, 6);
   const aruLive = manifest.quizzes.filter(function (meta) {
     return meta.quiz_id === 'pronunciation-contrast-aru-v1';
   })[0];

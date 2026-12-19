@@ -152,8 +152,8 @@ test('ten official Q4 quizzes stay on disk and off the manifest', function () {
     assert.ok(due.every(function (meta) { return meta.quiz_id !== id; }), id);
   });
   assert.ok(read('js/quiz-runner.js').indexOf("objective === 'word_shadowing_025'") !== -1);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261219q52') !== -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261219q52') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261219q53') !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261219q53') !== -1);
   const how = read('README.md').split('\n').filter(function (line) {
     return line.indexOf('Q4 `word_shadowing_025`') !== -1 && line.indexOf('暫時下架') !== -1;
   });

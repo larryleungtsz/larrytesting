@@ -183,6 +183,32 @@
   var SOUNDING_SPLIT_LINK_STEP_LABEL = 'sounding 短描述 → sounding split 連線';
   var SOUNDING_SPLIT_LINK_INSTRUCTION = '左邊連去右邊';
   var SOUNDING_SPLIT_LINK_SUBMIT_LABEL = '提交';
+  // Q53. Official objective id is still unlocked. This key is the test-site
+  // runner only. One chunk, 極く. Slide 1 is the complete sounding-object
+  // description. The instruction is empty. The button is 已經記好.
+  // Slide 2 does not keep that description. Instruction is 揀番啱既諧音.
+  // Four options: 哥拳 plus 3 distractors drawn from the other nine chunks
+  // of the same passage. Options have no slash. A wrong tap shows 唔啱
+  // above the four buttons and stays. A correct tap goes straight on.
+  var SOUNDING_SPLIT_CHOICE_OBJECTIVE = 'sounding_object_description_to_sounding_split';
+  var SOUNDING_SPLIT_CHOICE_STEP_LABEL = '完整 sounding 物件描述 → 完整 sounding split';
+  var SOUNDING_SPLIT_CHOICE_DESCRIPTION = '站住的綠色尖耳哥布林，同哥布林高舉的超巨型綠色拳頭';
+  var SOUNDING_SPLIT_CHOICE_REMEMBER_LABEL = '已經記好';
+  var SOUNDING_SPLIT_CHOICE_INSTRUCTION = '揀番啱既諧音';
+  var SOUNDING_SPLIT_CHOICE_CORRECT = '哥拳';
+  var SOUNDING_SPLIT_CHOICE_FAIL_MESSAGE = '唔啱';
+  var SOUNDING_SPLIT_CHOICE_DISTRACTOR_COUNT = 3;
+  var SOUNDING_SPLIT_CHOICE_POOL = [
+    '蛇賣',
+    '攞氈螺',
+    '鱷拳梨',
+    'Heat鎖裂駝',
+    '壓路',
+    'meat蛇掟',
+    'squat獅釘磨',
+    '企鵝碌cool丼',
+    '米鵝dog舌釘獅馬烏',
+  ];
   // Q44. Independent of Q9 type 2 「聽到就撳」. Official objective id is
   // still pending. Each chunk is its own question. Each run draws 2 of 5
   // excerpt-start clips. The prompt is that quiz's target_writing; the
@@ -288,6 +314,7 @@
     combined_image_to_meaning_object: COMBINED_MEANING_STEP_LABEL,
     yifa_to_meaning_object_link: YIFA_LINK_STEP_LABEL,
     sounding_short_to_sounding_split_link: SOUNDING_SPLIT_LINK_STEP_LABEL,
+    sounding_object_description_to_sounding_split: SOUNDING_SPLIT_CHOICE_STEP_LABEL,
     hear_and_tap: HEAR_TAP_STEP_LABEL,
     listen_sequence_training: LISTEN_SEQUENCE_STEP_LABEL,
     type3_same_utterance: TYPE3_STEP_LABEL,
@@ -316,6 +343,7 @@
     if (key === COMBINED_MEANING_OBJECTIVE) return COMBINED_MEANING_STEP_LABEL;
     if (key === YIFA_LINK_OBJECTIVE) return YIFA_LINK_STEP_LABEL;
     if (key === SOUNDING_SPLIT_LINK_OBJECTIVE) return SOUNDING_SPLIT_LINK_STEP_LABEL;
+    if (key === SOUNDING_SPLIT_CHOICE_OBJECTIVE) return SOUNDING_SPLIT_CHOICE_STEP_LABEL;
     if (key === HEAR_TAP_OBJECTIVE) return HEAR_TAP_STEP_LABEL;
     if (key === TYPE3_OBJECTIVE) return type3Writing(quiz);
     var named = quiz && (quiz.objective_name || quiz.objective_label || quiz.objective_title);
@@ -470,8 +498,18 @@
     return !!(quiz && quiz.objective === SOUNDING_SPLIT_LINK_OBJECTIVE);
   }
 
+  /**
+   * Q53 slide 1 is the complete sounding-object description. Slide 2 is
+   * the complete sounding split. The chunk writing is not the prompt, and
+   * the passage sentence contains that writing, so both stay off the
+   * question and off the report.
+   */
+  function concealsSoundingSplitChoice(quiz) {
+    return !!(quiz && quiz.objective === SOUNDING_SPLIT_CHOICE_OBJECTIVE);
+  }
+
   function hidesChunkText(quiz, ctx) {
-    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz) || concealsClozeSpeak(quiz) || concealsYueExample(quiz) || concealsMixedPick(quiz) || concealsSoundingMeaning(quiz) || concealsSoundingMnemonic(quiz) || concealsConceptBubbles(quiz) || concealsObjectDescription(quiz) || concealsNativeMeaning(quiz) || concealsCombinedImage(quiz) || concealsCombinedMeaning(quiz) || concealsYifaMeaningLink(quiz) || concealsSoundingSplitLink(quiz);
+    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz) || concealsClozeSpeak(quiz) || concealsYueExample(quiz) || concealsMixedPick(quiz) || concealsSoundingMeaning(quiz) || concealsSoundingMnemonic(quiz) || concealsConceptBubbles(quiz) || concealsObjectDescription(quiz) || concealsNativeMeaning(quiz) || concealsCombinedImage(quiz) || concealsCombinedMeaning(quiz) || concealsYifaMeaningLink(quiz) || concealsSoundingSplitLink(quiz) || concealsSoundingSplitChoice(quiz);
   }
 
   /**
@@ -501,6 +539,7 @@
         quiz.objective === COMBINED_MEANING_OBJECTIVE ||
         quiz.objective === YIFA_LINK_OBJECTIVE ||
         quiz.objective === SOUNDING_SPLIT_LINK_OBJECTIVE ||
+        quiz.objective === SOUNDING_SPLIT_CHOICE_OBJECTIVE ||
         quiz.objective === TYPE3_OBJECTIVE ||
         quiz.objective === LISTEN_SEQUENCE_OBJECTIVE)
     );
@@ -2546,6 +2585,85 @@
     }];
   }
 
+  function soundingSplitChoiceText(value) {
+    if (value == null) return '';
+    if (typeof value === 'object' && value.text != null) return String(value.text);
+    return String(value);
+  }
+
+  function soundingSplitChoicePool(quiz) {
+    var source = quiz && Array.isArray(quiz.distractor_pool) && quiz.distractor_pool.length
+      ? quiz.distractor_pool
+      : SOUNDING_SPLIT_CHOICE_POOL;
+    var pool = [];
+    var seen = {};
+    source.forEach(function (item) {
+      var text = soundingSplitChoiceText(item);
+      if (!text || text.indexOf('/') !== -1 || text.indexOf('／') !== -1) return;
+      if (text === SOUNDING_SPLIT_CHOICE_CORRECT || text === '哥／拳' || text === '哥' || text === '拳') return;
+      if (seen[text]) return;
+      seen[text] = true;
+      pool.push(text);
+    });
+    return pool;
+  }
+
+  /**
+   * Q53 draw. Correct is always 哥拳. Each visit draws 3 different
+   * complete sounding strings from the other nine chunks, then shuffles
+   * the four options. Slash forms and 極く's own other forms stay out.
+   */
+  function sampleSoundingSplitChoice(quiz, random) {
+    var rand = soundingMeaningRng(quiz, random);
+    var correct = quiz && quiz.correct != null && String(quiz.correct) !== ''
+      ? String(quiz.correct)
+      : SOUNDING_SPLIT_CHOICE_CORRECT;
+    var pool = soundingSplitChoicePool(quiz);
+    var count = SOUNDING_SPLIT_CHOICE_DISTRACTOR_COUNT;
+    if (quiz && quiz.distractor_count != null && Number(quiz.distractor_count) > 0) {
+      count = Number(quiz.distractor_count);
+    }
+    var drawn = soundingMeaningShuffle(pool, rand).slice(0, count);
+    var options = soundingMeaningShuffle([correct].concat(drawn), rand);
+    return {
+      correct: correct,
+      distractors: drawn,
+      options: options,
+    };
+  }
+
+  function soundingSplitChoiceSlides(quiz, random) {
+    var drawn = sampleSoundingSplitChoice(quiz, random);
+    var raw = (quiz && quiz.slides) || [];
+    var first = raw[0] || {};
+    var second = raw[1] || {};
+    var description = first.text != null && String(first.text) !== ''
+      ? String(first.text)
+      : SOUNDING_SPLIT_CHOICE_DESCRIPTION;
+    var remember = first.button != null && String(first.button) !== ''
+      ? String(first.button)
+      : SOUNDING_SPLIT_CHOICE_REMEMBER_LABEL;
+    var instruction = second.instruction != null && String(second.instruction) !== ''
+      ? String(second.instruction)
+      : SOUNDING_SPLIT_CHOICE_INSTRUCTION;
+    return [
+      {
+        type: 'sounding_object_description',
+        instruction: '',
+        text: description,
+        button: remember,
+      },
+      {
+        type: 'sounding_split_choice',
+        instruction: instruction,
+        correct: drawn.correct,
+        options: drawn.options,
+        distractors: drawn.distractors,
+        fail_message: SOUNDING_SPLIT_CHOICE_FAIL_MESSAGE,
+      },
+    ];
+  }
+
   /**
    * Whole-set grade. Incomplete sets are not graded. A link is correct
    * only when the left pair id meets the same pair id on the right.
@@ -2592,6 +2710,7 @@
     else if (quiz.objective === CONCEPT_BUBBLES_OBJECTIVE || quiz.objective === COMBINED_MEANING_OBJECTIVE) slides = conceptBubbleSlides(quiz);
     else if (quiz.objective === YIFA_LINK_OBJECTIVE) slides = yifaMeaningLinkSlides(quiz);
     else if (quiz.objective === SOUNDING_SPLIT_LINK_OBJECTIVE) slides = soundingSplitLinkSlides(quiz);
+    else if (quiz.objective === SOUNDING_SPLIT_CHOICE_OBJECTIVE) slides = soundingSplitChoiceSlides(quiz);
     else if (quiz.objective === HEAR_TAP_OBJECTIVE) slides = hearTapSlides(quiz);
     else if (quiz.objective === TYPE3_OBJECTIVE) slides = type3GroupAudioSlides(quiz);
     else if (quiz.objective === YUE_EXAMPLE_OBJECTIVE) slides = yifaToYueExampleSlides(quiz);
@@ -5317,6 +5436,10 @@
     root.innerHTML = '';
     if (quiz && quiz.objective === HEAR_TAP_OBJECTIVE) root.classList.add('hear-tap-quiz');
     else if (root.classList) root.classList.remove('hear-tap-quiz');
+    if (typeof document !== 'undefined' && document.body && document.body.classList) {
+      if (quiz && quiz.objective === SOUNDING_SPLIT_CHOICE_OBJECTIVE) document.body.classList.add('q53-quiz');
+      else document.body.classList.remove('q53-quiz');
+    }
     const slides = prepareSlides(quiz);
     let idx = 0;
     let disposeRecorder = null;
@@ -5392,6 +5515,7 @@
       else if (quiz.objective === COMBINED_MEANING_OBJECTIVE) objectiveText = COMBINED_MEANING_STEP_LABEL;
       else if (quiz.objective === YIFA_LINK_OBJECTIVE) objectiveText = YIFA_LINK_STEP_LABEL;
       else if (quiz.objective === SOUNDING_SPLIT_LINK_OBJECTIVE) objectiveText = SOUNDING_SPLIT_LINK_STEP_LABEL;
+      else if (quiz.objective === SOUNDING_SPLIT_CHOICE_OBJECTIVE) objectiveText = SOUNDING_SPLIT_CHOICE_STEP_LABEL;
       else if (quiz.objective === HEAR_TAP_OBJECTIVE) objectiveText = HEAR_TAP_STEP_LABEL;
       else if (quiz.objective === LISTEN_SEQUENCE_OBJECTIVE) objectiveText = LISTEN_SEQUENCE_STEP_LABEL;
       else if (quiz.objective === TYPE3_OBJECTIVE) objectiveText = type3Writing(quiz);
@@ -8684,6 +8808,64 @@
         return;
       }
 
+      if (type === 'sounding_object_description') {
+        // Slide 1. Exact description only. Empty instruction stays off
+        // the slide. 「已經記好」 goes to slide 2. click only, so iPhone
+        // Chrome does not count one tap twice.
+        if (slide.text) body.appendChild(el('p', 'q53-description', slide.text));
+        var rememberSplit = el(
+          'button',
+          'btn btn-primary q53-remember',
+          slide.button || SOUNDING_SPLIT_CHOICE_REMEMBER_LABEL
+        );
+        rememberSplit.type = 'button';
+        rememberSplit.addEventListener('click', function () {
+          idx++;
+          renderSlide();
+        });
+        body.appendChild(rememberSplit);
+        return;
+      }
+
+      if (type === 'sounding_split_choice') {
+        // Slide 2. Do not keep the slide 1 description. Instruction is
+        // 揀番啱既諧音. Four options, graded on tap. Wrong shows 唔啱
+        // above the buttons and stays. Correct leaves at once.
+        body.appendChild(el(
+          'p',
+          'instruction',
+          slide.instruction || SOUNDING_SPLIT_CHOICE_INSTRUCTION
+        ));
+        var splitFail = el('p', 'q53-fail');
+        splitFail.hidden = true;
+        splitFail.setAttribute('aria-live', 'polite');
+        body.appendChild(splitFail);
+        var splitCorrect = slide.correct != null ? String(slide.correct) : SOUNDING_SPLIT_CHOICE_CORRECT;
+        var splitOptions = Array.isArray(slide.options) && slide.options.length
+          ? slide.options.map(function (text) { return String(text); })
+          : [splitCorrect];
+        var splitList = el('div', 'choices q53-choices');
+        var splitAdvancing = false;
+        splitOptions.forEach(function (opt) {
+          var splitBtn = el('button', 'btn choice q53-choice', opt);
+          splitBtn.type = 'button';
+          splitBtn.addEventListener('click', function () {
+            if (splitAdvancing) return;
+            if (opt === splitCorrect) {
+              splitAdvancing = true;
+              idx++;
+              renderSlide();
+              return;
+            }
+            splitFail.hidden = false;
+            splitFail.textContent = slide.fail_message || SOUNDING_SPLIT_CHOICE_FAIL_MESSAGE;
+          });
+          splitList.appendChild(splitBtn);
+        });
+        body.appendChild(splitList);
+        return;
+      }
+
       if (type === 'yifa_meaning_link' || type === 'sounding_split_link') {
         // Tap one column, then the other. click only, so iPhone Chrome
         // does not count one tap twice. 提交 grades the whole set once.
@@ -8870,6 +9052,16 @@
     SOUNDING_SPLIT_LINK_SUBMIT_LABEL: SOUNDING_SPLIT_LINK_SUBMIT_LABEL,
     sampleSoundingSplitLink: sampleSoundingSplitLink,
     soundingSplitLinkSlides: soundingSplitLinkSlides,
+    SOUNDING_SPLIT_CHOICE_OBJECTIVE: SOUNDING_SPLIT_CHOICE_OBJECTIVE,
+    SOUNDING_SPLIT_CHOICE_STEP_LABEL: SOUNDING_SPLIT_CHOICE_STEP_LABEL,
+    SOUNDING_SPLIT_CHOICE_DESCRIPTION: SOUNDING_SPLIT_CHOICE_DESCRIPTION,
+    SOUNDING_SPLIT_CHOICE_REMEMBER_LABEL: SOUNDING_SPLIT_CHOICE_REMEMBER_LABEL,
+    SOUNDING_SPLIT_CHOICE_INSTRUCTION: SOUNDING_SPLIT_CHOICE_INSTRUCTION,
+    SOUNDING_SPLIT_CHOICE_CORRECT: SOUNDING_SPLIT_CHOICE_CORRECT,
+    SOUNDING_SPLIT_CHOICE_FAIL_MESSAGE: SOUNDING_SPLIT_CHOICE_FAIL_MESSAGE,
+    SOUNDING_SPLIT_CHOICE_POOL: SOUNDING_SPLIT_CHOICE_POOL,
+    sampleSoundingSplitChoice: sampleSoundingSplitChoice,
+    soundingSplitChoiceSlides: soundingSplitChoiceSlides,
     HEAR_TAP_OBJECTIVE: HEAR_TAP_OBJECTIVE,
     HEAR_TAP_STEP_LABEL: HEAR_TAP_STEP_LABEL,
     HEAR_TAP_INSTRUCTION: HEAR_TAP_INSTRUCTION,

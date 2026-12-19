@@ -17,7 +17,7 @@ const Schedule = require(path.join(root, 'js/schedule.js'));
 
 const QUIZ_ID = 'q49-goku-sounding-mnemonic-to-combined-image-v1';
 const Q47_ID = 'q47-goku-native-meaning-to-meaning-object-v1';
-const CACHE = '20261219q52';
+const CACHE = '20261219q53';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const INSTRUCTION = '請點圖中相應既物件';
 const PROMPT_GO = '綠色尖耳哥布林';
@@ -37,12 +37,14 @@ const MANIFEST_IDS = [
   Q50_ID,
   Q51_ID,
   'q52-goku-sounding-short-to-sounding-split-link-v1',
+  'q53-goku-sounding-object-description-to-sounding-split-v1',
 ];
 const DUE_IDS = [
   QUIZ_ID,
   Q50_ID,
   Q51_ID,
   'q52-goku-sounding-short-to-sounding-split-link-v1',
+  'q53-goku-sounding-object-description-to-sounding-split-v1',
   'pronunciation-contrast-aru-v1',
 ];
 

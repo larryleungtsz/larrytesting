@@ -18,7 +18,7 @@ const QUIZ_ID = 'q51-goku-yifa-to-meaning-object-link-v1';
 const Q49_ID = 'q49-goku-sounding-mnemonic-to-combined-image-v1';
 const Q50_ID = 'q50-goku-combined-image-to-meaning-object-v1';
 const Q47_ID = 'q47-goku-native-meaning-to-meaning-object-v1';
-const CACHE = '20261219q52';
+const CACHE = '20261219q53';
 const PREVIOUS_CACHE = '20261218q50';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const TITLE = 'passage 譯法 → Meaning object 連線';
@@ -42,12 +42,14 @@ const MANIFEST_IDS = [
   Q50_ID,
   QUIZ_ID,
   'q52-goku-sounding-short-to-sounding-split-link-v1',
+  'q53-goku-sounding-object-description-to-sounding-split-v1',
 ];
 const DUE_IDS = [
   Q49_ID,
   Q50_ID,
   QUIZ_ID,
   'q52-goku-sounding-short-to-sounding-split-link-v1',
+  'q53-goku-sounding-object-description-to-sounding-split-v1',
   'pronunciation-contrast-aru-v1',
 ];
 

@@ -594,6 +594,7 @@ test('nine Q9 type 3 quizzes stay on disk and off the practice group', function 
   'q50-goku-combined-image-to-meaning-object-v1',
   'q51-goku-yifa-to-meaning-object-link-v1',
   'q52-goku-sounding-short-to-sounding-split-link-v1',
+  'q53-goku-sounding-object-description-to-sounding-split-v1',
 ]);
   const ids = [
     QUIZ_ID,
@@ -662,13 +663,14 @@ test('nine Q9 type 3 quizzes stay on disk and off the practice group', function 
   'q50-goku-combined-image-to-meaning-object-v1',
   'q51-goku-yifa-to-meaning-object-link-v1',
   'q52-goku-sounding-short-to-sounding-split-link-v1',
+  'q53-goku-sounding-object-description-to-sounding-split-v1',
   'pronunciation-contrast-aru-v1',
 ]);
   const groupHtml = read('group.html');
   const groupJs = read('js/group.js');
-  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261219q52') !== -1);
-  assert.ok(groupHtml.indexOf('css/app.css?v=20261219q52') !== -1);
-  assert.ok(groupJs.indexOf('data/manifest.json?v=20261219q52') !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261219q53') !== -1);
+  assert.ok(groupHtml.indexOf('css/app.css?v=20261219q53') !== -1);
+  assert.ok(groupJs.indexOf('data/manifest.json?v=20261219q53') !== -1);
   assert.ok(groupJs.indexOf("file.indexOf('q9-goku-type3-') !== -1") !== -1);
   assert.ok(groupHtml.indexOf(PREVIOUS_CACHE) === -1);
   assert.ok(groupJs.indexOf(PREVIOUS_CACHE) === -1);
