@@ -365,7 +365,7 @@ test('the shipped Q37 quiz keeps the draft draw and stays off the hidden Cantone
     }).length > 0;
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
-  assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), ['q59-goku-passage-yifa-to-yue-example-v1']);
+  assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1']);
   [
     'q37-goku-mixed-classify-v1',
     'q37-semai-mixed-classify-v1',

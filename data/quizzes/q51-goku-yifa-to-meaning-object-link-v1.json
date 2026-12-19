@@ -35,7 +35,13 @@
   "instruction": "",
   "instruction_shown": false,
   "submit_label": "提交",
-  "group_counts": [4, 5, 6],
+  "retry_label": "重做",
+  "next_label": "下一題",
+  "group_counts": [
+    4,
+    5,
+    6
+  ],
   "sampling": {
     "always_include_required": true,
     "draw_from": "same_passage_only",
@@ -45,11 +51,12 @@
     "grade_on_submit_only": true,
     "require_all_connected": true,
     "one_to_one": true,
-    "on_wrong": "mark_wrong_lines_and_name_left",
-    "reveal_correct_pairing": false,
-    "on_correct": "next_question",
+    "on_wrong": "show_wrong_correct_pairing_and_reason",
+    "reveal_correct_pairing": true,
+    "on_correct": "wait_for_next",
     "success_text": "",
-    "success_button": ""
+    "success_button": "下一題",
+    "retry_button": "重做"
   },
   "pairs": [
     {
@@ -57,7 +64,8 @@
       "chunk": "極く",
       "chunk_id": 1,
       "left": "極之",
-      "right": "巨大溫度計紅液頂穿玻璃，噴出MAX紅旗",
+      "right": "巨大溫度計雕像紅液柱頂穿頂部玻璃，噴出MAX小紅旗",
+      "reason": "極く「極之」: 噴出MAX紅旗代表程度去到極限，所以對應「極之」。",
       "required": true
     },
     {
@@ -65,7 +73,8 @@
       "chunk": "狭い",
       "chunk_id": 2,
       "left": "窄（空間）",
-      "right": "兩面極近的混凝土牆，夾縫塞著壓扁的量尺",
+      "right": "兩面極近的垂直混凝土牆，僅掌心寬的夾縫塞著壓扁量尺",
+      "reason": "狭い「窄（空間）」: 夾縫只容到一個掌心仲壓扁量尺，表現空間極窄，對應「窄（空間）」。",
       "required": false
     },
     {
@@ -73,7 +82,8 @@
       "chunk": "路地の",
       "chunk_id": 3,
       "left": "巷仔嘅",
-      "right": "復古金屬路牌繪高樓小巷，下掛鎖頭連結環",
+      "right": "復古金屬路牌繪兩側高樓夾細長小巷，下方掛鎖頭連結環",
+      "reason": "路地の「巷仔嘅」: 路牌小巷圖案代表「巷仔」，下面鎖頭連結環代表「嘅」嘅屬性連結。",
       "required": false
     },
     {
@@ -81,7 +91,8 @@
       "chunk": "奥に",
       "chunk_id": 4,
       "left": "…最入面",
-      "right": "深長木走廊模型，箭頭指向盡頭發光紅圓點",
+      "right": "深長木走廊模型，邊緣箭頭指向漆黑最底端的發光紅圓點",
+      "reason": "奥に「…最入面」: 箭頭指向深邃走廊最底端嘅目標紅點，正正對應「…最入面」。",
       "required": false
     },
     {
@@ -89,7 +100,8 @@
       "chunk": "ひっそりと",
       "chunk_id": 5,
       "left": "靜靜地",
-      "right": "戴黑口罩的石膏人頭雕像，唇前豎一根手指",
+      "right": "戴黑口罩的石膏人頭雕像，唇前豎一根手指做「噓」手勢",
+      "reason": "ひっそりと「靜靜地」: 雕像做緊「噓（靜音）」靜態手勢，直接對應「靜靜地」。",
       "required": false
     },
     {
@@ -97,7 +109,8 @@
       "chunk": "ある",
       "chunk_id": 6,
       "left": "喺",
-      "right": "空掌向上攤開，掌心托住一件小物停住",
+      "right": "空掌向上攤開，掌心剛托住一件小物停住",
+      "reason": "ある「喺」: 掌心定格托住小物代表「托住存在＝有」，對應表達存在嘅「喺」。",
       "required": false
     },
     {
@@ -105,7 +118,8 @@
       "chunk": "店で",
       "chunk_id": 7,
       "left": "係一間…舖，",
-      "right": "紅白遮陽棚小店模型，門口掛圓形定位針牌",
+      "right": "紅白遮陽棚小店，掛LOCATION/在此處定位針牌",
+      "reason": "店で「係一間…舖，」: 小店模型對應「舖」，「在此處」定位針牌標出地點，對應「係一間…舖，」。",
       "required": false
     },
     {
@@ -113,7 +127,8 @@
       "chunk": "少しでも",
       "chunk_id": 8,
       "left": "只要…少少",
-      "right": "金屬滴管刻0.001ml，管口懸極小水珠",
+      "right": "金屬精密滴管刻0.001ml，管口懸掛極小晶瑩水珠",
+      "reason": "少しでも「只要…少少」: 近乎睇唔見嘅微小水珠同微量標記，突出極少分量，對應「只要…少少」。",
       "required": false
     },
     {
@@ -121,7 +136,8 @@
       "chunk": "気を抜くと",
       "chunk_id": 9,
       "left": "一唔留神就",
-      "right": "張緊卻裂開鬆脫的粗麻繩，旁立垂頭草人像",
+      "right": "張緊卻中間裂開鬆脫的粗麻繩，旁立全身放鬆垂頭草人像",
+      "reason": "気を抜くと「一唔留神就」: 張緊麻繩鬆弛同全身放鬆嘅草人，都表現一鬆懈，對應「一唔留神就」。",
       "required": false
     },
     {
@@ -129,7 +145,8 @@
       "chunk": "見落としてしまう",
       "chunk_id": 10,
       "left": "會唔小心睇漏",
-      "right": "鏡片蒙厚灰的黑框眼鏡，前擺紅叉眼球圖騰",
+      "right": "鏡片被厚厚灰塵遮蔽的黑框眼鏡，前擺巨大紅叉眼球圖騰",
+      "reason": "見落としてしまう「會唔小心睇漏」: 蒙灰眼鏡配紅叉眼球，代表雙眼掠過但錯失目標，對應「會唔小心睇漏」。",
       "required": false
     }
   ]

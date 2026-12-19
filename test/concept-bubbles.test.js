@@ -62,8 +62,8 @@ const CHUNKS = [
   ['miotoshiteshimau', 10, '見落としてしまう'],
 ];
 const Q43_IDS = CHUNKS.map(function (row) { return 'q43-concept-bubbles-' + row[0] + '-v1'; });
-const LIVE_IDS = ['q59-goku-passage-yifa-to-yue-example-v1'];
-const DUE_IDS = ['q59-goku-passage-yifa-to-yue-example-v1'];
+const LIVE_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1'];
+const DUE_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1'];
 const OFF = [
   'q39-cloze-speak-chunk-goku-v1',
   'q40-goku-mixed-chunk-meaning-v1',
@@ -330,7 +330,7 @@ test('ten Q43 quizzes stay on disk and off the practice group', function () {
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), DUE_IDS);
-  assert.strictEqual(due[0].quiz_id, 'q59-goku-passage-yifa-to-yue-example-v1');
+  assert.strictEqual(due[0].quiz_id, 'q51-goku-yifa-to-meaning-object-link-v1');
 });
 
 test('stored slides match the reviewed v2 drafts', function () {
@@ -577,10 +577,10 @@ test('iPhone Chrome cache, tap target, and floating 唔啱 style are in the prac
   const css = read('css/app.css');
   const groupJs = read('js/group.js');
   assert.ok(groupHtml.indexOf('viewport-fit=cover') !== -1);
-  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261220q59') !== -1);
-  assert.ok(groupHtml.indexOf('css/app.css?v=20261220q59') !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261220q51on') !== -1);
+  assert.ok(groupHtml.indexOf('css/app.css?v=20261220q51on') !== -1);
   assert.ok(groupHtml.indexOf(PREVIOUS_CACHE) === -1);
-  assert.ok(groupJs.indexOf('data/manifest.json?v=20261220q59') !== -1);
+  assert.ok(groupJs.indexOf('data/manifest.json?v=20261220q51on') !== -1);
   assert.ok(groupJs.indexOf("file.indexOf('q43-concept-bubbles-') !== -1") !== -1);
   assert.ok(groupJs.indexOf("quiz.objective === 'concept_bubbles'") !== -1);
   assert.ok(groupJs.indexOf("firstObjective === 'concept_bubbles'") !== -1);

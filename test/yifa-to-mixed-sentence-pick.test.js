@@ -76,8 +76,8 @@ const CHUNKS = [
   ['miotoshiteshimau', 10, '見落としてしまう', 4, '880e53bf1a393c13aa3a42c2b43e033671b1fbd83132207c56aacd5a690a4030'],
 ];
 const PICK_IDS = CHUNKS.map(function (row) { return 'q37-' + row[0] + '-mixed-pick-v2'; });
-const MANIFEST_IDS = ['q59-goku-passage-yifa-to-yue-example-v1'];
-const PRACTICE_IDS = ['q59-goku-passage-yifa-to-yue-example-v1'];
+const MANIFEST_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1'];
+const PRACTICE_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1'];
 const CLASSIFY_IDS = CHUNKS.map(function (row) { return 'q37-' + row[0] + '-mixed-classify-v1'; });
 
 function loadQuiz(roman) {
@@ -330,7 +330,7 @@ test('ten pick quizzes keep the draft pools and stay off the practice group', fu
     }), roman);
   });
   assert.strictEqual(pages, 56);
-  assert.strictEqual(manifest.quizzes.length, 1);
+  assert.strictEqual(manifest.quizzes.length, 2);
   assert.deepStrictEqual(manifest.quizzes.map(function (item) { return item.quiz_id; }), MANIFEST_IDS);
   PICK_IDS.forEach(function (pickId) {
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + pickId + '.json')), pickId);
@@ -376,14 +376,14 @@ test('ten pick quizzes keep the draft pools and stay off the practice group', fu
   assert.strictEqual(QuizRunner.MIXED_PICK_FAIL_MESSAGE, FAIL);
   assert.strictEqual(QuizRunner.MIXED_PICK_SENSE_LABEL, '譯法');
   assert.ok(read('js/group.js').indexOf(TITLE) !== -1);
-  assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261220q59') !== -1);
+  assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261220q51on') !== -1);
   ['js/group.js', 'group.html', 'index.html', 'stats.html'].forEach(function (rel) {
     const src = read(rel);
-    if (rel === 'group.html') assert.ok(src.indexOf('20261220q59') !== -1, rel);
+    if (rel === 'group.html') assert.ok(src.indexOf('20261220q51on') !== -1, rel);
     else assert.ok(src.indexOf(CACHE) !== -1, rel);
     assert.strictEqual(src.split(CACHE).join('').indexOf('20261208q37pick'), -1, rel);
   });
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220q59') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220q51on') !== -1);
   assert.ok(read('js/group.js').indexOf("return '?v=" + CACHE + "'") !== -1);
   assert.ok(read('css/app.css').indexOf('.choice { text-align: left; width: 100%; white-space: normal; }') !== -1);
 });

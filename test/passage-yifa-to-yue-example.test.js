@@ -16,7 +16,7 @@ const Schedule = require(path.join(root, 'js/schedule.js'));
 const QUIZ_ID = 'q59-goku-passage-yifa-to-yue-example-v1';
 const Q36_ID = 'yifa-to-yue-example-goku-v1';
 const Q58_ID = 'q58-goku-passage-yifa-to-scene-v1';
-const CACHE = '20261220q59';
+const CACHE = '20261220q51on';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const TITLE = '譯法 → 揀返廣東話例子 (Q59)';
 const PROMPT = '以下邊句例子啱';
@@ -207,9 +207,15 @@ test('Q59 is the only live quiz, Q36 stays on disk unchanged, and the page match
   const quiz = loadQuiz();
   const q36 = JSON.parse(read('data/quizzes/' + Q36_ID + '.json'));
   const q36Page = q36.pages.filter(function (page) { return page.tid === 'S1-T1'; })[0];
-  assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [QUIZ_ID]);
-  assert.strictEqual(manifest.quizzes[0].objective, 'passage_yifa_to_yue_example');
-  assert.strictEqual(manifest.quizzes[0].file, 'data/quizzes/' + QUIZ_ID + '.json');
+  assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
+    'q51-goku-yifa-to-meaning-object-link-v1',
+    QUIZ_ID,
+  ]);
+  assert.ok(manifest.quizzes.some(function (meta) {
+    return meta.quiz_id === QUIZ_ID &&
+      meta.objective === 'passage_yifa_to_yue_example' &&
+      meta.file === 'data/quizzes/' + QUIZ_ID + '.json';
+  }));
   Q36_IDS.forEach(function (id) {
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
     assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
@@ -246,7 +252,10 @@ test('Q59 is the only live quiz, Q36 stays on disk unchanged, and the page match
       skipped: false,
     }).length > 0;
   });
-  assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [QUIZ_ID]);
+  assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
+    'q51-goku-yifa-to-meaning-object-link-v1',
+    QUIZ_ID,
+  ]);
   assert.ok(QuizRunner.isYueExampleQuiz(quiz));
   assert.strictEqual(QuizRunner.PASSAGE_YUE_EXAMPLE_STEP_LABEL, TITLE);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);

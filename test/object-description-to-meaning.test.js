@@ -35,8 +35,8 @@ const CHUNKS = [
   ['q45-kiwonukuto-object-description-to-meaning-v1', 9, '気を抜くと', 'kiwonukuto', '一唔留神就', '一根張得極緊、卻在中間出現裂痕並開始有些鬆弛鬆脫的粗麻繩，旁邊立著一個全身肌肉放鬆、垂頭喪氣的鬆懈草人雕像。'],
   ['q45-miotoshiteshimau-object-description-to-meaning-v1', 10, '見落としてしまう', 'miotoshiteshimau', '會唔小心睇漏', '一副鏡片被厚厚灰塵遮蔽的黑色黑框眼鏡，眼鏡前擺著一個打著紅色巨大大叉叉（✖）的眼球圖騰，代表眼睛掠過卻錯失目標。'],
 ];
-const MANIFEST_IDS = ['q59-goku-passage-yifa-to-yue-example-v1'];
-const DUE_IDS = ['q59-goku-passage-yifa-to-yue-example-v1'];
+const MANIFEST_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1'];
+const DUE_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1'];
 const OFF_PREFIXES = ['q9-', 'q39-', 'q40-', 'q41-', 'q42-', 'q43-', 'q44-'];
 
 const failed = [];
@@ -294,8 +294,8 @@ test('ten Q45 quizzes stay on disk and off the practice group', function () {
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), DUE_IDS);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220q59') !== -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261220q59') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220q51on') !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261220q51on') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q45-') !== -1 && file.indexOf('object-description-to-meaning-') !== -1") !== -1);
   const how = read('README.md').split('\n').filter(function (line) {
     return line.indexOf('Q45 `' + QUIZ_ID + '`') === 0 && line.indexOf('點樣運作') !== -1;

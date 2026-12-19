@@ -230,12 +230,14 @@
   // Each visit draws 4, 5, or 6 pairs, always including this chunk, and
   // the rest from the other nine chunks of the same passage. The two
   // columns are shuffled separately. Grade the whole set on 提交 only.
-  // A wrong line stays, names that left translation, and does not reveal
-  // the correct partner. A fully correct submit goes straight on. No
-  // success word and no 下一題 button.
+  // A wrong submit keeps the red lines, then shows the correct pairing
+  // and reason for each wrongly connected left item. The button becomes
+  // 重做. A fully correct submit waits for 下一題. No success word.
   var YIFA_LINK_OBJECTIVE = 'yifa_to_meaning_object_link';
   var YIFA_LINK_STEP_LABEL = 'passage 譯法 → Meaning object 連線';
   var YIFA_LINK_SUBMIT_LABEL = '提交';
+  var YIFA_LINK_RETRY_LABEL = '重做';
+  var YIFA_LINK_NEXT_LABEL = '下一題';
   // Q52. Official objective id is still unlocked. This key is the test-site
   // runner only. One chunk, 極く. Left column is sounding short descriptions.
   // Right column is the sounding split piece. Each visit always includes both
@@ -2694,6 +2696,7 @@
       chunk_id: item.chunk_id != null ? item.chunk_id : null,
       left: left,
       right: right,
+      reason: item.reason != null ? String(item.reason) : '',
       required: item.required === true,
     };
   }
@@ -2742,10 +2745,18 @@
     var submit = quiz && quiz.submit_label != null && String(quiz.submit_label) !== ''
       ? String(quiz.submit_label)
       : YIFA_LINK_SUBMIT_LABEL;
+    var retry = quiz && quiz.retry_label != null && String(quiz.retry_label) !== ''
+      ? String(quiz.retry_label)
+      : YIFA_LINK_RETRY_LABEL;
+    var next = quiz && quiz.next_label != null && String(quiz.next_label) !== ''
+      ? String(quiz.next_label)
+      : YIFA_LINK_NEXT_LABEL;
     return [{
       type: 'yifa_meaning_link',
       instruction: '',
       submit_label: submit,
+      retry_label: retry,
+      next_label: next,
       left: drawn.left,
       right: drawn.right,
       pair_count: drawn.pairs.length,
@@ -8073,7 +8084,9 @@
       var selected = null;
       var wrongIds = {};
       var advancing = false;
-      var namesEl = el('div', 'q51-wrong-names');
+      var q51Review = slide && slide.type === 'yifa_meaning_link';
+      var reviewMode = '';
+      var namesEl = el('div', q51Review ? 'q51-wrong-names q51-wrong-explain' : 'q51-wrong-names');
       namesEl.hidden = true;
       leftItems.forEach(function (item) {
         if (!item) return;
@@ -8169,13 +8182,39 @@
           }
           svg.appendChild(line);
         });
-        submit.disabled = Object.keys(links).length !== leftButtons.length || !leftButtons.length;
+        if (q51Review && reviewMode === 'wrong') {
+          submit.textContent = slide.retry_label || YIFA_LINK_RETRY_LABEL;
+          submit.disabled = false;
+        } else if (q51Review && reviewMode === 'correct') {
+          submit.textContent = slide.next_label || YIFA_LINK_NEXT_LABEL;
+          submit.disabled = false;
+        } else {
+          submit.textContent = slide.submit_label || YIFA_LINK_SUBMIT_LABEL;
+          submit.disabled = Object.keys(links).length !== leftButtons.length || !leftButtons.length;
+        }
       }
 
       function clearWrongMarks() {
         wrongIds = {};
         namesEl.hidden = true;
         namesEl.textContent = '';
+        if (q51Review && reviewMode === 'wrong') reviewMode = '';
+      }
+
+      function q51WrongExplain(wrongList) {
+        var byId = {};
+        leftItems.forEach(function (item) {
+          if (item && item.id != null) byId[String(item.id)] = item;
+        });
+        var blocks = [];
+        wrongList.forEach(function (id) {
+          var item = byId[id];
+          if (!item) return;
+          var pairing = String(item.left || '') + ' → ' + String(item.right || '');
+          var reason = item.reason != null ? String(item.reason) : '';
+          blocks.push(reason ? pairing + '\n' + reason : pairing);
+        });
+        return blocks.join('\n');
       }
 
       function selectItem(side, id, button) {
@@ -8198,6 +8237,7 @@
 
       function onItem(side, id, button) {
         if (advancing) return;
+        if (q51Review && reviewMode === 'correct') return;
         if (selected && selected.side === side && selected.id === id) {
           button.classList.remove('selected');
           selected = null;
@@ -8224,10 +8264,32 @@
       });
       submit.addEventListener('click', function () {
         if (advancing || submit.disabled) return;
+        if (q51Review && reviewMode === 'correct') {
+          advancing = true;
+          clearFeedback();
+          feedback.textContent = '';
+          if (linkObserver) {
+            linkObserver.disconnect();
+            linkObserver = null;
+          }
+          if (hooks.onPass) hooks.onPass(quiz);
+          return;
+        }
+        if (q51Review && reviewMode === 'wrong') {
+          clearWrongMarks();
+          paintLinks();
+          return;
+        }
         var pairIds = leftButtons.map(function (button) { return button.getAttribute('data-pair-id'); });
         var result = gradeYifaMeaningLinks(links, pairIds);
         if (!result.complete) return;
         if (result.correct) {
+          if (q51Review) {
+            reviewMode = 'correct';
+            clearWrongMarks();
+            paintLinks();
+            return;
+          }
           advancing = true;
           clearFeedback();
           feedback.textContent = '';
@@ -8246,7 +8308,12 @@
           if (leftById[id]) names.push(leftById[id].textContent);
         });
         namesEl.hidden = false;
-        namesEl.textContent = names.join('\n');
+        if (q51Review) {
+          reviewMode = 'wrong';
+          namesEl.textContent = q51WrongExplain(Object.keys(wrongIds));
+        } else {
+          namesEl.textContent = names.join('\n');
+        }
         paintLinks();
       });
       paintLinks();
@@ -9865,7 +9932,8 @@
       if (type === 'yifa_meaning_link' || type === 'sounding_split_link') {
         // Tap one column, then the other. click only, so iPhone Chrome
         // does not count one tap twice. 提交 grades the whole set once.
-        // Wrong lines stay on this question. A full match leaves at once.
+        // Wrong lines stay on this question. Q51 shows the correct pairing
+        // and waits for 重做 or 下一題. Q52 still leaves at once on a full match.
         mountYifaMeaningLink(slide);
         return;
       }
@@ -10064,6 +10132,8 @@
     YIFA_LINK_OBJECTIVE: YIFA_LINK_OBJECTIVE,
     YIFA_LINK_STEP_LABEL: YIFA_LINK_STEP_LABEL,
     YIFA_LINK_SUBMIT_LABEL: YIFA_LINK_SUBMIT_LABEL,
+    YIFA_LINK_RETRY_LABEL: YIFA_LINK_RETRY_LABEL,
+    YIFA_LINK_NEXT_LABEL: YIFA_LINK_NEXT_LABEL,
     sampleYifaMeaningLink: sampleYifaMeaningLink,
     yifaMeaningLinkSlides: yifaMeaningLinkSlides,
     gradeYifaMeaningLinks: gradeYifaMeaningLinks,
