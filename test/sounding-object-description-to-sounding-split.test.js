@@ -21,7 +21,7 @@ const Q51_ID = 'q51-goku-yifa-to-meaning-object-link-v1';
 const Q52_ID = 'q52-goku-sounding-short-to-sounding-split-link-v1';
 const Q54_ID = 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1';
 const Q47_ID = 'q47-goku-native-meaning-to-meaning-object-v1';
-const CACHE = '20261220q58';
+const CACHE = '20261220q36goku';
 const PREVIOUS_CACHE = '20261219q52';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const TITLE = '完整 sounding 物件描述 → 完整 sounding split';
@@ -41,8 +41,8 @@ const POOL = [
   '企鵝碌cool丼',
   '米鵝dog舌釘獅馬烏',
 ];
-const MANIFEST_IDS = ['q58-goku-passage-yifa-to-scene-v1'];
-const DUE_IDS = ['q58-goku-passage-yifa-to-scene-v1'];
+const MANIFEST_IDS = ['yifa-to-yue-example-goku-v1'];
+const DUE_IDS = ['yifa-to-yue-example-goku-v1'];
 
 const failed = [];
 const queue = [];
@@ -257,11 +257,11 @@ test('極く Q53 stays on disk and off the practice group beside Q54', function 
     return meta.quiz_id === QUIZ_ID || meta.objective === 'sounding_object_description_to_sounding_split';
   }));
   const row = manifest.quizzes[0];
-  assert.strictEqual(row.quiz_id, 'q58-goku-passage-yifa-to-scene-v1');
-  assert.strictEqual(row.objective, 'passage_yifa_to_scene');
+  assert.strictEqual(row.quiz_id, 'yifa-to-yue-example-goku-v1');
+  assert.strictEqual(row.objective, 'yifa_to_yue_example');
   assert.strictEqual(row.chunk_id, 1);
   assert.strictEqual(row.kind, 'chunk');
-  assert.strictEqual(row.file, 'data/quizzes/q58-goku-passage-yifa-to-scene-v1.json');
+  assert.strictEqual(row.file, 'data/quizzes/yifa-to-yue-example-goku-v1.json');
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + Q54_ID + '.json')));
   assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === Q54_ID; }));
   assert.strictEqual(quiz.q_number, 'Q53');

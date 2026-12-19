@@ -316,16 +316,16 @@ test('Q46 stays on disk and off goku-semai-roji; Q33 stays; Q39–Q45 stay off',
   assert.strictEqual(groups.groups[0].sentence, SENTENCE);
   assert.strictEqual(groups.groups[0].chunks.length, 10);
   assert.ok(!groups.groups[0].sentences);
-  assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), ['q58-goku-passage-yifa-to-scene-v1']);
+  assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), ['yifa-to-yue-example-goku-v1']);
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.quiz_id === QUIZ_ID || meta.objective === 'listen_sequence_training';
   }));
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + QUIZ_ID + '.json')));
-  assert.strictEqual(manifest.quizzes[0].quiz_id, 'q58-goku-passage-yifa-to-scene-v1');
+  assert.strictEqual(manifest.quizzes[0].quiz_id, 'yifa-to-yue-example-goku-v1');
   assert.strictEqual(manifest.quizzes[0].kind, 'chunk');
   assert.strictEqual(manifest.quizzes[0].chunk_id, 1);
   const live = manifest.quizzes.filter(function (meta) {
-    return meta.quiz_id === 'q58-goku-passage-yifa-to-scene-v1';
+    return meta.quiz_id === 'yifa-to-yue-example-goku-v1';
   })[0];
   assert.strictEqual(live.kind, 'chunk');
   assert.strictEqual(live.chunk_id, 1);
@@ -387,7 +387,7 @@ test('Q46 stays on disk and off goku-semai-roji; Q33 stays; Q39–Q45 stay off',
     }).length > 0;
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
-  assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), ['q58-goku-passage-yifa-to-scene-v1']);
+  assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), ['yifa-to-yue-example-goku-v1']);
   const report = QuizRunner.formatReport(quiz, {
     groupTitle: SENTENCE,
     groupSlug: 'goku-semai-roji',
@@ -429,9 +429,9 @@ test('Q46 stays on disk and off goku-semai-roji; Q33 stays; Q39–Q45 stay off',
   const okRule = css.slice(css.indexOf('/* Q46 correct tap'));
   assert.ok(okRule.indexOf('border-color: var(--ok)') !== -1 && okRule.indexOf('border-color: var(--ok)') < 180);
   assert.ok(okRule.indexOf('color: var(--ok)') !== -1 && okRule.indexOf('color: var(--ok)') < 220);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220q58') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220q36goku') !== -1);
   assert.ok(read('group.html').indexOf(PREVIOUS_CACHE) === -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261220q58') !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261220q36goku') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q46-listen-sequence-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf("return '?v=" + CACHE + "'") !== -1);
   assert.ok(read('js/group.js').indexOf("titleEl.textContent = LISTEN_SEQUENCE_HEADING") !== -1);

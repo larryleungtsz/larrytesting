@@ -62,8 +62,8 @@ const CHUNKS = [
   ['miotoshiteshimau', 10, '見落としてしまう'],
 ];
 const Q43_IDS = CHUNKS.map(function (row) { return 'q43-concept-bubbles-' + row[0] + '-v1'; });
-const LIVE_IDS = ['q58-goku-passage-yifa-to-scene-v1'];
-const DUE_IDS = ['q58-goku-passage-yifa-to-scene-v1'];
+const LIVE_IDS = ['yifa-to-yue-example-goku-v1'];
+const DUE_IDS = ['yifa-to-yue-example-goku-v1'];
 const OFF = [
   'q39-cloze-speak-chunk-goku-v1',
   'q40-goku-mixed-chunk-meaning-v1',
@@ -300,9 +300,9 @@ test('ten Q43 quizzes stay on disk and off the practice group', function () {
     assert.ok(!manifest.quizzes.some(function (row) { return row.quiz_id === id; }), id);
   });
   assert.ok(!manifest.quizzes.some(function (row) { return row.objective === 'concept_bubbles'; }));
-  const live = manifest.quizzes.filter(function (row) { return row.quiz_id === 'q58-goku-passage-yifa-to-scene-v1'; });
+  const live = manifest.quizzes.filter(function (row) { return row.quiz_id === 'yifa-to-yue-example-goku-v1'; });
   assert.strictEqual(live.length, 1);
-  assert.strictEqual(live[0].objective, 'passage_yifa_to_scene');
+  assert.strictEqual(live[0].objective, 'yifa_to_yue_example');
   assert.strictEqual(live[0].chunk_id, 1);
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/pronunciation-contrast-aru-v1.json')));
   assert.ok(!manifest.quizzes.some(function (row) { return row.quiz_id === 'pronunciation-contrast-aru-v1'; }));
@@ -329,7 +329,7 @@ test('ten Q43 quizzes stay on disk and off the practice group', function () {
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), DUE_IDS);
-  assert.strictEqual(due[0].quiz_id, 'q58-goku-passage-yifa-to-scene-v1');
+  assert.strictEqual(due[0].quiz_id, 'yifa-to-yue-example-goku-v1');
 });
 
 test('stored slides match the reviewed v2 drafts', function () {
@@ -576,10 +576,10 @@ test('iPhone Chrome cache, tap target, and floating 唔啱 style are in the prac
   const css = read('css/app.css');
   const groupJs = read('js/group.js');
   assert.ok(groupHtml.indexOf('viewport-fit=cover') !== -1);
-  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261220q58') !== -1);
-  assert.ok(groupHtml.indexOf('css/app.css?v=20261220q58') !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261220q36goku') !== -1);
+  assert.ok(groupHtml.indexOf('css/app.css?v=20261220q36goku') !== -1);
   assert.ok(groupHtml.indexOf(PREVIOUS_CACHE) === -1);
-  assert.ok(groupJs.indexOf('data/manifest.json?v=20261220q58') !== -1);
+  assert.ok(groupJs.indexOf('data/manifest.json?v=20261220q36goku') !== -1);
   assert.ok(groupJs.indexOf("file.indexOf('q43-concept-bubbles-') !== -1") !== -1);
   assert.ok(groupJs.indexOf("quiz.objective === 'concept_bubbles'") !== -1);
   assert.ok(groupJs.indexOf("firstObjective === 'concept_bubbles'") !== -1);

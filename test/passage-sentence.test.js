@@ -381,7 +381,7 @@ test('manifest has no sentence-layer quizzes; a fresh sentence unit is still due
     else assert.strictEqual(q.kind, 'chunk');
   });
   assert.deepStrictEqual(Object.keys(liveObjectives).sort(), [
-    'passage_yifa_to_scene',
+    'yifa_to_yue_example',
   ]);
   assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'native_meaning_to_meaning_object'; }));
   assert.deepStrictEqual(schedule.chunk_schedule.native_meaning_to_meaning_object, ['T01']);
@@ -401,9 +401,10 @@ test('manifest has no sentence-layer quizzes; a fresh sentence unit is still due
   assert.deepStrictEqual(schedule.chunk_schedule.cloze_speak_chunk, ['T01']);
   assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'yifa_grid_memory_palace'; }));
   assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'yifa_to_mixed_sentence_pick'; }));
-  assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'yifa_to_yue_example'; }));
+  assert.ok(manifest.quizzes.some(function (q) { return q.objective === 'yifa_to_yue_example'; }));
+  assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'passage_yifa_to_scene'; }));
   assert.ok(!manifest.quizzes.some(function (q) { return q.objective === 'mixed_sentence_to_yifa_classification'; }));
-  assert.deepStrictEqual(manifest.quizzes.map(function (q) { return q.quiz_id; }), ['q58-goku-passage-yifa-to-scene-v1']);
+  assert.deepStrictEqual(manifest.quizzes.map(function (q) { return q.quiz_id; }), ['yifa-to-yue-example-goku-v1']);
   [
     'q37-goku-mixed-classify-v1',
     'q37-semai-mixed-classify-v1',

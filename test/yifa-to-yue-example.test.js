@@ -1,6 +1,6 @@
 /**
  * Q36 譯法 → 揀返廣東話例子 on the test site.
- * Ten chunk quizzes, 54 pages, stay on disk and out of goku-semai-roji.
+ * Ten chunk quizzes, 54 pages, stay on disk. Only 極く is on goku-semai-roji.
  * The official objective id stays null. Each page draws k in {1, 2, 3}
  * correct answers and (4-k) distractors at runtime.
  *   node test/yifa-to-yue-example.test.js
@@ -291,13 +291,27 @@ test('ten quizzes keep the draft pools, skips, and pending official id', functio
     const rel = 'data/quizzes/' + quiz.quiz_id + '.json';
     assert.ok(fs.existsSync(path.join(root, rel)));
     const meta = manifest.quizzes.filter(function (item) { return item.quiz_id === quiz.quiz_id; });
+    if (roman === 'goku') {
+      assert.strictEqual(meta.length, 1);
+      assert.strictEqual(meta[0].objective, 'yifa_to_yue_example');
+      assert.strictEqual(meta[0].kind, 'chunk');
+      assert.strictEqual(meta[0].chunk_id, 1);
+      assert.strictEqual(meta[0].file, rel);
+      return;
+    }
     assert.strictEqual(meta.length, 0);
     assert.ok(!manifest.quizzes.some(function (item) {
-      return item.quiz_id === quiz.quiz_id ||
-        item.file === rel ||
-        item.objective === 'yifa_to_yue_example';
+      return item.quiz_id === quiz.quiz_id || item.file === rel;
     }));
   });
+  assert.deepStrictEqual(manifest.quizzes.map(function (item) { return item.quiz_id; }), [
+    'yifa-to-yue-example-goku-v1',
+  ]);
+  assert.ok(fs.existsSync(path.join(root, 'data/quizzes/q58-goku-passage-yifa-to-scene-v1.json')));
+  assert.ok(!manifest.quizzes.some(function (item) {
+    return item.quiz_id === 'q58-goku-passage-yifa-to-scene-v1' ||
+      item.objective === 'passage_yifa_to_scene';
+  }));
   assert.strictEqual(pages, 54);
   const semai = loadQuiz('semai');
   assert.ok(semai.pages.some(function (page) {
@@ -327,12 +341,13 @@ test('ten quizzes keep the draft pools, skips, and pending official id', functio
   assert.strictEqual(QuizRunner.YUE_EXAMPLE_FAIL_MESSAGE, FAIL);
   assert.strictEqual(QuizRunner.YUE_EXAMPLE_PROMPT, PROMPT);
   const groupHtml = read('group.html');
-  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261220q58') !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261220q36goku') !== -1);
   assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261208q37pickv2') === -1);
   assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261208q37mixed') === -1);
   assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261208q36blank4') === -1);
   assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261208q36blank3') === -1);
-  assert.ok(read('js/group.js').indexOf('?v=20261208q36blank4') !== -1);
+  assert.ok(read('js/group.js').indexOf('?v=20261220q36goku') !== -1);
+  assert.ok(read('js/group.js').indexOf('?v=20261208q36blank4') === -1);
   assert.ok(read('js/group.js').indexOf('fetch(item.meta.file + quizCacheQuery(item.meta))') !== -1);
   assert.strictEqual(read('js/quiz-runner.js').indexOf('撿'), -1);
   assert.strictEqual(read('js/quiz-runner.js').indexOf('\u64bf'), -1);

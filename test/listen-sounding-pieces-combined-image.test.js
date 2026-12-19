@@ -20,7 +20,7 @@ const Q54_ID = 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1';
 const Q55_ID = 'q55-goku-combined-image-to-sounding-short-bubbles-v1';
 const Q6_ID = 'sounding-roji-1-v1';
 const Q42_ID = 'q42-sounding-to-sounding-mnemonic-goku-v1';
-const CACHE = '20261220q58';
+const CACHE = '20261220q36goku';
 const PREVIOUS_CACHE = '20261220q55';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const TITLE = '聽讀音 → 諧音串 → 逐截短描述 → 結合圖';
@@ -37,7 +37,7 @@ const PICK_INSTRUCTION = '揀啱圖';
 const FAIL = '唔啱';
 const WRONG_STRING = '錯：正確是「哥拳」';
 const Q57_ID = 'q57-goku-combined-image-to-sounding-object-v1';
-const MANIFEST_IDS = ['q58-goku-passage-yifa-to-scene-v1'];
+const MANIFEST_IDS = ['yifa-to-yue-example-goku-v1'];
 const OFF_IDS = [
   'q6-placeholder',
   Q6_ID,
@@ -308,9 +308,9 @@ test('Q56 is registered after Q54 and Q55, and unloaded quizzes stay off', funct
   const q42 = q42Quiz();
   assert.strictEqual(groups.groups[0].slug, 'goku-semai-roji');
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), MANIFEST_IDS);
-  assert.strictEqual(manifest.quizzes[0].quiz_id, 'q58-goku-passage-yifa-to-scene-v1');
-  assert.strictEqual(manifest.quizzes[0].objective, 'passage_yifa_to_scene');
-  assert.strictEqual(manifest.quizzes[0].file, 'data/quizzes/q58-goku-passage-yifa-to-scene-v1.json');
+  assert.strictEqual(manifest.quizzes[0].quiz_id, 'yifa-to-yue-example-goku-v1');
+  assert.strictEqual(manifest.quizzes[0].objective, 'yifa_to_yue_example');
+  assert.strictEqual(manifest.quizzes[0].file, 'data/quizzes/yifa-to-yue-example-goku-v1.json');
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + QUIZ_ID + '.json')));
   assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === QUIZ_ID; }));
   OFF_IDS.forEach(function (id) {
