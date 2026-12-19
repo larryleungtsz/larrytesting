@@ -20,7 +20,7 @@ const Q54_ID = 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1';
 const Q55_ID = 'q55-goku-combined-image-to-sounding-short-bubbles-v1';
 const Q6_ID = 'sounding-roji-1-v1';
 const Q42_ID = 'q42-sounding-to-sounding-mnemonic-goku-v1';
-const CACHE = '20261220q56b';
+const CACHE = '20261220q57';
 const PREVIOUS_CACHE = '20261220q55';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const TITLE = '聽讀音 → 諧音串 → 逐截短描述 → 結合圖';
@@ -36,7 +36,8 @@ const OPTIONS = ['綠色尖耳哥布林', '超巨型綠色拳頭'];
 const PICK_INSTRUCTION = '揀啱圖';
 const FAIL = '唔啱';
 const WRONG_STRING = '錯：正確是「哥拳」';
-const MANIFEST_IDS = [Q54_ID, Q55_ID, QUIZ_ID];
+const Q57_ID = 'q57-goku-combined-image-to-sounding-object-v1';
+const MANIFEST_IDS = [Q54_ID, Q55_ID, QUIZ_ID, Q57_ID];
 const OFF_IDS = [
   'q6-placeholder',
   Q6_ID,

@@ -373,7 +373,7 @@ test('legacy progress.sentences migrates on load and advance keeps the mirror', 
 test('manifest has no sentence-layer quizzes; a fresh sentence unit is still due at T01', function () {
   const now = Date.parse('2026-11-03T00:00:00.000Z');
   const fresh = { stageIndex: 0, lastCompletedAt: null };
-  assert.strictEqual(manifest.quizzes.length, 3);
+  assert.strictEqual(manifest.quizzes.length, 4);
   const liveObjectives = {};
   manifest.quizzes.forEach(function (q) {
     liveObjectives[q.objective] = true;
@@ -381,6 +381,7 @@ test('manifest has no sentence-layer quizzes; a fresh sentence unit is still due
     else assert.strictEqual(q.kind, 'chunk');
   });
   assert.deepStrictEqual(Object.keys(liveObjectives).sort(), [
+    'combined_image_to_sounding_object',
     'combined_image_to_sounding_short_bubbles',
     'listen_sounding_pieces_combined_image',
     'sounding_mnemonic_to_spoken_japanese',
@@ -409,6 +410,7 @@ test('manifest has no sentence-layer quizzes; a fresh sentence unit is still due
   'q54-goku-sounding-mnemonic-to-spoken-japanese-v1',
   'q55-goku-combined-image-to-sounding-short-bubbles-v1',
   'q56-goku-listen-sounding-pieces-combined-image-v1',
+  'q57-goku-combined-image-to-sounding-object-v1',
 ]);
   [
     'q37-goku-mixed-classify-v1',

@@ -24,7 +24,7 @@ const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少�
 const CHASHU_SENTENCE = '叉焼はめっちゃしっとりしてて、味も濃厚。ちょっと焦げ目もある。';
 const CHUNKS = ['極く', '狭い', '路地の', '奥に', 'ひっそりと', 'ある', '店で', '少しでも', '気を抜くと', '見落としてしまう'];
 const SHARED_ID = 'sounding-chashu-shittori-8-v1';
-const SCHEDULE_SHA256 = 'e36819c248fe1089e2f53ed4ab12937a9fe078e552f968ac9f012761941237e1';
+const SCHEDULE_SHA256 = 'db61b5bb04383d277d0b7482f24a68fbb7b5b47e3447ad1b41fb90eec73b7e78';
 const NOW = Date.parse('2026-12-16T12:00:00+08:00');
 const LIVE = [
   'sounding-roji-1-v1',
@@ -237,8 +237,8 @@ test('ten Q6 quizzes stay on disk and off the manifest', function () {
     assert.strictEqual(freshDue.indexOf(id), -1, id);
     assert.strictEqual(caughtUp.indexOf(id), -1, id);
   });
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220q56b') !== -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261220q56b') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220q57') !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261220q57') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('sounding-roji-') !== -1 || file.indexOf('sounding-chashu-shittori-') !== -1") !== -1);
   assert.ok(read('data/schedule.json').indexOf(CACHE) === -1);
   const how = read('README.md').split('\n').filter(function (line) {

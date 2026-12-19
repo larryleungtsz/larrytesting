@@ -30,6 +30,16 @@
       "chunk_id": 1,
       "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
       "file": "data/quizzes/q56-goku-listen-sounding-pieces-combined-image-v1.json"
+    },
+    {
+      "quiz_id": "q57-goku-combined-image-to-sounding-object-v1",
+      "objective": "combined_image_to_sounding_object",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 1,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q57-goku-combined-image-to-sounding-object-v1.json"
     }
   ]
 }

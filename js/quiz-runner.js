@@ -177,6 +177,17 @@
   // locked; the provisional label is internal only.
   var LISTEN_SOUNDING_PIECES_OBJECTIVE = 'listen_sounding_pieces_combined_image';
   var LISTEN_SOUNDING_PIECES_STEP_LABEL = '聽讀音 → 諧音串 → 逐截短描述 → 結合圖';
+  // Q57. Official objective id is still unlocked. This key is the test-site
+  // runner only. One chunk, 極く. One slide: the instruction and the
+  // unmarked combined image. No prompt text, and 極く stays off the
+  // question. One tap is graded against the stored 哥 rectangle, which
+  // covers both the goblin and the fist. Correct follows Q49: green box,
+  // then 「啱」 on the line above 「下一題」. Wrong follows Q49: 「錯咗」,
+  // outline, then 1200ms later the image is unmarked again. Title is not
+  // locked; the provisional label is internal only.
+  var COMBINED_SOUNDING_OBJECT_OBJECTIVE = 'combined_image_to_sounding_object';
+  var COMBINED_SOUNDING_OBJECT_STEP_LABEL = 'combined image → sounding object';
+  var COMBINED_SOUNDING_OBJECT_INSTRUCTION = '喺張圖點番同發音有關既物件';
   // Q51. Official objective id is still unlocked. This key is the test-site
   // runner only. One chunk, 極く. Left column is passage occasion
   // translations. Right column is shortened Meaning object descriptions.
@@ -356,6 +367,7 @@
     combined_image_to_meaning_object: COMBINED_MEANING_STEP_LABEL,
     combined_image_to_sounding_short_bubbles: COMBINED_SOUNDING_BUBBLES_STEP_LABEL,
     listen_sounding_pieces_combined_image: LISTEN_SOUNDING_PIECES_STEP_LABEL,
+    combined_image_to_sounding_object: COMBINED_SOUNDING_OBJECT_STEP_LABEL,
     yifa_to_meaning_object_link: YIFA_LINK_STEP_LABEL,
     sounding_short_to_sounding_split_link: SOUNDING_SPLIT_LINK_STEP_LABEL,
     sounding_object_description_to_sounding_split: SOUNDING_SPLIT_CHOICE_STEP_LABEL,
@@ -388,6 +400,7 @@
     if (key === COMBINED_MEANING_OBJECTIVE) return COMBINED_MEANING_STEP_LABEL;
     if (key === COMBINED_SOUNDING_BUBBLES_OBJECTIVE) return COMBINED_SOUNDING_BUBBLES_STEP_LABEL;
     if (key === LISTEN_SOUNDING_PIECES_OBJECTIVE) return LISTEN_SOUNDING_PIECES_STEP_LABEL;
+    if (key === COMBINED_SOUNDING_OBJECT_OBJECTIVE) return COMBINED_SOUNDING_OBJECT_STEP_LABEL;
     if (key === YIFA_LINK_OBJECTIVE) return YIFA_LINK_STEP_LABEL;
     if (key === SOUNDING_SPLIT_LINK_OBJECTIVE) return SOUNDING_SPLIT_LINK_STEP_LABEL;
     if (key === SOUNDING_SPLIT_CHOICE_OBJECTIVE) return SOUNDING_SPLIT_CHOICE_STEP_LABEL;
@@ -546,6 +559,15 @@
     return !!(quiz && quiz.objective === LISTEN_SOUNDING_PIECES_OBJECTIVE);
   }
 
+  /**
+   * Q57 is the instruction and the combined image only. The chunk writing
+   * is not on the slide, and the passage sentence contains that writing,
+   * so both stay off the question and off the report.
+   */
+  function concealsCombinedSoundingObject(quiz) {
+    return !!(quiz && quiz.objective === COMBINED_SOUNDING_OBJECT_OBJECTIVE);
+  }
+
   function usesCombinedImagePick(quiz) {
     return !!(
       quiz &&
@@ -593,7 +615,7 @@
   }
 
   function hidesChunkText(quiz, ctx) {
-    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz) || concealsClozeSpeak(quiz) || concealsYueExample(quiz) || concealsMixedPick(quiz) || concealsSoundingMeaning(quiz) || concealsSoundingMnemonic(quiz) || concealsConceptBubbles(quiz) || concealsObjectDescription(quiz) || concealsNativeMeaning(quiz) || concealsCombinedImage(quiz) || concealsCombinedMeaning(quiz) || concealsCombinedSoundingBubbles(quiz) || concealsListenSoundingPieces(quiz) || concealsYifaMeaningLink(quiz) || concealsSoundingSplitLink(quiz) || concealsSoundingSplitChoice(quiz) || concealsSoundingSpeak(quiz);
+    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz) || concealsClozeSpeak(quiz) || concealsYueExample(quiz) || concealsMixedPick(quiz) || concealsSoundingMeaning(quiz) || concealsSoundingMnemonic(quiz) || concealsConceptBubbles(quiz) || concealsObjectDescription(quiz) || concealsNativeMeaning(quiz) || concealsCombinedImage(quiz) || concealsCombinedMeaning(quiz) || concealsCombinedSoundingBubbles(quiz) || concealsListenSoundingPieces(quiz) || concealsCombinedSoundingObject(quiz) || concealsYifaMeaningLink(quiz) || concealsSoundingSplitLink(quiz) || concealsSoundingSplitChoice(quiz) || concealsSoundingSpeak(quiz);
   }
 
   /**
@@ -623,6 +645,7 @@
         quiz.objective === COMBINED_MEANING_OBJECTIVE ||
         quiz.objective === COMBINED_SOUNDING_BUBBLES_OBJECTIVE ||
         quiz.objective === LISTEN_SOUNDING_PIECES_OBJECTIVE ||
+        quiz.objective === COMBINED_SOUNDING_OBJECT_OBJECTIVE ||
         quiz.objective === YIFA_LINK_OBJECTIVE ||
         quiz.objective === SOUNDING_SPLIT_LINK_OBJECTIVE ||
         quiz.objective === SOUNDING_SPLIT_CHOICE_OBJECTIVE ||
@@ -2925,6 +2948,7 @@
     else if (quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE) slides = soundingToMnemonicSlides(quiz);
     else if (quiz.objective === CONCEPT_BUBBLES_OBJECTIVE || quiz.objective === COMBINED_MEANING_OBJECTIVE) slides = conceptBubbleSlides(quiz);
     else if (quiz.objective === COMBINED_SOUNDING_BUBBLES_OBJECTIVE) slides = combinedSoundingBubbleSlides(quiz);
+    else if (quiz.objective === COMBINED_SOUNDING_OBJECT_OBJECTIVE) slides = combinedSoundingObjectSlides(quiz);
     else if (quiz.objective === YIFA_LINK_OBJECTIVE) slides = yifaMeaningLinkSlides(quiz);
     else if (quiz.objective === SOUNDING_SPLIT_LINK_OBJECTIVE) slides = soundingSplitLinkSlides(quiz);
     else if (quiz.objective === SOUNDING_SPLIT_CHOICE_OBJECTIVE) slides = soundingSplitChoiceSlides(quiz);
@@ -4617,6 +4641,42 @@
     }];
   }
 
+  /**
+   * Q57. One page, one tap, one combined image. The slide copies the
+   * instruction and the stored 哥 rectangle only. Prompt text and the
+   * meaning hotspot stay off the slide. The fist sits inside that
+   * rectangle, so a tap on the fist is correct.
+   */
+  function combinedSoundingObjectSlides(quiz) {
+    var hs = quiz && quiz.hotspot && typeof quiz.hotspot === 'object' ? quiz.hotspot : null;
+    var rect = null;
+    if (hs && hs.left != null && hs.top != null && hs.width != null && hs.height != null) {
+      rect = {
+        left: Number(hs.left),
+        top: Number(hs.top),
+        width: Number(hs.width),
+        height: Number(hs.height),
+        unit: 'percent',
+      };
+    }
+    var grading = quiz && quiz.grading && typeof quiz.grading === 'object' ? quiz.grading : {};
+    var fail = grading.on_fail_message != null && String(grading.on_fail_message) !== ''
+      ? String(grading.on_fail_message)
+      : COMBINED_IMAGE_FAIL_MESSAGE;
+    var instruction = quiz && quiz.instruction != null && String(quiz.instruction) !== ''
+      ? String(quiz.instruction)
+      : COMBINED_SOUNDING_OBJECT_INSTRUCTION;
+    return [{
+      type: 'combined_image_sounding_object_tap',
+      instruction: instruction,
+      image: quiz && quiz.image != null ? String(quiz.image) : '',
+      hotspot: rect,
+      fail_message: fail,
+      show_hotspots_while_answering: false,
+      show_prompt_text: false,
+    }];
+  }
+
   function bytesToBase64(bytes) {
     var alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
     var out = '';
@@ -5932,6 +5992,7 @@
       else if (quiz.objective === COMBINED_MEANING_OBJECTIVE) objectiveText = COMBINED_MEANING_STEP_LABEL;
       else if (quiz.objective === COMBINED_SOUNDING_BUBBLES_OBJECTIVE) objectiveText = COMBINED_SOUNDING_BUBBLES_STEP_LABEL;
       else if (quiz.objective === LISTEN_SOUNDING_PIECES_OBJECTIVE) objectiveText = LISTEN_SOUNDING_PIECES_STEP_LABEL;
+      else if (quiz.objective === COMBINED_SOUNDING_OBJECT_OBJECTIVE) objectiveText = COMBINED_SOUNDING_OBJECT_STEP_LABEL;
       else if (quiz.objective === YIFA_LINK_OBJECTIVE) objectiveText = YIFA_LINK_STEP_LABEL;
       else if (quiz.objective === SOUNDING_SPLIT_LINK_OBJECTIVE) objectiveText = SOUNDING_SPLIT_LINK_STEP_LABEL;
       else if (quiz.objective === SOUNDING_SPLIT_CHOICE_OBJECTIVE) objectiveText = SOUNDING_SPLIT_CHOICE_STEP_LABEL;
@@ -7680,6 +7741,131 @@
       });
     }
 
+    /**
+     * Q57. Instruction, then only the unmarked combined image. No prompt
+     * text, and 極く stays off the slide. One tap is graded against the
+     * stored 哥 rectangle. A correct tap draws that rectangle in green
+     * and waits. Below the image, 「啱」 sits on the line above 「下一題」,
+     * same placement as Q49. The button is the only way forward.
+     * A miss follows Q49: float 「錯咗」, outline the correct hotspot,
+     * then clear that outline before the image can be answered again.
+     */
+    function mountCombinedSoundingObjectTap(slide) {
+      var locked = false;
+      var hint = null;
+      var correctBox = null;
+      var correctMark = null;
+      var correctBtn = null;
+      var hotspot = slide && slide.hotspot ? slide.hotspot : null;
+      body.appendChild(el('p', 'instruction', slide.instruction || COMBINED_SOUNDING_OBJECT_INSTRUCTION));
+      var wrap = el('div', 'tap-wrap q57-combined');
+      var img = document.createElement('img');
+      var src = slide.image || '';
+      img.src = src;
+      img.alt = '';
+      img.className = 'tap-img';
+      img.draggable = false;
+      img.setAttribute('src', src);
+      img.setAttribute('alt', '');
+      wrap.appendChild(img);
+      body.appendChild(wrap);
+
+      function clearHint() {
+        if (hint) {
+          hint.remove();
+          hint = null;
+        }
+      }
+
+      function clearCorrectUi() {
+        if (correctBox) {
+          correctBox.remove();
+          correctBox = null;
+        }
+        if (correctMark) {
+          correctMark.remove();
+          correctMark = null;
+        }
+        if (correctBtn) {
+          correctBtn.remove();
+          correctBtn = null;
+        }
+      }
+
+      function paintBox(boxHotspot, className) {
+        if (!boxHotspot) return null;
+        var box = el('div', className);
+        box.style.left = boxHotspot.left + '%';
+        box.style.top = boxHotspot.top + '%';
+        box.style.width = boxHotspot.width + '%';
+        box.style.height = boxHotspot.height + '%';
+        wrap.appendChild(box);
+        return box;
+      }
+
+      function showHint(boxHotspot) {
+        clearHint();
+        hint = paintBox(boxHotspot, 'hotspot-hint q49-hotspot');
+      }
+
+      function showCorrect() {
+        locked = true;
+        clearHint();
+        clearCorrectUi();
+        clearFeedback();
+        if (combinedImageTimer != null) {
+          clearTimeout(combinedImageTimer);
+          combinedImageTimer = null;
+        }
+        correctBox = paintBox(hotspot, 'hotspot-selected q49-correct-box');
+        correctMark = el('p', 'q49-ok-line', COMBINED_IMAGE_OK_MARK);
+        correctMark.style.color = 'var(--ok)';
+        correctMark.style.fontWeight = '800';
+        correctMark.style.textAlign = 'center';
+        correctMark.style.margin = '0.75rem 0 0.35rem';
+        correctBtn = el('button', 'btn btn-primary q49-next', COMBINED_IMAGE_NEXT_LABEL);
+        correctBtn.type = 'button';
+        correctBtn.style.width = '100%';
+        correctBtn.style.minHeight = '48px';
+        correctBtn.addEventListener('click', function () {
+          if (!correctBtn || !correctBtn.parentNode) return;
+          if (hooks.onPass) hooks.onPass(quiz);
+        });
+        body.appendChild(correctMark);
+        body.appendChild(correctBtn);
+      }
+
+      img.addEventListener('click', function (evt) {
+        if (locked) return;
+        if (!hotspot) return;
+        var rect = img.getBoundingClientRect();
+        var point = {
+          x: ((evt.clientX - rect.left) / rect.width) * 100,
+          y: ((evt.clientY - rect.top) / rect.height) * 100,
+        };
+        if (gradeCombinedImageTap(point, hotspot)) {
+          showCorrect();
+          return;
+        }
+        locked = true;
+        clearHint();
+        clearCorrectUi();
+        feedback.textContent = slide.fail_message || COMBINED_IMAGE_FAIL_MESSAGE;
+        feedback.className = 'quiz-feedback bad q42-fail q49-fail';
+        showHint(hotspot);
+        if (hooks.onFail) hooks.onFail(quiz);
+        var missToken = combinedImageEpoch;
+        if (combinedImageTimer != null) clearTimeout(combinedImageTimer);
+        combinedImageTimer = setTimeout(function () {
+          combinedImageTimer = null;
+          if (missToken !== combinedImageEpoch || !wrap.parentNode) return;
+          clearHint();
+          clearFeedback();
+          locked = false;
+        }, COMBINED_IMAGE_REVEAL_MS);
+      });
+    }
+
     function svgNode(name) {
       if (document.createElementNS) {
         return document.createElementNS('http://www.w3.org/2000/svg', name);
@@ -8191,6 +8377,11 @@
 
       if (type === 'sounding_mnemonic_combined_tap') {
         mountCombinedImageTap(slide);
+        return;
+      }
+
+      if (type === 'combined_image_sounding_object_tap') {
+        mountCombinedSoundingObjectTap(slide);
         return;
       }
 
@@ -9586,6 +9777,10 @@
     COMBINED_SOUNDING_BUBBLES_INSTRUCTION: COMBINED_SOUNDING_BUBBLES_INSTRUCTION,
     LISTEN_SOUNDING_PIECES_OBJECTIVE: LISTEN_SOUNDING_PIECES_OBJECTIVE,
     LISTEN_SOUNDING_PIECES_STEP_LABEL: LISTEN_SOUNDING_PIECES_STEP_LABEL,
+    COMBINED_SOUNDING_OBJECT_OBJECTIVE: COMBINED_SOUNDING_OBJECT_OBJECTIVE,
+    COMBINED_SOUNDING_OBJECT_STEP_LABEL: COMBINED_SOUNDING_OBJECT_STEP_LABEL,
+    COMBINED_SOUNDING_OBJECT_INSTRUCTION: COMBINED_SOUNDING_OBJECT_INSTRUCTION,
+    combinedSoundingObjectSlides: combinedSoundingObjectSlides,
     sampleCombinedSoundingBubbles: sampleCombinedSoundingBubbles,
     combinedSoundingBubbleSlides: combinedSoundingBubbleSlides,
     YIFA_LINK_OBJECTIVE: YIFA_LINK_OBJECTIVE,
