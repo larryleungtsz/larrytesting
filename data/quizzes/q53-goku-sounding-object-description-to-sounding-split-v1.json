@@ -1,0 +1,96 @@
+{
+  "quiz_id": "q53-goku-sounding-object-description-to-sounding-split-v1",
+  "objective": "sounding_object_description_to_sounding_split",
+  "official_objective_id": null,
+  "objective_status": "未鎖",
+  "objective_note": "官方 objective id 未定。sounding_object_description_to_sounding_split 只係測試站 runner 內部鍵，唔好當成官方 id。",
+  "q_number": "Q53",
+  "question_number": 53,
+  "title": "完整 sounding 物件描述 → 完整 sounding split",
+  "question_title": "完整 sounding 物件描述 → 完整 sounding split",
+  "direction": "完整 sounding 物件描述 → 完整 sounding split",
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "passage_slug": "goku-semai-roji",
+  "page_count": 2,
+  "one_chunk_one_item": true,
+  "not_written_to_chunk_quiz_objectives": true,
+  "not_written_to_notion": true,
+  "not_written_to_official_cqo": true,
+  "not_written_to_lucid": true,
+  "not_written_to_miro": true,
+  "not_published_prod_site": true,
+  "soft_test_site_only": true,
+  "chunk": {
+    "id": 1,
+    "text": "極く",
+    "name": "極く",
+    "roman": "goku",
+    "show_on_question": false
+  },
+  "unit": "one_chunk_one_question",
+  "show_chunk_text": false,
+  "show_target_language": false,
+  "screen": {
+    "layout": "two_slides",
+    "slide_1": "complete sounding-object description",
+    "slide_2": "four_choose_one_complete_sounding_split",
+    "show_chunk": false,
+    "keep_slide_1_on_slide_2": false
+  },
+  "instruction": "",
+  "correct": "哥拳",
+  "distractor_count": 3,
+  "distractor_pool": [
+    { "chunk": "狭い", "chunk_id": 2, "text": "蛇賣" },
+    { "chunk": "路地の", "chunk_id": 3, "text": "攞氈螺" },
+    { "chunk": "奥に", "chunk_id": 4, "text": "鱷拳梨" },
+    { "chunk": "ひっそりと", "chunk_id": 5, "text": "Heat鎖裂駝" },
+    { "chunk": "ある", "chunk_id": 6, "text": "壓路" },
+    { "chunk": "店で", "chunk_id": 7, "text": "meat蛇掟" },
+    { "chunk": "少しでも", "chunk_id": 8, "text": "squat獅釘磨" },
+    { "chunk": "気を抜くと", "chunk_id": 9, "text": "企鵝碌cool丼" },
+    { "chunk": "見落としてしまう", "chunk_id": 10, "text": "米鵝dog舌釘獅馬烏" }
+  ],
+  "sampling": {
+    "draw_from": "same_passage_other_chunks",
+    "distractor_count": 3,
+    "shuffle_options": true,
+    "exclude_own_other_forms": true,
+    "slash_separators": false
+  },
+  "grading": {
+    "grade_on_tap": true,
+    "on_wrong": "show_唔啱_above_options_and_retry",
+    "reveal_correct": false,
+    "on_correct": "next_question",
+    "success_text": "",
+    "success_button": ""
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "type": "sounding_object_description",
+      "instruction": "",
+      "instruction_shown": false,
+      "text": "站住的綠色尖耳哥布林，同哥布林高舉的超巨型綠色拳頭",
+      "button": "已經記好",
+      "on_button": "go_to_slide_2",
+      "show_chunk_text": false
+    },
+    {
+      "slide": 2,
+      "type": "sounding_split_choice",
+      "instruction": "揀番啱既諧音",
+      "keep_slide_1_description": false,
+      "correct": "哥拳",
+      "choice_count": 4,
+      "distractor_count": 3,
+      "shuffle": true,
+      "fail_message": "唔啱",
+      "fail_placement": "above_options",
+      "reveal_correct": false
+    }
+  ]
+}

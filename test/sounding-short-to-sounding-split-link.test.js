@@ -19,7 +19,7 @@ const Q49_ID = 'q49-goku-sounding-mnemonic-to-combined-image-v1';
 const Q50_ID = 'q50-goku-combined-image-to-meaning-object-v1';
 const Q51_ID = 'q51-goku-yifa-to-meaning-object-link-v1';
 const Q47_ID = 'q47-goku-native-meaning-to-meaning-object-v1';
-const CACHE = '20261219q52';
+const CACHE = '20261219q53';
 const PREVIOUS_CACHE = '20261218q51';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const TITLE = 'sounding 短描述 → sounding split 連線';
@@ -75,18 +75,21 @@ const CHUNKS = [
     ['miotoshiteshimau-hybrid', '皮膚偏黑、獅上身馬下身、背部融合光頭男上身的動物', '獅馬烏'],
   ]],
 ];
+const Q53_ID = 'q53-goku-sounding-object-description-to-sounding-split-v1';
 const MANIFEST_IDS = [
   'pronunciation-contrast-aru-v1',
   Q49_ID,
   Q50_ID,
   Q51_ID,
   QUIZ_ID,
+  Q53_ID,
 ];
 const DUE_IDS = [
   Q49_ID,
   Q50_ID,
   Q51_ID,
   QUIZ_ID,
+  Q53_ID,
   'pronunciation-contrast-aru-v1',
 ];
 
