@@ -17,7 +17,7 @@ const Schedule = require(path.join(root, 'js/schedule.js'));
 
 const QUIZ_ID = 'q49-goku-sounding-mnemonic-to-combined-image-v1';
 const Q47_ID = 'q47-goku-native-meaning-to-meaning-object-v1';
-const CACHE = '20261219q54';
+const CACHE = '20261219q54only';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const INSTRUCTION = '請點圖中相應既物件';
 const PROMPT_GO = '綠色尖耳哥布林';
@@ -32,22 +32,10 @@ const MEANING = { left: 23.84, top: 0.0, width: 28.2, height: 84.9 };
 const Q50_ID = 'q50-goku-combined-image-to-meaning-object-v1';
 const Q51_ID = 'q51-goku-yifa-to-meaning-object-link-v1';
 const MANIFEST_IDS = [
-  'pronunciation-contrast-aru-v1',
-  QUIZ_ID,
-  Q50_ID,
-  Q51_ID,
-  'q52-goku-sounding-short-to-sounding-split-link-v1',
-  'q53-goku-sounding-object-description-to-sounding-split-v1',
   'q54-goku-sounding-mnemonic-to-spoken-japanese-v1',
 ];
 const DUE_IDS = [
-  QUIZ_ID,
-  Q50_ID,
-  Q51_ID,
-  'q52-goku-sounding-short-to-sounding-split-link-v1',
-  'q53-goku-sounding-object-description-to-sounding-split-v1',
   'q54-goku-sounding-mnemonic-to-spoken-japanese-v1',
-  'pronunciation-contrast-aru-v1',
 ];
 
 const failed = [];
@@ -262,7 +250,7 @@ function hints(host) {
   });
 }
 
-test('極く Q49 is on the practice list and Q47 stays off it', function () {
+test('極く Q49 stays on disk and off the practice group beside Q54', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
   const groups = JSON.parse(read('data/groups.json'));
@@ -273,11 +261,15 @@ test('極く Q49 is on the practice list and Q47 stays off it', function () {
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.quiz_id === Q47_ID || meta.objective === 'native_meaning_to_meaning_object';
   }));
-  const row = manifest.quizzes[1];
-  assert.strictEqual(row.quiz_id, QUIZ_ID);
-  assert.strictEqual(row.objective, 'sounding_mnemonic_to_combined_image');
+  assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + QUIZ_ID + '.json')));
+  assert.ok(!manifest.quizzes.some(function (meta) {
+    return meta.quiz_id === QUIZ_ID || meta.objective === 'sounding_mnemonic_to_combined_image';
+  }));
+  const row = manifest.quizzes[0];
+  assert.strictEqual(row.quiz_id, 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1');
+  assert.strictEqual(row.objective, 'sounding_mnemonic_to_spoken_japanese');
   assert.strictEqual(row.chunk_id, 1);
-  assert.strictEqual(row.file, 'data/quizzes/' + QUIZ_ID + '.json');
+  assert.strictEqual(row.file, 'data/quizzes/q54-goku-sounding-mnemonic-to-spoken-japanese-v1.json');
   assert.strictEqual(quiz.q_number, 'Q49');
   assert.strictEqual(quiz.question_number, 49);
   assert.strictEqual(quiz.official_objective_id, null);

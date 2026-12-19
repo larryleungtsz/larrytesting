@@ -35,7 +35,7 @@ const LIVE = [
   'shadow-05-roji-3-v1',
   'shadow-05-roji-4-v1',
   'shadow-05-roji-5-v1',
-  'pronunciation-contrast-aru-v1',
+  'q54-goku-sounding-mnemonic-to-spoken-japanese-v1',
   SHARED_ID,
   'shadow-05-roji-7-v1',
   'shadow-05-roji-8-v1',
@@ -121,9 +121,9 @@ test('ten Q7 quizzes stay on disk and off the manifest', function () {
   assert.deepStrictEqual(schedule.chunk_schedule.tone_shadowing_05, [
     'T01', 'T02', 'T03', 'T2', 'T5', 'T8', 'T13',
   ]);
-  assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), ['pronunciation-contrast-aru-v1', 'q49-goku-sounding-mnemonic-to-combined-image-v1', 'q50-goku-combined-image-to-meaning-object-v1', 'q51-goku-yifa-to-meaning-object-link-v1', 'q52-goku-sounding-short-to-sounding-split-link-v1', 'q53-goku-sounding-object-description-to-sounding-split-v1', 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1']);
+  assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), ['q54-goku-sounding-mnemonic-to-spoken-japanese-v1']);
   LIVE.forEach(function (id) {
-    if (id === 'pronunciation-contrast-aru-v1') {
+    if (id === 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1') {
       assert.ok(manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
       return;
     }
@@ -224,7 +224,7 @@ test('ten Q7 quizzes stay on disk and off the manifest', function () {
     lastCompletedAt: new Date(NOW - 60 * 1000).toISOString(),
   });
   LIVE.forEach(function (id) {
-    if (id === 'pronunciation-contrast-aru-v1') {
+    if (id === 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1') {
       assert.ok(freshDue.indexOf(id) !== -1, id);
       assert.ok(caughtUp.indexOf(id) !== -1, id);
       return;
@@ -232,8 +232,8 @@ test('ten Q7 quizzes stay on disk and off the manifest', function () {
     assert.strictEqual(freshDue.indexOf(id), -1, id);
     assert.strictEqual(caughtUp.indexOf(id), -1, id);
   });
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261219q54') !== -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261219q54') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261219q54only') !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261219q54only') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('shadow-05-roji-') !== -1 || file.indexOf('shadow-05-chashu-shittori-') !== -1") !== -1);
   assert.ok(read('data/schedule.json').indexOf(CACHE) === -1);
   const how = read('README.md').split('\n').filter(function (line) {
@@ -245,7 +245,7 @@ test('ten Q7 quizzes stay on disk and off the manifest', function () {
   assert.ok(how[0].indexOf('開始練習唔會載入') !== -1);
   assert.ok(how[0].indexOf('時間表唔會自己發明題目') !== -1);
   assert.ok(how[0].indexOf(CACHE) !== -1);
-  assert.ok(how[0].indexOf('20261219q54') !== -1);
+  assert.ok(how[0].indexOf('20261219q54only') !== -1);
   assert.ok(how[0].indexOf('pronunciation-contrast-aru-v1') !== -1);
   assert.ok(how[0].indexOf('冇改 `data/schedule.json`') !== -1);
   assert.ok(how[0].indexOf('catch-up') === -1);
@@ -280,7 +280,7 @@ test('ten Q7 quizzes stay on disk and off the manifest', function () {
   assert.ok(how[0].indexOf(CHASHU_SENTENCE) !== -1);
   assert.ok(how[0].indexOf('chunk 1–5，然後 `pronunciation-contrast-aru-v1`，然後 `shadow-05-chashu-shittori-8-v1`，然後 chunk 7–10') === -1);
   LIVE.forEach(function (id) {
-    if (id === 'pronunciation-contrast-aru-v1') return;
+    if (id === 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1') return;
     assert.ok(how[0].indexOf(id) !== -1, id);
   });
 });

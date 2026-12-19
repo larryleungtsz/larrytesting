@@ -324,10 +324,12 @@ test('the shipped Q37 quiz keeps the draft draw and stays off the hidden Cantone
       row.file === 'data/quizzes/q37-goku-mixed-classify-v1.json' ||
       row.objective === 'mixed_sentence_to_yifa_classification';
   }));
-  const aru = manifest.quizzes.filter(function (row) { return row.quiz_id === 'pronunciation-contrast-aru-v1'; });
-  assert.strictEqual(aru.length, 1);
-  assert.strictEqual(aru[0].objective, 'pronunciation_contrast');
-  assert.strictEqual(aru[0].chunk_id, 6);
+  const live = manifest.quizzes.filter(function (row) { return row.quiz_id === 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1'; });
+  assert.strictEqual(live.length, 1);
+  assert.strictEqual(live[0].objective, 'sounding_mnemonic_to_spoken_japanese');
+  assert.strictEqual(live[0].chunk_id, 1);
+  assert.ok(fs.existsSync(path.join(root, 'data/quizzes/pronunciation-contrast-aru-v1.json')));
+  assert.ok(!manifest.quizzes.some(function (row) { return row.quiz_id === 'pronunciation-contrast-aru-v1'; }));
   assert.deepStrictEqual(schedule.chunk_schedule.mixed_sentence_to_yifa_classification, ['T01']);
   assert.ok(!schedule.passage_schedule.mixed_sentence_to_yifa_classification);
   assert.ok(!schedule.sentence_schedule.mixed_sentence_to_yifa_classification);
@@ -364,13 +366,7 @@ test('the shipped Q37 quiz keeps the draft draw and stays off the hidden Cantone
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), [
-  'q49-goku-sounding-mnemonic-to-combined-image-v1',
-  'q50-goku-combined-image-to-meaning-object-v1',
-  'q51-goku-yifa-to-meaning-object-link-v1',
-  'q52-goku-sounding-short-to-sounding-split-link-v1',
-  'q53-goku-sounding-object-description-to-sounding-split-v1',
   'q54-goku-sounding-mnemonic-to-spoken-japanese-v1',
-  'pronunciation-contrast-aru-v1',
 ]);
   [
     'q37-goku-mixed-classify-v1',

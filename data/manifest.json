@@ -2,66 +2,6 @@
   "generated_at": null,
   "quizzes": [
     {
-      "quiz_id": "pronunciation-contrast-aru-v1",
-      "objective": "pronunciation_contrast",
-      "kind": "chunk",
-      "level": 1,
-      "variant": 1,
-      "chunk_id": 6,
-      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
-      "file": "data/quizzes/pronunciation-contrast-aru-v1.json"
-    },
-    {
-      "quiz_id": "q49-goku-sounding-mnemonic-to-combined-image-v1",
-      "objective": "sounding_mnemonic_to_combined_image",
-      "kind": "chunk",
-      "level": 1,
-      "variant": 1,
-      "chunk_id": 1,
-      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
-      "file": "data/quizzes/q49-goku-sounding-mnemonic-to-combined-image-v1.json"
-    },
-    {
-      "quiz_id": "q50-goku-combined-image-to-meaning-object-v1",
-      "objective": "combined_image_to_meaning_object",
-      "kind": "chunk",
-      "level": 1,
-      "variant": 1,
-      "chunk_id": 1,
-      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
-      "file": "data/quizzes/q50-goku-combined-image-to-meaning-object-v1.json"
-    },
-    {
-      "quiz_id": "q51-goku-yifa-to-meaning-object-link-v1",
-      "objective": "yifa_to_meaning_object_link",
-      "kind": "chunk",
-      "level": 1,
-      "variant": 1,
-      "chunk_id": 1,
-      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
-      "file": "data/quizzes/q51-goku-yifa-to-meaning-object-link-v1.json"
-    },
-    {
-      "quiz_id": "q52-goku-sounding-short-to-sounding-split-link-v1",
-      "objective": "sounding_short_to_sounding_split_link",
-      "kind": "chunk",
-      "level": 1,
-      "variant": 1,
-      "chunk_id": 1,
-      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
-      "file": "data/quizzes/q52-goku-sounding-short-to-sounding-split-link-v1.json"
-    },
-    {
-      "quiz_id": "q53-goku-sounding-object-description-to-sounding-split-v1",
-      "objective": "sounding_object_description_to_sounding_split",
-      "kind": "chunk",
-      "level": 1,
-      "variant": 1,
-      "chunk_id": 1,
-      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
-      "file": "data/quizzes/q53-goku-sounding-object-description-to-sounding-split-v1.json"
-    },
-    {
       "quiz_id": "q54-goku-sounding-mnemonic-to-spoken-japanese-v1",
       "objective": "sounding_mnemonic_to_spoken_japanese",
       "kind": "chunk",
