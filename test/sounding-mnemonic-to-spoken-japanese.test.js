@@ -23,7 +23,7 @@ const Q51_ID = 'q51-goku-yifa-to-meaning-object-link-v1';
 const Q52_ID = 'q52-goku-sounding-short-to-sounding-split-link-v1';
 const Q53_ID = 'q53-goku-sounding-object-description-to-sounding-split-v1';
 const Q47_ID = 'q47-goku-native-meaning-to-meaning-object-v1';
-const CACHE = '20261220q57';
+const CACHE = '20261220q58';
 const PREVIOUS_CACHE = '20261219q53';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const TITLE = 'sounding mnemonic → 讀出日文';
@@ -34,18 +34,8 @@ const AUDIO = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/032
 const STATUS_IDLE = '錄音將會分析你嘅語言能力';
 const STATUS_REC = '錄音中…';
 const STATUS_DONE = '可以重聽自己。錄音將會分析你嘅語言能力';
-const MANIFEST_IDS = [
-  'q54-goku-sounding-mnemonic-to-spoken-japanese-v1',
-  'q55-goku-combined-image-to-sounding-short-bubbles-v1',
-  'q56-goku-listen-sounding-pieces-combined-image-v1',
-  'q57-goku-combined-image-to-sounding-object-v1',
-];
-const DUE_IDS = [
-  'q54-goku-sounding-mnemonic-to-spoken-japanese-v1',
-  'q55-goku-combined-image-to-sounding-short-bubbles-v1',
-  'q56-goku-listen-sounding-pieces-combined-image-v1',
-  'q57-goku-combined-image-to-sounding-object-v1',
-];
+const MANIFEST_IDS = ['q58-goku-passage-yifa-to-scene-v1'];
+const DUE_IDS = ['q58-goku-passage-yifa-to-scene-v1'];
 
 const failed = [];
 const queue = [];
@@ -295,7 +285,7 @@ function runQuiz(quiz, hooks) {
   return { host: host, state: state };
 }
 
-test('極く Q54 is the only quiz on the practice list, and Q47 stays off', function () {
+test('極く Q54 stays on disk and off the practice list beside Q58, and Q47 stays off', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
   const groups = JSON.parse(read('data/groups.json'));
@@ -308,8 +298,9 @@ test('極く Q54 is the only quiz on the practice list, and Q47 stays off', func
     return meta.quiz_id === Q47_ID || meta.objective === 'native_meaning_to_meaning_object';
   }));
   const row = manifest.quizzes[0];
-  assert.strictEqual(row.quiz_id, QUIZ_ID);
+  assert.strictEqual(row.quiz_id, 'q58-goku-passage-yifa-to-scene-v1');
   [
+    QUIZ_ID,
     Q49_ID,
     Q50_ID,
     Q51_ID,
@@ -320,10 +311,10 @@ test('極く Q54 is the only quiz on the practice list, and Q47 stays off', func
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
     assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
   });
-  assert.strictEqual(row.objective, 'sounding_mnemonic_to_spoken_japanese');
+  assert.strictEqual(row.objective, 'passage_yifa_to_scene');
   assert.strictEqual(row.chunk_id, 1);
   assert.strictEqual(row.kind, 'chunk');
-  assert.strictEqual(row.file, 'data/quizzes/' + QUIZ_ID + '.json');
+  assert.strictEqual(row.file, 'data/quizzes/q58-goku-passage-yifa-to-scene-v1.json');
   assert.strictEqual(quiz.q_number, 'Q54');
   assert.strictEqual(quiz.question_number, 54);
   assert.strictEqual(quiz.official_objective_id, null);

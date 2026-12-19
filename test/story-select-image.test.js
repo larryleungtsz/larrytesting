@@ -92,7 +92,7 @@ test('ten official Q5 quizzes stay on disk and off the manifest', function () {
     }), prefix);
   });
   assert.ok(!manifest.quizzes.some(function (meta) { return meta.sentence === CHASHU_SENTENCE; }));
-  const live = manifest.quizzes.filter(function (meta) { return meta.quiz_id === 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1'; });
+  const live = manifest.quizzes.filter(function (meta) { return meta.quiz_id === 'q58-goku-passage-yifa-to-scene-v1'; });
   assert.strictEqual(live.length, 1);
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/pronunciation-contrast-aru-v1.json')));
   assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === 'pronunciation-contrast-aru-v1'; }));
@@ -125,8 +125,8 @@ test('ten official Q5 quizzes stay on disk and off the manifest', function () {
   assert.ok(css.indexOf('q5-img-grid') === -1);
   assert.ok(runner.indexOf("usesCombinedImagePick(quiz) ? 'img-grid q42-img-grid' : 'img-grid'") !== -1);
   assert.ok(css.indexOf('.img-grid {\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: 0.75rem;\n}') !== -1);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220q57') !== -1);
-  assert.ok(read('group.html').indexOf('css/app.css?v=20261220q57') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220q58') !== -1);
+  assert.ok(read('group.html').indexOf('css/app.css?v=20261220q58') !== -1);
   const how = read('README.md').split('\n').filter(function (line) {
     return line.indexOf('Q5 `story_select_image`') !== -1 && line.indexOf('暫時下架') !== -1;
   });
