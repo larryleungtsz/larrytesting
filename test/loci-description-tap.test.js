@@ -213,10 +213,12 @@ test('ten official Q1 quizzes stay on disk and off the manifest; Q39–Q46 stay 
       return String(meta.quiz_id).indexOf(prefix) === 0;
     }), prefix);
   });
-  const aru = manifest.quizzes.filter(function (meta) { return meta.quiz_id === 'pronunciation-contrast-aru-v1'; });
-  assert.strictEqual(aru.length, 1);
-  assert.strictEqual(aru[0].objective, 'pronunciation_contrast');
-  assert.strictEqual(aru[0].chunk_id, 6);
+  const live = manifest.quizzes.filter(function (meta) { return meta.quiz_id === 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1'; });
+  assert.strictEqual(live.length, 1);
+  assert.strictEqual(live[0].objective, 'sounding_mnemonic_to_spoken_japanese');
+  assert.strictEqual(live[0].chunk_id, 1);
+  assert.ok(fs.existsSync(path.join(root, 'data/quizzes/pronunciation-contrast-aru-v1.json')));
+  assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === 'pronunciation-contrast-aru-v1'; }));
   CHUNKS.forEach(function (text, index) {
     const n = index + 1;
     const quiz = loadQuiz(n);
@@ -259,10 +261,10 @@ test('ten official Q1 quizzes stay on disk and off the manifest; Q39–Q46 stay 
     assert.ok(due.every(function (meta) { return meta.quiz_id !== id; }), id);
   });
   assert.ok(Schedule.compareObjectives('loci_description_tap', 'pronunciation_contrast') < 0);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261219q54') !== -1);
-  assert.ok(read('group.html').indexOf('js/group.js?v=20261219q54') !== -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261219q54') !== -1);
-  assert.ok(read('index.html').indexOf('js/app.js?v=20261219q54') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261219q54only') !== -1);
+  assert.ok(read('group.html').indexOf('js/group.js?v=20261219q54only') !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261219q54only') !== -1);
+  assert.ok(read('index.html').indexOf('js/app.js?v=20261219q54only') !== -1);
   const how = read('README.md').split('\n').filter(function (line) {
     return line.indexOf('Q1 `loci_description_tap` 暫時下架') !== -1;
   });

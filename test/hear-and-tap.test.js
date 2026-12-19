@@ -678,12 +678,6 @@ test('nine Q44 quizzes stay on disk and off the practice group', function () {
   const groups = JSON.parse(read('data/groups.json'));
   assert.strictEqual(groups.groups[0].slug, 'goku-semai-roji');
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
-  'pronunciation-contrast-aru-v1',
-  'q49-goku-sounding-mnemonic-to-combined-image-v1',
-  'q50-goku-combined-image-to-meaning-object-v1',
-  'q51-goku-yifa-to-meaning-object-link-v1',
-  'q52-goku-sounding-short-to-sounding-split-link-v1',
-  'q53-goku-sounding-object-description-to-sounding-split-v1',
   'q54-goku-sounding-mnemonic-to-spoken-japanese-v1',
 ]);
   const ids = [QUIZ_ID].concat(REST.map(function (spec) { return spec.id; }));
@@ -696,12 +690,14 @@ test('nine Q44 quizzes stay on disk and off the practice group', function () {
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.objective === 'hear_and_tap' || String(meta.quiz_id).indexOf('q44-hear-tap-') === 0;
   }));
-  const aru = manifest.quizzes.filter(function (meta) {
-    return meta.quiz_id === 'pronunciation-contrast-aru-v1';
+  const live = manifest.quizzes.filter(function (meta) {
+    return meta.quiz_id === 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1';
   })[0];
-  assert.strictEqual(aru.quiz_id, 'pronunciation-contrast-aru-v1');
-  assert.strictEqual(aru.objective, 'pronunciation_contrast');
-  assert.strictEqual(aru.chunk_id, 6);
+  assert.strictEqual(live.quiz_id, 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1');
+  assert.strictEqual(live.objective, 'sounding_mnemonic_to_spoken_japanese');
+  assert.strictEqual(live.chunk_id, 1);
+  assert.ok(fs.existsSync(path.join(root, 'data/quizzes/pronunciation-contrast-aru-v1.json')));
+  assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === 'pronunciation-contrast-aru-v1'; }));
   OFF.forEach(function (id) {
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
     assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
@@ -728,13 +724,7 @@ test('nine Q44 quizzes stay on disk and off the practice group', function () {
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
-  'q49-goku-sounding-mnemonic-to-combined-image-v1',
-  'q50-goku-combined-image-to-meaning-object-v1',
-  'q51-goku-yifa-to-meaning-object-link-v1',
-  'q52-goku-sounding-short-to-sounding-split-link-v1',
-  'q53-goku-sounding-object-description-to-sounding-split-v1',
   'q54-goku-sounding-mnemonic-to-spoken-japanese-v1',
-  'pronunciation-contrast-aru-v1',
 ]);
   const groupJs = read('js/group.js');
   assert.ok(groupJs.indexOf("quiz.objective === 'hear_and_tap'") !== -1);
@@ -1162,8 +1152,8 @@ test('the play button is a tappable bottom-center pill and the page cache is bum
   assert.ok(playRule.indexOf('pointer-events: auto') !== -1 && playRule.indexOf('pointer-events: auto') < 80);
   assert.ok(playRule.indexOf('touch-action: manipulation') !== -1);
   assert.ok(playRule.indexOf('min-height: 44px') !== -1);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261219q54') !== -1);
-  assert.ok(read('group.html').indexOf('css/app.css?v=20261219q54') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261219q54only') !== -1);
+  assert.ok(read('group.html').indexOf('css/app.css?v=20261219q54only') !== -1);
   assert.ok(read('group.html').indexOf('20261216q44') === -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q44-hear-tap-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf("return '?v=" + CACHE + "'") !== -1);

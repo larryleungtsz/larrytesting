@@ -589,12 +589,6 @@ test('nine Q9 type 3 quizzes stay on disk and off the practice group', function 
   const groups = JSON.parse(read('data/groups.json'));
   assert.strictEqual(groups.groups[0].slug, 'goku-semai-roji');
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
-  'pronunciation-contrast-aru-v1',
-  'q49-goku-sounding-mnemonic-to-combined-image-v1',
-  'q50-goku-combined-image-to-meaning-object-v1',
-  'q51-goku-yifa-to-meaning-object-link-v1',
-  'q52-goku-sounding-short-to-sounding-split-link-v1',
-  'q53-goku-sounding-object-description-to-sounding-split-v1',
   'q54-goku-sounding-mnemonic-to-spoken-japanese-v1',
 ]);
   const ids = [
@@ -623,15 +617,17 @@ test('nine Q9 type 3 quizzes stay on disk and off the practice group', function 
   }));
   const goku = JSON.parse(read('data/quizzes/' + QUIZ_ID + '.json'));
   assert.strictEqual(goku.chunk.id, 1);
-  const aru = manifest.quizzes.filter(function (meta) {
-    return meta.quiz_id === 'pronunciation-contrast-aru-v1';
+  const live = manifest.quizzes.filter(function (meta) {
+    return meta.quiz_id === 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1';
   })[0];
-  assert.strictEqual(aru.quiz_id, 'pronunciation-contrast-aru-v1');
-  assert.strictEqual(aru.objective, 'pronunciation_contrast');
-  assert.strictEqual(aru.kind, 'chunk');
-  assert.strictEqual(aru.chunk_id, 6);
-  assert.strictEqual(aru.sentence, groups.groups[0].sentence);
-  assert.strictEqual(aru.file, 'data/quizzes/pronunciation-contrast-aru-v1.json');
+  assert.strictEqual(live.quiz_id, 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1');
+  assert.strictEqual(live.objective, 'sounding_mnemonic_to_spoken_japanese');
+  assert.strictEqual(live.kind, 'chunk');
+  assert.strictEqual(live.chunk_id, 1);
+  assert.strictEqual(live.sentence, groups.groups[0].sentence);
+  assert.strictEqual(live.file, 'data/quizzes/q54-goku-sounding-mnemonic-to-spoken-japanese-v1.json');
+  assert.ok(fs.existsSync(path.join(root, 'data/quizzes/pronunciation-contrast-aru-v1.json')));
+  assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === 'pronunciation-contrast-aru-v1'; }));
   OFF.forEach(function (id) {
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
     assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
@@ -660,19 +656,13 @@ test('nine Q9 type 3 quizzes stay on disk and off the practice group', function 
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
-  'q49-goku-sounding-mnemonic-to-combined-image-v1',
-  'q50-goku-combined-image-to-meaning-object-v1',
-  'q51-goku-yifa-to-meaning-object-link-v1',
-  'q52-goku-sounding-short-to-sounding-split-link-v1',
-  'q53-goku-sounding-object-description-to-sounding-split-v1',
   'q54-goku-sounding-mnemonic-to-spoken-japanese-v1',
-  'pronunciation-contrast-aru-v1',
 ]);
   const groupHtml = read('group.html');
   const groupJs = read('js/group.js');
-  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261219q54') !== -1);
-  assert.ok(groupHtml.indexOf('css/app.css?v=20261219q54') !== -1);
-  assert.ok(groupJs.indexOf('data/manifest.json?v=20261219q54') !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261219q54only') !== -1);
+  assert.ok(groupHtml.indexOf('css/app.css?v=20261219q54only') !== -1);
+  assert.ok(groupJs.indexOf('data/manifest.json?v=20261219q54only') !== -1);
   assert.ok(groupJs.indexOf("file.indexOf('q9-goku-type3-') !== -1") !== -1);
   assert.ok(groupHtml.indexOf(PREVIOUS_CACHE) === -1);
   assert.ok(groupJs.indexOf(PREVIOUS_CACHE) === -1);

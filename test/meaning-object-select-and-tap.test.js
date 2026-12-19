@@ -113,8 +113,10 @@ test('ten official Q3 quizzes stay on disk and off the manifest', function () {
     }), prefix);
   });
   assert.ok(!manifest.quizzes.some(function (meta) { return meta.sentence === CHASHU_SENTENCE; }));
-  const aru = manifest.quizzes.filter(function (meta) { return meta.quiz_id === 'pronunciation-contrast-aru-v1'; });
-  assert.strictEqual(aru.length, 1);
+  const live = manifest.quizzes.filter(function (meta) { return meta.quiz_id === 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1'; });
+  assert.strictEqual(live.length, 1);
+  assert.ok(fs.existsSync(path.join(root, 'data/quizzes/pronunciation-contrast-aru-v1.json')));
+  assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === 'pronunciation-contrast-aru-v1'; }));
   CHUNKS.forEach(function (text, index) {
     const n = index + 1;
     const rel = fileFor(n);
@@ -160,8 +162,8 @@ test('ten official Q3 quizzes stay on disk and off the manifest', function () {
   Q3_IDS.forEach(function (id) {
     assert.ok(due.every(function (meta) { return meta.quiz_id !== id; }), id);
   });
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261219q54') !== -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261219q54') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261219q54only') !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261219q54only') !== -1);
   const how = read('README.md').split('\n').filter(function (line) {
     return line.indexOf('Q3 `meaning_object_select_and_tap`') !== -1 && line.indexOf('暫時下架') !== -1;
   });
