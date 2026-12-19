@@ -18,8 +18,8 @@ const QUIZ_ID = 'q51-goku-yifa-to-meaning-object-link-v1';
 const Q49_ID = 'q49-goku-sounding-mnemonic-to-combined-image-v1';
 const Q50_ID = 'q50-goku-combined-image-to-meaning-object-v1';
 const Q47_ID = 'q47-goku-native-meaning-to-meaning-object-v1';
-const CACHE = '20261220q51on';
-const PREVIOUS_CACHE = '20261220q59';
+const CACHE = '20261219q51fb';
+const PREVIOUS_CACHE = '20261220q51on';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const TITLE = 'passage 譯法 → Meaning object 連線';
 const SUBMIT = '提交';
@@ -27,16 +27,16 @@ const RETRY = '重做';
 const NEXT = '下一題';
 const CHUNKS = ['極く', '狭い', '路地の', '奥に', 'ひっそりと', 'ある', '店で', '少しでも', '気を抜くと', '見落としてしまう'];
 const PAIRS = [
-  ['goku', '極く', '極之', '巨大溫度計雕像紅液柱頂穿頂部玻璃，噴出MAX小紅旗', true, '極く「極之」: 噴出MAX紅旗代表程度去到極限，所以對應「極之」。'],
-  ['semai', '狭い', '窄（空間）', '兩面極近的垂直混凝土牆，僅掌心寬的夾縫塞著壓扁量尺', false, '狭い「窄（空間）」: 夾縫只容到一個掌心仲壓扁量尺，表現空間極窄，對應「窄（空間）」。'],
-  ['rojino', '路地の', '巷仔嘅', '復古金屬路牌繪兩側高樓夾細長小巷，下方掛鎖頭連結環', false, '路地の「巷仔嘅」: 路牌小巷圖案代表「巷仔」，下面鎖頭連結環代表「嘅」嘅屬性連結。'],
-  ['okuni', '奥に', '…最入面', '深長木走廊模型，邊緣箭頭指向漆黑最底端的發光紅圓點', false, '奥に「…最入面」: 箭頭指向深邃走廊最底端嘅目標紅點，正正對應「…最入面」。'],
-  ['hissorito', 'ひっそりと', '靜靜地', '戴黑口罩的石膏人頭雕像，唇前豎一根手指做「噓」手勢', false, 'ひっそりと「靜靜地」: 雕像做緊「噓（靜音）」靜態手勢，直接對應「靜靜地」。'],
-  ['aru', 'ある', '喺', '空掌向上攤開，掌心剛托住一件小物停住', false, 'ある「喺」: 掌心定格托住小物代表「托住存在＝有」，對應表達存在嘅「喺」。'],
-  ['misede', '店で', '係一間…舖，', '紅白遮陽棚小店，掛LOCATION/在此處定位針牌', false, '店で「係一間…舖，」: 小店模型對應「舖」，「在此處」定位針牌標出地點，對應「係一間…舖，」。'],
-  ['sukoshidemo', '少しでも', '只要…少少', '金屬精密滴管刻0.001ml，管口懸掛極小晶瑩水珠', false, '少しでも「只要…少少」: 近乎睇唔見嘅微小水珠同微量標記，突出極少分量，對應「只要…少少」。'],
-  ['kiwonukuto', '気を抜くと', '一唔留神就', '張緊卻中間裂開鬆脫的粗麻繩，旁立全身放鬆垂頭草人像', false, '気を抜くと「一唔留神就」: 張緊麻繩鬆弛同全身放鬆嘅草人，都表現一鬆懈，對應「一唔留神就」。'],
-  ['miotoshiteshimau', '見落としてしまう', '會唔小心睇漏', '鏡片被厚厚灰塵遮蔽的黑框眼鏡，前擺巨大紅叉眼球圖騰', false, '見落としてしまう「會唔小心睇漏」: 蒙灰眼鏡配紅叉眼球，代表雙眼掠過但錯失目標，對應「會唔小心睇漏」。'],
+  ['goku', '極く', '極之', '巨大溫度計雕像紅液柱頂穿頂部玻璃，噴出MAX小紅旗', true, '「極之」應該連去「巨大溫度計雕像紅液柱頂穿頂部玻璃，噴出MAX小紅旗」，因為噴出MAX紅旗代表程度去到極限。'],
+  ['semai', '狭い', '窄（空間）', '兩面極近的垂直混凝土牆，僅掌心寬的夾縫塞著壓扁量尺', false, '「窄（空間）」應該連去「兩面極近的垂直混凝土牆，僅掌心寬的夾縫塞著壓扁量尺」，因為夾縫只容到一個掌心仲壓扁量尺，表現空間極窄。'],
+  ['rojino', '路地の', '巷仔嘅', '復古金屬路牌繪兩側高樓夾細長小巷，下方掛鎖頭連結環', false, '「巷仔嘅」應該連去「復古金屬路牌繪兩側高樓夾細長小巷，下方掛鎖頭連結環」，因為路牌上嘅小巷代表「巷仔」，下面嘅鎖頭連結環代表「嘅」。'],
+  ['okuni', '奥に', '…最入面', '深長木走廊模型，邊緣箭頭指向漆黑最底端的發光紅圓點', false, '「…最入面」應該連去「深長木走廊模型，邊緣箭頭指向漆黑最底端的發光紅圓點」，因為箭頭指向深邃走廊最底端嘅目標紅點。'],
+  ['hissorito', 'ひっそりと', '靜靜地', '戴黑口罩的石膏人頭雕像，唇前豎一根手指做「噓」手勢', false, '「靜靜地」應該連去「戴黑口罩的石膏人頭雕像，唇前豎一根手指做「噓」手勢」，因為雕像做緊「噓」嘅靜音手勢。'],
+  ['aru', 'ある', '喺', '空掌向上攤開，掌心剛托住一件小物停住', false, '「喺」應該連去「空掌向上攤開，掌心剛托住一件小物停住」，因為掌心定格托住小物代表「托住存在＝有」，對應表達存在嘅「喺」。'],
+  ['misede', '店で', '係一間…舖，', '紅白遮陽棚小店，掛LOCATION/在此處定位針牌', false, '「係一間…舖，」應該連去「紅白遮陽棚小店，掛LOCATION/在此處定位針牌」，因為小店對應「舖」，「在此處」定位針牌標出地點。'],
+  ['sukoshidemo', '少しでも', '只要…少少', '金屬精密滴管刻0.001ml，管口懸掛極小晶瑩水珠', false, '「只要…少少」應該連去「金屬精密滴管刻0.001ml，管口懸掛極小晶瑩水珠」，因為近乎睇唔見嘅微小水珠同微量標記，突出極少分量。'],
+  ['kiwonukuto', '気を抜くと', '一唔留神就', '張緊卻中間裂開鬆脫的粗麻繩，旁立全身放鬆垂頭草人像', false, '「一唔留神就」應該連去「張緊卻中間裂開鬆脫的粗麻繩，旁立全身放鬆垂頭草人像」，因為張緊麻繩鬆弛同全身放鬆嘅草人，都表現一鬆懈。'],
+  ['miotoshiteshimau', '見落としてしまう', '會唔小心睇漏', '鏡片被厚厚灰塵遮蔽的黑框眼鏡，前擺巨大紅叉眼球圖騰', false, '「會唔小心睇漏」應該連去「鏡片被厚厚灰塵遮蔽的黑框眼鏡，前擺巨大紅叉眼球圖騰」，因為蒙灰眼鏡配紅叉眼球，代表雙眼掠過但錯失目標。'],
 ];
 const MANIFEST_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1'];
 const DUE_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1'];
@@ -119,9 +119,16 @@ function installDom() {
     this._text = '';
   }
   Object.defineProperty(Node.prototype, 'textContent', {
-    get: function () { return this._text; },
+    get: function () {
+      if (this.children && this.children.length) {
+        return this.children.map(function (child) { return child.textContent; }).join('\n');
+      }
+      return this._text;
+    },
     set: function (v) {
       this._text = v == null ? '' : String(v);
+      this.children.forEach(function (child) { child.parentNode = null; });
+      this.children = [];
     },
   });
   Object.defineProperty(Node.prototype, 'innerHTML', {
@@ -467,10 +474,14 @@ test('a wrong submit marks those lines, shows the correct pairing and reason, an
     return String(node.className).indexOf('q51-wrong-names') !== -1;
   })[0];
   assert.strictEqual(names.hidden, false);
-  assert.ok(names.textContent.indexOf('極之 → 巨大溫度計雕像紅液柱頂穿頂部玻璃，噴出MAX小紅旗') !== -1);
-  assert.ok(names.textContent.indexOf(PAIRS[0][5]) !== -1);
-  assert.ok(names.textContent.indexOf('窄（空間） → 兩面極近的垂直混凝土牆，僅掌心寬的夾縫塞著壓扁量尺') !== -1);
-  assert.ok(names.textContent.indexOf(PAIRS[1][5]) !== -1);
+  const explainItems = names.children.filter(function (node) {
+    return String(node.className).indexOf('q51-wrong-explain-item') !== -1;
+  });
+  assert.deepStrictEqual(explainItems.map(function (node) { return node.textContent; }), [PAIRS[0][5], PAIRS[1][5]]);
+  assert.strictEqual(names.textContent.indexOf('→'), -1);
+  CHUNKS.forEach(function (chunk) {
+    assert.strictEqual(names.textContent.indexOf(chunk), -1, chunk);
+  });
   assert.strictEqual(names.textContent.indexOf('巷仔嘅'), -1);
   assert.strictEqual(names.textContent.indexOf(PAIRS[2][5]), -1);
   assert.strictEqual(joinedText(view.host).indexOf('啱'), -1);

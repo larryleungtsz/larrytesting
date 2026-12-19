@@ -1377,6 +1377,13 @@ button.palace-cell { cursor: pointer; width: 100%; }
   font-weight: 500;
   color: var(--text, #e8eef7);
 }
+.q51-wrong-explain-item {
+  margin: 0 0 1rem;
+  line-height: 1.5;
+}
+.q51-wrong-explain-item:last-child {
+  margin-bottom: 0;
+}
 .q51-wrong-names[hidden] { display: none; }
 .q51-submit {
   width: 100%;
