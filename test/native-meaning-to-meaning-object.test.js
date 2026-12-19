@@ -18,7 +18,7 @@ const QuizRunner = require(path.join(root, 'js/quiz-runner.js'));
 const Schedule = require(path.join(root, 'js/schedule.js'));
 
 const QUIZ_ID = 'q47-goku-native-meaning-to-meaning-object-v1';
-const CACHE = '20261219q54only';
+const CACHE = '20261220q55';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const STEM = '極其';
 const Q2_TAIL = '請點選與這個詞相關的物件同區域。';
@@ -46,9 +46,11 @@ const Q50_ID = 'q50-goku-combined-image-to-meaning-object-v1';
 const Q51_ID = 'q51-goku-yifa-to-meaning-object-link-v1';
 const MANIFEST_IDS = [
   'q54-goku-sounding-mnemonic-to-spoken-japanese-v1',
+  'q55-goku-combined-image-to-sounding-short-bubbles-v1',
 ];
 const DUE_IDS = [
   'q54-goku-sounding-mnemonic-to-spoken-japanese-v1',
+  'q55-goku-combined-image-to-sounding-short-bubbles-v1',
 ];
 
 const failed = [];
@@ -304,7 +306,7 @@ test('極く Q47 stays on disk and off the practice group beside ある Q33', fu
   assert.ok(read('js/group.js').indexOf("file.indexOf('q47-goku-native-meaning-to-meaning-object-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf("return '?v=" + CACHE + "'") !== -1);
   assert.ok(read('group.html').indexOf('js/group.js?v=' + CACHE) !== -1);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261219q54only') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220q55') !== -1);
   assert.ok(read('index.html').indexOf('js/app.js?v=' + CACHE) !== -1);
   assert.ok(read('js/group.js').indexOf("quiz.objective === 'native_meaning_to_meaning_object'") !== -1);
   assert.strictEqual(read('data/pronunciation-analyses.json').indexOf(QUIZ_ID), -1);

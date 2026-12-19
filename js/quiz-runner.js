@@ -157,6 +157,18 @@
   var COMBINED_MEANING_OBJECTIVE = 'combined_image_to_meaning_object';
   var COMBINED_MEANING_STEP_LABEL = 'combined image → 意思物件';
   var COMBINED_MEANING_REMEMBER_LABEL = '已記住張圖';
+  // Q55. Official objective id is still unlocked. This key is the test-site
+  // runner only. One chunk, 極く. Slide 1 is the combined image with one
+  // green box around the whole sounding object. The instruction is empty.
+  // The learner does not tap the picture. Slide 2 is sounding short
+  // description bubbles. Each visit draws 2 or 3 other chunks from the
+  // same passage, including 奥に, and shows every short description of
+  // each drawn chunk. Title is not locked; the provisional label is
+  // internal only.
+  var COMBINED_SOUNDING_BUBBLES_OBJECTIVE = 'combined_image_to_sounding_short_bubbles';
+  var COMBINED_SOUNDING_BUBBLES_STEP_LABEL = 'combined image → sounding 短描述 bubbles';
+  var COMBINED_SOUNDING_BUBBLES_REMEMBER_LABEL = '已記住張圖';
+  var COMBINED_SOUNDING_BUBBLES_INSTRUCTION = '請撳相關嘅概念';
   // Q51. Official objective id is still unlocked. This key is the test-site
   // runner only. One chunk, 極く. Left column is passage occasion
   // translations. Right column is shortened Meaning object descriptions.
@@ -334,6 +346,7 @@
     sounding_to_sounding_mnemonic: SOUNDING_MNEMONIC_STEP_LABEL,
     concept_bubbles: CONCEPT_BUBBLES_STEP_LABEL,
     combined_image_to_meaning_object: COMBINED_MEANING_STEP_LABEL,
+    combined_image_to_sounding_short_bubbles: COMBINED_SOUNDING_BUBBLES_STEP_LABEL,
     yifa_to_meaning_object_link: YIFA_LINK_STEP_LABEL,
     sounding_short_to_sounding_split_link: SOUNDING_SPLIT_LINK_STEP_LABEL,
     sounding_object_description_to_sounding_split: SOUNDING_SPLIT_CHOICE_STEP_LABEL,
@@ -364,6 +377,7 @@
     if (key === SOUNDING_MNEMONIC_OBJECTIVE) return SOUNDING_MNEMONIC_STEP_LABEL;
     if (key === CONCEPT_BUBBLES_OBJECTIVE) return CONCEPT_BUBBLES_STEP_LABEL;
     if (key === COMBINED_MEANING_OBJECTIVE) return COMBINED_MEANING_STEP_LABEL;
+    if (key === COMBINED_SOUNDING_BUBBLES_OBJECTIVE) return COMBINED_SOUNDING_BUBBLES_STEP_LABEL;
     if (key === YIFA_LINK_OBJECTIVE) return YIFA_LINK_STEP_LABEL;
     if (key === SOUNDING_SPLIT_LINK_OBJECTIVE) return SOUNDING_SPLIT_LINK_STEP_LABEL;
     if (key === SOUNDING_SPLIT_CHOICE_OBJECTIVE) return SOUNDING_SPLIT_CHOICE_STEP_LABEL;
@@ -504,6 +518,16 @@
   }
 
   /**
+   * Q55 slide 1 is the combined image with one sounding-object box.
+   * Slide 2 is bubbles. The chunk writing is not on either slide, and
+   * the passage sentence contains that writing, so both stay off the
+   * question and off the report.
+   */
+  function concealsCombinedSoundingBubbles(quiz) {
+    return !!(quiz && quiz.objective === COMBINED_SOUNDING_BUBBLES_OBJECTIVE);
+  }
+
+  /**
    * Q51's columns are the occasion translation and the shortened meaning
    * object. The chunk writing is not the prompt, and the passage sentence
    * contains that writing, so both stay off the question and off the report.
@@ -542,7 +566,7 @@
   }
 
   function hidesChunkText(quiz, ctx) {
-    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz) || concealsClozeSpeak(quiz) || concealsYueExample(quiz) || concealsMixedPick(quiz) || concealsSoundingMeaning(quiz) || concealsSoundingMnemonic(quiz) || concealsConceptBubbles(quiz) || concealsObjectDescription(quiz) || concealsNativeMeaning(quiz) || concealsCombinedImage(quiz) || concealsCombinedMeaning(quiz) || concealsYifaMeaningLink(quiz) || concealsSoundingSplitLink(quiz) || concealsSoundingSplitChoice(quiz) || concealsSoundingSpeak(quiz);
+    return concealsSoundingAnswer(quiz) || concealsInputMethodAnswer(quiz, ctx) || concealsFormAnswer(quiz) || concealsYifaAnswer(quiz) || concealsClozeSpeak(quiz) || concealsYueExample(quiz) || concealsMixedPick(quiz) || concealsSoundingMeaning(quiz) || concealsSoundingMnemonic(quiz) || concealsConceptBubbles(quiz) || concealsObjectDescription(quiz) || concealsNativeMeaning(quiz) || concealsCombinedImage(quiz) || concealsCombinedMeaning(quiz) || concealsCombinedSoundingBubbles(quiz) || concealsYifaMeaningLink(quiz) || concealsSoundingSplitLink(quiz) || concealsSoundingSplitChoice(quiz) || concealsSoundingSpeak(quiz);
   }
 
   /**
@@ -570,6 +594,7 @@
         quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE ||
         quiz.objective === CONCEPT_BUBBLES_OBJECTIVE ||
         quiz.objective === COMBINED_MEANING_OBJECTIVE ||
+        quiz.objective === COMBINED_SOUNDING_BUBBLES_OBJECTIVE ||
         quiz.objective === YIFA_LINK_OBJECTIVE ||
         quiz.objective === SOUNDING_SPLIT_LINK_OBJECTIVE ||
         quiz.objective === SOUNDING_SPLIT_CHOICE_OBJECTIVE ||
@@ -2221,7 +2246,9 @@
           ? String(slide.button)
           : (quiz && quiz.objective === COMBINED_MEANING_OBJECTIVE
             ? COMBINED_MEANING_REMEMBER_LABEL
-            : CONCEPT_BUBBLES_PREVIEW_BUTTON);
+            : (quiz && quiz.objective === COMBINED_SOUNDING_BUBBLES_OBJECTIVE
+              ? COMBINED_SOUNDING_BUBBLES_REMEMBER_LABEL
+              : CONCEPT_BUBBLES_PREVIEW_BUTTON));
         slides.push({
           type: 'palace_hotspot_preview',
           instruction: previewInstruction,
@@ -2263,6 +2290,100 @@
       });
     });
     return slides;
+  }
+
+  /**
+   * Q55 draw. Correct bubbles are 極く's two sounding short descriptions.
+   * Each visit randomly chooses 2 or 3 other chunks from the same
+   * passage, including 奥に, then shows every short description of each
+   * drawn chunk. The sample is not frozen in the quiz file.
+   */
+  function sampleCombinedSoundingBubbles(quiz, random) {
+    var rand = soundingMeaningRng(quiz, random);
+    var raw = (quiz && quiz.slides) || [];
+    var slide = null;
+    raw.forEach(function (item) {
+      if (item && item.type === "concept_bubbles" && Array.isArray(item.correct_bubbles)) slide = item;
+    });
+    slide = slide || {};
+    var correct = [];
+    (slide.correct_bubbles || []).forEach(function (bubble) {
+      if (!bubble || bubble.text == null || String(bubble.text) === '') return;
+      correct.push({
+        id: bubble.id,
+        text: String(bubble.text),
+        correct: true,
+        role: bubble.role || 'correct_sounding_short',
+        source: bubble.source,
+        source_chunk: bubble.source_chunk,
+        source_chunk_id: bubble.source_chunk_id,
+      });
+    });
+    var eligible = [];
+    (slide.distractor_pool || []).forEach(function (chunkRow) {
+      if (!chunkRow) return;
+      var name = chunkRow.chunk != null ? String(chunkRow.chunk) : '';
+      if (name === '極く') return;
+      var pieces = [];
+      (Array.isArray(chunkRow.pieces) ? chunkRow.pieces : []).forEach(function (piece) {
+        if (!piece || piece.text == null || String(piece.text) === '') return;
+        pieces.push({
+          id: piece.id,
+          text: String(piece.text),
+          correct: false,
+          role: 'distractor',
+          source_chunk: name,
+          source_chunk_id: chunkRow.chunk_id,
+        });
+      });
+      if (!pieces.length) return;
+      eligible.push({
+        id: chunkRow.id != null ? String(chunkRow.id) : name,
+        chunk: name,
+        pieces: pieces,
+      });
+    });
+    var counts = [2, 3];
+    if (Array.isArray(slide.distractor_chunk_count) && slide.distractor_chunk_count.length) {
+      var parsed = [];
+      slide.distractor_chunk_count.forEach(function (n) {
+        var value = Number(n);
+        if (value > 0) parsed.push(value);
+      });
+      if (parsed.length) counts = parsed;
+    }
+    var extraCount = counts[Math.floor(rand() * counts.length)];
+    if (extraCount > eligible.length) extraCount = eligible.length;
+    var shuffled = soundingMeaningShuffle(eligible, rand);
+    var picked = shuffled.slice(0, extraCount);
+    var bubbles = correct.slice();
+    picked.forEach(function (row) {
+      bubbles = bubbles.concat(row.pieces);
+    });
+    return {
+      extra_count: extraCount,
+      extra_chunks: picked.map(function (row) { return row.chunk; }),
+      bubbles: bubbles,
+    };
+  }
+
+  function combinedSoundingBubbleSlides(quiz, random) {
+    var drawn = sampleCombinedSoundingBubbles(quiz, random);
+    var raw = (quiz && quiz.slides) || [];
+    var copySlides = raw.map(function (slide) {
+      if (!slide || slide.type !== 'concept_bubbles') return slide;
+      var next = {};
+      Object.keys(slide).forEach(function (key) { next[key] = slide[key]; });
+      next.bubbles = drawn.bubbles;
+      if (next.instruction == null || String(next.instruction) === '') {
+        next.instruction = COMBINED_SOUNDING_BUBBLES_INSTRUCTION;
+      }
+      return next;
+    });
+    var copy = {};
+    Object.keys(quiz || {}).forEach(function (key) { copy[key] = quiz[key]; });
+    copy.slides = copySlides;
+    return conceptBubbleSlides(copy);
   }
 
   /**
@@ -2773,6 +2894,7 @@
     else if (quiz.objective === COMBINED_IMAGE_OBJECTIVE) slides = soundingMnemonicCombinedSlides(quiz);
     else if (quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE) slides = soundingToMnemonicSlides(quiz);
     else if (quiz.objective === CONCEPT_BUBBLES_OBJECTIVE || quiz.objective === COMBINED_MEANING_OBJECTIVE) slides = conceptBubbleSlides(quiz);
+    else if (quiz.objective === COMBINED_SOUNDING_BUBBLES_OBJECTIVE) slides = combinedSoundingBubbleSlides(quiz);
     else if (quiz.objective === YIFA_LINK_OBJECTIVE) slides = yifaMeaningLinkSlides(quiz);
     else if (quiz.objective === SOUNDING_SPLIT_LINK_OBJECTIVE) slides = soundingSplitLinkSlides(quiz);
     else if (quiz.objective === SOUNDING_SPLIT_CHOICE_OBJECTIVE) slides = soundingSplitChoiceSlides(quiz);
@@ -5778,6 +5900,7 @@
       else if (quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE) objectiveText = SOUNDING_MNEMONIC_STEP_LABEL;
       else if (quiz.objective === CONCEPT_BUBBLES_OBJECTIVE) objectiveText = CONCEPT_BUBBLES_STEP_LABEL;
       else if (quiz.objective === COMBINED_MEANING_OBJECTIVE) objectiveText = COMBINED_MEANING_STEP_LABEL;
+      else if (quiz.objective === COMBINED_SOUNDING_BUBBLES_OBJECTIVE) objectiveText = COMBINED_SOUNDING_BUBBLES_STEP_LABEL;
       else if (quiz.objective === YIFA_LINK_OBJECTIVE) objectiveText = YIFA_LINK_STEP_LABEL;
       else if (quiz.objective === SOUNDING_SPLIT_LINK_OBJECTIVE) objectiveText = SOUNDING_SPLIT_LINK_STEP_LABEL;
       else if (quiz.objective === SOUNDING_SPLIT_CHOICE_OBJECTIVE) objectiveText = SOUNDING_SPLIT_CHOICE_STEP_LABEL;
@@ -5817,7 +5940,7 @@
       // Ten combined images are taller than the screen. Keep 「唔啱」 in view
       // for this quiz only. Other quizzes keep the in-flow feedback line.
       if (quiz.objective === SOUNDING_MNEMONIC_OBJECTIVE) feedback.classList.add('q42-fail');
-      if (quiz.objective === CONCEPT_BUBBLES_OBJECTIVE || quiz.objective === COMBINED_MEANING_OBJECTIVE) feedback.classList.add('q43-fail');
+      if (quiz.objective === CONCEPT_BUBBLES_OBJECTIVE || quiz.objective === COMBINED_MEANING_OBJECTIVE || quiz.objective === COMBINED_SOUNDING_BUBBLES_OBJECTIVE) feedback.classList.add('q43-fail');
       const fb = quiz.feedback || {};
       if (fb.on_wrong === 'show_correct' || fb.on_wrong === 'show_correct_box' || fb.on_wrong === 'show_correct_sequence') {
         // stay on slide; user can retry
@@ -9406,6 +9529,12 @@
     COMBINED_MEANING_OBJECTIVE: COMBINED_MEANING_OBJECTIVE,
     COMBINED_MEANING_STEP_LABEL: COMBINED_MEANING_STEP_LABEL,
     COMBINED_MEANING_REMEMBER_LABEL: COMBINED_MEANING_REMEMBER_LABEL,
+    COMBINED_SOUNDING_BUBBLES_OBJECTIVE: COMBINED_SOUNDING_BUBBLES_OBJECTIVE,
+    COMBINED_SOUNDING_BUBBLES_STEP_LABEL: COMBINED_SOUNDING_BUBBLES_STEP_LABEL,
+    COMBINED_SOUNDING_BUBBLES_REMEMBER_LABEL: COMBINED_SOUNDING_BUBBLES_REMEMBER_LABEL,
+    COMBINED_SOUNDING_BUBBLES_INSTRUCTION: COMBINED_SOUNDING_BUBBLES_INSTRUCTION,
+    sampleCombinedSoundingBubbles: sampleCombinedSoundingBubbles,
+    combinedSoundingBubbleSlides: combinedSoundingBubbleSlides,
     YIFA_LINK_OBJECTIVE: YIFA_LINK_OBJECTIVE,
     YIFA_LINK_STEP_LABEL: YIFA_LINK_STEP_LABEL,
     YIFA_LINK_SUBMIT_LABEL: YIFA_LINK_SUBMIT_LABEL,

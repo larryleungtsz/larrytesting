@@ -679,6 +679,7 @@ test('nine Q44 quizzes stay on disk and off the practice group', function () {
   assert.strictEqual(groups.groups[0].slug, 'goku-semai-roji');
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
   'q54-goku-sounding-mnemonic-to-spoken-japanese-v1',
+  'q55-goku-combined-image-to-sounding-short-bubbles-v1',
 ]);
   const ids = [QUIZ_ID].concat(REST.map(function (spec) { return spec.id; }));
   assert.strictEqual(ids.length, 9);
@@ -725,6 +726,7 @@ test('nine Q44 quizzes stay on disk and off the practice group', function () {
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
   'q54-goku-sounding-mnemonic-to-spoken-japanese-v1',
+  'q55-goku-combined-image-to-sounding-short-bubbles-v1',
 ]);
   const groupJs = read('js/group.js');
   assert.ok(groupJs.indexOf("quiz.objective === 'hear_and_tap'") !== -1);
@@ -1152,8 +1154,8 @@ test('the play button is a tappable bottom-center pill and the page cache is bum
   assert.ok(playRule.indexOf('pointer-events: auto') !== -1 && playRule.indexOf('pointer-events: auto') < 80);
   assert.ok(playRule.indexOf('touch-action: manipulation') !== -1);
   assert.ok(playRule.indexOf('min-height: 44px') !== -1);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261219q54only') !== -1);
-  assert.ok(read('group.html').indexOf('css/app.css?v=20261219q54only') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220q55') !== -1);
+  assert.ok(read('group.html').indexOf('css/app.css?v=20261220q55') !== -1);
   assert.ok(read('group.html').indexOf('20261216q44') === -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q44-hear-tap-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf("return '?v=" + CACHE + "'") !== -1);

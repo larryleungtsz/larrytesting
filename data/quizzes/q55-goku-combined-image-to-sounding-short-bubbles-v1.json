@@ -1,0 +1,255 @@
+{
+  "quiz_id": "q55-goku-combined-image-to-sounding-short-bubbles-v1",
+  "objective": "combined_image_to_sounding_short_bubbles",
+  "official_objective_id": null,
+  "objective_status": "未鎖",
+  "objective_note": "官方 objective id 未定。combined_image_to_sounding_short_bubbles 只係測試站 runner 內部鍵，唔好當成官方 id。",
+  "q_number": "Q55",
+  "question_number": 55,
+  "title": "combined image → sounding 短描述 bubbles",
+  "question_title": "combined image → sounding 短描述 bubbles",
+  "title_status": "未定",
+  "question_title_status": "未定",
+  "title_note": "題名未定，唔好當成已鎖。上面只係用題意暫寫，方便辨認。",
+  "direction": "combined image → sounding 短描述 bubbles",
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "passage_slug": "goku-semai-roji",
+  "page_count": 2,
+  "one_chunk_one_item": true,
+  "not_written_to_chunk_quiz_objectives": true,
+  "not_written_to_notion": true,
+  "not_written_to_official_cqo": true,
+  "not_written_to_lucid": true,
+  "not_written_to_miro": true,
+  "not_published_prod_site": true,
+  "soft_test_site_only": true,
+  "chunk": {
+    "id": 1,
+    "text": "極く",
+    "name": "極く",
+    "roman": "goku",
+    "show_on_question": false
+  },
+  "unit": "one_chunk_one_question",
+  "show_target_language": false,
+  "show_translation_bubbles": false,
+  "screen": {
+    "layout": "two_slides",
+    "slide_1": "combined image with one box around the whole sounding object",
+    "slide_2": "bubble_space",
+    "show_chunk": false,
+    "show_target_language": false,
+    "note": "Slide 1 出示極く結合圖，一個框包住哥布林同拳頭。說明留空，掣係「已記住張圖」。唔出「極く」。撳圖唔計分，亦唔會去 Slide 2。Slide 2 只有 sounding 短描述 bubbles，冇圖，亦唔出「極く」。"
+  },
+  "instruction": "請撳相關嘅概念",
+  "slides": [
+    {
+      "slide": 1,
+      "type": "palace_hotspot_preview",
+      "role": "show_whole_sounding_object_before_bubbles",
+      "instruction": "",
+      "instruction_shown": false,
+      "image": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/goku-combined-v1.jpeg",
+      "image_source": "Q49 and Q50 goku-combined-v1.jpeg",
+      "image_size": {
+        "width": 2752,
+        "height": 1536
+      },
+      "show_hotspot": true,
+      "hotspot_already_drawn": true,
+      "hotspot_count": 1,
+      "learner_taps_hotspot": false,
+      "picture_tap_grades": false,
+      "picture_tap_advances": false,
+      "show_chunk_text": false,
+      "show_chunk": false,
+      "hotspot_source": "Q49 極く「哥」格。呢格已經包住哥布林同拳頭。",
+      "hotspot_label": "哥",
+      "hotspot_covers": [
+        "綠色尖耳哥布林",
+        "超巨型綠色拳頭"
+      ],
+      "hotspot": {
+        "left": 52.33,
+        "top": 5.73,
+        "width": 38.37,
+        "height": 93.75,
+        "unit": "percent"
+      },
+      "box_style": {
+        "follows": "Q50 preview box",
+        "color": "green",
+        "css_class": "hotspot-hint",
+        "border": "2px solid #3dd68c",
+        "note": "框跟 Q50 預覽框，綠色框。唔好用另一隻色。"
+      },
+      "button": "已記住張圖",
+      "on_button": "go_to_slide_2"
+    },
+    {
+      "slide": 2,
+      "type": "concept_bubbles",
+      "instruction": "請撳相關嘅概念",
+      "show_target_language": false,
+      "show_image": false,
+      "show_chunk_text": false,
+      "show_chunk": false,
+      "shuffle": true,
+      "order_fixed": false,
+      "bubbles_built_at_runtime": true,
+      "bubbles_order_note": "bubbles 次序每次打亂。下面 correct_bubbles 同 distractor_pool 只係材料，唔係顯示次序。",
+      "correct_count": 2,
+      "correct_bubbles": [
+        {
+          "id": "goku-goblin",
+          "text": "綠色尖耳哥布林",
+          "correct": true,
+          "role": "correct_sounding_short",
+          "source_chunk": "極く",
+          "source_chunk_id": 1,
+          "source": "Q52 sounding short description, copied verbatim"
+        },
+        {
+          "id": "goku-fist",
+          "text": "超巨型綠色拳頭",
+          "correct": true,
+          "role": "correct_sounding_short",
+          "source_chunk": "極く",
+          "source_chunk_id": 1,
+          "source": "Q52 sounding short description, copied verbatim"
+        }
+      ],
+      "correct_texts": [
+        "綠色尖耳哥布林",
+        "超巨型綠色拳頭"
+      ],
+      "distractor_chunk_count": [2, 3],
+      "distractor_rule": "干擾只限同 passage 其他 chunk 嘅 sounding 短描述。每次隨機抽 2 或 3 個干擾 chunk，抽中嘅 chunk 出示佢每一截短描述。奥に都可以抽，唔使特別排除。",
+      "sampling": {
+        "draw_from": "same_passage_other_chunks",
+        "distractor_chunk_count": [2, 3],
+        "chunk_count_choice": "random_2_or_3",
+        "include_every_piece_of_drawn_chunk": true,
+        "exclude_target_chunk": "極く",
+        "never_draw": [],
+        "okuni_may_be_drawn": true,
+        "short_description_source": "Q52",
+        "copy_verbatim": true,
+        "shuffle_bubbles": true
+      },
+      "distractor_pool": [
+        {
+          "id": "semai",
+          "chunk": "狭い",
+          "chunk_id": 2,
+          "pieces": [
+            { "id": "semai-snake", "text": "盤起身體、抬高頭的蛇" },
+            { "id": "semai-shop", "text": "掛牆小型木製雜貨檔" }
+          ]
+        },
+        {
+          "id": "rojino",
+          "chunk": "路地の",
+          "chunk_id": 3,
+          "pieces": [
+            { "id": "rojino-grab", "text": "伸手向高處抓取的動作" },
+            { "id": "rojino-felt", "text": "向外垂下的流蘇長氈" },
+            { "id": "rojino-snail", "text": "仰頭向上望的卡通螺" }
+          ]
+        },
+        {
+          "id": "okuni",
+          "chunk": "奥に",
+          "chunk_id": 4,
+          "may_be_drawn": true,
+          "pieces": [
+            { "id": "okuni-croc", "text": "站在走廊模型旁的鱷魚" },
+            { "id": "okuni-fist", "text": "戴住拳套、握實揮出的拳頭" },
+            { "id": "okuni-pear", "text": "表情暈眩、身體後傾的卡通梨" }
+          ]
+        },
+        {
+          "id": "hissorito",
+          "chunk": "ひっそりと",
+          "chunk_id": 5,
+          "pieces": [
+            { "id": "hissorito-heatlock", "text": "蹲在明火 gas 爐旁、手持鎖鏈的人形" },
+            { "id": "hissorito-camel", "text": "身體出現裂紋的駱駝" }
+          ]
+        },
+        {
+          "id": "aru",
+          "chunk": "ある",
+          "chunk_id": 6,
+          "pieces": [
+            { "id": "aru-roller", "text": "輾過路面的重型壓路機" }
+          ]
+        },
+        {
+          "id": "misede",
+          "chunk": "店で",
+          "chunk_id": 7,
+          "pieces": [
+            { "id": "misede-meat", "text": "一塊未煮的生牛扒" },
+            { "id": "misede-snake", "text": "盤在石路上、張開嘴的大蛇" },
+            { "id": "misede-throw", "text": "拋向店鋪、停在半空的投擲動作" }
+          ]
+        },
+        {
+          "id": "sukoshidemo",
+          "chunk": "少しでも",
+          "chunk_id": 8,
+          "pieces": [
+            { "id": "sukoshidemo-squat", "text": "屈膝下蹲的深蹲姿勢" },
+            { "id": "sukoshidemo-lion", "text": "一隻獅子" },
+            { "id": "sukoshidemo-nail", "text": "垂直豎立、正被敲打的一粒釘" },
+            { "id": "sukoshidemo-mill", "text": "放在木座上的石製豆腐磨機" }
+          ]
+        },
+        {
+          "id": "kiwonukuto",
+          "chunk": "気を抜くと",
+          "chunk_id": 9,
+          "pieces": [
+            { "id": "kiwonukuto-penguin", "text": "一隻黑白身軀的企鵝" },
+            { "id": "kiwonukuto-roll", "text": "在冰面上不停翻滾滑動的動作" },
+            { "id": "kiwonukuto-bowl", "text": "一碗丼飯" }
+          ]
+        },
+        {
+          "id": "miotoshiteshimau",
+          "chunk": "見落としてしまう",
+          "chunk_id": 10,
+          "pieces": [
+            { "id": "miotoshiteshimau-ricegoose", "text": "全身羽毛變成米粒的鵝" },
+            { "id": "miotoshiteshimau-dog", "text": "一隻站立的狗" },
+            { "id": "miotoshiteshimau-stud", "text": "嘴前端的一粒銀色圓珠" },
+            { "id": "miotoshiteshimau-hybrid", "text": "皮膚偏黑、獅上身馬下身、背部融合光頭男上身的動物" }
+          ]
+        }
+      ],
+      "interaction": {
+        "check_timing": "immediate_on_tap",
+        "submit_button": false,
+        "on_correct_tap": "bubble_disappears",
+        "on_all_correct_tapped": "go_to_next_question",
+        "on_wrong_tap": "bubble_stays",
+        "wrong_message": "唔啱",
+        "wrong_message_placement": "floating_at_bottom",
+        "on_wrong_do_not_reveal_answer": true
+      }
+    }
+  ],
+  "notes": [
+    "一次一題。只出極く。",
+    "方向係 combined image → sounding 短描述 bubbles。題名未定。",
+    "Slide 1 出示極く結合圖，一個框包住哥布林同拳頭。框用極く而家儲存嘅「哥」格：left 52.33, top 5.73, width 38.37, height 93.75，單位 percent，圖 2752×1536。",
+    "Slide 1 說明留空。掣跟 Q50，寫「已記住張圖」。唔出「極く」。撳圖唔計分，亦唔會去 Slide 2。框跟 Q50 預覽框，綠色框。",
+    "Slide 2 跟 Q43／Q50 bubbles。只有 bubbles，冇圖，亦唔出「極く」。說明「請撳相關嘅概念」。bubbles 次序每次打亂。",
+    "正解係極く每一截 sounding 短描述：「綠色尖耳哥布林」、「超巨型綠色拳頭」。",
+    "干擾只限同 passage 其他 chunk 嘅 sounding 短描述。每次隨機抽 2 或 3 個干擾 chunk，抽中嘅 chunk 出示佢每一截短描述。奥に都可以抽，唔使特別排除。短描述原文照抄 Q52。",
+    "撳中正解，嗰粒 bubble 消失。撳錯，bubble 留低，底部浮出「唔啱」，唔揭曉正解。撳晒正解，直接去下一題。一撳就核對，冇提交掣。"
+  ]
+}
