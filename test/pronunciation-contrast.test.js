@@ -369,7 +369,7 @@ test('the shipped quiz keeps the commit-pin audio and the two fixed classificati
   assert.ok(runner.indexOf("showFail(slide.fail_message || CONTRAST_FAIL_MESSAGE)") !== -1);
   assert.ok(runner.indexOf('握') === -1);
   assert.ok(runner.indexOf('撿') === -1);
-  assert.strictEqual(manifest.quizzes.length, 2);
+  assert.strictEqual(manifest.quizzes.length, 3);
   assert.ok(manifest.quizzes.some(function (meta) {
     return meta.quiz_id === 'q59-goku-passage-yifa-to-yue-example-v1' && meta.objective === 'passage_yifa_to_yue_example';
   }));
@@ -824,7 +824,7 @@ test('狭い stays on disk and matches the reviewed ship audio', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 2);
+  assert.strictEqual(manifest.quizzes.length, 3);
   assert.ok(manifest.quizzes.some(function (meta) {
     return meta.quiz_id === 'q59-goku-passage-yifa-to-yue-example-v1';
   }));
@@ -1352,8 +1352,8 @@ test('路地の stays on disk and keeps the three-bin ship audio', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 2);
-  assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1']);
+  assert.strictEqual(manifest.quizzes.length, 3);
+  assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1']);
   [
     'yifa-to-yue-example-goku-v1',
     'yifa-to-yue-example-semai-v1',
@@ -1383,8 +1383,8 @@ test('路地の stays on disk and keeps the three-bin ship audio', function () {
   }));
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/name-to-spoken-target-goku-v1.json')));
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/yifa-to-spoken-target-goku-v1.json')));
-  assert.ok(!manifest.quizzes.some(function (meta) {
-    return meta.quiz_id === 'yifa-to-spoken-target-goku-v1' ||
+  assert.ok(manifest.quizzes.some(function (meta) {
+    return meta.quiz_id === 'yifa-to-spoken-target-goku-v1' &&
       meta.objective === 'yifa_to_spoken_target';
   }));
   assert.ok(!manifest.quizzes.some(function (meta) {
@@ -1808,7 +1808,7 @@ test('気を抜くと stays on disk and keeps the two-pole ship audio', function
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 2);
+  assert.strictEqual(manifest.quizzes.length, 3);
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/pronunciation-contrast-kiwonukuto-v1.json')));
   assert.deepStrictEqual(manifest.quizzes.filter(function (meta) {
     return meta.objective === 'pronunciation_contrast';
@@ -1920,7 +1920,7 @@ test('気を抜くと stays on disk and keeps the two-pole ship audio', function
       10: 'q45-miotoshiteshimau-object-description-to-meaning-v1',
     };
     var expectedIds = chunkId === 1
-      ? ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1']
+      ? ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1']
       : [];
     assert.deepStrictEqual(rows.map(function (meta) { return meta.quiz_id; }), expectedIds);
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + q45ByChunk[chunkId] + '.json')));
@@ -1972,7 +1972,6 @@ test('気を抜くと stays on disk and keeps the two-pole ship audio', function
   });
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.objective === 'name_to_spoken_target' ||
-      meta.objective === 'yifa_to_spoken_target' ||
       meta.objective === 'form_familiarity' ||
       meta.objective === 'handwriting_shadowing';
   }));
@@ -2203,7 +2202,7 @@ test('ある Q33 stays on disk and off the practice queue, and keeps the four pi
   const manifest = JSON.parse(read('data/manifest.json'));
   const groups = JSON.parse(read('data/groups.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(manifest.quizzes.length, 2);
+  assert.strictEqual(manifest.quizzes.length, 3);
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/pronunciation-contrast-aru-v1.json')));
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.quiz_id === 'pronunciation-contrast-aru-v1' || meta.objective === 'pronunciation_contrast';
@@ -2250,7 +2249,6 @@ test('ある Q33 stays on disk and off the practice queue, and keeps the four pi
     return meta.objective === 'yifa_to_mixed_sentence_pick' ||
       meta.objective === 'mixed_sentence_to_yifa_classification' ||
       meta.objective === 'name_to_spoken_target' ||
-      meta.objective === 'yifa_to_spoken_target' ||
       meta.objective === 'form_familiarity' ||
       meta.objective === 'handwriting_shadowing' ||
       meta.objective === 'yifa_grid_memory_palace';

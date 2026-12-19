@@ -155,6 +155,20 @@ header h1 { font-size: 1.35rem; margin: 0; }
 .cloze-after-submit audio {
   display: none !important;
 }
+.yifa-after-hear {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+.yifa-after-hear .btn {
+  flex: 1 1 0;
+  margin: 0;
+  min-height: 44px;
+}
+.yifa-after-hear .yifa-next[hidden] { display: none !important; }
+.yifa-after-hear audio {
+  display: none !important;
+}
 .yifa-instruction-row {
   margin: 0 0 0.35rem;
   text-align: center;
@@ -1385,6 +1399,19 @@ button.palace-cell { cursor: pointer; width: 100%; }
   margin-bottom: 0;
 }
 .q51-wrong-names[hidden] { display: none; }
+.q51-ok {
+  display: block;
+  width: fit-content;
+  margin: 0.85rem auto 0.35rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--ok);
+  color: var(--ok);
+  background: var(--card);
+  text-align: center;
+  font-weight: 800;
+}
+.q51-ok[hidden] { display: none !important; }
 .q51-submit {
   width: 100%;
   min-height: 48px;

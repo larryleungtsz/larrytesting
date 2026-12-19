@@ -54,7 +54,7 @@
     "on_wrong": "show_wrong_correct_pairing_and_reason",
     "reveal_correct_pairing": true,
     "on_correct": "wait_for_next",
-    "success_text": "",
+    "success_text": "答啱",
     "success_button": "下一題",
     "retry_button": "重做"
   },

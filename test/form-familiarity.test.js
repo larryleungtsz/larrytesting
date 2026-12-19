@@ -385,7 +385,7 @@ test('the shipped quiz keeps the gold Name, prompts, passages, and code points',
   assert.ok(chunk1.every(function (q) {
     return q.objective !== 'form_familiarity' && q.objective !== 'handwriting_shadowing';
   }));
-  assert.strictEqual(chunk1.length, 2);
+  assert.strictEqual(chunk1.length, 3);
   assert.strictEqual(chunk1[0].quiz_id, 'q51-goku-yifa-to-meaning-object-link-v1');
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/shadow-05-roji-1-v1.json')));
   assert.ok(!manifest.quizzes.some(function (q) {
@@ -454,8 +454,8 @@ test('the shipped quiz keeps the gold Name, prompts, passages, and code points',
       q.quiz_id === 'name-to-spoken-target-goku-v1';
   }));
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/name-to-spoken-target-goku-v1.json')));
-  assert.ok(!manifest.quizzes.some(function (q) {
-    return q.quiz_id === 'yifa-to-spoken-target-goku-v1' ||
+  assert.ok(manifest.quizzes.some(function (q) {
+    return q.quiz_id === 'yifa-to-spoken-target-goku-v1' &&
       q.objective === 'yifa_to_spoken_target';
   }));
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/yifa-to-spoken-target-goku-v1.json')));
@@ -1271,11 +1271,11 @@ test('locked Q32 help copy is in the runner and the demo video is gone', functio
   const html = read('group.html');
   const scripts = html.match(/<script src="[^"]+"><\/script>/g);
   assert.ok(scripts && scripts.length);
-  assert.ok(scripts.some(function (tag) { return tag.indexOf('js/quiz-runner.js?v=20261219q51fb') !== -1; }));
+  assert.ok(scripts.some(function (tag) { return tag.indexOf('js/quiz-runner.js?v=20261219q34ok') !== -1; }));
   assert.ok(html.indexOf('js/quiz-runner.js?v=20261208q37pickv2') === -1);
   assert.ok(html.indexOf('js/quiz-runner.js?v=20261208q37mixed') === -1);
   assert.ok(html.indexOf('js/quiz-runner.js?v=20261208q36blank') === -1);
-  assert.ok(html.indexOf('css/app.css?v=20261219q51fb') !== -1);
+  assert.ok(html.indexOf('css/app.css?v=20261219q34ok') !== -1);
   assert.ok(html.indexOf('css/app.css?v=20261208q37pickv2') === -1);
   assert.ok(html.indexOf('css/app.css?v=20261208q37mixed') === -1);
   assert.ok(html.indexOf('css/app.css?v=20261211q34marks') === -1);

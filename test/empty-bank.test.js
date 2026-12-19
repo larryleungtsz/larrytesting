@@ -148,7 +148,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     assert.strictEqual(chunk.text, names[i]);
     assert.strictEqual(chunk.already_introduced, true);
   });
-  assert.strictEqual(manifest.quizzes.length, 2);
+  assert.strictEqual(manifest.quizzes.length, 3);
   const live = manifest.quizzes.filter(function (q) {
     return q.quiz_id === 'q59-goku-passage-yifa-to-yue-example-v1';
   })[0];
@@ -280,21 +280,19 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
   }).length, 1);
   assert.strictEqual(manifest.quizzes.filter(function (q) {
     return q.objective === 'form_familiarity' ||
-      q.objective === 'yifa_to_spoken_target' ||
       q.objective === 'name_to_spoken_target' ||
       q.objective === 'mixed_sentence_to_yifa_classification';
   }).length, 0);
+  assert.strictEqual(manifest.quizzes.filter(function (q) {
+    return q.objective === 'yifa_to_spoken_target';
+  }).length, 1);
   assert.ok(!manifest.quizzes.some(function (q) {
     return q.objective === 'handwriting_shadowing' ||
       q.objective === 'form_familiarity' ||
-      q.objective === 'yifa_to_spoken_target' ||
       q.objective === 'name_to_spoken_target' ||
       q.objective === 'mixed_sentence_to_yifa_classification' ||
-      q.quiz_id === 'yifa-to-spoken-target-goku-v1' ||
-      q.file === yifaRel ||
       String(q.quiz_id).indexOf('handwriting-roji-') === 0 ||
       String(q.quiz_id).indexOf('form-familiarity-') === 0 ||
-      String(q.quiz_id).indexOf('yifa-to-spoken-target-') === 0 ||
       String(q.quiz_id).indexOf('name-to-spoken-target-') === 0;
   }));
   names.forEach(function (name, i) {
@@ -659,8 +657,8 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
       skipped: false,
     }).length > 0;
   });
-  assert.strictEqual(due.length, 2);
-  assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1']);
+  assert.strictEqual(due.length, 3);
+  assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1']);
   q36Ids.forEach(function (id) {
     if (id === 'q59-goku-passage-yifa-to-yue-example-v1') {
       assert.ok(due.some(function (meta) { return meta.quiz_id === id; }), id);
@@ -671,8 +669,6 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
   assert.ok(!due.some(function (meta) {
     return meta.objective === 'yifa_to_mixed_sentence_pick' ||
       meta.objective === 'mixed_sentence_to_yifa_classification' ||
-      meta.quiz_id === 'yifa-to-spoken-target-goku-v1' ||
-      meta.objective === 'yifa_to_spoken_target' ||
       meta.quiz_id === 'q58-goku-passage-yifa-to-scene-v1' ||
       meta.objective === 'passage_yifa_to_scene';
   }));
@@ -691,9 +687,9 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
   const practice = due.slice().sort(function (a, b) {
     return Schedule.compareDueQueueItems({ meta: a }, { meta: b });
   });
-  assert.deepStrictEqual(practice.map(function (meta) { return meta.quiz_id; }), ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1']);
+  assert.deepStrictEqual(practice.map(function (meta) { return meta.quiz_id; }), ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1']);
   assert.ok(!practice.some(function (meta) { return meta.objective === 'name_to_spoken_target'; }));
-  assert.ok(Schedule.compareObjectives('yifa_to_spoken_target', 'pronunciation_contrast') < 0);
+  assert.ok(Schedule.compareObjectives('yifa_to_spoken_target', 'pronunciation_contrast') > 0);
   assert.ok('pronunciation_contrast'.localeCompare('yifa_to_spoken_target') < 0);
   due.forEach(function (meta) {
     const quiz = JSON.parse(read(meta.file));
@@ -788,7 +784,7 @@ test('fresh queue is ある Q33; Q7, Q46, Q45, Q44, Q43, Q42, Q41, Q40, Q39, Q38
     });
     return due.map(function (meta) { return meta.quiz_id; });
   }
-  const liveQueue = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1'];
+  const liveQueue = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1'];
   assert.deepStrictEqual(queue('fresh'), liveQueue);
   assert.deepStrictEqual(queue('t1'), liveQueue);
   assert.deepStrictEqual(queue('waiting'), liveQueue);
@@ -904,7 +900,7 @@ test('fresh queue is ある Q33; Q7, Q46, Q45, Q44, Q43, Q42, Q41, Q40, Q39, Q38
       skipped: false,
     }).length > 0;
   });
-  assert.deepStrictEqual(chunk1Due.map(function (meta) { return meta.quiz_id; }), ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1']);
+  assert.deepStrictEqual(chunk1Due.map(function (meta) { return meta.quiz_id; }), ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1']);
   [
     'q45-goku-object-description-to-meaning-v1',
     'q45-semai-object-description-to-meaning-v1',
@@ -1066,8 +1062,8 @@ test('fresh queue is ある Q33; Q7, Q46, Q45, Q44, Q43, Q42, Q41, Q40, Q39, Q38
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/name-to-spoken-target-' + slug + '-v1.json')));
   });
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/yifa-to-spoken-target-goku-v1.json')));
-  assert.ok(!manifest.quizzes.some(function (meta) {
-    return meta.quiz_id === 'yifa-to-spoken-target-goku-v1' ||
+  assert.ok(manifest.quizzes.some(function (meta) {
+    return meta.quiz_id === 'yifa-to-spoken-target-goku-v1' &&
       meta.objective === 'yifa_to_spoken_target';
   }));
   assert.deepStrictEqual(Schedule.dueStages({
@@ -1079,7 +1075,7 @@ test('fresh queue is ある Q33; Q7, Q46, Q45, Q44, Q43, Q42, Q41, Q40, Q39, Q38
     now: now,
     admitted: true,
   }), ['T01']);
-  assert.ok(queue('fresh').indexOf('yifa-to-spoken-target-goku-v1') === -1);
+  assert.ok(queue('fresh').indexOf('yifa-to-spoken-target-goku-v1') !== -1);
   assert.ok(queue('t1').indexOf('pronunciation-contrast-goku-v1') === -1);
 });
 

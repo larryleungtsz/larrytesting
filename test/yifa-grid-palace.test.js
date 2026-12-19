@@ -230,7 +230,7 @@ test('極く palace stays on disk, off the practice group, and keeps the fixed g
     });
   });
   const ids = manifest.quizzes.map(function (meta) { return meta.quiz_id; });
-  assert.deepStrictEqual(ids, ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1']);
+  assert.deepStrictEqual(ids, ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1']);
   assert.strictEqual(manifest.quizzes.filter(function (meta) {
     return meta.objective === 'yifa_grid_memory_palace' ||
       String(meta.quiz_id).indexOf('yifa-grid-palace') !== -1;
@@ -245,8 +245,8 @@ test('極く palace stays on disk, off the practice group, and keeps the fixed g
   assert.ok(groupJs.indexOf("item.meta.objective === 'yifa_grid_memory_palace') return;") !== -1);
   assert.ok(groupJs.indexOf('Progress.markPassed(item.meta.quiz_id, item.dueStages, nowIso)') !== -1);
   assert.ok(groupJs.indexOf(QuizRunner.PALACE_STEP_LABEL) !== -1);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261219q51fb') !== -1);
-  assert.ok(read('group.html').indexOf('css/app.css?v=20261219q51fb') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261219q34ok') !== -1);
+  assert.ok(read('group.html').indexOf('css/app.css?v=20261219q34ok') !== -1);
   assert.ok(/\.palace-cell \{[^}]*font-size:\s*1\.25rem/.test(read('css/app.css')));
   assert.strictEqual(QuizRunner.PALACE_STORAGE_KEY, 'website-manager-q38-palace-v1-test');
 });

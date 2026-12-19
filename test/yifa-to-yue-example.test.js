@@ -299,6 +299,7 @@ test('ten quizzes keep the draft pools, skips, and pending official id', functio
   assert.deepStrictEqual(manifest.quizzes.map(function (item) { return item.quiz_id; }), [
     'q51-goku-yifa-to-meaning-object-link-v1',
     'q59-goku-passage-yifa-to-yue-example-v1',
+    'yifa-to-spoken-target-goku-v1',
   ]);
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/q58-goku-passage-yifa-to-scene-v1.json')));
   assert.ok(!manifest.quizzes.some(function (item) {
@@ -324,8 +325,7 @@ test('ten quizzes keep the draft pools, skips, and pending official id', functio
   assert.ok(!schedule.passage_schedule.yifa_to_yue_example);
   assert.ok(!schedule.sentence_schedule.yifa_to_yue_example);
   assert.ok(!manifest.quizzes.some(function (item) {
-    return item.objective === 'yifa_to_spoken_target' ||
-      item.objective === 'name_to_spoken_target' ||
+    return item.objective === 'name_to_spoken_target' ||
       item.objective === 'form_familiarity' ||
       item.objective === 'handwriting_shadowing';
   }));
@@ -334,12 +334,12 @@ test('ten quizzes keep the draft pools, skips, and pending official id', functio
   assert.strictEqual(QuizRunner.YUE_EXAMPLE_FAIL_MESSAGE, FAIL);
   assert.strictEqual(QuizRunner.YUE_EXAMPLE_PROMPT, PROMPT);
   const groupHtml = read('group.html');
-  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261219q51fb') !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261219q34ok') !== -1);
   assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261208q37pickv2') === -1);
   assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261208q37mixed') === -1);
   assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261208q36blank4') === -1);
   assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261208q36blank3') === -1);
-  assert.ok(read('js/group.js').indexOf('?v=20261219q51fb') !== -1);
+  assert.ok(read('js/group.js').indexOf('?v=20261219q34ok') !== -1);
   assert.ok(read('js/group.js').indexOf('?v=20261208q36blank4') === -1);
   assert.ok(read('js/group.js').indexOf('fetch(item.meta.file + quizCacheQuery(item.meta))') !== -1);
   assert.strictEqual(read('js/quiz-runner.js').indexOf('撿'), -1);

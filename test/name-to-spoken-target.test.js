@@ -433,8 +433,8 @@ test('the shipped Q35 quiz keeps the locked name, instruction, and filename', fu
       row.objective === 'name_to_spoken_target' ||
       String(row.quiz_id).indexOf('name-to-spoken-target-') === 0;
   }));
-  assert.ok(!manifest.quizzes.some(function (row) {
-    return row.quiz_id === 'yifa-to-spoken-target-goku-v1' || row.objective === 'yifa_to_spoken_target';
+  assert.ok(manifest.quizzes.some(function (row) {
+    return row.quiz_id === 'yifa-to-spoken-target-goku-v1' && row.objective === 'yifa_to_spoken_target';
   }));
   assert.deepStrictEqual(schedule.chunk_schedule.name_to_spoken_target, ['T01']);
   assert.ok(!schedule.passage_schedule.name_to_spoken_target);
@@ -443,7 +443,7 @@ test('the shipped Q35 quiz keeps the locked name, instruction, and filename', fu
   assert.deepStrictEqual(manifest.quizzes.filter(function (row) {
     return row.objective === 'pronunciation_contrast';
   }).map(function (row) { return row.quiz_id; }), []);
-  assert.deepStrictEqual(manifest.quizzes.map(function (row) { return row.quiz_id; }), ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1']);
+  assert.deepStrictEqual(manifest.quizzes.map(function (row) { return row.quiz_id; }), ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1']);
   [
     'pronunciation-contrast-goku-v1',
     'pronunciation-contrast-semai-v1',
@@ -469,7 +469,7 @@ test('the shipped Q35 quiz keeps the locked name, instruction, and filename', fu
     }).length > 0;
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
-  assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1']);
+  assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1']);
   [
     'q37-goku-mixed-classify-v1',
     'q37-semai-mixed-classify-v1',

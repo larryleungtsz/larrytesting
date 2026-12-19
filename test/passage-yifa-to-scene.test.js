@@ -19,7 +19,7 @@ const Q54_ID = 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1';
 const Q55_ID = 'q55-goku-combined-image-to-sounding-short-bubbles-v1';
 const Q56_ID = 'q56-goku-listen-sounding-pieces-combined-image-v1';
 const Q57_ID = 'q57-goku-combined-image-to-sounding-object-v1';
-const CACHE = '20261219q51fb';
+const CACHE = '20261219q34ok';
 const PREVIOUS_CACHE = '20261220q58';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const TITLE = 'passage 譯法 → 場景';
@@ -43,7 +43,7 @@ const POOL = [
   '鏡片蒙厚灰的黑框眼鏡，前擺紅叉眼球圖騰',
 ];
 const LIVE_ID = 'q59-goku-passage-yifa-to-yue-example-v1';
-const MANIFEST_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1'];
+const MANIFEST_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1'];
 const OFF_IDS = [
   QUIZ_ID,
   Q54_ID,

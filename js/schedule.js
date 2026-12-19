@@ -566,8 +566,7 @@
    * objectives that are both in this list, the earlier entry is practiced
    * first. Q37 yifa_to_mixed_sentence_pick stays ahead of the older
    * Q37 mixed_sentence_to_yifa_classification, which stays ahead of
-   * Q36 yifa_to_yue_example, which stays ahead of Q34
-   * yifa_to_spoken_target, which stays ahead of Q33
+   * Q36 yifa_to_yue_example, which stays ahead of Q33
    * pronunciation_contrast. On the same chunk, Q49
    * sounding_mnemonic_to_combined_image stays ahead of Q50
    * combined_image_to_meaning_object, which stays ahead of Q51
@@ -578,7 +577,9 @@
    * combined_image_to_sounding_short_bubbles, which stays ahead of Q56
    * listen_sounding_pieces_combined_image, which stays ahead of Q57
    * combined_image_to_sounding_object, which stays ahead of Q58
-   * passage_yifa_to_scene. Alphabetical localeCompare would
+   * passage_yifa_to_scene, which stays ahead of Q59
+   * passage_yifa_to_yue_example, which stays ahead of Q34
+   * yifa_to_spoken_target. Alphabetical localeCompare would
    * put Q33 first, and would put Q50 ahead of Q49. Objectives outside
    * this list, and a listed objective compared with an unlisted one,
    * keep localeCompare, so unrelated objectives stay where they were.
@@ -587,7 +588,6 @@
     'yifa_to_mixed_sentence_pick',
     'mixed_sentence_to_yifa_classification',
     'yifa_to_yue_example',
-    'yifa_to_spoken_target',
     'pronunciation_contrast',
     'sounding_mnemonic_to_combined_image',
     'combined_image_to_meaning_object',
@@ -600,6 +600,7 @@
     'combined_image_to_sounding_object',
     'passage_yifa_to_scene',
     'passage_yifa_to_yue_example',
+    'yifa_to_spoken_target',
   ];
 
   function compareObjectives(a, b) {

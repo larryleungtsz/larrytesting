@@ -18,7 +18,7 @@ const QUIZ_ID = 'q57-goku-combined-image-to-sounding-object-v1';
 const Q54_ID = 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1';
 const Q55_ID = 'q55-goku-combined-image-to-sounding-short-bubbles-v1';
 const Q56_ID = 'q56-goku-listen-sounding-pieces-combined-image-v1';
-const CACHE = '20261219q51fb';
+const CACHE = '20261219q34ok';
 const PREVIOUS_CACHE = '20261220q56b';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const TITLE = 'combined image → sounding object';
@@ -30,7 +30,7 @@ const IMAGE = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb
 const GO = { left: 52.33, top: 5.73, width: 38.37, height: 93.75 };
 const FIST = { left: 63.37, top: 5.73, width: 27.33, height: 43.75 };
 const MEANING = { left: 23.84, top: 0.0, width: 28.2, height: 84.9 };
-const MANIFEST_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1'];
+const MANIFEST_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1'];
 const OFF_IDS = [
   'q47-goku-native-meaning-to-meaning-object-v1',
   'q49-goku-sounding-mnemonic-to-combined-image-v1',
