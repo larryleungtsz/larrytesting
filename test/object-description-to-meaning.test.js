@@ -302,8 +302,8 @@ test('ten Q45 quizzes stay on disk and off the practice group', function () {
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), DUE_IDS);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220q56') !== -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261220q56') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220q56b') !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261220q56b') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q45-') !== -1 && file.indexOf('object-description-to-meaning-') !== -1") !== -1);
   const how = read('README.md').split('\n').filter(function (line) {
     return line.indexOf('Q45 `' + QUIZ_ID + '`') === 0 && line.indexOf('點樣運作') !== -1;

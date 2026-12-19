@@ -684,6 +684,18 @@ header h1 { font-size: 1.35rem; margin: 0; }
   border-color: var(--ok);
   color: var(--ok);
 }
+/* Q56 slide 3 「啱」 stays in the page, under the options and above 「下一題」. */
+.q56-ok {
+  display: block;
+  width: fit-content;
+  margin: 0.85rem auto 0.35rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--ok);
+  color: var(--ok);
+  background: var(--card);
+  text-align: center;
+}
 .quiz-feedback.q49-fail {
   color: var(--bad);
 }

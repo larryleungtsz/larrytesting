@@ -267,12 +267,12 @@ test('極く Q40 stays on disk under Soft locks and off the practice group', fun
   'q55-goku-combined-image-to-sounding-short-bubbles-v1',
   'q56-goku-listen-sounding-pieces-combined-image-v1',
 ]);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220q56') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220q56b') !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + PREVIOUS_CACHE) === -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261209q39rest9') === -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261209q39ans') === -1);
-  assert.ok(read('index.html').indexOf('js/app.js?v=20261220q56') !== -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261220q56') !== -1);
+  assert.ok(read('index.html').indexOf('js/app.js?v=20261220q56b') !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261220q56b') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q40-') !== -1 && file.indexOf('mixed-chunk-meaning-') !== -1") !== -1);
   const q40How = read('README.md').split('\n').filter(function (line) {
     return line.indexOf(QUIZ_ID) !== -1 && line.indexOf('點樣運作') !== -1;
