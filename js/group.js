@@ -441,7 +441,8 @@
             ? ' ' + (item.meta.sentence_id || 'sentence')
             : '';
       var objectiveLabel = item.meta.objective;
-      if (objectiveLabel === 'name_to_spoken_target') objectiveLabel = NAME_SPOKEN_HEADING;
+      if (objectiveLabel === 'yifa_to_spoken_target') objectiveLabel = YIFA_SPOKEN_HEADING;
+      else if (objectiveLabel === 'name_to_spoken_target') objectiveLabel = NAME_SPOKEN_HEADING;
       else if (objectiveLabel === 'cloze_speak_chunk') objectiveLabel = CLOZE_SPEAK_HEADING;
       else if (objectiveLabel === 'mixed_stem_to_chunk_meaning') objectiveLabel = MIXED_STEM_HEADING;
       else if (objectiveLabel === 'sounding_to_meaning') objectiveLabel = SOUNDING_MEANING_HEADING;

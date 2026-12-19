@@ -422,6 +422,7 @@ test('cache params, heading, and README describe the self-check', function () {
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('yifa-to-spoken-target-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf(HEADING) !== -1);
+  assert.ok(read('js/group.js').indexOf("objectiveLabel === 'yifa_to_spoken_target'") !== -1);
   const runner = read('js/quiz-runner.js');
   assert.ok(runner.indexOf(HEAR) !== -1);
   assert.ok(runner.indexOf(AUDIO) !== -1);
