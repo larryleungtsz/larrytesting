@@ -18,7 +18,7 @@ const QuizRunner = require(path.join(root, 'js/quiz-runner.js'));
 const Schedule = require(path.join(root, 'js/schedule.js'));
 
 const QUIZ_ID = 'q47-goku-native-meaning-to-meaning-object-v1';
-const CACHE = '20261219q51fb';
+const CACHE = '20261219q34ok';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const STEM = '極其';
 const Q2_TAIL = '請點選與這個詞相關的物件同區域。';
@@ -44,8 +44,8 @@ const DEMO = [
 const LIVE_ID = 'q59-goku-passage-yifa-to-yue-example-v1';
 const Q50_ID = 'q50-goku-combined-image-to-meaning-object-v1';
 const Q51_ID = 'q51-goku-yifa-to-meaning-object-link-v1';
-const MANIFEST_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1'];
-const DUE_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1'];
+const MANIFEST_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1'];
+const DUE_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1'];
 
 const failed = [];
 const queue = [];
@@ -300,7 +300,7 @@ test('極く Q47 stays on disk and off the practice group beside ある Q33', fu
   assert.ok(read('js/group.js').indexOf("file.indexOf('q47-goku-native-meaning-to-meaning-object-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf("return '?v=" + CACHE + "'") !== -1);
   assert.ok(read('group.html').indexOf('js/group.js?v=' + CACHE) !== -1);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261219q51fb') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261219q34ok') !== -1);
   assert.ok(read('index.html').indexOf('js/app.js?v=' + CACHE) !== -1);
   assert.ok(read('js/group.js').indexOf("quiz.objective === 'native_meaning_to_meaning_object'") !== -1);
   assert.strictEqual(read('data/pronunciation-analyses.json').indexOf(QUIZ_ID), -1);

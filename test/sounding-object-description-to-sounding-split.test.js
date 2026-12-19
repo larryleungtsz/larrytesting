@@ -21,7 +21,7 @@ const Q51_ID = 'q51-goku-yifa-to-meaning-object-link-v1';
 const Q52_ID = 'q52-goku-sounding-short-to-sounding-split-link-v1';
 const Q54_ID = 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1';
 const Q47_ID = 'q47-goku-native-meaning-to-meaning-object-v1';
-const CACHE = '20261219q51fb';
+const CACHE = '20261219q34ok';
 const PREVIOUS_CACHE = '20261219q52';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const TITLE = '完整 sounding 物件描述 → 完整 sounding split';
@@ -41,8 +41,8 @@ const POOL = [
   '企鵝碌cool丼',
   '米鵝dog舌釘獅馬烏',
 ];
-const MANIFEST_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1'];
-const DUE_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1'];
+const MANIFEST_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1'];
+const DUE_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1'];
 
 const failed = [];
 const queue = [];

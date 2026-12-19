@@ -588,7 +588,7 @@ test('nine Q9 type 3 quizzes stay on disk and off the practice group', function 
   const schedule = JSON.parse(read('data/schedule.json'));
   const groups = JSON.parse(read('data/groups.json'));
   assert.strictEqual(groups.groups[0].slug, 'goku-semai-roji');
-  assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1']);
+  assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1']);
   const ids = [
     QUIZ_ID,
     'q9-semai-type3-v1',
@@ -653,12 +653,12 @@ test('nine Q9 type 3 quizzes stay on disk and off the practice group', function 
     }).length > 0;
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
-  assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1']);
+  assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1']);
   const groupHtml = read('group.html');
   const groupJs = read('js/group.js');
-  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261219q51fb') !== -1);
-  assert.ok(groupHtml.indexOf('css/app.css?v=20261219q51fb') !== -1);
-  assert.ok(groupJs.indexOf('data/manifest.json?v=20261219q51fb') !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261219q34ok') !== -1);
+  assert.ok(groupHtml.indexOf('css/app.css?v=20261219q34ok') !== -1);
+  assert.ok(groupJs.indexOf('data/manifest.json?v=20261219q34ok') !== -1);
   assert.ok(groupJs.indexOf("file.indexOf('q9-goku-type3-') !== -1") !== -1);
   assert.ok(groupHtml.indexOf(PREVIOUS_CACHE) === -1);
   assert.ok(groupJs.indexOf(PREVIOUS_CACHE) === -1);

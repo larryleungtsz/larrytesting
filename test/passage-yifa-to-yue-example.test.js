@@ -16,7 +16,7 @@ const Schedule = require(path.join(root, 'js/schedule.js'));
 const QUIZ_ID = 'q59-goku-passage-yifa-to-yue-example-v1';
 const Q36_ID = 'yifa-to-yue-example-goku-v1';
 const Q58_ID = 'q58-goku-passage-yifa-to-scene-v1';
-const CACHE = '20261219q51fb';
+const CACHE = '20261219q34ok';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const TITLE = '譯法 → 揀返廣東話例子 (Q59)';
 const PROMPT = '以下邊句例子啱';
@@ -210,6 +210,7 @@ test('Q59 is the only live quiz, Q36 stays on disk unchanged, and the page match
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
     'q51-goku-yifa-to-meaning-object-link-v1',
     QUIZ_ID,
+    'yifa-to-spoken-target-goku-v1',
   ]);
   assert.ok(manifest.quizzes.some(function (meta) {
     return meta.quiz_id === QUIZ_ID &&
@@ -255,6 +256,7 @@ test('Q59 is the only live quiz, Q36 stays on disk unchanged, and the page match
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
     'q51-goku-yifa-to-meaning-object-link-v1',
     QUIZ_ID,
+    'yifa-to-spoken-target-goku-v1',
   ]);
   assert.ok(QuizRunner.isYueExampleQuiz(quiz));
   assert.strictEqual(QuizRunner.PASSAGE_YUE_EXAMPLE_STEP_LABEL, TITLE);

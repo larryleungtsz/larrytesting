@@ -23,12 +23,15 @@
   var YIFA_JP_FLAG = '\uD83C\uDDEF\uD83C\uDDF5';
   var YIFA_SENSE_LABEL = YIFA_HK_FLAG + ' 譯法';
   var YIFA_JP_LABEL = '日文';
-  // Two lines. Pointing emoji is U+261D U+1F3FB (☝🏻). U+FE0F detaches
-  // the light skin tone into a second glyph. Verb is U+3A52, not U+64B3.
+  // One line. Pointing emoji is U+261D U+1F3FB (☝🏻). U+FE0F detaches
+  // the light skin tone into a second glyph.
   var YIFA_RECORD_INSTRUCTION =
-    '請讀出上面\u261D\uD83C\uDFFB呢個意思嘅日文\n' +
-    '可以\u3A52感嘆號睇番呢個字嘅日文';
+    '請讀出上面\u261D\uD83C\uDFFB呢個意思嘅日文';
   var YIFA_PEEK_MARK = '！';
+  var YIFA_HEAR_LABEL = '播放正確答案';
+  var YIFA_HEAR_AGAIN_LABEL = '重播';
+  var YIFA_NEXT_LABEL = '下一題';
+  var YIFA_AUDIO_URL = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-goku.mp3';
   // Status verb is 撳 (U+64B3). The instruction line above uses 㩒 (U+3A52).
   var YIFA_IDLE_STATUS = '錄完唔會評分。撳「完成」之後會寄去分析。';
   var YIFA_RECORDING_STATUS = '錄音中…';
@@ -238,6 +241,7 @@
   var YIFA_LINK_SUBMIT_LABEL = '提交';
   var YIFA_LINK_RETRY_LABEL = '重做';
   var YIFA_LINK_NEXT_LABEL = '下一題';
+  var YIFA_LINK_OK_MARK = '答啱';
   // Q52. Official objective id is still unlocked. This key is the test-site
   // runner only. One chunk, 極く. Left column is sounding short descriptions.
   // Right column is the sounding split piece. Each visit always includes both
@@ -2757,6 +2761,9 @@
       submit_label: submit,
       retry_label: retry,
       next_label: next,
+      success_text: quiz && quiz.grading && quiz.grading.success_text != null && String(quiz.grading.success_text) !== ''
+        ? String(quiz.grading.success_text)
+        : YIFA_LINK_OK_MARK,
       left: drawn.left,
       right: drawn.right,
       pair_count: drawn.pairs.length,
@@ -3914,16 +3921,23 @@
   }
 
   function yifaToSpokenSlides(quiz) {
+    var chunk = quiz && quiz.chunk && typeof quiz.chunk === 'object' ? quiz.chunk : {};
+    var audioUrl = '';
+    if (chunk.audio_url != null && String(chunk.audio_url) !== '') audioUrl = String(chunk.audio_url);
+    else if (quiz && quiz.chunk_audio_url != null && String(quiz.chunk_audio_url) !== '') audioUrl = String(quiz.chunk_audio_url);
+    else audioUrl = YIFA_AUDIO_URL;
     return [{
-      type: 'yifa_prompt_and_record',
+      type: 'yifa_prompt_and_self_check',
       prompt: drawYifaShortName(quiz),
+      instruction: YIFA_RECORD_INSTRUCTION,
+      chunk_audio_url: audioUrl,
       show_name: false,
       show_name_after_recording: false,
       autoplay: false,
       play_audio_on_prompt: false,
       play_official_chunk_audio_after_recording: false,
-      recording: true,
-      self_check: false,
+      recording: false,
+      self_check: true,
       asr: false,
       scoring: false,
       check_recording: false,
@@ -8113,6 +8127,12 @@
       board.appendChild(svg);
       body.appendChild(board);
       body.appendChild(namesEl);
+      var okMark = null;
+      if (q51Review) {
+        okMark = el('p', 'q51-ok', '');
+        okMark.hidden = true;
+        body.appendChild(okMark);
+      }
       var submit = el('button', 'btn btn-primary q51-submit', slide.submit_label || YIFA_LINK_SUBMIT_LABEL);
       submit.type = 'button';
       submit.disabled = true;
@@ -8183,12 +8203,24 @@
           svg.appendChild(line);
         });
         if (q51Review && reviewMode === 'wrong') {
+          if (okMark) {
+            okMark.textContent = '';
+            okMark.hidden = true;
+          }
           submit.textContent = slide.retry_label || YIFA_LINK_RETRY_LABEL;
           submit.disabled = false;
         } else if (q51Review && reviewMode === 'correct') {
+          if (okMark) {
+            okMark.textContent = slide.success_text || YIFA_LINK_OK_MARK;
+            okMark.hidden = false;
+          }
           submit.textContent = slide.next_label || YIFA_LINK_NEXT_LABEL;
           submit.disabled = false;
         } else {
+          if (okMark) {
+            okMark.textContent = '';
+            okMark.hidden = true;
+          }
           submit.textContent = slide.submit_label || YIFA_LINK_SUBMIT_LABEL;
           submit.disabled = Object.keys(links).length !== leftButtons.length || !leftButtons.length;
         }
@@ -9355,98 +9387,64 @@
         return;
       }
 
-      if (type === 'yifa_prompt_and_record') {
+      if (type === 'yifa_prompt_and_self_check' || type === 'yifa_prompt_and_record') {
         // The language mark sits above the drawn short name so that name
-        // is not read as Japanese. The two-line instruction and the
-        // exclamation peek sit under the short name, with the peek after
-        // the second line. The chunk Name stays empty until the peek is
-        // opened. Opening it shows the JP flag immediately beside that
-        // writing, with the short label 日文. Closing it clears both.
-        // 完成 stays hidden until a take finishes, and hides again while
-        // a retake is recording. A finished take stays in the 重聽自己
-        // player. Stop, the 5s auto-stop, and 再錄一次 do not download
-        // and do not post. 完成 posts the last completed take, then
-        // leaves. A failed post still leaves. 完成 does nothing until
-        // one take is finished, and does nothing while a take is recording.
+        // is not read as Japanese. One instruction line sits under the
+        // short name. There is no peek and no written Japanese. Opening
+        // does not play audio. 播放正確答案 plays the official chunk
+        // file, becomes 重播, and shows 下一題 beside it immediately.
+        // 重播 plays the same file again. 下一題 leaves. Nothing is
+        // recorded and nothing is posted.
         var yifaPrompt = slide.prompt != null ? String(slide.prompt) : '';
+        var yifaInstruction = slide.instruction != null ? String(slide.instruction) : YIFA_RECORD_INSTRUCTION;
         body.appendChild(el('p', 'yifa-sense-label', YIFA_SENSE_LABEL));
         body.appendChild(el('p', 'prompt yifa-prompt', yifaPrompt));
-        var yifaChunk = quiz.chunk && typeof quiz.chunk === 'object' ? quiz.chunk : {};
-        var yifaName = yifaChunk.name || yifaChunk.text || '';
-        var instructionRow = el('div', 'yifa-instruction-row');
-        instructionRow.appendChild(el('p', 'yifa-instruction', YIFA_RECORD_INSTRUCTION));
-        var peekBtn = el('button', 'yifa-name-peek', YIFA_PEEK_MARK);
-        peekBtn.type = 'button';
-        peekBtn.setAttribute('aria-label', '顯示日文寫法');
-        peekBtn.setAttribute('aria-expanded', 'false');
-        var reveal = el('p', 'yifa-name-reveal');
-        reveal.hidden = true;
-        peekBtn.addEventListener('click', function () {
-          var open = peekBtn.getAttribute('aria-expanded') === 'true';
-          if (open) {
-            clearChildren(reveal);
-            reveal.hidden = true;
-            peekBtn.setAttribute('aria-expanded', 'false');
-            peekBtn.setAttribute('aria-label', '顯示日文寫法');
-            return;
-          }
-          showYifaNamePeek(reveal, yifaName);
-          reveal.hidden = false;
-          peekBtn.setAttribute('aria-expanded', 'true');
-          peekBtn.setAttribute('aria-label', '收起日文寫法');
-        });
-        instructionRow.appendChild(peekBtn);
-        body.appendChild(instructionRow);
-        body.appendChild(reveal);
-        var yifaTakes = 0;
-        var yifaRecording = false;
+        body.appendChild(el('p', 'yifa-instruction', yifaInstruction));
+        var yifaAudioUrl = slide.chunk_audio_url != null ? String(slide.chunk_audio_url) : YIFA_AUDIO_URL;
+        var yifaOfficial = document.createElement('audio');
+        yifaOfficial.controls = false;
+        yifaOfficial.hidden = true;
+        yifaOfficial.preload = 'auto';
+        yifaOfficial.autoplay = false;
+        yifaOfficial.loop = false;
+        yifaOfficial.src = yifaAudioUrl;
+        yifaOfficial.setAttribute('data-official-chunk-audio', '1');
+        yifaOfficial.setAttribute('aria-label', YIFA_HEAR_LABEL);
+        try { yifaOfficial.playsInline = true; } catch (eYifaInline) { /* ignore */ }
+        try { yifaOfficial.setAttribute('playsinline', ''); } catch (eYifaInlineAttr) { /* ignore */ }
+        if (typeof yifaOfficial.load === 'function') {
+          try { yifaOfficial.load(); } catch (eYifaLoad) { /* 播放正確答案 still calls play() */ }
+        }
         var yifaLeft = false;
-        var yifaDone = el('button', 'btn btn-primary', YIFA_DONE_LABEL);
-        yifaDone.type = 'button';
-        yifaDone.hidden = true;
-        yifaDone.addEventListener('click', function () {
-          if (yifaLeft || yifaRecording || yifaTakes < 1) return;
+        var yifaHeard = false;
+        var yifaHearWrap = el('div', 'yifa-after-hear cloze-after-submit');
+        var yifaHearBtn = el('button', 'btn btn-primary yifa-hear', YIFA_HEAR_LABEL);
+        yifaHearBtn.type = 'button';
+        var yifaNext = el('button', 'btn yifa-next cloze-next', YIFA_NEXT_LABEL);
+        yifaNext.type = 'button';
+        yifaNext.hidden = true;
+        yifaHearBtn.addEventListener('click', function () {
+          if (yifaLeft) return;
+          yifaHeard = true;
+          yifaHearBtn.textContent = YIFA_HEAR_AGAIN_LABEL;
+          yifaNext.hidden = false;
+          try { replayOfficialChunk(yifaOfficial); } catch (eYifaHear) { /* 重播 stays */ }
+        });
+        yifaNext.addEventListener('click', function () {
+          if (!yifaHeard || yifaLeft) return;
           yifaLeft = true;
-          var take = disposeRecorder && typeof disposeRecorder.completedTake === 'function'
-            ? disposeRecorder.completedTake()
-            : null;
+          if (yifaOfficial && typeof yifaOfficial.pause === 'function') {
+            try { yifaOfficial.pause(); } catch (eYifaPause) { /* ignore */ }
+          }
           try {
             if (typeof global.scrollTo === 'function') global.scrollTo(0, 0);
-          } catch (e7) { /* ignore */ }
-          releaseRecorder();
-          try { postQ34Completion(quiz, take); } catch (e9) { /* relay must not block 完成 */ }
+          } catch (eYifaScroll) { /* ignore */ }
           if (hooks.onPass) hooks.onPass(quiz);
         });
-        disposeRecorder = mountYifaRecorder(body, {
-          qNumber: quiz.q_number || 'Q34',
-          chunkName: yifaName,
-          shortName: yifaPrompt,
-          onRecording: function () {
-            yifaRecording = true;
-            yifaDone.hidden = true;
-          },
-          onRecorded: function () {
-            yifaRecording = false;
-            yifaTakes += 1;
-            yifaDone.hidden = false;
-            if (!yifaDone || typeof yifaDone.scrollIntoView !== 'function') return;
-            try {
-              yifaDone.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-            } catch (e6) {
-              try { yifaDone.scrollIntoView(false); } catch (e8) { /* ignore */ }
-            }
-          },
-          onSkip: function () {
-            if (yifaLeft || yifaRecording) return;
-            yifaLeft = true;
-            try {
-              if (typeof global.scrollTo === 'function') global.scrollTo(0, 0);
-            } catch (eSkip) { /* ignore */ }
-            releaseRecorder();
-            if (hooks.onSkip) hooks.onSkip(quiz);
-          },
-        });
-        body.appendChild(yifaDone);
+        yifaHearWrap.appendChild(yifaHearBtn);
+        yifaHearWrap.appendChild(yifaNext);
+        yifaHearWrap.appendChild(yifaOfficial);
+        body.appendChild(yifaHearWrap);
         return;
       }
 
@@ -10142,6 +10140,7 @@
     YIFA_LINK_SUBMIT_LABEL: YIFA_LINK_SUBMIT_LABEL,
     YIFA_LINK_RETRY_LABEL: YIFA_LINK_RETRY_LABEL,
     YIFA_LINK_NEXT_LABEL: YIFA_LINK_NEXT_LABEL,
+    YIFA_LINK_OK_MARK: YIFA_LINK_OK_MARK,
     sampleYifaMeaningLink: sampleYifaMeaningLink,
     yifaMeaningLinkSlides: yifaMeaningLinkSlides,
     gradeYifaMeaningLinks: gradeYifaMeaningLinks,
@@ -10250,6 +10249,10 @@
     YIFA_SENSE_LABEL: YIFA_SENSE_LABEL,
     YIFA_RECORD_INSTRUCTION: YIFA_RECORD_INSTRUCTION,
     YIFA_PEEK_MARK: YIFA_PEEK_MARK,
+    YIFA_HEAR_LABEL: YIFA_HEAR_LABEL,
+    YIFA_HEAR_AGAIN_LABEL: YIFA_HEAR_AGAIN_LABEL,
+    YIFA_NEXT_LABEL: YIFA_NEXT_LABEL,
+    YIFA_AUDIO_URL: YIFA_AUDIO_URL,
     YIFA_IDLE_STATUS: YIFA_IDLE_STATUS,
     YIFA_RECORDING_STATUS: YIFA_RECORDING_STATUS,
     YIFA_AFTER_STATUS: YIFA_AFTER_STATUS,

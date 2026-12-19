@@ -18,13 +18,14 @@ const QUIZ_ID = 'q51-goku-yifa-to-meaning-object-link-v1';
 const Q49_ID = 'q49-goku-sounding-mnemonic-to-combined-image-v1';
 const Q50_ID = 'q50-goku-combined-image-to-meaning-object-v1';
 const Q47_ID = 'q47-goku-native-meaning-to-meaning-object-v1';
-const CACHE = '20261219q51fb';
+const CACHE = '20261219q34ok';
 const PREVIOUS_CACHE = '20261220q51on';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const TITLE = 'passage 譯法 → Meaning object 連線';
 const SUBMIT = '提交';
 const RETRY = '重做';
 const NEXT = '下一題';
+const OK = '答啱';
 const CHUNKS = ['極く', '狭い', '路地の', '奥に', 'ひっそりと', 'ある', '店で', '少しでも', '気を抜くと', '見落としてしまう'];
 const PAIRS = [
   ['goku', '極く', '極之', '巨大溫度計雕像紅液柱頂穿頂部玻璃，噴出MAX小紅旗', true, '「極之」應該連去「巨大溫度計雕像紅液柱頂穿頂部玻璃，噴出MAX小紅旗」，因為噴出MAX紅旗代表程度去到極限。'],
@@ -38,8 +39,8 @@ const PAIRS = [
   ['kiwonukuto', '気を抜くと', '一唔留神就', '張緊卻中間裂開鬆脫的粗麻繩，旁立全身放鬆垂頭草人像', false, '「一唔留神就」應該連去「張緊卻中間裂開鬆脫的粗麻繩，旁立全身放鬆垂頭草人像」，因為張緊麻繩鬆弛同全身放鬆嘅草人，都表現一鬆懈。'],
   ['miotoshiteshimau', '見落としてしまう', '會唔小心睇漏', '鏡片被厚厚灰塵遮蔽的黑框眼鏡，前擺巨大紅叉眼球圖騰', false, '「會唔小心睇漏」應該連去「鏡片被厚厚灰塵遮蔽的黑框眼鏡，前擺巨大紅叉眼球圖騰」，因為蒙灰眼鏡配紅叉眼球，代表雙眼掠過但錯失目標。'],
 ];
-const MANIFEST_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1'];
-const DUE_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1'];
+const MANIFEST_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1'];
+const DUE_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1'];
 
 const failed = [];
 const queue = [];
@@ -339,6 +340,8 @@ test('極く Q51 is on the practice group beside Q59', function () {
   assert.strictEqual(QuizRunner.YIFA_LINK_SUBMIT_LABEL, SUBMIT);
   assert.strictEqual(QuizRunner.YIFA_LINK_RETRY_LABEL, RETRY);
   assert.strictEqual(QuizRunner.YIFA_LINK_NEXT_LABEL, NEXT);
+  assert.strictEqual(QuizRunner.YIFA_LINK_OK_MARK, OK);
+  assert.strictEqual(quiz.grading.success_text, OK);
   assert.strictEqual(quiz.retry_label, RETRY);
   assert.strictEqual(quiz.next_label, NEXT);
   assert.strictEqual(quiz.grading.reveal_correct_pairing, true);
@@ -355,6 +358,7 @@ test('極く Q51 is on the practice group beside Q59', function () {
   assert.ok(how[0].indexOf('Q47') !== -1);
   assert.ok(how[0].indexOf(RETRY) !== -1);
   assert.ok(how[0].indexOf(NEXT) !== -1);
+  assert.ok(how[0].indexOf(OK) !== -1);
   PAIRS.forEach(function (pair) {
     assert.ok(how[0].indexOf(pair[2]) !== -1, pair[2]);
     assert.ok(how[0].indexOf(pair[3]) !== -1, pair[3]);
@@ -498,7 +502,12 @@ test('a wrong submit marks those lines, shows the correct pairing and reason, an
   submit.click();
   assert.strictEqual(view.passed.n, 0);
   assert.strictEqual(submit.textContent, NEXT);
-  assert.strictEqual(joinedText(view.host).indexOf('啱'), -1);
+  const okAfterRetry = findAll(view.host, function (node) {
+    return String(node.className).indexOf('q51-ok') !== -1;
+  })[0];
+  assert.ok(okAfterRetry);
+  assert.strictEqual(okAfterRetry.hidden, false);
+  assert.strictEqual(okAfterRetry.textContent, OK);
   submit.click();
   assert.strictEqual(view.passed.n, 1);
   assert.strictEqual(findAll(view.host, function (node) {
@@ -518,7 +527,14 @@ test('a fully correct submit waits for 下一題', function () {
   submit.click();
   assert.strictEqual(view.passed.n, 0);
   assert.strictEqual(submit.textContent, NEXT);
-  assert.strictEqual(joinedText(view.host).indexOf('啱'), -1);
+  const okMark = findAll(view.host, function (node) {
+    return String(node.className).indexOf('q51-ok') !== -1;
+  })[0];
+  assert.ok(okMark);
+  assert.strictEqual(okMark.hidden, false);
+  assert.strictEqual(okMark.textContent, OK);
+  const bodyKids = okMark.parentNode.children;
+  assert.ok(bodyKids.indexOf(okMark) < bodyKids.indexOf(submit));
   submit.click();
   assert.strictEqual(view.passed.n, 1);
 });

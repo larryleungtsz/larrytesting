@@ -18,7 +18,7 @@ const Schedule = require(path.join(root, 'js/schedule.js'));
 const QUIZ_ID = 'q55-goku-combined-image-to-sounding-short-bubbles-v1';
 const Q54_ID = 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1';
 const Q47_ID = 'q47-goku-native-meaning-to-meaning-object-v1';
-const CACHE = '20261219q51fb';
+const CACHE = '20261219q34ok';
 const PREVIOUS_CACHE = '20261219q54only';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const INTERNAL_LABEL = 'combined image → sounding 短描述 bubbles';
@@ -44,8 +44,8 @@ const POOL = {
   '見落としてしまう': ['全身羽毛變成米粒的鵝', '一隻站立的狗', '嘴前端的一粒銀色圓珠', '皮膚偏黑、獅上身馬下身、背部融合光頭男上身的動物'],
 };
 const OTHER_CHUNKS = Object.keys(POOL);
-const MANIFEST_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1'];
-const DUE_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1'];
+const MANIFEST_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1'];
+const DUE_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1'];
 const OFF_IDS = [
   'pronunciation-contrast-aru-v1',
   'q47-goku-native-meaning-to-meaning-object-v1',

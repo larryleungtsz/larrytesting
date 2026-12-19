@@ -19,8 +19,8 @@
       : Promise.resolve();
   const [groupsRes, manifestRes, scheduleRes] = await Promise.all([
     fetch('data/groups.json'),
-    fetch('data/manifest.json?v=20261219q51fb'),
-    fetch('data/schedule.json?v=20261219q51fb'),
+    fetch('data/manifest.json?v=20261219q34ok'),
+    fetch('data/schedule.json?v=20261219q34ok'),
     syncReady,
   ]);
   const groupsData = await groupsRes.json();
@@ -538,8 +538,8 @@
 
   function quizCacheQuery(meta) {
     const file = meta && meta.file ? String(meta.file) : '';
-    if (file.indexOf('yifa-to-yue-example-') !== -1) return '?v=20261219q51fb';
-    if (file.indexOf('q59-goku-passage-yifa-to-yue-example-') !== -1) return '?v=20261219q51fb';
+    if (file.indexOf('yifa-to-yue-example-') !== -1) return '?v=20261219q34ok';
+    if (file.indexOf('q59-goku-passage-yifa-to-yue-example-') !== -1) return '?v=20261219q34ok';
     if (file.indexOf('q37-') !== -1 && file.indexOf('mixed-pick') !== -1) return '?v=20261211q40off';
     if (file.indexOf('q37-') !== -1 && file.indexOf('mixed-classify') !== -1) return '?v=20261208q37off';
     if (file.indexOf('q38-') !== -1) return '?v=20261211q40off';
@@ -555,14 +555,15 @@
     if (file.indexOf('q47-goku-native-meaning-to-meaning-object-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q49-goku-sounding-mnemonic-to-combined-image-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q50-goku-combined-image-to-meaning-object-') !== -1) return '?v=20261220q55';
-    if (file.indexOf('q51-goku-yifa-to-meaning-object-link-') !== -1) return '?v=20261219q51fb';
+    if (file.indexOf('q51-goku-yifa-to-meaning-object-link-') !== -1) return '?v=20261219q34ok';
+    if (file.indexOf('yifa-to-spoken-target-') !== -1) return '?v=20261219q34ok';
     if (file.indexOf('q52-goku-sounding-short-to-sounding-split-link-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q53-goku-sounding-object-description-to-sounding-split-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q54-goku-sounding-mnemonic-to-spoken-japanese-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q55-goku-combined-image-to-sounding-short-bubbles-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q56-goku-listen-sounding-pieces-combined-image-') !== -1) return '?v=20261220q57';
     if (file.indexOf('q57-goku-combined-image-to-sounding-object-') !== -1) return '?v=20261220q57';
-    if (file.indexOf('q58-goku-passage-yifa-to-scene-') !== -1) return '?v=20261219q51fb';
+    if (file.indexOf('q58-goku-passage-yifa-to-scene-') !== -1) return '?v=20261219q34ok';
     if (file.indexOf('sounding-roji-') !== -1 || file.indexOf('sounding-chashu-shittori-') !== -1) return '?v=20261216q7step';
     if (file.indexOf('shadow-05-roji-') !== -1 || file.indexOf('shadow-05-chashu-shittori-') !== -1) return '?v=20261216q7step';
     return '';

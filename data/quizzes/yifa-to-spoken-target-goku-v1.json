@@ -10,7 +10,8 @@
     "id": 1,
     "text": "極く",
     "name": "極く",
-    "lexicon_url": "https://app.notion.com/p/4113b2a72956817db787d2b54c94a30e"
+    "lexicon_url": "https://app.notion.com/p/4113b2a72956817db787d2b54c94a30e",
+    "audio_url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-goku.mp3"
   },
   "confirmed_senses": [
     {
@@ -29,28 +30,24 @@
     "sense_scope": "random_draw_only_within_the_same_confirmed_sense",
     "prompt_pick": "random_one_from_same_sense_yifa_short_name_pool",
     "prompt_shows": "drawn_yifa_short_name_only",
-    "instruction": "請讀出上面☝🏻呢個意思嘅日文\n可以㩒感嘆號睇番呢個字嘅日文",
-    "name_peek": "exclamation_circle_toggles_chunk_name_only",
+    "instruction": "請讀出上面☝🏻呢個意思嘅日文",
     "do_not_show_on_prompt": ["occasions", "examples", "name", "gloss_as_fixed_prompt", "unconfirmed_or_excluded_yifa"],
     "autoplay": false,
     "play_audio_on_prompt": false,
     "play_official_chunk_audio_after_recording": false,
+    "play_official_chunk_audio_on_hear": true,
     "show_name": false,
     "show_name_after_recording": false,
-    "recording": true,
+    "show_name_as_correct_answer": false,
+    "recording": false,
     "learner_speaks": "chunk.name",
-    "self_check": false,
+    "self_check": true,
     "asr": false,
     "scoring": false,
     "check_recording": false,
-    "on_recording_complete": "replay_only_no_download_no_post_no_feedback_no_name_no_official_audio"
-  },
-  "recording_retention": {
-    "phase": "trial",
-    "destination": "relay_on_done_no_local_download",
-    "do_not_upload_to_test_site": true,
-    "timezone": "Asia/Hong_Kong",
-    "must_record": ["chunk_name", "drawn_yifa_short_name", "recorded_at"],
-    "filename_pattern": "Q34_{chunk_name}_{drawn_yifa_short_name}_{yyyyMMdd-HHmmss}_HKT.{ext}"
+    "hear_label": "播放正確答案",
+    "replay_label": "重播",
+    "next_label": "下一題",
+    "on_hear": "play_official_chunk_audio_then_replay_and_next"
   }
 }
