@@ -243,8 +243,8 @@ test('極く Q40 stays on disk under Soft locks and off the practice group', fun
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.quiz_id === QUIZ_ID || meta.objective === 'mixed_stem_to_chunk_meaning';
   }));
-  assert.strictEqual(manifest.quizzes.length, 1);
-  assert.strictEqual(manifest.quizzes[0].quiz_id, 'q59-goku-passage-yifa-to-yue-example-v1');
+  assert.strictEqual(manifest.quizzes.length, 2);
+  assert.strictEqual(manifest.quizzes[0].quiz_id, 'q51-goku-yifa-to-meaning-object-link-v1');
   assert.ok(!manifest.quizzes.some(function (meta) { return meta.objective === 'cloze_speak_chunk'; }));
   const now = Date.parse('2026-12-09T04:00:00.000Z');
   const fresh = { stageIndex: 0, lastCompletedAt: null };
@@ -262,13 +262,13 @@ test('極く Q40 stays on disk under Soft locks and off the practice group', fun
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   const ids = due.map(function (meta) { return meta.quiz_id; });
-  assert.deepStrictEqual(ids, ['q59-goku-passage-yifa-to-yue-example-v1']);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220q59') !== -1);
+  assert.deepStrictEqual(ids, ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1']);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220q51on') !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + PREVIOUS_CACHE) === -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261209q39rest9') === -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261209q39ans') === -1);
-  assert.ok(read('index.html').indexOf('js/app.js?v=20261220q59') !== -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261220q59') !== -1);
+  assert.ok(read('index.html').indexOf('js/app.js?v=20261220q51on') !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261220q51on') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q40-') !== -1 && file.indexOf('mixed-chunk-meaning-') !== -1") !== -1);
   const q40How = read('README.md').split('\n').filter(function (line) {
     return line.indexOf(QUIZ_ID) !== -1 && line.indexOf('點樣運作') !== -1;
@@ -424,7 +424,7 @@ test('nine split Q40 quizzes stay on disk and Q39 stays unregistered', function 
     assert.ok(fs.existsSync(path.join(root, rel)), rel);
   });
   const ids = manifest.quizzes.map(function (meta) { return meta.quiz_id; });
-  assert.deepStrictEqual(ids, ['q59-goku-passage-yifa-to-yue-example-v1']);
+  assert.deepStrictEqual(ids, ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1']);
   assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === QUIZ_ID; }));
   REST.forEach(function (spec) {
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + spec[0] + '.json')));

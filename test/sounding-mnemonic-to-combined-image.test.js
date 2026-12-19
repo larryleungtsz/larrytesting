@@ -17,7 +17,7 @@ const Schedule = require(path.join(root, 'js/schedule.js'));
 
 const QUIZ_ID = 'q49-goku-sounding-mnemonic-to-combined-image-v1';
 const Q47_ID = 'q47-goku-native-meaning-to-meaning-object-v1';
-const CACHE = '20261220q59';
+const CACHE = '20261220q51on';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const INSTRUCTION = '請點圖中相應既物件';
 const PROMPT_GO = '綠色尖耳哥布林';
@@ -31,8 +31,8 @@ const FIST = { left: 63.37, top: 5.73, width: 27.33, height: 43.75 };
 const MEANING = { left: 23.84, top: 0.0, width: 28.2, height: 84.9 };
 const Q50_ID = 'q50-goku-combined-image-to-meaning-object-v1';
 const Q51_ID = 'q51-goku-yifa-to-meaning-object-link-v1';
-const MANIFEST_IDS = ['q59-goku-passage-yifa-to-yue-example-v1'];
-const DUE_IDS = ['q59-goku-passage-yifa-to-yue-example-v1'];
+const MANIFEST_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1'];
+const DUE_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1'];
 
 const failed = [];
 const queue = [];
@@ -262,10 +262,10 @@ test('極く Q49 stays on disk and off the practice group beside Q54', function 
     return meta.quiz_id === QUIZ_ID || meta.objective === 'sounding_mnemonic_to_combined_image';
   }));
   const row = manifest.quizzes[0];
-  assert.strictEqual(row.quiz_id, 'q59-goku-passage-yifa-to-yue-example-v1');
-  assert.strictEqual(row.objective, 'passage_yifa_to_yue_example');
+  assert.strictEqual(row.quiz_id, 'q51-goku-yifa-to-meaning-object-link-v1');
+  assert.strictEqual(row.objective, 'yifa_to_meaning_object_link');
   assert.strictEqual(row.chunk_id, 1);
-  assert.strictEqual(row.file, 'data/quizzes/q59-goku-passage-yifa-to-yue-example-v1.json');
+  assert.strictEqual(row.file, 'data/quizzes/q51-goku-yifa-to-meaning-object-link-v1.json');
   assert.strictEqual(quiz.q_number, 'Q49');
   assert.strictEqual(quiz.question_number, 49);
   assert.strictEqual(quiz.official_objective_id, null);

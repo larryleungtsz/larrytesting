@@ -1373,6 +1373,10 @@ button.palace-cell { cursor: pointer; width: 100%; }
   line-height: 1.45;
   white-space: pre-wrap;
 }
+.q51-wrong-explain {
+  font-weight: 500;
+  color: var(--text, #e8eef7);
+}
 .q51-wrong-names[hidden] { display: none; }
 .q51-submit {
   width: 100%;

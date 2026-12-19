@@ -19,7 +19,7 @@ const Q54_ID = 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1';
 const Q55_ID = 'q55-goku-combined-image-to-sounding-short-bubbles-v1';
 const Q56_ID = 'q56-goku-listen-sounding-pieces-combined-image-v1';
 const Q57_ID = 'q57-goku-combined-image-to-sounding-object-v1';
-const CACHE = '20261220q59';
+const CACHE = '20261220q51on';
 const PREVIOUS_CACHE = '20261220q58';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const TITLE = 'passage 譯法 → 場景';
@@ -43,7 +43,7 @@ const POOL = [
   '鏡片蒙厚灰的黑框眼鏡，前擺紅叉眼球圖騰',
 ];
 const LIVE_ID = 'q59-goku-passage-yifa-to-yue-example-v1';
-const MANIFEST_IDS = [LIVE_ID];
+const MANIFEST_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1'];
 const OFF_IDS = [
   QUIZ_ID,
   Q54_ID,
@@ -53,7 +53,6 @@ const OFF_IDS = [
   'q47-goku-native-meaning-to-meaning-object-v1',
   'q49-goku-sounding-mnemonic-to-combined-image-v1',
   'q50-goku-combined-image-to-meaning-object-v1',
-  'q51-goku-yifa-to-meaning-object-link-v1',
   'q52-goku-sounding-short-to-sounding-split-link-v1',
   'q53-goku-sounding-object-description-to-sounding-split-v1',
   'sounding-roji-1-v1',
@@ -305,9 +304,9 @@ test('Q58 stays on disk off the list, and only Q59 極く is live', function () 
   const quiz = loadQuiz();
   assert.strictEqual(groups.groups[0].slug, 'goku-semai-roji');
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), MANIFEST_IDS);
-  assert.strictEqual(manifest.quizzes[0].quiz_id, LIVE_ID);
-  assert.strictEqual(manifest.quizzes[0].objective, 'passage_yifa_to_yue_example');
-  assert.strictEqual(manifest.quizzes[0].file, 'data/quizzes/' + LIVE_ID + '.json');
+  assert.strictEqual(manifest.quizzes[0].quiz_id, 'q51-goku-yifa-to-meaning-object-link-v1');
+  assert.strictEqual(manifest.quizzes[0].objective, 'yifa_to_meaning_object_link');
+  assert.strictEqual(manifest.quizzes[0].file, 'data/quizzes/q51-goku-yifa-to-meaning-object-link-v1.json');
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + QUIZ_ID + '.json')));
   assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === QUIZ_ID; }));
   OFF_IDS.forEach(function (id) {

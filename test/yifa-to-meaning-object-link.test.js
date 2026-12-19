@@ -18,26 +18,28 @@ const QUIZ_ID = 'q51-goku-yifa-to-meaning-object-link-v1';
 const Q49_ID = 'q49-goku-sounding-mnemonic-to-combined-image-v1';
 const Q50_ID = 'q50-goku-combined-image-to-meaning-object-v1';
 const Q47_ID = 'q47-goku-native-meaning-to-meaning-object-v1';
-const CACHE = '20261220q59';
-const PREVIOUS_CACHE = '20261218q50';
+const CACHE = '20261220q51on';
+const PREVIOUS_CACHE = '20261220q59';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const TITLE = 'passage 譯法 → Meaning object 連線';
 const SUBMIT = '提交';
+const RETRY = '重做';
+const NEXT = '下一題';
 const CHUNKS = ['極く', '狭い', '路地の', '奥に', 'ひっそりと', 'ある', '店で', '少しでも', '気を抜くと', '見落としてしまう'];
 const PAIRS = [
-  ['goku', '極く', '極之', '巨大溫度計紅液頂穿玻璃，噴出MAX紅旗', true],
-  ['semai', '狭い', '窄（空間）', '兩面極近的混凝土牆，夾縫塞著壓扁的量尺', false],
-  ['rojino', '路地の', '巷仔嘅', '復古金屬路牌繪高樓小巷，下掛鎖頭連結環', false],
-  ['okuni', '奥に', '…最入面', '深長木走廊模型，箭頭指向盡頭發光紅圓點', false],
-  ['hissorito', 'ひっそりと', '靜靜地', '戴黑口罩的石膏人頭雕像，唇前豎一根手指', false],
-  ['aru', 'ある', '喺', '空掌向上攤開，掌心托住一件小物停住', false],
-  ['misede', '店で', '係一間…舖，', '紅白遮陽棚小店模型，門口掛圓形定位針牌', false],
-  ['sukoshidemo', '少しでも', '只要…少少', '金屬滴管刻0.001ml，管口懸極小水珠', false],
-  ['kiwonukuto', '気を抜くと', '一唔留神就', '張緊卻裂開鬆脫的粗麻繩，旁立垂頭草人像', false],
-  ['miotoshiteshimau', '見落としてしまう', '會唔小心睇漏', '鏡片蒙厚灰的黑框眼鏡，前擺紅叉眼球圖騰', false],
+  ['goku', '極く', '極之', '巨大溫度計雕像紅液柱頂穿頂部玻璃，噴出MAX小紅旗', true, '極く「極之」: 噴出MAX紅旗代表程度去到極限，所以對應「極之」。'],
+  ['semai', '狭い', '窄（空間）', '兩面極近的垂直混凝土牆，僅掌心寬的夾縫塞著壓扁量尺', false, '狭い「窄（空間）」: 夾縫只容到一個掌心仲壓扁量尺，表現空間極窄，對應「窄（空間）」。'],
+  ['rojino', '路地の', '巷仔嘅', '復古金屬路牌繪兩側高樓夾細長小巷，下方掛鎖頭連結環', false, '路地の「巷仔嘅」: 路牌小巷圖案代表「巷仔」，下面鎖頭連結環代表「嘅」嘅屬性連結。'],
+  ['okuni', '奥に', '…最入面', '深長木走廊模型，邊緣箭頭指向漆黑最底端的發光紅圓點', false, '奥に「…最入面」: 箭頭指向深邃走廊最底端嘅目標紅點，正正對應「…最入面」。'],
+  ['hissorito', 'ひっそりと', '靜靜地', '戴黑口罩的石膏人頭雕像，唇前豎一根手指做「噓」手勢', false, 'ひっそりと「靜靜地」: 雕像做緊「噓（靜音）」靜態手勢，直接對應「靜靜地」。'],
+  ['aru', 'ある', '喺', '空掌向上攤開，掌心剛托住一件小物停住', false, 'ある「喺」: 掌心定格托住小物代表「托住存在＝有」，對應表達存在嘅「喺」。'],
+  ['misede', '店で', '係一間…舖，', '紅白遮陽棚小店，掛LOCATION/在此處定位針牌', false, '店で「係一間…舖，」: 小店模型對應「舖」，「在此處」定位針牌標出地點，對應「係一間…舖，」。'],
+  ['sukoshidemo', '少しでも', '只要…少少', '金屬精密滴管刻0.001ml，管口懸掛極小晶瑩水珠', false, '少しでも「只要…少少」: 近乎睇唔見嘅微小水珠同微量標記，突出極少分量，對應「只要…少少」。'],
+  ['kiwonukuto', '気を抜くと', '一唔留神就', '張緊卻中間裂開鬆脫的粗麻繩，旁立全身放鬆垂頭草人像', false, '気を抜くと「一唔留神就」: 張緊麻繩鬆弛同全身放鬆嘅草人，都表現一鬆懈，對應「一唔留神就」。'],
+  ['miotoshiteshimau', '見落としてしまう', '會唔小心睇漏', '鏡片被厚厚灰塵遮蔽的黑框眼鏡，前擺巨大紅叉眼球圖騰', false, '見落としてしまう「會唔小心睇漏」: 蒙灰眼鏡配紅叉眼球，代表雙眼掠過但錯失目標，對應「會唔小心睇漏」。'],
 ];
-const MANIFEST_IDS = ['q59-goku-passage-yifa-to-yue-example-v1'];
-const DUE_IDS = ['q59-goku-passage-yifa-to-yue-example-v1'];
+const MANIFEST_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1'];
+const DUE_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1'];
 
 const failed = [];
 const queue = [];
@@ -241,7 +243,7 @@ function connect(host, leftId, rightId) {
   buttonById(host, 'right', rightId).click();
 }
 
-test('極く Q51 stays on disk and off the practice group beside Q54', function () {
+test('極く Q51 is on the practice group beside Q59', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
   const groups = JSON.parse(read('data/groups.json'));
@@ -253,15 +255,18 @@ test('極く Q51 stays on disk and off the practice group beside Q54', function 
     return meta.quiz_id === Q47_ID || meta.objective === 'native_meaning_to_meaning_object';
   }));
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + QUIZ_ID + '.json')));
-  assert.ok(!manifest.quizzes.some(function (meta) {
-    return meta.quiz_id === QUIZ_ID || meta.objective === 'yifa_to_meaning_object_link';
+  assert.ok(manifest.quizzes.some(function (meta) {
+    return meta.quiz_id === QUIZ_ID && meta.objective === 'yifa_to_meaning_object_link';
+  }));
+  assert.ok(manifest.quizzes.some(function (meta) {
+    return meta.quiz_id === 'q59-goku-passage-yifa-to-yue-example-v1';
   }));
   const row = manifest.quizzes[0];
-  assert.strictEqual(row.quiz_id, 'q59-goku-passage-yifa-to-yue-example-v1');
-  assert.strictEqual(row.objective, 'passage_yifa_to_yue_example');
+  assert.strictEqual(row.quiz_id, 'q51-goku-yifa-to-meaning-object-link-v1');
+  assert.strictEqual(row.objective, 'yifa_to_meaning_object_link');
   assert.strictEqual(row.chunk_id, 1);
   assert.strictEqual(row.kind, 'chunk');
-  assert.strictEqual(row.file, 'data/quizzes/q59-goku-passage-yifa-to-yue-example-v1.json');
+  assert.strictEqual(row.file, 'data/quizzes/q51-goku-yifa-to-meaning-object-link-v1.json');
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + Q49_ID + '.json')));
   assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === Q49_ID; }));
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + Q50_ID + '.json')));
@@ -285,6 +290,7 @@ test('極く Q51 stays on disk and off the practice group beside Q54', function 
     assert.strictEqual(pair.chunk, PAIRS[index][1], pair.chunk);
     assert.strictEqual(pair.left, PAIRS[index][2], pair.left);
     assert.strictEqual(pair.right, PAIRS[index][3], pair.right);
+    assert.strictEqual(pair.reason, PAIRS[index][5], pair.id);
     assert.strictEqual(pair.required, PAIRS[index][4], pair.id);
     assert.ok(CHUNKS.indexOf(pair.chunk) !== -1, pair.chunk);
   });
@@ -324,6 +330,11 @@ test('極く Q51 stays on disk and off the practice group beside Q54', function 
   assert.ok(read('index.html').indexOf('js/app.js?v=' + CACHE) !== -1);
   assert.strictEqual(QuizRunner.YIFA_LINK_STEP_LABEL, TITLE);
   assert.strictEqual(QuizRunner.YIFA_LINK_SUBMIT_LABEL, SUBMIT);
+  assert.strictEqual(QuizRunner.YIFA_LINK_RETRY_LABEL, RETRY);
+  assert.strictEqual(QuizRunner.YIFA_LINK_NEXT_LABEL, NEXT);
+  assert.strictEqual(quiz.retry_label, RETRY);
+  assert.strictEqual(quiz.next_label, NEXT);
+  assert.strictEqual(quiz.grading.reveal_correct_pairing, true);
   const how = read('README.md').split('\n').filter(function (line) {
     return line.indexOf('Q51 `' + QUIZ_ID + '`') === 0;
   });
@@ -335,9 +346,12 @@ test('極く Q51 stays on disk and off the practice group beside Q54', function 
   assert.ok(how[0].indexOf('唔顯示 chunk 寫法「極く」') !== -1);
   assert.ok(how[0].indexOf('冇寫 Miro') !== -1);
   assert.ok(how[0].indexOf('Q47') !== -1);
+  assert.ok(how[0].indexOf(RETRY) !== -1);
+  assert.ok(how[0].indexOf(NEXT) !== -1);
   PAIRS.forEach(function (pair) {
     assert.ok(how[0].indexOf(pair[2]) !== -1, pair[2]);
     assert.ok(how[0].indexOf(pair[3]) !== -1, pair[3]);
+    assert.ok(how[0].indexOf(pair[5]) !== -1, pair[5]);
   });
 });
 
@@ -386,7 +400,12 @@ test('the question leaves the instruction empty and does not show 「極く」',
   const left = sideButtons(view.host, 'left').map(function (node) { return node.textContent; });
   const right = sideButtons(view.host, 'right').map(function (node) { return node.textContent; });
   assert.deepStrictEqual(left, ['極之', '窄（空間）', '巷仔嘅', '…最入面']);
-  assert.deepStrictEqual(right, ['巨大溫度計紅液頂穿玻璃，噴出MAX紅旗', '兩面極近的混凝土牆，夾縫塞著壓扁的量尺', '復古金屬路牌繪高樓小巷，下掛鎖頭連結環', '深長木走廊模型，箭頭指向盡頭發光紅圓點']);
+  assert.deepStrictEqual(right, [
+    '巨大溫度計雕像紅液柱頂穿頂部玻璃，噴出MAX小紅旗',
+    '兩面極近的垂直混凝土牆，僅掌心寬的夾縫塞著壓扁量尺',
+    '復古金屬路牌繪兩側高樓夾細長小巷，下方掛鎖頭連結環',
+    '深長木走廊模型，邊緣箭頭指向漆黑最底端的發光紅圓點',
+  ]);
   const submit = buttons(view.host).filter(function (node) { return node.textContent === SUBMIT; });
   assert.strictEqual(submit.length, 1);
   assert.strictEqual(submit[0].disabled, true);
@@ -428,7 +447,7 @@ test('submit does not grade until every pair is connected', function () {
   assert.strictEqual(joinedText(view.host).indexOf('啱'), -1);
 });
 
-test('a wrong submit marks those lines, names the left translation, and can be redone', function () {
+test('a wrong submit marks those lines, shows the correct pairing and reason, and 重做 lets the learner try again', function () {
   const quiz = loadQuiz();
   quiz._random = fixedRandom([0].concat(new Array(20).fill(0.999)));
   const view = runQuiz(quiz);
@@ -448,26 +467,35 @@ test('a wrong submit marks those lines, names the left translation, and can be r
     return String(node.className).indexOf('q51-wrong-names') !== -1;
   })[0];
   assert.strictEqual(names.hidden, false);
-  assert.strictEqual(names.textContent, '極之\n窄（空間）');
-  assert.strictEqual(names.textContent.indexOf('巨大溫度計'), -1);
-  assert.strictEqual(names.textContent.indexOf('兩面極近'), -1);
+  assert.ok(names.textContent.indexOf('極之 → 巨大溫度計雕像紅液柱頂穿頂部玻璃，噴出MAX小紅旗') !== -1);
+  assert.ok(names.textContent.indexOf(PAIRS[0][5]) !== -1);
+  assert.ok(names.textContent.indexOf('窄（空間） → 兩面極近的垂直混凝土牆，僅掌心寬的夾縫塞著壓扁量尺') !== -1);
+  assert.ok(names.textContent.indexOf(PAIRS[1][5]) !== -1);
+  assert.strictEqual(names.textContent.indexOf('巷仔嘅'), -1);
+  assert.strictEqual(names.textContent.indexOf(PAIRS[2][5]), -1);
   assert.strictEqual(joinedText(view.host).indexOf('啱'), -1);
   assert.ok(buttonById(view.host, 'left', 'goku').classList.contains('q51-wrong'));
   assert.ok(!buttonById(view.host, 'left', 'rojino').classList.contains('q51-wrong'));
+  assert.strictEqual(submit.textContent, RETRY);
+  submit.click();
+  assert.strictEqual(names.hidden, true);
+  assert.strictEqual(submit.textContent, SUBMIT);
+  assert.strictEqual(submit.disabled, false);
   buttonById(view.host, 'right', 'goku').click();
   buttonById(view.host, 'left', 'goku').click();
   connect(view.host, 'semai', 'semai');
-  assert.strictEqual(names.hidden, true);
+  submit.click();
+  assert.strictEqual(view.passed.n, 0);
+  assert.strictEqual(submit.textContent, NEXT);
+  assert.strictEqual(joinedText(view.host).indexOf('啱'), -1);
   submit.click();
   assert.strictEqual(view.passed.n, 1);
-  assert.strictEqual(joinedText(view.host).indexOf('啱'), -1);
-  assert.ok(!buttons(view.host).some(function (node) { return node.textContent === '下一題'; }));
   assert.strictEqual(findAll(view.host, function (node) {
     return node.className === 'quiz-feedback ok' || node._text === '正確！';
   }).length, 0);
 });
 
-test('a fully correct submit goes straight to the next question', function () {
+test('a fully correct submit waits for 下一題', function () {
   const quiz = loadQuiz();
   quiz._random = fixedRandom([0.9].concat(new Array(40).fill(0.999)));
   const view = runQuiz(quiz);
@@ -475,10 +503,13 @@ test('a fully correct submit goes straight to the next question', function () {
   assert.strictEqual(ids.length, 6);
   assert.ok(ids.indexOf('goku') !== -1);
   ids.forEach(function (id) { connect(view.host, id, id); });
-  buttons(view.host).filter(function (node) { return node.textContent === SUBMIT; })[0].click();
-  assert.strictEqual(view.passed.n, 1);
+  const submit = buttons(view.host).filter(function (node) { return node.textContent === SUBMIT; })[0];
+  submit.click();
+  assert.strictEqual(view.passed.n, 0);
+  assert.strictEqual(submit.textContent, NEXT);
   assert.strictEqual(joinedText(view.host).indexOf('啱'), -1);
-  assert.ok(!buttons(view.host).some(function (node) { return node.textContent === '下一題'; }));
+  submit.click();
+  assert.strictEqual(view.passed.n, 1);
 });
 
 test('either column can be tapped first, and a taken item can be reconnected', function () {
