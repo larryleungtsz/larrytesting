@@ -23,7 +23,7 @@ const Q51_ID = 'q51-goku-yifa-to-meaning-object-link-v1';
 const Q52_ID = 'q52-goku-sounding-short-to-sounding-split-link-v1';
 const Q53_ID = 'q53-goku-sounding-object-description-to-sounding-split-v1';
 const Q47_ID = 'q47-goku-native-meaning-to-meaning-object-v1';
-const CACHE = '20261220q55';
+const CACHE = '20261220q56';
 const PREVIOUS_CACHE = '20261219q53';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const TITLE = 'sounding mnemonic → 讀出日文';
@@ -37,10 +37,12 @@ const STATUS_DONE = '可以重聽自己。錄音將會分析你嘅語言能力';
 const MANIFEST_IDS = [
   'q54-goku-sounding-mnemonic-to-spoken-japanese-v1',
   'q55-goku-combined-image-to-sounding-short-bubbles-v1',
+  'q56-goku-listen-sounding-pieces-combined-image-v1',
 ];
 const DUE_IDS = [
   'q54-goku-sounding-mnemonic-to-spoken-japanese-v1',
   'q55-goku-combined-image-to-sounding-short-bubbles-v1',
+  'q56-goku-listen-sounding-pieces-combined-image-v1',
 ];
 
 const failed = [];

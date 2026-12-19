@@ -591,6 +591,7 @@ test('nine Q9 type 3 quizzes stay on disk and off the practice group', function 
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), [
   'q54-goku-sounding-mnemonic-to-spoken-japanese-v1',
   'q55-goku-combined-image-to-sounding-short-bubbles-v1',
+  'q56-goku-listen-sounding-pieces-combined-image-v1',
 ]);
   const ids = [
     QUIZ_ID,
@@ -659,12 +660,13 @@ test('nine Q9 type 3 quizzes stay on disk and off the practice group', function 
   assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), [
   'q54-goku-sounding-mnemonic-to-spoken-japanese-v1',
   'q55-goku-combined-image-to-sounding-short-bubbles-v1',
+  'q56-goku-listen-sounding-pieces-combined-image-v1',
 ]);
   const groupHtml = read('group.html');
   const groupJs = read('js/group.js');
-  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261220q55') !== -1);
-  assert.ok(groupHtml.indexOf('css/app.css?v=20261220q55') !== -1);
-  assert.ok(groupJs.indexOf('data/manifest.json?v=20261220q55') !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261220q56') !== -1);
+  assert.ok(groupHtml.indexOf('css/app.css?v=20261220q56') !== -1);
+  assert.ok(groupJs.indexOf('data/manifest.json?v=20261220q56') !== -1);
   assert.ok(groupJs.indexOf("file.indexOf('q9-goku-type3-') !== -1") !== -1);
   assert.ok(groupHtml.indexOf(PREVIOUS_CACHE) === -1);
   assert.ok(groupJs.indexOf(PREVIOUS_CACHE) === -1);

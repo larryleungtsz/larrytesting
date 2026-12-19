@@ -443,7 +443,7 @@ test('the shipped Q35 quiz keeps the locked name, instruction, and filename', fu
   assert.deepStrictEqual(manifest.quizzes.filter(function (row) {
     return row.objective === 'pronunciation_contrast';
   }).map(function (row) { return row.quiz_id; }), []);
-  assert.deepStrictEqual(manifest.quizzes.map(function (row) { return row.quiz_id; }), ['q54-goku-sounding-mnemonic-to-spoken-japanese-v1', 'q55-goku-combined-image-to-sounding-short-bubbles-v1']);
+  assert.deepStrictEqual(manifest.quizzes.map(function (row) { return row.quiz_id; }), ['q54-goku-sounding-mnemonic-to-spoken-japanese-v1', 'q55-goku-combined-image-to-sounding-short-bubbles-v1', 'q56-goku-listen-sounding-pieces-combined-image-v1']);
   [
     'pronunciation-contrast-goku-v1',
     'pronunciation-contrast-semai-v1',
@@ -472,6 +472,7 @@ test('the shipped Q35 quiz keeps the locked name, instruction, and filename', fu
   assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), [
   'q54-goku-sounding-mnemonic-to-spoken-japanese-v1',
   'q55-goku-combined-image-to-sounding-short-bubbles-v1',
+  'q56-goku-listen-sounding-pieces-combined-image-v1',
 ]);
   [
     'q37-goku-mixed-classify-v1',
