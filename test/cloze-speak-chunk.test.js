@@ -385,7 +385,7 @@ test('the pure Cantonese cloze stays on disk and off the practice queue for 極�
   assert.ok(!schedule.passage_schedule.cloze_speak_chunk);
   assert.ok(!schedule.sentence_schedule.cloze_speak_chunk);
   const live = manifest.quizzes.map(function (meta) { return meta.quiz_id; });
-  assert.deepStrictEqual(live, ['q58-goku-passage-yifa-to-scene-v1']);
+  assert.deepStrictEqual(live, ['yifa-to-yue-example-goku-v1']);
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + QUIZ_ID + '.json')));
   assert.ok(!manifest.quizzes.some(function (meta) {
     return meta.quiz_id === QUIZ_ID || meta.objective === 'cloze_speak_chunk';
@@ -421,7 +421,7 @@ test('the pure Cantonese cloze stays on disk and off the practice queue for 極�
     }).length > 0;
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
-  assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), ['q58-goku-passage-yifa-to-scene-v1']);
+  assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), ['yifa-to-yue-example-goku-v1']);
   const slides = QuizRunner.clozeSpeakSlides(quiz);
   assert.strictEqual(slides.length, 1);
   assert.strictEqual(slides[0].type, 'cloze_prompt_and_record');
@@ -434,13 +434,13 @@ test('the pure Cantonese cloze stays on disk and off the practice queue for 極�
   assert.strictEqual(slides[0].asr, false);
   assert.strictEqual(slides[0].scoring, false);
   assert.strictEqual(QuizRunner.CLOZE_SPEAK_STEP_LABEL, '比1句 → 讀番句 chunk');
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220q58') !== -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261220q58') !== -1);
-  assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261220q58') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220q36goku') !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261220q36goku') !== -1);
+  assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261220q36goku') !== -1);
   assert.ok(read('js/group.js').indexOf("return '?v=" + CACHE + "'") !== -1);
   ['group.html', 'index.html', 'stats.html', 'js/group.js'].forEach(function (rel) {
     const src = read(rel);
-    if (rel === 'group.html') assert.ok(src.indexOf('20261220q58') !== -1, rel);
+    if (rel === 'group.html') assert.ok(src.indexOf('20261220q36goku') !== -1, rel);
     else assert.ok(src.indexOf(CACHE) !== -1, rel);
     assert.ok(src.indexOf('20261209q40rest') === -1, rel);
     assert.ok(src.indexOf('20261209q39hear') === -1, rel);

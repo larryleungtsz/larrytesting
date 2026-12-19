@@ -76,8 +76,8 @@ const CHUNKS = [
   ['miotoshiteshimau', 10, '見落としてしまう', 4, '880e53bf1a393c13aa3a42c2b43e033671b1fbd83132207c56aacd5a690a4030'],
 ];
 const PICK_IDS = CHUNKS.map(function (row) { return 'q37-' + row[0] + '-mixed-pick-v2'; });
-const MANIFEST_IDS = ['q58-goku-passage-yifa-to-scene-v1'];
-const PRACTICE_IDS = ['q58-goku-passage-yifa-to-scene-v1'];
+const MANIFEST_IDS = ['yifa-to-yue-example-goku-v1'];
+const PRACTICE_IDS = ['yifa-to-yue-example-goku-v1'];
 const CLASSIFY_IDS = CHUNKS.map(function (row) { return 'q37-' + row[0] + '-mixed-classify-v1'; });
 
 function loadQuiz(roman) {
@@ -343,16 +343,15 @@ test('ten pick quizzes keep the draft pools and stay off the practice group', fu
   assert.ok(!manifest.quizzes.some(function (item) {
     return item.objective === 'yifa_to_mixed_sentence_pick' ||
       item.objective === 'mixed_sentence_to_yifa_classification' ||
-      item.objective === 'yifa_to_yue_example' ||
       item.objective === 'yifa_to_spoken_target' ||
       item.objective === 'name_to_spoken_target' ||
       item.objective === 'form_familiarity' ||
       item.objective === 'handwriting_shadowing' ||
       item.objective === 'yifa_grid_memory_palace';
   }));
-  const live = manifest.quizzes.filter(function (item) { return item.quiz_id === 'q58-goku-passage-yifa-to-scene-v1'; });
+  const live = manifest.quizzes.filter(function (item) { return item.quiz_id === 'yifa-to-yue-example-goku-v1'; });
   assert.strictEqual(live.length, 1);
-  assert.strictEqual(live[0].objective, 'passage_yifa_to_scene');
+  assert.strictEqual(live[0].objective, 'yifa_to_yue_example');
   assert.strictEqual(live[0].chunk_id, 1);
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/pronunciation-contrast-aru-v1.json')));
   assert.ok(!manifest.quizzes.some(function (item) { return item.quiz_id === 'pronunciation-contrast-aru-v1'; }));
@@ -377,14 +376,14 @@ test('ten pick quizzes keep the draft pools and stay off the practice group', fu
   assert.strictEqual(QuizRunner.MIXED_PICK_FAIL_MESSAGE, FAIL);
   assert.strictEqual(QuizRunner.MIXED_PICK_SENSE_LABEL, '譯法');
   assert.ok(read('js/group.js').indexOf(TITLE) !== -1);
-  assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261220q58') !== -1);
+  assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261220q36goku') !== -1);
   ['js/group.js', 'group.html', 'index.html', 'stats.html'].forEach(function (rel) {
     const src = read(rel);
-    if (rel === 'group.html') assert.ok(src.indexOf('20261220q58') !== -1, rel);
+    if (rel === 'group.html') assert.ok(src.indexOf('20261220q36goku') !== -1, rel);
     else assert.ok(src.indexOf(CACHE) !== -1, rel);
     assert.strictEqual(src.split(CACHE).join('').indexOf('20261208q37pick'), -1, rel);
   });
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220q58') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220q36goku') !== -1);
   assert.ok(read('js/group.js').indexOf("return '?v=" + CACHE + "'") !== -1);
   assert.ok(read('css/app.css').indexOf('.choice { text-align: left; width: 100%; white-space: normal; }') !== -1);
 });

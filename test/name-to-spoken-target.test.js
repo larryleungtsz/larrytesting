@@ -443,7 +443,7 @@ test('the shipped Q35 quiz keeps the locked name, instruction, and filename', fu
   assert.deepStrictEqual(manifest.quizzes.filter(function (row) {
     return row.objective === 'pronunciation_contrast';
   }).map(function (row) { return row.quiz_id; }), []);
-  assert.deepStrictEqual(manifest.quizzes.map(function (row) { return row.quiz_id; }), ['q58-goku-passage-yifa-to-scene-v1']);
+  assert.deepStrictEqual(manifest.quizzes.map(function (row) { return row.quiz_id; }), ['yifa-to-yue-example-goku-v1']);
   [
     'pronunciation-contrast-goku-v1',
     'pronunciation-contrast-semai-v1',
@@ -469,7 +469,7 @@ test('the shipped Q35 quiz keeps the locked name, instruction, and filename', fu
     }).length > 0;
   });
   due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
-  assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), ['q58-goku-passage-yifa-to-scene-v1']);
+  assert.deepStrictEqual(due.map(function (row) { return row.quiz_id; }), ['yifa-to-yue-example-goku-v1']);
   [
     'q37-goku-mixed-classify-v1',
     'q37-semai-mixed-classify-v1',
@@ -516,6 +516,11 @@ test('the shipped Q35 quiz keeps the locked name, instruction, and filename', fu
     'yifa-to-yue-example-miotoshiteshimau-v1',
   ].forEach(function (id) {
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
+    if (id === 'yifa-to-yue-example-goku-v1') {
+      assert.ok(manifest.quizzes.some(function (row) { return row.quiz_id === id; }), id);
+      assert.ok(due.some(function (row) { return row.quiz_id === id; }), id);
+      return;
+    }
     assert.ok(!manifest.quizzes.some(function (row) { return row.quiz_id === id; }), id);
     assert.ok(!due.some(function (row) { return row.quiz_id === id; }), id);
   });
