@@ -19,8 +19,8 @@
       : Promise.resolve();
   const [groupsRes, manifestRes, scheduleRes] = await Promise.all([
     fetch('data/groups.json'),
-    fetch('data/manifest.json?v=20261219q54only'),
-    fetch('data/schedule.json?v=20261219q54only'),
+    fetch('data/manifest.json?v=20261220q55'),
+    fetch('data/schedule.json?v=20261220q55'),
     syncReady,
   ]);
   const groupsData = await groupsRes.json();
@@ -51,6 +51,7 @@
   const SOUNDING_SPLIT_LINK_HEADING = 'sounding 短描述 → sounding split 連線';
   const SOUNDING_SPLIT_CHOICE_HEADING = '完整 sounding 物件描述 → 完整 sounding split';
   const SOUNDING_SPEAK_HEADING = 'sounding mnemonic → 讀出日文';
+  const COMBINED_SOUNDING_BUBBLES_HEADING = 'combined image → sounding 短描述 bubbles';
   const HEAR_TAP_HEADING = '聽到就撳';
   const LISTEN_SEQUENCE_HEADING = '聽 Sequence Training';
   const TYPE3_HEADING = '極く';
@@ -100,6 +101,7 @@
     else if (quiz && quiz.objective === 'sounding_short_to_sounding_split_link') titleEl.textContent = SOUNDING_SPLIT_LINK_HEADING;
     else if (quiz && quiz.objective === 'sounding_object_description_to_sounding_split') titleEl.textContent = SOUNDING_SPLIT_CHOICE_HEADING;
     else if (quiz && quiz.objective === 'sounding_mnemonic_to_spoken_japanese') titleEl.textContent = SOUNDING_SPEAK_HEADING;
+    else if (quiz && quiz.objective === 'combined_image_to_sounding_short_bubbles') titleEl.textContent = COMBINED_SOUNDING_BUBBLES_HEADING;
     else if (quiz && quiz.objective === 'hear_and_tap') titleEl.textContent = HEAR_TAP_HEADING;
     else if (quiz && quiz.objective === 'listen_sequence_training') titleEl.textContent = LISTEN_SEQUENCE_HEADING;
     else if (quiz && quiz.objective === 'type3_same_utterance') titleEl.textContent = type3Heading(quiz);
@@ -445,6 +447,7 @@
       else if (objectiveLabel === 'sounding_short_to_sounding_split_link') objectiveLabel = SOUNDING_SPLIT_LINK_HEADING;
       else if (objectiveLabel === 'sounding_object_description_to_sounding_split') objectiveLabel = SOUNDING_SPLIT_CHOICE_HEADING;
       else if (objectiveLabel === 'sounding_mnemonic_to_spoken_japanese') objectiveLabel = SOUNDING_SPEAK_HEADING;
+      else if (objectiveLabel === 'combined_image_to_sounding_short_bubbles') objectiveLabel = COMBINED_SOUNDING_BUBBLES_HEADING;
       else if (objectiveLabel === 'hear_and_tap') objectiveLabel = HEAR_TAP_HEADING;
       else if (objectiveLabel === 'listen_sequence_training') objectiveLabel = LISTEN_SEQUENCE_HEADING;
       else if (objectiveLabel === 'type3_same_utterance') objectiveLabel = type3Heading(item.meta);
@@ -536,13 +539,14 @@
     if (file.indexOf('q44-hear-tap-') !== -1) return '?v=20261216q7step';
     if (file.indexOf('q9-goku-type3-') !== -1 || (file.indexOf('q9-') !== -1 && file.indexOf('-type3-') !== -1)) return '?v=20261216q7step';
     if (file.indexOf('q46-listen-sequence-') !== -1) return '?v=20261216q7step';
-    if (file.indexOf('q47-goku-native-meaning-to-meaning-object-') !== -1) return '?v=20261219q54only';
-    if (file.indexOf('q49-goku-sounding-mnemonic-to-combined-image-') !== -1) return '?v=20261219q54only';
-    if (file.indexOf('q50-goku-combined-image-to-meaning-object-') !== -1) return '?v=20261219q54only';
-    if (file.indexOf('q51-goku-yifa-to-meaning-object-link-') !== -1) return '?v=20261219q54only';
-    if (file.indexOf('q52-goku-sounding-short-to-sounding-split-link-') !== -1) return '?v=20261219q54only';
-    if (file.indexOf('q53-goku-sounding-object-description-to-sounding-split-') !== -1) return '?v=20261219q54only';
-    if (file.indexOf('q54-goku-sounding-mnemonic-to-spoken-japanese-') !== -1) return '?v=20261219q54only';
+    if (file.indexOf('q47-goku-native-meaning-to-meaning-object-') !== -1) return '?v=20261220q55';
+    if (file.indexOf('q49-goku-sounding-mnemonic-to-combined-image-') !== -1) return '?v=20261220q55';
+    if (file.indexOf('q50-goku-combined-image-to-meaning-object-') !== -1) return '?v=20261220q55';
+    if (file.indexOf('q51-goku-yifa-to-meaning-object-link-') !== -1) return '?v=20261220q55';
+    if (file.indexOf('q52-goku-sounding-short-to-sounding-split-link-') !== -1) return '?v=20261220q55';
+    if (file.indexOf('q53-goku-sounding-object-description-to-sounding-split-') !== -1) return '?v=20261220q55';
+    if (file.indexOf('q54-goku-sounding-mnemonic-to-spoken-japanese-') !== -1) return '?v=20261220q55';
+    if (file.indexOf('q55-goku-combined-image-to-sounding-short-bubbles-') !== -1) return '?v=20261220q55';
     if (file.indexOf('sounding-roji-') !== -1 || file.indexOf('sounding-chashu-shittori-') !== -1) return '?v=20261216q7step';
     if (file.indexOf('shadow-05-roji-') !== -1 || file.indexOf('shadow-05-chashu-shittori-') !== -1) return '?v=20261216q7step';
     return '';
@@ -728,6 +732,7 @@
       firstObjective === 'sounding_short_to_sounding_split_link' ||
       firstObjective === 'sounding_object_description_to_sounding_split' ||
       firstObjective === 'sounding_mnemonic_to_spoken_japanese' ||
+      firstObjective === 'combined_image_to_sounding_short_bubbles' ||
       firstObjective === 'hear_and_tap' ||
       firstObjective === 'type3_same_utterance'
     ) {

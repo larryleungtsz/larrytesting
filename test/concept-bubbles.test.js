@@ -64,9 +64,11 @@ const CHUNKS = [
 const Q43_IDS = CHUNKS.map(function (row) { return 'q43-concept-bubbles-' + row[0] + '-v1'; });
 const LIVE_IDS = [
   'q54-goku-sounding-mnemonic-to-spoken-japanese-v1',
+  'q55-goku-combined-image-to-sounding-short-bubbles-v1',
 ];
 const DUE_IDS = [
   'q54-goku-sounding-mnemonic-to-spoken-japanese-v1',
+  'q55-goku-combined-image-to-sounding-short-bubbles-v1',
 ];
 const OFF = [
   'q39-cloze-speak-chunk-goku-v1',
@@ -290,6 +292,7 @@ test('ten Q43 quizzes stay on disk and off the practice group', function () {
     'sounding_short_to_sounding_split_link',
     'sounding_object_description_to_sounding_split',
     'sounding_mnemonic_to_spoken_japanese',
+    'combined_image_to_sounding_short_bubbles',
   ]);
   Q43_IDS.forEach(function (id) {
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
@@ -576,10 +579,10 @@ test('iPhone Chrome cache, tap target, and floating 唔啱 style are in the prac
   const css = read('css/app.css');
   const groupJs = read('js/group.js');
   assert.ok(groupHtml.indexOf('viewport-fit=cover') !== -1);
-  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261219q54only') !== -1);
-  assert.ok(groupHtml.indexOf('css/app.css?v=20261219q54only') !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261220q55') !== -1);
+  assert.ok(groupHtml.indexOf('css/app.css?v=20261220q55') !== -1);
   assert.ok(groupHtml.indexOf(PREVIOUS_CACHE) === -1);
-  assert.ok(groupJs.indexOf('data/manifest.json?v=20261219q54only') !== -1);
+  assert.ok(groupJs.indexOf('data/manifest.json?v=20261220q55') !== -1);
   assert.ok(groupJs.indexOf("file.indexOf('q43-concept-bubbles-') !== -1") !== -1);
   assert.ok(groupJs.indexOf("quiz.objective === 'concept_bubbles'") !== -1);
   assert.ok(groupJs.indexOf("firstObjective === 'concept_bubbles'") !== -1);

@@ -207,6 +207,9 @@
     ],
     "sounding_mnemonic_to_spoken_japanese": [
       "T01"
+    ],
+    "combined_image_to_sounding_short_bubbles": [
+      "T01"
     ]
   },
   "passage_schedule": {
