@@ -23,7 +23,7 @@ const Q51_ID = 'q51-goku-yifa-to-meaning-object-link-v1';
 const Q52_ID = 'q52-goku-sounding-short-to-sounding-split-link-v1';
 const Q53_ID = 'q53-goku-sounding-object-description-to-sounding-split-v1';
 const Q47_ID = 'q47-goku-native-meaning-to-meaning-object-v1';
-const CACHE = '20261221t4t6';
+const CACHE = '20261221semai';
 const PREVIOUS_CACHE = '20261219q53';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const TITLE = 'sounding mnemonic → 讀出日文';
@@ -354,7 +354,7 @@ test('極く Q54 stays on disk and off the practice list beside Q58, and Q47 sta
   const q54Files = fs.readdirSync(path.join(root, 'data/quizzes')).filter(function (name) {
     return name.indexOf('q54-') === 0;
   });
-  assert.deepStrictEqual(q54Files, [QUIZ_ID + '.json']);
+  assert.deepStrictEqual(q54Files.slice().sort(), [QUIZ_ID + '.json', 'q54-semai-sounding-mnemonic-to-spoken-japanese-v1.json'].sort());
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + PREVIOUS_CACHE) === -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q54-goku-sounding-mnemonic-to-spoken-japanese-') !== -1") !== -1);

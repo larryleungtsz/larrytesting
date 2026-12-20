@@ -1,0 +1,27 @@
+{
+  "quiz_id": "example-listen-roji-2-v1",
+  "objective": "example_sentences_listening",
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 2,
+    "text": "狭い"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽例句。",
+      "audio": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/4387073d306d70e55ba3e23aac6af7a09ead51e2/audio/chunk-example-semai.mp3",
+      "self_check": true,
+      "l1": "1. 呢條巷好窄。\n2. 店裏好窄，但坐得舒服。\n3. 入咗窄門口就見到座位。",
+      "gloss": "1. 呢條巷好窄。\n2. 店裏好窄，但坐得舒服。\n3. 入咗窄門口就見到座位。"
+    }
+  ],
+  "feedback": {
+    "on_tick": "pass",
+    "on_cross": "retry"
+  },
+  "example_l1": "1. 呢條巷好窄。\n2. 店裏好窄，但坐得舒服。\n3. 入咗窄門口就見到座位。",
+  "example_sentences": "1. 狭い路地です。\n2. 店内は狭いけれど居心地が良い。\n3. 狭い入口を入ると席が並んでいる。"
+}

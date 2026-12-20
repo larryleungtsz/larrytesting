@@ -1,0 +1,169 @@
+{
+  "quiz_id": "q50-semai-combined-image-to-meaning-object-v1",
+  "objective": "combined_image_to_meaning_object",
+  "official_objective_id": null,
+  "objective_status": "未鎖",
+  "objective_note": "官方 objective id 未定。combined_image_to_meaning_object 只係測試站 runner 內部鍵，唔好當成官方 id。",
+  "q_number": "Q50",
+  "question_number": 50,
+  "title": "combined image → 意思物件",
+  "question_title": "combined image → 意思物件",
+  "direction": "combined image → 意思物件",
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "page_count": 2,
+  "one_chunk_one_item": true,
+  "not_written_to_chunk_quiz_objectives": true,
+  "not_written_to_notion": true,
+  "not_written_to_official_cqo": true,
+  "not_written_to_lucid": true,
+  "not_written_to_miro": true,
+  "not_published_prod_site": true,
+  "soft_test_site_only": true,
+  "chunk": {
+    "id": 2,
+    "text": "狭い",
+    "name": "狭い",
+    "roman": "semai",
+    "show_on_question": false
+  },
+  "unit": "one_chunk_one_question",
+  "show_target_language": false,
+  "show_translation_bubbles": false,
+  "screen": {
+    "layout": "two_slides",
+    "slide_1": "combined image with the meaning-object hotspot already drawn",
+    "slide_2": "bubble_space",
+    "show_chunk": false,
+    "show_target_language": false,
+    "note": "Slide 1 出示狭い結合圖同已畫好嘅意思物件熱區，說明留空，掣係「已記住張圖」。學習者唔使撳圖。Slide 2 只有概念 bubbles，冇目標語，冇譯法 bubble。"
+  },
+  "instruction": "請撳相關嘅概念",
+  "slides": [
+    {
+      "slide": 1,
+      "type": "palace_hotspot_preview",
+      "role": "show_meaning_object_before_bubbles",
+      "instruction": "",
+      "instruction_shown": false,
+      "image": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/semai-combined-v1.jpeg",
+      "image_source": "Q49 and Q3 semai-combined-v1.jpeg",
+      "show_hotspot": true,
+      "hotspot_already_drawn": true,
+      "learner_taps_hotspot": false,
+      "picture_tap_grades": false,
+      "picture_tap_advances": false,
+      "show_chunk_text": false,
+      "show_chunk": false,
+      "hotspot_source": "meaning-object-roji-2-v1",
+      "hotspot": {
+        "left": 0,
+        "top": 0,
+        "width": 49.71,
+        "height": 88.54,
+        "unit": "percent"
+      },
+      "button": "已記住張圖",
+      "on_button": "go_to_slide_2"
+    },
+    {
+      "slide": 2,
+      "type": "concept_bubbles",
+      "instruction": "請撳相關嘅概念",
+      "show_target_language": false,
+      "show_image": false,
+      "shuffle": true,
+      "order_fixed": false,
+      "bubble_count": 7,
+      "correct_count": 4,
+      "distractor_count": 3,
+      "translation_bubble_count": 0,
+      "bubbles": [
+        {
+          "id": "b1",
+          "text": "兩面極度靠近",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "狭い",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "b2",
+          "text": "夾縫寬度僅能容下一個掌心",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "狭い",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "b3",
+          "text": "垂直混凝土牆壁",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "狭い",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "b4",
+          "text": "一把被壓得扁扁的量尺",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "狭い",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "b5",
+          "text": "一個鎖頭連結環",
+          "correct": false,
+          "role": "distractor",
+          "source_chunk": "路地の",
+          "source_chunk_id": 3
+        },
+        {
+          "id": "b6",
+          "text": "一根白皙的手指",
+          "correct": false,
+          "role": "distractor",
+          "source_chunk": "ひっそりと",
+          "source_chunk_id": 5
+        },
+        {
+          "id": "b7",
+          "text": "空掌向上",
+          "correct": false,
+          "role": "distractor",
+          "source_chunk": "ある",
+          "source_chunk_id": 6
+        }
+      ],
+      "correct_texts": [
+        "兩面極度靠近",
+        "夾縫寬度僅能容下一個掌心",
+        "垂直混凝土牆壁",
+        "一把被壓得扁扁的量尺"
+      ],
+      "excluded_translation_texts": [
+        "窄（空間）",
+        "係一間…舖，"
+      ],
+      "interaction": {
+        "check_timing": "immediate_on_tap",
+        "submit_button": false,
+        "on_correct_tap": "bubble_disappears",
+        "on_all_correct_tapped": "go_to_next_question",
+        "on_wrong_tap": "bubble_stays",
+        "wrong_message": "唔啱",
+        "wrong_message_placement": "floating_at_bottom",
+        "on_wrong_do_not_reveal_answer": true
+      }
+    }
+  ],
+  "notes": [
+    "一次一題。只出狭い。",
+    "方向係 combined image → 意思物件。",
+    "Slide 1 出示成張狭い結合圖，意思物件熱區已經畫出嚟。說明留空。唔顯示「狭い」。撳圖唔計分，亦唔會去下一頁。掣係「已記住張圖」。",
+    "Slide 2 跟 Q43 concept bubbles，但冇目標語，亦冇譯法 bubble。唔包括「窄（空間）」，亦唔包括「係一間…舖，」。",
+    "說明恰好係「請撳相關嘅概念」。一撳就核對，冇提交掣。撳中正解，嗰粒 bubble 消失。全部正解都撳完，去下一題。撳錯，嗰粒 bubble 留低，底部浮出「唔啱」，唔會揭曉邊粒先啱。"
+  ]
+}

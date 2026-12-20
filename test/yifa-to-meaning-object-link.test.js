@@ -18,7 +18,7 @@ const QUIZ_ID = 'q51-goku-yifa-to-meaning-object-link-v1';
 const Q49_ID = 'q49-goku-sounding-mnemonic-to-combined-image-v1';
 const Q50_ID = 'q50-goku-combined-image-to-meaning-object-v1';
 const Q47_ID = 'q47-goku-native-meaning-to-meaning-object-v1';
-const CACHE = '20261221t4t6';
+const CACHE = '20261221semai';
 const PREVIOUS_CACHE = '20261220tgap';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const TITLE = 'passage 譯法 → Meaning object 連線';
@@ -326,7 +326,7 @@ test('極く Q51 is on the practice group beside Q59', function () {
   const q51Files = fs.readdirSync(path.join(root, 'data/quizzes')).filter(function (name) {
     return name.indexOf('q51-') === 0;
   });
-  assert.deepStrictEqual(q51Files, [QUIZ_ID + '.json']);
+  assert.deepStrictEqual(q51Files.slice().sort(), [QUIZ_ID + '.json', 'q51-semai-yifa-to-meaning-object-link-v1.json'].sort());
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + PREVIOUS_CACHE) === -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q51-goku-yifa-to-meaning-object-link-') !== -1") !== -1);

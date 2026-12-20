@@ -18,7 +18,7 @@ const Schedule = require(path.join(root, 'js/schedule.js'));
 const QUIZ_ID = 'q55-goku-combined-image-to-sounding-short-bubbles-v1';
 const Q54_ID = 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1';
 const Q47_ID = 'q47-goku-native-meaning-to-meaning-object-v1';
-const CACHE = '20261221t4t6';
+const CACHE = '20261221semai';
 const PREVIOUS_CACHE = '20261219q54only';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const INTERNAL_LABEL = 'combined image → sounding 短描述 bubbles';
@@ -326,7 +326,7 @@ test('Q55 is registered beside unchanged Q54, and unloaded quizzes stay off', fu
   const q55Files = fs.readdirSync(path.join(root, 'data/quizzes')).filter(function (name) {
     return name.indexOf('q55-') === 0;
   });
-  assert.deepStrictEqual(q55Files, [QUIZ_ID + '.json']);
+  assert.deepStrictEqual(q55Files.slice().sort(), [QUIZ_ID + '.json', 'q55-semai-combined-image-to-sounding-short-bubbles-v1.json'].sort());
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q55-goku-combined-image-to-sounding-short-bubbles-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf("quiz.objective === 'combined_image_to_sounding_short_bubbles'") !== -1);

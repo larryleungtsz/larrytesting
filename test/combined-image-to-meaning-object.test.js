@@ -18,7 +18,7 @@ const Schedule = require(path.join(root, 'js/schedule.js'));
 const QUIZ_ID = 'q50-goku-combined-image-to-meaning-object-v1';
 const Q49_ID = 'q49-goku-sounding-mnemonic-to-combined-image-v1';
 const Q47_ID = 'q47-goku-native-meaning-to-meaning-object-v1';
-const CACHE = '20261221t4t6';
+const CACHE = '20261221semai';
 const PREVIOUS_CACHE = '20261218q49btn';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const TITLE = 'combined image → 意思物件';
@@ -303,7 +303,7 @@ test('極く Q50 stays on disk and off the practice group beside Q54', function 
   const q50Files = fs.readdirSync(path.join(root, 'data/quizzes')).filter(function (name) {
     return name.indexOf('q50-') === 0;
   });
-  assert.deepStrictEqual(q50Files, [QUIZ_ID + '.json']);
+  assert.deepStrictEqual(q50Files.slice().sort(), [QUIZ_ID + '.json', 'q50-semai-combined-image-to-meaning-object-v1.json'].sort());
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q50-goku-combined-image-to-meaning-object-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf("quiz.objective === 'combined_image_to_meaning_object'") !== -1);

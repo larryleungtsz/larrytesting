@@ -45,6 +45,12 @@ header h1 { font-size: 1.35rem; margin: 0; }
   color: inherit;
 }
 .group-card:hover { border-color: var(--accent); }
+button.group-card {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
 .group-card-title { font-size: 1.1rem; font-weight: 600; }
 .group-due-mark {
   color: var(--ok);

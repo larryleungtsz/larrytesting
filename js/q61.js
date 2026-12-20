@@ -77,7 +77,8 @@
     spec = spec || {};
     var stamp = formatHktStamp(spec.at || new Date());
     var ext = spec.ext || recordingExtension(spec.mimeType);
-    return Q_NUMBER + '_' + CHUNK_NAME + '_' + stamp + '_HKT.' + ext;
+    var chunkName = spec.chunkName || CHUNK_NAME;
+    return Q_NUMBER + '_' + chunkName + '_' + stamp + '_HKT.' + ext;
   }
 
   function bytesToBase64(bytes) {
@@ -145,7 +146,7 @@
         var payload = {
           filename: filename,
           chunk: take.chunkName == null ? CHUNK_NAME : String(take.chunkName),
-          quiz_id: QUIZ_ID,
+          quiz_id: take.quizId || QUIZ_ID,
           time_hkt: timeHkt,
           audio: audio,
           q_number: Q_NUMBER,
@@ -183,11 +184,38 @@
     }
   }
 
+  function quizImage(quiz) {
+    if (quiz && quiz.image) return String(quiz.image);
+    if (quiz && quiz.slides && quiz.slides[0] && quiz.slides[0].image) return String(quiz.slides[0].image);
+    return IMAGE;
+  }
+
+  function quizHotspot(quiz) {
+    if (quiz && quiz.hotspot) return quiz.hotspot;
+    if (quiz && quiz.slides && quiz.slides[0] && quiz.slides[0].hotspot) return quiz.slides[0].hotspot;
+    return HOTSPOT;
+  }
+
+  function quizChunkName(quiz) {
+    if (quiz && quiz.chunk && quiz.chunk.name) return String(quiz.chunk.name);
+    if (quiz && quiz.chunk && quiz.chunk.text) return String(quiz.chunk.text);
+    return CHUNK_NAME;
+  }
+
+  function quizIdOf(quiz) {
+    if (quiz && quiz.quiz_id) return String(quiz.quiz_id);
+    return QUIZ_ID;
+  }
+
   function run(quiz, root, hooks) {
     hooks = hooks || {};
     var slide = 1;
     var recorder = null;
     var finished = false;
+    var image = quizImage(quiz);
+    var hotspot = quizHotspot(quiz);
+    var chunkName = quizChunkName(quiz);
+    var quizId = quizIdOf(quiz);
 
     function finishPass() {
       if (finished) return;
@@ -215,7 +243,7 @@
       slide = 1;
       var wrap = el('div', 'tap-wrap q61-preview');
       var img = document.createElement('img');
-      img.src = IMAGE;
+      img.src = image;
       img.alt = '';
       img.className = 'tap-img';
       img.draggable = false;
@@ -223,10 +251,10 @@
       img.height = 1536;
       wrap.appendChild(img);
       var box = el('div', 'hotspot-hint q61-hotspot');
-      box.style.left = HOTSPOT.left + '%';
-      box.style.top = HOTSPOT.top + '%';
-      box.style.width = HOTSPOT.width + '%';
-      box.style.height = HOTSPOT.height + '%';
+      box.style.left = hotspot.left + '%';
+      box.style.top = hotspot.top + '%';
+      box.style.width = hotspot.width + '%';
+      box.style.height = hotspot.height + '%';
       wrap.appendChild(box);
       root.appendChild(wrap);
       var remember = el('button', 'btn btn-primary q61-remember', REMEMBER_LABEL);
@@ -366,8 +394,9 @@
               finishedTake = {
                 blob: blob,
                 mimeType: mimeType,
-                chunkName: CHUNK_NAME,
-                filename: recordingFilename({ mimeType: mimeType }),
+                chunkName: chunkName,
+                quizId: quizId,
+                filename: recordingFilename({ mimeType: mimeType, chunkName: chunkName }),
               };
               hasTake = true;
               showSubmit();

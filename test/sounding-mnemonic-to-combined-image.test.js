@@ -17,7 +17,7 @@ const Schedule = require(path.join(root, 'js/schedule.js'));
 
 const QUIZ_ID = 'q49-goku-sounding-mnemonic-to-combined-image-v1';
 const Q47_ID = 'q47-goku-native-meaning-to-meaning-object-v1';
-const CACHE = '20261221t4t6';
+const CACHE = '20261221semai';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const INSTRUCTION = '請點圖中相應既物件';
 const PROMPT_GO = '綠色尖耳哥布林';
@@ -317,7 +317,7 @@ test('極く Q49 stays on disk and off the practice group beside Q54', function 
   const q49Files = fs.readdirSync(path.join(root, 'data/quizzes')).filter(function (name) {
     return name.indexOf('q49-') === 0;
   });
-  assert.deepStrictEqual(q49Files, [QUIZ_ID + '.json']);
+  assert.deepStrictEqual(q49Files.slice().sort(), [QUIZ_ID + '.json', 'q49-semai-sounding-mnemonic-to-combined-image-v1.json'].sort());
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q49-goku-sounding-mnemonic-to-combined-image-') !== -1") !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
