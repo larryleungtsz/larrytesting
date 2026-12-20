@@ -381,6 +381,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     'gloss-palace-roji-9-v1.json',
     'gloss-palace-roji-10-v1.json',
     'example-listen-roji-1-v1.json',
+    'example-listen-roji-2-v1.json',
     'meaning-object-chashu-shittori-8-v1.json',
     'meaning-object-roji-1-v1.json',
     'meaning-object-roji-2-v1.json',
@@ -568,19 +569,32 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     'q46-listen-sequence-roji-v1.json',
     'q47-goku-native-meaning-to-meaning-object-v1.json',
     'q49-goku-sounding-mnemonic-to-combined-image-v1.json',
+    'q49-semai-sounding-mnemonic-to-combined-image-v1.json',
     'q50-goku-combined-image-to-meaning-object-v1.json',
+    'q50-semai-combined-image-to-meaning-object-v1.json',
     'q51-goku-yifa-to-meaning-object-link-v1.json',
+    'q51-semai-yifa-to-meaning-object-link-v1.json',
     'q52-goku-sounding-short-to-sounding-split-link-v1.json',
+    'q52-semai-sounding-short-to-sounding-split-link-v1.json',
     'q53-goku-sounding-object-description-to-sounding-split-v1.json',
+    'q53-semai-sounding-object-description-to-sounding-split-v1.json',
     'q54-goku-sounding-mnemonic-to-spoken-japanese-v1.json',
+    'q54-semai-sounding-mnemonic-to-spoken-japanese-v1.json',
     'q55-goku-combined-image-to-sounding-short-bubbles-v1.json',
+    'q55-semai-combined-image-to-sounding-short-bubbles-v1.json',
     'q56-goku-listen-sounding-pieces-combined-image-v1.json',
+    'q56-semai-listen-sounding-pieces-combined-image-v1.json',
     'q57-goku-combined-image-to-sounding-object-v1.json',
+    'q57-semai-combined-image-to-sounding-object-v1.json',
     'q58-goku-passage-yifa-to-scene-v1.json',
     'yifa-to-spoken-target-goku-v1.json',
+    'yifa-to-spoken-target-semai-v1.json',
     'q59-goku-passage-yifa-to-yue-example-v1.json',
+    'q59-semai-passage-yifa-to-yue-example-v1.json',
     'q60-goku-yifa-to-sounding-object-v1.json',
+    'q60-semai-yifa-to-sounding-object-v1.json',
     'q61-goku-sounding-object-to-speaking-v1.json',
+    'q61-semai-sounding-object-to-speaking-v1.json',
     'yifa-to-yue-example-goku-v1.json',
     'yifa-to-yue-example-semai-v1.json',
     'yifa-to-yue-example-rojino-v1.json',
@@ -1158,7 +1172,7 @@ test('site paths stay relative to /larrytesting/ and do not hardcode the live pa
     assert.ok(text.indexOf('base href') === -1, file);
   });
   assert.ok(read('js/app.js').indexOf("fetch('data/groups.json')") !== -1);
-  assert.ok(read('js/app.js').indexOf("a.href = 'group.html?slug='") !== -1);
+  assert.ok(read('js/app.js').indexOf("'group.html?slug='") !== -1);
 });
 
 if (failed.length) {

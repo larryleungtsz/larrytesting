@@ -406,9 +406,14 @@
     return cur;
   }
 
-  function getPracticeSlot(groupSlug) {
+  function practiceSlotKey(groupSlug, chunkId) {
+    if (chunkId == null || chunkId === '' || (chunkId | 0) === 1) return groupSlug;
+    return groupSlug + ':' + (chunkId | 0);
+  }
+
+  function getPracticeSlot(groupSlug, chunkId) {
     const all = loadAll();
-    return all.practiceSlots[groupSlug] || emptyPracticeSlot();
+    return all.practiceSlots[practiceSlotKey(groupSlug, chunkId)] || emptyPracticeSlot();
   }
 
   /**
@@ -419,9 +424,10 @@
    * Existing T1–T3 sequence numbers stay 1–53, so stored progress for
    * those slots is kept when T4–T6 are appended.
    */
-  function markPracticeSequenceStep(groupSlug, sequence, slot, slotSequences, nowIso) {
+  function markPracticeSequenceStep(groupSlug, sequence, slot, slotSequences, nowIso, chunkId) {
     const all = loadAll();
-    const cur = copyPracticeSlot(all.practiceSlots[groupSlug] || emptyPracticeSlot());
+    const key = practiceSlotKey(groupSlug, chunkId);
+    const cur = copyPracticeSlot(all.practiceSlots[key] || emptyPracticeSlot());
     const seq = sequence | 0;
     if (seq && cur.completedSequences.indexOf(seq) === -1) {
       cur.completedSequences.push(seq);
@@ -445,7 +451,7 @@
       if (slot === 'T6' && !cur.t6FinishedAt) cur.t6FinishedAt = stamp;
     }
     cur.updatedAt = stamp;
-    all.practiceSlots[groupSlug] = cur;
+    all.practiceSlots[key] = cur;
     saveAll(all);
     return cur;
   }
@@ -465,6 +471,7 @@
     getSentenceUnit,
     getPracticeSlot,
     markPracticeSequenceStep,
+    practiceSlotKey,
     chunkKey,
     sentenceUnitKey,
     markPassed,

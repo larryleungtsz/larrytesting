@@ -2455,7 +2455,8 @@
     (slide.distractor_pool || []).forEach(function (chunkRow) {
       if (!chunkRow) return;
       var name = chunkRow.chunk != null ? String(chunkRow.chunk) : '';
-      if (name === '極く') return;
+      var targetChunk = quiz && quiz.chunk && quiz.chunk.text ? String(quiz.chunk.text) : '極く';
+      if (name === targetChunk) return;
       var pieces = [];
       (Array.isArray(chunkRow.pieces) ? chunkRow.pieces : []).forEach(function (piece) {
         if (!piece || piece.text == null || String(piece.text) === '') return;
@@ -2615,7 +2616,7 @@
         n: item.n,
       };
     });
-    if (quiz && quiz.quiz_id === HEAR_TAP_LISTEN_QUIZ_ID) {
+    if (quiz && (quiz.quiz_id === HEAR_TAP_LISTEN_QUIZ_ID || (typeof quiz.chunk_audio === 'string' && quiz.chunk_audio.trim()))) {
       slides.unshift({
         type: 'hear_tap_listen',
         audio: hearTapChunkAudio(quiz),
@@ -2841,7 +2842,11 @@
         return;
       }
       if (chunkRow.never_draw === true) return;
-      if (name === '奥に' || name === '極く' || key === 'okuni' || key === 'goku') return;
+      var neverDraw = quiz && quiz.sampling && Array.isArray(quiz.sampling.never_draw)
+        ? quiz.sampling.never_draw
+        : ['奥に', '極く'];
+      if (neverDraw.indexOf(name) !== -1) return;
+      if (name === '奥に' || key === 'okuni') return;
       eligible.push({
         id: key,
         chunk: name,
@@ -2858,6 +2863,12 @@
       if (parsed.length) counts = parsed;
     }
     var extraCount = counts[Math.floor(rand() * counts.length)];
+    var requiredKeys = {};
+    raw.forEach(function (chunkRow) {
+      if (chunkRow && chunkRow.required === true && chunkRow.id != null) {
+        requiredKeys[String(chunkRow.id)] = true;
+      }
+    });
     var shuffled = soundingMeaningShuffle(eligible, rand);
     var picked = [];
     var pickedIds = {};
@@ -2865,6 +2876,8 @@
       if (picked.length >= extraCount) return;
       var blocked = picked.some(function (chosen) {
         return soundingSplitChunksConflict(chosen.id, row.id);
+      }) || Object.keys(requiredKeys).some(function (key) {
+        return soundingSplitChunksConflict(key, row.id);
       });
       if (blocked) return;
       picked.push(row);
@@ -2912,12 +2925,17 @@
     var source = quiz && Array.isArray(quiz.distractor_pool) && quiz.distractor_pool.length
       ? quiz.distractor_pool
       : SOUNDING_SPLIT_CHOICE_POOL;
+    var correct = quiz && quiz.correct != null && String(quiz.correct) !== ''
+      ? String(quiz.correct)
+      : SOUNDING_SPLIT_CHOICE_CORRECT;
     var pool = [];
     var seen = {};
     source.forEach(function (item) {
       var text = soundingSplitChoiceText(item);
       if (!text || text.indexOf('/') !== -1 || text.indexOf('／') !== -1) return;
-      if (text === SOUNDING_SPLIT_CHOICE_CORRECT || text === '哥／拳' || text === '哥' || text === '拳') return;
+      if (text === correct || text === SOUNDING_SPLIT_CHOICE_CORRECT && correct === SOUNDING_SPLIT_CHOICE_CORRECT) return;
+      if (correct === SOUNDING_SPLIT_CHOICE_CORRECT && (text === '哥／拳' || text === '哥' || text === '拳')) return;
+      if (correct === '蛇賣' && (text === '蛇／賣' || text === '蛇' || text === '賣')) return;
       if (seen[text]) return;
       seen[text] = true;
       pool.push(text);
@@ -5039,7 +5057,7 @@
       if (quizId.indexOf('shadow-05-') !== 0) return;
       if (filename.indexOf('Q7_') !== 0) return;
     } else if (isQ54) {
-      if (quizId.indexOf('q54-goku-sounding-mnemonic-to-spoken-japanese-') !== 0) return;
+      if (quizId.indexOf('q54-') !== 0 || quizId.indexOf('-sounding-mnemonic-to-spoken-japanese-') === -1) return;
       if (filename.indexOf('Q54_') !== 0) return;
     } else {
       if (quizId.indexOf('name-to-spoken-target-') !== 0) return;

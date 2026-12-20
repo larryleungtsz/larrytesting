@@ -371,7 +371,7 @@ test('極く Q52 stays on disk and off the practice group beside Q54', function 
   const q52Files = fs.readdirSync(path.join(root, 'data/quizzes')).filter(function (name) {
     return name.indexOf('q52-') === 0;
   });
-  assert.deepStrictEqual(q52Files, [QUIZ_ID + '.json']);
+  assert.deepStrictEqual(q52Files.slice().sort(), [QUIZ_ID + '.json', 'q52-semai-sounding-short-to-sounding-split-link-v1.json'].sort());
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + PREVIOUS_CACHE) === -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q52-goku-sounding-short-to-sounding-split-link-') !== -1") !== -1);

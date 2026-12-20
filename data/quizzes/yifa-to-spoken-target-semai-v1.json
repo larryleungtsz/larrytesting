@@ -1,0 +1,96 @@
+{
+  "quiz_id": "yifa-to-spoken-target-semai-v1",
+  "objective": "yifa_to_spoken_target",
+  "q_number": "Q34",
+  "not_written_to_chunk_quiz_objectives": true,
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 2,
+    "text": "狭い",
+    "name": "狭い",
+    "lexicon_url": "https://app.notion.com/p/4113b2a729568195b739e623221b64b0",
+    "audio_url": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-semai.mp3"
+  },
+  "confirmed_senses": [
+    {
+      "sense_id": "S1",
+      "sense_name": "狭い｜S1｜空間／寬度狹小",
+      "yifa_short_name_pool": [
+        "窄（空間）",
+        "細",
+        "逼"
+      ],
+      "yifa_ids": [
+        "S1-T1",
+        "S1-T2",
+        "S1-T3"
+      ]
+    },
+    {
+      "sense_id": "S2",
+      "sense_name": "狭い｜S2｜範圍／界限有限",
+      "yifa_short_name_pool": [
+        "窄（範圍）"
+      ],
+      "yifa_ids": [
+        "S2-T1"
+      ]
+    },
+    {
+      "sense_id": "S3",
+      "sense_name": "狭い｜S3｜氣量／心胸狹隘",
+      "yifa_short_name_pool": [
+        "窄（心胸）",
+        "小器"
+      ],
+      "yifa_ids": [
+        "S3-T1",
+        "S3-T2"
+      ]
+    }
+  ],
+  "yifa_short_name_pool": [
+    "窄（空間）",
+    "細",
+    "逼",
+    "窄（範圍）",
+    "窄（心胸）",
+    "小器"
+  ],
+  "excluded_yifa": [],
+  "total_pages": 1,
+  "runtime_rules": {
+    "total_pages": 1,
+    "independent_of_q15": true,
+    "sense_scope": "random_draw_only_within_the_same_confirmed_sense",
+    "prompt_pick": "random_one_from_same_sense_yifa_short_name_pool",
+    "prompt_shows": "drawn_yifa_short_name_only",
+    "instruction": "請讀出上面☝🏻呢個意思嘅日文",
+    "do_not_show_on_prompt": [
+      "occasions",
+      "examples",
+      "name",
+      "gloss_as_fixed_prompt",
+      "unconfirmed_or_excluded_yifa"
+    ],
+    "autoplay": false,
+    "play_audio_on_prompt": false,
+    "play_official_chunk_audio_after_recording": false,
+    "play_official_chunk_audio_on_hear": true,
+    "show_name": false,
+    "show_name_after_recording": false,
+    "show_name_as_correct_answer": false,
+    "recording": false,
+    "learner_speaks": "chunk.name",
+    "self_check": true,
+    "asr": false,
+    "scoring": false,
+    "check_recording": false,
+    "hear_label": "播放正確答案",
+    "replay_label": "重播",
+    "next_label": "下一題",
+    "on_hear": "play_official_chunk_audio_then_replay_and_next"
+  }
+}

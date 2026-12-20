@@ -1289,9 +1289,16 @@ test('eight more Q44 quizzes keep their draft windows and mixed sentences', func
       assert.ok(item.sentence.indexOf(spec.writing) !== -1 || item.sentence.indexOf('店では') !== -1, item.sentence);
     });
     const slides = QuizRunner.hearTapSlides(quiz, function () { return 0; });
-    assert.strictEqual(slides.length, 2);
-    assert.notStrictEqual(slides[0].n, slides[1].n);
-    slides.forEach(function (slide) {
+    const hearSlides = spec.id === 'q44-hear-tap-semai-v1' ? slides.slice(1) : slides;
+    if (spec.id === 'q44-hear-tap-semai-v1') {
+      assert.strictEqual(slides.length, 3);
+      assert.strictEqual(slides[0].type, 'hear_tap_listen');
+      assert.strictEqual(quiz.chunk_audio, 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-semai.mp3');
+    } else {
+      assert.strictEqual(slides.length, 2);
+    }
+    assert.notStrictEqual(hearSlides[0].n, hearSlides[1].n);
+    hearSlides.forEach(function (slide) {
       assert.strictEqual(slide.target_writing, spec.writing);
       assert.strictEqual(slide.instruction, INSTRUCTION);
       assert.strictEqual(slide.type, 'hear_and_tap');

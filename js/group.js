@@ -17,9 +17,13 @@
     window.Sync && typeof Sync.ready === 'function'
       ? Sync.ready()
       : Promise.resolve();
+  const chunkParamEarly = params.get('chunk');
+  const manifestUrl = chunkParamEarly === '2'
+    ? 'data/manifest-semai.json?v=20261221t4t6'
+    : 'data/manifest.json?v=20261221t4t6';
   const [groupsRes, manifestRes, scheduleRes] = await Promise.all([
     fetch('data/groups.json'),
-    fetch('data/manifest.json?v=20261221t4t6'),
+    fetch(manifestUrl),
     fetch('data/schedule.json?v=20261221t4t6'),
     syncReady,
   ]);
@@ -33,6 +37,9 @@
   }
 
   const passageTitle = group.title || group.sentence;
+  const chunkParam = params.get('chunk');
+  const practiceChunkId = chunkParam == null || chunkParam === '' ? 1 : (chunkParam | 0);
+  const practiceChunkLabel = practiceChunkId === 2 ? '狭い' : '極く';
   const SOUNDING_HEADING = 'Sounding → 詞寫法';
   const WRITING_TO_SOUNDING_HEADING = '詞寫法 → Sounding';
   const FORM_FAMILIARITY_HEADING = '詞形熟悉';
@@ -77,10 +84,10 @@
   // writing_to_sounding may show that sentence: the Names are the prompts.
   // Its running heading is the objective label, never the Default sounding.
   let soundingOnly = false;
-  titleEl.textContent = passageTitle;
+  titleEl.textContent = practiceChunkLabel;
 
   function showPassageTitle() {
-    titleEl.textContent = soundingOnly ? SOUNDING_HEADING : passageTitle;
+    titleEl.textContent = soundingOnly ? SOUNDING_HEADING : practiceChunkLabel;
   }
 
   function showRunningTitle(quiz) {
@@ -166,6 +173,11 @@
       .filter((id) => id != null && id !== '')
   );
 
+  if (practiceChunkId !== 1 && practiceChunkId !== 2) {
+    titleEl.textContent = '找不到 chunk';
+    return;
+  }
+
   const groupQuizzes = (manifest.quizzes || []).filter((q) => {
     if (q.kind === 'passage') return q.sentence === group.sentence;
     if (q.kind === 'sentence') {
@@ -176,7 +188,8 @@
     }
     return (
       chunks.some((c) => c.id === q.chunk_id) &&
-      q.sentence === group.sentence
+      q.sentence === group.sentence &&
+      (q.chunk_id | 0) === practiceChunkId
     );
   });
 
@@ -243,7 +256,7 @@
     if (!practiceSequence || typeof Schedule.practiceSequenceGate !== 'function') return null;
     const slotState =
       typeof Progress.getPracticeSlot === 'function'
-        ? Progress.getPracticeSlot(slug)
+        ? Progress.getPracticeSlot(slug, practiceChunkId)
         : null;
     return Schedule.practiceSequenceGate(groupQuizzes, slotState, practiceClockMs());
   }
@@ -263,7 +276,8 @@
       item.meta.sequence,
       slot,
       slotSequenceNumbers(slot),
-      practiceStampIso()
+      practiceStampIso(),
+      practiceChunkId
     );
   }
 
@@ -645,7 +659,9 @@
     const file = meta && meta.file ? String(meta.file) : '';
     if (file.indexOf('yifa-to-yue-example-') !== -1) return '?v=20261221t4t6';
     if (file.indexOf('q59-goku-passage-yifa-to-yue-example-') !== -1) return '?v=20261221t4t6';
+    if (file.indexOf('q59-semai-passage-yifa-to-yue-example-') !== -1) return '?v=20261221t4t6';
     if (file.indexOf('example-listen-roji-1-') !== -1) return '?v=20261221t4t6';
+    if (file.indexOf('example-listen-roji-2-') !== -1) return '?v=20261221t4t6';
     if (file.indexOf('q37-') !== -1 && file.indexOf('mixed-pick') !== -1) return '?v=20261211q40off';
     if (file.indexOf('q37-') !== -1 && file.indexOf('mixed-classify') !== -1) return '?v=20261208q37off';
     if (file.indexOf('q38-') !== -1) return '?v=20261211q40off';
@@ -660,21 +676,35 @@
     if (file.indexOf('q46-listen-sequence-') !== -1) return '?v=20261216q7step';
     if (file.indexOf('q47-goku-native-meaning-to-meaning-object-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q49-goku-sounding-mnemonic-to-combined-image-') !== -1) return '?v=20261220q55';
+    if (file.indexOf('q49-semai-sounding-mnemonic-to-combined-image-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q50-goku-combined-image-to-meaning-object-') !== -1) return '?v=20261220q55';
+    if (file.indexOf('q50-semai-combined-image-to-meaning-object-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q51-goku-yifa-to-meaning-object-link-') !== -1) return '?v=20261221t4t6';
+    if (file.indexOf('q51-semai-yifa-to-meaning-object-link-') !== -1) return '?v=20261221t4t6';
     if (file.indexOf('yifa-to-spoken-target-') !== -1) return '?v=20261221t4t6';
     if (file.indexOf('q52-goku-sounding-short-to-sounding-split-link-') !== -1) return '?v=20261220q55';
+    if (file.indexOf('q52-semai-sounding-short-to-sounding-split-link-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q53-goku-sounding-object-description-to-sounding-split-') !== -1) return '?v=20261220q55';
+    if (file.indexOf('q53-semai-sounding-object-description-to-sounding-split-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q54-goku-sounding-mnemonic-to-spoken-japanese-') !== -1) return '?v=20261220q55';
+    if (file.indexOf('q54-semai-sounding-mnemonic-to-spoken-japanese-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q55-goku-combined-image-to-sounding-short-bubbles-') !== -1) return '?v=20261220q55';
+    if (file.indexOf('q55-semai-combined-image-to-sounding-short-bubbles-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q56-goku-listen-sounding-pieces-combined-image-') !== -1) return '?v=20261220q57';
+    if (file.indexOf('q56-semai-listen-sounding-pieces-combined-image-') !== -1) return '?v=20261220q57';
     if (file.indexOf('q57-goku-combined-image-to-sounding-object-') !== -1) return '?v=20261220q57';
+    if (file.indexOf('q57-semai-combined-image-to-sounding-object-') !== -1) return '?v=20261220q57';
     if (file.indexOf('q58-goku-passage-yifa-to-scene-') !== -1) return '?v=20261221t4t6';
     if (file.indexOf('meaning-object-roji-1-') !== -1) return '?v=20261221t4t6';
+    if (file.indexOf('meaning-object-roji-2-') !== -1) return '?v=20261221t4t6';
     if (file.indexOf('shadow-025-roji-1-') !== -1) return '?v=20261221t4t6';
+    if (file.indexOf('shadow-025-roji-2-') !== -1) return '?v=20261221t4t6';
     if (file.indexOf('pronunciation-contrast-goku-') !== -1) return '?v=20261221t4t6';
+    if (file.indexOf('pronunciation-contrast-semai-') !== -1) return '?v=20261221t4t6';
     if (file.indexOf('q60-goku-yifa-to-sounding-object-') !== -1) return '?v=20261221t4t6';
+    if (file.indexOf('q60-semai-yifa-to-sounding-object-') !== -1) return '?v=20261221t4t6';
     if (file.indexOf('q61-goku-sounding-object-to-speaking-') !== -1) return '?v=20261221t4t6';
+    if (file.indexOf('q61-semai-sounding-object-to-speaking-') !== -1) return '?v=20261221t4t6';
     if (file.indexOf('sounding-roji-') !== -1 || file.indexOf('sounding-chashu-shittori-') !== -1) return '?v=20261216q7step';
     if (file.indexOf('shadow-05-roji-') !== -1 || file.indexOf('shadow-05-chashu-shittori-') !== -1) return '?v=20261216q7step';
     return '';

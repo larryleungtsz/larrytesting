@@ -354,7 +354,7 @@ test('極く Q54 stays on disk and off the practice list beside Q58, and Q47 sta
   const q54Files = fs.readdirSync(path.join(root, 'data/quizzes')).filter(function (name) {
     return name.indexOf('q54-') === 0;
   });
-  assert.deepStrictEqual(q54Files, [QUIZ_ID + '.json']);
+  assert.deepStrictEqual(q54Files.slice().sort(), [QUIZ_ID + '.json', 'q54-semai-sounding-mnemonic-to-spoken-japanese-v1.json'].sort());
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + PREVIOUS_CACHE) === -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q54-goku-sounding-mnemonic-to-spoken-japanese-') !== -1") !== -1);

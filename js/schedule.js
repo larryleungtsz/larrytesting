@@ -626,6 +626,15 @@
    * OBJECTIVE_PRACTICE_ORDER do not drop or reshuffle those steps.
    * Returns null when the manifest is not a fixed sequence.
    */
+  function quizzesForPracticeChunk(quizzes, chunkId) {
+    const list = quizzes || [];
+    if (chunkId == null || chunkId === '') return list;
+    const id = chunkId | 0;
+    return list.filter(function (row) {
+      return row && (row.chunk_id | 0) === id;
+    });
+  }
+
   function fixedPracticeSequence(quizzes) {
     const list = quizzes || [];
     if (!list.length) return null;
@@ -633,6 +642,8 @@
       if (!list[i] || list[i].sequence == null || list[i].sequence === '') return null;
     }
     return list.slice().sort(function (a, b) {
+      const chunkDelta = (a.chunk_id | 0) - (b.chunk_id | 0);
+      if (chunkDelta) return chunkDelta;
       return (a.sequence | 0) - (b.sequence | 0);
     });
   }
@@ -860,6 +871,7 @@
     OBJECTIVE_PRACTICE_ORDER,
     compareObjectives,
     compareDueQueueItems,
+    quizzesForPracticeChunk,
     fixedPracticeSequence,
     practiceSequenceGate,
     practiceSlotComplete,

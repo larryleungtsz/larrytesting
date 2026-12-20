@@ -326,7 +326,7 @@ test('極く Q51 is on the practice group beside Q59', function () {
   const q51Files = fs.readdirSync(path.join(root, 'data/quizzes')).filter(function (name) {
     return name.indexOf('q51-') === 0;
   });
-  assert.deepStrictEqual(q51Files, [QUIZ_ID + '.json']);
+  assert.deepStrictEqual(q51Files.slice().sort(), [QUIZ_ID + '.json', 'q51-semai-yifa-to-meaning-object-link-v1.json'].sort());
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + PREVIOUS_CACHE) === -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q51-goku-yifa-to-meaning-object-link-') !== -1") !== -1);

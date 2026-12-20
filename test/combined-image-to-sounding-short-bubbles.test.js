@@ -326,7 +326,7 @@ test('Q55 is registered beside unchanged Q54, and unloaded quizzes stay off', fu
   const q55Files = fs.readdirSync(path.join(root, 'data/quizzes')).filter(function (name) {
     return name.indexOf('q55-') === 0;
   });
-  assert.deepStrictEqual(q55Files, [QUIZ_ID + '.json']);
+  assert.deepStrictEqual(q55Files.slice().sort(), [QUIZ_ID + '.json', 'q55-semai-combined-image-to-sounding-short-bubbles-v1.json'].sort());
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q55-goku-combined-image-to-sounding-short-bubbles-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf("quiz.objective === 'combined_image_to_sounding_short_bubbles'") !== -1);
