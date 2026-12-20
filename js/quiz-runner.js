@@ -311,7 +311,8 @@
   // so a slower playbackRate does not move the window. 「播放」 restarts
   // the current clip at the current rate and is not scored. A miss floats
   // the speed that is now playing, then the play button returns. A hit
-  // reveals the 廣日混合句 only.
+  // reveals the 廣日混合句 only. 極く Q44 starts with one listen slide:
+  // 「播放」 plays the 極く chunk audio, then 「重播」 and 「我已經記住咗」.
   var HEAR_TAP_OBJECTIVE = 'hear_and_tap';
   var HEAR_TAP_STEP_LABEL = '聽到就撳';
   var HEAR_TAP_INSTRUCTION = '聽到呢個字就要撳';
@@ -321,6 +322,10 @@
   var HEAR_TAP_DRAW_COUNT = 2;
   var HEAR_TAP_RATES = [1, 0.5, 0.25];
   var HEAR_TAP_PLAY_LABEL = '播放';
+  var HEAR_TAP_REPLAY_LABEL = '重播';
+  var HEAR_TAP_REMEMBER_LABEL = '我已經記住咗';
+  var HEAR_TAP_LISTEN_QUIZ_ID = 'q44-hear-tap-goku-v1';
+  var HEAR_TAP_CHUNK_AUDIO = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-goku.mp3';
   var HEAR_TAP_MISS_HALF = '唔啱，而家用 0.5 速播';
   var HEAR_TAP_MISS_QUARTER = '唔啱，而家用 0.25 速播';
   // Long enough to read the speed, then the play button returns to that spot.
@@ -2577,7 +2582,16 @@
    * The prompt writing is the quiz target_writing. The Japanese sentence
    * stays on the slide for the bank and is not rendered. A hit reveals
    * mixed_sentence, that item's 廣日混合句. The full Cantonese对照 is not copied.
+   * 極く Q44 starts with one listen slide: chunk audio only, then the
+   * two hear-and-tap sentences. Other Q44 quizzes stay at two slides.
    */
+  function hearTapChunkAudio(quiz) {
+    if (quiz && typeof quiz.chunk_audio === 'string' && quiz.chunk_audio.trim()) {
+      return quiz.chunk_audio.trim();
+    }
+    return HEAR_TAP_CHUNK_AUDIO;
+  }
+
   function hearTapSlides(quiz, random) {
     var bank = [];
     ((quiz && quiz.items) || []).forEach(function (item) {
@@ -2588,7 +2602,7 @@
     var drawn = drawHearTapItems(bank, random, HEAR_TAP_DRAW_COUNT);
     var writing = quiz && quiz.target_writing ? String(quiz.target_writing) : HEAR_TAP_TARGET;
     var instruction = quiz && quiz.instruction ? String(quiz.instruction) : HEAR_TAP_INSTRUCTION;
-    return drawn.map(function (item) {
+    var slides = drawn.map(function (item) {
       return {
         type: 'hear_and_tap',
         instruction: instruction,
@@ -2601,6 +2615,14 @@
         n: item.n,
       };
     });
+    if (quiz && quiz.quiz_id === HEAR_TAP_LISTEN_QUIZ_ID) {
+      slides.unshift({
+        type: 'hear_tap_listen',
+        audio: hearTapChunkAudio(quiz),
+        rate: 1,
+      });
+    }
+    return slides;
   }
 
   /**
@@ -3276,6 +3298,45 @@
       },
       onPlay: showRemember,
     }));
+  }
+
+  /**
+   * Q44 極く opening. Same play-then-remember row as Q6, with no
+   * instruction and no target writing. 「播放」 becomes 「重播」, and
+   * 「我已經記住咗」 stays hidden until that first play.
+   */
+  function mountHearTapOpeningListen(parent, src, opts, onRemember) {
+    var played = false;
+    var remember = el('button', 'btn btn-primary q6-remember hear-tap-remember', HEAR_TAP_REMEMBER_LABEL);
+    remember.type = 'button';
+    remember.hidden = true;
+    remember.setAttribute('hidden', '');
+    remember.addEventListener('click', function () {
+      if (!played || remember.hidden) return;
+      if (typeof onRemember === 'function') onRemember();
+    });
+    function showRemember() {
+      played = true;
+      remember.hidden = false;
+      if (typeof remember.removeAttribute === 'function') remember.removeAttribute('hidden');
+      else if (remember.attributes) delete remember.attributes.hidden;
+    }
+    var wrap = makeAudio(src, {
+      start_sec: 0,
+      rate: opts && opts.rate != null ? opts.rate : 1,
+      rate_options: null,
+      button_only: true,
+      button_wrap_class: 'q6-listen hear-tap-listen',
+      button_row_class: 'q6-listen-row',
+      play_label: HEAR_TAP_PLAY_LABEL,
+      replay_label: HEAR_TAP_REPLAY_LABEL,
+      decorateRow: function (row) {
+        row.appendChild(remember);
+      },
+      onPlay: showRemember,
+    });
+    parent.appendChild(wrap);
+    return wrap;
   }
 
   function selfCheckBar(onPass, onRetry) {
@@ -9946,6 +10007,21 @@
         return;
       }
 
+      if (type === 'hear_tap_listen') {
+        // 極く Q44 only. One 「播放」 for the chunk clip. After that play,
+        // 「重播」 and 「我已經記住咗」. No writing and no instruction.
+        var listenWrap = mountHearTapOpeningListen(body, slide.audio || HEAR_TAP_CHUNK_AUDIO, {
+          rate: slide.rate != null ? slide.rate : 1,
+        }, function () {
+          idx++;
+          renderSlide();
+        });
+        if (listenWrap && listenWrap.children && listenWrap.children[0]) {
+          hearTapAudio = listenWrap.children[0];
+        }
+        return;
+      }
+
       if (type === 'hear_and_tap') {
         // Excerpt-start clip. Tap is judged on file time. A miss slows
         // the next play and floats that speed. 「播放」 restarts at the
@@ -10184,6 +10260,10 @@
     HEAR_TAP_DRAW_COUNT: HEAR_TAP_DRAW_COUNT,
     HEAR_TAP_RATES: HEAR_TAP_RATES,
     HEAR_TAP_PLAY_LABEL: HEAR_TAP_PLAY_LABEL,
+    HEAR_TAP_REPLAY_LABEL: HEAR_TAP_REPLAY_LABEL,
+    HEAR_TAP_REMEMBER_LABEL: HEAR_TAP_REMEMBER_LABEL,
+    HEAR_TAP_LISTEN_QUIZ_ID: HEAR_TAP_LISTEN_QUIZ_ID,
+    HEAR_TAP_CHUNK_AUDIO: HEAR_TAP_CHUNK_AUDIO,
     HEAR_TAP_MISS_HALF: HEAR_TAP_MISS_HALF,
     HEAR_TAP_MISS_QUARTER: HEAR_TAP_MISS_QUARTER,
     HEAR_TAP_MISS_NOTE_MS: HEAR_TAP_MISS_NOTE_MS,

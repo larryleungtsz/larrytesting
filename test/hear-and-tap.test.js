@@ -1,9 +1,11 @@
 /**
  * Q44 hear_and_tap 「聽到就撳」 for 極く through 気を抜くと.
  * Nine quizzes stay on disk and off goku-semai-roji. No 見落としてしまう quiz.
- * Draws 2 of 5 draft excerpt-start clips. Both hits complete the round.
- * 「播放」 starts each sentence. A miss floats the new speed and waits.
- * A hit reveals that item's 廣日混合句.
+ * 極く starts with one listen slide: only 「播放」, then 「重播」 and
+ * 「我已經記住咗」, using the 極く chunk audio. Then two hear-and-tap
+ * sentences drawn from 5 draft excerpt-start clips. Both hits complete
+ * the round. 「播放」 starts each sentence. A miss floats the new speed
+ * and waits. A hit reveals that item's 廣日混合句.
  *   node test/hear-and-tap.test.js
  */
 'use strict';
@@ -41,7 +43,10 @@ const FULL_YUE = [
   '我作為工程師，寫出嚟嘅係極之普通嘅感受嚟㗎',
   '正如有寫到「非常貼近生活嘅小故事」咁',
 ];
-const CACHE = '20261216q7step';
+const CACHE = '20261220q44listen';
+const CHUNK_AUDIO = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-goku.mp3';
+const REPLAY = '重播';
+const REMEMBER = '我已經記住咗';
 const FILES = [
   '01-0jJLyvNn_to-type2-from-excerpt-start.wav',
   '02-3xs-XWk_oQA-type2-from-excerpt-start.wav',
@@ -549,6 +554,11 @@ function installDom() {
   });
   Node.prototype.setAttribute = function (name, value) {
     this.attributes[name] = value == null ? '' : String(value);
+    if (name === 'hidden') this.hidden = true;
+  };
+  Node.prototype.removeAttribute = function (name) {
+    delete this.attributes[name];
+    if (name === 'hidden') this.hidden = false;
   };
   Node.prototype.getAttribute = function (name) {
     return Object.prototype.hasOwnProperty.call(this.attributes, name) ? this.attributes[name] : null;
@@ -648,8 +658,17 @@ function missNote(host) {
   return find(host, function (node) { return node.className === 'hear-tap-miss'; });
 }
 
+function enterHearTap(host) {
+  const play = buttonByText(host, PLAY);
+  const remember = buttonByText(host, REMEMBER);
+  if (!play || !remember) return;
+  if (String(play.className || '').indexOf('hear-tap-play') !== -1) return;
+  play.click();
+  remember.click();
+}
+
 function runQuiz(quiz, opts) {
-  blockedPlays = opts && opts.blockPlays ? opts.blockPlays : 0;
+  blockedPlays = 0;
   installDom();
   const host = global.document.createElement('div');
   const passed = { n: 0 };
@@ -669,6 +688,8 @@ function runQuiz(quiz, opts) {
   } finally {
     Math.random = original;
   }
+  if (!(opts && opts.stayOnListen)) enterHearTap(host);
+  blockedPlays = opts && opts.blockPlays ? opts.blockPlays : 0;
   return { host: host, passed: passed };
 }
 
@@ -801,15 +822,18 @@ test('a run draws two different sentences and the window is inclusive file time'
   }
   assert.strictEqual(Object.keys(seen).length, 5);
   const fixed = QuizRunner.hearTapSlides(quiz, function () { return 0.999; });
-  assert.strictEqual(fixed.length, 2);
-  assert.strictEqual(fixed[0].n, 1);
-  assert.strictEqual(fixed[1].n, 2);
-  assert.strictEqual(fixed[0].target_writing, TARGET);
-  assert.strictEqual(fixed[0].instruction, INSTRUCTION);
-  assert.strictEqual(fixed[0].type, 'hear_and_tap');
-  assert.strictEqual(fixed[0].mixed_sentence, MIXED[0]);
-  assert.strictEqual(fixed[1].mixed_sentence, MIXED[1]);
-  assert.notStrictEqual(fixed[0].mixed_sentence, fixed[0].sentence);
+  assert.strictEqual(fixed.length, 3);
+  assert.strictEqual(fixed[0].type, 'hear_tap_listen');
+  assert.strictEqual(fixed[0].audio, CHUNK_AUDIO);
+  assert.strictEqual(quiz.chunk_audio, CHUNK_AUDIO);
+  assert.strictEqual(fixed[1].n, 1);
+  assert.strictEqual(fixed[2].n, 2);
+  assert.strictEqual(fixed[1].target_writing, TARGET);
+  assert.strictEqual(fixed[1].instruction, INSTRUCTION);
+  assert.strictEqual(fixed[1].type, 'hear_and_tap');
+  assert.strictEqual(fixed[1].mixed_sentence, MIXED[0]);
+  assert.strictEqual(fixed[2].mixed_sentence, MIXED[1]);
+  assert.notStrictEqual(fixed[1].mixed_sentence, fixed[1].sentence);
   assert.ok(!Object.prototype.hasOwnProperty.call(fixed[0], 'yue'));
   assert.deepStrictEqual(QuizRunner.HEAR_TAP_RATES, [1, 0.5, 0.25]);
   assert.ok(QuizRunner.HEAR_TAP_RATES.indexOf(0.75) === -1);
@@ -828,6 +852,57 @@ test('a run draws two different sentences and the window is inclusive file time'
   assert.strictEqual(QuizRunner.hearTapWindowHit(start - 0.001, start, end), false);
   assert.strictEqual(QuizRunner.hearTapWindowHit(end + 0.001, start, end), false);
   assert.strictEqual(QuizRunner.hearTapWindowHit(NaN, start, end), false);
+});
+
+test('極く Q44 starts with only 播放, then 重播 and 我已經記住咗, using the chunk audio', function () {
+  const quiz = loadQuiz();
+  const session = runQuiz(quiz, { stayOnListen: true });
+  const host = session.host;
+  const play = buttonByText(host, PLAY);
+  const remember = buttonByText(host, REMEMBER);
+  assert.ok(play);
+  assert.strictEqual(play.textContent, PLAY);
+  assert.ok(remember);
+  assert.strictEqual(remember.hidden, true);
+  assert.strictEqual(remember.getAttribute('hidden'), '');
+  assert.strictEqual(remember.parentNode, play.parentNode);
+  assert.ok(String(play.parentNode.className || '').indexOf('q6-listen-row') !== -1);
+  assert.ok(!buttonByText(host, BUTTON));
+  assert.ok(!buttonByText(host, REPLAY));
+  assert.ok(!buttonByText(host, '已記住讀音'));
+  assert.strictEqual(visibleText(host).indexOf(TARGET), -1);
+  assert.strictEqual(visibleText(host).indexOf(INSTRUCTION), -1);
+  assert.strictEqual(visibleText(host).indexOf(READING), -1);
+  const audio = audioNode(host);
+  assert.ok(audio);
+  assert.strictEqual(audio.controls, false);
+  assert.strictEqual(audio.src, CHUNK_AUDIO);
+  assert.ok(String(audio.src).indexOf('chunk-goku.mp3') !== -1);
+  assert.ok(String(audio.src).indexOf('q44-goku') === -1);
+  assert.strictEqual(audio.playCalls || 0, 0);
+  remember.click();
+  assert.ok(!buttonByText(host, BUTTON));
+  assert.strictEqual(buttonByText(host, PLAY), play);
+  play.click();
+  assert.strictEqual(play.textContent, REPLAY);
+  assert.strictEqual(audio.playCalls, 1);
+  assert.strictEqual(remember.hidden, false);
+  assert.strictEqual(remember.getAttribute('hidden'), null);
+  assert.strictEqual(remember.textContent, REMEMBER);
+  assert.strictEqual(remember.parentNode, play.parentNode);
+  play.click();
+  assert.strictEqual(play.textContent, REPLAY);
+  assert.strictEqual(audio.playCalls, 2);
+  assert.strictEqual(audio.src, CHUNK_AUDIO);
+  remember.click();
+  assert.ok(visibleText(host).indexOf(INSTRUCTION) !== -1);
+  assert.ok(visibleText(host).indexOf(TARGET) !== -1);
+  assert.ok(buttonByText(host, BUTTON));
+  assert.strictEqual(buttonByText(host, PLAY).className, 'hear-tap-play');
+  assert.ok(!buttonByText(host, REMEMBER));
+  const hearAudio = audioNode(host);
+  assert.strictEqual(hearAudio.src, quiz.items[0].file);
+  assert.strictEqual(hearAudio.playCalls || 0, 0);
 });
 
 test('播放 restarts the current clip at the current speed and is not a miss', function () {
@@ -1155,11 +1230,13 @@ test('the play button is a tappable bottom-center pill and the page cache is bum
   assert.ok(playRule.indexOf('pointer-events: auto') !== -1 && playRule.indexOf('pointer-events: auto') < 80);
   assert.ok(playRule.indexOf('touch-action: manipulation') !== -1);
   assert.ok(playRule.indexOf('min-height: 44px') !== -1);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220q51n12') !== -1);
-  assert.ok(read('group.html').indexOf('css/app.css?v=20261220q51n12') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220q44listen') !== -1);
+  assert.ok(read('group.html').indexOf('css/app.css?v=20261220q44listen') !== -1);
   assert.ok(read('group.html').indexOf('20261216q44') === -1);
+  assert.ok(read('group.html').indexOf('20261220q51n12') === -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q44-hear-tap-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf("return '?v=" + CACHE + "'") !== -1);
+  assert.ok(read('js/group.js').indexOf("file.indexOf('q44-hear-tap-') !== -1) return '?v=20261216q7step'") === -1);
 });
 
 

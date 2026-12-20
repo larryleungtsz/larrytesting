@@ -26,6 +26,7 @@
   },
   "instruction": "聽到呢個字就要撳",
   "target_writing": "極く",
+  "chunk_audio": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-goku.mp3",
   "show_reading": false,
   "draw_count": 2,
   "rates": [1, 0.5, 0.25],
