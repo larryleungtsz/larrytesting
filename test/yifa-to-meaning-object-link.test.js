@@ -18,8 +18,8 @@ const QUIZ_ID = 'q51-goku-yifa-to-meaning-object-link-v1';
 const Q49_ID = 'q49-goku-sounding-mnemonic-to-combined-image-v1';
 const Q50_ID = 'q50-goku-combined-image-to-meaning-object-v1';
 const Q47_ID = 'q47-goku-native-meaning-to-meaning-object-v1';
-const CACHE = '20261220tgap';
-const PREVIOUS_CACHE = '20261220q51on';
+const CACHE = '20261220q51n12';
+const PREVIOUS_CACHE = '20261220tgap';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const TITLE = 'passage 譯法 → Meaning object 連線';
 const SUBMIT = '提交';
@@ -288,7 +288,7 @@ test('極く Q51 is on the practice group beside Q59', function () {
   assert.strictEqual(quiz.chunk.show_on_question, false);
   assert.strictEqual(quiz.instruction, '');
   assert.strictEqual(quiz.submit_label, SUBMIT);
-  assert.deepStrictEqual(quiz.group_counts, [4, 5, 6]);
+  assert.deepStrictEqual(quiz.group_counts, [2, 3]);
   assert.strictEqual(quiz.not_written_to_notion, true);
   assert.strictEqual(quiz.not_written_to_lucid, true);
   assert.strictEqual(quiz.not_written_to_miro, true);
@@ -353,6 +353,8 @@ test('極く Q51 is on the practice group beside Q59', function () {
   assert.ok(how[0].indexOf(SUBMIT) !== -1);
   assert.ok(how[0].indexOf(CACHE) !== -1);
   assert.ok(how[0].indexOf('說明留空') !== -1);
+  assert.ok(how[0].indexOf('隨機抽 1 個或 2 個') !== -1);
+  assert.ok(how[0].indexOf('合共 2 或 3 組') !== -1);
   assert.ok(how[0].indexOf('唔顯示 chunk 寫法「極く」') !== -1);
   assert.ok(how[0].indexOf('冇寫 Miro') !== -1);
   assert.ok(how[0].indexOf('Q47') !== -1);
@@ -366,12 +368,12 @@ test('極く Q51 is on the practice group beside Q59', function () {
   });
 });
 
-test('each visit draws 4, 5, or 6 pairs, always keeps 極く, and shuffles the columns separately', function () {
+test('each visit draws 2 or 3 pairs, always keeps 極く, and shuffles the columns separately', function () {
   const quiz = loadQuiz();
-  const seen = { 4: 0, 5: 0, 6: 0 };
-  [0, 0.4, 0.9].forEach(function (first) {
+  const seen = { 2: 0, 3: 0 };
+  [0, 0.9].forEach(function (first) {
     const drawn = QuizRunner.sampleYifaMeaningLink(quiz, fixedRandom([first, 0.999]));
-    assert.ok(drawn.group_count === 4 || drawn.group_count === 5 || drawn.group_count === 6);
+    assert.ok(drawn.group_count === 2 || drawn.group_count === 3);
     seen[drawn.group_count] += 1;
     assert.ok(drawn.pairs.some(function (pair) { return pair.id === 'goku' && pair.left === '極之'; }));
     const ids = drawn.pairs.map(function (pair) { return pair.id; });
@@ -382,11 +384,12 @@ test('each visit draws 4, 5, or 6 pairs, always keeps 極く, and shuffles the c
     assert.deepStrictEqual(drawn.left.map(function (pair) { return pair.id; }).slice().sort(), ids.slice().sort());
     assert.deepStrictEqual(drawn.right.map(function (pair) { return pair.id; }).slice().sort(), ids.slice().sort());
   });
-  assert.deepStrictEqual(seen, { 4: 1, 5: 1, 6: 1 });
-  const stable = QuizRunner.sampleYifaMeaningLink(quiz, fixedRandom([0].concat(new Array(11).fill(0.999)).concat([0, 0, 0])));
-  assert.strictEqual(stable.group_count, 4);
-  assert.deepStrictEqual(stable.pairs.map(function (pair) { return pair.id; }), ['goku', 'semai', 'rojino', 'okuni']);
-  assert.deepStrictEqual(stable.left.map(function (pair) { return pair.id; }), ['goku', 'semai', 'rojino', 'okuni']);
+  assert.deepStrictEqual(seen, { 2: 1, 3: 1 });
+  const stable = QuizRunner.sampleYifaMeaningLink(quiz, fixedRandom([0].concat(new Array(8).fill(0.999)).concat([0, 0.999])));
+  assert.strictEqual(stable.group_count, 2);
+  assert.deepStrictEqual(stable.pairs.map(function (pair) { return pair.id; }), ['goku', 'semai']);
+  assert.deepStrictEqual(stable.left.map(function (pair) { return pair.id; }), ['semai', 'goku']);
+  assert.deepStrictEqual(stable.right.map(function (pair) { return pair.id; }), ['goku', 'semai']);
   assert.notDeepStrictEqual(
     stable.left.map(function (pair) { return pair.id; }),
     stable.right.map(function (pair) { return pair.id; })
@@ -395,8 +398,19 @@ test('each visit draws 4, 5, or 6 pairs, always keeps 極く, and shuffles the c
   assert.strictEqual(slide.type, 'yifa_meaning_link');
   assert.strictEqual(slide.instruction, '');
   assert.strictEqual(slide.submit_label, SUBMIT);
-  assert.strictEqual(slide.left.length, 4);
-  assert.strictEqual(slide.right.length, 4);
+  assert.strictEqual(slide.left.length, 2);
+  assert.strictEqual(slide.right.length, 2);
+  const repeated = { 2: 0, 3: 0 };
+  for (let i = 0; i < 80; i += 1) {
+    const drawn = QuizRunner.sampleYifaMeaningLink(quiz);
+    assert.ok(drawn.group_count === 2 || drawn.group_count === 3, String(drawn.group_count));
+    repeated[drawn.group_count] += 1;
+    assert.ok(drawn.pairs.some(function (pair) { return pair.id === 'goku' && pair.chunk === '極く'; }));
+    const nonMain = drawn.pairs.filter(function (pair) { return pair.id !== 'goku'; });
+    assert.ok(nonMain.length === 1 || nonMain.length === 2);
+  }
+  assert.ok(repeated[2] > 0);
+  assert.ok(repeated[3] > 0);
 });
 
 test('the question leaves the instruction empty and does not show 「極く」', function () {
@@ -410,12 +424,10 @@ test('the question leaves the instruction empty and does not show 「極く」',
   assert.strictEqual(instruction[0].textContent, '');
   const left = sideButtons(view.host, 'left').map(function (node) { return node.textContent; });
   const right = sideButtons(view.host, 'right').map(function (node) { return node.textContent; });
-  assert.deepStrictEqual(left, ['極之', '窄（空間）', '巷仔嘅', '…最入面']);
+  assert.deepStrictEqual(left, ['極之', '窄（空間）']);
   assert.deepStrictEqual(right, [
     '巨大溫度計雕像紅液柱頂穿頂部玻璃，噴出MAX小紅旗',
     '兩面極近的垂直混凝土牆，僅掌心寬的夾縫塞著壓扁量尺',
-    '復古金屬路牌繪兩側高樓夾細長小巷，下方掛鎖頭連結環',
-    '深長木走廊模型，邊緣箭頭指向漆黑最底端的發光紅圓點',
   ]);
   const submit = buttons(view.host).filter(function (node) { return node.textContent === SUBMIT; });
   assert.strictEqual(submit.length, 1);
@@ -443,7 +455,7 @@ test('submit does not grade until every pair is connected', function () {
   const view = runQuiz(quiz);
   const submit = buttons(view.host).filter(function (node) { return node.textContent === SUBMIT; })[0];
   connect(view.host, 'goku', 'goku');
-  connect(view.host, 'semai', 'okuni');
+  assert.strictEqual(sideButtons(view.host, 'left').length, 2);
   assert.strictEqual(submit.disabled, true);
   submit.click();
   assert.strictEqual(view.passed.n, 0);
@@ -464,8 +476,6 @@ test('a wrong submit marks those lines, shows the correct pairing and reason, an
   const view = runQuiz(quiz);
   connect(view.host, 'goku', 'semai');
   connect(view.host, 'semai', 'goku');
-  connect(view.host, 'rojino', 'rojino');
-  connect(view.host, 'okuni', 'okuni');
   const submit = buttons(view.host).filter(function (node) { return node.textContent === SUBMIT; })[0];
   assert.strictEqual(submit.disabled, false);
   submit.click();
@@ -488,9 +498,10 @@ test('a wrong submit marks those lines, shows the correct pairing and reason, an
   });
   assert.strictEqual(names.textContent.indexOf('巷仔嘅'), -1);
   assert.strictEqual(names.textContent.indexOf(PAIRS[2][5]), -1);
+  assert.ok(!buttonById(view.host, 'left', 'rojino'));
   assert.strictEqual(joinedText(view.host).indexOf('啱'), -1);
   assert.ok(buttonById(view.host, 'left', 'goku').classList.contains('q51-wrong'));
-  assert.ok(!buttonById(view.host, 'left', 'rojino').classList.contains('q51-wrong'));
+  assert.ok(buttonById(view.host, 'left', 'semai').classList.contains('q51-wrong'));
   assert.strictEqual(submit.textContent, RETRY);
   submit.click();
   assert.strictEqual(names.hidden, true);
@@ -520,7 +531,7 @@ test('a fully correct submit waits for 下一題', function () {
   quiz._random = fixedRandom([0.9].concat(new Array(40).fill(0.999)));
   const view = runQuiz(quiz);
   const ids = sideButtons(view.host, 'left').map(function (node) { return node.getAttribute('data-pair-id'); });
-  assert.strictEqual(ids.length, 6);
+  assert.strictEqual(ids.length, 3);
   assert.ok(ids.indexOf('goku') !== -1);
   ids.forEach(function (id) { connect(view.host, id, id); });
   const submit = buttons(view.host).filter(function (node) { return node.textContent === SUBMIT; })[0];
