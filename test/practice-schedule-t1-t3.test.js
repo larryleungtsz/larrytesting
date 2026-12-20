@@ -17,7 +17,7 @@ const Schedule = require(path.join(root, 'js/schedule.js'));
 const SyncMerge = require(path.join(root, 'js/sync-merge.js'));
 
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
-const CACHE = '20261220q51n12';
+const CACHE = '20261220q44listen';
 const Q10_ID = 'example-listen-roji-1-v1';
 const Q10_FILE = 'data/quizzes/example-listen-roji-1-v1.json';
 const Q10_AUDIO = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/5b3efe68553e680fb8cd8edb102a56c72c9a8466/audio/chunk-example-goku.mp3';

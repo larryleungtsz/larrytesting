@@ -168,8 +168,8 @@ test('ten official Q3 quizzes stay on disk and off the manifest', function () {
     if (id === 'meaning-object-roji-1-v1') return;
     assert.ok(due.every(function (meta) { return meta.quiz_id !== id; }), id);
   });
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220q51n12') !== -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261220q51n12') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220q44listen') !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261220q44listen') !== -1);
   const how = read('README.md').split('\n').filter(function (line) {
     return line.indexOf('Q3 `meaning_object_select_and_tap`') !== -1 && line.indexOf('暫時下架') !== -1;
   });
