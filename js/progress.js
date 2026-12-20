@@ -6,7 +6,8 @@
  *   chunks:  { [groupSlug:chunkId]: { lastCompletedAt, stageIndex, updatedAt?, enteredT1At? } },
  *   passages: { [groupSlug]: { lastCompletedAt, stageIndex, updatedAt? } },
  *   sentences: { [groupSlug]: mirror of passages — legacy key, same cursors },
- *   sentenceUnits: { [groupSlug:sentenceId]: { lastCompletedAt, stageIndex, updatedAt? } }
+ *   sentenceUnits: { [groupSlug:sentenceId]: { lastCompletedAt, stageIndex, updatedAt? } },
+ *   practiceSlots: { [groupSlug]: { completedSequences, t1FinishedAt, t2FinishedAt, t3FinishedAt, updatedAt? } }
  * }
  * `sentences` used to be the Passage timeline. Load folds it into `passages`
  * (higher stageIndex wins unless both sides have updatedAt) and writes the
@@ -43,7 +44,48 @@
       passages: {},
       sentences: {},
       sentenceUnits: {},
+      practiceSlots: {},
     };
+  }
+
+  function emptyPracticeSlot() {
+    return {
+      completedSequences: [],
+      t1FinishedAt: null,
+      t2FinishedAt: null,
+      t3FinishedAt: null,
+    };
+  }
+
+  function copyPracticeSlot(rec) {
+    const src = isPlain(rec) ? rec : {};
+    const seen = Object.create(null);
+    const completed = [];
+    const list = Array.isArray(src.completedSequences) ? src.completedSequences : [];
+    for (let i = 0; i < list.length; i++) {
+      const n = list[i] | 0;
+      if (!n || seen[n]) continue;
+      seen[n] = true;
+      completed.push(n);
+    }
+    completed.sort(function (a, b) { return a - b; });
+    const out = {
+      completedSequences: completed,
+      t1FinishedAt: isIso(src.t1FinishedAt) ? src.t1FinishedAt : null,
+      t2FinishedAt: isIso(src.t2FinishedAt) ? src.t2FinishedAt : null,
+      t3FinishedAt: isIso(src.t3FinishedAt) ? src.t3FinishedAt : null,
+    };
+    if (src.updatedAt) out.updatedAt = src.updatedAt;
+    return out;
+  }
+
+  function normalizePracticeSlots(raw) {
+    const src = isPlain(raw) ? raw : {};
+    const out = {};
+    Object.keys(src).forEach(function (slug) {
+      out[slug] = copyPracticeSlot(src[slug]);
+    });
+    return out;
   }
 
   function isPlain(o) {
@@ -113,6 +155,7 @@
       passages: passages,
       sentences: JSON.parse(JSON.stringify(passages)),
       sentenceUnits: isPlain(raw && raw.sentenceUnits) ? raw.sentenceUnits : {},
+      practiceSlots: normalizePracticeSlots(raw && raw.practiceSlots),
     };
   }
 
@@ -123,7 +166,8 @@
       JSON.stringify(raw.chunks || {}) !== JSON.stringify(next.chunks) ||
       JSON.stringify(raw.passages || {}) !== JSON.stringify(next.passages) ||
       JSON.stringify(raw.sentences || {}) !== JSON.stringify(next.sentences) ||
-      JSON.stringify(raw.sentenceUnits || {}) !== JSON.stringify(next.sentenceUnits)
+      JSON.stringify(raw.sentenceUnits || {}) !== JSON.stringify(next.sentenceUnits) ||
+      JSON.stringify(raw.practiceSlots || {}) !== JSON.stringify(next.practiceSlots)
     );
   }
 
@@ -356,6 +400,45 @@
     return cur;
   }
 
+  function getPracticeSlot(groupSlug) {
+    const all = loadAll();
+    return all.practiceSlots[groupSlug] || emptyPracticeSlot();
+  }
+
+  /**
+   * Record one finished sequence step. When the last step of T1 or T2
+   * is written, stamp that slot's finish time with nowIso. The wait
+   * clock starts from this stamp, not from when the page was opened.
+   * slotSequences is the list of sequence numbers that belong to slot.
+   */
+  function markPracticeSequenceStep(groupSlug, sequence, slot, slotSequences, nowIso) {
+    const all = loadAll();
+    const cur = copyPracticeSlot(all.practiceSlots[groupSlug] || emptyPracticeSlot());
+    const seq = sequence | 0;
+    if (seq && cur.completedSequences.indexOf(seq) === -1) {
+      cur.completedSequences.push(seq);
+      cur.completedSequences.sort(function (a, b) { return a - b; });
+    }
+    const stamp = isIso(nowIso) ? nowIso : new Date().toISOString();
+    const needed = Array.isArray(slotSequences) ? slotSequences : [];
+    let slotDone = needed.length > 0;
+    for (let i = 0; i < needed.length; i++) {
+      if (cur.completedSequences.indexOf(needed[i] | 0) === -1) {
+        slotDone = false;
+        break;
+      }
+    }
+    if (slotDone) {
+      if (slot === 'T1' && !cur.t1FinishedAt) cur.t1FinishedAt = stamp;
+      if (slot === 'T2' && !cur.t2FinishedAt) cur.t2FinishedAt = stamp;
+      if (slot === 'T3' && !cur.t3FinishedAt) cur.t3FinishedAt = stamp;
+    }
+    cur.updatedAt = stamp;
+    all.practiceSlots[groupSlug] = cur;
+    saveAll(all);
+    return cur;
+  }
+
   function resetAll() {
     storage().removeItem(KEY);
   }
@@ -369,6 +452,8 @@
     getPassage,
     getSentence,
     getSentenceUnit,
+    getPracticeSlot,
+    markPracticeSequenceStep,
     chunkKey,
     sentenceUnitKey,
     markPassed,

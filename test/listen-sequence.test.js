@@ -429,9 +429,9 @@ test('Q46 stays on disk and off goku-semai-roji; Q33 stays; Q39–Q45 stay off',
   const okRule = css.slice(css.indexOf('/* Q46 correct tap'));
   assert.ok(okRule.indexOf('border-color: var(--ok)') !== -1 && okRule.indexOf('border-color: var(--ok)') < 180);
   assert.ok(okRule.indexOf('color: var(--ok)') !== -1 && okRule.indexOf('color: var(--ok)') < 220);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220t1t3') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220tgap') !== -1);
   assert.ok(read('group.html').indexOf(PREVIOUS_CACHE) === -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261220t1t3') !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261220tgap') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q46-listen-sequence-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf("return '?v=" + CACHE + "'") !== -1);
   assert.ok(read('js/group.js').indexOf("titleEl.textContent = LISTEN_SEQUENCE_HEADING") !== -1);

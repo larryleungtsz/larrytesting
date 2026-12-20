@@ -11,7 +11,7 @@
  *     "website-manager-progress-v2-test": <object or JSON string>
  *   }
  * Import also accepts a raw timing document `{ sessions: [] }` or a raw
- * progress document `{ quizzes, chunks, passages, sentences, sentenceUnits }`.
+ * progress document `{ quizzes, chunks, passages, sentences, sentenceUnits, practiceSlots }`.
  * `passages` is the Passage timeline. `sentences` is the legacy name for that
  * same map: normalize folds it in (so a phone blob is not reset) and writes
  * it back as a mirror. `sentenceUnits` is the middle Sentence layer
@@ -160,7 +160,72 @@
       passages: {},
       sentences: {},
       sentenceUnits: {},
+      practiceSlots: {},
     };
+  }
+
+  function isIsoTime(value) {
+    return typeof value === 'string' && value !== '' && !isNaN(Date.parse(value));
+  }
+
+  function copyPracticeSlot(rec) {
+    var src = isPlain(rec) ? rec : {};
+    var seen = {};
+    var completed = [];
+    var list = Array.isArray(src.completedSequences) ? src.completedSequences : [];
+    for (var i = 0; i < list.length; i++) {
+      var n = list[i] | 0;
+      if (!n || seen[n]) continue;
+      seen[n] = true;
+      completed.push(n);
+    }
+    completed.sort(function (a, b) { return a - b; });
+    var out = {
+      completedSequences: completed,
+      t1FinishedAt: isIsoTime(src.t1FinishedAt) ? src.t1FinishedAt : null,
+      t2FinishedAt: isIsoTime(src.t2FinishedAt) ? src.t2FinishedAt : null,
+      t3FinishedAt: isIsoTime(src.t3FinishedAt) ? src.t3FinishedAt : null,
+    };
+    if (src.updatedAt) out.updatedAt = src.updatedAt;
+    return out;
+  }
+
+  function earlierIso(a, b) {
+    if (!isIsoTime(a)) return isIsoTime(b) ? b : null;
+    if (!isIsoTime(b)) return a;
+    return Date.parse(a) <= Date.parse(b) ? a : b;
+  }
+
+  function mergePracticeSlot(a, b) {
+    var left = copyPracticeSlot(a);
+    var right = copyPracticeSlot(b);
+    var seen = {};
+    var completed = [];
+    left.completedSequences.concat(right.completedSequences).forEach(function (n) {
+      if (seen[n]) return;
+      seen[n] = true;
+      completed.push(n);
+    });
+    completed.sort(function (x, y) { return x - y; });
+    var out = {
+      completedSequences: completed,
+      t1FinishedAt: earlierIso(left.t1FinishedAt, right.t1FinishedAt),
+      t2FinishedAt: earlierIso(left.t2FinishedAt, right.t2FinishedAt),
+      t3FinishedAt: earlierIso(left.t3FinishedAt, right.t3FinishedAt),
+    };
+    var laterUpdated =
+      String(right.updatedAt || '') > String(left.updatedAt || '') ? right.updatedAt : left.updatedAt;
+    if (laterUpdated) out.updatedAt = laterUpdated;
+    return out;
+  }
+
+  function normalizePracticeSlots(raw) {
+    var src = isPlain(raw) ? raw : {};
+    var out = {};
+    Object.keys(src).forEach(function (slug) {
+      out[slug] = copyPracticeSlot(src[slug]);
+    });
+    return out;
   }
 
   function normalizeProgress(input) {
@@ -172,6 +237,7 @@
       passages: passages,
       sentences: clone(passages),
       sentenceUnits: isPlain(input.sentenceUnits) ? input.sentenceUnits : {},
+      practiceSlots: normalizePracticeSlots(input.practiceSlots),
     };
   }
 
@@ -181,7 +247,8 @@
       Object.keys(n.quizzes).length === 0 &&
       Object.keys(n.chunks).length === 0 &&
       Object.keys(n.passages).length === 0 &&
-      Object.keys(n.sentenceUnits).length === 0
+      Object.keys(n.sentenceUnits).length === 0 &&
+      Object.keys(n.practiceSlots).length === 0
     );
   }
 
@@ -447,6 +514,7 @@
       passages: passages,
       sentences: clone(passages),
       sentenceUnits: doc.sentenceUnits || {},
+      practiceSlots: doc.practiceSlots || {},
     };
   }
 
@@ -467,6 +535,12 @@
         R.sentenceUnits,
         mergeCursor,
         copyCursor
+      ),
+      practiceSlots: mergeRecordMap(
+        L.practiceSlots,
+        R.practiceSlots,
+        mergePracticeSlot,
+        copyPracticeSlot
       ),
     };
   }
@@ -505,7 +579,8 @@
       isPlain(o.chunks) ||
       isPlain(o.passages) ||
       isPlain(o.sentences) ||
-      isPlain(o.sentenceUnits)
+      isPlain(o.sentenceUnits) ||
+      isPlain(o.practiceSlots)
     );
   }
 
@@ -624,6 +699,7 @@
       passages: Object.keys(n.passages).length,
       sentences: Object.keys(n.sentences).length,
       sentenceUnits: Object.keys(n.sentenceUnits).length,
+      practiceSlots: Object.keys(n.practiceSlots).length,
     };
   }
 

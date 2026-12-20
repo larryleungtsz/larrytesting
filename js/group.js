@@ -19,8 +19,8 @@
       : Promise.resolve();
   const [groupsRes, manifestRes, scheduleRes] = await Promise.all([
     fetch('data/groups.json'),
-    fetch('data/manifest.json?v=20261220t1t3'),
-    fetch('data/schedule.json?v=20261220t1t3'),
+    fetch('data/manifest.json?v=20261220tgap'),
+    fetch('data/schedule.json?v=20261220tgap'),
     syncReady,
   ]);
   const groupsData = await groupsRes.json();
@@ -227,12 +227,52 @@
       ? Schedule.fixedPracticeSequence(groupQuizzes)
       : null;
 
+  function practiceClockMs() {
+    return nowParam ? nowMs : Date.now();
+  }
+
+  function practiceStampIso() {
+    return nowParam ? nowIso : new Date().toISOString();
+  }
+
+  function currentPracticeGate() {
+    if (!practiceSequence || typeof Schedule.practiceSequenceGate !== 'function') return null;
+    const slotState =
+      typeof Progress.getPracticeSlot === 'function'
+        ? Progress.getPracticeSlot(slug)
+        : null;
+    return Schedule.practiceSequenceGate(groupQuizzes, slotState, practiceClockMs());
+  }
+
+  function slotSequenceNumbers(slot) {
+    return (practiceSequence || [])
+      .filter((meta) => meta && meta.schedule_slot === slot)
+      .map((meta) => meta.sequence | 0);
+  }
+
+  function markPracticeStep(item) {
+    if (!practiceSequence || !item || !item.meta || item.meta.sequence == null) return;
+    if (typeof Progress.markPracticeSequenceStep !== 'function') return;
+    const slot = item.meta.schedule_slot || '';
+    Progress.markPracticeSequenceStep(
+      slug,
+      item.meta.sequence,
+      slot,
+      slotSequenceNumbers(slot),
+      practiceStampIso()
+    );
+  }
+
   function buildDueQueue() {
-    // A numbered practice sequence is the whole queue. Each scheduled
-    // occurrence stays, including repeats of the same quiz_id. Old SRS
-    // dues, waits, and OBJECTIVE_PRACTICE_ORDER must not hide or reorder it.
+    // A numbered practice sequence keeps schedule order, including repeats
+    // of the same quiz_id. Old SRS dues and OBJECTIVE_PRACTICE_ORDER must
+    // not hide or reorder it. Only the current T slot is offered: T1 at
+    // the start, T2 after 6 hours from T1 finish, T3 after 9 hours from
+    // T2 finish.
     if (practiceSequence) {
-      return practiceSequence.map((meta) => ({
+      const gate = currentPracticeGate();
+      const steps = gate && gate.steps ? gate.steps : practiceSequence;
+      return steps.map((meta) => ({
         meta,
         dueStages: [meta.schedule_slot || ('seq-' + meta.sequence)],
       }));
@@ -361,6 +401,10 @@
   }
 
   function nextUnlockHint() {
+    if (practiceSequence) {
+      const gate = currentPracticeGate();
+      return gate && gate.message ? ' · ' + gate.message : '';
+    }
     const parts = [];
     const admitted = admittedSet();
     for (const c of chunks) {
@@ -469,7 +513,7 @@
       ' · 已加入 chunk：' +
       (adm.length ? adm.join(',') : '—') +
       (practiceSequence
-        ? ' · 練習順序 T1→T2→T3，同一題可以再出，唔使等間隔'
+        ? ' · 練習順序 T1→T2→T3，同一題可以再出。T1 完成後等 6 小時先有 T2，T2 完成後等 9 小時先有 T3'
         : ' · SRS＝完成後間隔；句子順序加入；最多 1 個新 chunk 密集 T01–T03（已引入／skip 唔計但仍跟順序）');
   }
   updateMeta(queue.length);
@@ -568,6 +612,7 @@
     // the next visit continues, and a finished palace stays due as review.
     if (item.meta && item.meta.objective === 'yifa_grid_memory_palace') return;
     Progress.markPassed(item.meta.quiz_id, item.dueStages, nowIso);
+    markPracticeStep(item);
 
     if (item.meta.kind === 'chunk') {
       // markPassed already ran, so chunkHasDue sees this quiz's catch-up
@@ -592,9 +637,9 @@
 
   function quizCacheQuery(meta) {
     const file = meta && meta.file ? String(meta.file) : '';
-    if (file.indexOf('yifa-to-yue-example-') !== -1) return '?v=20261220t1t3';
-    if (file.indexOf('q59-goku-passage-yifa-to-yue-example-') !== -1) return '?v=20261220t1t3';
-    if (file.indexOf('example-listen-roji-1-') !== -1) return '?v=20261220t1t3';
+    if (file.indexOf('yifa-to-yue-example-') !== -1) return '?v=20261220tgap';
+    if (file.indexOf('q59-goku-passage-yifa-to-yue-example-') !== -1) return '?v=20261220tgap';
+    if (file.indexOf('example-listen-roji-1-') !== -1) return '?v=20261220tgap';
     if (file.indexOf('q37-') !== -1 && file.indexOf('mixed-pick') !== -1) return '?v=20261211q40off';
     if (file.indexOf('q37-') !== -1 && file.indexOf('mixed-classify') !== -1) return '?v=20261208q37off';
     if (file.indexOf('q38-') !== -1) return '?v=20261211q40off';
@@ -610,18 +655,18 @@
     if (file.indexOf('q47-goku-native-meaning-to-meaning-object-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q49-goku-sounding-mnemonic-to-combined-image-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q50-goku-combined-image-to-meaning-object-') !== -1) return '?v=20261220q55';
-    if (file.indexOf('q51-goku-yifa-to-meaning-object-link-') !== -1) return '?v=20261220t1t3';
-    if (file.indexOf('yifa-to-spoken-target-') !== -1) return '?v=20261220t1t3';
+    if (file.indexOf('q51-goku-yifa-to-meaning-object-link-') !== -1) return '?v=20261220tgap';
+    if (file.indexOf('yifa-to-spoken-target-') !== -1) return '?v=20261220tgap';
     if (file.indexOf('q52-goku-sounding-short-to-sounding-split-link-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q53-goku-sounding-object-description-to-sounding-split-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q54-goku-sounding-mnemonic-to-spoken-japanese-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q55-goku-combined-image-to-sounding-short-bubbles-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q56-goku-listen-sounding-pieces-combined-image-') !== -1) return '?v=20261220q57';
     if (file.indexOf('q57-goku-combined-image-to-sounding-object-') !== -1) return '?v=20261220q57';
-    if (file.indexOf('q58-goku-passage-yifa-to-scene-') !== -1) return '?v=20261220t1t3';
-    if (file.indexOf('meaning-object-roji-1-') !== -1) return '?v=20261220t1t3';
-    if (file.indexOf('shadow-025-roji-1-') !== -1) return '?v=20261220t1t3';
-    if (file.indexOf('pronunciation-contrast-goku-') !== -1) return '?v=20261220t1t3';
+    if (file.indexOf('q58-goku-passage-yifa-to-scene-') !== -1) return '?v=20261220tgap';
+    if (file.indexOf('meaning-object-roji-1-') !== -1) return '?v=20261220tgap';
+    if (file.indexOf('shadow-025-roji-1-') !== -1) return '?v=20261220tgap';
+    if (file.indexOf('pronunciation-contrast-goku-') !== -1) return '?v=20261220tgap';
     if (file.indexOf('sounding-roji-') !== -1 || file.indexOf('sounding-chashu-shittori-') !== -1) return '?v=20261216q7step';
     if (file.indexOf('shadow-05-roji-') !== -1 || file.indexOf('shadow-05-chashu-shittori-') !== -1) return '?v=20261216q7step';
     return '';
@@ -707,6 +752,7 @@
       },
       onSkip() {
         if (activeSession && !item.fixture) activeSession.endQuiz(item.meta);
+        if (!item.fixture) markPracticeStep(item);
         leaveQuiz();
       },
       onPracticeHold() {
@@ -762,6 +808,7 @@
     queue = buildDueQueue();
     updateMeta(queue.length);
     renderQueue();
+    paintPracticeWait();
   });
 
   function unlockPracticeAudio() {
@@ -844,6 +891,18 @@
       });
   });
   startBtn.hidden = false;
+  paintPracticeWait();
+
+  function paintPracticeWait() {
+    if (fixtureMode || !practiceSequence) return;
+    const gate = currentPracticeGate();
+    if (!gate || !gate.waitingFor) return;
+    startBtn.hidden = true;
+    runnerEl.hidden = true;
+    doneEl.hidden = false;
+    doneEl.textContent = gate.message;
+    updateMeta(0);
+  }
 
   // Persist partial session if user leaves after completing ≥1 quiz
   function onLeave() {
