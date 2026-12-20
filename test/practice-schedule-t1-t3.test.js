@@ -1,6 +1,8 @@
 /**
  * Test-site practice group walks Larry's T1, then T2, then T3 schedule.
- * Repeats stay. SRS waits and OBJECTIVE_PRACTICE_ORDER do not reshuffle it.
+ * Repeats stay. Start shows only T1. T2 waits 6 hours after T1 finishes.
+ * T3 waits 9 hours after T2 finishes. SRS waits and OBJECTIVE_PRACTICE_ORDER
+ * do not reshuffle the order inside a T.
  *   node test/practice-schedule-t1-t3.test.js
  */
 'use strict';
@@ -12,9 +14,10 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 const QuizRunner = require(path.join(root, 'js/quiz-runner.js'));
 const Schedule = require(path.join(root, 'js/schedule.js'));
+const SyncMerge = require(path.join(root, 'js/sync-merge.js'));
 
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
-const CACHE = '20261220t1t3';
+const CACHE = '20261220tgap';
 const Q10_ID = 'example-listen-roji-1-v1';
 const Q10_FILE = 'data/quizzes/example-listen-roji-1-v1.json';
 const Q10_AUDIO = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/5b3efe68553e680fb8cd8edb102a56c72c9a8466/audio/chunk-example-goku.mp3';
@@ -255,12 +258,157 @@ test('each scheduled file is that Q and chunk 極く, and removed list files sta
   assert.strictEqual(q34.runtime_rules.self_check, true);
 });
 
-test('practice queue ignores SRS dues, waits, completed stages, and old sort', function () {
+function qNumbers(rows) {
+  return rows.map(function (row) { return row.q_number; });
+}
+
+function sequences(rows) {
+  return rows.map(function (row) { return row.sequence; });
+}
+
+function finishSlot(state, slot, finishedAt) {
+  const next = {
+    completedSequences: (state.completedSequences || []).slice(),
+    t1FinishedAt: state.t1FinishedAt || null,
+    t2FinishedAt: state.t2FinishedAt || null,
+    t3FinishedAt: state.t3FinishedAt || null,
+  };
+  const start = slot === 'T1' ? 1 : slot === 'T2' ? 14 : 34;
+  const end = slot === 'T1' ? 13 : slot === 'T2' ? 33 : 53;
+  for (let n = start; n <= end; n++) {
+    if (next.completedSequences.indexOf(n) === -1) next.completedSequences.push(n);
+  }
+  if (slot === 'T1') next.t1FinishedAt = finishedAt;
+  if (slot === 'T2') next.t2FinishedAt = finishedAt;
+  if (slot === 'T3') next.t3FinishedAt = finishedAt;
+  return next;
+}
+
+test('start shows only T1, and T2 stays hidden until 6 hours after T1 finishes', function () {
+  const manifest = JSON.parse(read('data/manifest.json'));
+  const openedAt = Date.parse('2026-12-20T08:00:00+08:00');
+  const start = Schedule.practiceSequenceGate(manifest.quizzes, {}, openedAt);
+  assert.strictEqual(start.slot, 'T1');
+  assert.strictEqual(start.waitingFor, null);
+  assert.deepStrictEqual(qNumbers(start.steps), T1);
+  assert.deepStrictEqual(sequences(start.steps), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
+  assert.ok(start.steps.every(function (row) { return row.schedule_slot === 'T1'; }));
+
+  const t1FinishedAt = '2026-12-20T04:00:00.000Z'; // 12:00 HKT, after the page was opened
+  const afterT1 = finishSlot({}, 'T1', t1FinishedAt);
+  const justFinished = Schedule.practiceSequenceGate(manifest.quizzes, afterT1, Date.parse(t1FinishedAt));
+  assert.strictEqual(justFinished.waitingFor, 'T2');
+  assert.strictEqual(justFinished.steps.length, 0);
+  assert.ok(justFinished.message.indexOf('T2 未到') !== -1);
+  assert.ok(justFinished.message.indexOf('6 小時') !== -1);
+
+  const almost = Date.parse(t1FinishedAt) + Schedule.PRACTICE_T1_T2_WAIT_MS - 1;
+  const stillWaiting = Schedule.practiceSequenceGate(manifest.quizzes, afterT1, almost);
+  assert.strictEqual(stillWaiting.waitingFor, 'T2');
+  assert.strictEqual(stillWaiting.steps.length, 0);
+  assert.ok(!stillWaiting.steps.some(function (row) { return row.schedule_slot === 'T2'; }));
+
+  // Clock starts at T1 finish, not at page open. Six hours after open is still waiting.
+  const sixHoursAfterOpen = openedAt + Schedule.PRACTICE_T1_T2_WAIT_MS;
+  const stillFromFinish = Schedule.practiceSequenceGate(manifest.quizzes, afterT1, sixHoursAfterOpen);
+  assert.strictEqual(stillFromFinish.waitingFor, 'T2');
+
+  const unlockedAt = Date.parse(t1FinishedAt) + Schedule.PRACTICE_T1_T2_WAIT_MS;
+  const t2 = Schedule.practiceSequenceGate(manifest.quizzes, afterT1, unlockedAt);
+  assert.strictEqual(t2.slot, 'T2');
+  assert.strictEqual(t2.waitingFor, null);
+  assert.deepStrictEqual(qNumbers(t2.steps), T2);
+  assert.deepStrictEqual(sequences(t2.steps), [
+    14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33,
+  ]);
+});
+
+test('T3 stays hidden until 9 hours after T2 finishes, and each T keeps its order', function () {
+  const manifest = JSON.parse(read('data/manifest.json'));
+  const t1FinishedAt = '2026-12-20T04:00:00.000Z';
+  const t2FinishedAt = '2026-12-20T12:00:00.000Z';
+  let state = finishSlot({}, 'T1', t1FinishedAt);
+  state = finishSlot(state, 'T2', t2FinishedAt);
+
+  const justFinished = Schedule.practiceSequenceGate(manifest.quizzes, state, Date.parse(t2FinishedAt));
+  assert.strictEqual(justFinished.waitingFor, 'T3');
+  assert.strictEqual(justFinished.steps.length, 0);
+  assert.ok(justFinished.message.indexOf('T3 未到') !== -1);
+  assert.ok(justFinished.message.indexOf('9 小時') !== -1);
+
+  const almost = Date.parse(t2FinishedAt) + Schedule.PRACTICE_T2_T3_WAIT_MS - 1;
+  const stillWaiting = Schedule.practiceSequenceGate(manifest.quizzes, state, almost);
+  assert.strictEqual(stillWaiting.waitingFor, 'T3');
+  assert.ok(!stillWaiting.steps.some(function (row) { return row.schedule_slot === 'T3'; }));
+
+  const unlockedAt = Date.parse(t2FinishedAt) + Schedule.PRACTICE_T2_T3_WAIT_MS;
+  const t3 = Schedule.practiceSequenceGate(manifest.quizzes, state, unlockedAt);
+  assert.strictEqual(t3.slot, 'T3');
+  assert.deepStrictEqual(qNumbers(t3.steps), T3);
+  assert.deepStrictEqual(sequences(t3.steps), [
+    34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+  ]);
+  assert.deepStrictEqual(qNumbers(t3.steps).slice(13), ['Q36', 'Q3', 'Q57', 'Q55', 'Q53', 'Q54', 'Q39']);
+});
+
+test('slot finish times and completed steps survive a progress reload and sync merge', function () {
+  const store = {};
+  global.localStorage = {
+    getItem: function (key) { return Object.prototype.hasOwnProperty.call(store, key) ? store[key] : null; },
+    setItem: function (key, value) { store[key] = String(value); },
+    removeItem: function (key) { delete store[key]; },
+  };
+  delete require.cache[require.resolve(path.join(root, 'js/progress.js'))];
+  const Progress = require(path.join(root, 'js/progress.js'));
+  const slug = 'goku-semai-roji';
+  const t1Seqs = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
+  t1Seqs.forEach(function (seq, index) {
+    const stamp = index === t1Seqs.length - 1 ? '2026-12-20T04:00:00.000Z' : '2026-12-20T03:00:00.000Z';
+    Progress.markPracticeSequenceStep(slug, seq, 'T1', t1Seqs, stamp);
+  });
+  const saved = JSON.parse(store[Progress.KEY]);
+  assert.deepStrictEqual(saved.practiceSlots[slug].completedSequences, t1Seqs);
+  assert.strictEqual(saved.practiceSlots[slug].t1FinishedAt, '2026-12-20T04:00:00.000Z');
+
+  delete require.cache[require.resolve(path.join(root, 'js/progress.js'))];
+  const Reloaded = require(path.join(root, 'js/progress.js'));
+  const reloaded = Reloaded.getPracticeSlot(slug);
+  assert.deepStrictEqual(reloaded.completedSequences, t1Seqs);
+  assert.strictEqual(reloaded.t1FinishedAt, '2026-12-20T04:00:00.000Z');
+
+  const manifest = JSON.parse(read('data/manifest.json'));
+  const waiting = Schedule.practiceSequenceGate(
+    manifest.quizzes,
+    reloaded,
+    Date.parse('2026-12-20T09:59:59.000Z')
+  );
+  assert.strictEqual(waiting.waitingFor, 'T2');
+  const ready = Schedule.practiceSequenceGate(
+    manifest.quizzes,
+    reloaded,
+    Date.parse('2026-12-20T10:00:00.000Z')
+  );
+  assert.strictEqual(ready.slot, 'T2');
+  assert.deepStrictEqual(qNumbers(ready.steps), T2);
+
+  const merged = SyncMerge.mergeProgress(
+    { quizzes: {}, chunks: {}, passages: {}, practiceSlots: saved.practiceSlots },
+    { quizzes: { 'q51-goku-yifa-to-meaning-object-link-v1': { completedStages: ['T1'], lastReviewedAt: '2026-12-20T04:00:00.000Z' } }, chunks: {}, passages: {} }
+  );
+  assert.strictEqual(merged.practiceSlots[slug].t1FinishedAt, '2026-12-20T04:00:00.000Z');
+  assert.deepStrictEqual(merged.practiceSlots[slug].completedSequences, t1Seqs);
+  assert.strictEqual(SyncMerge.isProgressEmpty({ practiceSlots: saved.practiceSlots }), false);
+});
+
+test('practice queue ignores SRS dues, completed stages, and old sort', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
   const groupJs = read('js/group.js');
   assert.ok(groupJs.indexOf('Schedule.fixedPracticeSequence(groupQuizzes)') !== -1);
+  assert.ok(groupJs.indexOf('Schedule.practiceSequenceGate') !== -1);
+  assert.ok(groupJs.indexOf('Progress.markPracticeSequenceStep') !== -1);
   assert.ok(groupJs.indexOf('if (practiceSequence)') !== -1);
+  assert.ok(read('js/app.js').indexOf('Schedule.practiceSequenceGate') !== -1);
   const shuffled = manifest.quizzes.slice().reverse();
   const sequenced = Schedule.fixedPracticeSequence(shuffled);
   assert.deepStrictEqual(sequenced.map(function (row) { return row.sequence; }), ORDER.map(function (_, i) { return i + 1; }));
@@ -333,6 +481,7 @@ test('cache query and group page load the new sequence assets', function () {
   assert.ok(read('js/app.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
   assert.ok(read('group.html').indexOf('js/group.js?v=' + CACHE) !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
+  assert.ok(read('group.html').indexOf('js/progress.js?v=' + CACHE) !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('example-listen-roji-1-') !== -1") !== -1);
   assert.ok(read('README.md').indexOf('node test/practice-schedule-t1-t3.test.js') !== -1);
 });
