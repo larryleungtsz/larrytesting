@@ -637,9 +637,28 @@
     });
   }
 
-  /** T1 finished → T2 waits 6 hours. T2 finished → T3 waits 9 hours. */
+  /** T1 finished → T2 waits 6 hours. Each later gap is the previous gap × 1.5. */
   const PRACTICE_T1_T2_WAIT_MS = 6 * HOUR_MS;
   const PRACTICE_T2_T3_WAIT_MS = 9 * HOUR_MS;
+  const PRACTICE_T3_T4_WAIT_MS = PRACTICE_T2_T3_WAIT_MS * 1.5;
+  const PRACTICE_T4_T5_WAIT_MS = PRACTICE_T3_T4_WAIT_MS * 1.5;
+  const PRACTICE_T5_T6_WAIT_MS = PRACTICE_T4_T5_WAIT_MS * 1.5;
+  const PRACTICE_SLOT_ORDER = ['T1', 'T2', 'T3', 'T4', 'T5', 'T6'];
+  const PRACTICE_WAIT_AFTER_SLOT = {
+    T1: PRACTICE_T1_T2_WAIT_MS,
+    T2: PRACTICE_T2_T3_WAIT_MS,
+    T3: PRACTICE_T3_T4_WAIT_MS,
+    T4: PRACTICE_T4_T5_WAIT_MS,
+    T5: PRACTICE_T5_T6_WAIT_MS,
+  };
+  const PRACTICE_FINISH_KEY = {
+    T1: 't1FinishedAt',
+    T2: 't2FinishedAt',
+    T3: 't3FinishedAt',
+    T4: 't4FinishedAt',
+    T5: 't5FinishedAt',
+    T6: 't6FinishedAt',
+  };
 
   function practiceSlotRows(sequence, slot) {
     return (sequence || []).filter(function (row) {
@@ -671,25 +690,35 @@
     });
   }
 
-  function practiceWaitMessage(nextSlot, readyAt) {
-    const hours = nextSlot === 'T3' ? 9 : 6;
-    const prev = nextSlot === 'T3' ? 'T2' : 'T1';
+  function practiceWaitHoursLabel(waitMs) {
+    const hours = waitMs / HOUR_MS;
+    if (Math.abs(hours - Math.round(hours)) < 1e-9) return String(Math.round(hours));
+    return String(hours);
+  }
+
+  function practiceWaitMessage(nextSlot, previousSlot, waitMs, readyAt) {
     return (
       nextSlot +
       ' 未到。' +
-      prev +
+      previousSlot +
       ' 完成之後要等 ' +
-      hours +
+      practiceWaitHoursLabel(waitMs) +
       ' 小時，可以喺 ' +
       formatHKT(readyAt) +
       ' 開始。'
     );
   }
 
+  function practiceSlotFinished(sequence, slotState, slot) {
+    const finishKey = PRACTICE_FINISH_KEY[slot];
+    return practiceSlotComplete(sequence, slotState, slot) && isIsoTime(slotState[finishKey]);
+  }
+
   /**
    * Which practice-sequence steps are available now.
-   * Start shows only unfinished T1. T2 stays hidden until 6 hours after
-   * T1 finished. T3 stays hidden until 9 hours after T2 finished.
+   * Start shows only unfinished T1. Each later T stays hidden until the
+   * previous T's stored finish time plus that gap. T2 waits 6 hours after
+   * T1, T3 waits 9 hours after T2, then each later gap is × 1.5.
    * The clock uses the stored finish time, not the page-open time.
    * Returns null when the manifest is not a fixed sequence.
    */
@@ -698,49 +727,44 @@
     if (!sequence) return null;
     const nowMs = now == null ? Date.now() : now;
     const slotState = state || {};
-    const t1Done = practiceSlotComplete(sequence, slotState, 'T1') && isIsoTime(slotState.t1FinishedAt);
-    if (!t1Done) {
-      return {
-        slot: 'T1',
-        steps: unfinishedSlotSteps(sequence, slotState, 'T1'),
-        waitingFor: null,
-        readyAt: null,
-        message: '',
-      };
-    }
-    const t2ReadyAt = Date.parse(slotState.t1FinishedAt) + PRACTICE_T1_T2_WAIT_MS;
-    if (nowMs < t2ReadyAt) {
-      return {
-        slot: null,
-        steps: [],
-        waitingFor: 'T2',
-        readyAt: t2ReadyAt,
-        message: practiceWaitMessage('T2', t2ReadyAt),
-      };
-    }
-    const t2Done = practiceSlotComplete(sequence, slotState, 'T2') && isIsoTime(slotState.t2FinishedAt);
-    if (!t2Done) {
-      return {
-        slot: 'T2',
-        steps: unfinishedSlotSteps(sequence, slotState, 'T2'),
-        waitingFor: null,
-        readyAt: null,
-        message: '',
-      };
-    }
-    const t3ReadyAt = Date.parse(slotState.t2FinishedAt) + PRACTICE_T2_T3_WAIT_MS;
-    if (nowMs < t3ReadyAt) {
-      return {
-        slot: null,
-        steps: [],
-        waitingFor: 'T3',
-        readyAt: t3ReadyAt,
-        message: practiceWaitMessage('T3', t3ReadyAt),
-      };
+    for (let i = 0; i < PRACTICE_SLOT_ORDER.length; i++) {
+      const slot = PRACTICE_SLOT_ORDER[i];
+      if (i > 0) {
+        const previous = PRACTICE_SLOT_ORDER[i - 1];
+        if (!practiceSlotFinished(sequence, slotState, previous)) {
+          return {
+            slot: previous,
+            steps: unfinishedSlotSteps(sequence, slotState, previous),
+            waitingFor: null,
+            readyAt: null,
+            message: '',
+          };
+        }
+        const waitMs = PRACTICE_WAIT_AFTER_SLOT[previous];
+        const readyAt = Date.parse(slotState[PRACTICE_FINISH_KEY[previous]]) + waitMs;
+        if (nowMs < readyAt) {
+          return {
+            slot: null,
+            steps: [],
+            waitingFor: slot,
+            readyAt: readyAt,
+            message: practiceWaitMessage(slot, previous, waitMs, readyAt),
+          };
+        }
+      }
+      if (!practiceSlotFinished(sequence, slotState, slot) || i === PRACTICE_SLOT_ORDER.length - 1) {
+        return {
+          slot: slot,
+          steps: unfinishedSlotSteps(sequence, slotState, slot),
+          waitingFor: null,
+          readyAt: null,
+          message: '',
+        };
+      }
     }
     return {
-      slot: 'T3',
-      steps: unfinishedSlotSteps(sequence, slotState, 'T3'),
+      slot: 'T6',
+      steps: unfinishedSlotSteps(sequence, slotState, 'T6'),
       waitingFor: null,
       readyAt: null,
       message: '',
@@ -841,6 +865,10 @@
     practiceSlotComplete,
     PRACTICE_T1_T2_WAIT_MS,
     PRACTICE_T2_T3_WAIT_MS,
+    PRACTICE_T3_T4_WAIT_MS,
+    PRACTICE_T4_T5_WAIT_MS,
+    PRACTICE_T5_T6_WAIT_MS,
+    PRACTICE_SLOT_ORDER,
     formatHKT,
     HOUR_MS,
     DAY_MS,

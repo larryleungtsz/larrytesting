@@ -7,7 +7,7 @@
  *   passages: { [groupSlug]: { lastCompletedAt, stageIndex, updatedAt? } },
  *   sentences: { [groupSlug]: mirror of passages — legacy key, same cursors },
  *   sentenceUnits: { [groupSlug:sentenceId]: { lastCompletedAt, stageIndex, updatedAt? } },
- *   practiceSlots: { [groupSlug]: { completedSequences, t1FinishedAt, t2FinishedAt, t3FinishedAt, updatedAt? } }
+ *   practiceSlots: { [groupSlug]: { completedSequences, t1FinishedAt, t2FinishedAt, t3FinishedAt, t4FinishedAt, t5FinishedAt, t6FinishedAt, updatedAt? } }
  * }
  * `sentences` used to be the Passage timeline. Load folds it into `passages`
  * (higher stageIndex wins unless both sides have updatedAt) and writes the
@@ -54,6 +54,9 @@
       t1FinishedAt: null,
       t2FinishedAt: null,
       t3FinishedAt: null,
+      t4FinishedAt: null,
+      t5FinishedAt: null,
+      t6FinishedAt: null,
     };
   }
 
@@ -74,6 +77,9 @@
       t1FinishedAt: isIso(src.t1FinishedAt) ? src.t1FinishedAt : null,
       t2FinishedAt: isIso(src.t2FinishedAt) ? src.t2FinishedAt : null,
       t3FinishedAt: isIso(src.t3FinishedAt) ? src.t3FinishedAt : null,
+      t4FinishedAt: isIso(src.t4FinishedAt) ? src.t4FinishedAt : null,
+      t5FinishedAt: isIso(src.t5FinishedAt) ? src.t5FinishedAt : null,
+      t6FinishedAt: isIso(src.t6FinishedAt) ? src.t6FinishedAt : null,
     };
     if (src.updatedAt) out.updatedAt = src.updatedAt;
     return out;
@@ -406,10 +412,12 @@
   }
 
   /**
-   * Record one finished sequence step. When the last step of T1 or T2
-   * is written, stamp that slot's finish time with nowIso. The wait
+   * Record one finished sequence step. When the last step of a T is
+   * written, stamp that slot's finish time with nowIso. The wait
    * clock starts from this stamp, not from when the page was opened.
    * slotSequences is the list of sequence numbers that belong to slot.
+   * Existing T1–T3 sequence numbers stay 1–53, so stored progress for
+   * those slots is kept when T4–T6 are appended.
    */
   function markPracticeSequenceStep(groupSlug, sequence, slot, slotSequences, nowIso) {
     const all = loadAll();
@@ -432,6 +440,9 @@
       if (slot === 'T1' && !cur.t1FinishedAt) cur.t1FinishedAt = stamp;
       if (slot === 'T2' && !cur.t2FinishedAt) cur.t2FinishedAt = stamp;
       if (slot === 'T3' && !cur.t3FinishedAt) cur.t3FinishedAt = stamp;
+      if (slot === 'T4' && !cur.t4FinishedAt) cur.t4FinishedAt = stamp;
+      if (slot === 'T5' && !cur.t5FinishedAt) cur.t5FinishedAt = stamp;
+      if (slot === 'T6' && !cur.t6FinishedAt) cur.t6FinishedAt = stamp;
     }
     cur.updatedAt = stamp;
     all.practiceSlots[groupSlug] = cur;

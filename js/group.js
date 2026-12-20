@@ -19,8 +19,8 @@
       : Promise.resolve();
   const [groupsRes, manifestRes, scheduleRes] = await Promise.all([
     fetch('data/groups.json'),
-    fetch('data/manifest.json?v=20261220q44listen'),
-    fetch('data/schedule.json?v=20261220q44listen'),
+    fetch('data/manifest.json?v=20261221t4t6'),
+    fetch('data/schedule.json?v=20261221t4t6'),
     syncReady,
   ]);
   const groupsData = await groupsRes.json();
@@ -69,6 +69,8 @@
   const SOUNDING_SELECT_HEADING = '發音諧音選擇';
   const TONE_SHADOW_HEADING = '語調跟讀 0.5×';
   const PRONUNCIATION_CONTRAST_HEADING = '讀音對比';
+  const Q60_HEADING = '譯法 → sounding object';
+  const Q61_HEADING = 'sounding object → Speaking';
   // A sounding-only group keeps this heading for the whole practice page.
   // The passage sentence is the Names joined together, so it cannot sit in the h1
   // before the quiz, during it, or after a pass.
@@ -129,6 +131,8 @@
     else if (quiz && quiz.objective === 'pronunciation_sounding_select') titleEl.textContent = SOUNDING_SELECT_HEADING;
     else if (quiz && quiz.objective === 'tone_shadowing_05') titleEl.textContent = TONE_SHADOW_HEADING;
     else if (quiz && quiz.objective === 'pronunciation_contrast') titleEl.textContent = PRONUNCIATION_CONTRAST_HEADING;
+    else if (quiz && quiz.objective === 'yifa_to_sounding_object') titleEl.textContent = Q60_HEADING;
+    else if (quiz && quiz.objective === 'sounding_object_to_speaking') titleEl.textContent = Q61_HEADING;
     else showPassageTitle();
   }
   const nowParam = params.get('now');
@@ -268,7 +272,7 @@
     // of the same quiz_id. Old SRS dues and OBJECTIVE_PRACTICE_ORDER must
     // not hide or reorder it. Only the current T slot is offered: T1 at
     // the start, T2 after 6 hours from T1 finish, T3 after 9 hours from
-    // T2 finish.
+    // T2 finish, then each later gap is the previous gap × 1.5.
     if (practiceSequence) {
       const gate = currentPracticeGate();
       const steps = gate && gate.steps ? gate.steps : practiceSequence;
@@ -513,7 +517,7 @@
       ' · 已加入 chunk：' +
       (adm.length ? adm.join(',') : '—') +
       (practiceSequence
-        ? ' · 練習順序 T1→T2→T3，同一題可以再出。T1 完成後等 6 小時先有 T2，T2 完成後等 9 小時先有 T3'
+        ? ' · 練習順序 T1→T2→T3→T4→T5→T6，同一題可以再出。T1 完成後等 6 小時先有 T2，T2 完成後等 9 小時先有 T3，之後間距每次乘 1.5'
         : ' · SRS＝完成後間隔；句子順序加入；最多 1 個新 chunk 密集 T01–T03（已引入／skip 唔計但仍跟順序）');
   }
   updateMeta(queue.length);
@@ -562,6 +566,8 @@
       else if (objectiveLabel === 'pronunciation_sounding_select') objectiveLabel = SOUNDING_SELECT_HEADING;
       else if (objectiveLabel === 'tone_shadowing_05') objectiveLabel = TONE_SHADOW_HEADING;
       else if (objectiveLabel === 'pronunciation_contrast') objectiveLabel = PRONUNCIATION_CONTRAST_HEADING;
+      else if (objectiveLabel === 'yifa_to_sounding_object') objectiveLabel = Q60_HEADING;
+      else if (objectiveLabel === 'sounding_object_to_speaking') objectiveLabel = Q61_HEADING;
       const qBit = item.meta.q_number ? item.meta.q_number + ' ' : '';
       li.textContent =
         i +
@@ -637,9 +643,9 @@
 
   function quizCacheQuery(meta) {
     const file = meta && meta.file ? String(meta.file) : '';
-    if (file.indexOf('yifa-to-yue-example-') !== -1) return '?v=20261220q44listen';
-    if (file.indexOf('q59-goku-passage-yifa-to-yue-example-') !== -1) return '?v=20261220q44listen';
-    if (file.indexOf('example-listen-roji-1-') !== -1) return '?v=20261220q44listen';
+    if (file.indexOf('yifa-to-yue-example-') !== -1) return '?v=20261221t4t6';
+    if (file.indexOf('q59-goku-passage-yifa-to-yue-example-') !== -1) return '?v=20261221t4t6';
+    if (file.indexOf('example-listen-roji-1-') !== -1) return '?v=20261221t4t6';
     if (file.indexOf('q37-') !== -1 && file.indexOf('mixed-pick') !== -1) return '?v=20261211q40off';
     if (file.indexOf('q37-') !== -1 && file.indexOf('mixed-classify') !== -1) return '?v=20261208q37off';
     if (file.indexOf('q38-') !== -1) return '?v=20261211q40off';
@@ -649,24 +655,26 @@
     if (file.indexOf('q45-') !== -1 && file.indexOf('object-description-to-meaning-') !== -1) return '?v=20261216q7step';
     if (file.indexOf('q42-sounding-to-sounding-mnemonic-') !== -1) return '?v=20261216q7step';
     if (file.indexOf('q43-concept-bubbles-') !== -1) return '?v=20261216q7step';
-    if (file.indexOf('q44-hear-tap-') !== -1) return '?v=20261220q44listen';
+    if (file.indexOf('q44-hear-tap-') !== -1) return '?v=20261221t4t6';
     if (file.indexOf('q9-goku-type3-') !== -1 || (file.indexOf('q9-') !== -1 && file.indexOf('-type3-') !== -1)) return '?v=20261216q7step';
     if (file.indexOf('q46-listen-sequence-') !== -1) return '?v=20261216q7step';
     if (file.indexOf('q47-goku-native-meaning-to-meaning-object-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q49-goku-sounding-mnemonic-to-combined-image-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q50-goku-combined-image-to-meaning-object-') !== -1) return '?v=20261220q55';
-    if (file.indexOf('q51-goku-yifa-to-meaning-object-link-') !== -1) return '?v=20261220q44listen';
-    if (file.indexOf('yifa-to-spoken-target-') !== -1) return '?v=20261220q44listen';
+    if (file.indexOf('q51-goku-yifa-to-meaning-object-link-') !== -1) return '?v=20261221t4t6';
+    if (file.indexOf('yifa-to-spoken-target-') !== -1) return '?v=20261221t4t6';
     if (file.indexOf('q52-goku-sounding-short-to-sounding-split-link-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q53-goku-sounding-object-description-to-sounding-split-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q54-goku-sounding-mnemonic-to-spoken-japanese-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q55-goku-combined-image-to-sounding-short-bubbles-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q56-goku-listen-sounding-pieces-combined-image-') !== -1) return '?v=20261220q57';
     if (file.indexOf('q57-goku-combined-image-to-sounding-object-') !== -1) return '?v=20261220q57';
-    if (file.indexOf('q58-goku-passage-yifa-to-scene-') !== -1) return '?v=20261220q44listen';
-    if (file.indexOf('meaning-object-roji-1-') !== -1) return '?v=20261220q44listen';
-    if (file.indexOf('shadow-025-roji-1-') !== -1) return '?v=20261220q44listen';
-    if (file.indexOf('pronunciation-contrast-goku-') !== -1) return '?v=20261220q44listen';
+    if (file.indexOf('q58-goku-passage-yifa-to-scene-') !== -1) return '?v=20261221t4t6';
+    if (file.indexOf('meaning-object-roji-1-') !== -1) return '?v=20261221t4t6';
+    if (file.indexOf('shadow-025-roji-1-') !== -1) return '?v=20261221t4t6';
+    if (file.indexOf('pronunciation-contrast-goku-') !== -1) return '?v=20261221t4t6';
+    if (file.indexOf('q60-goku-yifa-to-sounding-object-') !== -1) return '?v=20261221t4t6';
+    if (file.indexOf('q61-goku-sounding-object-to-speaking-') !== -1) return '?v=20261221t4t6';
     if (file.indexOf('sounding-roji-') !== -1 || file.indexOf('sounding-chashu-shittori-') !== -1) return '?v=20261216q7step';
     if (file.indexOf('shadow-05-roji-') !== -1 || file.indexOf('shadow-05-chashu-shittori-') !== -1) return '?v=20261216q7step';
     return '';
@@ -724,7 +732,7 @@
       updateMeta(queue.length);
       nextQuiz();
     }
-    QuizRunner.run(quiz, runnerEl, {
+    const quizHooks = {
       context: {
         groupTitle: group.title || group.sentence || '',
         groupSlug: slug,
@@ -765,7 +773,14 @@
           activeSession.releasePractice();
         }
       },
-    });
+    };
+    const scheduledRunner =
+      quiz && quiz.objective === 'yifa_to_sounding_object' && window.Q60
+        ? window.Q60
+        : quiz && quiz.objective === 'sounding_object_to_speaking' && window.Q61
+          ? window.Q61
+          : QuizRunner;
+    scheduledRunner.run(quiz, runnerEl, quizHooks);
   }
 
   function abortPracticeStart() {
@@ -866,7 +881,9 @@
       firstObjective === 'pronunciation_sounding_select' ||
       firstObjective === 'tone_shadowing_05' ||
       firstObjective === 'pronunciation_contrast' ||
-      firstObjective === 'type3_same_utterance'
+      firstObjective === 'type3_same_utterance' ||
+      firstObjective === 'yifa_to_sounding_object' ||
+      firstObjective === 'sounding_object_to_speaking'
     ) {
       showRunningTitle(queue[0].meta);
     }
