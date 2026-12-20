@@ -87,7 +87,7 @@ assert.strictEqual(QuizRunner.yifaToYueExampleSlides(q36).length, 6);
 
 assert.ok(read('js/app.js').indexOf('極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。') === -1);
 assert.ok(read('js/app.js').indexOf('renderChunks') !== -1);
-assert.ok(read('js/group.js').indexOf('data/manifest-semai.json?v=20261221t4t6') !== -1);
+assert.ok(read('js/group.js').indexOf('data/manifest-semai.json?v=20261221semai') !== -1);
 assert.ok(read('js/progress.js').indexOf("groupSlug + ':' + (chunkId | 0)") !== -1);
 assert.strictEqual(Q60.YIFA, '極之');
 assert.ok(Q61.QUIZ_ID.indexOf('goku') !== -1);

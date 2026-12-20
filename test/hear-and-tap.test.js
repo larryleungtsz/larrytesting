@@ -43,7 +43,7 @@ const FULL_YUE = [
   '我作為工程師，寫出嚟嘅係極之普通嘅感受嚟㗎',
   '正如有寫到「非常貼近生活嘅小故事」咁',
 ];
-const CACHE = '20261221t4t6';
+const CACHE = '20261221semai';
 const CHUNK_AUDIO = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-goku.mp3';
 const REPLAY = '重播';
 const REMEMBER = '我已經記住咗';
@@ -1230,8 +1230,8 @@ test('the play button is a tappable bottom-center pill and the page cache is bum
   assert.ok(playRule.indexOf('pointer-events: auto') !== -1 && playRule.indexOf('pointer-events: auto') < 80);
   assert.ok(playRule.indexOf('touch-action: manipulation') !== -1);
   assert.ok(playRule.indexOf('min-height: 44px') !== -1);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261221t4t6') !== -1);
-  assert.ok(read('group.html').indexOf('css/app.css?v=20261221t4t6') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261221semai') !== -1);
+  assert.ok(read('group.html').indexOf('css/app.css?v=20261221semai') !== -1);
   assert.ok(read('group.html').indexOf('20261216q44') === -1);
   assert.ok(read('group.html').indexOf('20261220q51n12') === -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q44-hear-tap-') !== -1") !== -1);
