@@ -357,18 +357,20 @@ test('published 極く quiz keeps the locked slides and stays off the practice g
     'q42-sounding-to-sounding-mnemonic-miotoshiteshimau-v1',
   ].concat(Q39, Q40, Q41).forEach(function (id) {
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
-    assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
+    if (['example-listen-roji-1-v1','meaning-object-roji-1-v1','pronunciation-contrast-goku-v1','q39-cloze-speak-chunk-goku-v1','q44-hear-tap-goku-v1','q49-goku-sounding-mnemonic-to-combined-image-v1','q50-goku-combined-image-to-meaning-object-v1','q51-goku-yifa-to-meaning-object-link-v1','q52-goku-sounding-short-to-sounding-split-link-v1','q53-goku-sounding-object-description-to-sounding-split-v1','q54-goku-sounding-mnemonic-to-spoken-japanese-v1','q55-goku-combined-image-to-sounding-short-bubbles-v1','q56-goku-listen-sounding-pieces-combined-image-v1','q57-goku-combined-image-to-sounding-object-v1','q59-goku-passage-yifa-to-yue-example-v1','shadow-025-roji-1-v1','shadow-05-roji-1-v1','sounding-roji-1-v1','yifa-to-spoken-target-goku-v1','yifa-to-yue-example-goku-v1'].indexOf(id) === -1) assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
   });
   assert.ok(!manifest.quizzes.some(function (meta) { return meta.objective === 'sounding_to_sounding_mnemonic'; }));
-  assert.strictEqual(manifest.quizzes.length, 3);
+  assert.strictEqual(manifest.quizzes.length, 53);
   assert.strictEqual(manifest.quizzes[0].quiz_id, 'q51-goku-yifa-to-meaning-object-link-v1');
-  assert.ok(!manifest.quizzes.some(function (meta) {
-    return meta.objective === 'cloze_speak_chunk' ||
-      meta.objective === 'mixed_stem_to_chunk_meaning' ||
-      meta.objective === 'sounding_to_meaning';
+  assert.ok(manifest.quizzes.some(function (meta) {
+    return meta.objective === 'cloze_speak_chunk' && meta.quiz_id === 'q39-cloze-speak-chunk-goku-v1';
   }));
   assert.ok(!manifest.quizzes.some(function (meta) {
-    return meta.objective === 'tone_shadowing_05';
+    return meta.objective === 'mixed_stem_to_chunk_meaning' ||
+      meta.objective === 'sounding_to_meaning';
+  }));
+  assert.ok(manifest.quizzes.some(function (meta) {
+    return meta.objective === 'tone_shadowing_05' && meta.quiz_id === 'shadow-05-roji-1-v1';
   }));
   const now = Date.parse('2026-12-12T04:00:00.000Z');
   const fresh = { stageIndex: 0, lastCompletedAt: null };
@@ -384,8 +386,8 @@ test('published 極く quiz keeps the locked slides and stays off the practice g
       skipped: false,
     }).length > 0;
   });
-  due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
-  assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1']);
+    const presented = Schedule.fixedPracticeSequence(manifest.quizzes);
+  assert.deepStrictEqual(presented.map(function (meta) { return meta.quiz_id; }), ['q51-goku-yifa-to-meaning-object-link-v1', 'q50-goku-combined-image-to-meaning-object-v1', 'q56-goku-listen-sounding-pieces-combined-image-v1', 'q49-goku-sounding-mnemonic-to-combined-image-v1', 'sounding-roji-1-v1', 'q52-goku-sounding-short-to-sounding-split-link-v1', 'example-listen-roji-1-v1', 'q44-hear-tap-goku-v1', 'pronunciation-contrast-goku-v1', 'shadow-025-roji-1-v1', 'shadow-05-roji-1-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1', 'yifa-to-yue-example-goku-v1', 'q51-goku-yifa-to-meaning-object-link-v1', 'meaning-object-roji-1-v1', 'q50-goku-combined-image-to-meaning-object-v1', 'q57-goku-combined-image-to-sounding-object-v1', 'q56-goku-listen-sounding-pieces-combined-image-v1', 'q55-goku-combined-image-to-sounding-short-bubbles-v1', 'q49-goku-sounding-mnemonic-to-combined-image-v1', 'q53-goku-sounding-object-description-to-sounding-split-v1', 'sounding-roji-1-v1', 'q52-goku-sounding-short-to-sounding-split-link-v1', 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1', 'example-listen-roji-1-v1', 'q44-hear-tap-goku-v1', 'pronunciation-contrast-goku-v1', 'shadow-025-roji-1-v1', 'shadow-05-roji-1-v1', 'q39-cloze-speak-chunk-goku-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1', 'q51-goku-yifa-to-meaning-object-link-v1', 'q50-goku-combined-image-to-meaning-object-v1', 'q56-goku-listen-sounding-pieces-combined-image-v1', 'q49-goku-sounding-mnemonic-to-combined-image-v1', 'sounding-roji-1-v1', 'q52-goku-sounding-short-to-sounding-split-link-v1', 'example-listen-roji-1-v1', 'q44-hear-tap-goku-v1', 'pronunciation-contrast-goku-v1', 'shadow-025-roji-1-v1', 'shadow-05-roji-1-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1', 'yifa-to-yue-example-goku-v1', 'meaning-object-roji-1-v1', 'q57-goku-combined-image-to-sounding-object-v1', 'q55-goku-combined-image-to-sounding-short-bubbles-v1', 'q53-goku-sounding-object-description-to-sounding-split-v1', 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1', 'q39-cloze-speak-chunk-goku-v1']);
   assert.strictEqual(QuizRunner.audioListenAdvanceLabel(
     { objective: 'pronunciation_sounding_select' },
     { self_check: false },
@@ -416,10 +418,10 @@ test('published 極く quiz keeps the locked slides and stays off the practice g
   assert.ok(report.indexOf('Chunk: id 1') !== -1);
   assert.strictEqual(report.indexOf('極く'), -1);
   assert.strictEqual(report.indexOf(SENTENCE), -1);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261219q34ok') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220t1t3') !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + PREVIOUS_CACHE) === -1);
-  assert.ok(read('group.html').indexOf('css/app.css?v=20261219q34ok') !== -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261219q34ok') !== -1);
+  assert.ok(read('group.html').indexOf('css/app.css?v=20261220t1t3') !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261220t1t3') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q42-sounding-to-sounding-mnemonic-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf("quiz.objective === 'sounding_to_sounding_mnemonic'") !== -1);
   const q42How = read('README.md').split('\n').filter(function (line) {

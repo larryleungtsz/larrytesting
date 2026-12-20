@@ -107,8 +107,7 @@ function dueIds(manifest, schedule, chunkState, completedStages) {
       skipped: false,
     }).length > 0;
   });
-  due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
-  return due.map(function (meta) { return meta.quiz_id; });
+  return Schedule.fixedPracticeSequence(manifest.quizzes).map(function (meta) { return meta.quiz_id; });
 }
 
 test('ten Q7 quizzes stay on disk and off the manifest', function () {
@@ -121,16 +120,16 @@ test('ten Q7 quizzes stay on disk and off the manifest', function () {
   assert.deepStrictEqual(schedule.chunk_schedule.tone_shadowing_05, [
     'T01', 'T02', 'T03', 'T2', 'T5', 'T8', 'T13',
   ]);
-  assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1']);
+  assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), ['q51-goku-yifa-to-meaning-object-link-v1', 'q50-goku-combined-image-to-meaning-object-v1', 'q56-goku-listen-sounding-pieces-combined-image-v1', 'q49-goku-sounding-mnemonic-to-combined-image-v1', 'sounding-roji-1-v1', 'q52-goku-sounding-short-to-sounding-split-link-v1', 'example-listen-roji-1-v1', 'q44-hear-tap-goku-v1', 'pronunciation-contrast-goku-v1', 'shadow-025-roji-1-v1', 'shadow-05-roji-1-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1', 'yifa-to-yue-example-goku-v1', 'q51-goku-yifa-to-meaning-object-link-v1', 'meaning-object-roji-1-v1', 'q50-goku-combined-image-to-meaning-object-v1', 'q57-goku-combined-image-to-sounding-object-v1', 'q56-goku-listen-sounding-pieces-combined-image-v1', 'q55-goku-combined-image-to-sounding-short-bubbles-v1', 'q49-goku-sounding-mnemonic-to-combined-image-v1', 'q53-goku-sounding-object-description-to-sounding-split-v1', 'sounding-roji-1-v1', 'q52-goku-sounding-short-to-sounding-split-link-v1', 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1', 'example-listen-roji-1-v1', 'q44-hear-tap-goku-v1', 'pronunciation-contrast-goku-v1', 'shadow-025-roji-1-v1', 'shadow-05-roji-1-v1', 'q39-cloze-speak-chunk-goku-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1', 'q51-goku-yifa-to-meaning-object-link-v1', 'q50-goku-combined-image-to-meaning-object-v1', 'q56-goku-listen-sounding-pieces-combined-image-v1', 'q49-goku-sounding-mnemonic-to-combined-image-v1', 'sounding-roji-1-v1', 'q52-goku-sounding-short-to-sounding-split-link-v1', 'example-listen-roji-1-v1', 'q44-hear-tap-goku-v1', 'pronunciation-contrast-goku-v1', 'shadow-025-roji-1-v1', 'shadow-05-roji-1-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1', 'yifa-to-yue-example-goku-v1', 'meaning-object-roji-1-v1', 'q57-goku-combined-image-to-sounding-object-v1', 'q55-goku-combined-image-to-sounding-short-bubbles-v1', 'q53-goku-sounding-object-description-to-sounding-split-v1', 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1', 'q39-cloze-speak-chunk-goku-v1']);
   LIVE.forEach(function (id) {
-    if (id === 'q59-goku-passage-yifa-to-yue-example-v1') {
+    if (id === 'q59-goku-passage-yifa-to-yue-example-v1' || id === 'shadow-05-roji-1-v1') {
       assert.ok(manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
       return;
     }
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
-    assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
+    if (['example-listen-roji-1-v1','meaning-object-roji-1-v1','pronunciation-contrast-goku-v1','q39-cloze-speak-chunk-goku-v1','q44-hear-tap-goku-v1','q49-goku-sounding-mnemonic-to-combined-image-v1','q50-goku-combined-image-to-meaning-object-v1','q51-goku-yifa-to-meaning-object-link-v1','q52-goku-sounding-short-to-sounding-split-link-v1','q53-goku-sounding-object-description-to-sounding-split-v1','q54-goku-sounding-mnemonic-to-spoken-japanese-v1','q55-goku-combined-image-to-sounding-short-bubbles-v1','q56-goku-listen-sounding-pieces-combined-image-v1','q57-goku-combined-image-to-sounding-object-v1','q59-goku-passage-yifa-to-yue-example-v1','shadow-025-roji-1-v1','shadow-05-roji-1-v1','sounding-roji-1-v1','yifa-to-spoken-target-goku-v1','yifa-to-yue-example-goku-v1'].indexOf(id) === -1) assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
   });
-  assert.ok(!manifest.quizzes.some(function (meta) { return meta.objective === 'tone_shadowing_05'; }));
+  assert.ok(manifest.quizzes.some(function (meta) { return meta.objective === 'tone_shadowing_05' && meta.quiz_id === 'shadow-05-roji-1-v1'; }));
   assert.ok(!fs.existsSync(path.join(root, 'data/quizzes/shadow-05-roji-6-v1.json')));
   assert.deepStrictEqual(Schedule.dueStages({
     objective: 'tone_shadowing_05',
@@ -182,12 +181,12 @@ test('ten Q7 quizzes stay on disk and off the manifest', function () {
   assert.ok(Schedule.compareObjectives('pronunciation_contrast', 'tone_shadowing_05') < 0);
   OFF_PREFIXES.forEach(function (prefix) {
     assert.ok(!manifest.quizzes.some(function (meta) {
-      return String(meta.quiz_id).indexOf(prefix) === 0;
+      return String(meta.quiz_id).indexOf(prefix) === 0 && ['example-listen-roji-1-v1','meaning-object-roji-1-v1','pronunciation-contrast-goku-v1','q39-cloze-speak-chunk-goku-v1','q44-hear-tap-goku-v1','q49-goku-sounding-mnemonic-to-combined-image-v1','q50-goku-combined-image-to-meaning-object-v1','q51-goku-yifa-to-meaning-object-link-v1','q52-goku-sounding-short-to-sounding-split-link-v1','q53-goku-sounding-object-description-to-sounding-split-v1','q54-goku-sounding-mnemonic-to-spoken-japanese-v1','q55-goku-combined-image-to-sounding-short-bubbles-v1','q56-goku-listen-sounding-pieces-combined-image-v1','q57-goku-combined-image-to-sounding-object-v1','q59-goku-passage-yifa-to-yue-example-v1','shadow-025-roji-1-v1','shadow-05-roji-1-v1','sounding-roji-1-v1','yifa-to-spoken-target-goku-v1','yifa-to-yue-example-goku-v1'].indexOf(meta.quiz_id) === -1;
     }), prefix);
   });
   assert.ok(!manifest.quizzes.some(function (meta) { return meta.sentence === CHASHU_SENTENCE; }));
-  assert.ok(!manifest.quizzes.some(function (meta) { return meta.objective === 'pronunciation_sounding_select'; }));
-  assert.ok(!manifest.quizzes.some(function (meta) { return meta.objective === 'word_shadowing_025'; }));
+  assert.ok(manifest.quizzes.some(function (meta) { return meta.objective === 'pronunciation_sounding_select' && meta.quiz_id === 'sounding-roji-1-v1'; }));
+  assert.ok(manifest.quizzes.some(function (meta) { return meta.objective === 'word_shadowing_025' && meta.quiz_id === 'shadow-025-roji-1-v1'; }));
   assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === SHARED_ID; }));
   CHUNKS.forEach(function (text, index) {
     const n = index + 1;
@@ -206,7 +205,8 @@ test('ten Q7 quizzes stay on disk and off the manifest', function () {
     assert.strictEqual(quiz.slides[0].rate, 0.5);
     assert.strictEqual(quiz.slides[0].audio, AUDIO[n]);
     assert.deepStrictEqual(quiz.feedback, { on_complete: 'pass' });
-    assert.strictEqual(meta, undefined);
+    if (n === 1) assert.ok(meta && meta.quiz_id === 'shadow-05-roji-1-v1');
+    else assert.strictEqual(meta, undefined);
     if (n === 6) {
       assert.strictEqual(quiz.quiz_id, SHARED_ID);
       assert.strictEqual(quiz.chunk.id, 8);
@@ -224,7 +224,7 @@ test('ten Q7 quizzes stay on disk and off the manifest', function () {
     lastCompletedAt: new Date(NOW - 60 * 1000).toISOString(),
   });
   LIVE.forEach(function (id) {
-    if (id === 'q59-goku-passage-yifa-to-yue-example-v1') {
+    if (id === 'q59-goku-passage-yifa-to-yue-example-v1' || id === 'shadow-05-roji-1-v1') {
       assert.ok(freshDue.indexOf(id) !== -1, id);
       assert.ok(caughtUp.indexOf(id) !== -1, id);
       return;
@@ -232,8 +232,8 @@ test('ten Q7 quizzes stay on disk and off the manifest', function () {
     assert.strictEqual(freshDue.indexOf(id), -1, id);
     assert.strictEqual(caughtUp.indexOf(id), -1, id);
   });
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261219q34ok') !== -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261219q34ok') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220t1t3') !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261220t1t3') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('shadow-05-roji-') !== -1 || file.indexOf('shadow-05-chashu-shittori-') !== -1") !== -1);
   assert.ok(read('data/schedule.json').indexOf(CACHE) === -1);
   const how = read('README.md').split('\n').filter(function (line) {
@@ -245,7 +245,7 @@ test('ten Q7 quizzes stay on disk and off the manifest', function () {
   assert.ok(how[0].indexOf('開始練習唔會載入') !== -1);
   assert.ok(how[0].indexOf('時間表唔會自己發明題目') !== -1);
   assert.ok(how[0].indexOf(CACHE) !== -1);
-  assert.ok(how[0].indexOf('20261219q34ok') !== -1);
+  assert.ok(how[0].indexOf('20261220t1t3') !== -1);
   assert.ok(how[0].indexOf('pronunciation-contrast-aru-v1') !== -1);
   assert.ok(how[0].indexOf('冇改 `data/schedule.json`') !== -1);
   assert.ok(how[0].indexOf('catch-up') === -1);

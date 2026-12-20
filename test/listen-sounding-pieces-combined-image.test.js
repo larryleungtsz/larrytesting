@@ -20,7 +20,7 @@ const Q54_ID = 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1';
 const Q55_ID = 'q55-goku-combined-image-to-sounding-short-bubbles-v1';
 const Q6_ID = 'sounding-roji-1-v1';
 const Q42_ID = 'q42-sounding-to-sounding-mnemonic-goku-v1';
-const CACHE = '20261219q34ok';
+const CACHE = '20261220t1t3';
 const PREVIOUS_CACHE = '20261220q55';
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
 const TITLE = '聽讀音 → 諧音串 → 逐截短描述 → 結合圖';
@@ -37,7 +37,7 @@ const PICK_INSTRUCTION = '揀啱圖';
 const FAIL = '唔啱';
 const WRONG_STRING = '錯：正確是「哥拳」';
 const Q57_ID = 'q57-goku-combined-image-to-sounding-object-v1';
-const MANIFEST_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1'];
+const MANIFEST_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q50-goku-combined-image-to-meaning-object-v1', 'q56-goku-listen-sounding-pieces-combined-image-v1', 'q49-goku-sounding-mnemonic-to-combined-image-v1', 'sounding-roji-1-v1', 'q52-goku-sounding-short-to-sounding-split-link-v1', 'example-listen-roji-1-v1', 'q44-hear-tap-goku-v1', 'pronunciation-contrast-goku-v1', 'shadow-025-roji-1-v1', 'shadow-05-roji-1-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1', 'yifa-to-yue-example-goku-v1', 'q51-goku-yifa-to-meaning-object-link-v1', 'meaning-object-roji-1-v1', 'q50-goku-combined-image-to-meaning-object-v1', 'q57-goku-combined-image-to-sounding-object-v1', 'q56-goku-listen-sounding-pieces-combined-image-v1', 'q55-goku-combined-image-to-sounding-short-bubbles-v1', 'q49-goku-sounding-mnemonic-to-combined-image-v1', 'q53-goku-sounding-object-description-to-sounding-split-v1', 'sounding-roji-1-v1', 'q52-goku-sounding-short-to-sounding-split-link-v1', 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1', 'example-listen-roji-1-v1', 'q44-hear-tap-goku-v1', 'pronunciation-contrast-goku-v1', 'shadow-025-roji-1-v1', 'shadow-05-roji-1-v1', 'q39-cloze-speak-chunk-goku-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1', 'q51-goku-yifa-to-meaning-object-link-v1', 'q50-goku-combined-image-to-meaning-object-v1', 'q56-goku-listen-sounding-pieces-combined-image-v1', 'q49-goku-sounding-mnemonic-to-combined-image-v1', 'sounding-roji-1-v1', 'q52-goku-sounding-short-to-sounding-split-link-v1', 'example-listen-roji-1-v1', 'q44-hear-tap-goku-v1', 'pronunciation-contrast-goku-v1', 'shadow-025-roji-1-v1', 'shadow-05-roji-1-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1', 'yifa-to-yue-example-goku-v1', 'meaning-object-roji-1-v1', 'q57-goku-combined-image-to-sounding-object-v1', 'q55-goku-combined-image-to-sounding-short-bubbles-v1', 'q53-goku-sounding-object-description-to-sounding-split-v1', 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1', 'q39-cloze-speak-chunk-goku-v1'];
 const OFF_IDS = [
   'q6-placeholder',
   Q6_ID,
@@ -311,11 +311,11 @@ test('Q56 is registered after Q54 and Q55, and unloaded quizzes stay off', funct
   assert.strictEqual(manifest.quizzes[0].objective, 'yifa_to_meaning_object_link');
   assert.strictEqual(manifest.quizzes[0].file, 'data/quizzes/q51-goku-yifa-to-meaning-object-link-v1.json');
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + QUIZ_ID + '.json')));
-  assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === QUIZ_ID; }));
+  assert.ok(manifest.quizzes.some(function (meta) { return meta.quiz_id === QUIZ_ID; }));
   OFF_IDS.forEach(function (id) {
     if (id === 'q6-placeholder') return;
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
-    assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
+    if (['example-listen-roji-1-v1','meaning-object-roji-1-v1','pronunciation-contrast-goku-v1','q39-cloze-speak-chunk-goku-v1','q44-hear-tap-goku-v1','q49-goku-sounding-mnemonic-to-combined-image-v1','q50-goku-combined-image-to-meaning-object-v1','q51-goku-yifa-to-meaning-object-link-v1','q52-goku-sounding-short-to-sounding-split-link-v1','q53-goku-sounding-object-description-to-sounding-split-v1','q54-goku-sounding-mnemonic-to-spoken-japanese-v1','q55-goku-combined-image-to-sounding-short-bubbles-v1','q56-goku-listen-sounding-pieces-combined-image-v1','q57-goku-combined-image-to-sounding-object-v1','q59-goku-passage-yifa-to-yue-example-v1','shadow-025-roji-1-v1','shadow-05-roji-1-v1','sounding-roji-1-v1','yifa-to-spoken-target-goku-v1','yifa-to-yue-example-goku-v1'].indexOf(id) === -1) assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
   });
   assert.strictEqual(quiz.q_number, 'Q56');
   assert.strictEqual(quiz.question_number, 56);
@@ -357,8 +357,8 @@ test('Q56 is registered after Q54 and Q55, and unloaded quizzes stay off', funct
       skipped: false,
     }).length > 0;
   });
-  due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
-  assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), MANIFEST_IDS);
+  const presented = Schedule.fixedPracticeSequence(manifest.quizzes);
+  assert.deepStrictEqual(presented.map(function (meta) { return meta.quiz_id; }), MANIFEST_IDS);
   assert.ok(Schedule.OBJECTIVE_PRACTICE_ORDER.indexOf('listen_sounding_pieces_combined_image') >
     Schedule.OBJECTIVE_PRACTICE_ORDER.indexOf('combined_image_to_sounding_short_bubbles'));
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);

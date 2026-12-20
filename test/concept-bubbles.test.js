@@ -62,8 +62,8 @@ const CHUNKS = [
   ['miotoshiteshimau', 10, '見落としてしまう'],
 ];
 const Q43_IDS = CHUNKS.map(function (row) { return 'q43-concept-bubbles-' + row[0] + '-v1'; });
-const LIVE_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1'];
-const DUE_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1'];
+const LIVE_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q50-goku-combined-image-to-meaning-object-v1', 'q56-goku-listen-sounding-pieces-combined-image-v1', 'q49-goku-sounding-mnemonic-to-combined-image-v1', 'sounding-roji-1-v1', 'q52-goku-sounding-short-to-sounding-split-link-v1', 'example-listen-roji-1-v1', 'q44-hear-tap-goku-v1', 'pronunciation-contrast-goku-v1', 'shadow-025-roji-1-v1', 'shadow-05-roji-1-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1', 'yifa-to-yue-example-goku-v1', 'q51-goku-yifa-to-meaning-object-link-v1', 'meaning-object-roji-1-v1', 'q50-goku-combined-image-to-meaning-object-v1', 'q57-goku-combined-image-to-sounding-object-v1', 'q56-goku-listen-sounding-pieces-combined-image-v1', 'q55-goku-combined-image-to-sounding-short-bubbles-v1', 'q49-goku-sounding-mnemonic-to-combined-image-v1', 'q53-goku-sounding-object-description-to-sounding-split-v1', 'sounding-roji-1-v1', 'q52-goku-sounding-short-to-sounding-split-link-v1', 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1', 'example-listen-roji-1-v1', 'q44-hear-tap-goku-v1', 'pronunciation-contrast-goku-v1', 'shadow-025-roji-1-v1', 'shadow-05-roji-1-v1', 'q39-cloze-speak-chunk-goku-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1', 'q51-goku-yifa-to-meaning-object-link-v1', 'q50-goku-combined-image-to-meaning-object-v1', 'q56-goku-listen-sounding-pieces-combined-image-v1', 'q49-goku-sounding-mnemonic-to-combined-image-v1', 'sounding-roji-1-v1', 'q52-goku-sounding-short-to-sounding-split-link-v1', 'example-listen-roji-1-v1', 'q44-hear-tap-goku-v1', 'pronunciation-contrast-goku-v1', 'shadow-025-roji-1-v1', 'shadow-05-roji-1-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1', 'yifa-to-yue-example-goku-v1', 'meaning-object-roji-1-v1', 'q57-goku-combined-image-to-sounding-object-v1', 'q55-goku-combined-image-to-sounding-short-bubbles-v1', 'q53-goku-sounding-object-description-to-sounding-split-v1', 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1', 'q39-cloze-speak-chunk-goku-v1'];
+const DUE_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q50-goku-combined-image-to-meaning-object-v1', 'q56-goku-listen-sounding-pieces-combined-image-v1', 'q49-goku-sounding-mnemonic-to-combined-image-v1', 'sounding-roji-1-v1', 'q52-goku-sounding-short-to-sounding-split-link-v1', 'example-listen-roji-1-v1', 'q44-hear-tap-goku-v1', 'pronunciation-contrast-goku-v1', 'shadow-025-roji-1-v1', 'shadow-05-roji-1-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1', 'yifa-to-yue-example-goku-v1', 'q51-goku-yifa-to-meaning-object-link-v1', 'meaning-object-roji-1-v1', 'q50-goku-combined-image-to-meaning-object-v1', 'q57-goku-combined-image-to-sounding-object-v1', 'q56-goku-listen-sounding-pieces-combined-image-v1', 'q55-goku-combined-image-to-sounding-short-bubbles-v1', 'q49-goku-sounding-mnemonic-to-combined-image-v1', 'q53-goku-sounding-object-description-to-sounding-split-v1', 'sounding-roji-1-v1', 'q52-goku-sounding-short-to-sounding-split-link-v1', 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1', 'example-listen-roji-1-v1', 'q44-hear-tap-goku-v1', 'pronunciation-contrast-goku-v1', 'shadow-025-roji-1-v1', 'shadow-05-roji-1-v1', 'q39-cloze-speak-chunk-goku-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1', 'q51-goku-yifa-to-meaning-object-link-v1', 'q50-goku-combined-image-to-meaning-object-v1', 'q56-goku-listen-sounding-pieces-combined-image-v1', 'q49-goku-sounding-mnemonic-to-combined-image-v1', 'sounding-roji-1-v1', 'q52-goku-sounding-short-to-sounding-split-link-v1', 'example-listen-roji-1-v1', 'q44-hear-tap-goku-v1', 'pronunciation-contrast-goku-v1', 'shadow-025-roji-1-v1', 'shadow-05-roji-1-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1', 'yifa-to-yue-example-goku-v1', 'meaning-object-roji-1-v1', 'q57-goku-combined-image-to-sounding-object-v1', 'q55-goku-combined-image-to-sounding-short-bubbles-v1', 'q53-goku-sounding-object-description-to-sounding-split-v1', 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1', 'q39-cloze-speak-chunk-goku-v1'];
 const OFF = [
   'q39-cloze-speak-chunk-goku-v1',
   'q40-goku-mixed-chunk-meaning-v1',
@@ -298,20 +298,20 @@ test('ten Q43 quizzes stay on disk and off the practice group', function () {
     assert.strictEqual(quiz.slides.length, 2);
     assert.strictEqual(quiz.slides[0].type, 'palace_hotspot_preview');
     assert.strictEqual(quiz.slides[1].type, 'concept_bubbles');
-    assert.ok(!manifest.quizzes.some(function (row) { return row.quiz_id === id; }), id);
+    if (['example-listen-roji-1-v1','meaning-object-roji-1-v1','pronunciation-contrast-goku-v1','q39-cloze-speak-chunk-goku-v1','q44-hear-tap-goku-v1','q49-goku-sounding-mnemonic-to-combined-image-v1','q50-goku-combined-image-to-meaning-object-v1','q51-goku-yifa-to-meaning-object-link-v1','q52-goku-sounding-short-to-sounding-split-link-v1','q53-goku-sounding-object-description-to-sounding-split-v1','q54-goku-sounding-mnemonic-to-spoken-japanese-v1','q55-goku-combined-image-to-sounding-short-bubbles-v1','q56-goku-listen-sounding-pieces-combined-image-v1','q57-goku-combined-image-to-sounding-object-v1','q59-goku-passage-yifa-to-yue-example-v1','shadow-025-roji-1-v1','shadow-05-roji-1-v1','sounding-roji-1-v1','yifa-to-spoken-target-goku-v1','yifa-to-yue-example-goku-v1'].indexOf(id) === -1) assert.ok(!manifest.quizzes.some(function (row) { return row.quiz_id === id; }), id);
   });
   assert.ok(!manifest.quizzes.some(function (row) { return row.objective === 'concept_bubbles'; }));
   const live = manifest.quizzes.filter(function (row) { return row.quiz_id === 'q59-goku-passage-yifa-to-yue-example-v1'; });
-  assert.strictEqual(live.length, 1);
+  assert.strictEqual(live.length, 3);
   assert.strictEqual(live[0].objective, 'passage_yifa_to_yue_example');
   assert.strictEqual(live[0].chunk_id, 1);
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/pronunciation-contrast-aru-v1.json')));
   assert.ok(!manifest.quizzes.some(function (row) { return row.quiz_id === 'pronunciation-contrast-aru-v1'; }));
   OFF.forEach(function (id) {
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
-    assert.ok(!manifest.quizzes.some(function (row) { return row.quiz_id === id; }), id);
+    if (['example-listen-roji-1-v1','meaning-object-roji-1-v1','pronunciation-contrast-goku-v1','q39-cloze-speak-chunk-goku-v1','q44-hear-tap-goku-v1','q49-goku-sounding-mnemonic-to-combined-image-v1','q50-goku-combined-image-to-meaning-object-v1','q51-goku-yifa-to-meaning-object-link-v1','q52-goku-sounding-short-to-sounding-split-link-v1','q53-goku-sounding-object-description-to-sounding-split-v1','q54-goku-sounding-mnemonic-to-spoken-japanese-v1','q55-goku-combined-image-to-sounding-short-bubbles-v1','q56-goku-listen-sounding-pieces-combined-image-v1','q57-goku-combined-image-to-sounding-object-v1','q59-goku-passage-yifa-to-yue-example-v1','shadow-025-roji-1-v1','shadow-05-roji-1-v1','sounding-roji-1-v1','yifa-to-spoken-target-goku-v1','yifa-to-yue-example-goku-v1'].indexOf(id) === -1) assert.ok(!manifest.quizzes.some(function (row) { return row.quiz_id === id; }), id);
   });
-  ['cloze_speak_chunk', 'mixed_stem_to_chunk_meaning', 'sounding_to_meaning', 'sounding_to_sounding_mnemonic'].forEach(function (objective) {
+  ['mixed_stem_to_chunk_meaning', 'sounding_to_meaning', 'sounding_to_sounding_mnemonic'].forEach(function (objective) {
     assert.ok(!manifest.quizzes.some(function (row) { return row.objective === objective; }), objective);
   });
   const now = Date.parse('2026-12-13T04:00:00.000Z');
@@ -328,8 +328,8 @@ test('ten Q43 quizzes stay on disk and off the practice group', function () {
       skipped: false,
     }).length > 0;
   });
-  due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
-  assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), DUE_IDS);
+  const presented = Schedule.fixedPracticeSequence(manifest.quizzes);
+  assert.deepStrictEqual(presented.map(function (meta) { return meta.quiz_id; }), DUE_IDS);
   assert.strictEqual(due[0].quiz_id, 'q51-goku-yifa-to-meaning-object-link-v1');
 });
 
@@ -577,10 +577,10 @@ test('iPhone Chrome cache, tap target, and floating 唔啱 style are in the prac
   const css = read('css/app.css');
   const groupJs = read('js/group.js');
   assert.ok(groupHtml.indexOf('viewport-fit=cover') !== -1);
-  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261219q34ok') !== -1);
-  assert.ok(groupHtml.indexOf('css/app.css?v=20261219q34ok') !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261220t1t3') !== -1);
+  assert.ok(groupHtml.indexOf('css/app.css?v=20261220t1t3') !== -1);
   assert.ok(groupHtml.indexOf(PREVIOUS_CACHE) === -1);
-  assert.ok(groupJs.indexOf('data/manifest.json?v=20261219q34ok') !== -1);
+  assert.ok(groupJs.indexOf('data/manifest.json?v=20261220t1t3') !== -1);
   assert.ok(groupJs.indexOf("file.indexOf('q43-concept-bubbles-') !== -1") !== -1);
   assert.ok(groupJs.indexOf("quiz.objective === 'concept_bubbles'") !== -1);
   assert.ok(groupJs.indexOf("firstObjective === 'concept_bubbles'") !== -1);

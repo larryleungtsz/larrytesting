@@ -6205,6 +6205,7 @@
       else if (quiz.objective === MIXED_PICK_OBJECTIVE) objectiveText = MIXED_PICK_STEP_LABEL;
       else if (quiz.objective === MIXED_CLASSIFY_OBJECTIVE) objectiveText = MIXED_CLASSIFY_STEP_LABEL;
       else if (quiz.objective === PALACE_OBJECTIVE) objectiveText = PALACE_STEP_LABEL;
+      else if (quiz.objective === 'example_sentences_listening') objectiveText = OBJECTIVE_LABELS.example_sentences_listening;
       status.textContent =
         objectiveText +
         (quiz.level != null ? ' · Level ' + quiz.level : '') +

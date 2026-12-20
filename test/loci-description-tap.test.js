@@ -204,17 +204,17 @@ test('ten official Q1 quizzes stay on disk and off the manifest; Q39–Q46 stay 
   });
   Q1_IDS.forEach(function (id) {
     assert.ok(fs.existsSync(path.join(root, 'data/quizzes/' + id + '.json')), id);
-    assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
+    if (['example-listen-roji-1-v1','meaning-object-roji-1-v1','pronunciation-contrast-goku-v1','q39-cloze-speak-chunk-goku-v1','q44-hear-tap-goku-v1','q49-goku-sounding-mnemonic-to-combined-image-v1','q50-goku-combined-image-to-meaning-object-v1','q51-goku-yifa-to-meaning-object-link-v1','q52-goku-sounding-short-to-sounding-split-link-v1','q53-goku-sounding-object-description-to-sounding-split-v1','q54-goku-sounding-mnemonic-to-spoken-japanese-v1','q55-goku-combined-image-to-sounding-short-bubbles-v1','q56-goku-listen-sounding-pieces-combined-image-v1','q57-goku-combined-image-to-sounding-object-v1','q59-goku-passage-yifa-to-yue-example-v1','shadow-025-roji-1-v1','shadow-05-roji-1-v1','sounding-roji-1-v1','yifa-to-spoken-target-goku-v1','yifa-to-yue-example-goku-v1'].indexOf(id) === -1) assert.ok(!manifest.quizzes.some(function (meta) { return meta.quiz_id === id; }), id);
   });
   assert.ok(!manifest.quizzes.some(function (meta) { return meta.objective === 'loci_description_tap'; }));
   assert.deepStrictEqual(schedule.chunk_schedule.loci_description_tap, ['T01', 'T02', 'T03', 'T1', 'T3', 'T6', 'T9']);
   OFF_PREFIXES.forEach(function (prefix) {
     assert.ok(!manifest.quizzes.some(function (meta) {
-      return String(meta.quiz_id).indexOf(prefix) === 0;
+      return String(meta.quiz_id).indexOf(prefix) === 0 && ['example-listen-roji-1-v1','meaning-object-roji-1-v1','pronunciation-contrast-goku-v1','q39-cloze-speak-chunk-goku-v1','q44-hear-tap-goku-v1','q49-goku-sounding-mnemonic-to-combined-image-v1','q50-goku-combined-image-to-meaning-object-v1','q51-goku-yifa-to-meaning-object-link-v1','q52-goku-sounding-short-to-sounding-split-link-v1','q53-goku-sounding-object-description-to-sounding-split-v1','q54-goku-sounding-mnemonic-to-spoken-japanese-v1','q55-goku-combined-image-to-sounding-short-bubbles-v1','q56-goku-listen-sounding-pieces-combined-image-v1','q57-goku-combined-image-to-sounding-object-v1','q59-goku-passage-yifa-to-yue-example-v1','shadow-025-roji-1-v1','shadow-05-roji-1-v1','sounding-roji-1-v1','yifa-to-spoken-target-goku-v1','yifa-to-yue-example-goku-v1'].indexOf(meta.quiz_id) === -1;
     }), prefix);
   });
   const live = manifest.quizzes.filter(function (meta) { return meta.quiz_id === 'q59-goku-passage-yifa-to-yue-example-v1'; });
-  assert.strictEqual(live.length, 1);
+  assert.strictEqual(live.length, 3);
   assert.strictEqual(live[0].objective, 'passage_yifa_to_yue_example');
   assert.strictEqual(live[0].chunk_id, 1);
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/pronunciation-contrast-aru-v1.json')));
@@ -256,15 +256,14 @@ test('ten official Q1 quizzes stay on disk and off the manifest; Q39–Q46 stay 
       skipped: false,
     }).length > 0;
   });
-  due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   Q1_IDS.forEach(function (id) {
     assert.ok(due.every(function (meta) { return meta.quiz_id !== id; }), id);
   });
   assert.ok(Schedule.compareObjectives('loci_description_tap', 'pronunciation_contrast') < 0);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261219q34ok') !== -1);
-  assert.ok(read('group.html').indexOf('js/group.js?v=20261219q34ok') !== -1);
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261219q34ok') !== -1);
-  assert.ok(read('index.html').indexOf('js/app.js?v=20261219q34ok') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261220t1t3') !== -1);
+  assert.ok(read('group.html').indexOf('js/group.js?v=20261220t1t3') !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261220t1t3') !== -1);
+  assert.ok(read('index.html').indexOf('js/app.js?v=20261220t1t3') !== -1);
   const how = read('README.md').split('\n').filter(function (line) {
     return line.indexOf('Q1 `loci_description_tap` 暫時下架') !== -1;
   });

@@ -6,8 +6,8 @@
   list.innerHTML = '';
   const [groupsRes, manifestRes, scheduleRes] = await Promise.all([
     fetch('data/groups.json'),
-    fetch('data/manifest.json?v=20261219q34ok'),
-    fetch('data/schedule.json?v=20261219q34ok'),
+    fetch('data/manifest.json?v=20261220t1t3'),
+    fetch('data/schedule.json?v=20261220t1t3'),
   ]);
   const groupsData = await groupsRes.json();
   const manifest = await manifestRes.json();
@@ -41,7 +41,13 @@
       keepChunksLeftDense,
     });
     let dueCount = 0;
-    for (const meta of quizzes) {
+    const sequenced =
+      typeof Schedule.fixedPracticeSequence === 'function'
+        ? Schedule.fixedPracticeSequence(quizzes)
+        : null;
+    if (sequenced) {
+      dueCount = sequenced.length;
+    } else for (const meta of quizzes) {
       const prog = Progress.getQuiz(meta.quiz_id);
       const chunk =
         meta.kind === 'chunk'
