@@ -185,6 +185,9 @@
       t1FinishedAt: isIsoTime(src.t1FinishedAt) ? src.t1FinishedAt : null,
       t2FinishedAt: isIsoTime(src.t2FinishedAt) ? src.t2FinishedAt : null,
       t3FinishedAt: isIsoTime(src.t3FinishedAt) ? src.t3FinishedAt : null,
+      t4FinishedAt: isIsoTime(src.t4FinishedAt) ? src.t4FinishedAt : null,
+      t5FinishedAt: isIsoTime(src.t5FinishedAt) ? src.t5FinishedAt : null,
+      t6FinishedAt: isIsoTime(src.t6FinishedAt) ? src.t6FinishedAt : null,
     };
     if (src.updatedAt) out.updatedAt = src.updatedAt;
     return out;
@@ -212,6 +215,9 @@
       t1FinishedAt: earlierIso(left.t1FinishedAt, right.t1FinishedAt),
       t2FinishedAt: earlierIso(left.t2FinishedAt, right.t2FinishedAt),
       t3FinishedAt: earlierIso(left.t3FinishedAt, right.t3FinishedAt),
+      t4FinishedAt: earlierIso(left.t4FinishedAt, right.t4FinishedAt),
+      t5FinishedAt: earlierIso(left.t5FinishedAt, right.t5FinishedAt),
+      t6FinishedAt: earlierIso(left.t6FinishedAt, right.t6FinishedAt),
     };
     var laterUpdated =
       String(right.updatedAt || '') > String(left.updatedAt || '') ? right.updatedAt : left.updatedAt;

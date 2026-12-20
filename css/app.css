@@ -1595,3 +1595,102 @@ body.q58-quiz .wrap {
   line-height: 1.35;
   border-bottom: 3px solid #fbbf24;
 }
+
+.q60-yifa {
+  margin: 0.45rem 0 1rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  font-size: 2.15rem;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.q60-remember,
+.q60-next,
+.q61-remember {
+  width: 100%;
+  min-height: 48px;
+  margin: 0.35rem 0 0;
+  font-size: 1.1rem;
+  touch-action: manipulation;
+}
+
+.q60-ok-line {
+  color: var(--ok);
+  font-weight: 800;
+  text-align: center;
+  margin: 0.75rem 0 0.35rem;
+}
+
+.q61-preview .tap-img {
+  cursor: default;
+  pointer-events: none;
+}
+
+.q61-instruction {
+  margin: 0 0 0.85rem;
+  font-size: 1.15rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.btn.q61-record {
+  background: #e03131;
+  border-color: #e03131;
+  color: #fff;
+  font-weight: 700;
+  width: 100%;
+  min-height: 48px;
+  margin: 0.45rem 0 0;
+  font-size: 1.1rem;
+  touch-action: manipulation;
+}
+
+.q61-record-box .record-status {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.q61-record-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.6rem;
+  margin-top: 0.45rem;
+}
+
+.q61-record-actions .q61-record,
+.q61-record-actions .q61-submit,
+.q61-record-actions .q61-skip {
+  flex: 1 1 8rem;
+  width: auto;
+  min-height: 48px;
+  margin: 0;
+  font-size: 1.1rem;
+  touch-action: manipulation;
+}
+
+.q61-submit[hidden],
+.q61-skip[hidden] { display: none !important; }
+
+.quiz-feedback.q60-fail {
+  position: fixed;
+  left: 50%;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 20;
+  min-height: 0;
+  margin: 0;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--bad);
+  background: var(--card);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transform: translateX(-50%);
+  text-align: center;
+  max-width: calc(100% - 2rem);
+  pointer-events: none;
+  color: var(--bad);
+}

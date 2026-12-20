@@ -17,7 +17,7 @@ const Schedule = require(path.join(root, 'js/schedule.js'));
 const SyncMerge = require(path.join(root, 'js/sync-merge.js'));
 
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
-const CACHE = '20261220q44listen';
+const CACHE = '20261221t4t6';
 const Q10_ID = 'example-listen-roji-1-v1';
 const Q10_FILE = 'data/quizzes/example-listen-roji-1-v1.json';
 const Q10_AUDIO = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/5b3efe68553e680fb8cd8edb102a56c72c9a8466/audio/chunk-example-goku.mp3';
@@ -199,14 +199,14 @@ function find(node, pred, out) {
 test('manifest is the 53-step T1 then T2 then T3 sequence, with repeats kept', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   assert.strictEqual(ORDER.length, 53);
-  assert.strictEqual(manifest.quizzes.length, 53);
+  assert.strictEqual(manifest.quizzes.length, 76);
   const sequenced = Schedule.fixedPracticeSequence(manifest.quizzes);
   assert.ok(sequenced);
-  assert.deepStrictEqual(sequenced.map(function (row) { return row.q_number; }), ORDER);
-  assert.deepStrictEqual(sequenced.map(function (row) { return row.quiz_id; }), ORDER.map(function (q) {
+  assert.deepStrictEqual(sequenced.slice(0, 53).map(function (row) { return row.q_number; }), ORDER);
+  assert.deepStrictEqual(sequenced.slice(0, 53).map(function (row) { return row.quiz_id; }), ORDER.map(function (q) {
     return CATALOG[q].quiz_id;
   }));
-  sequenced.forEach(function (row, index) {
+  sequenced.slice(0, 53).forEach(function (row, index) {
     const q = ORDER[index];
     const spec = CATALOG[q];
     assert.strictEqual(row.sequence, index + 1, q);
@@ -230,6 +230,8 @@ test('manifest is the 53-step T1 then T2 then T3 sequence, with repeats kept', f
       row.quiz_id === 'sounding-roji-2-v1' ||
       row.quiz_id === 'q44-hear-tap-semai-v1';
   }));
+  assert.deepStrictEqual(sequenced.slice(53, 60).map(function (row) { return row.q_number; }), ['Q36', 'Q3', 'Q57', 'Q55', 'Q53', 'Q54', 'Q39']);
+  assert.ok(sequenced.slice(53, 60).every(function (row) { return row.schedule_slot === 'T4'; }));
 });
 
 test('each scheduled file is that Q and chunk 極く, and removed list files stay on disk', function () {
@@ -411,7 +413,7 @@ test('practice queue ignores SRS dues, completed stages, and old sort', function
   assert.ok(read('js/app.js').indexOf('Schedule.practiceSequenceGate') !== -1);
   const shuffled = manifest.quizzes.slice().reverse();
   const sequenced = Schedule.fixedPracticeSequence(shuffled);
-  assert.deepStrictEqual(sequenced.map(function (row) { return row.sequence; }), ORDER.map(function (_, i) { return i + 1; }));
+  assert.deepStrictEqual(sequenced.map(function (row) { return row.sequence; }), sequenced.map(function (_, i) { return i + 1; }));
   const now = Date.parse('2026-12-20T12:00:00+08:00');
   const srsDue = manifest.quizzes.filter(function (meta) {
     return Schedule.dueStages({
@@ -425,9 +427,9 @@ test('practice queue ignores SRS dues, completed stages, and old sort', function
       skipped: false,
     }).length > 0;
   });
-  assert.ok(srsDue.length < 53, 'SRS would hide already practiced steps');
+  assert.ok(srsDue.length < 76, 'SRS would hide already practiced steps');
   const presented = Schedule.fixedPracticeSequence(manifest.quizzes);
-  assert.strictEqual(presented.length, 53);
+  assert.strictEqual(presented.length, 76);
   assert.strictEqual(presented[0].q_number, 'Q51');
   assert.strictEqual(presented[14].q_number, 'Q51');
   const oldSorted = manifest.quizzes.slice();
