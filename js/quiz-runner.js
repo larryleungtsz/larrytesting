@@ -230,9 +230,9 @@
   // Q51. Official objective id is still unlocked. This key is the test-site
   // runner only. One chunk, 極く. Left column is passage occasion
   // translations. Right column is shortened Meaning object descriptions.
-  // Each visit draws 4, 5, or 6 pairs, always including this chunk, and
-  // the rest from the other nine chunks of the same passage. The two
-  // columns are shuffled separately. Grade the whole set on 提交 only.
+  // Each visit draws 2 or 3 pairs: always 極く, plus 1 or 2 other chunks
+  // from the same passage. The two columns are shuffled separately.
+  // Grade the whole set on 提交 only.
   // A wrong submit keeps the red lines, then shows the correct pairing
   // and reason for each wrongly connected left item. The button becomes
   // 重做. A fully correct submit waits for 下一題. No success word.
@@ -2706,9 +2706,10 @@
   }
 
   /**
-   * Q51 draw. group count is 4, 5, or 6. Required pairs stay in. The rest
-   * come from this quiz's own pair list, which is one passage. Left and
-   * right orders are separate shuffles.
+   * Q51 draw. group count is 2 or 3: required 極く plus 1 or 2 other
+   * chunks. Required pairs stay in. The rest come from this quiz's own
+   * pair list, which is one passage. Left and right orders are separate
+   * shuffles.
    */
   function sampleYifaMeaningLink(quiz, random) {
     var rand = soundingMeaningRng(quiz, random);
@@ -2721,7 +2722,7 @@
       if (pair.required) required.push(pair);
       else pool.push(pair);
     });
-    var counts = [4, 5, 6];
+    var counts = [2, 3];
     if (quiz && Array.isArray(quiz.group_counts) && quiz.group_counts.length) {
       var parsed = [];
       quiz.group_counts.forEach(function (n) {

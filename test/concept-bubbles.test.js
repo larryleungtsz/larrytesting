@@ -577,10 +577,10 @@ test('iPhone Chrome cache, tap target, and floating 唔啱 style are in the prac
   const css = read('css/app.css');
   const groupJs = read('js/group.js');
   assert.ok(groupHtml.indexOf('viewport-fit=cover') !== -1);
-  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261220tgap') !== -1);
-  assert.ok(groupHtml.indexOf('css/app.css?v=20261220tgap') !== -1);
+  assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261220q51n12') !== -1);
+  assert.ok(groupHtml.indexOf('css/app.css?v=20261220q51n12') !== -1);
   assert.ok(groupHtml.indexOf(PREVIOUS_CACHE) === -1);
-  assert.ok(groupJs.indexOf('data/manifest.json?v=20261220tgap') !== -1);
+  assert.ok(groupJs.indexOf('data/manifest.json?v=20261220q51n12') !== -1);
   assert.ok(groupJs.indexOf("file.indexOf('q43-concept-bubbles-') !== -1") !== -1);
   assert.ok(groupJs.indexOf("quiz.objective === 'concept_bubbles'") !== -1);
   assert.ok(groupJs.indexOf("firstObjective === 'concept_bubbles'") !== -1);
