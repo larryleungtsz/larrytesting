@@ -385,19 +385,19 @@ test('the shipped quiz keeps the gold Name, prompts, passages, and code points',
   assert.ok(chunk1.every(function (q) {
     return q.objective !== 'form_familiarity' && q.objective !== 'handwriting_shadowing';
   }));
-  assert.strictEqual(chunk1.length, 3);
+  assert.strictEqual(chunk1.length, 53);
   assert.strictEqual(chunk1[0].quiz_id, 'q51-goku-yifa-to-meaning-object-link-v1');
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/shadow-05-roji-1-v1.json')));
-  assert.ok(!manifest.quizzes.some(function (q) {
-    return q.quiz_id === 'shadow-05-roji-1-v1' || q.objective === 'tone_shadowing_05';
+  assert.ok(manifest.quizzes.some(function (q) {
+    return q.quiz_id === 'shadow-05-roji-1-v1' && q.objective === 'tone_shadowing_05';
   }));
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/q9-goku-type3-v1.json')));
   assert.ok(!manifest.quizzes.some(function (q) {
     return q.quiz_id === 'q9-goku-type3-v1' || q.objective === 'type3_same_utterance';
   }));
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/q44-hear-tap-goku-v1.json')));
-  assert.ok(!manifest.quizzes.some(function (q) {
-    return q.quiz_id === 'q44-hear-tap-goku-v1' || q.objective === 'hear_and_tap';
+  assert.ok(manifest.quizzes.some(function (q) {
+    return q.quiz_id === 'q44-hear-tap-goku-v1' && q.objective === 'hear_and_tap';
   }));
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/q43-concept-bubbles-goku-v1.json')));
   assert.ok(!manifest.quizzes.some(function (q) {
@@ -420,8 +420,8 @@ test('the shipped quiz keeps the gold Name, prompts, passages, and code points',
       q.objective === 'mixed_stem_to_chunk_meaning';
   }));
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/q39-cloze-speak-chunk-goku-v1.json')));
-  assert.ok(!manifest.quizzes.some(function (q) {
-    return q.quiz_id === 'q39-cloze-speak-chunk-goku-v1' || q.objective === 'cloze_speak_chunk';
+  assert.ok(manifest.quizzes.some(function (q) {
+    return q.quiz_id === 'q39-cloze-speak-chunk-goku-v1' && q.objective === 'cloze_speak_chunk';
   }));
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/q38-goku-yifa-grid-palace-v1.json')));
   assert.ok(!manifest.quizzes.some(function (q) {
@@ -448,7 +448,7 @@ test('the shipped quiz keeps the gold Name, prompts, passages, and code points',
     return q.quiz_id === 'q58-goku-passage-yifa-to-scene-v1' ||
       q.objective === 'passage_yifa_to_scene';
   }));
-  assert.ok(!chunk1.some(function (q) { return q.objective === 'pronunciation_contrast'; }));
+  assert.ok(chunk1.some(function (q) { return q.objective === 'pronunciation_contrast' && q.quiz_id === 'pronunciation-contrast-goku-v1'; }));
   assert.ok(!manifest.quizzes.some(function (q) {
     return q.objective === 'name_to_spoken_target' ||
       q.quiz_id === 'name-to-spoken-target-goku-v1';
@@ -1271,11 +1271,11 @@ test('locked Q32 help copy is in the runner and the demo video is gone', functio
   const html = read('group.html');
   const scripts = html.match(/<script src="[^"]+"><\/script>/g);
   assert.ok(scripts && scripts.length);
-  assert.ok(scripts.some(function (tag) { return tag.indexOf('js/quiz-runner.js?v=20261219q34ok') !== -1; }));
+  assert.ok(scripts.some(function (tag) { return tag.indexOf('js/quiz-runner.js?v=20261220t1t3') !== -1; }));
   assert.ok(html.indexOf('js/quiz-runner.js?v=20261208q37pickv2') === -1);
   assert.ok(html.indexOf('js/quiz-runner.js?v=20261208q37mixed') === -1);
   assert.ok(html.indexOf('js/quiz-runner.js?v=20261208q36blank') === -1);
-  assert.ok(html.indexOf('css/app.css?v=20261219q34ok') !== -1);
+  assert.ok(html.indexOf('css/app.css?v=20261220t1t3') !== -1);
   assert.ok(html.indexOf('css/app.css?v=20261208q37pickv2') === -1);
   assert.ok(html.indexOf('css/app.css?v=20261208q37mixed') === -1);
   assert.ok(html.indexOf('css/app.css?v=20261211q34marks') === -1);

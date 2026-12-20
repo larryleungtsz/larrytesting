@@ -64,12 +64,8 @@ const HEAR = '播放正確答案';
 const REPLAY = '重播';
 const NEXT = '下一題';
 const AUDIO = 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-goku.mp3';
-const CACHE = '20261219q34ok';
-const MANIFEST_IDS = [
-  'q51-goku-yifa-to-meaning-object-link-v1',
-  'q59-goku-passage-yifa-to-yue-example-v1',
-  'yifa-to-spoken-target-goku-v1',
-];
+const CACHE = '20261220t1t3';
+const MANIFEST_IDS = ['q51-goku-yifa-to-meaning-object-link-v1', 'q50-goku-combined-image-to-meaning-object-v1', 'q56-goku-listen-sounding-pieces-combined-image-v1', 'q49-goku-sounding-mnemonic-to-combined-image-v1', 'sounding-roji-1-v1', 'q52-goku-sounding-short-to-sounding-split-link-v1', 'example-listen-roji-1-v1', 'q44-hear-tap-goku-v1', 'pronunciation-contrast-goku-v1', 'shadow-025-roji-1-v1', 'shadow-05-roji-1-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1', 'yifa-to-yue-example-goku-v1', 'q51-goku-yifa-to-meaning-object-link-v1', 'meaning-object-roji-1-v1', 'q50-goku-combined-image-to-meaning-object-v1', 'q57-goku-combined-image-to-sounding-object-v1', 'q56-goku-listen-sounding-pieces-combined-image-v1', 'q55-goku-combined-image-to-sounding-short-bubbles-v1', 'q49-goku-sounding-mnemonic-to-combined-image-v1', 'q53-goku-sounding-object-description-to-sounding-split-v1', 'sounding-roji-1-v1', 'q52-goku-sounding-short-to-sounding-split-link-v1', 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1', 'example-listen-roji-1-v1', 'q44-hear-tap-goku-v1', 'pronunciation-contrast-goku-v1', 'shadow-025-roji-1-v1', 'shadow-05-roji-1-v1', 'q39-cloze-speak-chunk-goku-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1', 'q51-goku-yifa-to-meaning-object-link-v1', 'q50-goku-combined-image-to-meaning-object-v1', 'q56-goku-listen-sounding-pieces-combined-image-v1', 'q49-goku-sounding-mnemonic-to-combined-image-v1', 'sounding-roji-1-v1', 'q52-goku-sounding-short-to-sounding-split-link-v1', 'example-listen-roji-1-v1', 'q44-hear-tap-goku-v1', 'pronunciation-contrast-goku-v1', 'shadow-025-roji-1-v1', 'shadow-05-roji-1-v1', 'q59-goku-passage-yifa-to-yue-example-v1', 'yifa-to-spoken-target-goku-v1', 'yifa-to-yue-example-goku-v1', 'meaning-object-roji-1-v1', 'q57-goku-combined-image-to-sounding-object-v1', 'q55-goku-combined-image-to-sounding-short-bubbles-v1', 'q53-goku-sounding-object-description-to-sounding-split-v1', 'q54-goku-sounding-mnemonic-to-spoken-japanese-v1', 'q39-cloze-speak-chunk-goku-v1'];
 const INSTRUCTION_CPS = [
   0x8acb, 0x8b80, 0x51fa, 0x4e0a, 0x9762, 0x261d, 0x1f3fb,
   0x5462, 0x500b, 0x610f, 0x601d, 0x5605, 0x65e5, 0x6587,
@@ -290,9 +286,9 @@ test('the shipped Q34 quiz is a self-check with the confirmed sense pool', funct
   assert.ok(raw.indexOf('可以㩒感嘆號') === -1);
   assert.ok(raw.indexOf('mother_to_target_language') === -1);
   assert.deepStrictEqual(manifest.quizzes.map(function (meta) { return meta.quiz_id; }), MANIFEST_IDS);
-  assert.strictEqual(manifest.quizzes[2].quiz_id, 'yifa-to-spoken-target-goku-v1');
-  assert.strictEqual(manifest.quizzes[2].objective, 'yifa_to_spoken_target');
-  assert.strictEqual(manifest.quizzes[2].file, 'data/quizzes/yifa-to-spoken-target-goku-v1.json');
+  assert.strictEqual(manifest.quizzes[12].quiz_id, 'yifa-to-spoken-target-goku-v1');
+  assert.strictEqual(manifest.quizzes[12].objective, 'yifa_to_spoken_target');
+  assert.strictEqual(manifest.quizzes[12].file, 'data/quizzes/yifa-to-spoken-target-goku-v1.json');
   assert.deepStrictEqual(schedule.chunk_schedule.yifa_to_spoken_target, ['T01']);
   assert.ok(!schedule.passage_schedule.yifa_to_spoken_target);
   assert.ok(!schedule.sentence_schedule.yifa_to_spoken_target);
@@ -328,8 +324,7 @@ test('practice order is Q51, then Q59, then Q34, and schedule.json is unchanged'
   const live = manifest.quizzes.map(function (meta) {
     return { meta: meta };
   });
-  live.sort(Schedule.compareDueQueueItems);
-  assert.deepStrictEqual(live.map(function (row) { return row.meta.quiz_id; }), MANIFEST_IDS);
+  assert.deepStrictEqual(Schedule.fixedPracticeSequence(manifest.quizzes).map(function (meta) { return meta.quiz_id; }), MANIFEST_IDS);
   const now = Date.parse('2026-12-19T12:00:00+08:00');
   const due = manifest.quizzes.filter(function (meta) {
     return Schedule.dueStages({
@@ -343,8 +338,8 @@ test('practice order is Q51, then Q59, then Q34, and schedule.json is unchanged'
       skipped: false,
     }).length > 0;
   });
-  due.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
-  assert.deepStrictEqual(due.map(function (meta) { return meta.quiz_id; }), MANIFEST_IDS);
+  const presented = Schedule.fixedPracticeSequence(manifest.quizzes);
+  assert.deepStrictEqual(presented.map(function (meta) { return meta.quiz_id; }), MANIFEST_IDS);
 });
 
 test('open screen shows the yifa prompt, 播放正確答案, and no peek or recorder', function () {

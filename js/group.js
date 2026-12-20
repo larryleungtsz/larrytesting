@@ -19,8 +19,8 @@
       : Promise.resolve();
   const [groupsRes, manifestRes, scheduleRes] = await Promise.all([
     fetch('data/groups.json'),
-    fetch('data/manifest.json?v=20261219q34ok'),
-    fetch('data/schedule.json?v=20261219q34ok'),
+    fetch('data/manifest.json?v=20261220t1t3'),
+    fetch('data/schedule.json?v=20261220t1t3'),
     syncReady,
   ]);
   const groupsData = await groupsRes.json();
@@ -63,6 +63,12 @@
   const MIXED_PICK_HEADING = '譯法 → 揀返日廣混合句';
   const MIXED_CLASSIFY_HEADING = '廣日混合句 → 分類去唔同譯法';
   const PALACE_HEADING = '譯法格 → Memory Palace';
+  const EXAMPLE_LISTEN_HEADING = '例句聆聽';
+  const MEANING_OBJECT_HEADING = '意思物件選擇並點選';
+  const WORD_SHADOW_HEADING = '單字跟讀 0.25×';
+  const SOUNDING_SELECT_HEADING = '發音諧音選擇';
+  const TONE_SHADOW_HEADING = '語調跟讀 0.5×';
+  const PRONUNCIATION_CONTRAST_HEADING = '讀音對比';
   // A sounding-only group keeps this heading for the whole practice page.
   // The passage sentence is the Names joined together, so it cannot sit in the h1
   // before the quiz, during it, or after a pass.
@@ -117,6 +123,12 @@
     else if (quiz && quiz.objective === 'yifa_to_mixed_sentence_pick') titleEl.textContent = MIXED_PICK_HEADING;
     else if (quiz && quiz.objective === 'mixed_sentence_to_yifa_classification') titleEl.textContent = MIXED_CLASSIFY_HEADING;
     else if (quiz && quiz.objective === 'yifa_grid_memory_palace') titleEl.textContent = PALACE_HEADING;
+    else if (quiz && quiz.objective === 'example_sentences_listening') titleEl.textContent = EXAMPLE_LISTEN_HEADING;
+    else if (quiz && quiz.objective === 'meaning_object_select_and_tap') titleEl.textContent = MEANING_OBJECT_HEADING;
+    else if (quiz && quiz.objective === 'word_shadowing_025') titleEl.textContent = WORD_SHADOW_HEADING;
+    else if (quiz && quiz.objective === 'pronunciation_sounding_select') titleEl.textContent = SOUNDING_SELECT_HEADING;
+    else if (quiz && quiz.objective === 'tone_shadowing_05') titleEl.textContent = TONE_SHADOW_HEADING;
+    else if (quiz && quiz.objective === 'pronunciation_contrast') titleEl.textContent = PRONUNCIATION_CONTRAST_HEADING;
     else showPassageTitle();
   }
   const nowParam = params.get('now');
@@ -210,7 +222,21 @@
     });
   }
 
+  const practiceSequence =
+    typeof Schedule.fixedPracticeSequence === 'function'
+      ? Schedule.fixedPracticeSequence(groupQuizzes)
+      : null;
+
   function buildDueQueue() {
+    // A numbered practice sequence is the whole queue. Each scheduled
+    // occurrence stays, including repeats of the same quiz_id. Old SRS
+    // dues, waits, and OBJECTIVE_PRACTICE_ORDER must not hide or reorder it.
+    if (practiceSequence) {
+      return practiceSequence.map((meta) => ({
+        meta,
+        dueStages: [meta.schedule_slot || ('seq-' + meta.sequence)],
+      }));
+    }
     const due = [];
     for (const meta of groupQuizzes) {
       const stages = dueForMeta(meta);
@@ -231,18 +257,34 @@
   }
 
   function chunkHasDue(chunkId) {
+    if (practiceSequence) {
+      return queue.some(
+        (item) => item.meta && item.meta.kind === 'chunk' && item.meta.chunk_id === chunkId
+      );
+    }
     return groupQuizzes.some(
       (m) => m.kind === 'chunk' && m.chunk_id === chunkId && dueForMeta(m).length
     );
   }
 
   function passageHasDue() {
+    if (practiceSequence) {
+      return queue.some((item) => item.meta && item.meta.kind === 'passage');
+    }
     return groupQuizzes.some(
       (m) => m.kind === 'passage' && dueForMeta(m).length
     );
   }
 
   function sentenceUnitHasDue(sentenceId) {
+    if (practiceSequence) {
+      return queue.some(
+        (item) =>
+          item.meta &&
+          item.meta.kind === 'sentence' &&
+          item.meta.sentence_id === sentenceId
+      );
+    }
     return groupQuizzes.some(
       (m) =>
         m.kind === 'sentence' &&
@@ -426,7 +468,9 @@
       (remaining === 0 ? nextUnlockHint() : '') +
       ' · 已加入 chunk：' +
       (adm.length ? adm.join(',') : '—') +
-      ' · SRS＝完成後間隔；句子順序加入；最多 1 個新 chunk 密集 T01–T03（已引入／skip 唔計但仍跟順序）';
+      (practiceSequence
+        ? ' · 練習順序 T1→T2→T3，同一題可以再出，唔使等間隔'
+        : ' · SRS＝完成後間隔；句子順序加入；最多 1 個新 chunk 密集 T01–T03（已引入／skip 唔計但仍跟順序）');
   }
   updateMeta(queue.length);
 
@@ -468,10 +512,19 @@
       else if (objectiveLabel === 'yifa_to_mixed_sentence_pick') objectiveLabel = MIXED_PICK_HEADING;
       else if (objectiveLabel === 'mixed_sentence_to_yifa_classification') objectiveLabel = MIXED_CLASSIFY_HEADING;
       else if (objectiveLabel === 'yifa_grid_memory_palace') objectiveLabel = PALACE_HEADING;
+      else if (objectiveLabel === 'example_sentences_listening') objectiveLabel = EXAMPLE_LISTEN_HEADING;
+      else if (objectiveLabel === 'meaning_object_select_and_tap') objectiveLabel = MEANING_OBJECT_HEADING;
+      else if (objectiveLabel === 'word_shadowing_025') objectiveLabel = WORD_SHADOW_HEADING;
+      else if (objectiveLabel === 'pronunciation_sounding_select') objectiveLabel = SOUNDING_SELECT_HEADING;
+      else if (objectiveLabel === 'tone_shadowing_05') objectiveLabel = TONE_SHADOW_HEADING;
+      else if (objectiveLabel === 'pronunciation_contrast') objectiveLabel = PRONUNCIATION_CONTRAST_HEADING;
+      const qBit = item.meta.q_number ? item.meta.q_number + ' ' : '';
       li.textContent =
         i +
         1 +
-        '. L' +
+        '. ' +
+        qBit +
+        'L' +
         (item.meta.level ?? 'S') +
         chunkBit +
         ' ' +
@@ -539,8 +592,9 @@
 
   function quizCacheQuery(meta) {
     const file = meta && meta.file ? String(meta.file) : '';
-    if (file.indexOf('yifa-to-yue-example-') !== -1) return '?v=20261219q34ok';
-    if (file.indexOf('q59-goku-passage-yifa-to-yue-example-') !== -1) return '?v=20261219q34ok';
+    if (file.indexOf('yifa-to-yue-example-') !== -1) return '?v=20261220t1t3';
+    if (file.indexOf('q59-goku-passage-yifa-to-yue-example-') !== -1) return '?v=20261220t1t3';
+    if (file.indexOf('example-listen-roji-1-') !== -1) return '?v=20261220t1t3';
     if (file.indexOf('q37-') !== -1 && file.indexOf('mixed-pick') !== -1) return '?v=20261211q40off';
     if (file.indexOf('q37-') !== -1 && file.indexOf('mixed-classify') !== -1) return '?v=20261208q37off';
     if (file.indexOf('q38-') !== -1) return '?v=20261211q40off';
@@ -556,15 +610,18 @@
     if (file.indexOf('q47-goku-native-meaning-to-meaning-object-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q49-goku-sounding-mnemonic-to-combined-image-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q50-goku-combined-image-to-meaning-object-') !== -1) return '?v=20261220q55';
-    if (file.indexOf('q51-goku-yifa-to-meaning-object-link-') !== -1) return '?v=20261219q34ok';
-    if (file.indexOf('yifa-to-spoken-target-') !== -1) return '?v=20261219q34ok';
+    if (file.indexOf('q51-goku-yifa-to-meaning-object-link-') !== -1) return '?v=20261220t1t3';
+    if (file.indexOf('yifa-to-spoken-target-') !== -1) return '?v=20261220t1t3';
     if (file.indexOf('q52-goku-sounding-short-to-sounding-split-link-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q53-goku-sounding-object-description-to-sounding-split-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q54-goku-sounding-mnemonic-to-spoken-japanese-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q55-goku-combined-image-to-sounding-short-bubbles-') !== -1) return '?v=20261220q55';
     if (file.indexOf('q56-goku-listen-sounding-pieces-combined-image-') !== -1) return '?v=20261220q57';
     if (file.indexOf('q57-goku-combined-image-to-sounding-object-') !== -1) return '?v=20261220q57';
-    if (file.indexOf('q58-goku-passage-yifa-to-scene-') !== -1) return '?v=20261219q34ok';
+    if (file.indexOf('q58-goku-passage-yifa-to-scene-') !== -1) return '?v=20261220t1t3';
+    if (file.indexOf('meaning-object-roji-1-') !== -1) return '?v=20261220t1t3';
+    if (file.indexOf('shadow-025-roji-1-') !== -1) return '?v=20261220t1t3';
+    if (file.indexOf('pronunciation-contrast-goku-') !== -1) return '?v=20261220t1t3';
     if (file.indexOf('sounding-roji-') !== -1 || file.indexOf('sounding-chashu-shittori-') !== -1) return '?v=20261216q7step';
     if (file.indexOf('shadow-05-roji-') !== -1 || file.indexOf('shadow-05-chashu-shittori-') !== -1) return '?v=20261216q7step';
     return '';
@@ -756,6 +813,12 @@
       firstObjective === 'combined_image_to_sounding_object' ||
       firstObjective === 'passage_yifa_to_scene' ||
       firstObjective === 'hear_and_tap' ||
+      firstObjective === 'example_sentences_listening' ||
+      firstObjective === 'meaning_object_select_and_tap' ||
+      firstObjective === 'word_shadowing_025' ||
+      firstObjective === 'pronunciation_sounding_select' ||
+      firstObjective === 'tone_shadowing_05' ||
+      firstObjective === 'pronunciation_contrast' ||
       firstObjective === 'type3_same_utterance'
     ) {
       showRunningTitle(queue[0].meta);

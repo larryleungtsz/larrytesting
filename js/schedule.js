@@ -619,6 +619,24 @@
    * Kind, level, and chunk_id are unchanged. Objective order is
    * compareObjectives, not a bare localeCompare.
    */
+  /**
+   * Test-site practice sequence. When every manifest row has a sequence
+   * number, the practice page walks that list in sequence order.
+   * Repeats stay as separate steps. SRS due filtering, waits, and
+   * OBJECTIVE_PRACTICE_ORDER do not drop or reshuffle those steps.
+   * Returns null when the manifest is not a fixed sequence.
+   */
+  function fixedPracticeSequence(quizzes) {
+    const list = quizzes || [];
+    if (!list.length) return null;
+    for (let i = 0; i < list.length; i++) {
+      if (!list[i] || list[i].sequence == null || list[i].sequence === '') return null;
+    }
+    return list.slice().sort(function (a, b) {
+      return (a.sequence | 0) - (b.sequence | 0);
+    });
+  }
+
   function compareDueQueueItems(a, b) {
     const rank = (kind) => (kind === 'sentence' ? 1 : kind === 'passage' ? 2 : 0);
     const ka = rank(a.meta.kind);
@@ -704,6 +722,7 @@
     OBJECTIVE_PRACTICE_ORDER,
     compareObjectives,
     compareDueQueueItems,
+    fixedPracticeSequence,
     formatHKT,
     HOUR_MS,
     DAY_MS,
