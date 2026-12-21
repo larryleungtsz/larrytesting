@@ -82,5 +82,6 @@
       "valid_file_start": 4.96,
       "valid_file_end": 5.96
     }
-  ]
+  ],
+  "chunk_audio": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-rojino.mp3"
 }

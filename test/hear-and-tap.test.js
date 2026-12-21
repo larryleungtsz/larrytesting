@@ -1289,11 +1289,16 @@ test('eight more Q44 quizzes keep their draft windows and mixed sentences', func
       assert.ok(item.sentence.indexOf(spec.writing) !== -1 || item.sentence.indexOf('店では') !== -1, item.sentence);
     });
     const slides = QuizRunner.hearTapSlides(quiz, function () { return 0; });
-    const hearSlides = spec.id === 'q44-hear-tap-semai-v1' ? slides.slice(1) : slides;
+    const listenFirst = spec.id === 'q44-hear-tap-semai-v1' || spec.id === 'q44-hear-tap-rojino-v1';
+    const hearSlides = listenFirst ? slides.slice(1) : slides;
     if (spec.id === 'q44-hear-tap-semai-v1') {
       assert.strictEqual(slides.length, 3);
       assert.strictEqual(slides[0].type, 'hear_tap_listen');
       assert.strictEqual(quiz.chunk_audio, 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-semai.mp3');
+    } else if (spec.id === 'q44-hear-tap-rojino-v1') {
+      assert.strictEqual(slides.length, 3);
+      assert.strictEqual(slides[0].type, 'hear_tap_listen');
+      assert.strictEqual(quiz.chunk_audio, 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-rojino.mp3');
     } else {
       assert.strictEqual(slides.length, 2);
     }
