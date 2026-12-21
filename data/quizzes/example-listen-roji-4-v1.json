@@ -1,0 +1,27 @@
+{
+  "quiz_id": "example-listen-roji-4-v1",
+  "objective": "example_sentences_listening",
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 4,
+    "text": "奥に"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽例句。",
+      "audio": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/12ab3d104e24162aa3409daac78572d3511e4cf4/audio/chunk-example-oku-ni.mp3",
+      "self_check": true,
+      "l1": "1. 喺巷仔嘅深處。\n2. 店靜靜地喺死巷嘅深處。\n3. 廚房再向深處伸出去。",
+      "gloss": "1. 喺巷仔嘅深處。\n2. 店靜靜地喺死巷嘅深處。\n3. 廚房再向深處伸出去。"
+    }
+  ],
+  "feedback": {
+    "on_tick": "pass",
+    "on_cross": "retry"
+  },
+  "example_l1": "1. 喺巷仔嘅深處。\n2. 店靜靜地喺死巷嘅深處。\n3. 廚房再向深處伸出去。",
+  "example_sentences": "1. 路地の奥にある。\n2. 店は袋小路の奥にひっそりとある。\n3. 厨房はさらに奥に続いている。"
+}

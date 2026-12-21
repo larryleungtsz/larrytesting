@@ -354,7 +354,7 @@ test('極く Q54 stays on disk and off the practice list beside Q58, and Q47 sta
   const q54Files = fs.readdirSync(path.join(root, 'data/quizzes')).filter(function (name) {
     return name.indexOf('q54-') === 0;
   });
-  assert.deepStrictEqual(q54Files.slice().sort(), [QUIZ_ID + '.json', 'q54-semai-sounding-mnemonic-to-spoken-japanese-v1.json', 'q54-rojino-sounding-mnemonic-to-spoken-japanese-v1.json'].sort());
+  assert.deepStrictEqual(q54Files.slice().sort(), [QUIZ_ID + '.json', 'q54-semai-sounding-mnemonic-to-spoken-japanese-v1.json', 'q54-rojino-sounding-mnemonic-to-spoken-japanese-v1.json', 'q54-okuni-sounding-mnemonic-to-spoken-japanese-v1.json'].sort());
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + PREVIOUS_CACHE) === -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q54-goku-sounding-mnemonic-to-spoken-japanese-') !== -1") !== -1);
@@ -362,7 +362,7 @@ test('極く Q54 stays on disk and off the practice list beside Q58, and Q47 sta
   assert.ok(read('js/group.js').indexOf("firstObjective === 'sounding_mnemonic_to_spoken_japanese'") !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
   assert.ok(read('group.html').indexOf('css/app.css?v=' + CACHE) !== -1);
-  assert.ok(read('index.html').indexOf('js/app.js?v=20261221rojino') !== -1);
+  assert.ok(read('index.html').indexOf('js/app.js?v=20261221okuni') !== -1);
   assert.strictEqual(QuizRunner.SOUNDING_SPEAK_STEP_LABEL, TITLE);
   assert.strictEqual(QuizRunner.SOUNDING_SPEAK_PROMPT, PROMPT);
   assert.strictEqual(QuizRunner.SOUNDING_SPEAK_INSTRUCTION, INSTRUCTION);

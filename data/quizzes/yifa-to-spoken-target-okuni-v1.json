@@ -1,0 +1,99 @@
+{
+  "quiz_id": "yifa-to-spoken-target-okuni-v1",
+  "objective": "yifa_to_spoken_target",
+  "q_number": "Q34",
+  "not_written_to_chunk_quiz_objectives": true,
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 4,
+    "text": "奥に",
+    "name": "奥に",
+    "lexicon_url": "https://app.notion.com/p/4113b2a72956811aa620f1f59068f62e",
+    "audio_url": "audio/chunk-okuni-start-earlier.mp3"
+  },
+  "confirmed_senses": [
+    {
+      "sense_id": "S1",
+      "sense_name": "奥に｜S1｜物理空間嘅深處／靠內位置（靜態所在）",
+      "yifa_short_name_pool": [
+        "…深處（地方）",
+        "…最入面",
+        "…入面"
+      ],
+      "yifa_ids": [
+        "S1-T1",
+        "S1-T2",
+        "S1-T3"
+      ]
+    },
+    {
+      "sense_id": "S2",
+      "sense_name": "奥に｜S2｜朝向空間內部或更深處移動／延伸（方向終點）",
+      "yifa_short_name_pool": [
+        "向…深處",
+        "入去（最入面）"
+      ],
+      "yifa_ids": [
+        "S2-T2",
+        "S2-T1"
+      ]
+    },
+    {
+      "sense_id": "S3",
+      "sense_name": "奥に｜S3｜心理或抽象層面嘅深處",
+      "yifa_short_name_pool": [
+        "…深處（心理）",
+        "喺心底"
+      ],
+      "yifa_ids": [
+        "S3-T2",
+        "S3-T1"
+      ]
+    }
+  ],
+  "yifa_short_name_pool": [
+    "…深處（地方）",
+    "…最入面",
+    "…入面",
+    "向…深處",
+    "入去（最入面）",
+    "…深處（心理）",
+    "喺心底"
+  ],
+  "excluded_yifa": [],
+  "total_pages": 1,
+  "runtime_rules": {
+    "total_pages": 1,
+    "independent_of_q15": true,
+    "sense_scope": "random_draw_only_within_the_same_confirmed_sense",
+    "prompt_pick": "random_one_from_same_sense_yifa_short_name_pool",
+    "prompt_shows": "drawn_yifa_short_name_only",
+    "instruction": "請讀出上面☝🏻呢個意思嘅日文",
+    "do_not_show_on_prompt": [
+      "occasions",
+      "examples",
+      "name",
+      "gloss_as_fixed_prompt",
+      "unconfirmed_or_excluded_yifa"
+    ],
+    "autoplay": false,
+    "play_audio_on_prompt": false,
+    "play_official_chunk_audio_after_recording": false,
+    "play_official_chunk_audio_on_hear": true,
+    "show_name": false,
+    "show_name_after_recording": false,
+    "show_name_as_correct_answer": false,
+    "recording": false,
+    "learner_speaks": "chunk.name",
+    "self_check": true,
+    "asr": false,
+    "scoring": false,
+    "check_recording": false,
+    "hear_label": "播放正確答案",
+    "replay_label": "重播",
+    "next_label": "下一題",
+    "on_hear": "play_official_chunk_audio_then_replay_and_next"
+  }
+}

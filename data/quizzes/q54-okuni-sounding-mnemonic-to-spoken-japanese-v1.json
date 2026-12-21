@@ -1,0 +1,130 @@
+{
+  "quiz_id": "q54-okuni-sounding-mnemonic-to-spoken-japanese-v1",
+  "objective": "sounding_mnemonic_to_spoken_japanese",
+  "official_objective_id": null,
+  "objective_status": "未鎖",
+  "objective_note": "官方 objective id 未定。sounding_mnemonic_to_spoken_japanese 只係測試站 runner 內部鍵，唔好當成官方 id。",
+  "q_number": "Q54",
+  "question_number": 54,
+  "title": "sounding mnemonic → 讀出日文",
+  "question_title": "sounding mnemonic → 讀出日文",
+  "direction": "sounding mnemonic → 讀出日文",
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "passage_slug": "goku-semai-roji",
+  "page_count": 1,
+  "one_chunk_one_item": true,
+  "not_written_to_chunk_quiz_objectives": true,
+  "not_written_to_notion": true,
+  "not_written_to_official_cqo": true,
+  "not_written_to_lucid": true,
+  "not_written_to_miro": true,
+  "not_published_prod_site": true,
+  "soft_test_site_only": true,
+  "chunk": {
+    "id": 4,
+    "text": "奥に",
+    "name": "奥に",
+    "roman": "okuni",
+    "show_on_question": false,
+    "audio_url": "audio/chunk-okuni-start-earlier.mp3"
+  },
+  "unit": "one_chunk_one_question",
+  "show_chunk_text": false,
+  "show_target_language": false,
+  "screen": {
+    "layout": "one_question",
+    "show_chunk": false,
+    "show_passage_sentence": false
+  },
+  "prompt": "鱷拳梨",
+  "instruction": "請讀出對應既日文",
+  "spoken_target": "奥に",
+  "runtime_rules": {
+    "total_pages": 1,
+    "prompt_shows": "sounding_mnemonic_only",
+    "instruction": "請讀出對應既日文",
+    "do_not_show_on_prompt": [
+      "name",
+      "passage_sentence",
+      "slash_split",
+      "official_chunk_audio"
+    ],
+    "autoplay": false,
+    "play_audio_on_prompt": false,
+    "play_model_audio_before_recording": false,
+    "play_official_chunk_audio_after_recording": false,
+    "play_official_chunk_audio_on_pass": false,
+    "show_name": false,
+    "show_name_after_recording": false,
+    "show_name_as_correct_answer": false,
+    "recording": true,
+    "learner_speaks": "chunk.name",
+    "self_check": false,
+    "asr": false,
+    "scoring": false,
+    "check_recording": false,
+    "on_complete": "pass_immediately_then_show_hear_answer"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "kind": "sounding_mnemonic_prompt_and_record",
+      "prompt": "鱷拳梨",
+      "show_name": false,
+      "instruction": "請讀出對應既日文",
+      "autoplay": false,
+      "play_audio_on_prompt": false,
+      "play_model_audio_before_recording": false,
+      "play_official_chunk_audio_after_recording": false,
+      "play_official_chunk_audio_on_pass": false,
+      "recording": true,
+      "self_check": false,
+      "asr": false,
+      "scoring": false,
+      "check_recording": false
+    }
+  ],
+  "recording_ui": {
+    "follows_q4_q7": true,
+    "no_model_playback": true,
+    "instruction_copy": "請讀出對應既日文",
+    "record_button_states": [
+      "開始錄音",
+      "停止錄音",
+      "重新錄"
+    ],
+    "auto_stop": false,
+    "replay_own_recording_label": "重聽自己",
+    "allow_retake": true,
+    "leave_immediately_after_take": false,
+    "complete_button_label": "提交",
+    "complete_visible_only_after_first_take": true,
+    "send_only_on_press_complete": true,
+    "send_the_current_take_only": true,
+    "no_send_on": [
+      "stop_recording",
+      "retake"
+    ],
+    "local_download": false,
+    "status_idle": "錄音將會分析你嘅語言能力",
+    "play_official_chunk_audio_on_pass": false,
+    "official_replay_label": "聽正確答案",
+    "official_replay_again_label": "再聽",
+    "continue_label": "下一題",
+    "show_continue_only_after_playback_finishes": true,
+    "reveal_written_answer": false
+  },
+  "recording_retention": {
+    "phase": "trial",
+    "destination": "relay_on_done_no_local_download",
+    "send_only_on_press_complete": true,
+    "timezone": "Asia/Hong_Kong",
+    "must_record": [
+      "chunk_name",
+      "recorded_at"
+    ],
+    "filename_pattern": "Q54_{chunk_name}_{yyyyMMdd-HHmmss}_HKT.{ext}"
+  }
+}
