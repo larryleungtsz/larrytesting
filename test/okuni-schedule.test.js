@@ -2,8 +2,6 @@
  * 奥に uses the same T1-T6 slot order and waits as 極く, 狭い, and 路地の,
  * with its own quiz files and progress key. Entry UI shows the passage,
  * then 極く, 狭い, 路地の, and 奥に.
- * Q49, Q55, Q57, Q60, and Q61 stay off this manifest: 奥に sounding
- * hotspots for 鱷, 拳, 梨, and their union box are not in this repo.
  *   node test/okuni-schedule.test.js
  */
 'use strict';
@@ -16,14 +14,16 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 const Schedule = require(path.join(root, 'js/schedule.js'));
 const QuizRunner = require(path.join(root, 'js/quiz-runner.js'));
+const Q60 = require(path.join(root, 'js/q60.js'));
+const Q61 = require(path.join(root, 'js/q61.js'));
 
 function read(rel) {
   return fs.readFileSync(path.join(root, rel), 'utf8');
 }
 
-const SKIP = { Q49: true, Q55: true, Q57: true, Q60: true, Q61: true };
 const AUDIO = 'audio/chunk-okuni-start-earlier.mp3';
 const AUDIO_SHA = 'a438d393dff75ea424a50676ba059c5feb7228adf633016367caa92a6e83fc73';
+const UNION = { left: 50.58, top: 33.33, width: 49.13, height: 58.85, unit: 'percent' };
 
 const goku = JSON.parse(read('data/manifest.json'));
 const semai = JSON.parse(read('data/manifest-semai.json'));
@@ -32,22 +32,19 @@ const okuni = JSON.parse(read('data/manifest-okuni.json'));
 assert.strictEqual(goku.quizzes.length, 76);
 assert.strictEqual(semai.quizzes.length, 76);
 assert.strictEqual(rojino.quizzes.length, 76);
-assert.strictEqual(okuni.quizzes.length, 61);
+assert.strictEqual(okuni.quizzes.length, 76);
 assert.ok(okuni.quizzes.every(function (row) { return row.chunk_id === 4; }));
-assert.ok(okuni.quizzes.every(function (row) { return !SKIP[row.q_number]; }));
-
-const rojinoKept = rojino.quizzes.filter(function (row) { return !SKIP[row.q_number]; });
 assert.deepStrictEqual(
   okuni.quizzes.map(function (row) { return row.q_number; }),
-  rojinoKept.map(function (row) { return row.q_number; })
+  rojino.quizzes.map(function (row) { return row.q_number; })
 );
 assert.deepStrictEqual(
   okuni.quizzes.map(function (row) { return row.schedule_slot; }),
-  rojinoKept.map(function (row) { return row.schedule_slot; })
+  rojino.quizzes.map(function (row) { return row.schedule_slot; })
 );
 assert.deepStrictEqual(
   okuni.quizzes.map(function (row) { return row.sequence; }),
-  rojinoKept.map(function (row) { return row.sequence; })
+  rojino.quizzes.map(function (row) { return row.sequence; })
 );
 assert.deepStrictEqual(
   Array.from(new Set(okuni.quizzes.map(function (row) { return row.quiz_id; }))).sort(),
@@ -57,13 +54,18 @@ assert.deepStrictEqual(
     'pronunciation-contrast-okuni-v1',
     'q39-cloze-speak-chunk-okuni-v1',
     'q44-hear-tap-okuni-v1',
+    'q49-okuni-sounding-mnemonic-to-combined-image-v1',
     'q50-okuni-combined-image-to-meaning-object-v1',
     'q51-okuni-yifa-to-meaning-object-link-v1',
     'q52-okuni-sounding-short-to-sounding-split-link-v1',
     'q53-okuni-sounding-object-description-to-sounding-split-v1',
     'q54-okuni-sounding-mnemonic-to-spoken-japanese-v1',
+    'q55-okuni-combined-image-to-sounding-short-bubbles-v1',
     'q56-okuni-listen-sounding-pieces-combined-image-v1',
+    'q57-okuni-combined-image-to-sounding-object-v1',
     'q59-okuni-passage-yifa-to-yue-example-v1',
+    'q60-okuni-yifa-to-sounding-object-v1',
+    'q61-okuni-sounding-object-to-speaking-v1',
     'shadow-025-roji-4-v1',
     'shadow-05-roji-4-v1',
     'sounding-roji-4-v1',
@@ -74,21 +76,12 @@ assert.deepStrictEqual(
 okuni.quizzes.forEach(function (row) {
   assert.ok(fs.existsSync(path.join(root, row.file)), row.file);
 });
-['Q49', 'Q55', 'Q57', 'Q60', 'Q61'].forEach(function (q) {
-  assert.ok(!fs.existsSync(path.join(root, 'data/quizzes/q' + q.slice(1) + '-okuni-' + (
-    q === 'Q49' ? 'sounding-mnemonic-to-combined-image-v1' :
-    q === 'Q55' ? 'combined-image-to-sounding-short-bubbles-v1' :
-    q === 'Q57' ? 'combined-image-to-sounding-object-v1' :
-    q === 'Q60' ? 'yifa-to-sounding-object-v1' :
-    'sounding-object-to-speaking-v1'
-  ) + '.json')));
-});
 
 const openedAt = Date.parse('2026-12-20T08:00:00+08:00');
 const start = Schedule.practiceSequenceGate(okuni.quizzes, {}, openedAt);
 assert.strictEqual(start.slot, 'T1');
 assert.deepStrictEqual(start.steps.map(function (row) { return row.q_number; }), [
-  'Q51', 'Q50', 'Q56', 'Q6', 'Q52', 'Q10', 'Q44', 'Q33', 'Q4', 'Q7', 'Q59', 'Q34',
+  'Q51', 'Q50', 'Q56', 'Q49', 'Q6', 'Q52', 'Q10', 'Q44', 'Q33', 'Q4', 'Q7', 'Q59', 'Q34',
 ]);
 
 const audioBytes = fs.readFileSync(path.join(root, AUDIO));
@@ -150,6 +143,17 @@ assert.deepStrictEqual(q34.yifa_short_name_pool, [
 assert.strictEqual(q34.chunk.audio_url, AUDIO);
 assert.deepStrictEqual(q34.confirmed_senses.map(function (sense) { return sense.sense_id; }), ['S1', 'S2', 'S3']);
 
+const q49 = JSON.parse(read('data/quizzes/q49-okuni-sounding-mnemonic-to-combined-image-v1.json'));
+assert.deepStrictEqual(q49.prompts.map(function (row) { return row.prompt; }), [
+  '站在走廊模型旁的鱷魚',
+  '戴住拳套、握實揮出的拳頭',
+  '表情暈眩、身體後傾的卡通梨',
+]);
+assert.strictEqual(q49.prompts[0].hotspot.left, 69.77);
+assert.strictEqual(q49.prompts[1].hotspot.left, 59.88);
+assert.strictEqual(q49.prompts[2].hotspot.left, 50.58);
+assert.strictEqual(q49.meaning_hotspot.hotspot.left, 6.98);
+
 const q50 = JSON.parse(read('data/quizzes/q50-okuni-combined-image-to-meaning-object-v1.json'));
 assert.strictEqual(q50.slides[0].hotspot.left, 6.98);
 assert.deepStrictEqual(q50.slides[1].correct_texts, [
@@ -169,14 +173,48 @@ const q54 = JSON.parse(read('data/quizzes/q54-okuni-sounding-mnemonic-to-spoken-
 assert.strictEqual(q54.prompt, '鱷拳梨');
 assert.strictEqual(q54.chunk.audio_url, AUDIO);
 
+const q55 = JSON.parse(read('data/quizzes/q55-okuni-combined-image-to-sounding-short-bubbles-v1.json'));
+assert.deepStrictEqual(q55.slides[0].hotspot, UNION);
+assert.deepStrictEqual(q55.slides[1].correct_texts, [
+  '站在走廊模型旁的鱷魚',
+  '戴住拳套、握實揮出的拳頭',
+  '表情暈眩、身體後傾的卡通梨',
+]);
+assert.strictEqual(q55.slides[1].sampling.exclude_target_chunk, '奥に');
+assert.ok(q55.slides[1].distractor_pool.every(function (row) { return row.chunk !== '奥に'; }));
+
 const q56 = JSON.parse(read('data/quizzes/q56-okuni-listen-sounding-pieces-combined-image-v1.json'));
 assert.strictEqual(q56.slides[0].audio, AUDIO);
 assert.strictEqual(q56.slides[1].correct, '鱷拳梨');
+
+const q57 = JSON.parse(read('data/quizzes/q57-okuni-combined-image-to-sounding-object-v1.json'));
+assert.deepStrictEqual(q57.hotspot, UNION);
 
 const q59 = JSON.parse(read('data/quizzes/q59-okuni-passage-yifa-to-yue-example-v1.json'));
 assert.strictEqual(q59.pages.length, 1);
 assert.strictEqual(q59.pages[0].yifa_short, '…最入面');
 assert.strictEqual(q59.passage_yifa, '…最入面');
+
+const q60 = JSON.parse(read('data/quizzes/q60-okuni-yifa-to-sounding-object-v1.json'));
+assert.strictEqual(q60.passage_yifa, '…最入面');
+assert.strictEqual(q60.slides[0].shown_text, '…最入面');
+assert.strictEqual(q60.slides[0].instruction, '');
+assert.strictEqual(q60.slides[0].button, '我已經記住咗');
+assert.strictEqual(q60.slides[1].instruction, '喺張圖點番同發音有關既物件');
+assert.deepStrictEqual(q60.hotspot, UNION);
+
+const q61 = JSON.parse(read('data/quizzes/q61-okuni-sounding-object-to-speaking-v1.json'));
+assert.deepStrictEqual(q61.slides[0].hotspot, UNION);
+assert.strictEqual(q61.slides[0].instruction, '');
+assert.strictEqual(q61.slides[0].button, '已記住張圖');
+assert.strictEqual(q61.slides[0].show_chunk, false);
+assert.strictEqual(q61.slides[1].instruction, '請錄低日文讀音');
+assert.strictEqual(q61.slides[1].show_image, false);
+assert.strictEqual(q61.recording_ui.skip_button_label, '暫時跳過');
+assert.strictEqual(q61.recording_ui.skip_visible_when_status, '未開到咪。');
+assert.strictEqual(Q61.SKIP_LABEL, '暫時跳過');
+assert.strictEqual(Q61.STATUS_NO_MIC, '未開到咪。');
+assert.strictEqual(Q60.YIFA, '極之');
 
 const q36 = JSON.parse(read('data/quizzes/yifa-to-yue-example-okuni-v1.json'));
 assert.strictEqual(QuizRunner.yifaToYueExampleSlides(q36).length, 7);
@@ -190,7 +228,7 @@ assert.ok(read('js/progress.js').indexOf("groupSlug + ':' + (chunkId | 0)") !== 
 assert.ok(read('index.html').indexOf('奥に') !== -1);
 assert.ok(read('index.html').indexOf('極く、狭い、路地の 或者 奥に') !== -1);
 assert.ok(read('index.html').indexOf('js/app.js?v=20261221okuni') !== -1);
-assert.ok(read('group.html').indexOf('js/group.js?v=20261221okuni') !== -1);
+assert.ok(read('group.html').indexOf('js/group.js?v=20261221okuni2') !== -1);
 assert.ok(read('group.html').indexOf('href="index.html"') !== -1);
 
 const store = {};

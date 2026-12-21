@@ -142,7 +142,7 @@ assert.ok(read('js/group.js').indexOf('data/manifest-semai.json?v=20261221semai'
 assert.ok(read('js/progress.js').indexOf("groupSlug + ':' + (chunkId | 0)") !== -1);
 assert.ok(read('index.html').indexOf('路地の') !== -1);
 assert.ok(read('index.html').indexOf('js/app.js?v=20261221okuni') !== -1);
-assert.ok(read('group.html').indexOf('js/group.js?v=20261221okuni') !== -1);
+assert.ok(read('group.html').indexOf('js/group.js?v=20261221okuni2') !== -1);
 assert.ok(read('group.html').indexOf('href="index.html"') !== -1);
 assert.strictEqual(Q60.YIFA, '極之');
 assert.ok(Q61.QUIZ_ID.indexOf('goku') !== -1);

@@ -41,6 +41,19 @@
       "schedule_slot": "T1"
     },
     {
+      "quiz_id": "q49-okuni-sounding-mnemonic-to-combined-image-v1",
+      "objective": "sounding_mnemonic_to_combined_image",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 4,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q49-okuni-sounding-mnemonic-to-combined-image-v1.json",
+      "q_number": "Q49",
+      "sequence": 4,
+      "schedule_slot": "T1"
+    },
+    {
       "quiz_id": "sounding-roji-4-v1",
       "objective": "pronunciation_sounding_select",
       "kind": "chunk",
@@ -210,6 +223,19 @@
       "schedule_slot": "T2"
     },
     {
+      "quiz_id": "q57-okuni-combined-image-to-sounding-object-v1",
+      "objective": "combined_image_to_sounding_object",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 4,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q57-okuni-combined-image-to-sounding-object-v1.json",
+      "q_number": "Q57",
+      "sequence": 18,
+      "schedule_slot": "T2"
+    },
+    {
       "quiz_id": "q56-okuni-listen-sounding-pieces-combined-image-v1",
       "objective": "listen_sounding_pieces_combined_image",
       "kind": "chunk",
@@ -220,6 +246,32 @@
       "file": "data/quizzes/q56-okuni-listen-sounding-pieces-combined-image-v1.json",
       "q_number": "Q56",
       "sequence": 19,
+      "schedule_slot": "T2"
+    },
+    {
+      "quiz_id": "q55-okuni-combined-image-to-sounding-short-bubbles-v1",
+      "objective": "combined_image_to_sounding_short_bubbles",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 4,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q55-okuni-combined-image-to-sounding-short-bubbles-v1.json",
+      "q_number": "Q55",
+      "sequence": 20,
+      "schedule_slot": "T2"
+    },
+    {
+      "quiz_id": "q49-okuni-sounding-mnemonic-to-combined-image-v1",
+      "objective": "sounding_mnemonic_to_combined_image",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 4,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q49-okuni-sounding-mnemonic-to-combined-image-v1.json",
+      "q_number": "Q49",
+      "sequence": 21,
       "schedule_slot": "T2"
     },
     {
@@ -418,6 +470,19 @@
       "schedule_slot": "T3"
     },
     {
+      "quiz_id": "q49-okuni-sounding-mnemonic-to-combined-image-v1",
+      "objective": "sounding_mnemonic_to_combined_image",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 4,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q49-okuni-sounding-mnemonic-to-combined-image-v1.json",
+      "q_number": "Q49",
+      "sequence": 37,
+      "schedule_slot": "T3"
+    },
+    {
       "quiz_id": "sounding-roji-4-v1",
       "objective": "pronunciation_sounding_select",
       "kind": "chunk",
@@ -561,6 +626,32 @@
       "schedule_slot": "T3"
     },
     {
+      "quiz_id": "q57-okuni-combined-image-to-sounding-object-v1",
+      "objective": "combined_image_to_sounding_object",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 4,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q57-okuni-combined-image-to-sounding-object-v1.json",
+      "q_number": "Q57",
+      "sequence": 49,
+      "schedule_slot": "T3"
+    },
+    {
+      "quiz_id": "q55-okuni-combined-image-to-sounding-short-bubbles-v1",
+      "objective": "combined_image_to_sounding_short_bubbles",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 4,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q55-okuni-combined-image-to-sounding-short-bubbles-v1.json",
+      "q_number": "Q55",
+      "sequence": 50,
+      "schedule_slot": "T3"
+    },
+    {
       "quiz_id": "q53-okuni-sounding-object-description-to-sounding-split-v1",
       "objective": "sounding_object_description_to_sounding_split",
       "kind": "chunk",
@@ -626,6 +717,32 @@
       "schedule_slot": "T4"
     },
     {
+      "quiz_id": "q57-okuni-combined-image-to-sounding-object-v1",
+      "objective": "combined_image_to_sounding_object",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 4,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q57-okuni-combined-image-to-sounding-object-v1.json",
+      "q_number": "Q57",
+      "sequence": 56,
+      "schedule_slot": "T4"
+    },
+    {
+      "quiz_id": "q55-okuni-combined-image-to-sounding-short-bubbles-v1",
+      "objective": "combined_image_to_sounding_short_bubbles",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 4,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q55-okuni-combined-image-to-sounding-short-bubbles-v1.json",
+      "q_number": "Q55",
+      "sequence": 57,
+      "schedule_slot": "T4"
+    },
+    {
       "quiz_id": "q53-okuni-sounding-object-description-to-sounding-split-v1",
       "objective": "sounding_object_description_to_sounding_split",
       "kind": "chunk",
@@ -688,6 +805,32 @@
       "file": "data/quizzes/meaning-object-roji-4-v1.json",
       "q_number": "Q3",
       "sequence": 62,
+      "schedule_slot": "T5"
+    },
+    {
+      "quiz_id": "q57-okuni-combined-image-to-sounding-object-v1",
+      "objective": "combined_image_to_sounding_object",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 4,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q57-okuni-combined-image-to-sounding-object-v1.json",
+      "q_number": "Q57",
+      "sequence": 63,
+      "schedule_slot": "T5"
+    },
+    {
+      "quiz_id": "q55-okuni-combined-image-to-sounding-short-bubbles-v1",
+      "objective": "combined_image_to_sounding_short_bubbles",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 4,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q55-okuni-combined-image-to-sounding-short-bubbles-v1.json",
+      "q_number": "Q55",
+      "sequence": 64,
       "schedule_slot": "T5"
     },
     {
@@ -769,6 +912,32 @@
       "schedule_slot": "T5"
     },
     {
+      "quiz_id": "q60-okuni-yifa-to-sounding-object-v1",
+      "objective": "yifa_to_sounding_object",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 4,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q60-okuni-yifa-to-sounding-object-v1.json",
+      "q_number": "Q60",
+      "sequence": 71,
+      "schedule_slot": "T5"
+    },
+    {
+      "quiz_id": "q61-okuni-sounding-object-to-speaking-v1",
+      "objective": "sounding_object_to_speaking",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 4,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q61-okuni-sounding-object-to-speaking-v1.json",
+      "q_number": "Q61",
+      "sequence": 72,
+      "schedule_slot": "T5"
+    },
+    {
       "quiz_id": "q39-cloze-speak-chunk-okuni-v1",
       "objective": "cloze_speak_chunk",
       "kind": "chunk",
@@ -780,6 +949,32 @@
       "q_number": "Q39",
       "sequence": 73,
       "schedule_slot": "T5"
+    },
+    {
+      "quiz_id": "q60-okuni-yifa-to-sounding-object-v1",
+      "objective": "yifa_to_sounding_object",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 4,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q60-okuni-yifa-to-sounding-object-v1.json",
+      "q_number": "Q60",
+      "sequence": 74,
+      "schedule_slot": "T6"
+    },
+    {
+      "quiz_id": "q61-okuni-sounding-object-to-speaking-v1",
+      "objective": "sounding_object_to_speaking",
+      "kind": "chunk",
+      "level": 1,
+      "variant": 1,
+      "chunk_id": 4,
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "file": "data/quizzes/q61-okuni-sounding-object-to-speaking-v1.json",
+      "q_number": "Q61",
+      "sequence": 75,
+      "schedule_slot": "T6"
     },
     {
       "quiz_id": "q39-cloze-speak-chunk-okuni-v1",
