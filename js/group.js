@@ -18,11 +18,13 @@
       ? Sync.ready()
       : Promise.resolve();
   const chunkParamEarly = params.get('chunk');
-  const manifestUrl = chunkParamEarly === '3'
-    ? 'data/manifest-rojino.json?v=20261221rojino'
-    : chunkParamEarly === '2'
-      ? 'data/manifest-semai.json?v=20261221semai'
-      : 'data/manifest.json?v=20261221semai';
+  const manifestUrl = chunkParamEarly === '4'
+    ? 'data/manifest-okuni.json?v=20261221okuni'
+    : chunkParamEarly === '3'
+      ? 'data/manifest-rojino.json?v=20261221rojino'
+      : chunkParamEarly === '2'
+        ? 'data/manifest-semai.json?v=20261221semai'
+        : 'data/manifest.json?v=20261221semai';
   const [groupsRes, manifestRes, scheduleRes] = await Promise.all([
     fetch('data/groups.json'),
     fetch(manifestUrl),
@@ -42,7 +44,7 @@
   const chunkParam = params.get('chunk');
   const practiceChunkId = chunkParam == null || chunkParam === '' ? 1 : (chunkParam | 0);
   const practiceChunkLabel =
-    practiceChunkId === 3 ? '路地の' : practiceChunkId === 2 ? '狭い' : '極く';
+    practiceChunkId === 4 ? '奥に' : practiceChunkId === 3 ? '路地の' : practiceChunkId === 2 ? '狭い' : '極く';
   const SOUNDING_HEADING = 'Sounding → 詞寫法';
   const WRITING_TO_SOUNDING_HEADING = '詞寫法 → Sounding';
   const FORM_FAMILIARITY_HEADING = '詞形熟悉';
@@ -176,7 +178,7 @@
       .filter((id) => id != null && id !== '')
   );
 
-  if (practiceChunkId !== 1 && practiceChunkId !== 2 && practiceChunkId !== 3) {
+  if (practiceChunkId !== 1 && practiceChunkId !== 2 && practiceChunkId !== 3 && practiceChunkId !== 4) {
     titleEl.textContent = '找不到 chunk';
     return;
   }

@@ -12,7 +12,7 @@
     {
       "type": "audio_listen",
       "instruction": "請聆聽。",
-      "audio": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-okuni.mp3",
+      "audio": "audio/chunk-okuni-start-earlier.mp3",
       "rate": 1,
       "self_check": false
     },

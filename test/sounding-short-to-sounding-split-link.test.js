@@ -371,7 +371,7 @@ test('極く Q52 stays on disk and off the practice group beside Q54', function 
   const q52Files = fs.readdirSync(path.join(root, 'data/quizzes')).filter(function (name) {
     return name.indexOf('q52-') === 0;
   });
-  assert.deepStrictEqual(q52Files.slice().sort(), [QUIZ_ID + '.json', 'q52-semai-sounding-short-to-sounding-split-link-v1.json', 'q52-rojino-sounding-short-to-sounding-split-link-v1.json'].sort());
+  assert.deepStrictEqual(q52Files.slice().sort(), [QUIZ_ID + '.json', 'q52-semai-sounding-short-to-sounding-split-link-v1.json', 'q52-rojino-sounding-short-to-sounding-split-link-v1.json', 'q52-okuni-sounding-short-to-sounding-split-link-v1.json'].sort());
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + PREVIOUS_CACHE) === -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q52-goku-sounding-short-to-sounding-split-link-') !== -1") !== -1);
@@ -380,7 +380,7 @@ test('極く Q52 stays on disk and off the practice group beside Q54', function 
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + PREVIOUS_CACHE) === -1);
   assert.ok(read('group.html').indexOf('css/app.css?v=' + CACHE) !== -1);
-  assert.ok(read('index.html').indexOf('js/app.js?v=20261221rojino') !== -1);
+  assert.ok(read('index.html').indexOf('js/app.js?v=20261221okuni') !== -1);
   assert.strictEqual(QuizRunner.SOUNDING_SPLIT_LINK_STEP_LABEL, TITLE);
   assert.strictEqual(QuizRunner.SOUNDING_SPLIT_LINK_INSTRUCTION, INSTRUCTION);
   assert.strictEqual(QuizRunner.SOUNDING_SPLIT_LINK_SUBMIT_LABEL, SUBMIT);

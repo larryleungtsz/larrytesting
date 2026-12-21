@@ -333,7 +333,7 @@ test('Q55 is registered beside unchanged Q54, and unloaded quizzes stay off', fu
   assert.ok(read('js/group.js').indexOf("firstObjective === 'combined_image_to_sounding_short_bubbles'") !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
   assert.ok(read('group.html').indexOf(PREVIOUS_CACHE) === -1);
-  assert.ok(read('index.html').indexOf('js/app.js?v=20261221rojino') !== -1);
+  assert.ok(read('index.html').indexOf('js/app.js?v=20261221okuni') !== -1);
   assert.strictEqual(QuizRunner.COMBINED_SOUNDING_BUBBLES_STEP_LABEL, INTERNAL_LABEL);
   assert.strictEqual(QuizRunner.COMBINED_SOUNDING_BUBBLES_REMEMBER_LABEL, REMEMBER);
   const how = read('README.md').split('\n').filter(function (line) {

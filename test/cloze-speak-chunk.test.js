@@ -819,7 +819,7 @@ const REST = [
     blanked: '盡頭',
     cloze: '係一間喺一條極之窄嘅巷仔___靜靜雞藏住嘅舖，',
     gloss: '係一間喺一條極之窄嘅巷仔盡頭靜靜雞藏住嘅舖，',
-    audio: 'https://raw.githubusercontent.com/larryleungtsz/flashcard-app/03207c8ba3aaf48c0dc161abdc69d9c595a8fae0/audio/chunk-okuni.mp3',
+    audio: 'audio/chunk-okuni-start-earlier.mp3',
     lexicon: 'https://app.notion.com/p/4113b2a72956811aa620f1f59068f62e',
   },
   {
