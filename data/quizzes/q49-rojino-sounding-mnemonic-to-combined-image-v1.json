@@ -1,0 +1,130 @@
+{
+  "quiz_id": "q49-rojino-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "official_objective_id": null,
+  "objective_status": "未鎖",
+  "objective_note": "官方 objective id 未定。sounding_mnemonic_to_combined_image 只係測試站 runner 內部鍵，唔好當成官方 id。",
+  "q_number": "Q49",
+  "question_number": 49,
+  "title": "Sounding Mnemonic → Combined Image",
+  "question_title": "Sounding Mnemonic → Combined Image",
+  "direction": "Sounding Mnemonic → Combined Image",
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "page_count": 1,
+  "one_chunk_one_item": true,
+  "not_written_to_chunk_quiz_objectives": true,
+  "not_written_to_notion": true,
+  "not_written_to_official_cqo": true,
+  "not_written_to_lucid": true,
+  "not_written_to_miro": true,
+  "not_published_prod_site": true,
+  "soft_test_site_only": true,
+  "chunk": {
+    "id": 3,
+    "text": "路地の",
+    "name": "路地の",
+    "roman": "rojino",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "show_sounding_characters": false,
+  "show_hotspots_while_answering": false,
+  "image": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/roji-no-combined-v2.jpeg",
+  "image_size": {
+    "width": 2752,
+    "height": 1536
+  },
+  "prompts": [
+    {
+      "id": "grab",
+      "order": 1,
+      "prompt": "伸手向高處抓取的動作",
+      "prompt_source": "Q6 sounding-roji-3-v1 options[0]",
+      "sounding": "攞",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 6.1,
+        "top": 15.62,
+        "width": 43.31,
+        "height": 83.85,
+        "unit": "percent"
+      },
+      "on_correct_message": "啱",
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "felt",
+      "order": 2,
+      "prompt": "向外垂下的流蘇長氈",
+      "prompt_source": "Q6 sounding-roji-3-v1 options[1]",
+      "sounding": "氈",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 29.07,
+        "top": 15.62,
+        "width": 20.35,
+        "height": 17.71,
+        "unit": "percent"
+      },
+      "on_correct_message": "啱",
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "snail",
+      "order": 3,
+      "prompt": "仰頭向上望的卡通螺",
+      "prompt_source": "Q6 sounding-roji-3-v1 options[2]",
+      "sounding": "螺",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 6.1,
+        "top": 23.44,
+        "width": 34.59,
+        "height": 76.04,
+        "unit": "percent"
+      },
+      "on_correct_message": "啱",
+      "on_correct": "next_question"
+    }
+  ],
+  "meaning_hotspot": {
+    "id": "meaning",
+    "role": "not_a_target",
+    "text": "一塊復古的金屬路牌，上面描繪著兩側高樓夾著細長小巷的圖案，下方懸掛著一個鎖頭連結環（代表「的」的屬性連結）。",
+    "hotspot": {
+      "left": 65.12,
+      "top": 6.25,
+      "width": 34.3,
+      "height": 93.23,
+      "unit": "percent"
+    }
+  },
+  "grading": {
+    "answer_mode": "tap_current_prompt_hotspot",
+    "overlap": "grade_only_the_current_prompt_hotspot",
+    "on_fail_message": "錯咗",
+    "on_fail_outline_current_hotspot": true,
+    "on_fail_allow_retry": true,
+    "on_redo_clear_outline": true
+  },
+  "feedback": {
+    "wrong": "錯咗",
+    "wrong_placement": "bottom_center_pill",
+    "correct_mark": "啱",
+    "correct_button": "下一題",
+    "correct_box": "current_prompt_hotspot"
+  },
+  "notes": [
+    "一次一題。只出路地の。",
+    "方向係 Sounding Mnemonic → Combined Image。",
+    "說明恰好係「請點圖中相應既物件」。",
+    "題面只顯示 Q6 短描述，唔顯示「攞 =」、「氈 =」或者「螺 =」，亦唔用諧音字做提示。",
+    "第一提示「伸手向高處抓取的動作」只睇攞熱區。",
+    "第二提示「向外垂下的流蘇長氈」只睇氈熱區。",
+    "第三提示「仰頭向上望的卡通螺」只睇螺熱區。",
+    "意思物件復古金屬路牌唔係正解。",
+    "答緊嗰陣結合圖冇框。答啱畫出而家呢個提示嘅綠色框，圖下面係「啱」同行下面嘅「下一題」，要撳掣先至去。三個提示都係「啱」，唔會自動跳。答錯浮出「錯咗」並畫出而家呢個提示嘅框，重做之前收起。"
+  ]
+}

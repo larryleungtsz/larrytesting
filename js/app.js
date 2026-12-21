@@ -4,15 +4,17 @@
   }
   const list = document.getElementById('group-list');
   list.innerHTML = '';
-  const [groupsRes, manifestRes, semaiManifestRes, scheduleRes] = await Promise.all([
+  const [groupsRes, manifestRes, semaiManifestRes, rojinoManifestRes, scheduleRes] = await Promise.all([
     fetch('data/groups.json'),
     fetch('data/manifest.json?v=20261221semai'),
     fetch('data/manifest-semai.json?v=20261221semai'),
+    fetch('data/manifest-rojino.json?v=20261221rojino'),
     fetch('data/schedule.json?v=20261221semai'),
   ]);
   const groupsData = await groupsRes.json();
   const manifest = await manifestRes.json();
   const semaiManifest = await semaiManifestRes.json();
+  const rojinoManifest = await rojinoManifestRes.json();
   const schedule = await scheduleRes.json();
   if (typeof Progress.reconcileEnteredT1 === 'function') {
     Progress.reconcileEnteredT1(groupsData);
@@ -29,11 +31,12 @@
 
   const passage = group.title || group.sentence;
   const chunks = (group.chunks || []).filter(function (chunk) {
-    return chunk && (chunk.id === 1 || chunk.id === 2);
+    return chunk && (chunk.id === 1 || chunk.id === 2 || chunk.id === 3);
   });
 
   function dueCountForChunk(chunkId) {
-    const source = (chunkId | 0) === 2 ? semaiManifest : manifest;
+    const id = chunkId | 0;
+    const source = id === 3 ? rojinoManifest : id === 2 ? semaiManifest : manifest;
     const quizzes = (source.quizzes || []).filter(function (q) {
       return q.sentence === group.sentence && (q.chunk_id | 0) === (chunkId | 0);
     });

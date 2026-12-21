@@ -1,0 +1,187 @@
+{
+  "quiz_id": "q61-rojino-sounding-object-to-speaking-v1",
+  "objective": "sounding_object_to_speaking",
+  "official_objective_id": null,
+  "objective_status": "未鎖",
+  "objective_note": "官方 objective id 未定。sounding_object_to_speaking 只係呢個測試站 runner 內部鍵，唔好當成官方 id。",
+  "q_number": "Q61",
+  "question_number": 61,
+  "title": "sounding object → Speaking",
+  "question_title": "sounding object → Speaking",
+  "title_status": "未定",
+  "question_title_status": "未定",
+  "title_note": "題名未定，唔好當成已鎖。上面只係用題意暫寫，方便辨認。",
+  "direction": "sounding object → Speaking",
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "passage_slug": "goku-semai-roji",
+  "page_count": 2,
+  "one_chunk_one_item": true,
+  "not_written_to_chunk_quiz_objectives": true,
+  "not_written_to_notion": true,
+  "not_written_to_official_cqo": true,
+  "not_written_to_lucid": true,
+  "not_written_to_miro": true,
+  "not_published_prod_site": true,
+  "soft_test_site_only": true,
+  "chunk": {
+    "id": 3,
+    "text": "路地の",
+    "name": "路地の",
+    "roman": "rojino",
+    "show_on_question": false
+  },
+  "unit": "one_chunk_one_question",
+  "show_chunk_text": false,
+  "show_chunk": false,
+  "show_target_language": false,
+  "show_prompt_text": false,
+  "screen": {
+    "layout": "two_slides",
+    "slide_1": "combined image with the Q55 green box already drawn, no instruction, button「已記住張圖」",
+    "slide_2": "instruction「請錄低日文讀音」 and Q54-style recording, retake label「再錄」",
+    "show_chunk": false,
+    "show_target_language": false,
+    "note": "Slide 1 出示路地の結合圖，一個框包住攞、氈同螺。說明留空，掣係「已記住張圖」。唔出「路地の」。撳圖唔計分，亦唔會去 Slide 2。Slide 2 唔留圖，亦唔留綠框，亦唔出「路地の」。"
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "type": "palace_hotspot_preview",
+      "role": "show_whole_sounding_object_before_speaking",
+      "instruction": "",
+      "instruction_shown": false,
+      "image": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/roji-no-combined-v2.jpeg",
+      "image_source": "Q55 roji-no-combined-v2.jpeg",
+      "image_size": {
+        "width": 2752,
+        "height": 1536
+      },
+      "show_hotspot": true,
+      "hotspot_already_drawn": true,
+      "hotspot_count": 1,
+      "learner_taps_hotspot": false,
+      "picture_tap_grades": false,
+      "picture_tap_advances": false,
+      "show_chunk_text": false,
+      "show_chunk": false,
+      "hotspot_source": "Q55 路地の攞氈螺聯集框。呢格已經包住攞、氈同螺。",
+      "hotspot_label": "攞氈螺",
+      "hotspot_covers": [
+        "伸手向高處抓取的動作",
+        "向外垂下的流蘇長氈",
+        "仰頭向上望的卡通螺"
+      ],
+      "hotspot": {
+        "left": 6.1,
+        "top": 15.62,
+        "width": 43.32,
+        "height": 83.86,
+        "unit": "percent"
+      },
+      "box_style": {
+        "follows": "Q55 preview box",
+        "color": "green",
+        "css_class": "hotspot-hint",
+        "border": "2px solid #3dd68c"
+      },
+      "button": "已記住張圖",
+      "on_button": "go_to_slide_2"
+    },
+    {
+      "slide": 2,
+      "type": "sounding_object_prompt_and_record",
+      "instruction": "請錄低日文讀音",
+      "show_image": false,
+      "show_hotspot": false,
+      "show_chunk_text": false,
+      "show_chunk": false,
+      "show_target_language": false,
+      "recording": true,
+      "play_official_chunk_audio_after_submit": false,
+      "show_hear_correct_answer": false,
+      "show_next_button_after_submit": false,
+      "on_submit": "post_current_take_then_continue_schedule"
+    }
+  ],
+  "instruction": "請錄低日文讀音",
+  "image": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/roji-no-combined-v2.jpeg",
+  "image_size": {
+    "width": 2752,
+    "height": 1536
+  },
+  "hotspot": {
+    "left": 6.1,
+    "top": 15.62,
+    "width": 43.32,
+    "height": 83.86,
+    "unit": "percent"
+  },
+  "recording_ui": {
+    "follows_q54": true,
+    "no_model_playback": true,
+    "instruction_copy": "請錄低日文讀音",
+    "record_button_states": [
+      "開始錄音",
+      "停止錄音",
+      "再錄"
+    ],
+    "auto_stop": false,
+    "replay_own_recording_label": "重聽自己",
+    "allow_retake": true,
+    "complete_button_label": "提交",
+    "complete_beside_retake": true,
+    "complete_visible_only_after_first_take": true,
+    "skip_button_label": "暫時跳過",
+    "skip_visible_when_status": "未開到咪。",
+    "skip_hidden_until_mic_open_fails": true,
+    "skip_hidden_after_successful_recording": true,
+    "skip_hidden_when_mic_later_opens": true,
+    "skip_shown_on_later_mic_failure": true,
+    "skip_not_shown_for_unsupported_browser_status": "呢個瀏覽器未支援錄音。",
+    "skip_beside_record_button": true,
+    "skip_does_not_send_recording": true,
+    "after_skip": "skip_scheduled_occurrence_and_continue",
+    "send_only_on_press_complete": true,
+    "send_the_current_take_only": true,
+    "no_send_on": [
+      "stop_recording",
+      "retake"
+    ],
+    "local_download": false,
+    "play_official_chunk_audio_on_submit": false,
+    "official_replay_label": null,
+    "continue_label": null,
+    "after_submit": "continue_to_next_scheduled_step"
+  },
+  "recording_retention": {
+    "phase": "trial",
+    "destination": "relay_on_submit_no_local_download",
+    "relay_url": "https://q34-test-site-relay.larrytesting.workers.dev",
+    "send_only_on_press_submit": true,
+    "timezone": "Asia/Hong_Kong",
+    "must_record": [
+      "chunk_name",
+      "recorded_at"
+    ],
+    "filename_pattern": "Q61_{chunk_name}_{yyyyMMdd-HHmmss}_HKT.{ext}",
+    "live_relay_accepts_q61": false,
+    "live_relay_reject_error": "invalid_quiz",
+    "failed_email_blocks_leaving": false
+  },
+  "notes": [
+    "一次一題。只出路地の。",
+    "方向係 sounding object → Speaking。題名未定。",
+    "Slide 1 出示路地の結合圖，一個框包住攞、氈同螺。框：left 6.1, top 15.62, width 43.32, height 83.86，單位 percent，圖 2752×1536。綠框 2px solid #3dd68c。",
+    "Slide 1 說明留空。掣寫「已記住張圖」。唔出「路地の」。撳圖唔計分，亦唔會去 Slide 2。",
+    "Slide 2 唔留圖，亦唔留綠框，亦唔出「路地の」。說明係「請錄低日文讀音」。",
+    "錄音跟 Q54，但重錄掣寫「再錄」，唔寫「重新錄」。開始錄音／停止錄音係同一個掣。冇自動停止。",
+    "第一次錄完先出「提交」，同「再錄」並排，並可以「重聽自己」。",
+    "畫面出「未開到咪。」先喺錄音掣旁邊出「暫時跳過」。未失敗、錄成功、或者之後開到咪，都收埋。再試仍然「未開到咪。」就再出。",
+    "撳「暫時跳過」唔寄錄音，跳過呢一次排定步驟，去下一個排定步驟。如果係嗰個 T 最後一步，嗰個 T 就算完成。",
+    "撳「提交」先寄而家呢段錄音，然後去下一個排定步驟。唔出「聽正確答案」，亦唔播官方 chunk 音。",
+    "停低錄音同再錄都唔寄信。",
+    "而家呢個 relay 未接受 Q61，寄信會被 invalid_quiz 拒絕。寄唔到都要離開呢題。"
+  ]
+}

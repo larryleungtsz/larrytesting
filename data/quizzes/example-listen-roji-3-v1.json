@@ -1,0 +1,27 @@
+{
+  "quiz_id": "example-listen-roji-3-v1",
+  "objective": "example_sentences_listening",
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 3,
+    "text": "路地の"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽例句。",
+      "audio": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/c5ec6a8f455c23a1e3d880db39b64d5652a301b7/audio/chunk-example-roji-no.mp3",
+      "self_check": true,
+      "l1": "1. 巷子的盡頭有間店。\n2. 我鐘意呢一帶巷子的氣氛。\n3. 窄巷子的中段見到熱氣。",
+      "gloss": "1. 巷子的盡頭有間店。\n2. 我鐘意呢一帶巷子的氣氛。\n3. 窄巷子的中段見到熱氣。"
+    }
+  ],
+  "feedback": {
+    "on_tick": "pass",
+    "on_cross": "retry"
+  },
+  "example_l1": "1. 巷子的盡頭有間店。\n2. 我鐘意呢一帶巷子的氣氛。\n3. 窄巷子的中段見到熱氣。",
+  "example_sentences": "1. 路地の奥に店がある。\n2. この辺りの路地の雰囲気が好きだ。\n3. 細い路地の途中に湯気が見える。"
+}
