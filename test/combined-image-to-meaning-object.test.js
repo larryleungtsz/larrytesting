@@ -308,7 +308,7 @@ test('極く Q50 stays on disk and off the practice group beside Q54', function 
   assert.ok(read('js/group.js').indexOf("file.indexOf('q50-goku-combined-image-to-meaning-object-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf("quiz.objective === 'combined_image_to_meaning_object'") !== -1);
   assert.ok(read('js/group.js').indexOf("firstObjective === 'combined_image_to_meaning_object'") !== -1);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261221piece') !== -1);
   assert.ok(read('group.html').indexOf(PREVIOUS_CACHE) === -1);
   assert.ok(read('index.html').indexOf('js/app.js?v=20261221okuni') !== -1);
   assert.strictEqual(QuizRunner.COMBINED_MEANING_STEP_LABEL, TITLE);

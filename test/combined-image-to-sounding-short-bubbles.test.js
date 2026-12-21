@@ -331,7 +331,7 @@ test('Q55 is registered beside unchanged Q54, and unloaded quizzes stay off', fu
   assert.ok(read('js/group.js').indexOf("file.indexOf('q55-goku-combined-image-to-sounding-short-bubbles-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf("quiz.objective === 'combined_image_to_sounding_short_bubbles'") !== -1);
   assert.ok(read('js/group.js').indexOf("firstObjective === 'combined_image_to_sounding_short_bubbles'") !== -1);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261221piece') !== -1);
   assert.ok(read('group.html').indexOf(PREVIOUS_CACHE) === -1);
   assert.ok(read('index.html').indexOf('js/app.js?v=20261221okuni') !== -1);
   assert.strictEqual(QuizRunner.COMBINED_SOUNDING_BUBBLES_STEP_LABEL, INTERNAL_LABEL);

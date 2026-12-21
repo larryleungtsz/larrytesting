@@ -360,7 +360,7 @@ test('極く Q54 stays on disk and off the practice list beside Q58, and Q47 sta
   assert.ok(read('js/group.js').indexOf("file.indexOf('q54-goku-sounding-mnemonic-to-spoken-japanese-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf("quiz.objective === 'sounding_mnemonic_to_spoken_japanese'") !== -1);
   assert.ok(read('js/group.js').indexOf("firstObjective === 'sounding_mnemonic_to_spoken_japanese'") !== -1);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261221piece') !== -1);
   assert.ok(read('group.html').indexOf('css/app.css?v=' + CACHE) !== -1);
   assert.ok(read('index.html').indexOf('js/app.js?v=20261221okuni') !== -1);
   assert.strictEqual(QuizRunner.SOUNDING_SPEAK_STEP_LABEL, TITLE);

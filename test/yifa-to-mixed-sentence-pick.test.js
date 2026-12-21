@@ -385,7 +385,7 @@ test('ten pick quizzes keep the draft pools and stay off the practice group', fu
     }
     assert.strictEqual(src.split(CACHE).join('').indexOf('20261208q37pick'), -1, rel);
   });
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261221semai') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261221piece') !== -1);
   assert.ok(read('js/group.js').indexOf("return '?v=" + CACHE + "'") !== -1);
   assert.ok(read('css/app.css').indexOf('.choice { text-align: left; width: 100%; white-space: normal; }') !== -1);
 });

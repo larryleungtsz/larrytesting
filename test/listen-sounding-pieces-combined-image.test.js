@@ -364,7 +364,7 @@ test('Q56 is registered after Q54 and Q55, and unloaded quizzes stay off', funct
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q56-goku-listen-sounding-pieces-combined-image-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf("quiz.objective === 'listen_sounding_pieces_combined_image'") !== -1);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261221piece') !== -1);
   assert.ok(read('group.html').indexOf(PREVIOUS_CACHE) === -1);
   assert.ok(read('index.html').indexOf('js/app.js?v=20261221okuni') !== -1);
   assert.strictEqual(QuizRunner.LISTEN_SOUNDING_PIECES_STEP_LABEL, TITLE);
@@ -443,8 +443,16 @@ test('slide 2 copies Q6 distractors, shuffles, and reveals 哥拳 on a wrong pic
 });
 
 test('slide 3 asks 哥 then 拳, and the last piece waits for 下一題 before slide 4', function () {
+  const orders = [];
+  for (let i = 0; i < 12; i++) {
+    orders.push(choiceButtons(openSlide3().host).map(function (button) {
+      return button.textContent;
+    }).join('|'));
+  }
+  assert.ok(new Set(orders).size > 1);
   const view = openSlide3();
-  assert.deepStrictEqual(choiceButtons(view.host).map(function (button) { return button.textContent; }), OPTIONS);
+  const shown = choiceButtons(view.host).map(function (button) { return button.textContent; });
+  assert.deepStrictEqual(shown.slice().sort(), OPTIONS.slice().sort());
   assert.ok(texts(view.host).indexOf('哥') !== -1);
   assert.strictEqual(joined(view.host).indexOf(STRING_INSTRUCTION), -1);
   buttonByText(view.host, OPTIONS[1]).click();
@@ -473,7 +481,7 @@ test('slide 3 asks 哥 then 拳, and the last piece waits for 下一題 before s
   assert.strictEqual(findAll(view.host, function (node) {
     return String(node.className).indexOf('sounding-piece') !== -1;
   })[0].textContent, '拳');
-  assert.deepStrictEqual(choiceButtons(view.host).map(function (button) { return button.textContent; }), OPTIONS);
+  assert.deepStrictEqual(choiceButtons(view.host).map(function (button) { return button.textContent; }), shown);
   buttonByText(view.host, OPTIONS[1]).click();
   assert.ok(!buttonByText(view.host, '下一題'));
   const lastHeld = findAll(view.host, function (node) { return node.textContent === '啱'; })[0];
@@ -498,6 +506,46 @@ test('slide 3 asks 哥 then 拳, and the last piece waits for 下一題 before s
   assert.ok(texts(view.host).indexOf(PICK_INSTRUCTION) !== -1);
   assert.strictEqual(images(view.host).length, 10);
   assert.strictEqual(view.passed.n, 0);
+});
+
+test('奥に Q56 slide 3 shuffles once and grades the current piece description', function () {
+  const quiz = JSON.parse(read('data/quizzes/q56-okuni-listen-sounding-pieces-combined-image-v1.json'));
+  const options = quiz.slides[2].options;
+  const orders = [];
+  for (let i = 0; i < 12; i++) {
+    const view = runQuiz(quiz);
+    buttonByText(view.host, '播放').click();
+    buttonByText(view.host, REMEMBER).click();
+    buttonByText(view.host, '鱷拳梨').click();
+    const labels = choiceButtons(view.host).map(function (button) { return button.textContent; });
+    orders.push(labels.join('|'));
+    assert.deepStrictEqual(labels.slice().sort(), options.slice().sort());
+  }
+  assert.ok(new Set(orders).size > 1);
+  const view = runQuiz(quiz);
+  buttonByText(view.host, '播放').click();
+  buttonByText(view.host, REMEMBER).click();
+  buttonByText(view.host, '鱷拳梨').click();
+  const shown = choiceButtons(view.host).map(function (button) { return button.textContent; });
+  assert.strictEqual(findAll(view.host, function (node) {
+    return String(node.className).indexOf('sounding-piece') !== -1;
+  })[0].textContent, '鱷');
+  buttonByText(view.host, options[1]).click();
+  assert.ok(texts(view.host).indexOf(FAIL) !== -1);
+  buttonByText(view.host, options[0]).click();
+  global.__flushQ6(QuizRunner.Q6_NEXT_DELAY_MS);
+  buttonByText(view.host, '下一題').click();
+  assert.strictEqual(findAll(view.host, function (node) {
+    return String(node.className).indexOf('sounding-piece') !== -1;
+  })[0].textContent, '拳');
+  assert.deepStrictEqual(choiceButtons(view.host).map(function (button) { return button.textContent; }), shown);
+  buttonByText(view.host, options[1]).click();
+  global.__flushQ6(QuizRunner.Q6_NEXT_DELAY_MS);
+  buttonByText(view.host, '下一題').click();
+  assert.strictEqual(findAll(view.host, function (node) {
+    return String(node.className).indexOf('sounding-piece') !== -1;
+  })[0].textContent, '梨');
+  assert.deepStrictEqual(choiceButtons(view.host).map(function (button) { return button.textContent; }), shown);
 });
 
 test('leaving slide 3 cancels the pending 下一題 timer', function () {

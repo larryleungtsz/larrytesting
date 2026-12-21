@@ -129,7 +129,7 @@ test('ten official Q2 quizzes stay on disk and off the manifest', function () {
   Q2_IDS.forEach(function (id) {
     assert.ok(due.every(function (meta) { return meta.quiz_id !== id; }), id);
   });
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261221semai') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261221piece') !== -1);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261221semai') !== -1);
   const how = read('README.md').split('\n').filter(function (line) {
     return line.indexOf('Q2 `gloss_to_palace_tap`') !== -1 && line.indexOf('暫時下架') !== -1;

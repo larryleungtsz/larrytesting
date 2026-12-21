@@ -6903,9 +6903,12 @@
 
     /**
      * Q6 slide 3. Ask one sounding piece at a time, in pieces order.
-     * The prompt is that piece. Options are the descriptions only, in the
-     * listed order, and they stay on screen. A wrong pick does not reveal
-     * the correct description. Every correct pick first floats 「啱」.
+     * The prompt is that piece. Options are the descriptions only. They
+     * shuffle once when the slide is shown and stay in that order while
+     * the learner moves from piece to piece. A press is correct when the
+     * chosen description belongs to the current piece, wherever it sits.
+     * A wrong pick does not reveal the correct description. Every correct
+     * pick first floats 「啱」.
      * If it is not the last piece, 「下一題」 appears about 800ms later and
      * only that press asks the next piece. The last piece has no 「下一題」;
      * about 800ms later the quiz moves on. Leaving the slide cancels that
@@ -6925,14 +6928,21 @@
       var prompt = el('p', 'prompt sounding-piece', count ? String(pieces[0]) : '');
       body.appendChild(prompt);
       var list = el('div', 'choices');
+      var items = [];
       for (var i = 0; i < count; i++) {
-        (function (index) {
-          var label = options[index] == null ? '' : String(cleanChoiceText(options[index]));
-          var button = el('button', 'btn choice', label);
+        items.push({
+          pieceIndex: i,
+          label: options[i] == null ? '' : String(cleanChoiceText(options[i])),
+        });
+      }
+      var ordered = shuffle(items);
+      for (var n = 0; n < ordered.length; n++) {
+        (function (item) {
+          var button = el('button', 'btn choice', item.label);
           button.type = 'button';
           button.addEventListener('click', function () {
             if (holding) return;
-            if (index !== step) {
+            if (item.pieceIndex !== step) {
               showFail(Q6_PIECE_WRONG);
               return;
             }
@@ -6978,7 +6988,7 @@
             }, Q6_NEXT_DELAY_MS);
           });
           list.appendChild(button);
-        })(i);
+        })(ordered[n]);
       }
       body.appendChild(list);
     }

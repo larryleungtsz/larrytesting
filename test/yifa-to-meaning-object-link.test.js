@@ -332,7 +332,7 @@ test('極く Q51 is on the practice group beside Q59', function () {
   assert.ok(read('js/group.js').indexOf("file.indexOf('q51-goku-yifa-to-meaning-object-link-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf("quiz.objective === 'yifa_to_meaning_object_link'") !== -1);
   assert.ok(read('js/group.js').indexOf("firstObjective === 'yifa_to_meaning_object_link'") !== -1);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261221piece') !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + PREVIOUS_CACHE) === -1);
   assert.ok(read('group.html').indexOf('css/app.css?v=' + CACHE) !== -1);
   assert.ok(read('index.html').indexOf('js/app.js?v=20261221okuni') !== -1);

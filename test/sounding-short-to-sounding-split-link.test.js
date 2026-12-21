@@ -377,7 +377,7 @@ test('極く Q52 stays on disk and off the practice group beside Q54', function 
   assert.ok(read('js/group.js').indexOf("file.indexOf('q52-goku-sounding-short-to-sounding-split-link-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf("quiz.objective === 'sounding_short_to_sounding_split_link'") !== -1);
   assert.ok(read('js/group.js').indexOf("firstObjective === 'sounding_short_to_sounding_split_link'") !== -1);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261221piece') !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + PREVIOUS_CACHE) === -1);
   assert.ok(read('group.html').indexOf('css/app.css?v=' + CACHE) !== -1);
   assert.ok(read('index.html').indexOf('js/app.js?v=20261221okuni') !== -1);
