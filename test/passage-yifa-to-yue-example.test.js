@@ -255,7 +255,7 @@ test('Q59 is the only live quiz, Q36 stays on disk unchanged, and the page match
   assert.ok(QuizRunner.isYueExampleQuiz(quiz));
   assert.strictEqual(QuizRunner.PASSAGE_YUE_EXAMPLE_STEP_LABEL, TITLE);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261221piece') !== -1);
   assert.ok(read('js/group.js').indexOf(TITLE) !== -1);
 });
 

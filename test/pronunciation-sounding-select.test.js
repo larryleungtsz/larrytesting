@@ -237,7 +237,7 @@ test('ten Q6 quizzes stay on disk and off the manifest', function () {
     assert.strictEqual(freshDue.indexOf(id), -1, id);
     assert.strictEqual(caughtUp.indexOf(id), -1, id);
   });
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261221semai') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261221piece') !== -1);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261221semai') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('sounding-roji-') !== -1 || file.indexOf('sounding-chashu-shittori-') !== -1") !== -1);
   assert.ok(read('data/schedule.json').indexOf(CACHE) === -1);
@@ -495,11 +495,11 @@ test('極く slide 1 plays once before 已記住讀音 can advance', function ()
 
 test('極く slide 3 asks 哥 then 拳 and keeps both descriptions', function () {
   const orders = [];
-  for (var i = 0; i < 6; i++) {
+  for (var i = 0; i < 12; i++) {
     const view = openSlide3(1);
     const labels = choiceButtons(view.host).map(function (button) { return button.textContent; });
     orders.push(labels.join('|'));
-    assert.deepStrictEqual(labels, PIECES[1].options);
+    assert.deepStrictEqual(labels.slice().sort(), PIECES[1].options.slice().sort());
     assert.ok(texts(view.host).indexOf('哥') !== -1);
     assert.ok(texts(view.host).indexOf('將各截諧音排成正確次序。') === -1);
     assert.ok(!buttonByText(view.host, '確認'));
@@ -509,7 +509,7 @@ test('極く slide 3 asks 哥 then 拳 and keeps both descriptions', function ()
     assert.strictEqual(findAll(view.host, function (node) {
       return node.className.indexOf('sounding-piece') !== -1;
     })[0].textContent, '哥');
-    assert.deepStrictEqual(choiceButtons(view.host).map(function (button) { return button.textContent; }), PIECES[1].options);
+    assert.deepStrictEqual(choiceButtons(view.host).map(function (button) { return button.textContent; }), labels);
     buttonByText(view.host, '綠色尖耳哥布林').click();
     assert.strictEqual(findAll(view.host, function (node) {
       return node.className.indexOf('sounding-piece') !== -1;
@@ -529,7 +529,7 @@ test('極く slide 3 asks 哥 then 拳 and keeps both descriptions', function ()
     })[0].textContent, '拳');
     assert.strictEqual(texts(view.host).indexOf('啱'), -1);
     assert.ok(!buttonByText(view.host, '下一題'));
-    assert.deepStrictEqual(choiceButtons(view.host).map(function (button) { return button.textContent; }), PIECES[1].options);
+    assert.deepStrictEqual(choiceButtons(view.host).map(function (button) { return button.textContent; }), labels);
     buttonByText(view.host, '綠色尖耳哥布林').click();
     assert.strictEqual(findAll(view.host, function (node) {
       return node.className.indexOf('sounding-piece') !== -1;
@@ -541,13 +541,48 @@ test('極く slide 3 asks 哥 then 拳 and keeps both descriptions', function ()
     assert.ok(done.className.indexOf('q6-ok') !== -1);
     assert.ok(!buttonByText(view.host, '下一題'));
     assert.strictEqual(texts(view.host).indexOf('正確！'), -1);
-    assert.deepStrictEqual(choiceButtons(view.host).map(function (button) { return button.textContent; }), PIECES[1].options);
+    assert.deepStrictEqual(choiceButtons(view.host).map(function (button) { return button.textContent; }), labels);
     assert.strictEqual(view.passed.n, 0);
     global.__flushQ6(QuizRunner.Q6_NEXT_DELAY_MS);
     assert.ok(!buttonByText(view.host, '下一題'));
     assert.ok(texts(view.host).indexOf('正確！') !== -1);
   }
-  assert.strictEqual(new Set(orders).size, 1);
+  assert.ok(new Set(orders).size > 1);
+});
+
+test('奥に slide 3 shuffles the three descriptions once and grades by piece', function () {
+  const orders = [];
+  for (var i = 0; i < 12; i++) {
+    const view = openSlide3(4);
+    const labels = choiceButtons(view.host).map(function (button) { return button.textContent; });
+    orders.push(labels.join('|'));
+    assert.deepStrictEqual(labels.slice().sort(), PIECES[4].options.slice().sort());
+  }
+  assert.ok(new Set(orders).size > 1);
+  const view = openSlide3(4);
+  const shown = choiceButtons(view.host).map(function (button) { return button.textContent; });
+  assert.strictEqual(findAll(view.host, function (node) {
+    return node.className.indexOf('sounding-piece') !== -1;
+  })[0].textContent, '鱷');
+  buttonByText(view.host, PIECES[4].options[1]).click();
+  assert.ok(texts(view.host).indexOf('唔啱') !== -1);
+  buttonByText(view.host, PIECES[4].options[0]).click();
+  global.__flushQ6(QuizRunner.Q6_NEXT_DELAY_MS);
+  buttonByText(view.host, '下一題').click();
+  assert.strictEqual(findAll(view.host, function (node) {
+    return node.className.indexOf('sounding-piece') !== -1;
+  })[0].textContent, '拳');
+  assert.deepStrictEqual(choiceButtons(view.host).map(function (button) { return button.textContent; }), shown);
+  buttonByText(view.host, PIECES[4].options[1]).click();
+  global.__flushQ6(QuizRunner.Q6_NEXT_DELAY_MS);
+  buttonByText(view.host, '下一題').click();
+  assert.strictEqual(findAll(view.host, function (node) {
+    return node.className.indexOf('sounding-piece') !== -1;
+  })[0].textContent, '梨');
+  assert.deepStrictEqual(choiceButtons(view.host).map(function (button) { return button.textContent; }), shown);
+  buttonByText(view.host, PIECES[4].options[2]).click();
+  global.__flushQ6(QuizRunner.Q6_NEXT_DELAY_MS);
+  assert.ok(texts(view.host).indexOf('正確！') !== -1);
 });
 
 test('ある slide 3 shows one description for 壓路', function () {

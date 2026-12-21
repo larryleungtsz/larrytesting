@@ -482,7 +482,7 @@ test('cache query and group page load the new sequence assets', function () {
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
   assert.ok(read('js/app.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
   assert.ok(read('group.html').indexOf('js/group.js?v=20261221okuni2') !== -1);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + CACHE) !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261221piece') !== -1);
   assert.ok(read('group.html').indexOf('js/progress.js?v=' + CACHE) !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('example-listen-roji-1-') !== -1") !== -1);
   assert.ok(read('README.md').indexOf('node test/practice-schedule-t1-t3.test.js') !== -1);
