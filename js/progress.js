@@ -7,7 +7,7 @@
  *   passages: { [groupSlug]: { lastCompletedAt, stageIndex, updatedAt? } },
  *   sentences: { [groupSlug]: mirror of passages — legacy key, same cursors },
  *   sentenceUnits: { [groupSlug:sentenceId]: { lastCompletedAt, stageIndex, updatedAt? } },
- *   practiceSlots: { [groupSlug]: { completedSequences, t1FinishedAt, t2FinishedAt, t3FinishedAt, t4FinishedAt, t5FinishedAt, t6FinishedAt, updatedAt? } }
+ *   practiceSlots: { [groupSlug:schedule-v2:chunkId]: { completedSequences, t1FinishedAt … t17FinishedAt, updatedAt? } }
  * }
  * `sentences` used to be the Passage timeline. Load folds it into `passages`
  * (higher stageIndex wins unless both sides have updatedAt) and writes the
@@ -49,15 +49,9 @@
   }
 
   function emptyPracticeSlot() {
-    return {
-      completedSequences: [],
-      t1FinishedAt: null,
-      t2FinishedAt: null,
-      t3FinishedAt: null,
-      t4FinishedAt: null,
-      t5FinishedAt: null,
-      t6FinishedAt: null,
-    };
+    const out = { completedSequences: [] };
+    for (let n = 1; n <= 17; n++) out['t' + n + 'FinishedAt'] = null;
+    return out;
   }
 
   function copyPracticeSlot(rec) {
@@ -72,15 +66,11 @@
       completed.push(n);
     }
     completed.sort(function (a, b) { return a - b; });
-    const out = {
-      completedSequences: completed,
-      t1FinishedAt: isIso(src.t1FinishedAt) ? src.t1FinishedAt : null,
-      t2FinishedAt: isIso(src.t2FinishedAt) ? src.t2FinishedAt : null,
-      t3FinishedAt: isIso(src.t3FinishedAt) ? src.t3FinishedAt : null,
-      t4FinishedAt: isIso(src.t4FinishedAt) ? src.t4FinishedAt : null,
-      t5FinishedAt: isIso(src.t5FinishedAt) ? src.t5FinishedAt : null,
-      t6FinishedAt: isIso(src.t6FinishedAt) ? src.t6FinishedAt : null,
-    };
+    const out = { completedSequences: completed };
+    for (let n = 1; n <= 17; n++) {
+      const key = 't' + n + 'FinishedAt';
+      out[key] = isIso(src[key]) ? src[key] : null;
+    }
     if (src.updatedAt) out.updatedAt = src.updatedAt;
     return out;
   }
@@ -407,8 +397,8 @@
   }
 
   function practiceSlotKey(groupSlug, chunkId) {
-    if (chunkId == null || chunkId === '' || (chunkId | 0) === 1) return groupSlug;
-    return groupSlug + ':' + (chunkId | 0);
+    const id = chunkId == null || chunkId === '' ? 1 : (chunkId | 0);
+    return groupSlug + ':schedule-v2:' + id;
   }
 
   function getPracticeSlot(groupSlug, chunkId) {
@@ -442,13 +432,9 @@
         break;
       }
     }
-    if (slotDone) {
-      if (slot === 'T1' && !cur.t1FinishedAt) cur.t1FinishedAt = stamp;
-      if (slot === 'T2' && !cur.t2FinishedAt) cur.t2FinishedAt = stamp;
-      if (slot === 'T3' && !cur.t3FinishedAt) cur.t3FinishedAt = stamp;
-      if (slot === 'T4' && !cur.t4FinishedAt) cur.t4FinishedAt = stamp;
-      if (slot === 'T5' && !cur.t5FinishedAt) cur.t5FinishedAt = stamp;
-      if (slot === 'T6' && !cur.t6FinishedAt) cur.t6FinishedAt = stamp;
+    if (slotDone && /^T\d+$/.test(String(slot || ''))) {
+      const finishKey = 't' + String(slot).slice(1) + 'FinishedAt';
+      if (!cur[finishKey]) cur[finishKey] = stamp;
     }
     cur.updatedAt = stamp;
     all.practiceSlots[key] = cur;

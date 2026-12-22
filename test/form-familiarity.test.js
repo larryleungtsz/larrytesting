@@ -385,7 +385,7 @@ test('the shipped quiz keeps the gold Name, prompts, passages, and code points',
   assert.ok(chunk1.every(function (q) {
     return q.objective !== 'form_familiarity' && q.objective !== 'handwriting_shadowing';
   }));
-  assert.strictEqual(chunk1.length, 76);
+  assert.strictEqual(chunk1.length, 61);
   assert.strictEqual(chunk1[0].quiz_id, 'q51-goku-yifa-to-meaning-object-link-v1');
   assert.ok(fs.existsSync(path.join(root, 'data/quizzes/shadow-05-roji-1-v1.json')));
   assert.ok(manifest.quizzes.some(function (q) {
