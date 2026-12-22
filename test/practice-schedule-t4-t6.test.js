@@ -206,7 +206,7 @@ test('T4 waits 13.5 hours after T3, then later gaps keep multiplying by 1.5 thro
   assert.deepStrictEqual(qNumbers(t17.steps), SLOTS.T17);
 });
 
-test('old T1-T6 progress keys are ignored, and finishing T1 unlocks the next chunk without the T2 wait', function () {
+test('old T1-T6 progress keys are ignored, and the next chunk waits for T1 plus the 6-hour T2 wait', function () {
   const store = {};
   global.localStorage = {
     getItem: function (key) { return Object.prototype.hasOwnProperty.call(store, key) ? store[key] : null; },
@@ -234,31 +234,58 @@ test('old T1-T6 progress keys are ignored, and finishing T1 unlocks the next chu
 
   const goku = JSON.parse(read('data/manifest.json'));
   const semai = JSON.parse(read('data/manifest-semai.json'));
+  const rojino = JSON.parse(read('data/manifest-rojino.json'));
+  const okuni = JSON.parse(read('data/manifest-okuni.json'));
   const quizzesByChunk = function (chunkId) {
-    return chunkId === 2 ? semai.quizzes : goku.quizzes;
+    if (chunkId === 2) return semai.quizzes;
+    if (chunkId === 3) return rojino.quizzes;
+    if (chunkId === 4) return okuni.quizzes;
+    return goku.quizzes;
   };
+  const slotOf = function (chunkId) {
+    return Progress.getPracticeSlot('goku-semai-roji', chunkId);
+  };
+  const t1FinishedAt = '2026-12-20T04:00:00.000Z';
+  const justFinishedAt = Date.parse(t1FinishedAt);
+  const almostT2 = justFinishedAt + Schedule.PRACTICE_T1_T2_WAIT_MS - 1;
+  const t2ReadyAt = justFinishedAt + Schedule.PRACTICE_T1_T2_WAIT_MS;
+
   assert.deepStrictEqual(
-    Schedule.admittedPracticeChunkIds([1, 2, 3, 4], quizzesByChunk, function (chunkId) {
-      return Progress.getPracticeSlot('goku-semai-roji', chunkId);
-    }),
+    Schedule.admittedPracticeChunkIds([1, 2, 3, 4], quizzesByChunk, slotOf, justFinishedAt),
     [1]
   );
 
-  Progress.markPracticeSequenceStep('goku-semai-roji', 1, 'T1', [1, 2], '2026-12-20T04:00:00.000Z', 1);
-  Progress.markPracticeSequenceStep('goku-semai-roji', 2, 'T1', [1, 2], '2026-12-20T04:00:00.000Z', 1);
+  Progress.markPracticeSequenceStep('goku-semai-roji', 1, 'T1', [1, 2], t1FinishedAt, 1);
+  Progress.markPracticeSequenceStep('goku-semai-roji', 2, 'T1', [1, 2], t1FinishedAt, 1);
   const afterT1 = Progress.getPracticeSlot('goku-semai-roji', 1);
   assert.strictEqual(Schedule.practiceT1Finished(goku.quizzes, afterT1), true);
-  const justFinished = Schedule.practiceSequenceGate(
-    goku.quizzes,
-    afterT1,
-    Date.parse('2026-12-20T04:00:00.000Z')
-  );
+  assert.strictEqual(afterT1.t1FinishedAt, t1FinishedAt);
+  const justFinished = Schedule.practiceSequenceGate(goku.quizzes, afterT1, justFinishedAt);
   assert.strictEqual(justFinished.waitingFor, 'T2');
   assert.deepStrictEqual(
-    Schedule.admittedPracticeChunkIds([1, 2, 3, 4], quizzesByChunk, function (chunkId) {
-      return Progress.getPracticeSlot('goku-semai-roji', chunkId);
-    }),
+    Schedule.admittedPracticeChunkIds([1, 2, 3, 4], quizzesByChunk, slotOf, justFinishedAt),
+    [1]
+  );
+  assert.deepStrictEqual(
+    Schedule.admittedPracticeChunkIds([1, 2, 3, 4], quizzesByChunk, slotOf, almostT2),
+    [1]
+  );
+  const t2Ready = Schedule.practiceSequenceGate(goku.quizzes, afterT1, t2ReadyAt);
+  assert.strictEqual(t2Ready.slot, 'T2');
+  assert.deepStrictEqual(
+    Schedule.admittedPracticeChunkIds([1, 2, 3, 4], quizzesByChunk, slotOf, t2ReadyAt),
     [1, 2]
+  );
+
+  Progress.markPracticeSequenceStep('goku-semai-roji', 1, 'T1', [1, 2], t1FinishedAt, 2);
+  Progress.markPracticeSequenceStep('goku-semai-roji', 2, 'T1', [1, 2], t1FinishedAt, 2);
+  assert.deepStrictEqual(
+    Schedule.admittedPracticeChunkIds([1, 2, 3, 4], quizzesByChunk, slotOf, justFinishedAt),
+    [1]
+  );
+  assert.deepStrictEqual(
+    Schedule.admittedPracticeChunkIds([1, 2, 3, 4], quizzesByChunk, slotOf, t2ReadyAt),
+    [1, 2, 3]
   );
 
   const merged = SyncMerge.mergeProgress(
@@ -267,6 +294,30 @@ test('old T1-T6 progress keys are ignored, and finishing T1 unlocks the next chu
   );
   assert.strictEqual(merged.practiceSlots['goku-semai-roji:schedule-v2:1'].t1FinishedAt, '2026-12-20T04:00:00.000Z');
   assert.ok(merged.practiceSlots['goku-semai-roji']);
+
+  const pastT2 = finishThrough({}, 'T2', { T1: t1FinishedAt, T2: '2026-12-20T12:00:00.000Z' });
+  store['website-manager-progress-v2-test'] = JSON.stringify({
+    quizzes: {},
+    chunks: {},
+    passages: {},
+    sentences: {},
+    sentenceUnits: {},
+    practiceSlots: {
+      'goku-semai-roji:schedule-v2:1': pastT2,
+    },
+  });
+  delete require.cache[require.resolve(path.join(root, 'js/progress.js'))];
+  const ProgressPast = require(path.join(root, 'js/progress.js'));
+  assert.deepStrictEqual(
+    Schedule.admittedPracticeChunkIds([1, 2, 3, 4], quizzesByChunk, function (chunkId) {
+      return ProgressPast.getPracticeSlot('goku-semai-roji', chunkId);
+    }, justFinishedAt),
+    [1, 2]
+  );
+
+  assert.ok(read('index.html').indexOf('做完 T1，再等 6 小時之後，先加入下一個 chunk') !== -1);
+  assert.ok(read('js/group.js').indexOf('上一個 chunk 做完 T1，再等 6 小時之後先可以開始') !== -1);
+  assert.ok(read('js/progress.js').indexOf("groupSlug + ':schedule-v2:'") !== -1);
 });
 
 test('schedule site continues Q60 and Q61 instead of returning to the single quiz home', function () {

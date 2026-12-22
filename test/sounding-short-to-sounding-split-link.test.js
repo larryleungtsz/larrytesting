@@ -380,7 +380,7 @@ test('極く Q52 stays on disk and off the practice group beside Q54', function 
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261221piece') !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + PREVIOUS_CACHE) === -1);
   assert.ok(read('group.html').indexOf('css/app.css?v=' + CACHE) !== -1);
-  assert.ok(read('index.html').indexOf('js/app.js?v=20261223v2') !== -1);
+  assert.ok(read('index.html').indexOf('js/app.js?v=20261222t2wait') !== -1);
   assert.strictEqual(QuizRunner.SOUNDING_SPLIT_LINK_STEP_LABEL, TITLE);
   assert.strictEqual(QuizRunner.SOUNDING_SPLIT_LINK_INSTRUCTION, INSTRUCTION);
   assert.strictEqual(QuizRunner.SOUNDING_SPLIT_LINK_SUBMIT_LABEL, SUBMIT);

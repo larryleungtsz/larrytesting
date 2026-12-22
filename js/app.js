@@ -55,7 +55,8 @@
           return typeof Progress.getPracticeSlot === 'function'
             ? Progress.getPracticeSlot(group.slug, chunkId)
             : null;
-        }
+        },
+        nowMs
       );
     }
     return [1];
