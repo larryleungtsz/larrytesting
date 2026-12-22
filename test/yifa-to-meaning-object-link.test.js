@@ -335,7 +335,7 @@ test('極く Q51 is on the practice group beside Q59', function () {
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261221piece') !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + PREVIOUS_CACHE) === -1);
   assert.ok(read('group.html').indexOf('css/app.css?v=' + CACHE) !== -1);
-  assert.ok(read('index.html').indexOf('js/app.js?v=20261223v2') !== -1);
+  assert.ok(read('index.html').indexOf('js/app.js?v=20261222t2wait') !== -1);
   assert.strictEqual(QuizRunner.YIFA_LINK_STEP_LABEL, TITLE);
   assert.strictEqual(QuizRunner.YIFA_LINK_SUBMIT_LABEL, SUBMIT);
   assert.strictEqual(QuizRunner.YIFA_LINK_RETRY_LABEL, RETRY);

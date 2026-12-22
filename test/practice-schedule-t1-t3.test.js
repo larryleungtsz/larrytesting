@@ -478,7 +478,7 @@ test('Q10 runner plays the existing audio_listen self-check slide', function () 
 test('cache query and group page load the new sequence assets', function () {
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261223v2') !== -1);
   assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261223v2') !== -1);
-  assert.ok(read('group.html').indexOf('js/group.js?v=20261223v2') !== -1);
+  assert.ok(read('group.html').indexOf('js/group.js?v=20261222t2wait') !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261221piece') !== -1);
   assert.ok(read('group.html').indexOf('js/progress.js?v=20261223v2') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('example-listen-roji-1-') !== -1") !== -1);

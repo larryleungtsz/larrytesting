@@ -737,12 +737,51 @@
   }
 
   /**
+   * True when this chunk is already on T2 or later: any T2+ sequence step
+   * is stored, or a T2+ finish stamp exists. Used so a later chunk stays
+   * admitted even if the T1 finish stamp is missing.
+   */
+  function practicePastT2Start(quizzes, state) {
+    const sequence = fixedPracticeSequence(quizzes);
+    if (!sequence) return false;
+    const slotState = state || {};
+    const done = completedSequenceSet(slotState);
+    for (let i = 0; i < PRACTICE_SLOT_ORDER.length; i++) {
+      const slot = PRACTICE_SLOT_ORDER[i];
+      if (slot === 'T1') continue;
+      if (isIsoTime(slotState[PRACTICE_FINISH_KEY[slot]])) return true;
+      const rows = practiceSlotRows(sequence, slot);
+      for (let r = 0; r < rows.length; r++) {
+        if (done[rows[r].sequence | 0]) return true;
+      }
+    }
+    return false;
+  }
+
+  /**
+   * The next practice chunk may be added when this chunk's T2 can start:
+   * T1 is finished and the stored T1 finish time plus 6 hours has elapsed.
+   * Opening or answering T2 is not required. If this chunk is already past
+   * that T2 start, the next chunk stays admitted.
+   */
+  function practiceChunkAllowsNext(quizzes, state, now) {
+    const slotState = state || {};
+    if (practicePastT2Start(quizzes, slotState)) return true;
+    const sequence = fixedPracticeSequence(quizzes);
+    if (!sequence) return false;
+    if (!practiceSlotFinished(sequence, slotState, 'T1')) return false;
+    const nowMs = now == null ? Date.now() : now;
+    const readyAt = Date.parse(slotState.t1FinishedAt) + PRACTICE_T1_T2_WAIT_MS;
+    return nowMs >= readyAt;
+  }
+
+  /**
    * Practice chunks with V2 materials, in passage order.
    * The first chunk is available at the start. Each later chunk is added
-   * only after the previous chunk has finished T1. The 6-hour T2 wait
-   * does not gate the next chunk.
+   * only when the previous chunk has finished T1 and the 6-hour wait after
+   * T1 has elapsed — the moment that previous chunk's T2 can start.
    */
-  function admittedPracticeChunkIds(chunkIds, quizzesByChunk, getSlotState) {
+  function admittedPracticeChunkIds(chunkIds, quizzesByChunk, getSlotState, now) {
     const ids = chunkIds || [];
     const out = [];
     for (let i = 0; i < ids.length; i++) {
@@ -754,7 +793,7 @@
       const prev = ids[i - 1];
       const quizzes = typeof quizzesByChunk === 'function' ? quizzesByChunk(prev) : [];
       const state = typeof getSlotState === 'function' ? getSlotState(prev) : null;
-      if (!practiceT1Finished(quizzes, state)) break;
+      if (!practiceChunkAllowsNext(quizzes, state, now)) break;
       out.push(id);
     }
     return out;
@@ -911,6 +950,7 @@
     practiceSequenceGate,
     practiceSlotComplete,
     practiceT1Finished,
+    practiceChunkAllowsNext,
     admittedPracticeChunkIds,
     PRACTICE_T1_T2_WAIT_MS,
     PRACTICE_T2_T3_WAIT_MS,

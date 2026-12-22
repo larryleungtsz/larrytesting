@@ -211,12 +211,13 @@
             return typeof Progress.getPracticeSlot === 'function'
               ? Progress.getPracticeSlot(slug, chunkId)
               : null;
-          }
+          },
+          nowMs
         )
       : [1];
   if (admittedPracticeIds.indexOf(practiceChunkId) === -1) {
     titleEl.textContent = practiceChunkLabel || '找不到 chunk';
-    metaEl.textContent = '呢個 chunk 未加入。上一個 chunk 做完 T1 之後先可以開始。';
+    metaEl.textContent = '呢個 chunk 未加入。上一個 chunk 做完 T1，再等 6 小時之後先可以開始。';
     return;
   }
 
@@ -575,7 +576,7 @@
       ' · 已加入 chunk：' +
       (adm.length ? adm.join(',') : '—') +
       (practiceSequence
-        ? ' · 練習順序 T1→T17，同一題可以再出。T1 完成後等 6 小時先有 T2，T2 完成後等 9 小時先有 T3，之後間距每次乘 1.5。上一個 chunk 做完 T1 之後先加入下一個 chunk'
+        ? ' · 練習順序 T1→T17，同一題可以再出。T1 完成後等 6 小時先有 T2，T2 完成後等 9 小時先有 T3，之後間距每次乘 1.5。上一個 chunk 做完 T1，再等 6 小時之後先加入下一個 chunk'
         : ' · SRS＝完成後間隔；句子順序加入；最多 1 個新 chunk 密集 T01–T03（已引入／skip 唔計但仍跟順序）');
   }
   updateMeta(queue.length);
