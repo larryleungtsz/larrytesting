@@ -29,10 +29,10 @@ const goku = JSON.parse(read('data/manifest.json'));
 const semai = JSON.parse(read('data/manifest-semai.json'));
 const rojino = JSON.parse(read('data/manifest-rojino.json'));
 const okuni = JSON.parse(read('data/manifest-okuni.json'));
-assert.strictEqual(goku.quizzes.length, 76);
-assert.strictEqual(semai.quizzes.length, 76);
-assert.strictEqual(rojino.quizzes.length, 76);
-assert.strictEqual(okuni.quizzes.length, 76);
+assert.strictEqual(goku.quizzes.length, 61);
+assert.strictEqual(semai.quizzes.length, 61);
+assert.strictEqual(rojino.quizzes.length, 61);
+assert.strictEqual(okuni.quizzes.length, 61);
 assert.ok(okuni.quizzes.every(function (row) { return row.chunk_id === 4; }));
 assert.deepStrictEqual(
   okuni.quizzes.map(function (row) { return row.q_number; }),
@@ -81,7 +81,7 @@ const openedAt = Date.parse('2026-12-20T08:00:00+08:00');
 const start = Schedule.practiceSequenceGate(okuni.quizzes, {}, openedAt);
 assert.strictEqual(start.slot, 'T1');
 assert.deepStrictEqual(start.steps.map(function (row) { return row.q_number; }), [
-  'Q51', 'Q50', 'Q56', 'Q49', 'Q6', 'Q52', 'Q10', 'Q44', 'Q33', 'Q4', 'Q7', 'Q59', 'Q34',
+  'Q51', 'Q7',
 ]);
 
 const audioBytes = fs.readFileSync(path.join(root, AUDIO));
@@ -221,14 +221,16 @@ assert.strictEqual(QuizRunner.yifaToYueExampleSlides(q36).length, 7);
 
 assert.ok(read('js/app.js').indexOf('極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。') === -1);
 assert.ok(read('js/app.js').indexOf('renderChunks') !== -1);
-assert.ok(read('js/app.js').indexOf('chunk.id === 4') !== -1);
-assert.ok(read('js/group.js').indexOf('data/manifest-okuni.json?v=20261221okuni') !== -1);
-assert.ok(read('js/group.js').indexOf('data/manifest-rojino.json?v=20261221rojino') !== -1);
-assert.ok(read('js/progress.js').indexOf("groupSlug + ':' + (chunkId | 0)") !== -1);
-assert.ok(read('index.html').indexOf('奥に') !== -1);
-assert.ok(read('index.html').indexOf('極く、狭い、路地の 或者 奥に') !== -1);
-assert.ok(read('index.html').indexOf('js/app.js?v=20261221okuni') !== -1);
-assert.ok(read('group.html').indexOf('js/group.js?v=20261221okuni2') !== -1);
+assert.ok(read('js/app.js').indexOf('PRACTICE_CHUNK_IDS') !== -1);
+assert.ok(read('js/app.js').indexOf('admittedPracticeChunkIds') !== -1);
+assert.ok(read('js/group.js').indexOf('data/manifest-okuni.json?v=20261223v2') !== -1);
+assert.ok(read('js/group.js').indexOf('data/manifest-rojino.json?v=20261223v2') !== -1);
+assert.ok(read('js/progress.js').indexOf("groupSlug + ':schedule-v2:'") !== -1);
+assert.ok(read('index.html').indexOf('開始只得極く') !== -1);
+assert.ok(read('js/app.js').indexOf('PRACTICE_CHUNK_IDS') !== -1);
+assert.ok(read('index.html').indexOf('開始只得極く') !== -1);
+assert.ok(read('index.html').indexOf('js/app.js?v=20261223v2') !== -1);
+assert.ok(read('group.html').indexOf('js/group.js?v=20261223v2') !== -1);
 assert.ok(read('group.html').indexOf('href="index.html"') !== -1);
 
 const store = {};
@@ -253,10 +255,10 @@ assert.deepStrictEqual(Progress.getPracticeSlot(slug, 1).completedSequences, [1]
 assert.deepStrictEqual(Progress.getPracticeSlot(slug, 2).completedSequences, [1]);
 assert.deepStrictEqual(Progress.getPracticeSlot(slug, 3).completedSequences, [1]);
 assert.deepStrictEqual(Progress.getPracticeSlot(slug, 4).completedSequences, [1, 2]);
-assert.strictEqual(Progress.practiceSlotKey(slug, 1), slug);
-assert.strictEqual(Progress.practiceSlotKey(slug, 2), slug + ':2');
-assert.strictEqual(Progress.practiceSlotKey(slug, 3), slug + ':3');
-assert.strictEqual(Progress.practiceSlotKey(slug, 4), slug + ':4');
+assert.strictEqual(Progress.practiceSlotKey(slug, 1), slug + ':schedule-v2:1');
+assert.strictEqual(Progress.practiceSlotKey(slug, 2), slug + ':schedule-v2:2');
+assert.strictEqual(Progress.practiceSlotKey(slug, 3), slug + ':schedule-v2:3');
+assert.strictEqual(Progress.practiceSlotKey(slug, 4), slug + ':schedule-v2:4');
 assert.strictEqual(Progress.KEY, 'website-manager-progress-v2-test');
 
 console.log('okuni schedule tests passed');

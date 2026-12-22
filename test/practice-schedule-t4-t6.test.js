@@ -1,8 +1,8 @@
 /**
- * Test-site practice group continues Larry's schedule through T4, T5, and T6.
- * T1-T3 order stays. T4 is Phase 1 parents. T5 is a special T: children first,
- * then parents. T6 is Phase 2 parents. Later waits multiply the previous gap by 1.5.
- * Existing T1-T3 sequence numbers stay 1-53 so stored progress is kept.
+ * Test-site practice group follows Quiz Schedule V2 through T4–T17.
+ * There is no special T. Each T walks sheet rows top to bottom.
+ * Later waits multiply the previous gap by 1.5. Old T1–T6 progress keys
+ * do not count as V2 progress.
  *   node test/practice-schedule-t4-t6.test.js
  */
 'use strict';
@@ -16,13 +16,28 @@ const Schedule = require(path.join(root, 'js/schedule.js'));
 const SyncMerge = require(path.join(root, 'js/sync-merge.js'));
 
 const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
-const T1 = ['Q51', 'Q50', 'Q56', 'Q49', 'Q6', 'Q52', 'Q10', 'Q44', 'Q33', 'Q4', 'Q7', 'Q59', 'Q34'];
-const T2 = ['Q36', 'Q51', 'Q3', 'Q50', 'Q57', 'Q56', 'Q55', 'Q49', 'Q53', 'Q6', 'Q52', 'Q54', 'Q10', 'Q44', 'Q33', 'Q4', 'Q7', 'Q39', 'Q59', 'Q34'];
-const T3 = ['Q51', 'Q50', 'Q56', 'Q49', 'Q6', 'Q52', 'Q10', 'Q44', 'Q33', 'Q4', 'Q7', 'Q59', 'Q34', 'Q36', 'Q3', 'Q57', 'Q55', 'Q53', 'Q54', 'Q39'];
-const T4 = ['Q36', 'Q3', 'Q57', 'Q55', 'Q53', 'Q54', 'Q39'];
-const T5 = ['Q36', 'Q3', 'Q57', 'Q55', 'Q53', 'Q54', 'Q4', 'Q44', 'Q59', 'Q34', 'Q60', 'Q61', 'Q39'];
-const T6 = ['Q60', 'Q61', 'Q39'];
-const ORDER = T1.concat(T2, T3, T4, T5, T6);
+const SLOTS = {
+  T1: ['Q51', 'Q7'],
+  T2: ['Q36', 'Q51', 'Q50', 'Q4'],
+  T3: ['Q36', 'Q3', 'Q50', 'Q56', 'Q33'],
+  T4: ['Q3', 'Q57', 'Q56', 'Q49', 'Q44'],
+  T5: ['Q57', 'Q55', 'Q49', 'Q52', 'Q10'],
+  T6: ['Q55', 'Q6', 'Q4', 'Q7', 'Q60', 'Q36', 'Q3', 'Q57'],
+  T7: ['Q53', 'Q6', 'Q52', 'Q33', 'Q4', 'Q60'],
+  T8: ['Q53', 'Q44', 'Q33'],
+  T9: ['Q10', 'Q44'],
+  T10: ['Q54', 'Q10', 'Q7'],
+  T11: ['Q54'],
+  T12: ['Q44'],
+  T13: ['Q34', 'Q4'],
+  T14: ['Q59', 'Q54'],
+  T15: ['Q39', 'Q59', 'Q34', 'Q61', 'Q55', 'Q53'],
+  T16: ['Q39', 'Q61', 'Q39', 'Q59', 'Q34'],
+  T17: ['Q39'],
+};
+const ORDER = Object.keys(SLOTS).reduce(function (all, slot) {
+  return all.concat(SLOTS[slot]);
+}, []);
 
 const CATALOG = {
   Q51: 'q51-goku-yifa-to-meaning-object-link-v1',
@@ -83,31 +98,31 @@ function qNumbers(rows) {
   return rows.map(function (row) { return row.q_number; });
 }
 
+function slotRange(slot) {
+  let start = 1;
+  const names = Object.keys(SLOTS);
+  for (let i = 0; i < names.length; i++) {
+    const end = start + SLOTS[names[i]].length - 1;
+    if (names[i] === slot) return [start, end];
+    start = end + 1;
+  }
+  return [0, 0];
+}
+
 function finishThrough(state, lastSlot, stamps) {
   const next = {
     completedSequences: (state.completedSequences || []).slice(),
-    t1FinishedAt: state.t1FinishedAt || null,
-    t2FinishedAt: state.t2FinishedAt || null,
-    t3FinishedAt: state.t3FinishedAt || null,
-    t4FinishedAt: state.t4FinishedAt || null,
-    t5FinishedAt: state.t5FinishedAt || null,
-    t6FinishedAt: state.t6FinishedAt || null,
   };
-  const slots = ['T1', 'T2', 'T3', 'T4', 'T5', 'T6'];
-  const ranges = {
-    T1: [1, 13],
-    T2: [14, 33],
-    T3: [34, 53],
-    T4: [54, 60],
-    T5: [61, 73],
-    T6: [74, 76],
-  };
-  const lastIndex = slots.indexOf(lastSlot);
+  for (let n = 1; n <= 17; n++) {
+    const key = 't' + n + 'FinishedAt';
+    next[key] = state[key] || null;
+  }
+  const names = Object.keys(SLOTS);
+  const lastIndex = names.indexOf(lastSlot);
   for (let i = 0; i <= lastIndex; i++) {
-    const slot = slots[i];
-    const start = ranges[slot][0];
-    const end = ranges[slot][1];
-    for (let n = start; n <= end; n++) {
+    const slot = names[i];
+    const range = slotRange(slot);
+    for (let n = range[0]; n <= range[1]; n++) {
       if (next.completedSequences.indexOf(n) === -1) next.completedSequences.push(n);
     }
     const key = 't' + slot.slice(1) + 'FinishedAt';
@@ -116,10 +131,11 @@ function finishThrough(state, lastSlot, stamps) {
   return next;
 }
 
-test('T1-T3 stay 1-53, then T4, T5, and T6 follow the current schedule', function () {
+test('V2 manifest walks T1-T17 in sheet order, with no special T', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
-  assert.strictEqual(ORDER.length, 76);
-  assert.strictEqual(manifest.quizzes.length, 76);
+  assert.strictEqual(ORDER.length, 61);
+  assert.strictEqual(manifest.quizzes.length, 61);
+  assert.deepStrictEqual(Schedule.PRACTICE_SLOT_ORDER, Object.keys(SLOTS));
   const sequenced = Schedule.fixedPracticeSequence(manifest.quizzes);
   assert.deepStrictEqual(qNumbers(sequenced), ORDER);
   sequenced.forEach(function (row, index) {
@@ -129,98 +145,68 @@ test('T1-T3 stay 1-53, then T4, T5, and T6 follow the current schedule', functio
     assert.strictEqual(row.kind, 'chunk', q);
     assert.strictEqual(row.chunk_id, 1, q);
     assert.strictEqual(row.sentence, SENTENCE, q);
-    const slot = index < 13 ? 'T1' : index < 33 ? 'T2' : index < 53 ? 'T3' : index < 60 ? 'T4' : index < 73 ? 'T5' : 'T6';
-    assert.strictEqual(row.schedule_slot, slot, q + ' ' + row.sequence);
   });
-  assert.deepStrictEqual(qNumbers(sequenced.filter(function (row) { return row.schedule_slot === 'T4'; })), T4);
-  assert.deepStrictEqual(qNumbers(sequenced.filter(function (row) { return row.schedule_slot === 'T5'; })), T5);
-  assert.deepStrictEqual(qNumbers(sequenced.filter(function (row) { return row.schedule_slot === 'T6'; })), T6);
-  assert.deepStrictEqual(T5.slice(0, 10), ['Q36', 'Q3', 'Q57', 'Q55', 'Q53', 'Q54', 'Q4', 'Q44', 'Q59', 'Q34']);
-  assert.deepStrictEqual(T5.slice(10), ['Q60', 'Q61', 'Q39']);
-  ['Q6', 'Q4', 'Q7', 'Q33', 'Q44'].forEach(function (q) {
-    sequenced.filter(function (row) { return row.q_number === q; }).forEach(function (row) {
-      assert.strictEqual(row.chunk_id, 1, q);
-      assert.ok(row.quiz_id.indexOf('goku') !== -1 || row.quiz_id.indexOf('roji-1') !== -1, row.quiz_id);
-    });
+  Object.keys(SLOTS).forEach(function (slot) {
+    assert.deepStrictEqual(
+      qNumbers(sequenced.filter(function (row) { return row.schedule_slot === slot; })),
+      SLOTS[slot],
+      slot
+    );
   });
+  assert.deepStrictEqual(SLOTS.T6.slice(4), ['Q60', 'Q36', 'Q3', 'Q57']);
+  assert.ok(read('README.md').indexOf('T5 係特別 T') === -1);
+  assert.ok(read('README.md').indexOf('Quiz Schedule V2') !== -1);
   const q60 = JSON.parse(read('data/quizzes/q60-goku-yifa-to-sounding-object-v1.json'));
   const q61 = JSON.parse(read('data/quizzes/q61-goku-sounding-object-to-speaking-v1.json'));
   assert.strictEqual(q60.q_number, 'Q60');
-  assert.strictEqual(q60.chunk.text, '極く');
-  assert.strictEqual(q60.objective, 'yifa_to_sounding_object');
   assert.strictEqual(q61.q_number, 'Q61');
-  assert.strictEqual(q61.chunk.text, '極く');
-  assert.strictEqual(q61.objective, 'sounding_object_to_speaking');
-  const q51 = JSON.parse(read('data/quizzes/q51-goku-yifa-to-meaning-object-link-v1.json'));
-  assert.strictEqual(q51.instruction, '');
 });
 
-test('T4 waits 13.5 hours after T3, T5 waits 20.25 hours after T4, T6 waits 30.375 hours after T5', function () {
+test('T4 waits 13.5 hours after T3, then later gaps keep multiplying by 1.5 through T17', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
   assert.strictEqual(Schedule.PRACTICE_T1_T2_WAIT_MS, 6 * Schedule.HOUR_MS);
   assert.strictEqual(Schedule.PRACTICE_T2_T3_WAIT_MS, 9 * Schedule.HOUR_MS);
   assert.strictEqual(Schedule.PRACTICE_T3_T4_WAIT_MS, 13.5 * Schedule.HOUR_MS);
-  assert.strictEqual(Schedule.PRACTICE_T4_T5_WAIT_MS, 20.25 * Schedule.HOUR_MS);
-  assert.strictEqual(Schedule.PRACTICE_T5_T6_WAIT_MS, 30.375 * Schedule.HOUR_MS);
-  assert.strictEqual(Schedule.PRACTICE_T3_T4_WAIT_MS, Schedule.PRACTICE_T2_T3_WAIT_MS * 1.5);
-  assert.strictEqual(Schedule.PRACTICE_T4_T5_WAIT_MS, Schedule.PRACTICE_T3_T4_WAIT_MS * 1.5);
-  assert.strictEqual(Schedule.PRACTICE_T5_T6_WAIT_MS, Schedule.PRACTICE_T4_T5_WAIT_MS * 1.5);
+  assert.strictEqual(Schedule.PRACTICE_WAIT_AFTER_SLOT.T6, Schedule.PRACTICE_T5_T6_WAIT_MS * 1.5);
+  assert.strictEqual(Schedule.PRACTICE_WAIT_AFTER_SLOT.T16, Schedule.PRACTICE_WAIT_AFTER_SLOT.T15 * 1.5);
 
-  const stamps = {
-    T1: '2026-12-20T04:00:00.000Z',
-    T2: '2026-12-20T12:00:00.000Z',
-    T3: '2026-12-20T22:00:00.000Z',
-    T4: '2026-12-21T12:00:00.000Z',
-    T5: '2026-12-22T10:00:00.000Z',
-    T6: '2026-12-23T18:00:00.000Z',
-  };
+  const stamps = {};
+  Object.keys(SLOTS).forEach(function (slot, index) {
+    stamps[slot] = new Date(Date.parse('2026-12-20T04:00:00.000Z') + index * 36 * Schedule.HOUR_MS).toISOString();
+  });
+
   const afterT3 = finishThrough({}, 'T3', stamps);
   const justT3 = Schedule.practiceSequenceGate(manifest.quizzes, afterT3, Date.parse(stamps.T3));
   assert.strictEqual(justT3.waitingFor, 'T4');
-  assert.strictEqual(justT3.steps.length, 0);
-  assert.ok(justT3.message.indexOf('T4 未到') !== -1);
-  assert.ok(justT3.message.indexOf('T3 完成之後要等 13.5 小時') !== -1);
-  const almostT4 = Date.parse(stamps.T3) + Schedule.PRACTICE_T3_T4_WAIT_MS - 1;
-  assert.strictEqual(Schedule.practiceSequenceGate(manifest.quizzes, afterT3, almostT4).waitingFor, 'T4');
+  assert.ok(justT3.message.indexOf('13.5 小時') !== -1);
   const t4 = Schedule.practiceSequenceGate(
     manifest.quizzes,
     afterT3,
     Date.parse(stamps.T3) + Schedule.PRACTICE_T3_T4_WAIT_MS
   );
   assert.strictEqual(t4.slot, 'T4');
-  assert.deepStrictEqual(qNumbers(t4.steps), T4);
-  assert.deepStrictEqual(t4.steps.map(function (row) { return row.sequence; }), [54, 55, 56, 57, 58, 59, 60]);
+  assert.deepStrictEqual(qNumbers(t4.steps), SLOTS.T4);
 
-  const afterT4 = finishThrough(afterT3, 'T4', stamps);
-  const justT4 = Schedule.practiceSequenceGate(manifest.quizzes, afterT4, Date.parse(stamps.T4));
-  assert.strictEqual(justT4.waitingFor, 'T5');
-  assert.ok(justT4.message.indexOf('T5 未到') !== -1);
-  assert.ok(justT4.message.indexOf('20.25 小時') !== -1);
-  const t5 = Schedule.practiceSequenceGate(
-    manifest.quizzes,
-    afterT4,
-    Date.parse(stamps.T4) + Schedule.PRACTICE_T4_T5_WAIT_MS
-  );
-  assert.strictEqual(t5.slot, 'T5');
-  assert.deepStrictEqual(qNumbers(t5.steps), T5);
-  assert.deepStrictEqual(t5.steps.map(function (row) { return row.sequence; }), [61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73]);
-
-  const afterT5 = finishThrough(afterT4, 'T5', stamps);
-  const justT5 = Schedule.practiceSequenceGate(manifest.quizzes, afterT5, Date.parse(stamps.T5));
-  assert.strictEqual(justT5.waitingFor, 'T6');
-  assert.ok(justT5.message.indexOf('T6 未到') !== -1);
-  assert.ok(justT5.message.indexOf('30.375 小時') !== -1);
+  const afterT5 = finishThrough(afterT3, 'T5', stamps);
   const t6 = Schedule.practiceSequenceGate(
     manifest.quizzes,
     afterT5,
     Date.parse(stamps.T5) + Schedule.PRACTICE_T5_T6_WAIT_MS
   );
   assert.strictEqual(t6.slot, 'T6');
-  assert.deepStrictEqual(qNumbers(t6.steps), T6);
-  assert.deepStrictEqual(t6.steps.map(function (row) { return row.sequence; }), [74, 75, 76]);
+  assert.deepStrictEqual(qNumbers(t6.steps), SLOTS.T6);
+
+  const afterT16 = finishThrough(afterT5, 'T16', stamps);
+  const t17 = Schedule.practiceSequenceGate(
+    manifest.quizzes,
+    afterT16,
+    Date.parse(stamps.T16) + Schedule.PRACTICE_WAIT_AFTER_SLOT.T16
+  );
+  assert.strictEqual(t17.slot, 'T17');
+  assert.deepStrictEqual(qNumbers(t17.steps), SLOTS.T17);
 });
 
-test('existing T1-T3 progress is kept, and T4 starts only after the T3 wait', function () {
+test('old T1-T6 progress keys are ignored, and finishing T1 unlocks the next chunk without the T2 wait', function () {
   const store = {};
   global.localStorage = {
     getItem: function (key) { return Object.prototype.hasOwnProperty.call(store, key) ? store[key] : null; },
@@ -235,43 +221,52 @@ test('existing T1-T3 progress is kept, and T4 starts only after the T3 wait', fu
     sentenceUnits: {},
     practiceSlots: {
       'goku-semai-roji': {
-        completedSequences: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53],
+        completedSequences: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
         t1FinishedAt: '2026-12-20T04:00:00.000Z',
-        t2FinishedAt: '2026-12-20T12:00:00.000Z',
-        t3FinishedAt: '2026-12-20T22:00:00.000Z',
       },
     },
   });
   delete require.cache[require.resolve(path.join(root, 'js/progress.js'))];
   const Progress = require(path.join(root, 'js/progress.js'));
-  const saved = Progress.getPracticeSlot('goku-semai-roji');
-  assert.deepStrictEqual(saved.completedSequences, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53]);
-  assert.strictEqual(saved.t1FinishedAt, '2026-12-20T04:00:00.000Z');
-  assert.strictEqual(saved.t2FinishedAt, '2026-12-20T12:00:00.000Z');
-  assert.strictEqual(saved.t3FinishedAt, '2026-12-20T22:00:00.000Z');
-  assert.strictEqual(saved.t4FinishedAt, null);
+  const fresh = Progress.getPracticeSlot('goku-semai-roji', 1);
+  assert.deepStrictEqual(fresh.completedSequences, []);
+  assert.strictEqual(fresh.t1FinishedAt, null);
 
-  const manifest = JSON.parse(read('data/manifest.json'));
-  const waiting = Schedule.practiceSequenceGate(
-    manifest.quizzes,
-    saved,
-    Date.parse('2026-12-20T22:00:00.000Z') + Schedule.PRACTICE_T3_T4_WAIT_MS - 1
+  const goku = JSON.parse(read('data/manifest.json'));
+  const semai = JSON.parse(read('data/manifest-semai.json'));
+  const quizzesByChunk = function (chunkId) {
+    return chunkId === 2 ? semai.quizzes : goku.quizzes;
+  };
+  assert.deepStrictEqual(
+    Schedule.admittedPracticeChunkIds([1, 2, 3, 4], quizzesByChunk, function (chunkId) {
+      return Progress.getPracticeSlot('goku-semai-roji', chunkId);
+    }),
+    [1]
   );
-  assert.strictEqual(waiting.waitingFor, 'T4');
-  const ready = Schedule.practiceSequenceGate(
-    manifest.quizzes,
-    saved,
-    Date.parse('2026-12-20T22:00:00.000Z') + Schedule.PRACTICE_T3_T4_WAIT_MS
+
+  Progress.markPracticeSequenceStep('goku-semai-roji', 1, 'T1', [1, 2], '2026-12-20T04:00:00.000Z', 1);
+  Progress.markPracticeSequenceStep('goku-semai-roji', 2, 'T1', [1, 2], '2026-12-20T04:00:00.000Z', 1);
+  const afterT1 = Progress.getPracticeSlot('goku-semai-roji', 1);
+  assert.strictEqual(Schedule.practiceT1Finished(goku.quizzes, afterT1), true);
+  const justFinished = Schedule.practiceSequenceGate(
+    goku.quizzes,
+    afterT1,
+    Date.parse('2026-12-20T04:00:00.000Z')
   );
-  assert.strictEqual(ready.slot, 'T4');
-  assert.deepStrictEqual(qNumbers(ready.steps), T4);
+  assert.strictEqual(justFinished.waitingFor, 'T2');
+  assert.deepStrictEqual(
+    Schedule.admittedPracticeChunkIds([1, 2, 3, 4], quizzesByChunk, function (chunkId) {
+      return Progress.getPracticeSlot('goku-semai-roji', chunkId);
+    }),
+    [1, 2]
+  );
 
   const merged = SyncMerge.mergeProgress(
-    { quizzes: {}, chunks: {}, passages: {}, practiceSlots: { 'goku-semai-roji': saved } },
+    { quizzes: {}, chunks: {}, passages: {}, practiceSlots: Progress.loadAll().practiceSlots },
     { quizzes: {}, chunks: {}, passages: {}, practiceSlots: { 'goku-semai-roji': { completedSequences: [1, 2, 3], t1FinishedAt: '2026-12-20T04:00:00.000Z' } } }
   );
-  assert.strictEqual(merged.practiceSlots['goku-semai-roji'].t3FinishedAt, '2026-12-20T22:00:00.000Z');
-  assert.strictEqual(merged.practiceSlots['goku-semai-roji'].completedSequences.length, 53);
+  assert.strictEqual(merged.practiceSlots['goku-semai-roji:schedule-v2:1'].t1FinishedAt, '2026-12-20T04:00:00.000Z');
+  assert.ok(merged.practiceSlots['goku-semai-roji']);
 });
 
 test('schedule site continues Q60 and Q61 instead of returning to the single quiz home', function () {

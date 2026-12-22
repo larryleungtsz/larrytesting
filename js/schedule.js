@@ -654,22 +654,26 @@
   const PRACTICE_T3_T4_WAIT_MS = PRACTICE_T2_T3_WAIT_MS * 1.5;
   const PRACTICE_T4_T5_WAIT_MS = PRACTICE_T3_T4_WAIT_MS * 1.5;
   const PRACTICE_T5_T6_WAIT_MS = PRACTICE_T4_T5_WAIT_MS * 1.5;
-  const PRACTICE_SLOT_ORDER = ['T1', 'T2', 'T3', 'T4', 'T5', 'T6'];
-  const PRACTICE_WAIT_AFTER_SLOT = {
-    T1: PRACTICE_T1_T2_WAIT_MS,
-    T2: PRACTICE_T2_T3_WAIT_MS,
-    T3: PRACTICE_T3_T4_WAIT_MS,
-    T4: PRACTICE_T4_T5_WAIT_MS,
-    T5: PRACTICE_T5_T6_WAIT_MS,
-  };
-  const PRACTICE_FINISH_KEY = {
-    T1: 't1FinishedAt',
-    T2: 't2FinishedAt',
-    T3: 't3FinishedAt',
-    T4: 't4FinishedAt',
-    T5: 't5FinishedAt',
-    T6: 't6FinishedAt',
-  };
+  const PRACTICE_SLOT_ORDER = [];
+  const PRACTICE_WAIT_AFTER_SLOT = {};
+  const PRACTICE_FINISH_KEY = {};
+  (function buildPracticeSlots() {
+    let wait = PRACTICE_T1_T2_WAIT_MS;
+    for (let n = 1; n <= 17; n++) {
+      const slot = 'T' + n;
+      PRACTICE_SLOT_ORDER.push(slot);
+      PRACTICE_FINISH_KEY[slot] = 't' + n + 'FinishedAt';
+      if (n === 1) {
+        PRACTICE_WAIT_AFTER_SLOT[slot] = PRACTICE_T1_T2_WAIT_MS;
+      } else if (n === 2) {
+        PRACTICE_WAIT_AFTER_SLOT[slot] = PRACTICE_T2_T3_WAIT_MS;
+        wait = PRACTICE_T2_T3_WAIT_MS;
+      } else if (n < 17) {
+        wait = wait * 1.5;
+        PRACTICE_WAIT_AFTER_SLOT[slot] = wait;
+      }
+    }
+  })();
 
   function practiceSlotRows(sequence, slot) {
     return (sequence || []).filter(function (row) {
@@ -723,6 +727,37 @@
   function practiceSlotFinished(sequence, slotState, slot) {
     const finishKey = PRACTICE_FINISH_KEY[slot];
     return practiceSlotComplete(sequence, slotState, slot) && isIsoTime(slotState[finishKey]);
+  }
+
+  /** T1 is finished when every T1 sequence step is completed. The T2 wait is separate. */
+  function practiceT1Finished(quizzes, state) {
+    const sequence = fixedPracticeSequence(quizzes);
+    if (!sequence) return false;
+    return practiceSlotComplete(sequence, state || {}, 'T1');
+  }
+
+  /**
+   * Practice chunks with V2 materials, in passage order.
+   * The first chunk is available at the start. Each later chunk is added
+   * only after the previous chunk has finished T1. The 6-hour T2 wait
+   * does not gate the next chunk.
+   */
+  function admittedPracticeChunkIds(chunkIds, quizzesByChunk, getSlotState) {
+    const ids = chunkIds || [];
+    const out = [];
+    for (let i = 0; i < ids.length; i++) {
+      const id = ids[i];
+      if (i === 0) {
+        out.push(id);
+        continue;
+      }
+      const prev = ids[i - 1];
+      const quizzes = typeof quizzesByChunk === 'function' ? quizzesByChunk(prev) : [];
+      const state = typeof getSlotState === 'function' ? getSlotState(prev) : null;
+      if (!practiceT1Finished(quizzes, state)) break;
+      out.push(id);
+    }
+    return out;
   }
 
   /**
@@ -875,12 +910,15 @@
     fixedPracticeSequence,
     practiceSequenceGate,
     practiceSlotComplete,
+    practiceT1Finished,
+    admittedPracticeChunkIds,
     PRACTICE_T1_T2_WAIT_MS,
     PRACTICE_T2_T3_WAIT_MS,
     PRACTICE_T3_T4_WAIT_MS,
     PRACTICE_T4_T5_WAIT_MS,
     PRACTICE_T5_T6_WAIT_MS,
     PRACTICE_SLOT_ORDER,
+    PRACTICE_WAIT_AFTER_SLOT,
     formatHKT,
     HOUR_MS,
     DAY_MS,

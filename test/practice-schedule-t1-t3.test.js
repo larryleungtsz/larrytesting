@@ -45,9 +45,9 @@ const CATALOG = {
   Q39: { quiz_id: 'q39-cloze-speak-chunk-goku-v1', file: 'data/quizzes/q39-cloze-speak-chunk-goku-v1.json', objective: 'cloze_speak_chunk' },
 };
 
-const T1 = ['Q51', 'Q50', 'Q56', 'Q49', 'Q6', 'Q52', 'Q10', 'Q44', 'Q33', 'Q4', 'Q7', 'Q59', 'Q34'];
-const T2 = ['Q36', 'Q51', 'Q3', 'Q50', 'Q57', 'Q56', 'Q55', 'Q49', 'Q53', 'Q6', 'Q52', 'Q54', 'Q10', 'Q44', 'Q33', 'Q4', 'Q7', 'Q39', 'Q59', 'Q34'];
-const T3 = ['Q51', 'Q50', 'Q56', 'Q49', 'Q6', 'Q52', 'Q10', 'Q44', 'Q33', 'Q4', 'Q7', 'Q59', 'Q34', 'Q36', 'Q3', 'Q57', 'Q55', 'Q53', 'Q54', 'Q39'];
+const T1 = ['Q51', 'Q7'];
+const T2 = ['Q36', 'Q51', 'Q50', 'Q4'];
+const T3 = ['Q36', 'Q3', 'Q50', 'Q56', 'Q33'];
 const ORDER = T1.concat(T2, T3);
 
 const KEPT_OFF_LIST = [
@@ -196,17 +196,17 @@ function find(node, pred, out) {
   return out;
 }
 
-test('manifest is the 53-step T1 then T2 then T3 sequence, with repeats kept', function () {
+test('manifest is the V2 T1 then T2 then T3 sequence, with repeats kept', function () {
   const manifest = JSON.parse(read('data/manifest.json'));
-  assert.strictEqual(ORDER.length, 53);
-  assert.strictEqual(manifest.quizzes.length, 76);
+  assert.strictEqual(ORDER.length, 11);
+  assert.strictEqual(manifest.quizzes.length, 61);
   const sequenced = Schedule.fixedPracticeSequence(manifest.quizzes);
   assert.ok(sequenced);
-  assert.deepStrictEqual(sequenced.slice(0, 53).map(function (row) { return row.q_number; }), ORDER);
-  assert.deepStrictEqual(sequenced.slice(0, 53).map(function (row) { return row.quiz_id; }), ORDER.map(function (q) {
+  assert.deepStrictEqual(sequenced.slice(0, 11).map(function (row) { return row.q_number; }), ORDER);
+  assert.deepStrictEqual(sequenced.slice(0, 11).map(function (row) { return row.quiz_id; }), ORDER.map(function (q) {
     return CATALOG[q].quiz_id;
   }));
-  sequenced.slice(0, 53).forEach(function (row, index) {
+  sequenced.slice(0, 11).forEach(function (row, index) {
     const q = ORDER[index];
     const spec = CATALOG[q];
     assert.strictEqual(row.sequence, index + 1, q);
@@ -216,22 +216,21 @@ test('manifest is the 53-step T1 then T2 then T3 sequence, with repeats kept', f
     assert.strictEqual(row.kind, 'chunk', q);
     assert.strictEqual(row.chunk_id, 1, q);
     assert.strictEqual(row.sentence, SENTENCE, q);
-    const slot = index < 13 ? 'T1' : index < 33 ? 'T2' : 'T3';
+    const slot = index < 2 ? 'T1' : index < 6 ? 'T2' : 'T3';
     assert.strictEqual(row.schedule_slot, slot, q);
   });
-  assert.strictEqual(sequenced.filter(function (row) { return row.quiz_id === CATALOG.Q51.quiz_id; }).length, 3);
+  assert.strictEqual(sequenced.filter(function (row) { return row.quiz_id === CATALOG.Q51.quiz_id; }).length, 2);
   assert.strictEqual(sequenced[0].quiz_id, CATALOG.Q51.quiz_id);
-  assert.strictEqual(sequenced[13].quiz_id, CATALOG.Q36.quiz_id);
-  assert.strictEqual(sequenced[14].quiz_id, CATALOG.Q51.quiz_id);
-  assert.strictEqual(sequenced[33].quiz_id, CATALOG.Q51.quiz_id);
+  assert.strictEqual(sequenced[1].quiz_id, CATALOG.Q7.quiz_id);
+  assert.strictEqual(sequenced[2].quiz_id, CATALOG.Q36.quiz_id);
+  assert.strictEqual(sequenced[3].quiz_id, CATALOG.Q51.quiz_id);
   assert.ok(!manifest.quizzes.some(function (row) {
     return row.quiz_id === 'q58-goku-passage-yifa-to-scene-v1' ||
       row.quiz_id === 'shadow-025-roji-2-v1' ||
       row.quiz_id === 'sounding-roji-2-v1' ||
       row.quiz_id === 'q44-hear-tap-semai-v1';
   }));
-  assert.deepStrictEqual(sequenced.slice(53, 60).map(function (row) { return row.q_number; }), ['Q36', 'Q3', 'Q57', 'Q55', 'Q53', 'Q54', 'Q39']);
-  assert.ok(sequenced.slice(53, 60).every(function (row) { return row.schedule_slot === 'T4'; }));
+  assert.deepStrictEqual(sequenced.filter(function (row) { return row.schedule_slot === 'T4'; }).map(function (row) { return row.q_number; }), ['Q3', 'Q57', 'Q56', 'Q49', 'Q44']);
 });
 
 test('each scheduled file is that Q and chunk 極く, and removed list files stay on disk', function () {
@@ -275,8 +274,8 @@ function finishSlot(state, slot, finishedAt) {
     t2FinishedAt: state.t2FinishedAt || null,
     t3FinishedAt: state.t3FinishedAt || null,
   };
-  const start = slot === 'T1' ? 1 : slot === 'T2' ? 14 : 34;
-  const end = slot === 'T1' ? 13 : slot === 'T2' ? 33 : 53;
+  const start = slot === 'T1' ? 1 : slot === 'T2' ? 3 : 7;
+  const end = slot === 'T1' ? 2 : slot === 'T2' ? 6 : 11;
   for (let n = start; n <= end; n++) {
     if (next.completedSequences.indexOf(n) === -1) next.completedSequences.push(n);
   }
@@ -293,7 +292,7 @@ test('start shows only T1, and T2 stays hidden until 6 hours after T1 finishes',
   assert.strictEqual(start.slot, 'T1');
   assert.strictEqual(start.waitingFor, null);
   assert.deepStrictEqual(qNumbers(start.steps), T1);
-  assert.deepStrictEqual(sequences(start.steps), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
+  assert.deepStrictEqual(sequences(start.steps), [1, 2]);
   assert.ok(start.steps.every(function (row) { return row.schedule_slot === 'T1'; }));
 
   const t1FinishedAt = '2026-12-20T04:00:00.000Z'; // 12:00 HKT, after the page was opened
@@ -320,9 +319,7 @@ test('start shows only T1, and T2 stays hidden until 6 hours after T1 finishes',
   assert.strictEqual(t2.slot, 'T2');
   assert.strictEqual(t2.waitingFor, null);
   assert.deepStrictEqual(qNumbers(t2.steps), T2);
-  assert.deepStrictEqual(sequences(t2.steps), [
-    14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33,
-  ]);
+  assert.deepStrictEqual(sequences(t2.steps), [3, 4, 5, 6]);
 });
 
 test('T3 stays hidden until 9 hours after T2 finishes, and each T keeps its order', function () {
@@ -347,10 +344,8 @@ test('T3 stays hidden until 9 hours after T2 finishes, and each T keeps its orde
   const t3 = Schedule.practiceSequenceGate(manifest.quizzes, state, unlockedAt);
   assert.strictEqual(t3.slot, 'T3');
   assert.deepStrictEqual(qNumbers(t3.steps), T3);
-  assert.deepStrictEqual(sequences(t3.steps), [
-    34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-  ]);
-  assert.deepStrictEqual(qNumbers(t3.steps).slice(13), ['Q36', 'Q3', 'Q57', 'Q55', 'Q53', 'Q54', 'Q39']);
+  assert.deepStrictEqual(sequences(t3.steps), [7, 8, 9, 10, 11]);
+  assert.deepStrictEqual(qNumbers(t3.steps), T3);
 });
 
 test('slot finish times and completed steps survive a progress reload and sync merge', function () {
@@ -363,14 +358,16 @@ test('slot finish times and completed steps survive a progress reload and sync m
   delete require.cache[require.resolve(path.join(root, 'js/progress.js'))];
   const Progress = require(path.join(root, 'js/progress.js'));
   const slug = 'goku-semai-roji';
-  const t1Seqs = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
+  const t1Seqs = [1, 2];
+  const slotKey = Progress.practiceSlotKey(slug, 1);
   t1Seqs.forEach(function (seq, index) {
     const stamp = index === t1Seqs.length - 1 ? '2026-12-20T04:00:00.000Z' : '2026-12-20T03:00:00.000Z';
     Progress.markPracticeSequenceStep(slug, seq, 'T1', t1Seqs, stamp);
   });
   const saved = JSON.parse(store[Progress.KEY]);
-  assert.deepStrictEqual(saved.practiceSlots[slug].completedSequences, t1Seqs);
-  assert.strictEqual(saved.practiceSlots[slug].t1FinishedAt, '2026-12-20T04:00:00.000Z');
+  assert.deepStrictEqual(saved.practiceSlots[slotKey].completedSequences, t1Seqs);
+  assert.strictEqual(saved.practiceSlots[slotKey].t1FinishedAt, '2026-12-20T04:00:00.000Z');
+  assert.strictEqual(saved.practiceSlots[slug], undefined);
 
   delete require.cache[require.resolve(path.join(root, 'js/progress.js'))];
   const Reloaded = require(path.join(root, 'js/progress.js'));
@@ -397,8 +394,8 @@ test('slot finish times and completed steps survive a progress reload and sync m
     { quizzes: {}, chunks: {}, passages: {}, practiceSlots: saved.practiceSlots },
     { quizzes: { 'q51-goku-yifa-to-meaning-object-link-v1': { completedStages: ['T1'], lastReviewedAt: '2026-12-20T04:00:00.000Z' } }, chunks: {}, passages: {} }
   );
-  assert.strictEqual(merged.practiceSlots[slug].t1FinishedAt, '2026-12-20T04:00:00.000Z');
-  assert.deepStrictEqual(merged.practiceSlots[slug].completedSequences, t1Seqs);
+  assert.strictEqual(merged.practiceSlots[slotKey].t1FinishedAt, '2026-12-20T04:00:00.000Z');
+  assert.deepStrictEqual(merged.practiceSlots[slotKey].completedSequences, t1Seqs);
   assert.strictEqual(SyncMerge.isProgressEmpty({ practiceSlots: saved.practiceSlots }), false);
 });
 
@@ -427,11 +424,11 @@ test('practice queue ignores SRS dues, completed stages, and old sort', function
       skipped: false,
     }).length > 0;
   });
-  assert.ok(srsDue.length < 76, 'SRS would hide already practiced steps');
+  assert.ok(srsDue.length < 61, 'SRS would hide already practiced steps');
   const presented = Schedule.fixedPracticeSequence(manifest.quizzes);
-  assert.strictEqual(presented.length, 76);
+  assert.strictEqual(presented.length, 61);
   assert.strictEqual(presented[0].q_number, 'Q51');
-  assert.strictEqual(presented[14].q_number, 'Q51');
+  assert.strictEqual(presented[3].q_number, 'Q51');
   const oldSorted = manifest.quizzes.slice();
   oldSorted.sort(function (a, b) { return Schedule.compareDueQueueItems({ meta: a }, { meta: b }); });
   assert.notDeepStrictEqual(oldSorted.map(function (row) { return row.quiz_id; }), presented.map(function (row) { return row.quiz_id; }));
@@ -479,11 +476,11 @@ test('Q10 runner plays the existing audio_listen self-check slide', function () 
 });
 
 test('cache query and group page load the new sequence assets', function () {
-  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
-  assert.ok(read('js/app.js').indexOf('data/manifest.json?v=' + CACHE) !== -1);
-  assert.ok(read('group.html').indexOf('js/group.js?v=20261221okuni2') !== -1);
+  assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261223v2') !== -1);
+  assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261223v2') !== -1);
+  assert.ok(read('group.html').indexOf('js/group.js?v=20261223v2') !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261221piece') !== -1);
-  assert.ok(read('group.html').indexOf('js/progress.js?v=' + CACHE) !== -1);
+  assert.ok(read('group.html').indexOf('js/progress.js?v=20261223v2') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('example-listen-roji-1-') !== -1") !== -1);
   assert.ok(read('README.md').indexOf('node test/practice-schedule-t1-t3.test.js') !== -1);
 });

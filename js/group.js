@@ -17,22 +17,33 @@
     window.Sync && typeof Sync.ready === 'function'
       ? Sync.ready()
       : Promise.resolve();
+  const CACHE = '20261223v2';
   const chunkParamEarly = params.get('chunk');
   const manifestUrl = chunkParamEarly === '4'
-    ? 'data/manifest-okuni.json?v=20261221okuni'
+    ? 'data/manifest-okuni.json?v=20261223v2'
     : chunkParamEarly === '3'
-      ? 'data/manifest-rojino.json?v=20261221rojino'
+      ? 'data/manifest-rojino.json?v=20261223v2'
       : chunkParamEarly === '2'
-        ? 'data/manifest-semai.json?v=20261221semai'
-        : 'data/manifest.json?v=20261221semai';
-  const [groupsRes, manifestRes, scheduleRes] = await Promise.all([
+        ? 'data/manifest-semai.json?v=20261223v2'
+        : 'data/manifest.json?v=20261223v2';
+  const [groupsRes, manifestRes, gokuManifestRes, semaiManifestRes, rojinoManifestRes, okuniManifestRes, scheduleRes] = await Promise.all([
     fetch('data/groups.json'),
     fetch(manifestUrl),
+    fetch('data/manifest.json?v=20261223v2'),
+    fetch('data/manifest-semai.json?v=20261223v2'),
+    fetch('data/manifest-rojino.json?v=20261223v2'),
+    fetch('data/manifest-okuni.json?v=20261223v2'),
     fetch('data/schedule.json?v=20261221semai'),
     syncReady,
   ]);
   const groupsData = await groupsRes.json();
   const manifest = await manifestRes.json();
+  const practiceManifests = {
+    1: await gokuManifestRes.json(),
+    2: await semaiManifestRes.json(),
+    3: await rojinoManifestRes.json(),
+    4: await okuniManifestRes.json(),
+  };
   const schedule = await scheduleRes.json();
   const group = (groupsData.groups || []).find((g) => g.slug === slug);
   if (!group) {
@@ -44,7 +55,7 @@
   const chunkParam = params.get('chunk');
   const practiceChunkId = chunkParam == null || chunkParam === '' ? 1 : (chunkParam | 0);
   const practiceChunkLabel =
-    practiceChunkId === 4 ? '奥に' : practiceChunkId === 3 ? '路地の' : practiceChunkId === 2 ? '狭い' : '極く';
+    practiceChunkId === 4 ? '奥に' : practiceChunkId === 3 ? '路地の' : practiceChunkId === 2 ? '狭い' : practiceChunkId === 1 ? '極く' : '';
   const SOUNDING_HEADING = 'Sounding → 詞寫法';
   const WRITING_TO_SOUNDING_HEADING = '詞寫法 → Sounding';
   const FORM_FAMILIARITY_HEADING = '詞形熟悉';
@@ -180,6 +191,32 @@
 
   if (practiceChunkId !== 1 && practiceChunkId !== 2 && practiceChunkId !== 3 && practiceChunkId !== 4) {
     titleEl.textContent = '找不到 chunk';
+    return;
+  }
+
+  function quizzesForPracticeChunkId(chunkId) {
+    const source = practiceManifests[chunkId | 0];
+    if (!source) return [];
+    return (source.quizzes || []).filter(function (q) {
+      return q.sentence === group.sentence && (q.chunk_id | 0) === (chunkId | 0);
+    });
+  }
+
+  const admittedPracticeIds =
+    typeof Schedule.admittedPracticeChunkIds === 'function'
+      ? Schedule.admittedPracticeChunkIds(
+          [1, 2, 3, 4],
+          quizzesForPracticeChunkId,
+          function (chunkId) {
+            return typeof Progress.getPracticeSlot === 'function'
+              ? Progress.getPracticeSlot(slug, chunkId)
+              : null;
+          }
+        )
+      : [1];
+  if (admittedPracticeIds.indexOf(practiceChunkId) === -1) {
+    titleEl.textContent = practiceChunkLabel || '找不到 chunk';
+    metaEl.textContent = '呢個 chunk 未加入。上一個 chunk 做完 T1 之後先可以開始。';
     return;
   }
 
@@ -525,7 +562,9 @@
         : 'Fixture Q20–Q24（唔計入 SRS、用時、progress） · 剩餘 ' + remaining + ' 題';
       return;
     }
-    const adm = Array.from(admittedSet()).sort((a, b) => a - b);
+    const adm = practiceSequence
+      ? admittedPracticeIds.slice()
+      : Array.from(admittedSet()).sort((a, b) => a - b);
     metaEl.textContent =
       '而家：' +
       Schedule.formatHKT(nowMs) +
@@ -536,7 +575,7 @@
       ' · 已加入 chunk：' +
       (adm.length ? adm.join(',') : '—') +
       (practiceSequence
-        ? ' · 練習順序 T1→T2→T3→T4→T5→T6，同一題可以再出。T1 完成後等 6 小時先有 T2，T2 完成後等 9 小時先有 T3，之後間距每次乘 1.5'
+        ? ' · 練習順序 T1→T17，同一題可以再出。T1 完成後等 6 小時先有 T2，T2 完成後等 9 小時先有 T3，之後間距每次乘 1.5。上一個 chunk 做完 T1 之後先加入下一個 chunk'
         : ' · SRS＝完成後間隔；句子順序加入；最多 1 個新 chunk 密集 T01–T03（已引入／skip 唔計但仍跟順序）');
   }
   updateMeta(queue.length);

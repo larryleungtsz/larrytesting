@@ -4,20 +4,20 @@
   }
   const list = document.getElementById('group-list');
   list.innerHTML = '';
-  const [groupsRes, manifestRes, semaiManifestRes, rojinoManifestRes, okuniManifestRes, scheduleRes] = await Promise.all([
+  const [groupsRes, manifestRes, semaiManifestRes, rojinoManifestRes, okuniManifestRes] = await Promise.all([
     fetch('data/groups.json'),
-    fetch('data/manifest.json?v=20261221semai'),
-    fetch('data/manifest-semai.json?v=20261221semai'),
-    fetch('data/manifest-rojino.json?v=20261221rojino'),
-    fetch('data/manifest-okuni.json?v=20261221okuni'),
-    fetch('data/schedule.json?v=20261221semai'),
+    fetch('data/manifest.json?v=20261223v2'),
+    fetch('data/manifest-semai.json?v=20261223v2'),
+    fetch('data/manifest-rojino.json?v=20261223v2'),
+    fetch('data/manifest-okuni.json?v=20261223v2'),
   ]);
   const groupsData = await groupsRes.json();
-  const manifest = await manifestRes.json();
-  const semaiManifest = await semaiManifestRes.json();
-  const rojinoManifest = await rojinoManifestRes.json();
-  const okuniManifest = await okuniManifestRes.json();
-  const schedule = await scheduleRes.json();
+  const manifests = {
+    1: await manifestRes.json(),
+    2: await semaiManifestRes.json(),
+    3: await rojinoManifestRes.json(),
+    4: await okuniManifestRes.json(),
+  };
   if (typeof Progress.reconcileEnteredT1 === 'function') {
     Progress.reconcileEnteredT1(groupsData);
   }
@@ -32,16 +32,37 @@
   }
 
   const passage = group.title || group.sentence;
-  const chunks = (group.chunks || []).filter(function (chunk) {
-    return chunk && (chunk.id === 1 || chunk.id === 2 || chunk.id === 3 || chunk.id === 4);
+  const PRACTICE_CHUNK_IDS = [1, 2, 3, 4];
+  const chunksById = {};
+  (group.chunks || []).forEach(function (chunk) {
+    if (chunk && chunk.id != null) chunksById[chunk.id] = chunk;
   });
 
-  function dueCountForChunk(chunkId) {
-    const id = chunkId | 0;
-    const source = id === 4 ? okuniManifest : id === 3 ? rojinoManifest : id === 2 ? semaiManifest : manifest;
-    const quizzes = (source.quizzes || []).filter(function (q) {
+  function quizzesForChunk(chunkId) {
+    const source = manifests[chunkId | 0];
+    if (!source) return [];
+    return (source.quizzes || []).filter(function (q) {
       return q.sentence === group.sentence && (q.chunk_id | 0) === (chunkId | 0);
     });
+  }
+
+  function admittedIds() {
+    if (typeof Schedule.admittedPracticeChunkIds === 'function') {
+      return Schedule.admittedPracticeChunkIds(
+        PRACTICE_CHUNK_IDS,
+        quizzesForChunk,
+        function (chunkId) {
+          return typeof Progress.getPracticeSlot === 'function'
+            ? Progress.getPracticeSlot(group.slug, chunkId)
+            : null;
+        }
+      );
+    }
+    return [1];
+  }
+
+  function dueCountForChunk(chunkId) {
+    const quizzes = quizzesForChunk(chunkId);
     const sequenced =
       typeof Schedule.fixedPracticeSequence === 'function'
         ? Schedule.fixedPracticeSequence(quizzes)
@@ -73,7 +94,9 @@
 
   function renderChunks() {
     list.innerHTML = '';
-    chunks.forEach(function (chunk) {
+    admittedIds().forEach(function (chunkId) {
+      const chunk = chunksById[chunkId];
+      if (!chunk) return;
       const dueCount = dueCountForChunk(chunk.id);
       const a = document.createElement('a');
       a.className = 'group-card';
