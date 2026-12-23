@@ -311,7 +311,7 @@ test('Q46 stays on disk and off goku-semai-roji; Q33 stays; Q39–Q45 stay off',
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
   const groups = JSON.parse(read('data/groups.json'));
-  assert.strictEqual(groups.groups.length, 1);
+  assert.strictEqual(groups.groups.length, 2);
   assert.strictEqual(groups.groups[0].slug, 'goku-semai-roji');
   assert.strictEqual(groups.groups[0].sentence, SENTENCE);
   assert.strictEqual(groups.groups[0].chunks.length, 10);

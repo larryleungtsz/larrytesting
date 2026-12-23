@@ -1,0 +1,65 @@
+{
+  "quiz_id": "q44-hear-tap-chuushajou-v1",
+  "q_number": "Q44",
+  "question_title": "聽到就撳",
+  "objective": "hear_and_tap",
+  "level": 1,
+  "variant": 1,
+  "sentence": "駐車場から結構離れてますね",
+  "chunk": {
+    "id": 1,
+    "text": "駐車場から",
+    "name": "駐車場から"
+  },
+  "instruction": "聽到呢個字就要撳",
+  "target_writing": "駐車場から",
+  "chunk_audio": "audio/chuusha/chuushajou/chunk-chuushajou-kara.mp3",
+  "draw_count": 2,
+  "rates": [
+    1,
+    0.5,
+    0.25
+  ],
+  "items": [
+    {
+      "n": 1,
+      "file": "audio/chuusha/q44/chuushajou/clip_01_kentaro.mp3",
+      "sentence": "えー、駐車場から出ていく時に基準となるのは自分の肩口です。",
+      "mixed_sentence": "呃，駐車場から出去嗰陣，做基準嘅係自己嘅膊頭。",
+      "valid_file_start": 0.285,
+      "valid_file_end": 1.375
+    },
+    {
+      "n": 2,
+      "file": "audio/chuusha/q44/chuushajou/clip_02_tsukinowa.mp3",
+      "sentence": "それでは、駐車場から出るということでいきたいと思います。",
+      "mixed_sentence": "咁呢，而家就開始駐車場から出去啦。",
+      "valid_file_start": 0.555,
+      "valid_file_end": 2.005
+    },
+    {
+      "n": 3,
+      "file": "audio/chuusha/q44/chuushajou/clip_03_chiharu.mp3",
+      "sentence": "で、これは以前にトライしたことあるんですけど、すごい雨で駐車場から降りられなかったっていう経験があるんですよ。",
+      "mixed_sentence": "咁呢，呢樣嘢我之前都有試過嘅，不過因為落好大雨，我有過駐車場から落唔到去嘅經歷囉。",
+      "valid_file_start": 3.655,
+      "valid_file_end": 4.835
+    },
+    {
+      "n": 4,
+      "file": "audio/chuusha/q44/chuushajou/clip_04_matahon.mp3",
+      "sentence": "昔日本代表戦を見に行った時は駐車場から1時間半ぐらい出られなかったみたいな、",
+      "mixed_sentence": "以前去睇日本國家隊比賽嗰陣，好似駐車場から一個半鐘左右都出唔到去咁，",
+      "valid_file_start": 1.85,
+      "valid_file_end": 2.855
+    },
+    {
+      "n": 5,
+      "file": "audio/chuusha/q44/chuushajou/clip_05_noncha.mp3",
+      "sentence": "今日はちょっとあの買い物帰りで、スーパーの駐車場から今配信をしております。",
+      "mixed_sentence": "今日呢，呃，我啱啱買完嘢返緊去，而家就係超市嘅駐車場から做緊直播。",
+      "valid_file_start": 2.845,
+      "valid_file_end": 4.195
+    }
+  ]
+}

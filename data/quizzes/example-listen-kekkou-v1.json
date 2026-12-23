@@ -1,0 +1,28 @@
+{
+  "quiz_id": "example-listen-kekkou-v1",
+  "objective": "example_sentences_listening",
+  "q_number": "Q10",
+  "level": 1,
+  "variant": 1,
+  "sentence": "駐車場から結構離れてますね",
+  "chunk": {
+    "id": 2,
+    "text": "結構"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽例句。",
+      "audio": "audio/chuusha/q10/kekkou-L1-L2-L3.mp3",
+      "self_check": true,
+      "l1": "1. 個背囊睇落細細個，拎上手原來都幾重喎。\n2. 今日雖然有太陽，但係吹起風嚟都幾凍㗎。\n3. 今次份卷啲題目都幾深，我諗咗好耐先答到。",
+      "gloss": "1. 個背囊睇落細細個，拎上手原來都幾重喎。\n2. 今日雖然有太陽，但係吹起風嚟都幾凍㗎。\n3. 今次份卷啲題目都幾深，我諗咗好耐先答到。"
+    }
+  ],
+  "feedback": {
+    "on_tick": "pass",
+    "on_cross": "retry"
+  },
+  "example_l1": "1. 個背囊睇落細細個，拎上手原來都幾重喎。\n2. 今日雖然有太陽，但係吹起風嚟都幾凍㗎。\n3. 今次份卷啲題目都幾深，我諗咗好耐先答到。",
+  "example_sentences": "1. このリュック、小さく見えるけど、持ってみると結構重いですね。\n2. 今日は太陽が出ているけど、風が吹くと結構寒いですよ。\n3. 今回のテストは問題が結構難しくて、長い時間考えてやっと答えられました。"
+}

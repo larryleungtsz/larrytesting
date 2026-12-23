@@ -1,0 +1,182 @@
+{
+  "quiz_id": "yifa-to-yue-example-kekkou-v1",
+  "objective": "yifa_to_yue_example",
+  "q_number": "Q36",
+  "question_title": "譯法 → 揀返廣東話例子",
+  "level": 1,
+  "variant": 1,
+  "sentence": "駐車場から結構離れてますね",
+  "chunk": {
+    "id": 2,
+    "text": "結構",
+    "name": "結構"
+  },
+  "item_spec": {
+    "prompt": "以下邊句例子啱",
+    "learner_facing_prompt": "以下邊句例子啱",
+    "grading": {
+      "on_fail_message": "情況不對",
+      "on_fail_allow_retry": true,
+      "on_fail_do_not_reveal_answers": true
+    }
+  },
+  "pages": [
+    {
+      "sense": "S1",
+      "sense_title": "結構",
+      "tid": "S1-T1",
+      "yifa_short": "都幾",
+      "label": "譯法",
+      "correct_pool": [
+        {
+          "id": "E1",
+          "original_yue": "個背囊睇落細細個，拎上手原來都幾重喎。",
+          "cleaned_yue": "個背囊睇落細細個，拎上手原來重喎。",
+          "display_yue": "個背囊睇落細細個，拎上手原來____重喎。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "都幾",
+          "blank_match_short": "都幾",
+          "blank_mode": "literal",
+          "display_note": null
+        },
+        {
+          "id": "E2",
+          "original_yue": "今日雖然有太陽，但係吹起風嚟都幾凍㗎。",
+          "cleaned_yue": "今日雖然有太陽，但係吹起風嚟凍㗎。",
+          "display_yue": "今日雖然有太陽，但係吹起風嚟____凍㗎。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "都幾",
+          "blank_match_short": "都幾",
+          "blank_mode": "literal",
+          "display_note": null
+        },
+        {
+          "id": "E3",
+          "original_yue": "今次份卷啲題目都幾深，我諗咗好耐先答到。",
+          "cleaned_yue": "今次份卷啲題目深，我諗咗好耐先答到。",
+          "display_yue": "今次份卷啲題目____深，我諗咗好耐先答到。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "都幾",
+          "blank_match_short": "都幾",
+          "blank_mode": "literal",
+          "display_note": null
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw_min": 1,
+        "draw_max": 3,
+        "draw_range": [
+          1,
+          2,
+          3
+        ],
+        "from_pool_size": 3,
+        "locked": false
+      },
+      "distractors": [
+        {
+          "cleaned_yue": "間餐廳都幾遠喎，一陣行過去記得帶把遮。",
+          "original_yue": "間餐廳離停車場都幾遠喎，一陣行過去記得帶把遮。",
+          "display_yue": "間餐廳____都幾遠喎，一陣行過去記得帶把遮。",
+          "source_chunk": "駐車場から",
+          "source_yifa": "離停車場",
+          "source_eid": "chuushajou-E1"
+        },
+        {
+          "cleaned_yue": "個商場入口好近，行兩步就入到去吹冷氣。",
+          "original_yue": "個商場入口離停車場好近，行兩步就入到去吹冷氣。",
+          "display_yue": "個商場入口____好近，行兩步就入到去吹冷氣。",
+          "source_chunk": "駐車場から",
+          "source_yifa": "離停車場",
+          "source_eid": "chuushajou-E2"
+        },
+        {
+          "cleaned_yue": "嗰間酒店唔算遠，拖住兩喼行李行過去都好輕鬆。",
+          "original_yue": "嗰間酒店離停車場唔算遠，拖住兩喼行李行過去都好輕鬆。",
+          "display_yue": "嗰間酒店____唔算遠，拖住兩喼行李行過去都好輕鬆。",
+          "source_chunk": "駐車場から",
+          "source_yifa": "離停車場",
+          "source_eid": "chuushajou-E3"
+        },
+        {
+          "cleaned_yue": "個營地離市區都幾，我哋早啲出發好啲。",
+          "original_yue": "個營地離市區都幾遠喎，我哋早啲出發好啲。",
+          "display_yue": "個營地離市區都幾____，我哋早啲出發好啲。",
+          "source_chunk": "離れてますね",
+          "source_yifa": "遠喎",
+          "source_eid": "hanaretemasune-E1"
+        },
+        {
+          "cleaned_yue": "新開嗰間超市比舊嗰間，買完餸拎返屋企咪好重？",
+          "original_yue": "新開嗰間超市比舊嗰間遠喎，買完餸拎返屋企咪好重？",
+          "display_yue": "新開嗰間超市比舊嗰間____，買完餸拎返屋企咪好重？",
+          "source_chunk": "離れてますね",
+          "source_yifa": "遠喎",
+          "source_eid": "hanaretemasune-E2"
+        },
+        {
+          "cleaned_yue": "頭先睇地圖以為好近，行起上嚟先知真係，行咗廿分鐘都未到。",
+          "original_yue": "頭先睇地圖以為好近，行起上嚟先知真係遠喎，行咗廿分鐘都未到。",
+          "display_yue": "頭先睇地圖以為好近，行起上嚟先知真係____，行咗廿分鐘都未到。",
+          "source_chunk": "離れてますね",
+          "source_yifa": "遠喎",
+          "source_eid": "hanaretemasune-E3"
+        }
+      ],
+      "distractor_pool": [
+        {
+          "cleaned_yue": "間餐廳都幾遠喎，一陣行過去記得帶把遮。",
+          "original_yue": "間餐廳離停車場都幾遠喎，一陣行過去記得帶把遮。",
+          "display_yue": "間餐廳____都幾遠喎，一陣行過去記得帶把遮。",
+          "source_chunk": "駐車場から",
+          "source_yifa": "離停車場",
+          "source_eid": "chuushajou-E1"
+        },
+        {
+          "cleaned_yue": "個商場入口好近，行兩步就入到去吹冷氣。",
+          "original_yue": "個商場入口離停車場好近，行兩步就入到去吹冷氣。",
+          "display_yue": "個商場入口____好近，行兩步就入到去吹冷氣。",
+          "source_chunk": "駐車場から",
+          "source_yifa": "離停車場",
+          "source_eid": "chuushajou-E2"
+        },
+        {
+          "cleaned_yue": "嗰間酒店唔算遠，拖住兩喼行李行過去都好輕鬆。",
+          "original_yue": "嗰間酒店離停車場唔算遠，拖住兩喼行李行過去都好輕鬆。",
+          "display_yue": "嗰間酒店____唔算遠，拖住兩喼行李行過去都好輕鬆。",
+          "source_chunk": "駐車場から",
+          "source_yifa": "離停車場",
+          "source_eid": "chuushajou-E3"
+        },
+        {
+          "cleaned_yue": "個營地離市區都幾，我哋早啲出發好啲。",
+          "original_yue": "個營地離市區都幾遠喎，我哋早啲出發好啲。",
+          "display_yue": "個營地離市區都幾____，我哋早啲出發好啲。",
+          "source_chunk": "離れてますね",
+          "source_yifa": "遠喎",
+          "source_eid": "hanaretemasune-E1"
+        },
+        {
+          "cleaned_yue": "新開嗰間超市比舊嗰間，買完餸拎返屋企咪好重？",
+          "original_yue": "新開嗰間超市比舊嗰間遠喎，買完餸拎返屋企咪好重？",
+          "display_yue": "新開嗰間超市比舊嗰間____，買完餸拎返屋企咪好重？",
+          "source_chunk": "離れてますね",
+          "source_yifa": "遠喎",
+          "source_eid": "hanaretemasune-E2"
+        },
+        {
+          "cleaned_yue": "頭先睇地圖以為好近，行起上嚟先知真係，行咗廿分鐘都未到。",
+          "original_yue": "頭先睇地圖以為好近，行起上嚟先知真係遠喎，行咗廿分鐘都未到。",
+          "display_yue": "頭先睇地圖以為好近，行起上嚟先知真係____，行咗廿分鐘都未到。",
+          "source_chunk": "離れてますね",
+          "source_yifa": "遠喎",
+          "source_eid": "hanaretemasune-E3"
+        }
+      ]
+    }
+  ]
+}

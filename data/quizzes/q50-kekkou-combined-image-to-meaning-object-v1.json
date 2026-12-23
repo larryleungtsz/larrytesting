@@ -1,0 +1,203 @@
+{
+  "quiz_id": "q50-kekkou-combined-image-to-meaning-object-v1",
+  "objective": "combined_image_to_meaning_object",
+  "q_number": "Q50",
+  "title": "combined image → 意思物件",
+  "level": 1,
+  "variant": 1,
+  "sentence": "駐車場から結構離れてますね",
+  "chunk": {
+    "id": 2,
+    "text": "結構",
+    "name": "結構",
+    "roman": "kekkou",
+    "show_on_question": false
+  },
+  "instruction": "請撳相關嘅概念",
+  "slides": [
+    {
+      "slide": 1,
+      "type": "palace_hotspot_preview",
+      "instruction": "",
+      "instruction_shown": false,
+      "image": "images/chuusha/kekkou-combined.png",
+      "show_hotspot": true,
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            50.0,
+            50.1
+          ],
+          [
+            52.7,
+            50.6
+          ],
+          [
+            55.2,
+            52.3
+          ],
+          [
+            57.3,
+            55.1
+          ],
+          [
+            59.0,
+            59.0
+          ],
+          [
+            60.1,
+            63.5
+          ],
+          [
+            60.6,
+            68.5
+          ],
+          [
+            60.4,
+            73.5
+          ],
+          [
+            59.5,
+            78.2
+          ],
+          [
+            58.0,
+            82.3
+          ],
+          [
+            55.8,
+            85.7
+          ],
+          [
+            53.1,
+            88.1
+          ],
+          [
+            50.0,
+            89.1
+          ],
+          [
+            46.9,
+            88.1
+          ],
+          [
+            44.2,
+            85.7
+          ],
+          [
+            42.0,
+            82.3
+          ],
+          [
+            40.5,
+            78.2
+          ],
+          [
+            39.6,
+            73.5
+          ],
+          [
+            39.4,
+            68.5
+          ],
+          [
+            39.9,
+            63.5
+          ],
+          [
+            41.0,
+            59.0
+          ],
+          [
+            42.7,
+            55.1
+          ],
+          [
+            44.8,
+            52.3
+          ],
+          [
+            47.3,
+            50.6
+          ]
+        ]
+      },
+      "button": "已記住張圖"
+    },
+    {
+      "slide": 2,
+      "type": "concept_bubbles",
+      "instruction": "請撳相關嘅概念",
+      "shuffle": true,
+      "bubbles": [
+        {
+          "id": "b1",
+          "text": "銀邊奶白底圓形金屬指針錶",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "結構",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "b2",
+          "text": "錶面得黑色刻度線",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "結構",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "b3",
+          "text": "紅指針指住七、八成高",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "結構",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "b4",
+          "text": "離盡頭仲有空位",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "結構",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "b5",
+          "text": "代表中等偏高嘅「都幾」程度",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "結構",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "d1",
+          "text": "藍底白字「P」字停車場牌",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d2",
+          "text": "鐵柱扣實黃色拉尺鐵勾",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d3",
+          "text": "深灰色金屬路柱頂端",
+          "correct": false,
+          "role": "distractor"
+        }
+      ],
+      "correct_texts": [
+        "銀邊奶白底圓形金屬指針錶",
+        "錶面得黑色刻度線",
+        "紅指針指住七、八成高",
+        "離盡頭仲有空位",
+        "代表中等偏高嘅「都幾」程度"
+      ]
+    }
+  ]
+}

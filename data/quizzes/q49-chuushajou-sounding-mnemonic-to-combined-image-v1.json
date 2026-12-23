@@ -1,0 +1,101 @@
+{
+  "quiz_id": "q49-chuushajou-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "駐車場から結構離れてますね",
+  "chunk": {
+    "id": 1,
+    "text": "駐車場から",
+    "name": "駐車場から",
+    "roman": "chuushajou-kara",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/chuusha/chuushajou-kara-combined.png",
+  "image_size": {
+    "width": 1344,
+    "height": 756
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "一隻細細個、戴住頂白色高身打摺帽、著住雙排鈕白衫同圍裙嘅煮嘢食師傅公仔。",
+      "sounding": "廚",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 52.75,
+        "top": 9.66,
+        "width": 17.34,
+        "height": 41.01,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "一個用木框夾住、上下兩個透明玻璃肚駁埋一齊、中間條幼口慢慢漏緊金黃色細粒落去嘅計時器。",
+      "sounding": "沙",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 54.54,
+        "top": 48.81,
+        "width": 11.98,
+        "height": 39.95,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "一條彎彎哋、鮮黃色皮搣開咗一半、露出奶白色果肉嘅長身生果。",
+      "sounding": "蕉",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 63.32,
+        "top": 19.97,
+        "width": 10.27,
+        "height": 23.41,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p4",
+      "order": 4,
+      "prompt": "一張長方形、面頭有粒金色四方晶片同一排銀色凸字號碼、銀行出嚟簽賬畀錢用嘅藍色硬膠片。",
+      "sounding": "卡",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 68.3,
+        "top": 13.36,
+        "width": 9.45,
+        "height": 13.62,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p5",
+      "order": 5,
+      "prompt": "一支紅白兩色、下面有隻手柄、前面個大口越張越闊嘅手拎大聲公。",
+      "sounding": "喇",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 47.32,
+        "top": 18.92,
+        "width": 9.6,
+        "height": 16.53,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

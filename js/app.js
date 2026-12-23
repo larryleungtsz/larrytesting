@@ -4,19 +4,29 @@
   }
   const list = document.getElementById('group-list');
   list.innerHTML = '';
-  const [groupsRes, manifestRes, semaiManifestRes, rojinoManifestRes, okuniManifestRes] = await Promise.all([
+  const [groupsRes, manifestRes, semaiManifestRes, rojinoManifestRes, okuniManifestRes, chuushaManifestRes, kekkouManifestRes, hanareManifestRes] = await Promise.all([
     fetch('data/groups.json'),
     fetch('data/manifest.json?v=20261223v2'),
     fetch('data/manifest-semai.json?v=20261223v2'),
     fetch('data/manifest-rojino.json?v=20261223v2'),
     fetch('data/manifest-okuni.json?v=20261223v2'),
+    fetch('data/manifest-chuushajou.json?v=20261223chuusha'),
+    fetch('data/manifest-kekkou.json?v=20261223chuusha'),
+    fetch('data/manifest-hanaretemasune.json?v=20261223chuusha'),
   ]);
   const groupsData = await groupsRes.json();
-  const manifests = {
-    1: await manifestRes.json(),
-    2: await semaiManifestRes.json(),
-    3: await rojinoManifestRes.json(),
-    4: await okuniManifestRes.json(),
+  const manifestsBySlug = {
+    'goku-semai-roji': {
+      1: await manifestRes.json(),
+      2: await semaiManifestRes.json(),
+      3: await rojinoManifestRes.json(),
+      4: await okuniManifestRes.json(),
+    },
+    'chuushajou-kara-kekkou-hanaretemasune': {
+      1: await chuushaManifestRes.json(),
+      2: await kekkouManifestRes.json(),
+      3: await hanareManifestRes.json(),
+    },
   };
   if (typeof Progress.reconcileEnteredT1 === 'function') {
     Progress.reconcileEnteredT1(groupsData);
@@ -24,21 +34,28 @@
   const params = new URLSearchParams(location.search);
   const nowParam = params.get('now');
   const nowMs = nowParam ? new Date(nowParam).getTime() : Date.now();
-  const group = (groupsData.groups || [])[0];
-  if (!group) {
+  const groups = groupsData.groups || [];
+  if (!groups.length) {
     list.innerHTML =
       '<p class="muted">測試題庫係空嘅。未有 Passage Group、chunk 或者句子。</p>';
     return;
   }
 
-  const passage = group.title || group.sentence;
   const PRACTICE_CHUNK_IDS = [1, 2, 3, 4];
-  const chunksById = {};
-  (group.chunks || []).forEach(function (chunk) {
-    if (chunk && chunk.id != null) chunksById[chunk.id] = chunk;
-  });
 
-  function quizzesForChunk(chunkId) {
+  function practiceChunkIds(group) {
+    return (group.chunks || [])
+      .map(function (chunk) { return chunk && chunk.id; })
+      .filter(function (id) { return id != null && id !== ''; })
+      .map(function (id) { return id | 0; })
+      .filter(function (id) {
+        const manifests = manifestsBySlug[group.slug] || {};
+        return !!manifests[id];
+      });
+  }
+
+  function quizzesForChunk(group, chunkId) {
+    const manifests = manifestsBySlug[group.slug] || {};
     const source = manifests[chunkId | 0];
     if (!source) return [];
     return (source.quizzes || []).filter(function (q) {
@@ -46,11 +63,12 @@
     });
   }
 
-  function admittedIds() {
+  function admittedIds(group) {
+    const ids = practiceChunkIds(group);
     if (typeof Schedule.admittedPracticeChunkIds === 'function') {
       return Schedule.admittedPracticeChunkIds(
-        PRACTICE_CHUNK_IDS,
-        quizzesForChunk,
+        ids,
+        function (chunkId) { return quizzesForChunk(group, chunkId); },
         function (chunkId) {
           return typeof Progress.getPracticeSlot === 'function'
             ? Progress.getPracticeSlot(group.slug, chunkId)
@@ -59,11 +77,11 @@
         nowMs
       );
     }
-    return [1];
+    return ids.length ? [ids[0]] : [];
   }
 
-  function dueCountForChunk(chunkId) {
-    const quizzes = quizzesForChunk(chunkId);
+  function dueCountForChunk(group, chunkId) {
+    const quizzes = quizzesForChunk(group, chunkId);
     const sequenced =
       typeof Schedule.fixedPracticeSequence === 'function'
         ? Schedule.fixedPracticeSequence(quizzes)
@@ -84,21 +102,28 @@
 
   function renderPassage() {
     list.innerHTML = '';
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'group-card passage-entry';
-    button.innerHTML =
-      '<div class="group-card-title">' + escapeHtml(passage) + '</div>';
-    button.addEventListener('click', renderChunks);
-    list.appendChild(button);
+    groups.forEach(function (group) {
+      const passage = group.title || group.sentence;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'group-card passage-entry';
+      button.innerHTML =
+        '<div class="group-card-title">' + escapeHtml(passage) + '</div>';
+      button.addEventListener('click', function () { renderChunks(group); });
+      list.appendChild(button);
+    });
   }
 
-  function renderChunks() {
+  function renderChunks(group) {
     list.innerHTML = '';
-    admittedIds().forEach(function (chunkId) {
+    const chunksById = {};
+    (group.chunks || []).forEach(function (chunk) {
+      if (chunk && chunk.id != null) chunksById[chunk.id] = chunk;
+    });
+    admittedIds(group).forEach(function (chunkId) {
       const chunk = chunksById[chunkId];
       if (!chunk) return;
-      const dueCount = dueCountForChunk(chunk.id);
+      const dueCount = dueCountForChunk(group, chunk.id);
       const a = document.createElement('a');
       a.className = 'group-card';
       a.href =

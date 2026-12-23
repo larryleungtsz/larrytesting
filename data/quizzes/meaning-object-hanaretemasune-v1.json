@@ -1,0 +1,87 @@
+{
+  "quiz_id": "meaning-object-hanaretemasune-v1",
+  "objective": "meaning_object_select_and_tap",
+  "q_number": "Q3",
+  "level": 1,
+  "variant": 1,
+  "sentence": "駐車場から結構離れてますね",
+  "chunk": {
+    "id": 3,
+    "text": "離れてますね"
+  },
+  "slides": [
+    {
+      "type": "prompt",
+      "text": "深灰色金屬路柱頂端，橫裝向右指嘅墨綠白邊尖頭長條路牌，牌面得白色「10 km」指向遠處，行路仲要行十公里，代表物理空間隔得好開嘅「遠喎」。"
+    },
+    {
+      "type": "tap",
+      "image": "images/chuusha/hanaretemasune-combined.png",
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            46.6,
+            0.0
+          ],
+          [
+            52.7,
+            0.0
+          ],
+          [
+            52.7,
+            8.3
+          ],
+          [
+            68.7,
+            8.3
+          ],
+          [
+            75.1,
+            17.8
+          ],
+          [
+            75.1,
+            20.0
+          ],
+          [
+            68.7,
+            29.5
+          ],
+          [
+            52.7,
+            29.5
+          ],
+          [
+            52.7,
+            79.8
+          ],
+          [
+            46.6,
+            79.8
+          ],
+          [
+            46.6,
+            29.5
+          ],
+          [
+            26.7,
+            29.5
+          ],
+          [
+            26.7,
+            8.3
+          ],
+          [
+            46.6,
+            8.3
+          ]
+        ]
+      }
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct_box"
+  }
+}

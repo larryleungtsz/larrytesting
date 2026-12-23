@@ -1,0 +1,168 @@
+{
+  "quiz_id": "q60-kekkou-yifa-to-sounding-object-v1",
+  "objective": "yifa_to_sounding_object",
+  "q_number": "Q60",
+  "level": 1,
+  "variant": 1,
+  "sentence": "駐車場から結構離れてますね",
+  "passage_slug": "chuushajou-kara-kekkou-hanaretemasune",
+  "chunk": {
+    "id": 2,
+    "text": "結構",
+    "name": "結構",
+    "roman": "kekkou",
+    "show_on_question": false
+  },
+  "passage_yifa": "都幾",
+  "instruction": "喺張圖點番同發音有關既物件",
+  "image": "images/chuusha/kekkou-combined.png",
+  "image_size": {
+    "width": 1344,
+    "height": 756
+  },
+  "hotspot": {
+    "shape": "polygon",
+    "unit": "percent",
+    "points": [
+      [
+        48.1,
+        9.2
+      ],
+      [
+        53.2,
+        11.4
+      ],
+      [
+        59.4,
+        9.8
+      ],
+      [
+        64.6,
+        12.8
+      ],
+      [
+        68.8,
+        18.2
+      ],
+      [
+        71.8,
+        22.8
+      ],
+      [
+        74.3,
+        28.0
+      ],
+      [
+        75.6,
+        36.8
+      ],
+      [
+        76.2,
+        42.5
+      ],
+      [
+        75.8,
+        53.0
+      ],
+      [
+        74.8,
+        65.5
+      ],
+      [
+        73.5,
+        70.8
+      ],
+      [
+        70.8,
+        75.2
+      ],
+      [
+        66.8,
+        79.4
+      ],
+      [
+        62.2,
+        82.4
+      ],
+      [
+        57.2,
+        84.1
+      ],
+      [
+        50.0,
+        84.9
+      ],
+      [
+        42.8,
+        84.1
+      ],
+      [
+        37.8,
+        82.4
+      ],
+      [
+        33.0,
+        79.2
+      ],
+      [
+        28.8,
+        75.5
+      ],
+      [
+        26.0,
+        71.2
+      ],
+      [
+        24.9,
+        62.0
+      ],
+      [
+        24.3,
+        50.0
+      ],
+      [
+        23.7,
+        40.5
+      ],
+      [
+        24.5,
+        35.8
+      ],
+      [
+        25.1,
+        29.8
+      ],
+      [
+        26.9,
+        25.5
+      ],
+      [
+        31.6,
+        19.0
+      ],
+      [
+        35.4,
+        13.8
+      ],
+      [
+        40.6,
+        10.4
+      ]
+    ]
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "type": "yifa_preview",
+      "shown_text": "都幾",
+      "instruction": "",
+      "button": "我已經記住咗"
+    },
+    {
+      "slide": 2,
+      "type": "combined_image_sounding_object_tap",
+      "instruction": "喺張圖點番同發音有關既物件",
+      "image": "images/chuusha/kekkou-combined.png"
+    }
+  ]
+}

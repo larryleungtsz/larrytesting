@@ -1,0 +1,47 @@
+{
+  "quiz_id": "sounding-kekkou-v1",
+  "objective": "pronunciation_sounding_select",
+  "q_number": "Q6",
+  "level": 1,
+  "variant": 1,
+  "sentence": "駐車場から結構離れてますね",
+  "chunk": {
+    "id": 2,
+    "text": "結構"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/chuusha/kekkou/chunk-kekkou.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "屐糕",
+      "distractors": [
+        "廚沙蕉卡喇",
+        "蝦奶梨地麻薯泥",
+        "哥拳"
+      ],
+      "shuffle": true
+    },
+    {
+      "type": "sounding_piece",
+      "pieces": [
+        "屐",
+        "糕"
+      ],
+      "options": [
+        "配紅布帶、兩條橫木齒嘅淺木色日式木造夾腳拖鞋",
+        "鋪滿士多啤梨、插彩色小蠟燭嘅圓形白色忌廉生日甜品"
+      ],
+      "shuffle": true
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

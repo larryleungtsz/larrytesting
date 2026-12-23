@@ -1,0 +1,79 @@
+{
+  "quiz_id": "q56-chuushajou-listen-sounding-pieces-combined-image-v1",
+  "objective": "listen_sounding_pieces_combined_image",
+  "q_number": "Q56",
+  "level": 1,
+  "variant": 1,
+  "sentence": "駐車場から結構離れてますね",
+  "passage_slug": "chuushajou-kara-kekkou-hanaretemasune",
+  "chunk": {
+    "id": 1,
+    "text": "駐車場から",
+    "name": "駐車場から",
+    "roman": "chuushajou-kara",
+    "show_on_question": false
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/chuusha/chuushajou/chunk-chuushajou-kara.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "slide": 2,
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "廚沙蕉卡喇",
+      "distractors": [
+        "屐糕",
+        "蝦奶梨地麻薯泥",
+        "哥拳"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 3,
+      "type": "sounding_piece",
+      "pieces": [
+        "廚",
+        "沙",
+        "蕉",
+        "卡",
+        "喇"
+      ],
+      "options": [
+        "一隻細細個、戴住頂白色高身打摺帽、著住雙排鈕白衫同圍裙嘅煮嘢食師傅公仔。",
+        "一個用木框夾住、上下兩個透明玻璃肚駁埋一齊、中間條幼口慢慢漏緊金黃色細粒落去嘅計時器。",
+        "一條彎彎哋、鮮黃色皮搣開咗一半、露出奶白色果肉嘅長身生果。",
+        "一張長方形、面頭有粒金色四方晶片同一排銀色凸字號碼、銀行出嚟簽賬畀錢用嘅藍色硬膠片。",
+        "一支紅白兩色、下面有隻手柄、前面個大口越張越闊嘅手拎大聲公。"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 4,
+      "type": "select_image",
+      "instruction": "揀啱圖",
+      "correct": "images/chuusha/chuushajou-kara-combined.png",
+      "distractors": [
+        "images/chuusha/kekkou-combined.png",
+        "images/chuusha/hanaretemasune-combined.png",
+        "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/goku-combined-v1.jpeg",
+        "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/semai-combined-v1.jpeg",
+        "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/roji-no-combined-v2.jpeg",
+        "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/oku-ni-combined-v2.jpeg",
+        "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/62f8708a725cee0907e15bef7fdf75b3e807f4e9/images/hissori-to-combined-v2.jpeg",
+        "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/2547574ef92cd0cb0258e42a6d2847a147ab81c5/images/aru-combined.jpg",
+        "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/mise-de-combined-v2.jpeg"
+      ],
+      "shuffle": true,
+      "submit_button": false
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

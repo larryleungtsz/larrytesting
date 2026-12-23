@@ -195,7 +195,7 @@ test('ten official Q1 quizzes stay on disk and off the manifest; Q39–Q46 stay 
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
   const groups = JSON.parse(read('data/groups.json'));
-  assert.strictEqual(groups.groups.length, 1);
+  assert.strictEqual(groups.groups.length, 2);
   assert.strictEqual(groups.groups[0].slug, 'goku-semai-roji');
   assert.deepStrictEqual(groups.groups[0].chunks.map(function (chunk) { return chunk.text; }), CHUNKS);
   assert.ok(!groups.groups[0].chunks.some(function (chunk) { return chunk.text === GLUED; }));

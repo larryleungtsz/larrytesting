@@ -1,0 +1,55 @@
+{
+  "quiz_id": "q53-chuushajou-sounding-object-description-to-sounding-split-v1",
+  "objective": "sounding_object_description_to_sounding_split",
+  "q_number": "Q53",
+  "level": 1,
+  "variant": 1,
+  "sentence": "駐車場から結構離れてますね",
+  "passage_slug": "chuushajou-kara-kekkou-hanaretemasune",
+  "chunk": {
+    "id": 1,
+    "text": "駐車場から",
+    "name": "駐車場から",
+    "roman": "chuushajou-kara",
+    "show_on_question": false
+  },
+  "correct": "廚沙蕉卡喇",
+  "distractor_count": 3,
+  "distractor_pool": [
+    {
+      "chunk": "結構",
+      "chunk_id": 2,
+      "text": "屐糕"
+    },
+    {
+      "chunk": "離れてますね",
+      "chunk_id": 3,
+      "text": "蝦奶梨地麻薯泥"
+    },
+    {
+      "chunk": "極く",
+      "chunk_id": null,
+      "text": "哥拳",
+      "source": "roji-passage"
+    }
+  ],
+  "slides": [
+    {
+      "slide": 1,
+      "type": "sounding_object_description",
+      "instruction": "",
+      "text": "戴白帽著圍裙嘅煮嘢食師傅公仔企喺漏緊金黃細粒嘅玻璃計時器上面，左手拎條搣開皮嘅黃色長身生果，插住張有晶片嘅藍色簽賬硬膠片，右手舉高支紅白大聲公。",
+      "button": "已經記好"
+    },
+    {
+      "slide": 2,
+      "type": "sounding_split_choice",
+      "instruction": "揀番啱既諧音",
+      "correct": "廚沙蕉卡喇",
+      "choice_count": 4,
+      "distractor_count": 3,
+      "shuffle": true,
+      "fail_message": "唔啱"
+    }
+  ]
+}

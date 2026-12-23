@@ -22,8 +22,57 @@
     return node;
   }
 
+  function hotspotPolygonPoints(hotspot) {
+    if (!hotspot || typeof hotspot !== 'object') return null;
+    var raw = hotspot.points || hotspot.vertices || hotspot.polygon;
+    if (!Array.isArray(raw) || raw.length < 3) return null;
+    var out = [];
+    for (var i = 0; i < raw.length; i++) {
+      var item = raw[i];
+      var x;
+      var y;
+      if (Array.isArray(item) && item.length >= 2) {
+        x = Number(item[0]);
+        y = Number(item[1]);
+      } else if (item && typeof item === 'object') {
+        x = Number(item.x);
+        y = Number(item.y);
+      } else {
+        return null;
+      }
+      if (!isFinite(x) || !isFinite(y)) return null;
+      out.push([x, y]);
+    }
+    return out;
+  }
+
+  function pointOnSegment(point, a, b) {
+    var cross = (point.y - a[1]) * (b[0] - a[0]) - (point.x - a[0]) * (b[1] - a[1]);
+    if (Math.abs(cross) > 1e-7) return false;
+    var dot = (point.x - a[0]) * (b[0] - a[0]) + (point.y - a[1]) * (b[1] - a[1]);
+    if (dot < -1e-7) return false;
+    var len2 = (b[0] - a[0]) * (b[0] - a[0]) + (b[1] - a[1]) * (b[1] - a[1]);
+    return dot - len2 <= 1e-7;
+  }
+
+  function pointInPolygon(point, points) {
+    if (!point || !points || points.length < 3) return false;
+    var inside = false;
+    for (var i = 0, j = points.length - 1; i < points.length; j = i++) {
+      var a = points[j];
+      var b = points[i];
+      if (pointOnSegment(point, a, b)) return true;
+      var intersect = ((a[1] > point.y) !== (b[1] > point.y)) &&
+        (point.x < (b[0] - a[0]) * (point.y - a[1]) / ((b[1] - a[1]) || 1e-12) + a[0]);
+      if (intersect) inside = !inside;
+    }
+    return inside;
+  }
+
   function pointInHotspot(point, hotspot) {
     if (!point || !hotspot) return false;
+    var points = hotspotPolygonPoints(hotspot);
+    if (points) return pointInPolygon(point, points);
     return (
       point.x >= hotspot.left &&
       point.x <= hotspot.left + hotspot.width &&
@@ -92,6 +141,19 @@
     }
 
     function paintBox(wrap, hotspot, className) {
+      var points = hotspotPolygonPoints(hotspot);
+      if (points) {
+        var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('class', className + ' hotspot-polygon');
+        svg.setAttribute('viewBox', '0 0 100 100');
+        svg.setAttribute('preserveAspectRatio', 'none');
+        svg.setAttribute('aria-hidden', 'true');
+        var polygon = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+        polygon.setAttribute('points', points.map(function (pt) { return pt[0] + ',' + pt[1]; }).join(' '));
+        svg.appendChild(polygon);
+        wrap.appendChild(svg);
+        return svg;
+      }
       var box = el('div', className);
       box.style.left = hotspot.left + '%';
       box.style.top = hotspot.top + '%';

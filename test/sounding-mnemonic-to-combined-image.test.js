@@ -317,7 +317,7 @@ test('極く Q49 stays on disk and off the practice group beside Q54', function 
   const q49Files = fs.readdirSync(path.join(root, 'data/quizzes')).filter(function (name) {
     return name.indexOf('q49-') === 0;
   });
-  assert.deepStrictEqual(q49Files.slice().sort(), [QUIZ_ID + '.json', 'q49-semai-sounding-mnemonic-to-combined-image-v1.json', 'q49-rojino-sounding-mnemonic-to-combined-image-v1.json', 'q49-okuni-sounding-mnemonic-to-combined-image-v1.json'].sort());
+  assert.deepStrictEqual(q49Files.slice().sort(), [QUIZ_ID + '.json', 'q49-semai-sounding-mnemonic-to-combined-image-v1.json', 'q49-rojino-sounding-mnemonic-to-combined-image-v1.json', 'q49-okuni-sounding-mnemonic-to-combined-image-v1.json', 'q49-chuushajou-sounding-mnemonic-to-combined-image-v1.json', 'q49-kekkou-sounding-mnemonic-to-combined-image-v1.json', 'q49-hanaretemasune-sounding-mnemonic-to-combined-image-v1.json'].sort());
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261223v2') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q49-goku-sounding-mnemonic-to-combined-image-') !== -1") !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261221piece') !== -1);

@@ -1,0 +1,25 @@
+{
+  "quiz_id": "yifa-to-spoken-target-kekkou-v1",
+  "objective": "yifa_to_spoken_target",
+  "q_number": "Q34",
+  "level": 1,
+  "variant": 1,
+  "sentence": "駐車場から結構離れてますね",
+  "chunk": {
+    "id": 2,
+    "text": "結構",
+    "name": "結構",
+    "audio_url": "audio/chuusha/kekkou/chunk-kekkou.mp3"
+  },
+  "yifa_short_name_pool": [
+    "都幾"
+  ],
+  "confirmed_senses": [
+    {
+      "sense_id": "S1",
+      "yifa_short_name_pool": [
+        "都幾"
+      ]
+    }
+  ]
+}
