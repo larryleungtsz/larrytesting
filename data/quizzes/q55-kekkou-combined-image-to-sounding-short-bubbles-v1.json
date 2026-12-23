@@ -1,0 +1,249 @@
+{
+  "quiz_id": "q55-kekkou-combined-image-to-sounding-short-bubbles-v1",
+  "objective": "combined_image_to_sounding_short_bubbles",
+  "q_number": "Q55",
+  "level": 1,
+  "variant": 1,
+  "sentence": "駐車場から結構離れてますね",
+  "passage_slug": "chuushajou-kara-kekkou-hanaretemasune",
+  "chunk": {
+    "id": 2,
+    "text": "結構",
+    "name": "結構",
+    "roman": "kekkou",
+    "show_on_question": false
+  },
+  "instruction": "請撳相關嘅概念",
+  "slides": [
+    {
+      "slide": 1,
+      "type": "palace_hotspot_preview",
+      "instruction": "",
+      "instruction_shown": false,
+      "image": "images/chuusha/kekkou-combined.png",
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            48.1,
+            9.2
+          ],
+          [
+            53.2,
+            11.4
+          ],
+          [
+            59.4,
+            9.8
+          ],
+          [
+            64.6,
+            12.8
+          ],
+          [
+            68.8,
+            18.2
+          ],
+          [
+            71.8,
+            22.8
+          ],
+          [
+            74.3,
+            28.0
+          ],
+          [
+            75.6,
+            36.8
+          ],
+          [
+            76.2,
+            42.5
+          ],
+          [
+            75.8,
+            53.0
+          ],
+          [
+            74.8,
+            65.5
+          ],
+          [
+            73.5,
+            70.8
+          ],
+          [
+            70.8,
+            75.2
+          ],
+          [
+            66.8,
+            79.4
+          ],
+          [
+            62.2,
+            82.4
+          ],
+          [
+            57.2,
+            84.1
+          ],
+          [
+            50.0,
+            84.9
+          ],
+          [
+            42.8,
+            84.1
+          ],
+          [
+            37.8,
+            82.4
+          ],
+          [
+            33.0,
+            79.2
+          ],
+          [
+            28.8,
+            75.5
+          ],
+          [
+            26.0,
+            71.2
+          ],
+          [
+            24.9,
+            62.0
+          ],
+          [
+            24.3,
+            50.0
+          ],
+          [
+            23.7,
+            40.5
+          ],
+          [
+            24.5,
+            35.8
+          ],
+          [
+            25.1,
+            29.8
+          ],
+          [
+            26.9,
+            25.5
+          ],
+          [
+            31.6,
+            19.0
+          ],
+          [
+            35.4,
+            13.8
+          ],
+          [
+            40.6,
+            10.4
+          ]
+        ]
+      },
+      "button": "已記住張圖"
+    },
+    {
+      "slide": 2,
+      "type": "concept_bubbles",
+      "instruction": "請撳相關嘅概念",
+      "bubbles_built_at_runtime": true,
+      "correct_bubbles": [
+        {
+          "id": "kekkou-1",
+          "text": "配紅布帶、兩條橫木齒嘅淺木色日式木造夾腳拖鞋",
+          "correct": true,
+          "role": "correct_sounding_short",
+          "source_chunk": "結構",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "kekkou-2",
+          "text": "鋪滿士多啤梨、插彩色小蠟燭嘅圓形白色忌廉生日甜品",
+          "correct": true,
+          "role": "correct_sounding_short",
+          "source_chunk": "結構",
+          "source_chunk_id": 2
+        }
+      ],
+      "correct_texts": [
+        "配紅布帶、兩條橫木齒嘅淺木色日式木造夾腳拖鞋",
+        "鋪滿士多啤梨、插彩色小蠟燭嘅圓形白色忌廉生日甜品"
+      ],
+      "distractor_chunk_count": [
+        1,
+        2
+      ],
+      "distractor_pool": [
+        {
+          "id": "chuushajou",
+          "chunk": "駐車場から",
+          "chunk_id": 1,
+          "pieces": [
+            {
+              "id": "chuushajou-1",
+              "text": "一隻細細個、戴住頂白色高身打摺帽、著住雙排鈕白衫同圍裙嘅煮嘢食師傅公仔。"
+            },
+            {
+              "id": "chuushajou-2",
+              "text": "一個用木框夾住、上下兩個透明玻璃肚駁埋一齊、中間條幼口慢慢漏緊金黃色細粒落去嘅計時器。"
+            },
+            {
+              "id": "chuushajou-3",
+              "text": "一條彎彎哋、鮮黃色皮搣開咗一半、露出奶白色果肉嘅長身生果。"
+            },
+            {
+              "id": "chuushajou-4",
+              "text": "一張長方形、面頭有粒金色四方晶片同一排銀色凸字號碼、銀行出嚟簽賬畀錢用嘅藍色硬膠片。"
+            },
+            {
+              "id": "chuushajou-5",
+              "text": "一支紅白兩色、下面有隻手柄、前面個大口越張越闊嘅手拎大聲公。"
+            }
+          ]
+        },
+        {
+          "id": "hanaretemasune",
+          "chunk": "離れてますね",
+          "chunk_id": 3,
+          "pieces": [
+            {
+              "id": "hanaretemasune-1",
+              "text": "一隻彎身、連殼帶尾同兩條長鬚嘅橙紅色熟海產。"
+            },
+            {
+              "id": "hanaretemasune-2",
+              "text": "裝滿純白飲品、配矽膠吸嘴同淺藍膠環嘅圓身透明玻璃樽。"
+            },
+            {
+              "id": "hanaretemasune-3",
+              "text": "一個上窄下闊、頂端帶短啡木蒂嘅青黃色圓潤清甜生果。"
+            },
+            {
+              "id": "hanaretemasune-4",
+              "text": "銅色半圓彎架連底座上、藍海綠洲球面嘅轉動世界球形模型。"
+            },
+            {
+              "id": "hanaretemasune-5",
+              "text": "白雪雪、沾滿白色乾粉、咬開見紫紅紅豆餡嘅圓形煙韌糯米糰。"
+            },
+            {
+              "id": "hanaretemasune-6",
+              "text": "一嚿濕漉漉、黏稠起粒嘅深啡色濕土。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

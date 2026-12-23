@@ -1,0 +1,65 @@
+{
+  "quiz_id": "q44-hear-tap-hanaretemasune-v1",
+  "q_number": "Q44",
+  "question_title": "聽到就撳",
+  "objective": "hear_and_tap",
+  "level": 1,
+  "variant": 1,
+  "sentence": "駐車場から結構離れてますね",
+  "chunk": {
+    "id": 3,
+    "text": "離れてますね",
+    "name": "離れてますね"
+  },
+  "instruction": "聽到呢個字就要撳",
+  "target_writing": "離れてますね",
+  "chunk_audio": "audio/chuusha/hanaretemasune/chunk-hanaretemasune.mp3",
+  "draw_count": 2,
+  "rates": [
+    1,
+    0.5,
+    0.25
+  ],
+  "items": [
+    {
+      "n": 1,
+      "file": "audio/chuusha/q44/hanaretemasune/clip01_magicalfm.mp3",
+      "sentence": "あ、でもちょっと離れてますね、駅から、やっぱ。",
+      "mixed_sentence": "啊，不過離車站都係有啲離れてますね。",
+      "valid_file_start": 0.79,
+      "valid_file_end": 2.21
+    },
+    {
+      "n": 2,
+      "file": "audio/chuusha/q44/hanaretemasune/clip02_nishinippon.mp3",
+      "sentence": "今地図を見てちょっとそう思いました。だいぶ離れてますね、1950キロって。",
+      "mixed_sentence": "啱啱睇地圖嗰陣，我都係咁諗。真係好離れてますね，成1950公里。",
+      "valid_file_start": 2.615,
+      "valid_file_end": 3.915
+    },
+    {
+      "n": 3,
+      "file": "audio/chuusha/q44/hanaretemasune/clip03_michikusa_q44pad.mp3",
+      "sentence": "一番の、あの、地獄巡りとかするところからは結構離れてますね。",
+      "mixed_sentence": "距離最主要嗰啲地獄巡遊景點都幾離れてますね。",
+      "valid_file_start": 3.67,
+      "valid_file_end": 5.1
+    },
+    {
+      "n": 4,
+      "file": "audio/chuusha/q44/hanaretemasune/clip04_allurelab_q44pad.mp3",
+      "sentence": "えっと、札幌からだと車で、時間かかるのかな、400キロ、500キロ離れてますね。",
+      "mixed_sentence": "嗯，由札幌揸車過去，唔知係咪要啲時間呢，有400、500公里咁離れてますね。",
+      "valid_file_start": 7.47,
+      "valid_file_end": 8.8
+    },
+    {
+      "n": 5,
+      "file": "audio/chuusha/q44/hanaretemasune/clip05_ueno.mp3",
+      "sentence": "エリアがね、ちょっと離れてますね、不忍の池エリアっていうのが。",
+      "mixed_sentence": "個區域呢，有啲離れてますね，即係不忍池嗰個區。",
+      "valid_file_start": 1.48,
+      "valid_file_end": 3.05
+    }
+  ]
+}

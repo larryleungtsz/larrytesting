@@ -1,0 +1,24 @@
+{
+  "quiz_id": "q39-cloze-speak-chunk-kekkou-v1",
+  "objective": "cloze_speak_chunk",
+  "q_number": "Q39",
+  "level": 1,
+  "variant": 1,
+  "sentence": "駐車場から結構離れてますね",
+  "cloze_sentence": "個背囊睇落細細個，拎上手原來 ___ 重喎。",
+  "spoken_target": "結構",
+  "chunk": {
+    "id": 2,
+    "text": "結構",
+    "name": "結構",
+    "audio_url": "audio/chuusha/kekkou/chunk-kekkou.mp3"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "kind": "cloze_prompt_and_record",
+      "cloze_sentence": "個背囊睇落細細個，拎上手原來 ___ 重喎。",
+      "instruction": "請讀出上面空位嘅日文"
+    }
+  ]
+}

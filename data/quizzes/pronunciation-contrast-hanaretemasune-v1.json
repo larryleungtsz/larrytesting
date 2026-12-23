@@ -1,0 +1,98 @@
+{
+  "quiz_id": "pronunciation-contrast-hanaretemasune-v1",
+  "objective": "pronunciation_contrast",
+  "q_number": "Q33",
+  "revision": "classification-one-slide-v1",
+  "level": 1,
+  "variant": 1,
+  "sentence": "駐車場から結構離れてますね",
+  "chunk": {
+    "id": 3,
+    "text": "離れてますね",
+    "name": "離れてますね"
+  },
+  "confirmed_reading_types": [
+    "男聲",
+    "女聲"
+  ],
+  "reading_type_pools": {
+    "男聲": {
+      "reading_type": "男聲",
+      "clips": [
+        {
+          "clip_id": "cut02_nishinippon.mp3",
+          "passage_palace_url": "https://listen.style/p/mbwu0hcy/sswftpiz",
+          "sentence_name": "今地図を見てちょっとそう思いました。だいぶ離れてますね、1950キロって。",
+          "youtube_video_id": "cut02_nishinippon.mp3",
+          "file": "cut02_nishinippon.mp3",
+          "url": "audio/chuusha/q33/hanaretemasune/cut02_nishinippon.mp3"
+        },
+        {
+          "clip_id": "cut03_michikusa.mp3",
+          "passage_palace_url": "https://listen.style/p/michikusa/j2yfmexc",
+          "sentence_name": "一番の、あの、地獄巡りとかするところからは結構離れてますね。",
+          "youtube_video_id": "cut03_michikusa.mp3",
+          "file": "cut03_michikusa.mp3",
+          "url": "audio/chuusha/q33/hanaretemasune/cut03_michikusa.mp3"
+        },
+        {
+          "clip_id": "cut05_ueno.mp3",
+          "passage_palace_url": "hanaretemasune-clip05",
+          "sentence_name": "エリアがね、ちょっと離れてますね、不忍の池エリアっていうのが。",
+          "youtube_video_id": "cut05_ueno.mp3",
+          "file": "cut05_ueno.mp3",
+          "url": "audio/chuusha/q33/hanaretemasune/cut05_ueno.mp3"
+        }
+      ]
+    },
+    "女聲": {
+      "reading_type": "女聲",
+      "clips": [
+        {
+          "clip_id": "cut01_magicalfm.mp3",
+          "passage_palace_url": "https://listen.style/p/magicalfm/fa0bozqt",
+          "sentence_name": "あ、でもちょっと離れてますね、駅から、やっぱ。",
+          "youtube_video_id": "cut01_magicalfm.mp3",
+          "file": "cut01_magicalfm.mp3",
+          "url": "audio/chuusha/q33/hanaretemasune/cut01_magicalfm.mp3"
+        },
+        {
+          "clip_id": "cut04_allurelab.mp3",
+          "passage_palace_url": "https://listen.style/p/masmine_fm/05yl3yrk",
+          "sentence_name": "えっと、札幌からだと車で、時間かかるのかな、400キロ、500キロ離れてますね。",
+          "youtube_video_id": "cut04_allurelab.mp3",
+          "file": "cut04_allurelab.mp3",
+          "url": "audio/chuusha/q33/hanaretemasune/cut04_allurelab.mp3"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "答啱！",
+    "slides": [
+      {
+        "id": "voice_gender",
+        "bins": [
+          {
+            "id": "male",
+            "label": "男聲"
+          },
+          {
+            "id": "female",
+            "label": "女聲"
+          }
+        ]
+      }
+    ],
+    "placements": {
+      "男聲": {
+        "voice_gender": "male"
+      },
+      "女聲": {
+        "voice_gender": "female"
+      }
+    }
+  }
+}

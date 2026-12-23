@@ -1,0 +1,163 @@
+{
+  "quiz_id": "q50-hanaretemasune-combined-image-to-meaning-object-v1",
+  "objective": "combined_image_to_meaning_object",
+  "q_number": "Q50",
+  "title": "combined image → 意思物件",
+  "level": 1,
+  "variant": 1,
+  "sentence": "駐車場から結構離れてますね",
+  "chunk": {
+    "id": 3,
+    "text": "離れてますね",
+    "name": "離れてますね",
+    "roman": "hanaretemasune",
+    "show_on_question": false
+  },
+  "instruction": "請撳相關嘅概念",
+  "slides": [
+    {
+      "slide": 1,
+      "type": "palace_hotspot_preview",
+      "instruction": "",
+      "instruction_shown": false,
+      "image": "images/chuusha/hanaretemasune-combined.png",
+      "show_hotspot": true,
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            46.6,
+            0.0
+          ],
+          [
+            52.7,
+            0.0
+          ],
+          [
+            52.7,
+            8.3
+          ],
+          [
+            68.7,
+            8.3
+          ],
+          [
+            75.1,
+            17.8
+          ],
+          [
+            75.1,
+            20.0
+          ],
+          [
+            68.7,
+            29.5
+          ],
+          [
+            52.7,
+            29.5
+          ],
+          [
+            52.7,
+            79.8
+          ],
+          [
+            46.6,
+            79.8
+          ],
+          [
+            46.6,
+            29.5
+          ],
+          [
+            26.7,
+            29.5
+          ],
+          [
+            26.7,
+            8.3
+          ],
+          [
+            46.6,
+            8.3
+          ]
+        ]
+      },
+      "button": "已記住張圖"
+    },
+    {
+      "slide": 2,
+      "type": "concept_bubbles",
+      "instruction": "請撳相關嘅概念",
+      "shuffle": true,
+      "bubbles": [
+        {
+          "id": "b1",
+          "text": "深灰色金屬路柱頂端",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "離れてますね",
+          "source_chunk_id": 3
+        },
+        {
+          "id": "b2",
+          "text": "橫裝向右指嘅墨綠白邊尖頭長條路牌",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "離れてますね",
+          "source_chunk_id": 3
+        },
+        {
+          "id": "b3",
+          "text": "牌面得白色「10 km」指向遠處",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "離れてますね",
+          "source_chunk_id": 3
+        },
+        {
+          "id": "b4",
+          "text": "行路仲要行十公里",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "離れてますね",
+          "source_chunk_id": 3
+        },
+        {
+          "id": "b5",
+          "text": "代表物理空間隔得好開嘅「遠喎」",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "離れてますね",
+          "source_chunk_id": 3
+        },
+        {
+          "id": "d1",
+          "text": "藍底白字「P」字停車場牌",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d2",
+          "text": "鐵柱扣實黃色拉尺鐵勾",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d3",
+          "text": "銀邊奶白底圓形金屬指針錶",
+          "correct": false,
+          "role": "distractor"
+        }
+      ],
+      "correct_texts": [
+        "深灰色金屬路柱頂端",
+        "橫裝向右指嘅墨綠白邊尖頭長條路牌",
+        "牌面得白色「10 km」指向遠處",
+        "行路仲要行十公里",
+        "代表物理空間隔得好開嘅「遠喎」"
+      ]
+    }
+  ]
+}

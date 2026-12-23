@@ -1,0 +1,259 @@
+{
+  "quiz_id": "q50-chuushajou-combined-image-to-meaning-object-v1",
+  "objective": "combined_image_to_meaning_object",
+  "q_number": "Q50",
+  "title": "combined image → 意思物件",
+  "level": 1,
+  "variant": 1,
+  "sentence": "駐車場から結構離れてますね",
+  "chunk": {
+    "id": 1,
+    "text": "駐車場から",
+    "name": "駐車場から",
+    "roman": "chuushajou-kara",
+    "show_on_question": false
+  },
+  "instruction": "請撳相關嘅概念",
+  "slides": [
+    {
+      "slide": 1,
+      "type": "palace_hotspot_preview",
+      "instruction": "",
+      "instruction_shown": false,
+      "image": "images/chuusha/chuushajou-kara-combined.png",
+      "show_hotspot": true,
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            30.36,
+            20.63
+          ],
+          [
+            32.44,
+            20.63
+          ],
+          [
+            32.44,
+            22.88
+          ],
+          [
+            37.65,
+            22.88
+          ],
+          [
+            37.65,
+            45.37
+          ],
+          [
+            32.51,
+            45.5
+          ],
+          [
+            32.66,
+            74.47
+          ],
+          [
+            66.0,
+            84.92
+          ],
+          [
+            66.22,
+            80.95
+          ],
+          [
+            65.92,
+            78.84
+          ],
+          [
+            66.07,
+            77.38
+          ],
+          [
+            67.49,
+            75.13
+          ],
+          [
+            69.49,
+            73.28
+          ],
+          [
+            71.88,
+            72.88
+          ],
+          [
+            74.03,
+            74.47
+          ],
+          [
+            75.74,
+            78.17
+          ],
+          [
+            76.12,
+            83.07
+          ],
+          [
+            75.45,
+            90.08
+          ],
+          [
+            74.63,
+            92.2
+          ],
+          [
+            72.02,
+            92.33
+          ],
+          [
+            65.85,
+            90.61
+          ],
+          [
+            65.62,
+            87.7
+          ],
+          [
+            32.66,
+            79.37
+          ],
+          [
+            32.74,
+            85.45
+          ],
+          [
+            34.52,
+            86.11
+          ],
+          [
+            34.6,
+            88.23
+          ],
+          [
+            33.04,
+            89.42
+          ],
+          [
+            30.51,
+            89.42
+          ],
+          [
+            28.87,
+            88.23
+          ],
+          [
+            28.87,
+            86.24
+          ],
+          [
+            30.65,
+            85.58
+          ],
+          [
+            30.65,
+            79.37
+          ],
+          [
+            29.91,
+            79.37
+          ],
+          [
+            30.43,
+            73.81
+          ],
+          [
+            30.51,
+            45.9
+          ],
+          [
+            25.52,
+            46.03
+          ],
+          [
+            25.52,
+            22.88
+          ],
+          [
+            30.36,
+            22.88
+          ]
+        ]
+      },
+      "button": "已記住張圖"
+    },
+    {
+      "slide": 2,
+      "type": "concept_bubbles",
+      "instruction": "請撳相關嘅概念",
+      "shuffle": true,
+      "bubbles": [
+        {
+          "id": "b1",
+          "text": "藍底白字「P」字停車場牌",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "駐車場から",
+          "source_chunk_id": 1
+        },
+        {
+          "id": "b2",
+          "text": "鐵柱扣實黃色拉尺鐵勾",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "駐車場から",
+          "source_chunk_id": 1
+        },
+        {
+          "id": "b3",
+          "text": "尺帶向外拉到好遠",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "駐車場から",
+          "source_chunk_id": 1
+        },
+        {
+          "id": "b4",
+          "text": "駁住拉尺盒",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "駐車場から",
+          "source_chunk_id": 1
+        },
+        {
+          "id": "b5",
+          "text": "由停車場計起、拉開一段距離",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "駐車場から",
+          "source_chunk_id": 1
+        },
+        {
+          "id": "d1",
+          "text": "銀邊奶白底圓形金屬指針錶",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d2",
+          "text": "錶面得黑色刻度線",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d3",
+          "text": "深灰色金屬路柱頂端",
+          "correct": false,
+          "role": "distractor"
+        }
+      ],
+      "correct_texts": [
+        "藍底白字「P」字停車場牌",
+        "鐵柱扣實黃色拉尺鐵勾",
+        "尺帶向外拉到好遠",
+        "駁住拉尺盒",
+        "由停車場計起、拉開一段距離"
+      ]
+    }
+  ]
+}

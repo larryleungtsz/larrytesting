@@ -1,0 +1,285 @@
+{
+  "quiz_id": "q55-hanaretemasune-combined-image-to-sounding-short-bubbles-v1",
+  "objective": "combined_image_to_sounding_short_bubbles",
+  "q_number": "Q55",
+  "level": 1,
+  "variant": 1,
+  "sentence": "駐車場から結構離れてますね",
+  "passage_slug": "chuushajou-kara-kekkou-hanaretemasune",
+  "chunk": {
+    "id": 3,
+    "text": "離れてますね",
+    "name": "離れてますね",
+    "roman": "hanaretemasune",
+    "show_on_question": false
+  },
+  "instruction": "請撳相關嘅概念",
+  "slides": [
+    {
+      "slide": 1,
+      "type": "palace_hotspot_preview",
+      "instruction": "",
+      "instruction_shown": false,
+      "image": "images/chuusha/hanaretemasune-combined.png",
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            22.8,
+            54.5
+          ],
+          [
+            24.0,
+            46.5
+          ],
+          [
+            29.6,
+            36.0
+          ],
+          [
+            35.6,
+            31.0
+          ],
+          [
+            40.9,
+            34.8
+          ],
+          [
+            44.0,
+            43.3
+          ],
+          [
+            40.6,
+            48.0
+          ],
+          [
+            40.6,
+            55.2
+          ],
+          [
+            41.8,
+            55.2
+          ],
+          [
+            47.0,
+            57.5
+          ],
+          [
+            48.5,
+            51.5
+          ],
+          [
+            52.8,
+            43.8
+          ],
+          [
+            60.5,
+            40.4
+          ],
+          [
+            65.2,
+            47.0
+          ],
+          [
+            66.5,
+            56.5
+          ],
+          [
+            66.2,
+            63.6
+          ],
+          [
+            64.9,
+            67.2
+          ],
+          [
+            67.2,
+            67.1
+          ],
+          [
+            71.2,
+            65.8
+          ],
+          [
+            74.5,
+            72.5
+          ],
+          [
+            76.7,
+            75.8
+          ],
+          [
+            77.8,
+            81.2
+          ],
+          [
+            76.9,
+            88.7
+          ],
+          [
+            73.2,
+            90.3
+          ],
+          [
+            65.3,
+            90.3
+          ],
+          [
+            62.3,
+            89.4
+          ],
+          [
+            60.6,
+            87.6
+          ],
+          [
+            51.2,
+            87.6
+          ],
+          [
+            49.4,
+            88.6
+          ],
+          [
+            45.5,
+            89.2
+          ],
+          [
+            39.8,
+            89.0
+          ],
+          [
+            29.6,
+            89.0
+          ],
+          [
+            29.6,
+            71.5
+          ],
+          [
+            25.8,
+            69.2
+          ],
+          [
+            24.4,
+            65.5
+          ]
+        ]
+      },
+      "button": "已記住張圖"
+    },
+    {
+      "slide": 2,
+      "type": "concept_bubbles",
+      "instruction": "請撳相關嘅概念",
+      "bubbles_built_at_runtime": true,
+      "correct_bubbles": [
+        {
+          "id": "hanaretemasune-1",
+          "text": "一隻彎身、連殼帶尾同兩條長鬚嘅橙紅色熟海產。",
+          "correct": true,
+          "role": "correct_sounding_short",
+          "source_chunk": "離れてますね",
+          "source_chunk_id": 3
+        },
+        {
+          "id": "hanaretemasune-2",
+          "text": "裝滿純白飲品、配矽膠吸嘴同淺藍膠環嘅圓身透明玻璃樽。",
+          "correct": true,
+          "role": "correct_sounding_short",
+          "source_chunk": "離れてますね",
+          "source_chunk_id": 3
+        },
+        {
+          "id": "hanaretemasune-3",
+          "text": "一個上窄下闊、頂端帶短啡木蒂嘅青黃色圓潤清甜生果。",
+          "correct": true,
+          "role": "correct_sounding_short",
+          "source_chunk": "離れてますね",
+          "source_chunk_id": 3
+        },
+        {
+          "id": "hanaretemasune-4",
+          "text": "銅色半圓彎架連底座上、藍海綠洲球面嘅轉動世界球形模型。",
+          "correct": true,
+          "role": "correct_sounding_short",
+          "source_chunk": "離れてますね",
+          "source_chunk_id": 3
+        },
+        {
+          "id": "hanaretemasune-5",
+          "text": "白雪雪、沾滿白色乾粉、咬開見紫紅紅豆餡嘅圓形煙韌糯米糰。",
+          "correct": true,
+          "role": "correct_sounding_short",
+          "source_chunk": "離れてますね",
+          "source_chunk_id": 3
+        },
+        {
+          "id": "hanaretemasune-6",
+          "text": "一嚿濕漉漉、黏稠起粒嘅深啡色濕土。",
+          "correct": true,
+          "role": "correct_sounding_short",
+          "source_chunk": "離れてますね",
+          "source_chunk_id": 3
+        }
+      ],
+      "correct_texts": [
+        "一隻彎身、連殼帶尾同兩條長鬚嘅橙紅色熟海產。",
+        "裝滿純白飲品、配矽膠吸嘴同淺藍膠環嘅圓身透明玻璃樽。",
+        "一個上窄下闊、頂端帶短啡木蒂嘅青黃色圓潤清甜生果。",
+        "銅色半圓彎架連底座上、藍海綠洲球面嘅轉動世界球形模型。",
+        "白雪雪、沾滿白色乾粉、咬開見紫紅紅豆餡嘅圓形煙韌糯米糰。",
+        "一嚿濕漉漉、黏稠起粒嘅深啡色濕土。"
+      ],
+      "distractor_chunk_count": [
+        1,
+        2
+      ],
+      "distractor_pool": [
+        {
+          "id": "chuushajou",
+          "chunk": "駐車場から",
+          "chunk_id": 1,
+          "pieces": [
+            {
+              "id": "chuushajou-1",
+              "text": "一隻細細個、戴住頂白色高身打摺帽、著住雙排鈕白衫同圍裙嘅煮嘢食師傅公仔。"
+            },
+            {
+              "id": "chuushajou-2",
+              "text": "一個用木框夾住、上下兩個透明玻璃肚駁埋一齊、中間條幼口慢慢漏緊金黃色細粒落去嘅計時器。"
+            },
+            {
+              "id": "chuushajou-3",
+              "text": "一條彎彎哋、鮮黃色皮搣開咗一半、露出奶白色果肉嘅長身生果。"
+            },
+            {
+              "id": "chuushajou-4",
+              "text": "一張長方形、面頭有粒金色四方晶片同一排銀色凸字號碼、銀行出嚟簽賬畀錢用嘅藍色硬膠片。"
+            },
+            {
+              "id": "chuushajou-5",
+              "text": "一支紅白兩色、下面有隻手柄、前面個大口越張越闊嘅手拎大聲公。"
+            }
+          ]
+        },
+        {
+          "id": "kekkou",
+          "chunk": "結構",
+          "chunk_id": 2,
+          "pieces": [
+            {
+              "id": "kekkou-1",
+              "text": "配紅布帶、兩條橫木齒嘅淺木色日式木造夾腳拖鞋"
+            },
+            {
+              "id": "kekkou-2",
+              "text": "鋪滿士多啤梨、插彩色小蠟燭嘅圓形白色忌廉生日甜品"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

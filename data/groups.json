@@ -56,6 +56,25 @@
           "already_introduced": true
         }
       ]
+    },
+    {
+      "slug": "chuushajou-kara-kekkou-hanaretemasune",
+      "title": "駐車場から結構離れてますね",
+      "sentence": "駐車場から結構離れてますね",
+      "chunks": [
+        {
+          "id": 1,
+          "text": "駐車場から"
+        },
+        {
+          "id": 2,
+          "text": "結構"
+        },
+        {
+          "id": 3,
+          "text": "離れてますね"
+        }
+      ]
     }
   ]
 }

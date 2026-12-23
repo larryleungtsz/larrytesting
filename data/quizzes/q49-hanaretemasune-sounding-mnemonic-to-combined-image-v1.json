@@ -1,0 +1,116 @@
+{
+  "quiz_id": "q49-hanaretemasune-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "駐車場から結構離れてますね",
+  "chunk": {
+    "id": 3,
+    "text": "離れてますね",
+    "name": "離れてますね",
+    "roman": "hanaretemasune",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/chuusha/hanaretemasune-combined.png",
+  "image_size": {
+    "width": 1344,
+    "height": 756
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "一隻彎身、連殼帶尾同兩條長鬚嘅橙紅色熟海產。",
+      "sounding": "蝦",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 23.0,
+        "top": 31.2,
+        "width": 20.8,
+        "height": 40.1,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "裝滿純白飲品、配矽膠吸嘴同淺藍膠環嘅圓身透明玻璃樽。",
+      "sounding": "奶",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 29.8,
+        "top": 39.1,
+        "width": 10.6,
+        "height": 49.7,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "一個上窄下闊、頂端帶短啡木蒂嘅青黃色圓潤清甜生果。",
+      "sounding": "梨",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 39.8,
+        "top": 55.7,
+        "width": 12.1,
+        "height": 33.3,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p4",
+      "order": 4,
+      "prompt": "銅色半圓彎架連底座上、藍海綠洲球面嘅轉動世界球形模型。",
+      "sounding": "地",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 48.6,
+        "top": 40.6,
+        "width": 17.8,
+        "height": 46.8,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p5",
+      "order": 5,
+      "prompt": "白雪雪、沾滿白色乾粉、咬開見紫紅紅豆餡嘅圓形煙韌糯米糰。",
+      "sounding": "麻薯",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 60.5,
+        "top": 71.8,
+        "width": 17.1,
+        "height": 18.3,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p6",
+      "order": 6,
+      "prompt": "一嚿濕漉漉、黏稠起粒嘅深啡色濕土。",
+      "sounding": "泥",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 65.0,
+        "top": 66.0,
+        "width": 9.3,
+        "height": 11.4,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

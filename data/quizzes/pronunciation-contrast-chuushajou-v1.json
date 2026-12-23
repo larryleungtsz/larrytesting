@@ -1,0 +1,98 @@
+{
+  "quiz_id": "pronunciation-contrast-chuushajou-v1",
+  "objective": "pronunciation_contrast",
+  "q_number": "Q33",
+  "revision": "classification-one-slide-v1",
+  "level": 1,
+  "variant": 1,
+  "sentence": "駐車場から結構離れてますね",
+  "chunk": {
+    "id": 1,
+    "text": "駐車場から",
+    "name": "駐車場から"
+  },
+  "confirmed_reading_types": [
+    "男聲",
+    "女聲"
+  ],
+  "reading_type_pools": {
+    "男聲": {
+      "reading_type": "男聲",
+      "clips": [
+        {
+          "clip_id": "cut_01_kentaro.mp3",
+          "passage_palace_url": "https://www.youtube.com/watch?v=R6eMyo7gYFQ",
+          "sentence_name": "えー、駐車場から出ていく時に基準となるのは自分の肩口です。",
+          "youtube_video_id": "cut_01_kentaro.mp3",
+          "file": "cut_01_kentaro.mp3",
+          "url": "audio/chuusha/q33/chuushajou/cut_01_kentaro.mp3"
+        },
+        {
+          "clip_id": "cut_02_tsukinowa.mp3",
+          "passage_palace_url": "https://www.youtube.com/watch?v=zrGK32gISec",
+          "sentence_name": "それでは、駐車場から出るということでいきたいと思います。",
+          "youtube_video_id": "cut_02_tsukinowa.mp3",
+          "file": "cut_02_tsukinowa.mp3",
+          "url": "audio/chuusha/q33/chuushajou/cut_02_tsukinowa.mp3"
+        },
+        {
+          "clip_id": "cut_04_matahon.mp3",
+          "passage_palace_url": "https://listen.style/p/matahon/009",
+          "sentence_name": "昔日本代表戦を見に行った時は駐車場から1時間半ぐらい出られなかったみたいな、",
+          "youtube_video_id": "cut_04_matahon.mp3",
+          "file": "cut_04_matahon.mp3",
+          "url": "audio/chuusha/q33/chuushajou/cut_04_matahon.mp3"
+        }
+      ]
+    },
+    "女聲": {
+      "reading_type": "女聲",
+      "clips": [
+        {
+          "clip_id": "cut_03_chiharu.mp3",
+          "passage_palace_url": "https://listen.style/p/comarimomarimo/qhlfs9cq",
+          "sentence_name": "で、これは以前にトライしたことあるんですけど、すごい雨で駐車場から降りられなかったっていう経験があるんですよ。",
+          "youtube_video_id": "cut_03_chiharu.mp3",
+          "file": "cut_03_chiharu.mp3",
+          "url": "audio/chuusha/q33/chuushajou/cut_03_chiharu.mp3"
+        },
+        {
+          "clip_id": "cut_05_noncha.mp3",
+          "passage_palace_url": "https://listen.style/p/noncha_0831/hkmysuil",
+          "sentence_name": "今日はちょっとあの買い物帰りで、スーパーの駐車場から今配信をしております。",
+          "youtube_video_id": "cut_05_noncha.mp3",
+          "file": "cut_05_noncha.mp3",
+          "url": "audio/chuusha/q33/chuushajou/cut_05_noncha.mp3"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "答啱！",
+    "slides": [
+      {
+        "id": "voice_gender",
+        "bins": [
+          {
+            "id": "male",
+            "label": "男聲"
+          },
+          {
+            "id": "female",
+            "label": "女聲"
+          }
+        ]
+      }
+    ],
+    "placements": {
+      "男聲": {
+        "voice_gender": "male"
+      },
+      "女聲": {
+        "voice_gender": "female"
+      }
+    }
+  }
+}

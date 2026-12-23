@@ -1,0 +1,25 @@
+{
+  "quiz_id": "yifa-to-spoken-target-hanaretemasune-v1",
+  "objective": "yifa_to_spoken_target",
+  "q_number": "Q34",
+  "level": 1,
+  "variant": 1,
+  "sentence": "駐車場から結構離れてますね",
+  "chunk": {
+    "id": 3,
+    "text": "離れてますね",
+    "name": "離れてますね",
+    "audio_url": "audio/chuusha/hanaretemasune/chunk-hanaretemasune.mp3"
+  },
+  "yifa_short_name_pool": [
+    "遠喎"
+  ],
+  "confirmed_senses": [
+    {
+      "sense_id": "S1",
+      "yifa_short_name_pool": [
+        "遠喎"
+      ]
+    }
+  ]
+}

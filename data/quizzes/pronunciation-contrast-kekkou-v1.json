@@ -1,0 +1,98 @@
+{
+  "quiz_id": "pronunciation-contrast-kekkou-v1",
+  "objective": "pronunciation_contrast",
+  "q_number": "Q33",
+  "revision": "classification-one-slide-v1",
+  "level": 1,
+  "variant": 1,
+  "sentence": "駐車場から結構離れてますね",
+  "chunk": {
+    "id": 2,
+    "text": "結構",
+    "name": "結構"
+  },
+  "confirmed_reading_types": [
+    "男聲",
+    "女聲"
+  ],
+  "reading_type_pools": {
+    "男聲": {
+      "reading_type": "男聲",
+      "clips": [
+        {
+          "clip_id": "cut05_tomo.mp3",
+          "passage_palace_url": "https://open.spotify.com/episode/1aIlNoQ1QgdvFnvcz9ASn5",
+          "sentence_name": "結構昔からある法律なんですけど、国民の休日っていうふうに言われる休みです。",
+          "youtube_video_id": "cut05_tomo.mp3",
+          "file": "cut05_tomo.mp3",
+          "url": "audio/chuusha/q33/kekkou/cut05_tomo.mp3"
+        }
+      ]
+    },
+    "女聲": {
+      "reading_type": "女聲",
+      "clips": [
+        {
+          "clip_id": "cut01r_4989.mp3",
+          "passage_palace_url": "https://americanlife4989.podbean.com/e/ep384-%e4%ba%8c%e5%88%80%e6%b5%81%ef%bc%81%e3%83%aa%e3%83%a2%e3%83%bc%e3%83%88%ef%bc%86%e3%82%aa%e3%83%95%e3%82%a3%e3%82%b9/",
+          "sentence_name": "日本でもリモートで働いている人、結構いるって聞きます。",
+          "youtube_video_id": "cut01r_4989.mp3",
+          "file": "cut01r_4989.mp3",
+          "url": "audio/chuusha/q33/kekkou/cut01r_4989.mp3"
+        },
+        {
+          "clip_id": "cut02_sakura.mp3",
+          "passage_palace_url": "https://sakuratips.com/2024/03/09/642/",
+          "sentence_name": "まだ全て行ったわけではありませんが、結構いろいろな場所に行きました。",
+          "youtube_video_id": "cut02_sakura.mp3",
+          "file": "cut02_sakura.mp3",
+          "url": "audio/chuusha/q33/kekkou/cut02_sakura.mp3"
+        },
+        {
+          "clip_id": "cut03_noriko.mp3",
+          "passage_palace_url": "https://open.spotify.com/episode/0xFzSLHPwuxqJzJ70Ns1Y0",
+          "sentence_name": "まあ、私はスペイン語を少しわかるので、結構楽しめました。",
+          "youtube_video_id": "cut03_noriko.mp3",
+          "file": "cut03_noriko.mp3",
+          "url": "audio/chuusha/q33/kekkou/cut03_noriko.mp3"
+        },
+        {
+          "clip_id": "cut04_bitesize.mp3",
+          "passage_palace_url": "https://open.spotify.com/episode/09ZGhN1N4G2RdHxcr79lBD",
+          "sentence_name": "私、週末の夜なら結構時間があります。",
+          "youtube_video_id": "cut04_bitesize.mp3",
+          "file": "cut04_bitesize.mp3",
+          "url": "audio/chuusha/q33/kekkou/cut04_bitesize.mp3"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "答啱！",
+    "slides": [
+      {
+        "id": "voice_gender",
+        "bins": [
+          {
+            "id": "male",
+            "label": "男聲"
+          },
+          {
+            "id": "female",
+            "label": "女聲"
+          }
+        ]
+      }
+    ],
+    "placements": {
+      "男聲": {
+        "voice_gender": "male"
+      },
+      "女聲": {
+        "voice_gender": "female"
+      }
+    }
+  }
+}

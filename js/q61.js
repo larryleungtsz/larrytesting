@@ -250,12 +250,28 @@
       img.width = 2752;
       img.height = 1536;
       wrap.appendChild(img);
-      var box = el('div', 'hotspot-hint q61-hotspot');
-      box.style.left = hotspot.left + '%';
-      box.style.top = hotspot.top + '%';
-      box.style.width = hotspot.width + '%';
-      box.style.height = hotspot.height + '%';
-      wrap.appendChild(box);
+      var points = hotspot && (hotspot.points || hotspot.vertices || hotspot.polygon);
+      if (Array.isArray(points) && points.length >= 3) {
+        var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('class', 'hotspot-hint q61-hotspot hotspot-polygon');
+        svg.setAttribute('viewBox', '0 0 100 100');
+        svg.setAttribute('preserveAspectRatio', 'none');
+        svg.setAttribute('aria-hidden', 'true');
+        var polygon = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+        polygon.setAttribute('points', points.map(function (pt) {
+          if (Array.isArray(pt)) return pt[0] + ',' + pt[1];
+          return pt.x + ',' + pt.y;
+        }).join(' '));
+        svg.appendChild(polygon);
+        wrap.appendChild(svg);
+      } else {
+        var box = el('div', 'hotspot-hint q61-hotspot');
+        box.style.left = hotspot.left + '%';
+        box.style.top = hotspot.top + '%';
+        box.style.width = hotspot.width + '%';
+        box.style.height = hotspot.height + '%';
+        wrap.appendChild(box);
+      }
       root.appendChild(wrap);
       var remember = el('button', 'btn btn-primary q61-remember', REMEMBER_LABEL);
       remember.type = 'button';

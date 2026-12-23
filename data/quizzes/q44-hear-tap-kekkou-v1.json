@@ -1,0 +1,65 @@
+{
+  "quiz_id": "q44-hear-tap-kekkou-v1",
+  "q_number": "Q44",
+  "question_title": "聽到就撳",
+  "objective": "hear_and_tap",
+  "level": 1,
+  "variant": 1,
+  "sentence": "駐車場から結構離れてますね",
+  "chunk": {
+    "id": 2,
+    "text": "結構",
+    "name": "結構"
+  },
+  "instruction": "聽到呢個字就要撳",
+  "target_writing": "結構",
+  "chunk_audio": "audio/chuusha/kekkou/chunk-kekkou.mp3",
+  "draw_count": 2,
+  "rates": [
+    1,
+    0.5,
+    0.25
+  ],
+  "items": [
+    {
+      "n": 1,
+      "file": "audio/chuusha/q44/kekkou/clip01r_4989.mp3",
+      "sentence": "日本でもリモートで働いている人、結構いるって聞きます。",
+      "mixed_sentence": "聽講日本都有結構多人遙距返工喎。",
+      "valid_file_start": 3.108,
+      "valid_file_end": 3.88
+    },
+    {
+      "n": 2,
+      "file": "audio/chuusha/q44/kekkou/clip02_sakura.mp3",
+      "sentence": "まだ全て行ったわけではありませんが、結構いろいろな場所に行きました。",
+      "mixed_sentence": "雖然仲未至於全部都去晒，但係我去過結構多唔同地方㗎。",
+      "valid_file_start": 6.675,
+      "valid_file_end": 7.685
+    },
+    {
+      "n": 3,
+      "file": "audio/chuusha/q44/kekkou/clip03_noriko.mp3",
+      "sentence": "まあ、私はスペイン語を少しわかるので、結構楽しめました。",
+      "mixed_sentence": "咁呢，我識少少西班牙文，所以結構享受㗎。",
+      "valid_file_start": 3.19,
+      "valid_file_end": 4.085
+    },
+    {
+      "n": 4,
+      "file": "audio/chuusha/q44/kekkou/clip04_bitesize.mp3",
+      "sentence": "私、週末の夜なら結構時間があります。",
+      "mixed_sentence": "我呢，週末夜晚嘅話，結構有時間㗎。",
+      "valid_file_start": 2.93,
+      "valid_file_end": 4.015
+    },
+    {
+      "n": 5,
+      "file": "audio/chuusha/q44/kekkou/clip05_tomo.mp3",
+      "sentence": "結構昔からある法律なんですけど、国民の休日っていうふうに言われる休みです。",
+      "mixed_sentence": "呢條法律其實已經有咗結構耐㗎喇，即係叫做「國民之休日」嘅假期。",
+      "valid_file_start": 0.655,
+      "valid_file_end": 1.885
+    }
+  ]
+}

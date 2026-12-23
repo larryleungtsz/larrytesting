@@ -1,0 +1,56 @@
+{
+  "quiz_id": "q49-kekkou-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "駐車場から結構離れてますね",
+  "chunk": {
+    "id": 2,
+    "text": "結構",
+    "name": "結構",
+    "roman": "kekkou",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/chuusha/kekkou-combined.png",
+  "image_size": {
+    "width": 1344,
+    "height": 756
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "配紅布帶、兩條橫木齒嘅淺木色日式木造夾腳拖鞋",
+      "sounding": "屐",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 32.7,
+        "top": 11.5,
+        "width": 34.8,
+        "height": 35.2,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "鋪滿士多啤梨、插彩色小蠟燭嘅圓形白色忌廉生日甜品",
+      "sounding": "糕",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 23.7,
+        "top": 9.2,
+        "width": 52.5,
+        "height": 75.8,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

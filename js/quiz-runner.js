@@ -982,12 +982,102 @@
   }
 
 
+  function hotspotPolygonPoints(hotspot) {
+    if (!hotspot || typeof hotspot !== 'object') return null;
+    var raw = hotspot.points || hotspot.vertices || hotspot.polygon;
+    if (!Array.isArray(raw) || raw.length < 3) return null;
+    var out = [];
+    for (var i = 0; i < raw.length; i++) {
+      var item = raw[i];
+      var x;
+      var y;
+      if (Array.isArray(item) && item.length >= 2) {
+        x = Number(item[0]);
+        y = Number(item[1]);
+      } else if (item && typeof item === 'object') {
+        x = Number(item.x);
+        y = Number(item.y);
+      } else {
+        return null;
+      }
+      if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+      out.push([x, y]);
+    }
+    return out;
+  }
+
+  function pointOnSegment(point, a, b) {
+    var cross = (point.y - a[1]) * (b[0] - a[0]) - (point.x - a[0]) * (b[1] - a[1]);
+    if (Math.abs(cross) > 1e-7) return false;
+    var dot = (point.x - a[0]) * (b[0] - a[0]) + (point.y - a[1]) * (b[1] - a[1]);
+    if (dot < -1e-7) return false;
+    var len2 = (b[0] - a[0]) * (b[0] - a[0]) + (b[1] - a[1]) * (b[1] - a[1]);
+    return dot - len2 <= 1e-7;
+  }
+
+  function pointInPolygon(point, points) {
+    if (!point || !points || points.length < 3) return false;
+    var inside = false;
+    for (var i = 0, j = points.length - 1; i < points.length; j = i++) {
+      var a = points[j];
+      var b = points[i];
+      if (pointOnSegment(point, a, b)) return true;
+      var intersect = ((a[1] > point.y) !== (b[1] > point.y)) &&
+        (point.x < (b[0] - a[0]) * (point.y - a[1]) / ((b[1] - a[1]) || 1e-12) + a[0]);
+      if (intersect) inside = !inside;
+    }
+    return inside;
+  }
+
+  function copyHotspot(hotspot) {
+    if (!hotspot || typeof hotspot !== 'object') return null;
+    var points = hotspotPolygonPoints(hotspot);
+    if (points) {
+      return { shape: 'polygon', unit: hotspot.unit || 'percent', points: points };
+    }
+    var left = Number(hotspot.left);
+    var top = Number(hotspot.top);
+    var width = Number(hotspot.width);
+    var height = Number(hotspot.height);
+    if (![left, top, width, height].every(function (n) { return Number.isFinite(n); })) return null;
+    if (width <= 0 || height <= 0) return null;
+    return { left: left, top: top, width: width, height: height, unit: hotspot.unit || 'percent' };
+  }
+
+  function paintHotspotShape(wrap, hotspot, className) {
+    if (!wrap || !hotspot) return null;
+    var points = hotspotPolygonPoints(hotspot);
+    if (points) {
+      var svg = document.createElementNS
+        ? document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+        : document.createElement('svg');
+      svg.setAttribute('class', className + ' hotspot-polygon');
+      svg.setAttribute('viewBox', '0 0 100 100');
+      svg.setAttribute('preserveAspectRatio', 'none');
+      svg.setAttribute('aria-hidden', 'true');
+      var polygon = document.createElementNS
+        ? document.createElementNS('http://www.w3.org/2000/svg', 'polygon')
+        : document.createElement('polygon');
+      polygon.setAttribute('points', points.map(function (pt) { return pt[0] + ',' + pt[1]; }).join(' '));
+      svg.appendChild(polygon);
+      wrap.appendChild(svg);
+      return svg;
+    }
+    if (hotspot.left == null || hotspot.top == null || hotspot.width == null || hotspot.height == null) return null;
+    var box = el('div', className);
+    box.style.left = hotspot.left + '%';
+    box.style.top = hotspot.top + '%';
+    box.style.width = hotspot.width + '%';
+    box.style.height = hotspot.height + '%';
+    wrap.appendChild(box);
+    return box;
+  }
+
   function hitTest(imgEl, evt, hotspot) {
     const rect = imgEl.getBoundingClientRect();
     const x = ((evt.clientX - rect.left) / rect.width) * 100;
     const y = ((evt.clientY - rect.top) / rect.height) * 100;
-    const l = hotspot.left, t = hotspot.top, w = hotspot.width, h = hotspot.height;
-    return x >= l && x <= l + w && y >= t && y <= t + h;
+    return pointInHotspot({ x: x, y: y }, hotspot);
   }
 
   /**
@@ -1194,6 +1284,8 @@
 
   function pointInHotspot(point, hotspot) {
     if (!point || !hotspot) return false;
+    var points = hotspotPolygonPoints(hotspot);
+    if (points) return pointInPolygon(point, points);
     return (
       point.x >= hotspot.left &&
       point.x <= hotspot.left + hotspot.width &&
@@ -2361,16 +2453,7 @@
       if (!slide || !slide.type) return;
       if (slide.type === 'palace_hotspot_preview') {
         var rawHs = slide.hotspot || (slide.locus && slide.locus.hotspot) || null;
-        var previewHotspot = null;
-        if (rawHs && rawHs.left != null && rawHs.top != null && rawHs.width != null && rawHs.height != null) {
-          previewHotspot = {
-            left: Number(rawHs.left),
-            top: Number(rawHs.top),
-            width: Number(rawHs.width),
-            height: Number(rawHs.height),
-            unit: rawHs.unit || 'percent',
-          };
-        }
+        var previewHotspot = copyHotspot(rawHs);
         var previewInstruction = CONCEPT_BUBBLES_PREVIEW_INSTRUCTION;
         if (slide.instruction_shown === false) previewInstruction = '';
         else if (slide.instruction != null && String(slide.instruction) !== '') previewInstruction = String(slide.instruction);
@@ -4884,16 +4967,7 @@
     list.forEach(function (item) {
       if (!item) return;
       var hs = item.hotspot && typeof item.hotspot === 'object' ? item.hotspot : null;
-      var rect = null;
-      if (hs && hs.left != null && hs.top != null && hs.width != null && hs.height != null) {
-        rect = {
-          left: Number(hs.left),
-          top: Number(hs.top),
-          width: Number(hs.width),
-          height: Number(hs.height),
-          unit: 'percent',
-        };
-      }
+      var rect = copyHotspot(hs);
       var onward = item.on_correct != null ? String(item.on_correct) : '';
       prompts.push({
         id: item.id != null ? String(item.id) : '',
@@ -4927,16 +5001,7 @@
    */
   function combinedSoundingObjectSlides(quiz) {
     var hs = quiz && quiz.hotspot && typeof quiz.hotspot === 'object' ? quiz.hotspot : null;
-    var rect = null;
-    if (hs && hs.left != null && hs.top != null && hs.width != null && hs.height != null) {
-      rect = {
-        left: Number(hs.left),
-        top: Number(hs.top),
-        width: Number(hs.width),
-        height: Number(hs.height),
-        unit: 'percent',
-      };
-    }
+    var rect = copyHotspot(hs);
     var grading = quiz && quiz.grading && typeof quiz.grading === 'object' ? quiz.grading : {};
     var fail = grading.on_fail_message != null && String(grading.on_fail_message) !== ''
       ? String(grading.on_fail_message)
@@ -7948,14 +8013,7 @@
       }
 
       function paintBox(hotspot, className) {
-        if (!hotspot) return null;
-        var box = el('div', className);
-        box.style.left = hotspot.left + '%';
-        box.style.top = hotspot.top + '%';
-        box.style.width = hotspot.width + '%';
-        box.style.height = hotspot.height + '%';
-        wrap.appendChild(box);
-        return box;
+        return paintHotspotShape(wrap, hotspot, className);
       }
 
       function showHint(hotspot) {
@@ -8085,14 +8143,7 @@
       }
 
       function paintBox(boxHotspot, className) {
-        if (!boxHotspot) return null;
-        var box = el('div', className);
-        box.style.left = boxHotspot.left + '%';
-        box.style.top = boxHotspot.top + '%';
-        box.style.width = boxHotspot.width + '%';
-        box.style.height = boxHotspot.height + '%';
-        wrap.appendChild(box);
-        return box;
+        return paintHotspotShape(wrap, boxHotspot, className);
       }
 
       function showHint(boxHotspot) {
@@ -8681,13 +8732,7 @@
         }
 
         function paintBox(hotspot, className) {
-          const box = el('div', className);
-          box.style.left = hotspot.left + '%';
-          box.style.top = hotspot.top + '%';
-          box.style.width = hotspot.width + '%';
-          box.style.height = hotspot.height + '%';
-          wrap.appendChild(box);
-          return box;
+          return paintHotspotShape(wrap, hotspot, className);
         }
 
         img.addEventListener('click', (evt) => {
@@ -8784,13 +8829,7 @@
                 (quiz.feedback || {}).on_wrong === 'show_correct'
               )
             ) {
-              overlay = el('div', 'hotspot-hint');
-              const hs = slide.hotspot;
-              overlay.style.left = hs.left + '%';
-              overlay.style.top = hs.top + '%';
-              overlay.style.width = hs.width + '%';
-              overlay.style.height = hs.height + '%';
-              wrap.appendChild(overlay);
+              overlay = paintHotspotShape(wrap, slide.hotspot, 'hotspot-hint');
             }
           }
         });
@@ -9860,14 +9899,7 @@
         previewImg.setAttribute('alt', '');
         previewWrap.appendChild(previewImg);
         var previewHs = slide.hotspot;
-        if (previewHs && previewHs.width != null && previewHs.height != null) {
-          var previewBox = el('div', 'hotspot-hint q43-hotspot');
-          previewBox.style.left = previewHs.left + '%';
-          previewBox.style.top = previewHs.top + '%';
-          previewBox.style.width = previewHs.width + '%';
-          previewBox.style.height = previewHs.height + '%';
-          previewWrap.appendChild(previewBox);
-        }
+        if (previewHs) paintHotspotShape(previewWrap, previewHs, 'hotspot-hint q43-hotspot');
         body.appendChild(previewWrap);
         var previewNext = el('button', 'btn btn-primary q43-next', slide.button || CONCEPT_BUBBLES_PREVIEW_BUTTON);
         previewNext.type = 'button';
@@ -10195,6 +10227,9 @@
     COMBINED_IMAGE_NEXT_LABEL: COMBINED_IMAGE_NEXT_LABEL,
     COMBINED_IMAGE_REVEAL_MS: COMBINED_IMAGE_REVEAL_MS,
     gradeCombinedImageTap: gradeCombinedImageTap,
+    pointInHotspot: pointInHotspot,
+    copyHotspot: copyHotspot,
+    hotspotPolygonPoints: hotspotPolygonPoints,
     soundingMnemonicCombinedSlides: soundingMnemonicCombinedSlides,
     sampleNativeMeaningToMeaningObject: sampleNativeMeaningToMeaningObject,
     nativeMeaningToMeaningObjectSlides: nativeMeaningToMeaningObjectSlides,

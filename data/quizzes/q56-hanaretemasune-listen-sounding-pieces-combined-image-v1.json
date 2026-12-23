@@ -1,0 +1,81 @@
+{
+  "quiz_id": "q56-hanaretemasune-listen-sounding-pieces-combined-image-v1",
+  "objective": "listen_sounding_pieces_combined_image",
+  "q_number": "Q56",
+  "level": 1,
+  "variant": 1,
+  "sentence": "駐車場から結構離れてますね",
+  "passage_slug": "chuushajou-kara-kekkou-hanaretemasune",
+  "chunk": {
+    "id": 3,
+    "text": "離れてますね",
+    "name": "離れてますね",
+    "roman": "hanaretemasune",
+    "show_on_question": false
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/chuusha/hanaretemasune/chunk-hanaretemasune.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "slide": 2,
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "蝦奶梨地麻薯泥",
+      "distractors": [
+        "廚沙蕉卡喇",
+        "屐糕",
+        "哥拳"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 3,
+      "type": "sounding_piece",
+      "pieces": [
+        "蝦",
+        "奶",
+        "梨",
+        "地",
+        "麻薯",
+        "泥"
+      ],
+      "options": [
+        "一隻彎身、連殼帶尾同兩條長鬚嘅橙紅色熟海產。",
+        "裝滿純白飲品、配矽膠吸嘴同淺藍膠環嘅圓身透明玻璃樽。",
+        "一個上窄下闊、頂端帶短啡木蒂嘅青黃色圓潤清甜生果。",
+        "銅色半圓彎架連底座上、藍海綠洲球面嘅轉動世界球形模型。",
+        "白雪雪、沾滿白色乾粉、咬開見紫紅紅豆餡嘅圓形煙韌糯米糰。",
+        "一嚿濕漉漉、黏稠起粒嘅深啡色濕土。"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 4,
+      "type": "select_image",
+      "instruction": "揀啱圖",
+      "correct": "images/chuusha/hanaretemasune-combined.png",
+      "distractors": [
+        "images/chuusha/chuushajou-kara-combined.png",
+        "images/chuusha/kekkou-combined.png",
+        "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/goku-combined-v1.jpeg",
+        "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/semai-combined-v1.jpeg",
+        "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/roji-no-combined-v2.jpeg",
+        "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/oku-ni-combined-v2.jpeg",
+        "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/62f8708a725cee0907e15bef7fdf75b3e807f4e9/images/hissori-to-combined-v2.jpeg",
+        "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/2547574ef92cd0cb0258e42a6d2847a147ab81c5/images/aru-combined.jpg",
+        "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/mise-de-combined-v2.jpeg"
+      ],
+      "shuffle": true,
+      "submit_button": false
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

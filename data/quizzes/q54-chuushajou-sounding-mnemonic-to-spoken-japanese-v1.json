@@ -1,0 +1,26 @@
+{
+  "quiz_id": "q54-chuushajou-sounding-mnemonic-to-spoken-japanese-v1",
+  "objective": "sounding_mnemonic_to_spoken_japanese",
+  "q_number": "Q54",
+  "level": 1,
+  "variant": 1,
+  "sentence": "駐車場から結構離れてますね",
+  "passage_slug": "chuushajou-kara-kekkou-hanaretemasune",
+  "chunk": {
+    "id": 1,
+    "text": "駐車場から",
+    "name": "駐車場から",
+    "audio_url": "audio/chuusha/chuushajou/chunk-chuushajou-kara.mp3"
+  },
+  "prompt": "廚沙蕉卡喇",
+  "instruction": "請讀出對應既日文",
+  "spoken_target": "駐車場から",
+  "pages": [
+    {
+      "page": 1,
+      "kind": "sounding_mnemonic_prompt_and_record",
+      "prompt": "廚沙蕉卡喇",
+      "instruction": "請讀出對應既日文"
+    }
+  ]
+}

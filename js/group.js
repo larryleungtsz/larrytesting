@@ -19,31 +19,45 @@
       : Promise.resolve();
   const CACHE = '20261223v2';
   const chunkParamEarly = params.get('chunk');
-  const manifestUrl = chunkParamEarly === '4'
-    ? 'data/manifest-okuni.json?v=20261223v2'
-    : chunkParamEarly === '3'
-      ? 'data/manifest-rojino.json?v=20261223v2'
+  const chuushaGroup = slug === 'chuushajou-kara-kekkou-hanaretemasune';
+  const manifestUrl = chuushaGroup
+    ? (chunkParamEarly === '3'
+      ? 'data/manifest-hanaretemasune.json?v=20261223chuusha'
       : chunkParamEarly === '2'
-        ? 'data/manifest-semai.json?v=20261223v2'
-        : 'data/manifest.json?v=20261223v2';
-  const [groupsRes, manifestRes, gokuManifestRes, semaiManifestRes, rojinoManifestRes, okuniManifestRes, scheduleRes] = await Promise.all([
+        ? 'data/manifest-kekkou.json?v=20261223chuusha'
+        : 'data/manifest-chuushajou.json?v=20261223chuusha')
+    : (chunkParamEarly === '4'
+      ? 'data/manifest-okuni.json?v=20261223v2'
+      : chunkParamEarly === '3'
+        ? 'data/manifest-rojino.json?v=20261223v2'
+        : chunkParamEarly === '2'
+          ? 'data/manifest-semai.json?v=20261223v2'
+          : 'data/manifest.json?v=20261223v2');
+  const manifestFetches = chuushaGroup
+    ? [
+        fetch('data/manifest-chuushajou.json?v=20261223chuusha'),
+        fetch('data/manifest-kekkou.json?v=20261223chuusha'),
+        fetch('data/manifest-hanaretemasune.json?v=20261223chuusha'),
+      ]
+    : [
+        fetch('data/manifest.json?v=20261223v2'),
+        fetch('data/manifest-semai.json?v=20261223v2'),
+        fetch('data/manifest-rojino.json?v=20261223v2'),
+        fetch('data/manifest-okuni.json?v=20261223v2'),
+      ];
+  const [groupsRes, manifestRes, scheduleRes] = await Promise.all([
     fetch('data/groups.json'),
     fetch(manifestUrl),
-    fetch('data/manifest.json?v=20261223v2'),
-    fetch('data/manifest-semai.json?v=20261223v2'),
-    fetch('data/manifest-rojino.json?v=20261223v2'),
-    fetch('data/manifest-okuni.json?v=20261223v2'),
     fetch('data/schedule.json?v=20261221semai'),
     syncReady,
   ]);
+  const practiceManifestResponses = await Promise.all(manifestFetches);
   const groupsData = await groupsRes.json();
   const manifest = await manifestRes.json();
-  const practiceManifests = {
-    1: await gokuManifestRes.json(),
-    2: await semaiManifestRes.json(),
-    3: await rojinoManifestRes.json(),
-    4: await okuniManifestRes.json(),
-  };
+  const practiceManifests = {};
+  for (let i = 0; i < practiceManifestResponses.length; i++) {
+    practiceManifests[i + 1] = await practiceManifestResponses[i].json();
+  }
   const schedule = await scheduleRes.json();
   const group = (groupsData.groups || []).find((g) => g.slug === slug);
   if (!group) {
@@ -54,8 +68,10 @@
   const passageTitle = group.title || group.sentence;
   const chunkParam = params.get('chunk');
   const practiceChunkId = chunkParam == null || chunkParam === '' ? 1 : (chunkParam | 0);
-  const practiceChunkLabel =
-    practiceChunkId === 4 ? '奥に' : practiceChunkId === 3 ? '路地の' : practiceChunkId === 2 ? '狭い' : practiceChunkId === 1 ? '極く' : '';
+  const practiceChunkRow = (group.chunks || []).find(function (chunk) {
+    return chunk && (chunk.id | 0) === practiceChunkId;
+  });
+  const practiceChunkLabel = practiceChunkRow && practiceChunkRow.text ? String(practiceChunkRow.text) : '';
   const SOUNDING_HEADING = 'Sounding → 詞寫法';
   const WRITING_TO_SOUNDING_HEADING = '詞寫法 → Sounding';
   const FORM_FAMILIARITY_HEADING = '詞形熟悉';
@@ -189,7 +205,12 @@
       .filter((id) => id != null && id !== '')
   );
 
-  if (practiceChunkId !== 1 && practiceChunkId !== 2 && practiceChunkId !== 3 && practiceChunkId !== 4) {
+  const practiceChunkIds = (group.chunks || [])
+    .map(function (chunk) { return chunk && chunk.id; })
+    .filter(function (id) { return id != null && id !== ''; })
+    .map(function (id) { return id | 0; })
+    .filter(function (id) { return !!practiceManifests[id]; });
+  if (practiceChunkIds.indexOf(practiceChunkId) === -1) {
     titleEl.textContent = '找不到 chunk';
     return;
   }
@@ -205,7 +226,7 @@
   const admittedPracticeIds =
     typeof Schedule.admittedPracticeChunkIds === 'function'
       ? Schedule.admittedPracticeChunkIds(
-          [1, 2, 3, 4],
+          practiceChunkIds,
           quizzesForPracticeChunkId,
           function (chunkId) {
             return typeof Progress.getPracticeSlot === 'function'
