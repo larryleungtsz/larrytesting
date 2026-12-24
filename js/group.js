@@ -770,8 +770,46 @@
     }
   }
 
+  const HANARETEMASUNE_CACHE = '20261224hana';
+
+  function replacedHanaretemasuneAsset(url) {
+    const value = String(url || '');
+    if (!value || value.indexOf('?') !== -1) return false;
+    return (
+      value.indexOf('audio/chuusha/hanaretemasune/') !== -1 ||
+      value.indexOf('audio/chuusha/q10/hanaretemasune-') !== -1 ||
+      value.indexOf('audio/chuusha/q33/hanaretemasune/') !== -1 ||
+      value.indexOf('audio/chuusha/q44/hanaretemasune/') !== -1 ||
+      value.indexOf('images/chuusha/hanaretemasune-combined.png') !== -1
+    );
+  }
+
+  function cacheBustReplacedHanaretemasuneAssets(node) {
+    if (!node || typeof node !== 'object') return node;
+    if (Array.isArray(node)) {
+      for (let i = 0; i < node.length; i++) {
+        if (typeof node[i] === 'string' && replacedHanaretemasuneAsset(node[i])) {
+          node[i] = node[i] + '?v=' + HANARETEMASUNE_CACHE;
+        } else {
+          cacheBustReplacedHanaretemasuneAssets(node[i]);
+        }
+      }
+      return node;
+    }
+    Object.keys(node).forEach(function (key) {
+      const value = node[key];
+      if (typeof value === 'string' && replacedHanaretemasuneAsset(value)) {
+        node[key] = value + '?v=' + HANARETEMASUNE_CACHE;
+      } else if (value && typeof value === 'object') {
+        cacheBustReplacedHanaretemasuneAssets(value);
+      }
+    });
+    return node;
+  }
+
   function quizCacheQuery(meta) {
     const file = meta && meta.file ? String(meta.file) : '';
+    if (file.indexOf('hanaretemasune') !== -1) return '?v=' + HANARETEMASUNE_CACHE;
     if (
       file.indexOf('meaning-object-') !== -1 ||
       file.indexOf('q43-concept-bubbles-') !== -1 ||
@@ -891,7 +929,9 @@
     }
     const item = queue[0];
     if (activeSession && !item.fixture) activeSession.startQuiz(item.meta);
-    const quiz = item.quiz || await (await fetch(item.meta.file + quizCacheQuery(item.meta))).json();
+    const quiz = cacheBustReplacedHanaretemasuneAssets(
+      item.quiz || await (await fetch(item.meta.file + quizCacheQuery(item.meta))).json()
+    );
     showRunningTitle(quiz);
     if (document.body && document.body.classList) {
       if (quiz && quiz.objective === 'sounding_object_description_to_sounding_split') {

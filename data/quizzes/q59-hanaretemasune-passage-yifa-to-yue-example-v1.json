@@ -33,9 +33,9 @@
       "correct_pool": [
         {
           "id": "E1",
-          "original_yue": "個營地離市區都幾遠喎，我哋早啲出發好啲。",
-          "cleaned_yue": "個營地離市區都幾，我哋早啲出發好啲。",
-          "display_yue": "個營地離市區都幾____，我哋早啲出發好啲。",
+          "original_yue": "間新開嘅拉麵舖離地鐵站行過去要二十分鐘，真係遠喎。",
+          "cleaned_yue": "間新開嘅拉麵舖離地鐵站行過去要二十分鐘，真係。",
+          "display_yue": "間新開嘅拉麵舖離地鐵站行過去要二十分鐘，真係____。",
           "display_status": "ok",
           "blank_occurrences": 1,
           "blank_short": "遠喎",
@@ -45,9 +45,9 @@
         },
         {
           "id": "E2",
-          "original_yue": "新開嗰間超市比舊嗰間遠喎，買完餸拎返屋企咪好重？",
-          "cleaned_yue": "新開嗰間超市比舊嗰間，買完餸拎返屋企咪好重？",
-          "display_yue": "新開嗰間超市比舊嗰間____，買完餸拎返屋企咪好重？",
+          "original_yue": "睇完張地圖先知，個沙灘離市中心原來咁遠喎，要轉兩程車先去到。",
+          "cleaned_yue": "睇完張地圖先知，個沙灘離市中心原來咁，要轉兩程車先去到。",
+          "display_yue": "睇完張地圖先知，個沙灘離市中心原來咁____，要轉兩程車先去到。",
           "display_status": "ok",
           "blank_occurrences": 1,
           "blank_short": "遠喎",
@@ -57,9 +57,9 @@
         },
         {
           "id": "E3",
-          "original_yue": "頭先睇地圖以為好近，行起上嚟先知真係遠喎，行咗廿分鐘都未到。",
-          "cleaned_yue": "頭先睇地圖以為好近，行起上嚟先知真係，行咗廿分鐘都未到。",
-          "display_yue": "頭先睇地圖以為好近，行起上嚟先知真係____，行咗廿分鐘都未到。",
+          "original_yue": "你個位排到去禮堂最尾，離個舞台好遠喎，睇唔睇得清楚上面呀？",
+          "cleaned_yue": "你個位排到去禮堂最尾，離個舞台好，睇唔睇得清楚上面呀？",
+          "display_yue": "你個位排到去禮堂最尾，離個舞台好____，睇唔睇得清楚上面呀？",
           "display_status": "ok",
           "blank_occurrences": 1,
           "blank_short": "遠喎",

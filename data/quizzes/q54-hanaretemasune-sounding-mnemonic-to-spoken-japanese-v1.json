@@ -12,14 +12,14 @@
     "name": "離れてますね",
     "audio_url": "audio/chuusha/hanaretemasune/chunk-hanaretemasune.mp3"
   },
-  "prompt": "蝦奶梨地麻薯泥",
+  "prompt": "蝦奶梨梯馬書女",
   "instruction": "請讀出對應既日文",
   "spoken_target": "離れてますね",
   "pages": [
     {
       "page": 1,
       "kind": "sounding_mnemonic_prompt_and_record",
-      "prompt": "蝦奶梨地麻薯泥",
+      "prompt": "蝦奶梨梯馬書女",
       "instruction": "請讀出對應既日文"
     }
   ]

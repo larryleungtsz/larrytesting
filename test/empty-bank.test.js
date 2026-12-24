@@ -1052,6 +1052,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
   const groupJs = read('js/group.js');
   assert.ok(groupJs.indexOf('manifest.quizzes') !== -1);
   assert.ok(groupJs.indexOf('fetch(item.meta.file + quizCacheQuery(item.meta))') !== -1);
+  assert.ok(groupJs.indexOf("if (file.indexOf('hanaretemasune') !== -1) return '?v=' + HANARETEMASUNE_CACHE;") !== -1);
   assert.ok(groupJs.indexOf('readdir') === -1);
   assert.ok(groupJs.indexOf('data/quizzes') === -1);
   const runner = read('js/quiz-runner.js');
