@@ -61,7 +61,11 @@
         "images/bbq/minna-combined.png",
         "images/bbq/kyouwa-combined.png",
         "images/bbq/tadano-combined.png",
-        "images/bbq/bbq-combined.png"
+        "images/bbq/bbq-combined.png",
+        "images/chuusha/chuushajou-kara-combined.png",
+        "images/chuusha/kekkou-combined.png",
+        "images/chuusha/hanaretemasune-combined.png",
+        "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/goku-combined-v1.jpeg"
       ],
       "shuffle": true,
       "submit_button": false
