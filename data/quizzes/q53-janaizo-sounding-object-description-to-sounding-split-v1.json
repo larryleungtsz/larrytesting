@@ -1,0 +1,64 @@
+{
+  "quiz_id": "q53-janaizo-sounding-object-description-to-sounding-split-v1",
+  "objective": "sounding_object_description_to_sounding_split",
+  "q_number": "Q53",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "passage_slug": "iika-minna-kyouwa-tadano-bbq-janaizo",
+  "chunk": {
+    "id": 6,
+    "text": "じゃないぞ",
+    "name": "じゃないぞ",
+    "roman": "janaizo",
+    "show_on_question": false
+  },
+  "correct": "渣梨椅座",
+  "distractor_count": 3,
+  "distractor_pool": [
+    {
+      "chunk": "いいか",
+      "chunk_id": 1,
+      "text": "椅衣卡"
+    },
+    {
+      "chunk": "みんな",
+      "chunk_id": 2,
+      "text": "麵銀梨"
+    },
+    {
+      "chunk": "今日は",
+      "chunk_id": 3,
+      "text": "橋烏蝦"
+    },
+    {
+      "chunk": "ただの",
+      "chunk_id": 4,
+      "text": "撻打糯"
+    },
+    {
+      "chunk": "バーベキュー",
+      "chunk_id": 5,
+      "text": "爸啤Q"
+    }
+  ],
+  "slides": [
+    {
+      "slide": 1,
+      "type": "sounding_object_description",
+      "instruction": "",
+      "text": "淺木細椅座面墊住深藍厚座墊，椅旁碟裝咖啡渣，右邊挨住切開青黃梨。",
+      "button": "已經記好"
+    },
+    {
+      "slide": 2,
+      "type": "sounding_split_choice",
+      "instruction": "揀番啱既諧音",
+      "correct": "渣梨椅座",
+      "choice_count": 4,
+      "distractor_count": 3,
+      "shuffle": true,
+      "fail_message": "唔啱"
+    }
+  ]
+}

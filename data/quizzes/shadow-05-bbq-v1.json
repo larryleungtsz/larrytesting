@@ -1,0 +1,22 @@
+{
+  "quiz_id": "shadow-05-bbq-v1",
+  "objective": "tone_shadowing_05",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 5,
+    "text": "バーベキュー"
+  },
+  "slides": [
+    {
+      "type": "audio_shadow",
+      "instruction": "請聽 0.5× 詞塊示範，然後開始錄音跟讀。",
+      "audio": "audio/bbq/bbq/chunk-bbq.mp3",
+      "rate": 0.5
+    }
+  ],
+  "feedback": {
+    "on_complete": "pass"
+  }
+}

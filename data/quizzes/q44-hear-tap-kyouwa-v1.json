@@ -1,0 +1,65 @@
+{
+  "quiz_id": "q44-hear-tap-kyouwa-v1",
+  "q_number": "Q44",
+  "question_title": "聽到就撳",
+  "objective": "hear_and_tap",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 3,
+    "text": "今日は",
+    "name": "今日は"
+  },
+  "instruction": "聽到呢個字就要撳",
+  "target_writing": "今日は",
+  "chunk_audio": "audio/bbq/kyouwa/chunk-kyouwa.mp3",
+  "draw_count": 2,
+  "rates": [
+    1,
+    0.5,
+    0.25
+  ],
+  "items": [
+    {
+      "n": 1,
+      "file": "audio/bbq/q44/kyouwa/clip01_song-baby-can-ride-sadamu-first-child.mp3",
+      "sentence": "1日目はまぁ、あのー、今日はまだ全然っていう感じだった",
+      "mixed_sentence": "第一日嘛，嗰個，今日は仲係完全未…嘅感覺",
+      "valid_file_start": 1.98,
+      "valid_file_end": 2.82
+    },
+    {
+      "n": 2,
+      "file": "audio/bbq/q44/kyouwa/clip02_us-inflation-slows-rate-hike-rare-earth.mp3",
+      "sentence": "あなたのもとに届きます。今日はそのつながりを一つずつ確かめていきます。そこ…",
+      "mixed_sentence": "會送到你手上。今日は會逐一確認嗰個連繫。嗰度…",
+      "valid_file_start": 1.34,
+      "valid_file_end": 2.04
+    },
+    {
+      "n": 3,
+      "file": "audio/bbq/q44/kyouwa/clip03_solidarity-or-copy-paste-postwar-worst-r.mp3",
+      "sentence": "評論の時間です。今日は2026年12月24日",
+      "mixed_sentence": "而家係評論時間。今日は係 2026 年 12 月 24 日",
+      "valid_file_start": 1.07,
+      "valid_file_end": 1.9
+    },
+    {
+      "n": 4,
+      "file": "audio/bbq/q44/kyouwa/clip04_police-impersonation-fraud-1096-billion-.mp3",
+      "sentence": "…の最新ニュースの時間です。今日は2026年12月24日木曜日",
+      "mixed_sentence": "…而家係最新消息時間。今日は係 2026 年 12 月 24 日星期四",
+      "valid_file_start": 1.29,
+      "valid_file_end": 2.05
+    },
+    {
+      "n": 5,
+      "file": "audio/bbq/q44/kyouwa/clip05_7khzoxwj.mp3",
+      "sentence": "で、今日はですね、なぜただ働きをするのか…",
+      "mixed_sentence": "咁，今日はね，點解要做白工呢…",
+      "valid_file_start": 0.69,
+      "valid_file_end": 1.7
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "quiz_id": "q44-hear-tap-bbq-v1",
+  "q_number": "Q44",
+  "question_title": "聽到就撳",
+  "objective": "hear_and_tap",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 5,
+    "text": "バーベキュー",
+    "name": "バーベキュー"
+  },
+  "instruction": "聽到呢個字就要撳",
+  "target_writing": "バーベキュー",
+  "chunk_audio": "audio/bbq/bbq/chunk-bbq.mp3",
+  "draw_count": 2,
+  "rates": [
+    1,
+    0.5,
+    0.25
+  ],
+  "items": [
+    {
+      "n": 1,
+      "file": "audio/bbq/q44/bbq/clip01_0twwb9ja.mp3",
+      "sentence": "身近なバーベキューを例に、電熱について…",
+      "mixed_sentence": "用身邊嘅バーベキュー做例子，講吓熱傳導…",
+      "valid_file_start": 1.02,
+      "valid_file_end": 2.38
+    },
+    {
+      "n": 2,
+      "file": "audio/bbq/q44/bbq/clip02_vqnyocso.mp3",
+      "sentence": "（牛の前足を）丸々1本仕入れたバーベキューイベントでございます。こちらもなかなかですね",
+      "mixed_sentence": "成隻入貨嘅バーベキュー活動嚟㗎。呢個都幾…",
+      "valid_file_start": 1.09,
+      "valid_file_end": 1.96
+    },
+    {
+      "n": 3,
+      "file": "audio/bbq/q44/bbq/clip03_dtscxnxj.mp3",
+      "sentence": "（牛の）前足を1本仕入れたバーベキューイベント第2回でございます",
+      "mixed_sentence": "入咗成隻前腿嘅バーベキュー活動第 2 回嚟㗎",
+      "valid_file_start": 1.12,
+      "valid_file_end": 2.085
+    },
+    {
+      "n": 4,
+      "file": "audio/bbq/q44/bbq/clip04_zuatgxc3.mp3",
+      "sentence": "この島とかね、船で渡って学生たちとバーベキューしに行ったりとかしたことあるけど",
+      "mixed_sentence": "呢啲島呀，坐船過去同啲學生一齊去バーベキュー都試過，不過…",
+      "valid_file_start": 2.94,
+      "valid_file_end": 3.835
+    },
+    {
+      "n": 5,
+      "file": "audio/bbq/q44/bbq/clip05_9r7gulck.mp3",
+      "sentence": "…やられてて、そのね、年に1回、夏季実習の報告会を兼ねた交流会としてバーベキューが行われています。",
+      "mixed_sentence": "…搞緊，嗰個呢，每年一次，作為兼做夏季實習報告會嘅交流會，會搞バーベキュー。",
+      "valid_file_start": 5.86,
+      "valid_file_end": 7.26
+    }
+  ]
+}

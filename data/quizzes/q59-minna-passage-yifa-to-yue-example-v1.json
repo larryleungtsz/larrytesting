@@ -1,0 +1,329 @@
+{
+  "quiz_id": "q59-minna-passage-yifa-to-yue-example-v1",
+  "objective": "passage_yifa_to_yue_example",
+  "q_number": "Q59",
+  "question_title": "譯法 → 揀返廣東話例子",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "passage_slug": "iika-minna-kyouwa-tadano-bbq-janaizo",
+  "chunk": {
+    "id": 2,
+    "text": "みんな",
+    "name": "みんな"
+  },
+  "passage_yifa": "大家",
+  "page_count": 1,
+  "item_spec": {
+    "prompt": "以下邊句例子啱",
+    "learner_facing_prompt": "以下邊句例子啱",
+    "grading": {
+      "on_fail_message": "情況不對",
+      "on_fail_allow_retry": true,
+      "on_fail_do_not_reveal_answers": true
+    }
+  },
+  "pages": [
+    {
+      "sense": "S1",
+      "sense_title": "みんな",
+      "tid": "S1-T1",
+      "yifa_short": "大家",
+      "label": "譯法",
+      "correct_pool": [
+        {
+          "id": "E1",
+          "original_yue": "大家一齊幫手執枱啦。",
+          "cleaned_yue": "一齊幫手執枱啦。",
+          "display_yue": "____一齊幫手執枱啦。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "大家",
+          "blank_match_short": "大家",
+          "blank_mode": "literal",
+          "display_note": null
+        },
+        {
+          "id": "E2",
+          "original_yue": "今日大家準時到就得。",
+          "cleaned_yue": "今日準時到就得。",
+          "display_yue": "今日____準時到就得。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "大家",
+          "blank_match_short": "大家",
+          "blank_mode": "literal",
+          "display_note": null
+        },
+        {
+          "id": "E3",
+          "original_yue": "多謝大家今日抽空過嚟。",
+          "cleaned_yue": "多謝今日抽空過嚟。",
+          "display_yue": "多謝____今日抽空過嚟。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "大家",
+          "blank_match_short": "大家",
+          "blank_mode": "literal",
+          "display_note": null
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw_min": 1,
+        "draw_max": 3,
+        "draw_range": [
+          1,
+          2,
+          3
+        ],
+        "from_pool_size": 3,
+        "locked": false
+      },
+      "distractors": [
+        {
+          "cleaned_yue": "，呢條路好滑，行慢啲。",
+          "original_yue": "聽住啊，呢條路好滑，行慢啲。",
+          "display_yue": "____，呢條路好滑，行慢啲。",
+          "source_chunk": "いいか",
+          "source_yifa": "聽住啊",
+          "source_eid": "iika-E1"
+        },
+        {
+          "cleaned_yue": "各位，集合時間改咗喎。",
+          "original_yue": "聽住啊各位，集合時間改咗喎。",
+          "display_yue": "____各位，集合時間改咗喎。",
+          "source_chunk": "いいか",
+          "source_yifa": "聽住啊",
+          "source_eid": "iika-E2"
+        },
+        {
+          "cleaned_yue": "，考完試先好撳電話。",
+          "original_yue": "聽住啊，考完試先好撳電話。",
+          "display_yue": "____，考完試先好撳電話。",
+          "source_chunk": "いいか",
+          "source_yifa": "聽住啊",
+          "source_eid": "iika-E3"
+        },
+        {
+          "cleaned_yue": "天氣好熱，記得出街帶水。",
+          "original_yue": "今日天氣好熱，記得出街帶水。",
+          "display_yue": "____天氣好熱，記得出街帶水。",
+          "source_chunk": "今日は",
+          "source_yifa": "今日",
+          "source_eid": "kyouwa-E1"
+        },
+        {
+          "cleaned_yue": "我早走一陣，聽日先補。",
+          "original_yue": "今日我早走一陣，聽日先補。",
+          "display_yue": "____我早走一陣，聽日先補。",
+          "source_chunk": "今日は",
+          "source_yifa": "今日",
+          "source_eid": "kyouwa-E2"
+        },
+        {
+          "cleaned_yue": "係佢生日，我哋準備咗個蛋糕。",
+          "original_yue": "今日係佢生日，我哋準備咗個蛋糕。",
+          "display_yue": "____係佢生日，我哋準備咗個蛋糕。",
+          "source_chunk": "今日は",
+          "source_yifa": "今日",
+          "source_eid": "kyouwa-E3"
+        },
+        {
+          "cleaned_yue": "呢次唔係練習，係正式比賽。",
+          "original_yue": "呢次唔係淨係普通練習，係正式比賽。",
+          "display_yue": "呢次唔係____練習，係正式比賽。",
+          "source_chunk": "ただの",
+          "source_yifa": "淨係普通",
+          "source_eid": "tadano-E1"
+        },
+        {
+          "cleaned_yue": "你當佢同事？其實佢係負責人。",
+          "original_yue": "你當佢淨係普通同事？其實佢係負責人。",
+          "display_yue": "你當佢____同事？其實佢係負責人。",
+          "source_chunk": "ただの",
+          "source_yifa": "淨係普通",
+          "source_eid": "tadano-E2"
+        },
+        {
+          "cleaned_yue": "以為便當，打開先知有驚喜。",
+          "original_yue": "以為淨係普通便當，打開先知有驚喜。",
+          "display_yue": "以為____便當，打開先知有驚喜。",
+          "source_chunk": "ただの",
+          "source_yifa": "淨係普通",
+          "source_eid": "tadano-E3"
+        },
+        {
+          "cleaned_yue": "週末去公園搞，記帶炭同夾。",
+          "original_yue": "週末去公園搞燒烤，記帶炭同夾。",
+          "display_yue": "週末去公園搞____，記帶炭同夾。",
+          "source_chunk": "バーベキュー",
+          "source_yifa": "燒烤",
+          "source_eid": "bbq-E1"
+        },
+        {
+          "cleaned_yue": "今晚屋企天台有，你嚟唔嚟？",
+          "original_yue": "今晚屋企天台有燒烤，你嚟唔嚟？",
+          "display_yue": "今晚屋企天台有____，你嚟唔嚟？",
+          "source_chunk": "バーベキュー",
+          "source_yifa": "燒烤",
+          "source_eid": "bbq-E2"
+        },
+        {
+          "cleaned_yue": "呢次啲肉特別多，唔使自己買。",
+          "original_yue": "呢次燒烤啲肉特別多，唔使自己買。",
+          "display_yue": "呢次____啲肉特別多，唔使自己買。",
+          "source_chunk": "バーベキュー",
+          "source_yifa": "燒烤",
+          "source_eid": "bbq-E3"
+        },
+        {
+          "cleaned_yue": "以為得咁簡單，其實。",
+          "original_yue": "以為得咁簡單，其實唔係咋。",
+          "display_yue": "以為得咁簡單，其實____。",
+          "source_chunk": "じゃないぞ",
+          "source_yifa": "唔係咋",
+          "source_eid": "janaizo-E1"
+        },
+        {
+          "cleaned_yue": "你當玩吓就算就。",
+          "original_yue": "你當玩吓就算就唔係咋。",
+          "display_yue": "你當玩吓就算就____。",
+          "source_chunk": "じゃないぞ",
+          "source_yifa": "唔係咋",
+          "source_eid": "janaizo-E2"
+        },
+        {
+          "cleaned_yue": "呢個秘密計劃隨便講。",
+          "original_yue": "呢個秘密計劃隨便講唔係咋。",
+          "display_yue": "呢個秘密計劃隨便講____。",
+          "source_chunk": "じゃないぞ",
+          "source_yifa": "唔係咋",
+          "source_eid": "janaizo-E3"
+        }
+      ],
+      "distractor_pool": [
+        {
+          "cleaned_yue": "，呢條路好滑，行慢啲。",
+          "original_yue": "聽住啊，呢條路好滑，行慢啲。",
+          "display_yue": "____，呢條路好滑，行慢啲。",
+          "source_chunk": "いいか",
+          "source_yifa": "聽住啊",
+          "source_eid": "iika-E1"
+        },
+        {
+          "cleaned_yue": "各位，集合時間改咗喎。",
+          "original_yue": "聽住啊各位，集合時間改咗喎。",
+          "display_yue": "____各位，集合時間改咗喎。",
+          "source_chunk": "いいか",
+          "source_yifa": "聽住啊",
+          "source_eid": "iika-E2"
+        },
+        {
+          "cleaned_yue": "，考完試先好撳電話。",
+          "original_yue": "聽住啊，考完試先好撳電話。",
+          "display_yue": "____，考完試先好撳電話。",
+          "source_chunk": "いいか",
+          "source_yifa": "聽住啊",
+          "source_eid": "iika-E3"
+        },
+        {
+          "cleaned_yue": "天氣好熱，記得出街帶水。",
+          "original_yue": "今日天氣好熱，記得出街帶水。",
+          "display_yue": "____天氣好熱，記得出街帶水。",
+          "source_chunk": "今日は",
+          "source_yifa": "今日",
+          "source_eid": "kyouwa-E1"
+        },
+        {
+          "cleaned_yue": "我早走一陣，聽日先補。",
+          "original_yue": "今日我早走一陣，聽日先補。",
+          "display_yue": "____我早走一陣，聽日先補。",
+          "source_chunk": "今日は",
+          "source_yifa": "今日",
+          "source_eid": "kyouwa-E2"
+        },
+        {
+          "cleaned_yue": "係佢生日，我哋準備咗個蛋糕。",
+          "original_yue": "今日係佢生日，我哋準備咗個蛋糕。",
+          "display_yue": "____係佢生日，我哋準備咗個蛋糕。",
+          "source_chunk": "今日は",
+          "source_yifa": "今日",
+          "source_eid": "kyouwa-E3"
+        },
+        {
+          "cleaned_yue": "呢次唔係練習，係正式比賽。",
+          "original_yue": "呢次唔係淨係普通練習，係正式比賽。",
+          "display_yue": "呢次唔係____練習，係正式比賽。",
+          "source_chunk": "ただの",
+          "source_yifa": "淨係普通",
+          "source_eid": "tadano-E1"
+        },
+        {
+          "cleaned_yue": "你當佢同事？其實佢係負責人。",
+          "original_yue": "你當佢淨係普通同事？其實佢係負責人。",
+          "display_yue": "你當佢____同事？其實佢係負責人。",
+          "source_chunk": "ただの",
+          "source_yifa": "淨係普通",
+          "source_eid": "tadano-E2"
+        },
+        {
+          "cleaned_yue": "以為便當，打開先知有驚喜。",
+          "original_yue": "以為淨係普通便當，打開先知有驚喜。",
+          "display_yue": "以為____便當，打開先知有驚喜。",
+          "source_chunk": "ただの",
+          "source_yifa": "淨係普通",
+          "source_eid": "tadano-E3"
+        },
+        {
+          "cleaned_yue": "週末去公園搞，記帶炭同夾。",
+          "original_yue": "週末去公園搞燒烤，記帶炭同夾。",
+          "display_yue": "週末去公園搞____，記帶炭同夾。",
+          "source_chunk": "バーベキュー",
+          "source_yifa": "燒烤",
+          "source_eid": "bbq-E1"
+        },
+        {
+          "cleaned_yue": "今晚屋企天台有，你嚟唔嚟？",
+          "original_yue": "今晚屋企天台有燒烤，你嚟唔嚟？",
+          "display_yue": "今晚屋企天台有____，你嚟唔嚟？",
+          "source_chunk": "バーベキュー",
+          "source_yifa": "燒烤",
+          "source_eid": "bbq-E2"
+        },
+        {
+          "cleaned_yue": "呢次啲肉特別多，唔使自己買。",
+          "original_yue": "呢次燒烤啲肉特別多，唔使自己買。",
+          "display_yue": "呢次____啲肉特別多，唔使自己買。",
+          "source_chunk": "バーベキュー",
+          "source_yifa": "燒烤",
+          "source_eid": "bbq-E3"
+        },
+        {
+          "cleaned_yue": "以為得咁簡單，其實。",
+          "original_yue": "以為得咁簡單，其實唔係咋。",
+          "display_yue": "以為得咁簡單，其實____。",
+          "source_chunk": "じゃないぞ",
+          "source_yifa": "唔係咋",
+          "source_eid": "janaizo-E1"
+        },
+        {
+          "cleaned_yue": "你當玩吓就算就。",
+          "original_yue": "你當玩吓就算就唔係咋。",
+          "display_yue": "你當玩吓就算就____。",
+          "source_chunk": "じゃないぞ",
+          "source_yifa": "唔係咋",
+          "source_eid": "janaizo-E2"
+        },
+        {
+          "cleaned_yue": "呢個秘密計劃隨便講。",
+          "original_yue": "呢個秘密計劃隨便講唔係咋。",
+          "display_yue": "呢個秘密計劃隨便講____。",
+          "source_chunk": "じゃないぞ",
+          "source_yifa": "唔係咋",
+          "source_eid": "janaizo-E3"
+        }
+      ]
+    }
+  ]
+}

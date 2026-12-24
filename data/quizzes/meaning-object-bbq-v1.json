@@ -1,0 +1,59 @@
+{
+  "quiz_id": "meaning-object-bbq-v1",
+  "objective": "meaning_object_select_and_tap",
+  "q_number": "Q3",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 5,
+    "text": "バーベキュー"
+  },
+  "slides": [
+    {
+      "type": "prompt",
+      "text": "黑圓炭爐鐵網焦邊肉菜同長夾，代表「燒烤」。"
+    },
+    {
+      "type": "tap",
+      "image": "images/bbq/bbq-combined.png",
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            28,
+            28
+          ],
+          [
+            72,
+            25
+          ],
+          [
+            85,
+            45
+          ],
+          [
+            82,
+            88
+          ],
+          [
+            45,
+            95
+          ],
+          [
+            22,
+            80
+          ],
+          [
+            20,
+            50
+          ]
+        ]
+      }
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct_box"
+  }
+}

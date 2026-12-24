@@ -1,0 +1,59 @@
+{
+  "quiz_id": "meaning-object-minna-v1",
+  "objective": "meaning_object_select_and_tap",
+  "q_number": "Q3",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 2,
+    "text": "みんな"
+  },
+  "slides": [
+    {
+      "type": "prompt",
+      "text": "圓木餐枱圍六隻同款木椅，代表「大家」。"
+    },
+    {
+      "type": "tap",
+      "image": "images/bbq/minna-combined.png",
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            8,
+            35
+          ],
+          [
+            50,
+            18
+          ],
+          [
+            92,
+            38
+          ],
+          [
+            95,
+            78
+          ],
+          [
+            70,
+            95
+          ],
+          [
+            25,
+            95
+          ],
+          [
+            5,
+            70
+          ]
+        ]
+      }
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct_box"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "quiz_id": "yifa-to-spoken-target-janaizo-v1",
+  "objective": "yifa_to_spoken_target",
+  "q_number": "Q34",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 6,
+    "text": "じゃないぞ",
+    "name": "じゃないぞ",
+    "audio_url": "audio/bbq/janaizo/chunk-janaizo.mp3"
+  },
+  "yifa_short_name_pool": [
+    "唔係咋"
+  ],
+  "confirmed_senses": [
+    {
+      "sense_id": "S1",
+      "yifa_short_name_pool": [
+        "唔係咋"
+      ]
+    }
+  ]
+}

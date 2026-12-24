@@ -1,0 +1,24 @@
+{
+  "quiz_id": "q39-cloze-speak-chunk-tadano-v1",
+  "objective": "cloze_speak_chunk",
+  "q_number": "Q39",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "cloze_sentence": "呢次唔係___練習，係正式比賽。",
+  "spoken_target": "ただの",
+  "chunk": {
+    "id": 4,
+    "text": "ただの",
+    "name": "ただの",
+    "audio_url": "audio/bbq/tadano/chunk-tadano.mp3"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "kind": "cloze_prompt_and_record",
+      "cloze_sentence": "呢次唔係___練習，係正式比賽。",
+      "instruction": "請讀出上面空位嘅日文"
+    }
+  ]
+}

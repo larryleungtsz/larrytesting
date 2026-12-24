@@ -1,0 +1,55 @@
+{
+  "quiz_id": "meaning-object-kyouwa-v1",
+  "objective": "meaning_object_select_and_tap",
+  "q_number": "Q3",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 3,
+    "text": "今日は"
+  },
+  "slides": [
+    {
+      "type": "prompt",
+      "text": "座枱日曆紅圈圈住「今日」，代表「今日」。"
+    },
+    {
+      "type": "tap",
+      "image": "images/bbq/kyouwa-combined.png",
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            5,
+            20
+          ],
+          [
+            32,
+            15
+          ],
+          [
+            38,
+            55
+          ],
+          [
+            35,
+            85
+          ],
+          [
+            8,
+            88
+          ],
+          [
+            3,
+            50
+          ]
+        ]
+      }
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct_box"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "quiz_id": "yifa-to-spoken-target-kyouwa-v1",
+  "objective": "yifa_to_spoken_target",
+  "q_number": "Q34",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 3,
+    "text": "今日は",
+    "name": "今日は",
+    "audio_url": "audio/bbq/kyouwa/chunk-kyouwa.mp3"
+  },
+  "yifa_short_name_pool": [
+    "今日"
+  ],
+  "confirmed_senses": [
+    {
+      "sense_id": "S1",
+      "yifa_short_name_pool": [
+        "今日"
+      ]
+    }
+  ]
+}

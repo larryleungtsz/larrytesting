@@ -1,0 +1,71 @@
+{
+  "quiz_id": "q49-kyouwa-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 3,
+    "text": "今日は",
+    "name": "今日は",
+    "roman": "kyouwa",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/bbq/kyouwa-combined.png",
+  "image_size": {
+    "width": 1280,
+    "height": 720
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "灰石拱橋",
+      "sounding": "橋",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 38.0,
+        "top": 28.0,
+        "width": 50.0,
+        "height": 54.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "黑羽毛烏鴉",
+      "sounding": "烏",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 55.0,
+        "top": 12.0,
+        "width": 17.0,
+        "height": 23.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "連殼長鬚橙紅熟蝦",
+      "sounding": "蝦",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 48.0,
+        "top": 35.0,
+        "width": 30.0,
+        "height": 37.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

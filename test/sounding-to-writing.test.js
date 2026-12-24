@@ -297,7 +297,7 @@ test('sounding_to_writing quiz files are absent and the roji chunks stay introdu
   const groups = JSON.parse(read('data/groups.json'));
   const manifest = JSON.parse(read('data/manifest.json'));
   const names = ['極く', '狭い', '路地の', '奥に', 'ひっそりと', 'ある', '店で', '少しでも', '気を抜くと', '見落としてしまう'];
-  assert.strictEqual(groups.groups.length, 2);
+  assert.strictEqual(groups.groups.length, 3);
   const group = groups.groups[0];
   assert.strictEqual(group.slug, 'goku-semai-roji');
   assert.strictEqual(group.sentence, SENTENCE);

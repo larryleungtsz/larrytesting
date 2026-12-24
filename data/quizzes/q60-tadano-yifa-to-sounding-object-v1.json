@@ -1,0 +1,72 @@
+{
+  "quiz_id": "q60-tadano-yifa-to-sounding-object-v1",
+  "objective": "yifa_to_sounding_object",
+  "q_number": "Q60",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "passage_slug": "iika-minna-kyouwa-tadano-bbq-janaizo",
+  "chunk": {
+    "id": 4,
+    "text": "ただの",
+    "name": "ただの",
+    "roman": "tadano",
+    "show_on_question": false
+  },
+  "passage_yifa": "淨係普通",
+  "instruction": "喺張圖點番同發音有關既物件",
+  "image": "images/bbq/tadano-combined.png",
+  "image_size": {
+    "width": 1280,
+    "height": 720
+  },
+  "hotspot": {
+    "shape": "polygon",
+    "unit": "percent",
+    "points": [
+      [
+        30,
+        5
+      ],
+      [
+        68,
+        5
+      ],
+      [
+        75,
+        40
+      ],
+      [
+        70,
+        90
+      ],
+      [
+        40,
+        95
+      ],
+      [
+        28,
+        70
+      ],
+      [
+        28,
+        30
+      ]
+    ]
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "type": "yifa_preview",
+      "shown_text": "淨係普通",
+      "instruction": "",
+      "button": "我已經記住咗"
+    },
+    {
+      "slide": 2,
+      "type": "combined_image_sounding_object_tap",
+      "instruction": "喺張圖點番同發音有關既物件",
+      "image": "images/bbq/tadano-combined.png"
+    }
+  ]
+}

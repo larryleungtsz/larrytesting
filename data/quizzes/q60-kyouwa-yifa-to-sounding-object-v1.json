@@ -1,0 +1,72 @@
+{
+  "quiz_id": "q60-kyouwa-yifa-to-sounding-object-v1",
+  "objective": "yifa_to_sounding_object",
+  "q_number": "Q60",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "passage_slug": "iika-minna-kyouwa-tadano-bbq-janaizo",
+  "chunk": {
+    "id": 3,
+    "text": "今日は",
+    "name": "今日は",
+    "roman": "kyouwa",
+    "show_on_question": false
+  },
+  "passage_yifa": "今日",
+  "instruction": "喺張圖點番同發音有關既物件",
+  "image": "images/bbq/kyouwa-combined.png",
+  "image_size": {
+    "width": 1280,
+    "height": 720
+  },
+  "hotspot": {
+    "shape": "polygon",
+    "unit": "percent",
+    "points": [
+      [
+        35,
+        18
+      ],
+      [
+        78,
+        12
+      ],
+      [
+        92,
+        35
+      ],
+      [
+        90,
+        78
+      ],
+      [
+        70,
+        88
+      ],
+      [
+        40,
+        85
+      ],
+      [
+        32,
+        50
+      ]
+    ]
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "type": "yifa_preview",
+      "shown_text": "今日",
+      "instruction": "",
+      "button": "我已經記住咗"
+    },
+    {
+      "slide": 2,
+      "type": "combined_image_sounding_object_tap",
+      "instruction": "喺張圖點番同發音有關既物件",
+      "image": "images/bbq/kyouwa-combined.png"
+    }
+  ]
+}

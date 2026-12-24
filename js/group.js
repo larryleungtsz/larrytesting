@@ -17,10 +17,21 @@
     window.Sync && typeof Sync.ready === 'function'
       ? Sync.ready()
       : Promise.resolve();
-  const CACHE = '20261223v2';
+  const CACHE = '20261224bbq';
   const chunkParamEarly = params.get('chunk');
   const chuushaGroup = slug === 'chuushajou-kara-kekkou-hanaretemasune';
-  const manifestUrl = chuushaGroup
+  const bbqGroup = slug === 'iika-minna-kyouwa-tadano-bbq-janaizo';
+  const bbqManifestByChunk = {
+    '1': 'data/manifest-iika.json?v=20261224bbq',
+    '2': 'data/manifest-minna.json?v=20261224bbq',
+    '3': 'data/manifest-kyouwa.json?v=20261224bbq',
+    '4': 'data/manifest-tadano.json?v=20261224bbq',
+    '5': 'data/manifest-bbq.json?v=20261224bbq',
+    '6': 'data/manifest-janaizo.json?v=20261224bbq',
+  };
+  const manifestUrl = bbqGroup
+    ? (bbqManifestByChunk[chunkParamEarly] || bbqManifestByChunk['1'])
+    : chuushaGroup
     ? (chunkParamEarly === '3'
       ? 'data/manifest-hanaretemasune.json?v=20261223chuusha'
       : chunkParamEarly === '2'
@@ -33,7 +44,16 @@
         : chunkParamEarly === '2'
           ? 'data/manifest-semai.json?v=20261223v2'
           : 'data/manifest.json?v=20261223v2');
-  const manifestFetches = chuushaGroup
+  const manifestFetches = bbqGroup
+    ? [
+        fetch('data/manifest-iika.json?v=20261224bbq'),
+        fetch('data/manifest-minna.json?v=20261224bbq'),
+        fetch('data/manifest-kyouwa.json?v=20261224bbq'),
+        fetch('data/manifest-tadano.json?v=20261224bbq'),
+        fetch('data/manifest-bbq.json?v=20261224bbq'),
+        fetch('data/manifest-janaizo.json?v=20261224bbq'),
+      ]
+    : chuushaGroup
     ? [
         fetch('data/manifest-chuushajou.json?v=20261223chuusha'),
         fetch('data/manifest-kekkou.json?v=20261223chuusha'),

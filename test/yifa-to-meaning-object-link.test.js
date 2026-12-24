@@ -326,16 +326,16 @@ test('極く Q51 is on the practice group beside Q59', function () {
   const q51Files = fs.readdirSync(path.join(root, 'data/quizzes')).filter(function (name) {
     return name.indexOf('q51-') === 0;
   });
-  assert.deepStrictEqual(q51Files.slice().sort(), [QUIZ_ID + '.json', 'q51-semai-yifa-to-meaning-object-link-v1.json', 'q51-rojino-yifa-to-meaning-object-link-v1.json', 'q51-okuni-yifa-to-meaning-object-link-v1.json', 'q51-chuushajou-yifa-to-meaning-object-link-v1.json', 'q51-kekkou-yifa-to-meaning-object-link-v1.json', 'q51-hanaretemasune-yifa-to-meaning-object-link-v1.json'].sort());
+  assert.deepStrictEqual(q51Files.slice().sort(), [QUIZ_ID + '.json', 'q51-semai-yifa-to-meaning-object-link-v1.json', 'q51-rojino-yifa-to-meaning-object-link-v1.json', 'q51-okuni-yifa-to-meaning-object-link-v1.json', 'q51-chuushajou-yifa-to-meaning-object-link-v1.json', 'q51-kekkou-yifa-to-meaning-object-link-v1.json', 'q51-hanaretemasune-yifa-to-meaning-object-link-v1.json', 'q51-iika-yifa-to-meaning-object-link-v1.json', 'q51-minna-yifa-to-meaning-object-link-v1.json', 'q51-kyouwa-yifa-to-meaning-object-link-v1.json', 'q51-tadano-yifa-to-meaning-object-link-v1.json', 'q51-bbq-yifa-to-meaning-object-link-v1.json', 'q51-janaizo-yifa-to-meaning-object-link-v1.json'].sort());
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261223v2') !== -1);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + PREVIOUS_CACHE) === -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q51-goku-yifa-to-meaning-object-link-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf("quiz.objective === 'yifa_to_meaning_object_link'") !== -1);
   assert.ok(read('js/group.js').indexOf("firstObjective === 'yifa_to_meaning_object_link'") !== -1);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261221piece') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261224bbq') !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + PREVIOUS_CACHE) === -1);
   assert.ok(read('group.html').indexOf('css/app.css?v=' + CACHE) !== -1);
-  assert.ok(read('index.html').indexOf('js/app.js?v=20261222t2wait') !== -1);
+  assert.ok(read('index.html').indexOf('js/app.js?v=20261224bbq') !== -1);
   assert.strictEqual(QuizRunner.YIFA_LINK_STEP_LABEL, TITLE);
   assert.strictEqual(QuizRunner.YIFA_LINK_SUBMIT_LABEL, SUBMIT);
   assert.strictEqual(QuizRunner.YIFA_LINK_RETRY_LABEL, RETRY);

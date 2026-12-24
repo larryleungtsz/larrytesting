@@ -1,0 +1,28 @@
+{
+  "quiz_id": "example-listen-bbq-v1",
+  "objective": "example_sentences_listening",
+  "q_number": "Q10",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 5,
+    "text": "バーベキュー"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽例句。",
+      "audio": "audio/bbq/q10/bbq-L1-L2-L3.mp3",
+      "self_check": true,
+      "l1": "1. 週末去公園搞燒烤，記帶炭同夾。\n2. 今晚屋企天台有燒烤，你嚟唔嚟？\n3. 呢次燒烤啲肉特別多，唔使自己買。",
+      "gloss": "1. 週末去公園搞燒烤，記帶炭同夾。\n2. 今晚屋企天台有燒烤，你嚟唔嚟？\n3. 呢次燒烤啲肉特別多，唔使自己買。"
+    }
+  ],
+  "feedback": {
+    "on_tick": "pass",
+    "on_cross": "retry"
+  },
+  "example_l1": "1. 週末去公園搞燒烤，記帶炭同夾。\n2. 今晚屋企天台有燒烤，你嚟唔嚟？\n3. 呢次燒烤啲肉特別多，唔使自己買。",
+  "example_sentences": "1. 週末は公園でバーベキューだ。炭とトングを忘れずに。\n2. 今夜は家の屋上でバーベキューがあるけど、来る？\n3. 今回のバーベキューは肉がたくさんあるから、自分で買わなくていいよ。"
+}

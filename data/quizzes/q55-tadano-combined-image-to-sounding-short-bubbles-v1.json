@@ -1,0 +1,203 @@
+{
+  "quiz_id": "q55-tadano-combined-image-to-sounding-short-bubbles-v1",
+  "objective": "combined_image_to_sounding_short_bubbles",
+  "q_number": "Q55",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "passage_slug": "iika-minna-kyouwa-tadano-bbq-janaizo",
+  "chunk": {
+    "id": 4,
+    "text": "ただの",
+    "name": "ただの",
+    "roman": "tadano",
+    "show_on_question": false
+  },
+  "instruction": "請撳相關嘅概念",
+  "slides": [
+    {
+      "slide": 1,
+      "type": "palace_hotspot_preview",
+      "instruction": "",
+      "instruction_shown": false,
+      "image": "images/bbq/tadano-combined.png",
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            30,
+            5
+          ],
+          [
+            68,
+            5
+          ],
+          [
+            75,
+            40
+          ],
+          [
+            70,
+            90
+          ],
+          [
+            40,
+            95
+          ],
+          [
+            28,
+            70
+          ],
+          [
+            28,
+            30
+          ]
+        ]
+      },
+      "button": "已記住張圖"
+    },
+    {
+      "slide": 2,
+      "type": "concept_bubbles",
+      "instruction": "請撳相關嘅概念",
+      "bubbles_built_at_runtime": true,
+      "correct_bubbles": [
+        {
+          "id": "tadano-1",
+          "text": "金黃蛋撻",
+          "correct": true,
+          "role": "correct_sounding_short",
+          "source_chunk": "ただの",
+          "source_chunk_id": 4
+        },
+        {
+          "id": "tadano-2",
+          "text": "黑色打氣筒",
+          "correct": true,
+          "role": "correct_sounding_short",
+          "source_chunk": "ただの",
+          "source_chunk_id": 4
+        },
+        {
+          "id": "tadano-3",
+          "text": "沾粉白糯米飯糰",
+          "correct": true,
+          "role": "correct_sounding_short",
+          "source_chunk": "ただの",
+          "source_chunk_id": 4
+        }
+      ],
+      "correct_texts": [
+        "金黃蛋撻",
+        "黑色打氣筒",
+        "沾粉白糯米飯糰"
+      ],
+      "distractor_chunk_count": [
+        1,
+        2
+      ],
+      "distractor_pool": [
+        {
+          "id": "iika",
+          "chunk": "いいか",
+          "chunk_id": 1,
+          "pieces": [
+            {
+              "id": "iika-1",
+              "text": "淺木色四腳細木椅"
+            },
+            {
+              "id": "iika-2",
+              "text": "淺藍圓領薄衫"
+            },
+            {
+              "id": "iika-3",
+              "text": "紅心A紙牌"
+            }
+          ]
+        },
+        {
+          "id": "minna",
+          "chunk": "みんな",
+          "chunk_id": 2,
+          "pieces": [
+            {
+              "id": "minna-1",
+              "text": "熱煙幼麵"
+            },
+            {
+              "id": "minna-2",
+              "text": "銀色圓幣"
+            },
+            {
+              "id": "minna-3",
+              "text": "切開露白肉青黃梨"
+            }
+          ]
+        },
+        {
+          "id": "kyouwa",
+          "chunk": "今日は",
+          "chunk_id": 3,
+          "pieces": [
+            {
+              "id": "kyouwa-1",
+              "text": "灰石拱橋"
+            },
+            {
+              "id": "kyouwa-2",
+              "text": "黑羽毛烏鴉"
+            },
+            {
+              "id": "kyouwa-3",
+              "text": "連殼長鬚橙紅熟蝦"
+            }
+          ]
+        },
+        {
+          "id": "bbq",
+          "chunk": "バーベキュー",
+          "chunk_id": 5,
+          "pieces": [
+            {
+              "id": "bbq-1",
+              "text": "白裇衫黑框眼鏡爸爸公仔"
+            },
+            {
+              "id": "bbq-2",
+              "text": "黃身啤酒罐"
+            },
+            {
+              "id": "bbq-3",
+              "text": "鮮黃橙嘴小橡皮鴨"
+            }
+          ]
+        },
+        {
+          "id": "janaizo",
+          "chunk": "じゃないぞ",
+          "chunk_id": 6,
+          "pieces": [
+            {
+              "id": "janaizo-1",
+              "text": "碟裝咖啡渣"
+            },
+            {
+              "id": "janaizo-2",
+              "text": "切開青黃梨"
+            },
+            {
+              "id": "janaizo-3",
+              "text": "淺木細椅"
+            },
+            {
+              "id": "janaizo-4",
+              "text": "深藍厚座墊"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

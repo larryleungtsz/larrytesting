@@ -1,0 +1,26 @@
+{
+  "quiz_id": "q54-kyouwa-sounding-mnemonic-to-spoken-japanese-v1",
+  "objective": "sounding_mnemonic_to_spoken_japanese",
+  "q_number": "Q54",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "passage_slug": "iika-minna-kyouwa-tadano-bbq-janaizo",
+  "chunk": {
+    "id": 3,
+    "text": "今日は",
+    "name": "今日は",
+    "audio_url": "audio/bbq/kyouwa/chunk-kyouwa.mp3"
+  },
+  "prompt": "橋烏蝦",
+  "instruction": "請讀出對應既日文",
+  "spoken_target": "今日は",
+  "pages": [
+    {
+      "page": 1,
+      "kind": "sounding_mnemonic_prompt_and_record",
+      "prompt": "橋烏蝦",
+      "instruction": "請讀出對應既日文"
+    }
+  ]
+}

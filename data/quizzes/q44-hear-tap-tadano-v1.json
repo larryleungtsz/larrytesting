@@ -1,0 +1,65 @@
+{
+  "quiz_id": "q44-hear-tap-tadano-v1",
+  "q_number": "Q44",
+  "question_title": "聽到就撳",
+  "objective": "hear_and_tap",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 4,
+    "text": "ただの",
+    "name": "ただの"
+  },
+  "instruction": "聽到呢個字就要撳",
+  "target_writing": "ただの",
+  "chunk_audio": "audio/bbq/tadano/chunk-tadano.mp3",
+  "draw_count": 2,
+  "rates": [
+    1,
+    0.5,
+    0.25
+  ],
+  "items": [
+    {
+      "n": 1,
+      "file": "audio/bbq/q44/tadano/clip01_gzrcbnmd.mp3",
+      "sentence": "ただの緊急報告ですが…",
+      "mixed_sentence": "ただの緊急報告啫，不過…",
+      "valid_file_start": 1.42,
+      "valid_file_end": 2.42
+    },
+    {
+      "n": 2,
+      "file": "audio/bbq/q44/tadano/clip02_45ybvvyw.mp3",
+      "sentence": "最初はただの防衛だ。傷つかないための鎧…",
+      "mixed_sentence": "一開始ただの防衛啫。係唔想受傷而築起嘅盔甲…",
+      "valid_file_start": 1.35,
+      "valid_file_end": 2.32
+    },
+    {
+      "n": 3,
+      "file": "audio/bbq/q44/tadano/clip03_weeyw54l.mp3",
+      "sentence": "この時期なんてただのお祭りとか祭日も…",
+      "mixed_sentence": "呢個時期ただの節日或者公眾假期都…",
+      "valid_file_start": 1.08,
+      "valid_file_end": 2.0
+    },
+    {
+      "n": 4,
+      "file": "audio/bbq/q44/tadano/clip04_pdnxojgu.mp3",
+      "sentence": "忘れてしまったらただのおじさんになっちゃったりとかね",
+      "mixed_sentence": "如果唔記得咗，就會變咗ただの大叔咁囉",
+      "valid_file_start": 1.07,
+      "valid_file_end": 1.975
+    },
+    {
+      "n": 5,
+      "file": "audio/bbq/q44/tadano/clip05_50-suzumiya-haruhi-the-disappearance.mp3",
+      "sentence": "…にですね。ただの人間には興味ありません。この中に…",
+      "mixed_sentence": "…呢。我對ただの人類冇興趣。呢度入面…",
+      "valid_file_start": 1.14,
+      "valid_file_end": 2.1
+    }
+  ]
+}

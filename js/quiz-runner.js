@@ -2896,7 +2896,11 @@
 
   function soundingSplitChunksConflict(leftKey, rightKey) {
     return (leftKey === 'semai' && rightKey === 'misede') ||
-      (leftKey === 'misede' && rightKey === 'semai');
+      (leftKey === 'misede' && rightKey === 'semai') ||
+      (leftKey === 'iika' && rightKey === 'janaizo') ||
+      (leftKey === 'janaizo' && rightKey === 'iika') ||
+      (leftKey === 'minna' && rightKey === 'janaizo') ||
+      (leftKey === 'janaizo' && rightKey === 'minna');
   }
 
   /**

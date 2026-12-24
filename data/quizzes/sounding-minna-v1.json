@@ -1,0 +1,49 @@
+{
+  "quiz_id": "sounding-minna-v1",
+  "objective": "pronunciation_sounding_select",
+  "q_number": "Q6",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 2,
+    "text": "みんな"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/bbq/minna/chunk-minna.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "麵銀梨",
+      "distractors": [
+        "椅衣卡",
+        "橋烏蝦",
+        "撻打糯"
+      ],
+      "shuffle": true
+    },
+    {
+      "type": "sounding_piece",
+      "pieces": [
+        "麵",
+        "銀",
+        "梨"
+      ],
+      "options": [
+        "熱煙幼麵",
+        "銀色圓幣",
+        "切開露白肉青黃梨"
+      ],
+      "shuffle": true
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

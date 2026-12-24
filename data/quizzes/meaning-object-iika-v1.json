@@ -1,0 +1,63 @@
+{
+  "quiz_id": "meaning-object-iika-v1",
+  "objective": "meaning_object_select_and_tap",
+  "q_number": "Q3",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 1,
+    "text": "いいか"
+  },
+  "slides": [
+    {
+      "type": "prompt",
+      "text": "攤開向外肉色右手停胸前，代表「聽住啊」。"
+    },
+    {
+      "type": "tap",
+      "image": "images/bbq/iika-combined.png",
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            2,
+            55
+          ],
+          [
+            18,
+            48
+          ],
+          [
+            28,
+            52
+          ],
+          [
+            32,
+            72
+          ],
+          [
+            30,
+            92
+          ],
+          [
+            12,
+            95
+          ],
+          [
+            4,
+            85
+          ],
+          [
+            1,
+            70
+          ]
+        ]
+      }
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct_box"
+  }
+}

@@ -418,7 +418,7 @@ test('published 極く quiz keeps the locked slides and stays off the practice g
   assert.ok(report.indexOf('Chunk: id 1') !== -1);
   assert.strictEqual(report.indexOf('極く'), -1);
   assert.strictEqual(report.indexOf(SENTENCE), -1);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261221piece') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261224bbq') !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + PREVIOUS_CACHE) === -1);
   assert.ok(read('group.html').indexOf('css/app.css?v=20261221semai') !== -1);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261223v2') !== -1);

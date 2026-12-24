@@ -1,0 +1,49 @@
+{
+  "quiz_id": "sounding-tadano-v1",
+  "objective": "pronunciation_sounding_select",
+  "q_number": "Q6",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 4,
+    "text": "ただの"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/bbq/tadano/chunk-tadano.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "撻打糯",
+      "distractors": [
+        "椅衣卡",
+        "麵銀梨",
+        "橋烏蝦"
+      ],
+      "shuffle": true
+    },
+    {
+      "type": "sounding_piece",
+      "pieces": [
+        "撻",
+        "打",
+        "糯"
+      ],
+      "options": [
+        "金黃蛋撻",
+        "黑色打氣筒",
+        "沾粉白糯米飯糰"
+      ],
+      "shuffle": true
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

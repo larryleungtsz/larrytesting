@@ -1,0 +1,76 @@
+{
+  "quiz_id": "q60-janaizo-yifa-to-sounding-object-v1",
+  "objective": "yifa_to_sounding_object",
+  "q_number": "Q60",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "passage_slug": "iika-minna-kyouwa-tadano-bbq-janaizo",
+  "chunk": {
+    "id": 6,
+    "text": "じゃないぞ",
+    "name": "じゃないぞ",
+    "roman": "janaizo",
+    "show_on_question": false
+  },
+  "passage_yifa": "唔係咋",
+  "instruction": "喺張圖點番同發音有關既物件",
+  "image": "images/bbq/janaizo-combined.png",
+  "image_size": {
+    "width": 1280,
+    "height": 720
+  },
+  "hotspot": {
+    "shape": "polygon",
+    "unit": "percent",
+    "points": [
+      [
+        5,
+        45
+      ],
+      [
+        30,
+        48
+      ],
+      [
+        40,
+        55
+      ],
+      [
+        85,
+        40
+      ],
+      [
+        92,
+        85
+      ],
+      [
+        55,
+        95
+      ],
+      [
+        8,
+        92
+      ],
+      [
+        3,
+        70
+      ]
+    ]
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "type": "yifa_preview",
+      "shown_text": "唔係咋",
+      "instruction": "",
+      "button": "我已經記住咗"
+    },
+    {
+      "slide": 2,
+      "type": "combined_image_sounding_object_tap",
+      "instruction": "喺張圖點番同發音有關既物件",
+      "image": "images/bbq/janaizo-combined.png"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "quiz_id": "sounding-janaizo-v1",
+  "objective": "pronunciation_sounding_select",
+  "q_number": "Q6",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 6,
+    "text": "じゃないぞ"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/bbq/janaizo/chunk-janaizo.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "渣梨椅座",
+      "distractors": [
+        "椅衣卡",
+        "麵銀梨",
+        "橋烏蝦"
+      ],
+      "shuffle": true
+    },
+    {
+      "type": "sounding_piece",
+      "pieces": [
+        "渣",
+        "梨",
+        "椅",
+        "座"
+      ],
+      "options": [
+        "碟裝咖啡渣",
+        "切開青黃梨",
+        "淺木細椅",
+        "深藍厚座墊"
+      ],
+      "shuffle": true
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}
