@@ -164,25 +164,34 @@
   renderPassage();
   bindUnlockedRun();
 
+  function currentUnlockedItems() {
+    return window.UnlockedRun && typeof UnlockedRun.unlockedQuestions === 'function'
+      ? UnlockedRun.unlockedQuestions(
+          groups,
+          manifestsBySlug,
+          function (groupSlug, chunkId) {
+            return typeof Progress.getPracticeSlot === 'function'
+              ? Progress.getPracticeSlot(groupSlug, chunkId)
+              : null;
+          },
+          nowMs
+        )
+      : [];
+  }
+
+  function unlockedRunButtonLabel(count) {
+    const label = (window.UnlockedRun && UnlockedRun.LABEL) || '做而家解鎖嘅題';
+    return label + ' · 到期 ' + (count | 0) + ' 題';
+  }
+
   function bindUnlockedRun() {
     const btn = document.getElementById('unlocked-run-btn');
     const statusEl = document.getElementById('unlocked-run-status');
     if (!btn) return;
-    if (window.UnlockedRun && UnlockedRun.LABEL) btn.textContent = UnlockedRun.LABEL;
+    btn.textContent = unlockedRunButtonLabel(currentUnlockedItems().length);
     btn.addEventListener('click', function () {
-      const items =
-        window.UnlockedRun && typeof UnlockedRun.unlockedQuestions === 'function'
-          ? UnlockedRun.unlockedQuestions(
-              groups,
-              manifestsBySlug,
-              function (groupSlug, chunkId) {
-                return typeof Progress.getPracticeSlot === 'function'
-                  ? Progress.getPracticeSlot(groupSlug, chunkId)
-                  : null;
-              },
-              nowMs
-            )
-          : [];
+      const items = currentUnlockedItems();
+      btn.textContent = unlockedRunButtonLabel(items.length);
       if (!items.length) {
         if (statusEl) {
           statusEl.hidden = false;

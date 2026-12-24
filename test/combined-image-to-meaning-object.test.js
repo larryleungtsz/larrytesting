@@ -310,7 +310,7 @@ test('極く Q50 stays on disk and off the practice group beside Q54', function 
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261224bbq') !== -1);
   assert.ok(read('group.html').indexOf(PREVIOUS_CACHE) === -1);
   assert.ok(read('group.html').indexOf('css/app.css?v=20261224poly') !== -1);
-  assert.ok(read('index.html').indexOf('js/app.js?v=20261224unlock') !== -1);
+  assert.ok(read('index.html').indexOf('js/app.js?v=20261224due') !== -1);
   const css = read('css/app.css');
   const polygonReset = css.slice(css.indexOf('.hotspot-hint.hotspot-polygon'));
   assert.ok(css.indexOf('.hotspot-polygon') !== -1);

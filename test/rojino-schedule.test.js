@@ -141,7 +141,7 @@ assert.ok(read('js/group.js').indexOf('data/manifest-rojino.json?v=20261223v2') 
 assert.ok(read('js/group.js').indexOf('data/manifest-semai.json?v=20261223v2') !== -1);
 assert.ok(read('js/progress.js').indexOf("groupSlug + ':schedule-v2:'") !== -1);
 assert.ok(read('index.html').indexOf('開始只得極く') !== -1);
-assert.ok(read('index.html').indexOf('js/app.js?v=20261224unlock') !== -1);
+assert.ok(read('index.html').indexOf('js/app.js?v=20261224due') !== -1);
 assert.ok(read('group.html').indexOf('js/group.js?v=20261224rel') !== -1);
 assert.ok(read('group.html').indexOf('href="index.html"') !== -1);
 assert.strictEqual(Q60.YIFA, '極之');

@@ -62,9 +62,12 @@ const nowFresh = Date.parse('2026-12-24T12:00:00+08:00');
 assert.strictEqual(UnlockedRun.LABEL, '做而家解鎖嘅題');
 assert.ok(read('index.html').indexOf('id="unlocked-run-btn"') !== -1);
 assert.ok(read('index.html').indexOf('做而家解鎖嘅題') !== -1);
+assert.ok(read('index.html').indexOf('到期 0 題') !== -1);
 assert.ok(read('index.html').indexOf('js/unlocked-run.js?v=20261224unlock') !== -1);
-assert.ok(read('index.html').indexOf('js/app.js?v=20261224unlock') !== -1);
+assert.ok(read('index.html').indexOf('js/app.js?v=20261224due') !== -1);
 assert.ok(read('js/app.js').indexOf('UnlockedRun.unlockedQuestions') !== -1);
+assert.ok(read('js/app.js').indexOf("label + ' · 到期 '") !== -1);
+assert.ok(read('js/app.js').indexOf('currentUnlockedItems().length') !== -1);
 assert.ok(read('js/app.js').indexOf('UnlockedRun.saveSnapshot') !== -1);
 assert.ok(read('js/app.js').indexOf("'group.html?slug='") !== -1);
 assert.ok(read('js/group.js').indexOf("params.get('run') === 'unlocked'") !== -1);
@@ -83,6 +86,7 @@ const fresh = UnlockedRun.unlockedQuestions(
   nowFresh
 );
 assert.ok(fresh.length > 0, 'fresh site has unlocked T1 questions');
+assert.strictEqual(fresh.length, 6, 'fresh shortcut queues the three first-chunk T1 pairs');
 assert.deepStrictEqual(
   fresh.map(function (item) { return item.slug + ':' + item.chunkId; }).filter(function (key, i, all) {
     return all.indexOf(key) === i;
@@ -183,6 +187,43 @@ const noneDue = UnlockedRun.unlockedQuestions(
   waitingNow
 );
 assert.deepStrictEqual(noneDue, []);
+assert.strictEqual(noneDue.length, 0, 'nothing due shows as 0');
+
+function homepageDueCountForChunk(group, chunkId, getSlotState, nowMs) {
+  const quizzes = UnlockedRun.quizzesForChunk(group, manifestsBySlug[group.slug], chunkId);
+  const sequenced = Schedule.fixedPracticeSequence(quizzes);
+  if (!sequenced) return 0;
+  const gate = Schedule.practiceSequenceGate(
+    quizzes,
+    typeof getSlotState === 'function' ? getSlotState(group.slug, chunkId) : null,
+    nowMs
+  );
+  return gate ? gate.steps.length : sequenced.length;
+}
+
+function homepageDueTotal(getSlotState, nowMs) {
+  let total = 0;
+  groups.forEach(function (group) {
+    const ids = UnlockedRun.practiceChunkIds(group, manifestsBySlug[group.slug]);
+    const admitted = Schedule.admittedPracticeChunkIds(
+      ids,
+      function (chunkId) { return UnlockedRun.quizzesForChunk(group, manifestsBySlug[group.slug], chunkId); },
+      function (chunkId) {
+        return typeof getSlotState === 'function' ? getSlotState(group.slug, chunkId) : null;
+      },
+      nowMs
+    );
+    admitted.forEach(function (chunkId) {
+      total += homepageDueCountForChunk(group, chunkId, getSlotState, nowMs);
+    });
+  });
+  return total;
+}
+
+assert.strictEqual(homepageDueTotal(slotStore({}), nowFresh), fresh.length);
+assert.strictEqual(homepageDueTotal(slotStore(afterT1Slots), waitingNow), waiting.length);
+assert.strictEqual(homepageDueTotal(slotStore(afterT1Slots), unlockedAt), afterWait.length);
+assert.strictEqual(homepageDueTotal(slotStore(allWaitingSlots), waitingNow), noneDue.length);
 
 const snapshot = { items: fresh.slice() };
 const remainingAfterFirstChunk = UnlockedRun.remainingItems(snapshot, slotStore({
