@@ -75,8 +75,8 @@
       "show_image": false,
       "shuffle": true,
       "order_fixed": false,
-      "bubble_count": 7,
-      "correct_count": 4,
+      "bubble_count": 6,
+      "correct_count": 3,
       "distractor_count": 3,
       "translation_bubble_count": 0,
       "bubbles": [
@@ -99,14 +99,6 @@
         {
           "id": "b3",
           "text": "一個鎖頭連結環",
-          "correct": true,
-          "role": "correct_concept",
-          "source_chunk": "路地の",
-          "source_chunk_id": 3
-        },
-        {
-          "id": "b4",
-          "text": "「的」的屬性連結",
           "correct": true,
           "role": "correct_concept",
           "source_chunk": "路地の",
@@ -140,8 +132,7 @@
       "correct_texts": [
         "一塊復古的金屬路牌",
         "兩側高樓夾著細長小巷的圖案",
-        "一個鎖頭連結環",
-        "「的」的屬性連結"
+        "一個鎖頭連結環"
       ],
       "excluded_translation_texts": [
         "巷仔嘅",

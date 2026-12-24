@@ -75,8 +75,8 @@
       "show_image": false,
       "shuffle": true,
       "order_fixed": false,
-      "bubble_count": 7,
-      "correct_count": 4,
+      "bubble_count": 6,
+      "correct_count": 3,
       "distractor_count": 3,
       "translation_bubble_count": 0,
       "bubbles": [
@@ -99,14 +99,6 @@
         {
           "id": "b3",
           "text": "寫著「MAX」的紅色小旗子",
-          "correct": true,
-          "role": "correct_concept",
-          "source_chunk": "極く",
-          "source_chunk_id": 1
-        },
-        {
-          "id": "b4",
-          "text": "程度達到極限",
           "correct": true,
           "role": "correct_concept",
           "source_chunk": "極く",
@@ -140,8 +132,7 @@
       "correct_texts": [
         "一根巨大的溫度計雕像",
         "裡面的紅色液柱頂穿了頂部的玻璃",
-        "寫著「MAX」的紅色小旗子",
-        "程度達到極限"
+        "寫著「MAX」的紅色小旗子"
       ],
       "excluded_translation_texts": [
         "極之",

@@ -47,9 +47,9 @@
         "shuffle": true,
         "order_fixed": false,
         "bubbles_order_note": "bubbles 陣列次序只係草稿書寫次序：先本 chunk 短概念，再本 chunk 場合譯法，再干擾。顯示次序唔固定。",
-        "bubble_count": 9,
-        "correct_count": 5,
-        "correct_concept_count": 4,
+        "bubble_count": 8,
+        "correct_count": 4,
+        "correct_concept_count": 3,
         "correct_translation_count": 1,
         "distractor_count": 4,
         "distractor_count_rule": "保留 v1 已揀嘅其他 chunk 短概念干擾，另外再加正好一個同 passage 其他 chunk 嘅場合譯法。加完之後干擾數：極く、狭い、路地の、少しでも＝4；奥に、ひっそりと＝3；ある、店で、気を抜くと、見落としてしまう＝4。",
@@ -75,15 +75,6 @@
           {
             "id": "b3",
             "text": "寫著「MAX」的紅色小旗子",
-            "correct": true,
-            "role": "correct_concept",
-            "source_chunk": "極く",
-            "source_chunk_id": 1,
-            "source": "accepted short-concept cut"
-          },
-          {
-            "id": "b4",
-            "text": "程度達到極限",
             "correct": true,
             "role": "correct_concept",
             "source_chunk": "極く",
@@ -140,7 +131,6 @@
           "一根巨大的溫度計雕像",
           "裡面的紅色液柱頂穿了頂部的玻璃",
           "寫著「MAX」的紅色小旗子",
-          "程度達到極限",
           "極之"
         ],
         "interaction": {
@@ -467,9 +457,9 @@
         "shuffle": true,
         "order_fixed": false,
         "bubbles_order_note": "bubbles 陣列次序只係草稿書寫次序：先本 chunk 短概念，再本 chunk 場合譯法，再干擾。顯示次序唔固定。",
-        "bubble_count": 9,
-        "correct_count": 5,
-        "correct_concept_count": 4,
+        "bubble_count": 8,
+        "correct_count": 4,
+        "correct_concept_count": 3,
         "correct_translation_count": 1,
         "distractor_count": 4,
         "distractor_count_rule": "保留 v1 已揀嘅其他 chunk 短概念干擾，另外再加正好一個同 passage 其他 chunk 嘅場合譯法。加完之後干擾數：極く、狭い、路地の、少しでも＝4；奥に、ひっそりと＝3；ある、店で、気を抜くと、見落としてしまう＝4。",
@@ -495,15 +485,6 @@
           {
             "id": "b3",
             "text": "一個鎖頭連結環",
-            "correct": true,
-            "role": "correct_concept",
-            "source_chunk": "路地の",
-            "source_chunk_id": 3,
-            "source": "accepted short-concept cut"
-          },
-          {
-            "id": "b4",
-            "text": "「的」的屬性連結",
             "correct": true,
             "role": "correct_concept",
             "source_chunk": "路地の",
@@ -560,7 +541,6 @@
           "一塊復古的金屬路牌",
           "兩側高樓夾著細長小巷的圖案",
           "一個鎖頭連結環",
-          "「的」的屬性連結",
           "巷仔嘅"
         ],
         "interaction": {
@@ -1045,9 +1025,9 @@
         "shuffle": true,
         "order_fixed": false,
         "bubbles_order_note": "bubbles 陣列次序只係草稿書寫次序：先本 chunk 短概念，再本 chunk 場合譯法，再干擾。顯示次序唔固定。",
-        "bubble_count": 10,
-        "correct_count": 6,
-        "correct_concept_count": 5,
+        "bubble_count": 9,
+        "correct_count": 5,
+        "correct_concept_count": 4,
         "correct_translation_count": 1,
         "distractor_count": 4,
         "distractor_count_rule": "保留 v1 已揀嘅其他 chunk 短概念干擾，另外再加正好一個同 passage 其他 chunk 嘅場合譯法。加完之後干擾數：極く、狭い、路地の、少しでも＝4；奥に、ひっそりと＝3；ある、店で、気を抜くと、見落としてしまう＝4。",
@@ -1082,15 +1062,6 @@
           {
             "id": "b4",
             "text": "視線釘在掌心與物的接觸點",
-            "correct": true,
-            "role": "correct_concept",
-            "source_chunk": "ある",
-            "source_chunk_id": 6,
-            "source": "accepted short-concept cut"
-          },
-          {
-            "id": "b5",
-            "text": "托住存在＝有",
             "correct": true,
             "role": "correct_concept",
             "source_chunk": "ある",
@@ -1148,7 +1119,6 @@
           "空掌向上",
           "掌心剛托住那件小物停住",
           "視線釘在掌心與物的接觸點",
-          "托住存在＝有",
           "喺"
         ],
         "interaction": {
@@ -1485,11 +1455,11 @@
         "shuffle": true,
         "order_fixed": false,
         "bubbles_order_note": "bubbles 陣列次序只係草稿書寫次序：先本 chunk 短概念，再本 chunk 場合譯法，再干擾。顯示次序唔固定。",
-        "bubble_count": 9,
+        "bubble_count": 8,
         "correct_count": 5,
         "correct_concept_count": 4,
         "correct_translation_count": 1,
-        "distractor_count": 4,
+        "distractor_count": 3,
         "distractor_count_rule": "保留 v1 已揀嘅其他 chunk 短概念干擾，另外再加正好一個同 passage 其他 chunk 嘅場合譯法。加完之後干擾數：極く、狭い、路地の、少しでも＝4；奥に、ひっそりと＝3；ある、店で、気を抜くと、見落としてしまう＝4。",
         "bubbles": [
           {
@@ -1538,15 +1508,6 @@
             "source": "this chunk's locked passage contextual translation short name"
           },
           {
-            "id": "b6",
-            "text": "程度達到極限",
-            "correct": false,
-            "role": "distractor",
-            "source_chunk": "極く",
-            "source_chunk_id": 1,
-            "source": "accepted short-concept cut of another chunk in the same passage"
-          },
-          {
             "id": "b7",
             "text": "一個長長的深邃木走廊模型",
             "correct": false,
@@ -1591,7 +1552,7 @@
           "wrong_message_placement": "floating_at_bottom",
           "on_wrong_do_not_reveal_answer": true
         },
-        "distractor_concept_count": 3,
+        "distractor_concept_count": 2,
         "distractor_translation_count": 1
       }
     ],
@@ -1609,13 +1570,6 @@
       "status": "proposed_not_locked",
       "rule": "保留 v1 已揀嘅其他 chunk 短概念干擾。另外加正好一個干擾，係同 passage 其他 chunk 嘅場合譯法。唔用本 chunk 自己嘅場合譯法做干擾。新加譯法干擾最好唔好同本題已有短概念干擾來自同一個 chunk。呢個新加譯法揀法未由 Larry 逐個鎖。",
       "picks": [
-        {
-          "text": "程度達到極限",
-          "role": "distractor",
-          "source_chunk": "極く",
-          "source_chunk_id": 1,
-          "kept_from_v1": true
-        },
         {
           "text": "一個長長的深邃木走廊模型",
           "role": "distractor",
@@ -1695,11 +1649,11 @@
         "shuffle": true,
         "order_fixed": false,
         "bubbles_order_note": "bubbles 陣列次序只係草稿書寫次序：先本 chunk 短概念，再本 chunk 場合譯法，再干擾。顯示次序唔固定。",
-        "bubble_count": 10,
+        "bubble_count": 9,
         "correct_count": 6,
         "correct_concept_count": 5,
         "correct_translation_count": 1,
-        "distractor_count": 4,
+        "distractor_count": 3,
         "distractor_count_rule": "保留 v1 已揀嘅其他 chunk 短概念干擾，另外再加正好一個同 passage 其他 chunk 嘅場合譯法。加完之後干擾數：極く、狭い、路地の、少しでも＝4；奥に、ひっそりと＝3；ある、店で、気を抜くと、見落としてしまう＝4。",
         "bubbles": [
           {
@@ -1766,15 +1720,6 @@
             "source": "accepted short-concept cut of another chunk in the same passage"
           },
           {
-            "id": "b8",
-            "text": "「的」的屬性連結",
-            "correct": false,
-            "role": "distractor",
-            "source_chunk": "路地の",
-            "source_chunk_id": 3,
-            "source": "accepted short-concept cut of another chunk in the same passage"
-          },
-          {
             "id": "b9",
             "text": "古典小店鋪模型",
             "correct": false,
@@ -1811,7 +1756,7 @@
           "wrong_message_placement": "floating_at_bottom",
           "on_wrong_do_not_reveal_answer": true
         },
-        "distractor_concept_count": 3,
+        "distractor_concept_count": 2,
         "distractor_translation_count": 1
       }
     ],
@@ -1834,13 +1779,6 @@
           "role": "distractor",
           "source_chunk": "狭い",
           "source_chunk_id": 2,
-          "kept_from_v1": true
-        },
-        {
-          "text": "「的」的屬性連結",
-          "role": "distractor",
-          "source_chunk": "路地の",
-          "source_chunk_id": 3,
           "kept_from_v1": true
         },
         {
@@ -1915,9 +1853,9 @@
         "shuffle": true,
         "order_fixed": false,
         "bubbles_order_note": "bubbles 陣列次序只係草稿書寫次序：先本 chunk 短概念，再本 chunk 場合譯法，再干擾。顯示次序唔固定。",
-        "bubble_count": 10,
-        "correct_count": 6,
-        "correct_concept_count": 5,
+        "bubble_count": 9,
+        "correct_count": 5,
+        "correct_concept_count": 4,
         "correct_translation_count": 1,
         "distractor_count": 4,
         "distractor_count_rule": "保留 v1 已揀嘅其他 chunk 短概念干擾，另外再加正好一個同 passage 其他 chunk 嘅場合譯法。加完之後干擾數：極く、狭い、路地の、少しでも＝4；奥に、ひっそりと＝3；ある、店で、気を抜くと、見落としてしまう＝4。",
@@ -1952,15 +1890,6 @@
           {
             "id": "b4",
             "text": "眼球圖騰",
-            "correct": true,
-            "role": "correct_concept",
-            "source_chunk": "見落としてしまう",
-            "source_chunk_id": 10,
-            "source": "accepted short-concept cut"
-          },
-          {
-            "id": "b5",
-            "text": "眼睛掠過卻錯失目標",
             "correct": true,
             "role": "correct_concept",
             "source_chunk": "見落としてしまう",
@@ -2018,7 +1947,6 @@
           "黑色黑框眼鏡",
           "紅色巨大大叉叉（✖）",
           "眼球圖騰",
-          "眼睛掠過卻錯失目標",
           "會唔小心睇漏"
         ],
         "interaction": {

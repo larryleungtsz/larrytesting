@@ -97,11 +97,11 @@
       "shuffle": true,
       "order_fixed": false,
       "bubbles_order_note": "bubbles 陣列次序只係草稿書寫次序：先本 chunk 短概念，再本 chunk 場合譯法，再干擾。顯示次序唔固定。",
-      "bubble_count": 10,
+      "bubble_count": 9,
       "correct_count": 6,
       "correct_concept_count": 5,
       "correct_translation_count": 1,
-      "distractor_count": 4,
+      "distractor_count": 3,
       "distractor_count_rule": "保留 v1 已揀嘅其他 chunk 短概念干擾，另外再加正好一個同 passage 其他 chunk 嘅場合譯法。加完之後干擾數：極く、狭い、路地の、少しでも＝4；奥に、ひっそりと＝3；ある、店で、気を抜くと、見落としてしまう＝4。",
       "bubbles": [
         {
@@ -168,15 +168,6 @@
           "source": "accepted short-concept cut of another chunk in the same passage"
         },
         {
-          "id": "b8",
-          "text": "「的」的屬性連結",
-          "correct": false,
-          "role": "distractor",
-          "source_chunk": "路地の",
-          "source_chunk_id": 3,
-          "source": "accepted short-concept cut of another chunk in the same passage"
-        },
-        {
           "id": "b9",
           "text": "古典小店鋪模型",
           "correct": false,
@@ -213,7 +204,7 @@
         "wrong_message_placement": "floating_at_bottom",
         "on_wrong_do_not_reveal_answer": true
       },
-      "distractor_concept_count": 3,
+      "distractor_concept_count": 2,
       "distractor_translation_count": 1
     }
   ],
@@ -226,13 +217,6 @@
         "role": "distractor",
         "source_chunk": "狭い",
         "source_chunk_id": 2,
-        "kept_from_v1": true
-      },
-      {
-        "text": "「的」的屬性連結",
-        "role": "distractor",
-        "source_chunk": "路地の",
-        "source_chunk_id": 3,
         "kept_from_v1": true
       },
       {

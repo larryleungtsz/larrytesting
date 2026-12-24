@@ -97,9 +97,9 @@
       "shuffle": true,
       "order_fixed": false,
       "bubbles_order_note": "bubbles 陣列次序只係草稿書寫次序：先本 chunk 短概念，再本 chunk 場合譯法，再干擾。顯示次序唔固定。",
-      "bubble_count": 10,
-      "correct_count": 6,
-      "correct_concept_count": 5,
+      "bubble_count": 9,
+      "correct_count": 5,
+      "correct_concept_count": 4,
       "correct_translation_count": 1,
       "distractor_count": 4,
       "distractor_count_rule": "保留 v1 已揀嘅其他 chunk 短概念干擾，另外再加正好一個同 passage 其他 chunk 嘅場合譯法。加完之後干擾數：極く、狭い、路地の、少しでも＝4；奥に、ひっそりと＝3；ある、店で、気を抜くと、見落としてしまう＝4。",
@@ -134,15 +134,6 @@
         {
           "id": "b4",
           "text": "視線釘在掌心與物的接觸點",
-          "correct": true,
-          "role": "correct_concept",
-          "source_chunk": "ある",
-          "source_chunk_id": 6,
-          "source": "accepted short-concept cut"
-        },
-        {
-          "id": "b5",
-          "text": "托住存在＝有",
           "correct": true,
           "role": "correct_concept",
           "source_chunk": "ある",
@@ -200,7 +191,6 @@
         "空掌向上",
         "掌心剛托住那件小物停住",
         "視線釘在掌心與物的接觸點",
-        "托住存在＝有",
         "喺"
       ],
       "interaction": {

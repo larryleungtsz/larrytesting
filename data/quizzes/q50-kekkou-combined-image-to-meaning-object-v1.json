@@ -165,14 +165,6 @@
           "source_chunk_id": 2
         },
         {
-          "id": "b5",
-          "text": "代表中等偏高嘅「都幾」程度",
-          "correct": true,
-          "role": "correct_concept",
-          "source_chunk": "結構",
-          "source_chunk_id": 2
-        },
-        {
           "id": "d1",
           "text": "藍底白字「P」字停車場牌",
           "correct": false,
@@ -195,8 +187,7 @@
         "銀邊奶白底圓形金屬指針錶",
         "錶面得黑色刻度線",
         "紅指針指住七、八成高",
-        "離盡頭仲有空位",
-        "代表中等偏高嘅「都幾」程度"
+        "離盡頭仲有空位"
       ]
     }
   ]

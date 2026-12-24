@@ -40,7 +40,7 @@
   },
   "stimulus": {
     "kind": "meaning_object_text",
-    "text": "一根巨大的溫度計雕像，裡面的紅色液柱頂穿了頂部的玻璃，瘋狂向上噴出一個寫著「MAX」的紅色小旗子，代表程度達到極限。",
+    "text": "一根巨大的溫度計雕像，裡面的紅色液柱頂穿了頂部的玻璃，瘋狂向上噴出一個寫著「MAX」的紅色小旗子。",
     "show_chunk_text": false,
     "show_object_meaning_relation": false
   },
