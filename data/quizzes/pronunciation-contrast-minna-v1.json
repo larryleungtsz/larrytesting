@@ -1,0 +1,98 @@
+{
+  "quiz_id": "pronunciation-contrast-minna-v1",
+  "objective": "pronunciation_contrast",
+  "q_number": "Q33",
+  "revision": "classification-one-slide-v1",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 2,
+    "text": "みんな",
+    "name": "みんな"
+  },
+  "confirmed_reading_types": [
+    "男聲",
+    "女聲"
+  ],
+  "reading_type_pools": {
+    "男聲": {
+      "reading_type": "男聲",
+      "clips": [
+        {
+          "clip_id": "cut02_gzrcbnmd.mp3",
+          "passage_palace_url": "https://listen.style/p/takakiroku/gzrcbnmd",
+          "sentence_name": "みんなが思っている以上に…",
+          "youtube_video_id": "cut02_gzrcbnmd.mp3",
+          "file": "cut02_gzrcbnmd.mp3",
+          "url": "audio/bbq/q33/minna/cut02_gzrcbnmd.mp3"
+        }
+      ]
+    },
+    "女聲": {
+      "reading_type": "女聲",
+      "clips": [
+        {
+          "clip_id": "cut01_police-impersonation-fraud-1096-billion-.mp3",
+          "passage_palace_url": "https://listen.style/p/shokutokurashi/police-impersonation-fraud-1096-billion-yen",
+          "sentence_name": "いません。体はみんな少しずつ変わっていく。その変化に合わせて…",
+          "youtube_video_id": "cut01_police-impersonation-fraud-1096-billion-.mp3",
+          "file": "cut01_police-impersonation-fraud-1096-billion-.mp3",
+          "url": "audio/bbq/q33/minna/cut01_police-impersonation-fraud-1096-billion-.mp3"
+        },
+        {
+          "clip_id": "cut03_eo3oqcvb.mp3",
+          "passage_palace_url": "https://listen.style/p/nengoro/eo3oqcvb",
+          "sentence_name": "だから、もしみんなが群がっている人気メニューばかりをお皿に乗せ…",
+          "youtube_video_id": "cut03_eo3oqcvb.mp3",
+          "file": "cut03_eo3oqcvb.mp3",
+          "url": "audio/bbq/q33/minna/cut03_eo3oqcvb.mp3"
+        },
+        {
+          "clip_id": "cut04_qb7vjlho.mp3",
+          "passage_palace_url": "https://listen.style/p/meefm/qb7vjlho",
+          "sentence_name": "っていうのは、みんなで話し合って決める多数決でもなければ…",
+          "youtube_video_id": "cut04_qb7vjlho.mp3",
+          "file": "cut04_qb7vjlho.mp3",
+          "url": "audio/bbq/q33/minna/cut04_qb7vjlho.mp3"
+        },
+        {
+          "clip_id": "cut05_1665.mp3",
+          "passage_palace_url": "local:1665.mp3",
+          "sentence_name": "大晦日、家族みんなが集まります。全部で6人で集まります。",
+          "youtube_video_id": "cut05_1665.mp3",
+          "file": "cut05_1665.mp3",
+          "url": "audio/bbq/q33/minna/cut05_1665.mp3"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "答啱！",
+    "slides": [
+      {
+        "id": "voice_gender",
+        "bins": [
+          {
+            "id": "male",
+            "label": "男聲"
+          },
+          {
+            "id": "female",
+            "label": "女聲"
+          }
+        ]
+      }
+    ],
+    "placements": {
+      "男聲": {
+        "voice_gender": "male"
+      },
+      "女聲": {
+        "voice_gender": "female"
+      }
+    }
+  }
+}

@@ -86,5 +86,6 @@ assert.strictEqual(q39.cloze_sentence, '間餐廳___都幾遠喎，一陣行過�
 assert.ok(read('js/app.js').indexOf('chuushajou-kara-kekkou-hanaretemasune') !== -1);
 assert.ok(read('js/group.js').indexOf('data/manifest-chuushajou.json') !== -1);
 assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261223v2') !== -1);
+assert.strictEqual(groups.groups[2].slug, 'iika-minna-kyouwa-tadano-bbq-janaizo');
 
 console.log('chuusha sentence tests passed');

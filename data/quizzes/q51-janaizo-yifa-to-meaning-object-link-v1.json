@@ -1,0 +1,97 @@
+{
+  "quiz_id": "q51-janaizo-yifa-to-meaning-object-link-v1",
+  "objective": "yifa_to_meaning_object_link",
+  "q_number": "Q51",
+  "title": "passage 譯法 → Meaning object 連線",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "passage_slug": "iika-minna-kyouwa-tadano-bbq-janaizo",
+  "chunk": {
+    "id": 6,
+    "text": "じゃないぞ",
+    "name": "じゃないぞ",
+    "roman": "janaizo",
+    "show_on_question": false
+  },
+  "instruction": "",
+  "submit_label": "提交",
+  "retry_label": "重做",
+  "next_label": "下一題",
+  "group_counts": [
+    2,
+    3
+  ],
+  "sampling": {
+    "always_include_required": true,
+    "draw_from": "same_sentence_only",
+    "shuffle_columns": "independent"
+  },
+  "grading": {
+    "grade_on_submit_only": true,
+    "require_all_connected": true,
+    "one_to_one": true,
+    "on_wrong": "show_wrong_correct_pairing_and_reason",
+    "reveal_correct_pairing": true,
+    "on_correct": "wait_for_next",
+    "success_text": "答啱",
+    "success_button": "下一題",
+    "retry_button": "重做"
+  },
+  "pairs": [
+    {
+      "id": "iika",
+      "chunk": "いいか",
+      "chunk_id": 1,
+      "left": "聽住啊",
+      "right": "攤開向外肉色右手停胸前，代表「聽住啊」。",
+      "reason": "「聽住啊」應該連去「攤開向外肉色右手停胸前，代表「聽住啊」。」，因為攤開向外嘅手似叫人停低聽清楚，代表開場提示。",
+      "required": false
+    },
+    {
+      "id": "minna",
+      "chunk": "みんな",
+      "chunk_id": 2,
+      "left": "大家",
+      "right": "圓木餐枱圍六隻同款木椅，代表「大家」。",
+      "reason": "「大家」應該連去「圓木餐枱圍六隻同款木椅，代表「大家」。」，因為一枱六椅散開留位，代表一班人一齊。",
+      "required": false
+    },
+    {
+      "id": "kyouwa",
+      "chunk": "今日は",
+      "chunk_id": 3,
+      "left": "今日",
+      "right": "座枱日曆紅圈圈住「今日」，代表「今日」。",
+      "reason": "「今日」應該連去「座枱日曆紅圈圈住「今日」，代表「今日」。」，因為紅圈標住頂頁「今日」兩字，代表話題就係呢一日。",
+      "required": false
+    },
+    {
+      "id": "tadano",
+      "chunk": "ただの",
+      "chunk_id": 4,
+      "left": "淨係普通",
+      "right": "灰白素色無圖案細紙盒，代表「淨係普通」。",
+      "reason": "「淨係普通」應該連去「灰白素色無圖案細紙盒，代表「淨係普通」。」，因為盒面空白無圖案貼紙，代表毫無特別。",
+      "required": false
+    },
+    {
+      "id": "bbq",
+      "chunk": "バーベキュー",
+      "chunk_id": 5,
+      "left": "燒烤",
+      "right": "黑圓炭爐鐵網焦邊肉菜同長夾，代表「燒烤」。",
+      "reason": "「燒烤」應該連去「黑圓炭爐鐵網焦邊肉菜同長夾，代表「燒烤」。」，因為炭爐鐵網放肉菜同長夾，代表戶外燒烤聚會。",
+      "required": false
+    },
+    {
+      "id": "janaizo",
+      "chunk": "じゃないぞ",
+      "chunk_id": 6,
+      "left": "唔係咋",
+      "right": "大紅圓牌正中白色粗「×」，代表「唔係咋」。",
+      "reason": "「唔係咋」應該連去「大紅圓牌正中白色粗「×」，代表「唔係咋」。」，因為粗白「×」喺紅牌上表示強硬否定。",
+      "required": true
+    }
+  ]
+}

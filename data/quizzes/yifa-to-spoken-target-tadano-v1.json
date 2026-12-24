@@ -1,0 +1,25 @@
+{
+  "quiz_id": "yifa-to-spoken-target-tadano-v1",
+  "objective": "yifa_to_spoken_target",
+  "q_number": "Q34",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 4,
+    "text": "ただの",
+    "name": "ただの",
+    "audio_url": "audio/bbq/tadano/chunk-tadano.mp3"
+  },
+  "yifa_short_name_pool": [
+    "淨係普通"
+  ],
+  "confirmed_senses": [
+    {
+      "sense_id": "S1",
+      "yifa_short_name_pool": [
+        "淨係普通"
+      ]
+    }
+  ]
+}

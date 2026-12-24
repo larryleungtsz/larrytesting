@@ -1,0 +1,28 @@
+{
+  "quiz_id": "example-listen-tadano-v1",
+  "objective": "example_sentences_listening",
+  "q_number": "Q10",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 4,
+    "text": "ただの"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽例句。",
+      "audio": "audio/bbq/q10/tadano-L1-L2-L3.mp3",
+      "self_check": true,
+      "l1": "1. 呢次唔係淨係普通練習，係正式比賽。\n2. 你當佢淨係普通同事？其實佢係負責人。\n3. 以為淨係普通便當，打開先知有驚喜。",
+      "gloss": "1. 呢次唔係淨係普通練習，係正式比賽。\n2. 你當佢淨係普通同事？其實佢係負責人。\n3. 以為淨係普通便當，打開先知有驚喜。"
+    }
+  ],
+  "feedback": {
+    "on_tick": "pass",
+    "on_cross": "retry"
+  },
+  "example_l1": "1. 呢次唔係淨係普通練習，係正式比賽。\n2. 你當佢淨係普通同事？其實佢係負責人。\n3. 以為淨係普通便當，打開先知有驚喜。",
+  "example_sentences": "1. これはただの練習じゃない、正式な試合だ。\n2. 彼をただの同僚だと思ってる？実は責任者だよ。\n3. ただのお弁当だと思ったら、開けてみたらサプライズだった。"
+}

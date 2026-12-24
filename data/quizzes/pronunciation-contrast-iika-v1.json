@@ -1,0 +1,98 @@
+{
+  "quiz_id": "pronunciation-contrast-iika-v1",
+  "objective": "pronunciation_contrast",
+  "q_number": "Q33",
+  "revision": "classification-one-slide-v1",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 1,
+    "text": "いいか",
+    "name": "いいか"
+  },
+  "confirmed_reading_types": [
+    "男聲",
+    "女聲"
+  ],
+  "reading_type_pools": {
+    "男聲": {
+      "reading_type": "男聲",
+      "clips": [
+        {
+          "clip_id": "cut01_yt_0b7twNCAFtM.mp3",
+          "passage_palace_url": "https://www.youtube.com/watch?v=0b7twNCAFtM",
+          "sentence_name": "いいか、うつ、よく聴いとけ。",
+          "youtube_video_id": "cut01_yt_0b7twNCAFtM.mp3",
+          "file": "cut01_yt_0b7twNCAFtM.mp3",
+          "url": "audio/bbq/q33/iika/cut01_yt_0b7twNCAFtM.mp3"
+        },
+        {
+          "clip_id": "cut02_yt_ytBBcMwbpII.mp3",
+          "passage_palace_url": "https://www.youtube.com/watch?v=ytBBcMwbpII",
+          "sentence_name": "いいかみんな、養成所に闇…",
+          "youtube_video_id": "cut02_yt_ytBBcMwbpII.mp3",
+          "file": "cut02_yt_ytBBcMwbpII.mp3",
+          "url": "audio/bbq/q33/iika/cut02_yt_ytBBcMwbpII.mp3"
+        },
+        {
+          "clip_id": "cut03_owlmvfgi.mp3",
+          "passage_palace_url": "https://listen.style/p/brrravooo_talk/owlmvfgi",
+          "sentence_name": "いいか、よく聞け、私は一度も…",
+          "youtube_video_id": "cut03_owlmvfgi.mp3",
+          "file": "cut03_owlmvfgi.mp3",
+          "url": "audio/bbq/q33/iika/cut03_owlmvfgi.mp3"
+        }
+      ]
+    },
+    "女聲": {
+      "reading_type": "女聲",
+      "clips": [
+        {
+          "clip_id": "cut04_kk5qtq50.mp3",
+          "passage_palace_url": "https://listen.style/p/chiip-radio/radio",
+          "sentence_name": "皆さんで消えるから大丈夫だ、そして、いいか、よく聞け、10代のクリエイター、そして20代まで生き残ったクリエイター",
+          "youtube_video_id": "cut04_kk5qtq50.mp3",
+          "file": "cut04_kk5qtq50.mp3",
+          "url": "audio/bbq/q33/iika/cut04_kk5qtq50.mp3"
+        },
+        {
+          "clip_id": "cut05_xnneiqpr.mp3",
+          "passage_palace_url": "cut05_xnneiqpr.mp3",
+          "sentence_name": "お父さんの反応は正反対だったと。お父さんは「いいか、よく聞け、息子とカリフォルニアのあの高級住宅街で、日本人の見た目をしたお前が庭を手入れしていたら、論理的に確率的にどう考えてもそれは庭師だと思うよ」と言ってきたと。そして彼のお父さんが…",
+          "youtube_video_id": "cut05_xnneiqpr.mp3",
+          "file": "cut05_xnneiqpr.mp3",
+          "url": "audio/bbq/q33/iika/cut05_xnneiqpr.mp3"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "答啱！",
+    "slides": [
+      {
+        "id": "voice_gender",
+        "bins": [
+          {
+            "id": "male",
+            "label": "男聲"
+          },
+          {
+            "id": "female",
+            "label": "女聲"
+          }
+        ]
+      }
+    ],
+    "placements": {
+      "男聲": {
+        "voice_gender": "male"
+      },
+      "女聲": {
+        "voice_gender": "female"
+      }
+    }
+  }
+}

@@ -347,7 +347,7 @@ test('skip, skipped, already_introduced, and shared_with_prior_group are exclude
 test('shipped roji chunks are already_introduced and learn-excluded', function () {
   var groups = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/groups.json'), 'utf8'));
   var set = SM.learnExcludedKeySet(groups);
-  assert.strictEqual(groups.groups.length, 1);
+  assert.strictEqual(groups.groups.length, 3);
   assert.strictEqual(groups.groups[0].slug, 'goku-semai-roji');
   groups.groups[0].chunks.forEach(function (chunk) {
     assert.strictEqual(chunk.already_introduced, true);

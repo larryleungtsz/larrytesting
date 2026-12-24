@@ -371,16 +371,16 @@ test('極く Q52 stays on disk and off the practice group beside Q54', function 
   const q52Files = fs.readdirSync(path.join(root, 'data/quizzes')).filter(function (name) {
     return name.indexOf('q52-') === 0;
   });
-  assert.deepStrictEqual(q52Files.slice().sort(), [QUIZ_ID + '.json', 'q52-semai-sounding-short-to-sounding-split-link-v1.json', 'q52-rojino-sounding-short-to-sounding-split-link-v1.json', 'q52-okuni-sounding-short-to-sounding-split-link-v1.json', 'q52-chuushajou-sounding-short-to-sounding-split-link-v1.json', 'q52-kekkou-sounding-short-to-sounding-split-link-v1.json', 'q52-hanaretemasune-sounding-short-to-sounding-split-link-v1.json'].sort());
+  assert.deepStrictEqual(q52Files.slice().sort(), [QUIZ_ID + '.json', 'q52-semai-sounding-short-to-sounding-split-link-v1.json', 'q52-rojino-sounding-short-to-sounding-split-link-v1.json', 'q52-okuni-sounding-short-to-sounding-split-link-v1.json', 'q52-chuushajou-sounding-short-to-sounding-split-link-v1.json', 'q52-kekkou-sounding-short-to-sounding-split-link-v1.json', 'q52-hanaretemasune-sounding-short-to-sounding-split-link-v1.json', 'q52-iika-sounding-short-to-sounding-split-link-v1.json', 'q52-minna-sounding-short-to-sounding-split-link-v1.json', 'q52-kyouwa-sounding-short-to-sounding-split-link-v1.json', 'q52-tadano-sounding-short-to-sounding-split-link-v1.json', 'q52-bbq-sounding-short-to-sounding-split-link-v1.json', 'q52-janaizo-sounding-short-to-sounding-split-link-v1.json'].sort());
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261223v2') !== -1);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + PREVIOUS_CACHE) === -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q52-goku-sounding-short-to-sounding-split-link-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf("quiz.objective === 'sounding_short_to_sounding_split_link'") !== -1);
   assert.ok(read('js/group.js').indexOf("firstObjective === 'sounding_short_to_sounding_split_link'") !== -1);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261221piece') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261224bbq') !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + PREVIOUS_CACHE) === -1);
   assert.ok(read('group.html').indexOf('css/app.css?v=' + CACHE) !== -1);
-  assert.ok(read('index.html').indexOf('js/app.js?v=20261222t2wait') !== -1);
+  assert.ok(read('index.html').indexOf('js/app.js?v=20261224bbq') !== -1);
   assert.strictEqual(QuizRunner.SOUNDING_SPLIT_LINK_STEP_LABEL, TITLE);
   assert.strictEqual(QuizRunner.SOUNDING_SPLIT_LINK_INSTRUCTION, INSTRUCTION);
   assert.strictEqual(QuizRunner.SOUNDING_SPLIT_LINK_SUBMIT_LABEL, SUBMIT);

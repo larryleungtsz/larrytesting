@@ -1,0 +1,49 @@
+{
+  "quiz_id": "sounding-iika-v1",
+  "objective": "pronunciation_sounding_select",
+  "q_number": "Q6",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 1,
+    "text": "いいか"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/bbq/iika/chunk-iika.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "椅衣卡",
+      "distractors": [
+        "麵銀梨",
+        "橋烏蝦",
+        "撻打糯"
+      ],
+      "shuffle": true
+    },
+    {
+      "type": "sounding_piece",
+      "pieces": [
+        "椅",
+        "衣",
+        "卡"
+      ],
+      "options": [
+        "淺木色四腳細木椅",
+        "淺藍圓領薄衫",
+        "紅心A紙牌"
+      ],
+      "shuffle": true
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

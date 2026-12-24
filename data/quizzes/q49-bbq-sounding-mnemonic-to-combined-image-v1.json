@@ -1,0 +1,71 @@
+{
+  "quiz_id": "q49-bbq-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 5,
+    "text": "バーベキュー",
+    "name": "バーベキュー",
+    "roman": "bbq",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/bbq/bbq-combined.png",
+  "image_size": {
+    "width": 1280,
+    "height": 720
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "白裇衫黑框眼鏡爸爸公仔",
+      "sounding": "爸",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 5.0,
+        "top": 22.0,
+        "width": 27.0,
+        "height": 66.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "黃身啤酒罐",
+      "sounding": "啤",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 72.0,
+        "top": 42.0,
+        "width": 16.0,
+        "height": 36.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "鮮黃橙嘴小橡皮鴨",
+      "sounding": "Q",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 68.0,
+        "top": 48.0,
+        "width": 14.0,
+        "height": 20.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

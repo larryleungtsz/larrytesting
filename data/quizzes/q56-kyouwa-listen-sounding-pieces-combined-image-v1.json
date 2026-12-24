@@ -1,0 +1,71 @@
+{
+  "quiz_id": "q56-kyouwa-listen-sounding-pieces-combined-image-v1",
+  "objective": "listen_sounding_pieces_combined_image",
+  "q_number": "Q56",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "passage_slug": "iika-minna-kyouwa-tadano-bbq-janaizo",
+  "chunk": {
+    "id": 3,
+    "text": "今日は",
+    "name": "今日は",
+    "roman": "kyouwa",
+    "show_on_question": false
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/bbq/kyouwa/chunk-kyouwa.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "slide": 2,
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "橋烏蝦",
+      "distractors": [
+        "椅衣卡",
+        "麵銀梨",
+        "撻打糯"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 3,
+      "type": "sounding_piece",
+      "pieces": [
+        "橋",
+        "烏",
+        "蝦"
+      ],
+      "options": [
+        "灰石拱橋",
+        "黑羽毛烏鴉",
+        "連殼長鬚橙紅熟蝦"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 4,
+      "type": "select_image",
+      "instruction": "揀啱圖",
+      "correct": "images/bbq/kyouwa-combined.png",
+      "distractors": [
+        "images/bbq/iika-combined.png",
+        "images/bbq/minna-combined.png",
+        "images/bbq/tadano-combined.png",
+        "images/bbq/bbq-combined.png",
+        "images/bbq/janaizo-combined.png"
+      ],
+      "shuffle": true,
+      "submit_button": false
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

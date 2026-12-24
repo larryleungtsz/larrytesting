@@ -1,0 +1,63 @@
+{
+  "quiz_id": "q57-bbq-combined-image-to-sounding-object-v1",
+  "objective": "combined_image_to_sounding_object",
+  "q_number": "Q57",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "passage_slug": "iika-minna-kyouwa-tadano-bbq-janaizo",
+  "chunk": {
+    "id": 5,
+    "text": "バーベキュー",
+    "name": "バーベキュー",
+    "roman": "bbq",
+    "show_on_question": false
+  },
+  "instruction": "喺張圖點番同發音有關既物件",
+  "image": "images/bbq/bbq-combined.png",
+  "image_size": {
+    "width": 1280,
+    "height": 720
+  },
+  "hotspot": {
+    "shape": "polygon",
+    "unit": "percent",
+    "points": [
+      [
+        5,
+        25
+      ],
+      [
+        28,
+        20
+      ],
+      [
+        35,
+        55
+      ],
+      [
+        88,
+        40
+      ],
+      [
+        92,
+        75
+      ],
+      [
+        70,
+        85
+      ],
+      [
+        8,
+        85
+      ],
+      [
+        3,
+        55
+      ]
+    ]
+  },
+  "feedback": {
+    "on_wrong": "show_correct_box"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "quiz_id": "q49-minna-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 2,
+    "text": "みんな",
+    "name": "みんな",
+    "roman": "minna",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/bbq/minna-combined.png",
+  "image_size": {
+    "width": 1280,
+    "height": 720
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "熱煙幼麵",
+      "sounding": "麵",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 35.0,
+        "top": 25.0,
+        "width": 27.0,
+        "height": 53.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "銀色圓幣",
+      "sounding": "銀",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 28.0,
+        "top": 58.0,
+        "width": 10.0,
+        "height": 14.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "切開露白肉青黃梨",
+      "sounding": "梨",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 58.0,
+        "top": 48.0,
+        "width": 20.0,
+        "height": 30.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

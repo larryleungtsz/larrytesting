@@ -1,0 +1,49 @@
+{
+  "quiz_id": "sounding-bbq-v1",
+  "objective": "pronunciation_sounding_select",
+  "q_number": "Q6",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 5,
+    "text": "バーベキュー"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/bbq/bbq/chunk-bbq.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "爸啤Q",
+      "distractors": [
+        "椅衣卡",
+        "麵銀梨",
+        "橋烏蝦"
+      ],
+      "shuffle": true
+    },
+    {
+      "type": "sounding_piece",
+      "pieces": [
+        "爸",
+        "啤",
+        "Q"
+      ],
+      "options": [
+        "白裇衫黑框眼鏡爸爸公仔",
+        "黃身啤酒罐",
+        "鮮黃橙嘴小橡皮鴨"
+      ],
+      "shuffle": true
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

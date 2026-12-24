@@ -1,0 +1,98 @@
+{
+  "quiz_id": "pronunciation-contrast-kyouwa-v1",
+  "objective": "pronunciation_contrast",
+  "q_number": "Q33",
+  "revision": "classification-one-slide-v1",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 3,
+    "text": "今日は",
+    "name": "今日は"
+  },
+  "confirmed_reading_types": [
+    "男聲",
+    "女聲"
+  ],
+  "reading_type_pools": {
+    "男聲": {
+      "reading_type": "男聲",
+      "clips": [
+        {
+          "clip_id": "cut01_song-baby-can-ride-sadamu-first-child.mp3",
+          "passage_palace_url": "https://listen.style/p/annobigbang/song-baby-can-ride-sadamu-first-child",
+          "sentence_name": "1日目はまぁ、あのー、今日はまだ全然っていう感じだった",
+          "youtube_video_id": "cut01_song-baby-can-ride-sadamu-first-child.mp3",
+          "file": "cut01_song-baby-can-ride-sadamu-first-child.mp3",
+          "url": "audio/bbq/q33/kyouwa/cut01_song-baby-can-ride-sadamu-first-child.mp3"
+        },
+        {
+          "clip_id": "cut02_us-inflation-slows-rate-hike-rare-earth.mp3",
+          "passage_palace_url": "https://listen.style/p/news30/us-inflation-slows-rate-hike-rare-earth",
+          "sentence_name": "あなたのもとに届きます。今日はそのつながりを一つずつ確かめていきます。そこ…",
+          "youtube_video_id": "cut02_us-inflation-slows-rate-hike-rare-earth.mp3",
+          "file": "cut02_us-inflation-slows-rate-hike-rare-earth.mp3",
+          "url": "audio/bbq/q33/kyouwa/cut02_us-inflation-slows-rate-hike-rare-earth.mp3"
+        },
+        {
+          "clip_id": "cut03_solidarity-or-copy-paste-postwar-worst-r.mp3",
+          "passage_palace_url": "https://listen.style/p/sanpiryouron/solidarity-or-copy-paste-postwar-worst-relay",
+          "sentence_name": "評論の時間です。今日は2026年12月24日",
+          "youtube_video_id": "cut03_solidarity-or-copy-paste-postwar-worst-r.mp3",
+          "file": "cut03_solidarity-or-copy-paste-postwar-worst-r.mp3",
+          "url": "audio/bbq/q33/kyouwa/cut03_solidarity-or-copy-paste-postwar-worst-r.mp3"
+        },
+        {
+          "clip_id": "cut05_7khzoxwj.mp3",
+          "passage_palace_url": "local:7khzoxwj.m4a",
+          "sentence_name": "で、今日はですね、なぜただ働きをするのか…",
+          "youtube_video_id": "cut05_7khzoxwj.mp3",
+          "file": "cut05_7khzoxwj.mp3",
+          "url": "audio/bbq/q33/kyouwa/cut05_7khzoxwj.mp3"
+        }
+      ]
+    },
+    "女聲": {
+      "reading_type": "女聲",
+      "clips": [
+        {
+          "clip_id": "cut04_police-impersonation-fraud-1096-billion-.mp3",
+          "passage_palace_url": "https://listen.style/p/shokutokurashi/police-impersonation-fraud-1096-billion-yen",
+          "sentence_name": "…の最新ニュースの時間です。今日は2026年12月24日木曜日",
+          "youtube_video_id": "cut04_police-impersonation-fraud-1096-billion-.mp3",
+          "file": "cut04_police-impersonation-fraud-1096-billion-.mp3",
+          "url": "audio/bbq/q33/kyouwa/cut04_police-impersonation-fraud-1096-billion-.mp3"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "答啱！",
+    "slides": [
+      {
+        "id": "voice_gender",
+        "bins": [
+          {
+            "id": "male",
+            "label": "男聲"
+          },
+          {
+            "id": "female",
+            "label": "女聲"
+          }
+        ]
+      }
+    ],
+    "placements": {
+      "男聲": {
+        "voice_gender": "male"
+      },
+      "女聲": {
+        "voice_gender": "female"
+      }
+    }
+  }
+}

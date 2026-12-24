@@ -1,0 +1,28 @@
+{
+  "quiz_id": "example-listen-minna-v1",
+  "objective": "example_sentences_listening",
+  "q_number": "Q10",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 2,
+    "text": "みんな"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽例句。",
+      "audio": "audio/bbq/q10/minna-L1-L2-L3.mp3",
+      "self_check": true,
+      "l1": "1. 大家一齊幫手執枱啦。\n2. 今日大家準時到就得。\n3. 多謝大家今日抽空過嚟。",
+      "gloss": "1. 大家一齊幫手執枱啦。\n2. 今日大家準時到就得。\n3. 多謝大家今日抽空過嚟。"
+    }
+  ],
+  "feedback": {
+    "on_tick": "pass",
+    "on_cross": "retry"
+  },
+  "example_l1": "1. 大家一齊幫手執枱啦。\n2. 今日大家準時到就得。\n3. 多謝大家今日抽空過嚟。",
+  "example_sentences": "1. みんなで一緒に机を片付けよう。\n2. 今日はみんな時間どおりに来ればいい。\n3. 今日はみんな来てくれてありがとう。"
+}

@@ -1,0 +1,65 @@
+{
+  "quiz_id": "q44-hear-tap-janaizo-v1",
+  "q_number": "Q44",
+  "question_title": "聽到就撳",
+  "objective": "hear_and_tap",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 6,
+    "text": "じゃないぞ",
+    "name": "じゃないぞ"
+  },
+  "instruction": "聽到呢個字就要撳",
+  "target_writing": "じゃないぞ",
+  "chunk_audio": "audio/bbq/janaizo/chunk-janaizo.mp3",
+  "draw_count": 2,
+  "rates": [
+    1,
+    0.5,
+    0.25
+  ],
+  "items": [
+    {
+      "n": 1,
+      "file": "audio/bbq/q44/janaizo/clip01_yt_2M_i5NwSwPs.mp3",
+      "sentence": "普通の文字じゃないぞ。そうつぶやいたのは、アメリカのハーバー…",
+      "mixed_sentence": "普通嘅文字じゃないぞ。咁樣自言自語嘅，係美國嘅哈巴…",
+      "valid_file_start": 0.96,
+      "valid_file_end": 2.0
+    },
+    {
+      "n": 2,
+      "file": "audio/bbq/q44/janaizo/clip02_rjhls0c2.mp3",
+      "sentence": "まだまだこんなもんじゃないぞ、っていうふうに、もっともっとこう…",
+      "mixed_sentence": "仲差好遠じゃないぞ，咁樣，仲要再…",
+      "valid_file_start": 1.0,
+      "valid_file_end": 2.16
+    },
+    {
+      "n": 3,
+      "file": "audio/bbq/q44/janaizo/clip03_eESfk-Jhd7k_q44pad.mp3",
+      "sentence": "そんな奴らじゃないぞ",
+      "mixed_sentence": "我哋嗰種人じゃないぞ",
+      "valid_file_start": 0.965,
+      "valid_file_end": 2.14
+    },
+    {
+      "n": 4,
+      "file": "audio/bbq/q44/janaizo/clip04_9azgouax.mp3",
+      "sentence": "この時にラジオ撮ってんじゃないぞ、というところもあるんですが",
+      "mixed_sentence": "呢個時候錄緊電台じゃないぞ，都有咁嘅情況，不過…",
+      "valid_file_start": 1.06,
+      "valid_file_end": 2.02
+    },
+    {
+      "n": 5,
+      "file": "audio/bbq/q44/janaizo/clip05_advent2026-15.mp3",
+      "sentence": "…これはちょっとあんまり良い比喩じゃないぞと。一番致命的なのは…",
+      "mixed_sentence": "…呢個有啲幾好嘅比喩じゃないぞ。最致命嘅係…",
+      "valid_file_start": 1.04,
+      "valid_file_end": 2.08
+    }
+  ]
+}

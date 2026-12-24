@@ -1,0 +1,28 @@
+{
+  "quiz_id": "example-listen-kyouwa-v1",
+  "objective": "example_sentences_listening",
+  "q_number": "Q10",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 3,
+    "text": "今日は"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽例句。",
+      "audio": "audio/bbq/q10/kyouwa-L1-L2-L3.mp3",
+      "self_check": true,
+      "l1": "1. 今日天氣好熱，記得出街帶水。\n2. 今日我早走一陣，聽日先補。\n3. 今日係佢生日，我哋準備咗個蛋糕。",
+      "gloss": "1. 今日天氣好熱，記得出街帶水。\n2. 今日我早走一陣，聽日先補。\n3. 今日係佢生日，我哋準備咗個蛋糕。"
+    }
+  ],
+  "feedback": {
+    "on_tick": "pass",
+    "on_cross": "retry"
+  },
+  "example_l1": "1. 今日天氣好熱，記得出街帶水。\n2. 今日我早走一陣，聽日先補。\n3. 今日係佢生日，我哋準備咗個蛋糕。",
+  "example_sentences": "1. 今日はとても暑いから、出かけるときは水を持っていって。\n2. 今日は少し早めに帰るね。明日また続きをやる。\n3. 今日は彼の誕生日だから、ケーキを用意したよ。"
+}

@@ -311,7 +311,7 @@ test('Q46 stays on disk and off goku-semai-roji; Q33 stays; Q39–Q45 stay off',
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
   const groups = JSON.parse(read('data/groups.json'));
-  assert.strictEqual(groups.groups.length, 2);
+  assert.strictEqual(groups.groups.length, 3);
   assert.strictEqual(groups.groups[0].slug, 'goku-semai-roji');
   assert.strictEqual(groups.groups[0].sentence, SENTENCE);
   assert.strictEqual(groups.groups[0].chunks.length, 10);
@@ -429,7 +429,7 @@ test('Q46 stays on disk and off goku-semai-roji; Q33 stays; Q39–Q45 stay off',
   const okRule = css.slice(css.indexOf('/* Q46 correct tap'));
   assert.ok(okRule.indexOf('border-color: var(--ok)') !== -1 && okRule.indexOf('border-color: var(--ok)') < 180);
   assert.ok(okRule.indexOf('color: var(--ok)') !== -1 && okRule.indexOf('color: var(--ok)') < 220);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261221piece') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261224bbq') !== -1);
   assert.ok(read('group.html').indexOf(PREVIOUS_CACHE) === -1);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261223v2') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q46-listen-sequence-') !== -1") !== -1);

@@ -1,0 +1,28 @@
+{
+  "quiz_id": "example-listen-iika-v1",
+  "objective": "example_sentences_listening",
+  "q_number": "Q10",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 1,
+    "text": "いいか"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽例句。",
+      "audio": "audio/bbq/q10/iika-L1-L2-L3.mp3",
+      "self_check": true,
+      "l1": "1. 聽住啊，呢條路好滑，行慢啲。\n2. 聽住啊各位，集合時間改咗喎。\n3. 聽住啊，考完試先好撳電話。",
+      "gloss": "1. 聽住啊，呢條路好滑，行慢啲。\n2. 聽住啊各位，集合時間改咗喎。\n3. 聽住啊，考完試先好撳電話。"
+    }
+  ],
+  "feedback": {
+    "on_tick": "pass",
+    "on_cross": "retry"
+  },
+  "example_l1": "1. 聽住啊，呢條路好滑，行慢啲。\n2. 聽住啊各位，集合時間改咗喎。\n3. 聽住啊，考完試先好撳電話。",
+  "example_sentences": "1. いいか、この道は滑りやすいから、ゆっくり歩いて。\n2. いいかみんな、集合時間変わったぞ。\n3. いいか、試験が終わるまで電話するな。"
+}

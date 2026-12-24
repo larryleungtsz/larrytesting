@@ -1,0 +1,71 @@
+{
+  "quiz_id": "q49-iika-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 1,
+    "text": "いいか",
+    "name": "いいか",
+    "roman": "iika",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/bbq/iika-combined.png",
+  "image_size": {
+    "width": 1280,
+    "height": 720
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "淺木色四腳細木椅",
+      "sounding": "椅",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 30.0,
+        "top": 18.0,
+        "width": 48.0,
+        "height": 77.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "淺藍圓領薄衫",
+      "sounding": "衣",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 38.0,
+        "top": 8.0,
+        "width": 34.0,
+        "height": 54.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "紅心A紙牌",
+      "sounding": "卡",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 58.0,
+        "top": 40.0,
+        "width": 10.0,
+        "height": 18.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "quiz_id": "q49-janaizo-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 6,
+    "text": "じゃないぞ",
+    "name": "じゃないぞ",
+    "roman": "janaizo",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/bbq/janaizo-combined.png",
+  "image_size": {
+    "width": 1280,
+    "height": 720
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "碟裝咖啡渣",
+      "sounding": "渣",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 5.0,
+        "top": 55.0,
+        "width": 27.0,
+        "height": 33.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "切開青黃梨",
+      "sounding": "梨",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 30.0,
+        "top": 52.0,
+        "width": 18.0,
+        "height": 36.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "淺木細椅",
+      "sounding": "椅",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 55.0,
+        "top": 42.0,
+        "width": 35.0,
+        "height": 53.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p4",
+      "order": 4,
+      "prompt": "深藍厚座墊",
+      "sounding": "座",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 58.0,
+        "top": 55.0,
+        "width": 24.0,
+        "height": 23.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

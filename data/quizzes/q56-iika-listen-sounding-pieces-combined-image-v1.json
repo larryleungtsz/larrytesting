@@ -1,0 +1,71 @@
+{
+  "quiz_id": "q56-iika-listen-sounding-pieces-combined-image-v1",
+  "objective": "listen_sounding_pieces_combined_image",
+  "q_number": "Q56",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "passage_slug": "iika-minna-kyouwa-tadano-bbq-janaizo",
+  "chunk": {
+    "id": 1,
+    "text": "いいか",
+    "name": "いいか",
+    "roman": "iika",
+    "show_on_question": false
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/bbq/iika/chunk-iika.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "slide": 2,
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "椅衣卡",
+      "distractors": [
+        "麵銀梨",
+        "橋烏蝦",
+        "撻打糯"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 3,
+      "type": "sounding_piece",
+      "pieces": [
+        "椅",
+        "衣",
+        "卡"
+      ],
+      "options": [
+        "淺木色四腳細木椅",
+        "淺藍圓領薄衫",
+        "紅心A紙牌"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 4,
+      "type": "select_image",
+      "instruction": "揀啱圖",
+      "correct": "images/bbq/iika-combined.png",
+      "distractors": [
+        "images/bbq/minna-combined.png",
+        "images/bbq/kyouwa-combined.png",
+        "images/bbq/tadano-combined.png",
+        "images/bbq/bbq-combined.png",
+        "images/bbq/janaizo-combined.png"
+      ],
+      "shuffle": true,
+      "submit_button": false
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

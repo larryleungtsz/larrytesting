@@ -1,0 +1,65 @@
+{
+  "quiz_id": "q44-hear-tap-minna-v1",
+  "q_number": "Q44",
+  "question_title": "聽到就撳",
+  "objective": "hear_and_tap",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 2,
+    "text": "みんな",
+    "name": "みんな"
+  },
+  "instruction": "聽到呢個字就要撳",
+  "target_writing": "みんな",
+  "chunk_audio": "audio/bbq/minna/chunk-minna.mp3",
+  "draw_count": 2,
+  "rates": [
+    1,
+    0.5,
+    0.25
+  ],
+  "items": [
+    {
+      "n": 1,
+      "file": "audio/bbq/q44/minna/clip01_police-impersonation-fraud-1096-billion-.mp3",
+      "sentence": "いません。体はみんな少しずつ変わっていく。その変化に合わせて…",
+      "mixed_sentence": "…唔喺度。身體みんな都係慢慢改變。配合嗰個變化…",
+      "valid_file_start": 1.04,
+      "valid_file_end": 1.84
+    },
+    {
+      "n": 2,
+      "file": "audio/bbq/q44/minna/clip02_gzrcbnmd.mp3",
+      "sentence": "みんなが思っている以上に…",
+      "mixed_sentence": "比みんな想像中仲要…",
+      "valid_file_start": 1.26,
+      "valid_file_end": 2.26
+    },
+    {
+      "n": 3,
+      "file": "audio/bbq/q44/minna/clip03_eo3oqcvb.mp3",
+      "sentence": "だから、もしみんなが群がっている人気メニューばかりをお皿に乗せ…",
+      "mixed_sentence": "所以，如果淨係將みんな圍住搶嘅人氣菜式放入碟…",
+      "valid_file_start": 1.06,
+      "valid_file_end": 1.93
+    },
+    {
+      "n": 4,
+      "file": "audio/bbq/q44/minna/clip04_qb7vjlho.mp3",
+      "sentence": "っていうのは、みんなで話し合って決める多数決でもなければ…",
+      "mixed_sentence": "即係話，既唔係由みんな傾過決定嘅多數表決…",
+      "valid_file_start": 0.93,
+      "valid_file_end": 1.84
+    },
+    {
+      "n": 5,
+      "file": "audio/bbq/q44/minna/clip05_1665.mp3",
+      "sentence": "大晦日、家族みんなが集まります。全部で6人で集まります。",
+      "mixed_sentence": "除夕，屋企人みんな會聚埋一齊。全部加埋 6 個人聚埋。",
+      "valid_file_start": 1.08,
+      "valid_file_end": 1.97
+    }
+  ]
+}

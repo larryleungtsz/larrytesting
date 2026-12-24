@@ -1,0 +1,101 @@
+{
+  "quiz_id": "q61-kyouwa-sounding-object-to-speaking-v1",
+  "objective": "sounding_object_to_speaking",
+  "q_number": "Q61",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "passage_slug": "iika-minna-kyouwa-tadano-bbq-janaizo",
+  "chunk": {
+    "id": 3,
+    "text": "今日は",
+    "name": "今日は",
+    "roman": "kyouwa",
+    "show_on_question": false
+  },
+  "instruction": "請錄低日文讀音",
+  "image": "images/bbq/kyouwa-combined.png",
+  "hotspot": {
+    "shape": "polygon",
+    "unit": "percent",
+    "points": [
+      [
+        35,
+        18
+      ],
+      [
+        78,
+        12
+      ],
+      [
+        92,
+        35
+      ],
+      [
+        90,
+        78
+      ],
+      [
+        70,
+        88
+      ],
+      [
+        40,
+        85
+      ],
+      [
+        32,
+        50
+      ]
+    ]
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "type": "palace_hotspot_preview",
+      "instruction": "",
+      "instruction_shown": false,
+      "image": "images/bbq/kyouwa-combined.png",
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            35,
+            18
+          ],
+          [
+            78,
+            12
+          ],
+          [
+            92,
+            35
+          ],
+          [
+            90,
+            78
+          ],
+          [
+            70,
+            88
+          ],
+          [
+            40,
+            85
+          ],
+          [
+            32,
+            50
+          ]
+        ]
+      },
+      "button": "已記住張圖"
+    },
+    {
+      "slide": 2,
+      "type": "sounding_object_prompt_and_record",
+      "instruction": "請錄低日文讀音"
+    }
+  ]
+}

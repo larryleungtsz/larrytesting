@@ -1,0 +1,71 @@
+{
+  "quiz_id": "q49-tadano-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 4,
+    "text": "ただの",
+    "name": "ただの",
+    "roman": "tadano",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/bbq/tadano-combined.png",
+  "image_size": {
+    "width": 1280,
+    "height": 720
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "金黃蛋撻",
+      "sounding": "撻",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 32.0,
+        "top": 58.0,
+        "width": 26.0,
+        "height": 30.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "黑色打氣筒",
+      "sounding": "打",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 42.0,
+        "top": 8.0,
+        "width": 26.0,
+        "height": 70.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "沾粉白糯米飯糰",
+      "sounding": "糯",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 48.0,
+        "top": 5.0,
+        "width": 17.0,
+        "height": 17.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

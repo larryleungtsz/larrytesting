@@ -1,0 +1,49 @@
+{
+  "quiz_id": "sounding-kyouwa-v1",
+  "objective": "pronunciation_sounding_select",
+  "q_number": "Q6",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 3,
+    "text": "今日は"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/bbq/kyouwa/chunk-kyouwa.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "橋烏蝦",
+      "distractors": [
+        "椅衣卡",
+        "麵銀梨",
+        "撻打糯"
+      ],
+      "shuffle": true
+    },
+    {
+      "type": "sounding_piece",
+      "pieces": [
+        "橋",
+        "烏",
+        "蝦"
+      ],
+      "options": [
+        "灰石拱橋",
+        "黑羽毛烏鴉",
+        "連殼長鬚橙紅熟蝦"
+      ],
+      "shuffle": true
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

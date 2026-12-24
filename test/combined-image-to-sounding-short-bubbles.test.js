@@ -326,14 +326,14 @@ test('Q55 is registered beside unchanged Q54, and unloaded quizzes stay off', fu
   const q55Files = fs.readdirSync(path.join(root, 'data/quizzes')).filter(function (name) {
     return name.indexOf('q55-') === 0;
   });
-  assert.deepStrictEqual(q55Files.slice().sort(), [QUIZ_ID + '.json', 'q55-semai-combined-image-to-sounding-short-bubbles-v1.json', 'q55-rojino-combined-image-to-sounding-short-bubbles-v1.json', 'q55-okuni-combined-image-to-sounding-short-bubbles-v1.json', 'q55-chuushajou-combined-image-to-sounding-short-bubbles-v1.json', 'q55-kekkou-combined-image-to-sounding-short-bubbles-v1.json', 'q55-hanaretemasune-combined-image-to-sounding-short-bubbles-v1.json'].sort());
+  assert.deepStrictEqual(q55Files.slice().sort(), [QUIZ_ID + '.json', 'q55-semai-combined-image-to-sounding-short-bubbles-v1.json', 'q55-rojino-combined-image-to-sounding-short-bubbles-v1.json', 'q55-okuni-combined-image-to-sounding-short-bubbles-v1.json', 'q55-chuushajou-combined-image-to-sounding-short-bubbles-v1.json', 'q55-kekkou-combined-image-to-sounding-short-bubbles-v1.json', 'q55-hanaretemasune-combined-image-to-sounding-short-bubbles-v1.json', 'q55-iika-combined-image-to-sounding-short-bubbles-v1.json', 'q55-minna-combined-image-to-sounding-short-bubbles-v1.json', 'q55-kyouwa-combined-image-to-sounding-short-bubbles-v1.json', 'q55-tadano-combined-image-to-sounding-short-bubbles-v1.json', 'q55-bbq-combined-image-to-sounding-short-bubbles-v1.json', 'q55-janaizo-combined-image-to-sounding-short-bubbles-v1.json'].sort());
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261223v2') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q55-goku-combined-image-to-sounding-short-bubbles-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf("quiz.objective === 'combined_image_to_sounding_short_bubbles'") !== -1);
   assert.ok(read('js/group.js').indexOf("firstObjective === 'combined_image_to_sounding_short_bubbles'") !== -1);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261221piece') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261224bbq') !== -1);
   assert.ok(read('group.html').indexOf(PREVIOUS_CACHE) === -1);
-  assert.ok(read('index.html').indexOf('js/app.js?v=20261222t2wait') !== -1);
+  assert.ok(read('index.html').indexOf('js/app.js?v=20261224bbq') !== -1);
   assert.strictEqual(QuizRunner.COMBINED_SOUNDING_BUBBLES_STEP_LABEL, INTERNAL_LABEL);
   assert.strictEqual(QuizRunner.COMBINED_SOUNDING_BUBBLES_REMEMBER_LABEL, REMEMBER);
   const how = read('README.md').split('\n').filter(function (line) {

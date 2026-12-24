@@ -1,0 +1,104 @@
+{
+  "quiz_id": "q50-tadano-combined-image-to-meaning-object-v1",
+  "objective": "combined_image_to_meaning_object",
+  "q_number": "Q50",
+  "title": "combined image → 意思物件",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 4,
+    "text": "ただの",
+    "name": "ただの",
+    "roman": "tadano",
+    "show_on_question": false
+  },
+  "instruction": "請撳相關嘅概念",
+  "slides": [
+    {
+      "slide": 1,
+      "type": "palace_hotspot_preview",
+      "instruction": "",
+      "instruction_shown": false,
+      "image": "images/bbq/tadano-combined.png",
+      "show_hotspot": true,
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            8,
+            35
+          ],
+          [
+            32,
+            30
+          ],
+          [
+            38,
+            70
+          ],
+          [
+            30,
+            85
+          ],
+          [
+            10,
+            82
+          ],
+          [
+            5,
+            55
+          ]
+        ]
+      },
+      "button": "已記住張圖"
+    },
+    {
+      "slide": 2,
+      "type": "concept_bubbles",
+      "instruction": "請撳相關嘅概念",
+      "shuffle": true,
+      "bubbles": [
+        {
+          "id": "b1",
+          "text": "灰白素色無圖案細紙盒",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "ただの",
+          "source_chunk_id": 4
+        },
+        {
+          "id": "b2",
+          "text": "代表「淨係普通」",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "ただの",
+          "source_chunk_id": 4
+        },
+        {
+          "id": "d1",
+          "text": "攤開向外肉色右手停胸前，代表「聽住啊」。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d2",
+          "text": "圓木餐枱圍六隻同款木椅，代表「大家」。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d3",
+          "text": "座枱日曆紅圈圈住「今日」，代表「今日」。",
+          "correct": false,
+          "role": "distractor"
+        }
+      ],
+      "correct_texts": [
+        "灰白素色無圖案細紙盒",
+        "代表「淨係普通」"
+      ]
+    }
+  ]
+}

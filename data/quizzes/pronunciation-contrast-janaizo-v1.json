@@ -1,0 +1,98 @@
+{
+  "quiz_id": "pronunciation-contrast-janaizo-v1",
+  "objective": "pronunciation_contrast",
+  "q_number": "Q33",
+  "revision": "classification-one-slide-v1",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 6,
+    "text": "じゃないぞ",
+    "name": "じゃないぞ"
+  },
+  "confirmed_reading_types": [
+    "男聲",
+    "女聲"
+  ],
+  "reading_type_pools": {
+    "男聲": {
+      "reading_type": "男聲",
+      "clips": [
+        {
+          "clip_id": "cut01_yt_2M_i5NwSwPs.mp3",
+          "passage_palace_url": "existing",
+          "sentence_name": "普通の文字じゃないぞ。そうつぶやいたのは、アメリカのハーバー…",
+          "youtube_video_id": "cut01_yt_2M_i5NwSwPs.mp3",
+          "file": "cut01_yt_2M_i5NwSwPs.mp3",
+          "url": "audio/bbq/q33/janaizo/cut01_yt_2M_i5NwSwPs.mp3"
+        },
+        {
+          "clip_id": "cut03_eESfk-Jhd7k.mp3",
+          "passage_palace_url": "local:eESfk-Jhd7k_head.full.m4a",
+          "sentence_name": "そんな奴らじゃないぞ",
+          "youtube_video_id": "cut03_eESfk-Jhd7k.mp3",
+          "file": "cut03_eESfk-Jhd7k.mp3",
+          "url": "audio/bbq/q33/janaizo/cut03_eESfk-Jhd7k.mp3"
+        },
+        {
+          "clip_id": "cut04_9azgouax.mp3",
+          "passage_palace_url": "local:9azgouax.m4a",
+          "sentence_name": "この時にラジオ撮ってんじゃないぞ、というところもあるんですが",
+          "youtube_video_id": "cut04_9azgouax.mp3",
+          "file": "cut04_9azgouax.mp3",
+          "url": "audio/bbq/q33/janaizo/cut04_9azgouax.mp3"
+        },
+        {
+          "clip_id": "cut05_advent2026-15.mp3",
+          "passage_palace_url": "local:advent2026-15.mp3",
+          "sentence_name": "…これはちょっとあんまり良い比喩じゃないぞと。一番致命的なのは…",
+          "youtube_video_id": "cut05_advent2026-15.mp3",
+          "file": "cut05_advent2026-15.mp3",
+          "url": "audio/bbq/q33/janaizo/cut05_advent2026-15.mp3"
+        }
+      ]
+    },
+    "女聲": {
+      "reading_type": "女聲",
+      "clips": [
+        {
+          "clip_id": "cut02_rjhls0c2.mp3",
+          "passage_palace_url": "https://listen.style/p/reina__lifecoach385/rjhls0c2",
+          "sentence_name": "まだまだこんなもんじゃないぞ、っていうふうに、もっともっとこう…",
+          "youtube_video_id": "cut02_rjhls0c2.mp3",
+          "file": "cut02_rjhls0c2.mp3",
+          "url": "audio/bbq/q33/janaizo/cut02_rjhls0c2.mp3"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "答啱！",
+    "slides": [
+      {
+        "id": "voice_gender",
+        "bins": [
+          {
+            "id": "male",
+            "label": "男聲"
+          },
+          {
+            "id": "female",
+            "label": "女聲"
+          }
+        ]
+      }
+    ],
+    "placements": {
+      "男聲": {
+        "voice_gender": "male"
+      },
+      "女聲": {
+        "voice_gender": "female"
+      }
+    }
+  }
+}

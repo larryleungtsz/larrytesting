@@ -1,0 +1,126 @@
+{
+  "quiz_id": "q50-bbq-combined-image-to-meaning-object-v1",
+  "objective": "combined_image_to_meaning_object",
+  "q_number": "Q50",
+  "title": "combined image → 意思物件",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 5,
+    "text": "バーベキュー",
+    "name": "バーベキュー",
+    "roman": "bbq",
+    "show_on_question": false
+  },
+  "instruction": "請撳相關嘅概念",
+  "slides": [
+    {
+      "slide": 1,
+      "type": "palace_hotspot_preview",
+      "instruction": "",
+      "instruction_shown": false,
+      "image": "images/bbq/bbq-combined.png",
+      "show_hotspot": true,
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            28,
+            28
+          ],
+          [
+            72,
+            25
+          ],
+          [
+            85,
+            45
+          ],
+          [
+            82,
+            88
+          ],
+          [
+            45,
+            95
+          ],
+          [
+            22,
+            80
+          ],
+          [
+            20,
+            50
+          ]
+        ]
+      },
+      "button": "已記住張圖"
+    },
+    {
+      "slide": 2,
+      "type": "concept_bubbles",
+      "instruction": "請撳相關嘅概念",
+      "shuffle": true,
+      "bubbles": [
+        {
+          "id": "b1",
+          "text": "黑圓炭爐",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "バーベキュー",
+          "source_chunk_id": 5
+        },
+        {
+          "id": "b2",
+          "text": "鐵網焦邊肉菜",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "バーベキュー",
+          "source_chunk_id": 5
+        },
+        {
+          "id": "b3",
+          "text": "長夾",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "バーベキュー",
+          "source_chunk_id": 5
+        },
+        {
+          "id": "b4",
+          "text": "代表「燒烤」",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "バーベキュー",
+          "source_chunk_id": 5
+        },
+        {
+          "id": "d1",
+          "text": "攤開向外肉色右手停胸前，代表「聽住啊」。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d2",
+          "text": "圓木餐枱圍六隻同款木椅，代表「大家」。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d3",
+          "text": "座枱日曆紅圈圈住「今日」，代表「今日」。",
+          "correct": false,
+          "role": "distractor"
+        }
+      ],
+      "correct_texts": [
+        "黑圓炭爐",
+        "鐵網焦邊肉菜",
+        "長夾",
+        "代表「燒烤」"
+      ]
+    }
+  ]
+}

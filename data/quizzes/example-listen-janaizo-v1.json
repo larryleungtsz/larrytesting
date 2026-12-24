@@ -1,0 +1,28 @@
+{
+  "quiz_id": "example-listen-janaizo-v1",
+  "objective": "example_sentences_listening",
+  "q_number": "Q10",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
+  "chunk": {
+    "id": 6,
+    "text": "じゃないぞ"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽例句。",
+      "audio": "audio/bbq/q10/janaizo-L1-L2-L3.mp3",
+      "self_check": true,
+      "l1": "1. 以為得咁簡單，其實唔係咋。\n2. 你當玩吓就算就唔係咋。\n3. 呢個秘密計劃隨便講唔係咋。",
+      "gloss": "1. 以為得咁簡單，其實唔係咋。\n2. 你當玩吓就算就唔係咋。\n3. 呢個秘密計劃隨便講唔係咋。"
+    }
+  ],
+  "feedback": {
+    "on_tick": "pass",
+    "on_cross": "retry"
+  },
+  "example_l1": "1. 以為得咁簡單，其實唔係咋。\n2. 你當玩吓就算就唔係咋。\n3. 呢個秘密計劃隨便講唔係咋。",
+  "example_sentences": "1. 簡単だと思ったら、そうじゃないぞ。\n2. 遊びだと思うなよ。そんなんじゃないぞ。\n3. この秘密の計画、軽く話すようなことじゃないぞ。"
+}
