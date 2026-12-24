@@ -13,7 +13,7 @@
     "roman": "hanaretemasune",
     "show_on_question": false
   },
-  "correct": "蝦奶梨地麻薯泥",
+  "correct": "蝦奶梨梯馬書女",
   "distractor_count": 3,
   "distractor_pool": [
     {
@@ -38,14 +38,14 @@
       "slide": 1,
       "type": "sounding_object_description",
       "instruction": "",
-      "text": "彎身連殼長鬚橙紅熟海產，掛喺裝白飲品、配吸嘴淺藍環嘅透明玻璃樽口；右邊挨住上窄下闊啡蒂青黃生果，旁企銅架藍海綠洲世界球形模型；右邊擺沾白粉露紅豆餡糯米糰，頂部黏起粒深啡濕土。",
+      "text": "厚身深綠硬皮讀物上企住棕色長鬃四腳駿獸公仔，右邊挨住淺木攀爬架，架頂放鮮黃上窄下圓生果，旁企白飲品玻璃樽，樽口掛彎身橙紅長鬚熟海產，前左坐紮孖辮粉紅裙公仔。",
       "button": "已經記好"
     },
     {
       "slide": 2,
       "type": "sounding_split_choice",
       "instruction": "揀番啱既諧音",
-      "correct": "蝦奶梨地麻薯泥",
+      "correct": "蝦奶梨梯馬書女",
       "choice_count": 4,
       "distractor_count": 3,
       "shuffle": true,

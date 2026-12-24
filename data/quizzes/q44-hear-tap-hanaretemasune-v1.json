@@ -23,43 +23,43 @@
   "items": [
     {
       "n": 1,
-      "file": "audio/chuusha/q44/hanaretemasune/clip01_magicalfm.mp3",
-      "sentence": "あ、でもちょっと離れてますね、駅から、やっぱ。",
-      "mixed_sentence": "啊，不過離車站都係有啲離れてますね。",
-      "valid_file_start": 0.79,
-      "valid_file_end": 2.21
+      "file": "audio/chuusha/q44/hanaretemasune/clip01_tsuyu.mp3",
+      "sentence": "エリアがね、ちょっと離れてますね、不忍の池エリアっていうのが。",
+      "mixed_sentence": "個區域呢，有少少離れてますね，即係不忍池嗰邊個區域。",
+      "valid_file_start": 1.55,
+      "valid_file_end": 3.125
     },
     {
       "n": 2,
-      "file": "audio/chuusha/q44/hanaretemasune/clip02_nishinippon.mp3",
-      "sentence": "今地図を見てちょっとそう思いました。だいぶ離れてますね、1950キロって。",
-      "mixed_sentence": "啱啱睇地圖嗰陣，我都係咁諗。真係好離れてますね，成1950公里。",
-      "valid_file_start": 2.615,
-      "valid_file_end": 3.915
+      "file": "audio/chuusha/q44/hanaretemasune/clip02_batten.mp3",
+      "sentence": "高速ジェットで1時間45分で結構離れてますね。かかりますね。",
+      "mixed_sentence": "搭高速噴射船都要一個鐘四十五分鐘，都幾離れてますね。真係要搭好耐。",
+      "valid_file_start": 2.97,
+      "valid_file_end": 4.145
     },
     {
       "n": 3,
-      "file": "audio/chuusha/q44/hanaretemasune/clip03_michikusa_q44pad.mp3",
-      "sentence": "一番の、あの、地獄巡りとかするところからは結構離れてますね。",
-      "mixed_sentence": "距離最主要嗰啲地獄巡遊景點都幾離れてますね。",
-      "valid_file_start": 3.67,
-      "valid_file_end": 5.1
+      "file": "audio/chuusha/q44/hanaretemasune/clip03_masmine.mp3",
+      "sentence": "時間かかるのかな。400キロ、500キロ離れてますね。",
+      "mixed_sentence": "唔知係咪要揸好耐呢。有成四百公里、五百公里離れてますね。",
+      "valid_file_start": 3.18,
+      "valid_file_end": 4.715
     },
     {
       "n": 4,
-      "file": "audio/chuusha/q44/hanaretemasune/clip04_allurelab_q44pad.mp3",
-      "sentence": "えっと、札幌からだと車で、時間かかるのかな、400キロ、500キロ離れてますね。",
-      "mixed_sentence": "嗯，由札幌揸車過去，唔知係咪要啲時間呢，有400、500公里咁離れてますね。",
-      "valid_file_start": 7.47,
-      "valid_file_end": 8.8
+      "file": "audio/chuusha/q44/hanaretemasune/clip04_dirickey.mp3",
+      "sentence": "マイクから離れてますねみたいのね、自分で自覚してすぐに戻ってくれます。",
+      "mixed_sentence": "好似「離支咪離れてますね」咁樣呢，佢自己察覺到就會即刻移返近啲。",
+      "valid_file_start": 0.65,
+      "valid_file_end": 1.91
     },
     {
       "n": 5,
-      "file": "audio/chuusha/q44/hanaretemasune/clip05_ueno.mp3",
-      "sentence": "エリアがね、ちょっと離れてますね、不忍の池エリアっていうのが。",
-      "mixed_sentence": "個區域呢，有啲離れてますね，即係不忍池嗰個區。",
-      "valid_file_start": 1.48,
-      "valid_file_end": 3.05
+      "file": "audio/chuusha/q44/hanaretemasune/clip05_koyanagi.mp3",
+      "sentence": "市内から2、30分ちょっと離れてますね。場所にはよるけど。",
+      "mixed_sentence": "由市區計起要二三十分鐘，有少少離れてますね。不過都要睇地點嘅。",
+      "valid_file_start": 1.57,
+      "valid_file_end": 2.765
     }
   ]
 }

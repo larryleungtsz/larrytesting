@@ -75,7 +75,7 @@ assert.ok(read('js/group.js').indexOf('filterUnlockedRunQueue') !== -1);
 assert.ok(read('js/group.js').indexOf('continueUnlockedRunOrStop') !== -1);
 assert.ok(read('js/group.js').indexOf('startUnlockedRun') !== -1);
 assert.ok(read('group.html').indexOf('js/unlocked-run.js?v=20261224aruimi') !== -1);
-assert.ok(read('group.html').indexOf('js/group.js?v=20261224aruimi') !== -1);
+assert.ok(read('group.html').indexOf('js/group.js?v=20261224hana') !== -1);
 assert.ok(read('js/schedule.js').indexOf('PRACTICE_T1_T2_WAIT_MS') !== -1);
 assert.strictEqual(Schedule.PRACTICE_T1_T2_WAIT_MS, 6 * 3600 * 1000);
 

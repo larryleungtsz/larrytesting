@@ -72,9 +72,23 @@ assert.ok(QuizRunner.pointInHotspot({ x: 60, y: 30 }, q57.hotspot));
 assert.ok(!QuizRunner.pointInHotspot({ x: 5, y: 5 }, q57.hotspot));
 
 const q44 = JSON.parse(read('data/quizzes/q44-hear-tap-hanaretemasune-v1.json'));
-assert.ok(q44.items[2].file.indexOf('clip03_michikusa_q44pad.mp3') !== -1);
-assert.ok(q44.items[3].file.indexOf('clip04_allurelab_q44pad.mp3') !== -1);
-assert.strictEqual(q44.items[2].mixed_sentence, '距離最主要嗰啲地獄巡遊景點都幾離れてますね。');
+assert.ok(q44.items[2].file.indexOf('clip03_masmine.mp3') !== -1);
+assert.ok(q44.items[3].file.indexOf('clip04_dirickey.mp3') !== -1);
+assert.strictEqual(q44.items[2].mixed_sentence, '唔知係咪要揸好耐呢。有成四百公里、五百公里離れてますね。');
+assert.strictEqual(q44.items[0].valid_file_start, 1.55);
+assert.strictEqual(q44.items[0].valid_file_end, 3.125);
+
+const q6 = JSON.parse(read('data/quizzes/sounding-hanaretemasune-v1.json'));
+assert.strictEqual(q6.slides[1].correct, '蝦奶梨梯馬書女');
+assert.deepStrictEqual(q6.slides[1].distractors, ['廚沙蕉卡喇', '屐糕', '哥拳']);
+
+const q3hanare = JSON.parse(read('data/quizzes/meaning-object-hanaretemasune-v1.json'));
+assert.strictEqual(q3hanare.slides[0].text, '綠色立體山丘小地圖，近邊兩隻淺木小人一齊指住對面，中間隔住條長彎白路，最遠端插住粒細紅定位針。');
+assert.ok(q3hanare.slides[0].text.indexOf('代表「') === -1);
+assert.strictEqual(q3hanare.slides[1].hotspot.points.length, 28);
+
+const q39hanare = JSON.parse(read('data/quizzes/q39-cloze-speak-chunk-hanaretemasune-v1.json'));
+assert.strictEqual(q39hanare.cloze_sentence, '間新開嘅拉麵舖離地鐵站行過去要二十分鐘，真係___。');
 
 const q33 = JSON.parse(read('data/quizzes/pronunciation-contrast-kekkou-v1.json'));
 assert.deepStrictEqual(q33.classification.slides[0].bins.map(function (bin) { return bin.label; }), ['男聲', '女聲']);

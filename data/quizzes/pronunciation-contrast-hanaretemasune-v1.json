@@ -20,28 +20,28 @@
       "reading_type": "男聲",
       "clips": [
         {
-          "clip_id": "cut02_nishinippon.mp3",
-          "passage_palace_url": "https://listen.style/p/mbwu0hcy/sswftpiz",
-          "sentence_name": "今地図を見てちょっとそう思いました。だいぶ離れてますね、1950キロって。",
-          "youtube_video_id": "cut02_nishinippon.mp3",
-          "file": "cut02_nishinippon.mp3",
-          "url": "audio/chuusha/q33/hanaretemasune/cut02_nishinippon.mp3"
-        },
-        {
-          "clip_id": "cut03_michikusa.mp3",
-          "passage_palace_url": "https://listen.style/p/michikusa/j2yfmexc",
-          "sentence_name": "一番の、あの、地獄巡りとかするところからは結構離れてますね。",
-          "youtube_video_id": "cut03_michikusa.mp3",
-          "file": "cut03_michikusa.mp3",
-          "url": "audio/chuusha/q33/hanaretemasune/cut03_michikusa.mp3"
-        },
-        {
-          "clip_id": "cut05_ueno.mp3",
-          "passage_palace_url": "hanaretemasune-clip05",
+          "clip_id": "cut01_tsuyu.mp3",
+          "passage_palace_url": "https://listen.style/p/qucf3sud/jrxvj7vp",
           "sentence_name": "エリアがね、ちょっと離れてますね、不忍の池エリアっていうのが。",
-          "youtube_video_id": "cut05_ueno.mp3",
-          "file": "cut05_ueno.mp3",
-          "url": "audio/chuusha/q33/hanaretemasune/cut05_ueno.mp3"
+          "youtube_video_id": "cut01_tsuyu.mp3",
+          "file": "cut01_tsuyu.mp3",
+          "url": "audio/chuusha/q33/hanaretemasune/cut01_tsuyu.mp3"
+        },
+        {
+          "clip_id": "cut04_dirickey.mp3",
+          "passage_palace_url": "https://listen.style/p/di_rickey/3lgirr7r",
+          "sentence_name": "マイクから離れてますねみたいのね、自分で自覚してすぐに戻ってくれます。",
+          "youtube_video_id": "cut04_dirickey.mp3",
+          "file": "cut04_dirickey.mp3",
+          "url": "audio/chuusha/q33/hanaretemasune/cut04_dirickey.mp3"
+        },
+        {
+          "clip_id": "cut05_koyanagi.mp3",
+          "passage_palace_url": "https://listen.style/p/koyanagi/kdosdrgs",
+          "sentence_name": "市内から2、30分ちょっと離れてますね。場所にはよるけど。",
+          "youtube_video_id": "cut05_koyanagi.mp3",
+          "file": "cut05_koyanagi.mp3",
+          "url": "audio/chuusha/q33/hanaretemasune/cut05_koyanagi.mp3"
         }
       ]
     },
@@ -49,20 +49,20 @@
       "reading_type": "女聲",
       "clips": [
         {
-          "clip_id": "cut01_magicalfm.mp3",
-          "passage_palace_url": "https://listen.style/p/magicalfm/fa0bozqt",
-          "sentence_name": "あ、でもちょっと離れてますね、駅から、やっぱ。",
-          "youtube_video_id": "cut01_magicalfm.mp3",
-          "file": "cut01_magicalfm.mp3",
-          "url": "audio/chuusha/q33/hanaretemasune/cut01_magicalfm.mp3"
+          "clip_id": "cut02_batten.mp3",
+          "passage_palace_url": "https://listen.style/p/batten/xhyx9rq5",
+          "sentence_name": "高速ジェットで1時間45分で結構離れてますね。かかりますね。",
+          "youtube_video_id": "cut02_batten.mp3",
+          "file": "cut02_batten.mp3",
+          "url": "audio/chuusha/q33/hanaretemasune/cut02_batten.mp3"
         },
         {
-          "clip_id": "cut04_allurelab.mp3",
+          "clip_id": "cut03_masmine.mp3",
           "passage_palace_url": "https://listen.style/p/masmine_fm/05yl3yrk",
-          "sentence_name": "えっと、札幌からだと車で、時間かかるのかな、400キロ、500キロ離れてますね。",
-          "youtube_video_id": "cut04_allurelab.mp3",
-          "file": "cut04_allurelab.mp3",
-          "url": "audio/chuusha/q33/hanaretemasune/cut04_allurelab.mp3"
+          "sentence_name": "時間かかるのかな。400キロ、500キロ離れてますね。",
+          "youtube_video_id": "cut03_masmine.mp3",
+          "file": "cut03_masmine.mp3",
+          "url": "audio/chuusha/q33/hanaretemasune/cut03_masmine.mp3"
         }
       ]
     }

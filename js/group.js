@@ -773,6 +773,17 @@
   function quizCacheQuery(meta) {
     const file = meta && meta.file ? String(meta.file) : '';
     if (
+      file.indexOf('hanaretemasune') !== -1 &&
+      (
+        file.indexOf('meaning-object-') !== -1 ||
+        file.indexOf('q50-') !== -1 ||
+        file.indexOf('q51-') !== -1 ||
+        file.indexOf('yifa-to-yue-example-') !== -1 ||
+        file.indexOf('q39-cloze-speak-chunk-') !== -1 ||
+        file.indexOf('q44-hear-tap-') !== -1
+      )
+    ) return '?v=20261224hana';
+    if (
       file.indexOf('meaning-object-') !== -1 ||
       file.indexOf('q43-concept-bubbles-') !== -1 ||
       (file.indexOf('q45-') !== -1 && file.indexOf('object-description-to-meaning-') !== -1) ||
