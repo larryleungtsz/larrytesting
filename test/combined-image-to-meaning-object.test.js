@@ -310,7 +310,17 @@ test('極く Q50 stays on disk and off the practice group beside Q54', function 
   assert.ok(read('js/group.js').indexOf("firstObjective === 'combined_image_to_meaning_object'") !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261224bbq') !== -1);
   assert.ok(read('group.html').indexOf(PREVIOUS_CACHE) === -1);
+  assert.ok(read('group.html').indexOf('css/app.css?v=20261224poly') !== -1);
   assert.ok(read('index.html').indexOf('js/app.js?v=20261224bbq') !== -1);
+  const css = read('css/app.css');
+  const polygonReset = css.slice(css.indexOf('.hotspot-hint.hotspot-polygon'));
+  assert.ok(css.indexOf('.hotspot-polygon') !== -1);
+  assert.ok(polygonReset.indexOf('.q43-hotspot.hotspot-polygon') !== -1);
+  assert.ok(polygonReset.indexOf('border: none') !== -1);
+  assert.ok(polygonReset.indexOf('background: transparent') !== -1);
+  const rectHint = css.slice(css.indexOf('.hotspot-hint {'), css.indexOf('.hotspot-selected {'));
+  assert.ok(rectHint.indexOf('border: 2px solid var(--ok)') !== -1);
+  assert.ok(rectHint.indexOf('background: rgba(61, 214, 140, 0.2)') !== -1);
   assert.strictEqual(QuizRunner.COMBINED_MEANING_STEP_LABEL, TITLE);
   assert.strictEqual(QuizRunner.COMBINED_MEANING_REMEMBER_LABEL, REMEMBER);
   const how = read('README.md').split('\n').filter(function (line) {

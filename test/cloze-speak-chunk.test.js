@@ -443,7 +443,7 @@ test('the pure Cantonese cloze stays on disk and off the practice queue for це╡у
   ['group.html', 'index.html', 'stats.html', 'js/group.js'].forEach(function (rel) {
     const src = read(rel);
     if (rel === 'group.html' || rel === 'index.html' || rel === 'stats.html') {
-      assert.ok(src.indexOf('20261221semai') !== -1, rel);
+      assert.ok(src.indexOf('css/app.css?v=20261224poly') !== -1, rel);
     } else {
       assert.ok(src.indexOf(CACHE) !== -1, rel);
     }

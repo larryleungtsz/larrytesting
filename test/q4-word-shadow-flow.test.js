@@ -333,7 +333,7 @@ test('Q4 starts with only 播放, then 重播 and a red record button beside it'
   const css = read('css/app.css');
   assert.ok(/\.btn\.q4-record\s*\{[^}]*background:\s*#e03131/.test(css));
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261224bbq') !== -1);
-  assert.ok(read('group.html').indexOf('css/app.css?v=20261221semai') !== -1);
+  assert.ok(read('group.html').indexOf('css/app.css?v=20261224poly') !== -1);
 });
 
 test('a finished Q4 take shows the player, 重新錄, and 提交 below the player', async function () {
