@@ -1231,7 +1231,7 @@ test('the play button is a tappable bottom-center pill and the page cache is bum
   assert.ok(playRule.indexOf('touch-action: manipulation') !== -1);
   assert.ok(playRule.indexOf('min-height: 44px') !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261224bbq') !== -1);
-  assert.ok(read('group.html').indexOf('css/app.css?v=20261221semai') !== -1);
+  assert.ok(read('group.html').indexOf('css/app.css?v=20261224poly') !== -1);
   assert.ok(read('group.html').indexOf('20261216q44') === -1);
   assert.ok(read('group.html').indexOf('20261220q51n12') === -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q44-hear-tap-') !== -1") !== -1);

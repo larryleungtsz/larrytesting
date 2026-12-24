@@ -657,7 +657,7 @@ test('nine Q9 type 3 quizzes stay on disk and off the practice group', function 
   const groupHtml = read('group.html');
   const groupJs = read('js/group.js');
   assert.ok(groupHtml.indexOf('js/quiz-runner.js?v=20261224bbq') !== -1);
-  assert.ok(groupHtml.indexOf('css/app.css?v=20261221semai') !== -1);
+  assert.ok(groupHtml.indexOf('css/app.css?v=20261224poly') !== -1);
   assert.ok(groupJs.indexOf('data/manifest.json?v=20261223v2') !== -1);
   assert.ok(groupJs.indexOf("file.indexOf('q9-goku-type3-') !== -1") !== -1);
   assert.ok(groupHtml.indexOf(PREVIOUS_CACHE) === -1);

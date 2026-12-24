@@ -487,6 +487,9 @@ button.group-card {
   height: 100%;
   pointer-events: none;
   overflow: visible;
+  border: none;
+  background: transparent;
+  border-radius: 0;
 }
 .hotspot-polygon polygon {
   fill: rgba(61, 214, 140, 0.2);
@@ -780,6 +783,13 @@ button.group-card {
 .q43-hotspot {
   border-width: 3px;
   background: rgba(61, 214, 140, 0.28);
+}
+.hotspot-hint.hotspot-polygon,
+.hotspot-selected.hotspot-polygon,
+.q43-hotspot.hotspot-polygon {
+  border: none;
+  background: transparent;
+  border-radius: 0;
 }
 .q43-next {
   width: 100%;
