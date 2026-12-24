@@ -71,6 +71,7 @@ button.group-card {
   margin: 0.25rem 0.25rem 0.25rem 0;
 }
 .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+#unlocked-run-btn { width: 100%; margin: 0 0 0.75rem; }
 .btn[hidden] { display: none !important; }
 .btn-ghost { background: transparent; }
 .btn-ok { background: #1e3d2f; border-color: var(--ok); color: var(--ok); }

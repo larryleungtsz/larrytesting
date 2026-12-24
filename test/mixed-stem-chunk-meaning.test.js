@@ -267,7 +267,7 @@ test('極く Q40 stays on disk under Soft locks and off the practice group', fun
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + PREVIOUS_CACHE) === -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261209q39rest9') === -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261209q39ans') === -1);
-  assert.ok(read('index.html').indexOf('js/app.js?v=20261224bbq') !== -1);
+  assert.ok(read('index.html').indexOf('js/app.js?v=20261224unlock') !== -1);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261223v2') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q40-') !== -1 && file.indexOf('mixed-chunk-meaning-') !== -1") !== -1);
   const q40How = read('README.md').split('\n').filter(function (line) {

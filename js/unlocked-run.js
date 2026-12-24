@@ -1,0 +1,250 @@
+/**
+ * Front-page shortcut run: currently unlocked practice questions only.
+ * Uses the same chunk admission and T-slot gate as the group page.
+ * Does not change waits, T1 unlock, or which chunks are admitted.
+ */
+(function (global) {
+  const STORAGE_KEY = 'larrytesting-unlocked-run-v1';
+  const LABEL = '做而家解鎖嘅題';
+  const EMPTY_MESSAGE = '而家冇解鎖嘅題。';
+
+  const MANIFEST_URLS = {
+    'goku-semai-roji': {
+      1: 'data/manifest.json?v=20261223v2',
+      2: 'data/manifest-semai.json?v=20261223v2',
+      3: 'data/manifest-rojino.json?v=20261223v2',
+      4: 'data/manifest-okuni.json?v=20261223v2',
+    },
+    'chuushajou-kara-kekkou-hanaretemasune': {
+      1: 'data/manifest-chuushajou.json?v=20261223chuusha',
+      2: 'data/manifest-kekkou.json?v=20261223chuusha',
+      3: 'data/manifest-hanaretemasune.json?v=20261223chuusha',
+    },
+    'iika-minna-kyouwa-tadano-bbq-janaizo': {
+      1: 'data/manifest-iika.json?v=20261224bbq',
+      2: 'data/manifest-minna.json?v=20261224bbq',
+      3: 'data/manifest-kyouwa.json?v=20261224bbq',
+      4: 'data/manifest-tadano.json?v=20261224bbq',
+      5: 'data/manifest-bbq.json?v=20261224bbq',
+      6: 'data/manifest-janaizo.json?v=20261224bbq',
+    },
+  };
+
+  function scheduleApi() {
+    if (global.Schedule) return global.Schedule;
+    if (typeof require === 'function') return require('./schedule.js');
+    return null;
+  }
+
+  function practiceChunkIds(group, manifestsByChunk) {
+    const manifests = manifestsByChunk || {};
+    return (group && group.chunks ? group.chunks : [])
+      .map(function (chunk) { return chunk && chunk.id; })
+      .filter(function (id) { return id != null && id !== ''; })
+      .map(function (id) { return id | 0; })
+      .filter(function (id) { return !!manifests[id]; });
+  }
+
+  function quizzesForChunk(group, manifestsByChunk, chunkId) {
+    const source = manifestsByChunk && manifestsByChunk[chunkId | 0];
+    if (!source) return [];
+    const sentence = group && group.sentence;
+    return (source.quizzes || []).filter(function (q) {
+      return q && q.sentence === sentence && (q.chunk_id | 0) === (chunkId | 0);
+    });
+  }
+
+  function itemKey(item) {
+    return [item.slug, item.chunkId | 0, item.sequence | 0].join(':');
+  }
+
+  /**
+   * Questions unlocked right now, in site order:
+   * groups.json order, then admitted chunks, then the current T-slot steps.
+   * Locked chunks and waiting T slots are left out.
+   */
+  function unlockedQuestions(groups, manifestsBySlug, getSlotState, nowMs) {
+    const Schedule = scheduleApi();
+    const now = nowMs == null ? Date.now() : nowMs;
+    const out = [];
+    (groups || []).forEach(function (group) {
+      if (!group || !group.slug) return;
+      const manifests = (manifestsBySlug && manifestsBySlug[group.slug]) || {};
+      const ids = practiceChunkIds(group, manifests);
+      const admitted =
+        Schedule && typeof Schedule.admittedPracticeChunkIds === 'function'
+          ? Schedule.admittedPracticeChunkIds(
+              ids,
+              function (chunkId) { return quizzesForChunk(group, manifests, chunkId); },
+              function (chunkId) {
+                return typeof getSlotState === 'function' ? getSlotState(group.slug, chunkId) : null;
+              },
+              now
+            )
+          : ids.length
+            ? [ids[0]]
+            : [];
+      admitted.forEach(function (chunkId) {
+        const quizzes = quizzesForChunk(group, manifests, chunkId);
+        const slotState = typeof getSlotState === 'function' ? getSlotState(group.slug, chunkId) : null;
+        const gate =
+          Schedule && typeof Schedule.practiceSequenceGate === 'function'
+            ? Schedule.practiceSequenceGate(quizzes, slotState, now)
+            : null;
+        const steps = gate && Array.isArray(gate.steps) ? gate.steps : [];
+        steps.forEach(function (meta) {
+          if (!meta) return;
+          out.push({
+            slug: group.slug,
+            chunkId: chunkId | 0,
+            sequence: meta.sequence | 0,
+            quiz_id: meta.quiz_id || '',
+            q_number: meta.q_number || '',
+            schedule_slot: meta.schedule_slot || '',
+            file: meta.file || '',
+          });
+        });
+      });
+    });
+    return out;
+  }
+
+  function storage() {
+    try {
+      return global.sessionStorage;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function saveSnapshot(items, nowMs) {
+    const store = storage();
+    const payload = {
+      startedAt: new Date(nowMs == null ? Date.now() : nowMs).toISOString(),
+      items: Array.isArray(items) ? items.slice() : [],
+    };
+    if (store) store.setItem(STORAGE_KEY, JSON.stringify(payload));
+    return payload;
+  }
+
+  function readSnapshot() {
+    const store = storage();
+    if (!store) return null;
+    const raw = store.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    try {
+      const parsed = JSON.parse(raw);
+      if (!parsed || !Array.isArray(parsed.items)) return null;
+      return parsed;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function clearSnapshot() {
+    const store = storage();
+    if (store) store.removeItem(STORAGE_KEY);
+  }
+
+  function completedSet(slotState) {
+    const done = Object.create(null);
+    const list = slotState && Array.isArray(slotState.completedSequences) ? slotState.completedSequences : [];
+    for (let i = 0; i < list.length; i++) done[list[i] | 0] = true;
+    return done;
+  }
+
+  function remainingItems(snapshot, getSlotState) {
+    const items = snapshot && Array.isArray(snapshot.items) ? snapshot.items : [];
+    return items.filter(function (item) {
+      if (!item || !item.slug) return false;
+      const slotState = typeof getSlotState === 'function' ? getSlotState(item.slug, item.chunkId) : null;
+      return !completedSet(slotState)[item.sequence | 0];
+    });
+  }
+
+  function sequencesForChunk(items, slug, chunkId) {
+    const set = Object.create(null);
+    (items || []).forEach(function (item) {
+      if (item && item.slug === slug && (item.chunkId | 0) === (chunkId | 0)) {
+        set[item.sequence | 0] = true;
+      }
+    });
+    return set;
+  }
+
+  function nextChunkTarget(items, slug, chunkId) {
+    const list = items || [];
+    let seenCurrent = false;
+    for (let i = 0; i < list.length; i++) {
+      const item = list[i];
+      if (!item) continue;
+      if (!seenCurrent) {
+        if (item.slug === slug && (item.chunkId | 0) === (chunkId | 0)) seenCurrent = true;
+        continue;
+      }
+      if (item.slug !== slug || (item.chunkId | 0) !== (chunkId | 0)) {
+        return { slug: item.slug, chunkId: item.chunkId | 0 };
+      }
+    }
+    if (!seenCurrent && list.length) {
+      return { slug: list[0].slug, chunkId: list[0].chunkId | 0 };
+    }
+    return null;
+  }
+
+  function hrefFor(target, nowParam) {
+    if (!target || !target.slug) return 'index.html';
+    let href =
+      'group.html?slug=' +
+      encodeURIComponent(target.slug) +
+      '&chunk=' +
+      encodeURIComponent(String(target.chunkId | 0)) +
+      '&run=unlocked';
+    if (nowParam) href += '&now=' + encodeURIComponent(nowParam);
+    return href;
+  }
+
+  async function fetchJson(url) {
+    const res = await fetch(url);
+    return res.json();
+  }
+
+  async function loadManifestsBySlug() {
+    const slugs = Object.keys(MANIFEST_URLS);
+    const out = {};
+    for (let s = 0; s < slugs.length; s++) {
+      const slug = slugs[s];
+      const byChunk = MANIFEST_URLS[slug];
+      const chunkIds = Object.keys(byChunk);
+      out[slug] = {};
+      const loaded = await Promise.all(chunkIds.map(function (id) { return fetchJson(byChunk[id]); }));
+      for (let i = 0; i < chunkIds.length; i++) {
+        out[slug][chunkIds[i] | 0] = loaded[i];
+      }
+    }
+    return out;
+  }
+
+  const api = {
+    STORAGE_KEY,
+    LABEL,
+    EMPTY_MESSAGE,
+    MANIFEST_URLS,
+    practiceChunkIds,
+    quizzesForChunk,
+    unlockedQuestions,
+    saveSnapshot,
+    readSnapshot,
+    clearSnapshot,
+    remainingItems,
+    sequencesForChunk,
+    nextChunkTarget,
+    hrefFor,
+    loadManifestsBySlug,
+    itemKey,
+  };
+  global.UnlockedRun = api;
+  if (typeof module === 'object' && module.exports) {
+    module.exports = api;
+  }
+})(typeof window !== 'undefined' ? window : globalThis);
