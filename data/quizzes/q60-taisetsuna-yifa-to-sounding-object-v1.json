@@ -1,0 +1,84 @@
+{
+  "quiz_id": "q60-taisetsuna-yifa-to-sounding-object-v1",
+  "objective": "yifa_to_sounding_object",
+  "q_number": "Q60",
+  "level": 1,
+  "variant": 1,
+  "sentence": "ある意味 大切な商談でもあるんだ",
+  "passage_slug": "aruimi-taisetsuna-shoudan-demoarunda",
+  "chunk": {
+    "id": 2,
+    "text": "大切な",
+    "name": "大切な",
+    "roman": "taisetsuna",
+    "show_on_question": false
+  },
+  "passage_yifa": "重要",
+  "instruction": "喺張圖點番同發音有關既物件",
+  "image": "images/aruimi/taisetsuna-combined.png",
+  "image_size": {
+    "width": 1280,
+    "height": 720
+  },
+  "hotspot": {
+    "shape": "polygon",
+    "unit": "percent",
+    "points": [
+      [
+        2,
+        28
+      ],
+      [
+        30,
+        22
+      ],
+      [
+        48,
+        8
+      ],
+      [
+        72,
+        5
+      ],
+      [
+        92,
+        18
+      ],
+      [
+        98,
+        55
+      ],
+      [
+        90,
+        95
+      ],
+      [
+        55,
+        98
+      ],
+      [
+        8,
+        95
+      ],
+      [
+        1,
+        60
+      ]
+    ]
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "type": "yifa_preview",
+      "shown_text": "重要",
+      "instruction": "",
+      "button": "我已經記住咗"
+    },
+    {
+      "slide": 2,
+      "type": "combined_image_sounding_object_tap",
+      "instruction": "喺張圖點番同發音有關既物件",
+      "image": "images/aruimi/taisetsuna-combined.png"
+    }
+  ]
+}

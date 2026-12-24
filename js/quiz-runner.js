@@ -2900,7 +2900,11 @@
       (leftKey === 'iika' && rightKey === 'janaizo') ||
       (leftKey === 'janaizo' && rightKey === 'iika') ||
       (leftKey === 'minna' && rightKey === 'janaizo') ||
-      (leftKey === 'janaizo' && rightKey === 'minna');
+      (leftKey === 'janaizo' && rightKey === 'minna') ||
+      (leftKey === 'aruimi' && rightKey === 'taisetsuna') ||
+      (leftKey === 'taisetsuna' && rightKey === 'aruimi') ||
+      (leftKey === 'aruimi' && rightKey === 'demoarunda') ||
+      (leftKey === 'demoarunda' && rightKey === 'aruimi');
   }
 
   /**

@@ -1,0 +1,230 @@
+{
+  "quiz_id": "yifa-to-yue-example-shoudan-v1",
+  "objective": "yifa_to_yue_example",
+  "q_number": "Q36",
+  "question_title": "譯法 → 揀返廣東話例子",
+  "level": 1,
+  "variant": 1,
+  "sentence": "ある意味 大切な商談でもあるんだ",
+  "chunk": {
+    "id": 3,
+    "text": "商談",
+    "name": "商談"
+  },
+  "item_spec": {
+    "prompt": "以下邊句例子啱",
+    "learner_facing_prompt": "以下邊句例子啱",
+    "grading": {
+      "on_fail_message": "情況不對",
+      "on_fail_allow_retry": true,
+      "on_fail_do_not_reveal_answers": true
+    }
+  },
+  "pages": [
+    {
+      "sense": "S1",
+      "sense_title": "商談",
+      "tid": "S1-T1",
+      "yifa_short": "商談",
+      "label": "譯法",
+      "correct_pool": [
+        {
+          "id": "E1",
+          "original_yue": "聽日朝早有個商談，記得帶齊文件。",
+          "cleaned_yue": "聽日朝早有個，記得帶齊文件。",
+          "display_yue": "聽日朝早有個____，記得帶齊文件。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "商談",
+          "blank_match_short": "商談",
+          "blank_mode": "literal",
+          "display_note": null
+        },
+        {
+          "id": "E2",
+          "original_yue": "呢場商談談咗成個下晝。",
+          "cleaned_yue": "呢場談咗成個下晝。",
+          "display_yue": "呢場____談咗成個下晝。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "商談",
+          "blank_match_short": "商談",
+          "blank_mode": "literal",
+          "display_note": null
+        },
+        {
+          "id": "E3",
+          "original_yue": "佢專責處理海外商談。",
+          "cleaned_yue": "佢專責處理海外。",
+          "display_yue": "佢專責處理海外____。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "商談",
+          "blank_match_short": "商談",
+          "blank_mode": "literal",
+          "display_note": null
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw_min": 1,
+        "draw_max": 3,
+        "draw_range": [
+          1,
+          2,
+          3
+        ],
+        "from_pool_size": 3,
+        "locked": false
+      },
+      "distractors": [
+        {
+          "cleaned_yue": "，呢份工都算幾有挑戰性。",
+          "original_yue": "某程度上，呢份工都算幾有挑戰性。",
+          "display_yue": "____，呢份工都算幾有挑戰性。",
+          "source_chunk": "ある意味",
+          "source_yifa": "某程度上",
+          "source_eid": "aruimi-E1"
+        },
+        {
+          "cleaned_yue": "佢講得啱，不過細節仲要再核。",
+          "original_yue": "某程度上佢講得啱，不過細節仲要再核。",
+          "display_yue": "____佢講得啱，不過細節仲要再核。",
+          "source_chunk": "ある意味",
+          "source_yifa": "某程度上",
+          "source_eid": "aruimi-E2"
+        },
+        {
+          "cleaned_yue": "呢次比賽係熱身，唔好太緊張。",
+          "original_yue": "呢次比賽某程度上係熱身，唔好太緊張。",
+          "display_yue": "呢次比賽____係熱身，唔好太緊張。",
+          "source_chunk": "ある意味",
+          "source_yifa": "某程度上",
+          "source_eid": "aruimi-E3"
+        },
+        {
+          "cleaned_yue": "呢單係商談，唔好遲到。",
+          "original_yue": "呢單係重要商談，唔好遲到。",
+          "display_yue": "呢單係____商談，唔好遲到。",
+          "source_chunk": "大切な",
+          "source_yifa": "重要",
+          "source_eid": "taisetsuna-E1"
+        },
+        {
+          "cleaned_yue": "對佢嚟講，家人比乜都。",
+          "original_yue": "對佢嚟講，家人比乜都重要。",
+          "display_yue": "對佢嚟講，家人比乜都____。",
+          "source_chunk": "大切な",
+          "source_yifa": "重要",
+          "source_eid": "taisetsuna-E2"
+        },
+        {
+          "cleaned_yue": "今次會議討論緊幾個決定。",
+          "original_yue": "今次會議討論緊幾個重要決定。",
+          "display_yue": "今次會議討論緊幾個____決定。",
+          "source_chunk": "大切な",
+          "source_yifa": "重要",
+          "source_eid": "taisetsuna-E3"
+        },
+        {
+          "cleaned_yue": "呢份工挑戰，唔好掉以輕心。",
+          "original_yue": "呢份工都係挑戰嚟㗎，唔好掉以輕心。",
+          "display_yue": "呢份工____挑戰____，唔好掉以輕心。",
+          "source_chunk": "でもあるんだ",
+          "source_yifa": "都係…嚟㗎",
+          "source_eid": "demoarunda-E1"
+        },
+        {
+          "cleaned_yue": "佢講嗰句提醒。",
+          "original_yue": "佢講嗰句都係提醒嚟㗎。",
+          "display_yue": "佢講嗰句____提醒____。",
+          "source_chunk": "でもあるんだ",
+          "source_yifa": "都係…嚟㗎",
+          "source_eid": "demoarunda-E2"
+        },
+        {
+          "cleaned_yue": "呢趟旅程考驗。",
+          "original_yue": "呢趟旅程都係考驗嚟㗎。",
+          "display_yue": "呢趟旅程____考驗____。",
+          "source_chunk": "でもあるんだ",
+          "source_yifa": "都係…嚟㗎",
+          "source_eid": "demoarunda-E3"
+        }
+      ],
+      "distractor_pool": [
+        {
+          "cleaned_yue": "，呢份工都算幾有挑戰性。",
+          "original_yue": "某程度上，呢份工都算幾有挑戰性。",
+          "display_yue": "____，呢份工都算幾有挑戰性。",
+          "source_chunk": "ある意味",
+          "source_yifa": "某程度上",
+          "source_eid": "aruimi-E1"
+        },
+        {
+          "cleaned_yue": "佢講得啱，不過細節仲要再核。",
+          "original_yue": "某程度上佢講得啱，不過細節仲要再核。",
+          "display_yue": "____佢講得啱，不過細節仲要再核。",
+          "source_chunk": "ある意味",
+          "source_yifa": "某程度上",
+          "source_eid": "aruimi-E2"
+        },
+        {
+          "cleaned_yue": "呢次比賽係熱身，唔好太緊張。",
+          "original_yue": "呢次比賽某程度上係熱身，唔好太緊張。",
+          "display_yue": "呢次比賽____係熱身，唔好太緊張。",
+          "source_chunk": "ある意味",
+          "source_yifa": "某程度上",
+          "source_eid": "aruimi-E3"
+        },
+        {
+          "cleaned_yue": "呢單係商談，唔好遲到。",
+          "original_yue": "呢單係重要商談，唔好遲到。",
+          "display_yue": "呢單係____商談，唔好遲到。",
+          "source_chunk": "大切な",
+          "source_yifa": "重要",
+          "source_eid": "taisetsuna-E1"
+        },
+        {
+          "cleaned_yue": "對佢嚟講，家人比乜都。",
+          "original_yue": "對佢嚟講，家人比乜都重要。",
+          "display_yue": "對佢嚟講，家人比乜都____。",
+          "source_chunk": "大切な",
+          "source_yifa": "重要",
+          "source_eid": "taisetsuna-E2"
+        },
+        {
+          "cleaned_yue": "今次會議討論緊幾個決定。",
+          "original_yue": "今次會議討論緊幾個重要決定。",
+          "display_yue": "今次會議討論緊幾個____決定。",
+          "source_chunk": "大切な",
+          "source_yifa": "重要",
+          "source_eid": "taisetsuna-E3"
+        },
+        {
+          "cleaned_yue": "呢份工挑戰，唔好掉以輕心。",
+          "original_yue": "呢份工都係挑戰嚟㗎，唔好掉以輕心。",
+          "display_yue": "呢份工____挑戰____，唔好掉以輕心。",
+          "source_chunk": "でもあるんだ",
+          "source_yifa": "都係…嚟㗎",
+          "source_eid": "demoarunda-E1"
+        },
+        {
+          "cleaned_yue": "佢講嗰句提醒。",
+          "original_yue": "佢講嗰句都係提醒嚟㗎。",
+          "display_yue": "佢講嗰句____提醒____。",
+          "source_chunk": "でもあるんだ",
+          "source_yifa": "都係…嚟㗎",
+          "source_eid": "demoarunda-E2"
+        },
+        {
+          "cleaned_yue": "呢趟旅程考驗。",
+          "original_yue": "呢趟旅程都係考驗嚟㗎。",
+          "display_yue": "呢趟旅程____考驗____。",
+          "source_chunk": "でもあるんだ",
+          "source_yifa": "都係…嚟㗎",
+          "source_eid": "demoarunda-E3"
+        }
+      ]
+    }
+  ]
+}

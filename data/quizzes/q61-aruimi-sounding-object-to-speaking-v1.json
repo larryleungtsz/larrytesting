@@ -1,0 +1,117 @@
+{
+  "quiz_id": "q61-aruimi-sounding-object-to-speaking-v1",
+  "objective": "sounding_object_to_speaking",
+  "q_number": "Q61",
+  "level": 1,
+  "variant": 1,
+  "sentence": "ある意味 大切な商談でもあるんだ",
+  "passage_slug": "aruimi-taisetsuna-shoudan-demoarunda",
+  "chunk": {
+    "id": 1,
+    "text": "ある意味",
+    "name": "ある意味",
+    "roman": "aruimi",
+    "show_on_question": false
+  },
+  "instruction": "請錄低日文讀音",
+  "image": "images/aruimi/aruimi-combined.png",
+  "hotspot": {
+    "shape": "polygon",
+    "unit": "percent",
+    "points": [
+      [
+        30.5,
+        18
+      ],
+      [
+        55,
+        8
+      ],
+      [
+        78,
+        5
+      ],
+      [
+        92,
+        25
+      ],
+      [
+        98,
+        70
+      ],
+      [
+        90,
+        95
+      ],
+      [
+        55,
+        98
+      ],
+      [
+        30.5,
+        90
+      ],
+      [
+        30.5,
+        50
+      ]
+    ]
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "type": "palace_hotspot_preview",
+      "instruction": "",
+      "instruction_shown": false,
+      "image": "images/aruimi/aruimi-combined.png",
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            30.5,
+            18
+          ],
+          [
+            55,
+            8
+          ],
+          [
+            78,
+            5
+          ],
+          [
+            92,
+            25
+          ],
+          [
+            98,
+            70
+          ],
+          [
+            90,
+            95
+          ],
+          [
+            55,
+            98
+          ],
+          [
+            30.5,
+            90
+          ],
+          [
+            30.5,
+            50
+          ]
+        ]
+      },
+      "button": "已記住張圖"
+    },
+    {
+      "slide": 2,
+      "type": "sounding_object_prompt_and_record",
+      "instruction": "請錄低日文讀音"
+    }
+  ]
+}

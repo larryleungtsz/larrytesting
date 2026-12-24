@@ -1,0 +1,125 @@
+{
+  "quiz_id": "q61-taisetsuna-sounding-object-to-speaking-v1",
+  "objective": "sounding_object_to_speaking",
+  "q_number": "Q61",
+  "level": 1,
+  "variant": 1,
+  "sentence": "ある意味 大切な商談でもあるんだ",
+  "passage_slug": "aruimi-taisetsuna-shoudan-demoarunda",
+  "chunk": {
+    "id": 2,
+    "text": "大切な",
+    "name": "大切な",
+    "roman": "taisetsuna",
+    "show_on_question": false
+  },
+  "instruction": "請錄低日文讀音",
+  "image": "images/aruimi/taisetsuna-combined.png",
+  "hotspot": {
+    "shape": "polygon",
+    "unit": "percent",
+    "points": [
+      [
+        2,
+        28
+      ],
+      [
+        30,
+        22
+      ],
+      [
+        48,
+        8
+      ],
+      [
+        72,
+        5
+      ],
+      [
+        92,
+        18
+      ],
+      [
+        98,
+        55
+      ],
+      [
+        90,
+        95
+      ],
+      [
+        55,
+        98
+      ],
+      [
+        8,
+        95
+      ],
+      [
+        1,
+        60
+      ]
+    ]
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "type": "palace_hotspot_preview",
+      "instruction": "",
+      "instruction_shown": false,
+      "image": "images/aruimi/taisetsuna-combined.png",
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            2,
+            28
+          ],
+          [
+            30,
+            22
+          ],
+          [
+            48,
+            8
+          ],
+          [
+            72,
+            5
+          ],
+          [
+            92,
+            18
+          ],
+          [
+            98,
+            55
+          ],
+          [
+            90,
+            95
+          ],
+          [
+            55,
+            98
+          ],
+          [
+            8,
+            95
+          ],
+          [
+            1,
+            60
+          ]
+        ]
+      },
+      "button": "已記住張圖"
+    },
+    {
+      "slide": 2,
+      "type": "sounding_object_prompt_and_record",
+      "instruction": "請錄低日文讀音"
+    }
+  ]
+}

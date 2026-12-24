@@ -1,0 +1,25 @@
+{
+  "quiz_id": "yifa-to-spoken-target-taisetsuna-v1",
+  "objective": "yifa_to_spoken_target",
+  "q_number": "Q34",
+  "level": 1,
+  "variant": 1,
+  "sentence": "ある意味 大切な商談でもあるんだ",
+  "chunk": {
+    "id": 2,
+    "text": "大切な",
+    "name": "大切な",
+    "audio_url": "audio/aruimi/taisetsuna/chunk-taisetsuna.mp3"
+  },
+  "yifa_short_name_pool": [
+    "重要"
+  ],
+  "confirmed_senses": [
+    {
+      "sense_id": "S1",
+      "yifa_short_name_pool": [
+        "重要"
+      ]
+    }
+  ]
+}

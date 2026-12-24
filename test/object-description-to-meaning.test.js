@@ -294,7 +294,7 @@ test('ten Q45 quizzes stay on disk and off the practice group', function () {
   });
   const presented = Schedule.fixedPracticeSequence(manifest.quizzes);
   assert.deepStrictEqual(presented.map(function (meta) { return meta.quiz_id; }), DUE_IDS);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261224bbq') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261224aruimi') !== -1);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261223v2') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q45-') !== -1 && file.indexOf('object-description-to-meaning-') !== -1") !== -1);
   const how = read('README.md').split('\n').filter(function (line) {

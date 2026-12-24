@@ -1,0 +1,59 @@
+{
+  "quiz_id": "q57-demoarunda-combined-image-to-sounding-object-v1",
+  "objective": "combined_image_to_sounding_object",
+  "q_number": "Q57",
+  "level": 1,
+  "variant": 1,
+  "sentence": "ある意味 大切な商談でもあるんだ",
+  "passage_slug": "aruimi-taisetsuna-shoudan-demoarunda",
+  "chunk": {
+    "id": 4,
+    "text": "でもあるんだ",
+    "name": "でもあるんだ",
+    "roman": "demoarunda",
+    "show_on_question": false
+  },
+  "instruction": "喺張圖點番同發音有關既物件",
+  "image": "images/aruimi/demoarunda-combined.png",
+  "image_size": {
+    "width": 1280,
+    "height": 720
+  },
+  "hotspot": {
+    "shape": "polygon",
+    "unit": "percent",
+    "points": [
+      [
+        0,
+        32
+      ],
+      [
+        62,
+        30
+      ],
+      [
+        84,
+        30
+      ],
+      [
+        99,
+        40
+      ],
+      [
+        99.5,
+        98.5
+      ],
+      [
+        22,
+        99
+      ],
+      [
+        0,
+        96
+      ]
+    ]
+  },
+  "feedback": {
+    "on_wrong": "show_correct_box"
+  }
+}

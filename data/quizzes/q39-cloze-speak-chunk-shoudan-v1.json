@@ -1,0 +1,24 @@
+{
+  "quiz_id": "q39-cloze-speak-chunk-shoudan-v1",
+  "objective": "cloze_speak_chunk",
+  "q_number": "Q39",
+  "level": 1,
+  "variant": 1,
+  "sentence": "ある意味 大切な商談でもあるんだ",
+  "cloze_sentence": "聽日朝早有個___，記得帶齊文件。",
+  "spoken_target": "商談",
+  "chunk": {
+    "id": 3,
+    "text": "商談",
+    "name": "商談",
+    "audio_url": "audio/aruimi/shoudan/chunk-shoudan.mp3"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "kind": "cloze_prompt_and_record",
+      "cloze_sentence": "聽日朝早有個___，記得帶齊文件。",
+      "instruction": "請讀出上面空位嘅日文"
+    }
+  ]
+}

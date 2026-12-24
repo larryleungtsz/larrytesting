@@ -1,0 +1,28 @@
+{
+  "quiz_id": "example-listen-demoarunda-v1",
+  "objective": "example_sentences_listening",
+  "q_number": "Q10",
+  "level": 1,
+  "variant": 1,
+  "sentence": "ある意味 大切な商談でもあるんだ",
+  "chunk": {
+    "id": 4,
+    "text": "でもあるんだ"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽例句。",
+      "audio": "audio/aruimi/q10/demoarunda-L1-L2-L3.mp3",
+      "self_check": true,
+      "l1": "1. 呢份工都係挑戰嚟㗎，唔好掉以輕心。\n2. 佢講嗰句都係提醒嚟㗎。\n3. 呢趟旅程都係考驗嚟㗎。",
+      "gloss": "1. 呢份工都係挑戰嚟㗎，唔好掉以輕心。\n2. 佢講嗰句都係提醒嚟㗎。\n3. 呢趟旅程都係考驗嚟㗎。"
+    }
+  ],
+  "feedback": {
+    "on_tick": "pass",
+    "on_cross": "retry"
+  },
+  "example_l1": "1. 呢份工都係挑戰嚟㗎，唔好掉以輕心。\n2. 佢講嗰句都係提醒嚟㗎。\n3. 呢趟旅程都係考驗嚟㗎。",
+  "example_sentences": "1. この仕事も挑戦でもあるんだから、油断しないで。\n2. 彼のあの一言は注意でもあるんだ。\n3. この旅は試練でもあるんだ。"
+}

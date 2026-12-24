@@ -1,0 +1,28 @@
+{
+  "quiz_id": "example-listen-aruimi-v1",
+  "objective": "example_sentences_listening",
+  "q_number": "Q10",
+  "level": 1,
+  "variant": 1,
+  "sentence": "ある意味 大切な商談でもあるんだ",
+  "chunk": {
+    "id": 1,
+    "text": "ある意味"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽例句。",
+      "audio": "audio/aruimi/q10/aruimi-L1-L2-L3.mp3",
+      "self_check": true,
+      "l1": "1. 某程度上，呢份工都算幾有挑戰性。\n2. 某程度上佢講得啱，不過細節仲要再核。\n3. 呢次比賽某程度上係熱身，唔好太緊張。",
+      "gloss": "1. 某程度上，呢份工都算幾有挑戰性。\n2. 某程度上佢講得啱，不過細節仲要再核。\n3. 呢次比賽某程度上係熱身，唔好太緊張。"
+    }
+  ],
+  "feedback": {
+    "on_tick": "pass",
+    "on_cross": "retry"
+  },
+  "example_l1": "1. 某程度上，呢份工都算幾有挑戰性。\n2. 某程度上佢講得啱，不過細節仲要再核。\n3. 呢次比賽某程度上係熱身，唔好太緊張。",
+  "example_sentences": "1. ある意味、この仕事もやりがいがある。\n2. ある意味彼の言う通りだけど、細部はまだ確認が必要だ。\n3. 今回の試合はある意味ウォーミングアップだから、あまり緊張しないで。"
+}

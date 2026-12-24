@@ -1,0 +1,93 @@
+{
+  "quiz_id": "q61-shoudan-sounding-object-to-speaking-v1",
+  "objective": "sounding_object_to_speaking",
+  "q_number": "Q61",
+  "level": 1,
+  "variant": 1,
+  "sentence": "ある意味 大切な商談でもあるんだ",
+  "passage_slug": "aruimi-taisetsuna-shoudan-demoarunda",
+  "chunk": {
+    "id": 3,
+    "text": "商談",
+    "name": "商談",
+    "roman": "shoudan",
+    "show_on_question": false
+  },
+  "instruction": "請錄低日文讀音",
+  "image": "images/aruimi/shoudan-combined.png",
+  "hotspot": {
+    "shape": "polygon",
+    "unit": "percent",
+    "points": [
+      [
+        32,
+        50
+      ],
+      [
+        70,
+        48
+      ],
+      [
+        90,
+        65
+      ],
+      [
+        90,
+        98
+      ],
+      [
+        35,
+        98
+      ],
+      [
+        30,
+        70
+      ]
+    ]
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "type": "palace_hotspot_preview",
+      "instruction": "",
+      "instruction_shown": false,
+      "image": "images/aruimi/shoudan-combined.png",
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            32,
+            50
+          ],
+          [
+            70,
+            48
+          ],
+          [
+            90,
+            65
+          ],
+          [
+            90,
+            98
+          ],
+          [
+            35,
+            98
+          ],
+          [
+            30,
+            70
+          ]
+        ]
+      },
+      "button": "已記住張圖"
+    },
+    {
+      "slide": 2,
+      "type": "sounding_object_prompt_and_record",
+      "instruction": "請錄低日文讀音"
+    }
+  ]
+}

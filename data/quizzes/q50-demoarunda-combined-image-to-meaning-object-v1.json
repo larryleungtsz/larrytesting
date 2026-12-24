@@ -1,0 +1,135 @@
+{
+  "quiz_id": "q50-demoarunda-combined-image-to-meaning-object-v1",
+  "objective": "combined_image_to_meaning_object",
+  "q_number": "Q50",
+  "title": "combined image → 意思物件",
+  "level": 1,
+  "variant": 1,
+  "sentence": "ある意味 大切な商談でもあるんだ",
+  "chunk": {
+    "id": 4,
+    "text": "でもあるんだ",
+    "name": "でもあるんだ",
+    "roman": "demoarunda",
+    "show_on_question": false
+  },
+  "instruction": "請撳相關嘅概念",
+  "slides": [
+    {
+      "slide": 1,
+      "type": "palace_hotspot_preview",
+      "instruction": "",
+      "instruction_shown": false,
+      "image": "images/aruimi/demoarunda-combined.png",
+      "show_hotspot": true,
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            28,
+            8
+          ],
+          [
+            72,
+            5
+          ],
+          [
+            78,
+            78
+          ],
+          [
+            70,
+            88
+          ],
+          [
+            32,
+            90
+          ],
+          [
+            22,
+            80
+          ],
+          [
+            22,
+            20
+          ]
+        ]
+      },
+      "button": "已記住張圖"
+    },
+    {
+      "slide": 2,
+      "type": "concept_bubbles",
+      "instruction": "請撳相關嘅概念",
+      "shuffle": true,
+      "bubbles": [
+        {
+          "id": "b1",
+          "text": "玻璃展示櫃",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "でもあるんだ",
+          "source_chunk_id": 4
+        },
+        {
+          "id": "b2",
+          "text": "一件細雕像",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "でもあるんだ",
+          "source_chunk_id": 4
+        },
+        {
+          "id": "b3",
+          "text": "藍色分類卡",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "でもあるんだ",
+          "source_chunk_id": 4
+        },
+        {
+          "id": "b4",
+          "text": "橙色分類卡",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "でもあるんだ",
+          "source_chunk_id": 4
+        },
+        {
+          "id": "b5",
+          "text": "兩張卡並排夾喺底座上面",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "でもあるんだ",
+          "source_chunk_id": 4
+        },
+        {
+          "id": "d1",
+          "text": "透明量杯水位停喺 300 同 400 之間。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d2",
+          "text": "射燈下金扣厚皮文件夾。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d3",
+          "text": "會議枱兩邊對坐，枱面文件同公事包。",
+          "correct": false,
+          "role": "distractor"
+        }
+      ],
+      "correct_texts": [
+        "玻璃展示櫃",
+        "一件細雕像",
+        "藍色分類卡",
+        "橙色分類卡",
+        "兩張卡並排夾喺底座上面"
+      ]
+    }
+  ]
+}

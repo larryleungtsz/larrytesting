@@ -1,0 +1,25 @@
+{
+  "quiz_id": "yifa-to-spoken-target-shoudan-v1",
+  "objective": "yifa_to_spoken_target",
+  "q_number": "Q34",
+  "level": 1,
+  "variant": 1,
+  "sentence": "ある意味 大切な商談でもあるんだ",
+  "chunk": {
+    "id": 3,
+    "text": "商談",
+    "name": "商談",
+    "audio_url": "audio/aruimi/shoudan/chunk-shoudan.mp3"
+  },
+  "yifa_short_name_pool": [
+    "商談"
+  ],
+  "confirmed_senses": [
+    {
+      "sense_id": "S1",
+      "yifa_short_name_pool": [
+        "商談"
+      ]
+    }
+  ]
+}

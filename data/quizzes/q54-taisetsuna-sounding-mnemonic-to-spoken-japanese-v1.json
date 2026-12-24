@@ -1,0 +1,26 @@
+{
+  "quiz_id": "q54-taisetsuna-sounding-mnemonic-to-spoken-japanese-v1",
+  "objective": "sounding_mnemonic_to_spoken_japanese",
+  "q_number": "Q54",
+  "level": 1,
+  "variant": 1,
+  "sentence": "ある意味 大切な商談でもあるんだ",
+  "passage_slug": "aruimi-taisetsuna-shoudan-demoarunda",
+  "chunk": {
+    "id": 2,
+    "text": "大切な",
+    "name": "大切な",
+    "audio_url": "audio/aruimi/taisetsuna/chunk-taisetsuna.mp3"
+  },
+  "prompt": "呔衣蛇柱牙",
+  "instruction": "請讀出對應既日文",
+  "spoken_target": "大切な",
+  "pages": [
+    {
+      "page": 1,
+      "kind": "sounding_mnemonic_prompt_and_record",
+      "prompt": "呔衣蛇柱牙",
+      "instruction": "請讀出對應既日文"
+    }
+  ]
+}

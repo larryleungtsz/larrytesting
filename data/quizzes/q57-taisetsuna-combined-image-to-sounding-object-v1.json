@@ -1,0 +1,71 @@
+{
+  "quiz_id": "q57-taisetsuna-combined-image-to-sounding-object-v1",
+  "objective": "combined_image_to_sounding_object",
+  "q_number": "Q57",
+  "level": 1,
+  "variant": 1,
+  "sentence": "ある意味 大切な商談でもあるんだ",
+  "passage_slug": "aruimi-taisetsuna-shoudan-demoarunda",
+  "chunk": {
+    "id": 2,
+    "text": "大切な",
+    "name": "大切な",
+    "roman": "taisetsuna",
+    "show_on_question": false
+  },
+  "instruction": "喺張圖點番同發音有關既物件",
+  "image": "images/aruimi/taisetsuna-combined.png",
+  "image_size": {
+    "width": 1280,
+    "height": 720
+  },
+  "hotspot": {
+    "shape": "polygon",
+    "unit": "percent",
+    "points": [
+      [
+        2,
+        28
+      ],
+      [
+        30,
+        22
+      ],
+      [
+        48,
+        8
+      ],
+      [
+        72,
+        5
+      ],
+      [
+        92,
+        18
+      ],
+      [
+        98,
+        55
+      ],
+      [
+        90,
+        95
+      ],
+      [
+        55,
+        98
+      ],
+      [
+        8,
+        95
+      ],
+      [
+        1,
+        60
+      ]
+    ]
+  },
+  "feedback": {
+    "on_wrong": "show_correct_box"
+  }
+}

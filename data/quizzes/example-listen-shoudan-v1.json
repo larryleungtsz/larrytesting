@@ -1,0 +1,28 @@
+{
+  "quiz_id": "example-listen-shoudan-v1",
+  "objective": "example_sentences_listening",
+  "q_number": "Q10",
+  "level": 1,
+  "variant": 1,
+  "sentence": "ある意味 大切な商談でもあるんだ",
+  "chunk": {
+    "id": 3,
+    "text": "商談"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽例句。",
+      "audio": "audio/aruimi/q10/shoudan-L1-L2-L3.mp3",
+      "self_check": true,
+      "l1": "1. 聽日朝早有個商談，記得帶齊文件。\n2. 呢場商談談咗成個下晝。\n3. 佢專責處理海外商談。",
+      "gloss": "1. 聽日朝早有個商談，記得帶齊文件。\n2. 呢場商談談咗成個下晝。\n3. 佢專責處理海外商談。"
+    }
+  ],
+  "feedback": {
+    "on_tick": "pass",
+    "on_cross": "retry"
+  },
+  "example_l1": "1. 聽日朝早有個商談，記得帶齊文件。\n2. 呢場商談談咗成個下晝。\n3. 佢專責處理海外商談。",
+  "example_sentences": "1. 明日の朝に商談があるから、書類を忘れないでください。\n2. この商談は午後いっぱい続きました。\n3. 彼は海外の商談を担当しています。"
+}

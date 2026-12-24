@@ -1,0 +1,24 @@
+{
+  "quiz_id": "q39-cloze-speak-chunk-aruimi-v1",
+  "objective": "cloze_speak_chunk",
+  "q_number": "Q39",
+  "level": 1,
+  "variant": 1,
+  "sentence": "ある意味 大切な商談でもあるんだ",
+  "cloze_sentence": "___，呢份工都算幾有挑戰性。",
+  "spoken_target": "ある意味",
+  "chunk": {
+    "id": 1,
+    "text": "ある意味",
+    "name": "ある意味",
+    "audio_url": "audio/aruimi/aruimi/chunk-aruimi.mp3"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "kind": "cloze_prompt_and_record",
+      "cloze_sentence": "___，呢份工都算幾有挑戰性。",
+      "instruction": "請讀出上面空位嘅日文"
+    }
+  ]
+}

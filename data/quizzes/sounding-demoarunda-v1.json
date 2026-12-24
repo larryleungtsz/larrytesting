@@ -1,0 +1,53 @@
+{
+  "quiz_id": "sounding-demoarunda-v1",
+  "objective": "pronunciation_sounding_select",
+  "q_number": "Q6",
+  "level": 1,
+  "variant": 1,
+  "sentence": "ある意味 大切な商談でもあるんだ",
+  "chunk": {
+    "id": 4,
+    "text": "でもあるんだ"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/aruimi/demoarunda/chunk-demoarunda.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "地摩鴉路蛋",
+      "distractors": [
+        "鴉路衣麵",
+        "呔衣蛇柱牙",
+        "梳烏蛋"
+      ],
+      "shuffle": true
+    },
+    {
+      "type": "sounding_piece",
+      "pieces": [
+        "地",
+        "摩",
+        "鴉",
+        "路",
+        "蛋"
+      ],
+      "options": [
+        "一塊淺褐泥地，表面有鞋印。",
+        "一隻手掌正按住泥地喺度摩。",
+        "一隻黑羽毛尖嘴烏鴉。",
+        "一截淺灰石板路。",
+        "一隻完整淺啡殼雞蛋。"
+      ],
+      "shuffle": true
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "quiz_id": "q55-demoarunda-combined-image-to-sounding-short-bubbles-v1",
+  "objective": "combined_image_to_sounding_short_bubbles",
+  "q_number": "Q55",
+  "level": 1,
+  "variant": 1,
+  "sentence": "ある意味 大切な商談でもあるんだ",
+  "passage_slug": "aruimi-taisetsuna-shoudan-demoarunda",
+  "chunk": {
+    "id": 4,
+    "text": "でもあるんだ",
+    "name": "でもあるんだ",
+    "roman": "demoarunda",
+    "show_on_question": false
+  },
+  "instruction": "請撳相關嘅概念",
+  "slides": [
+    {
+      "slide": 1,
+      "type": "palace_hotspot_preview",
+      "instruction": "",
+      "instruction_shown": false,
+      "image": "images/aruimi/demoarunda-combined.png",
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            0,
+            32
+          ],
+          [
+            62,
+            30
+          ],
+          [
+            84,
+            30
+          ],
+          [
+            99,
+            40
+          ],
+          [
+            99.5,
+            98.5
+          ],
+          [
+            22,
+            99
+          ],
+          [
+            0,
+            96
+          ]
+        ]
+      },
+      "button": "已記住張圖"
+    },
+    {
+      "slide": 2,
+      "type": "concept_bubbles",
+      "instruction": "請撳相關嘅概念",
+      "bubbles_built_at_runtime": true,
+      "correct_bubbles": [
+        {
+          "id": "demoarunda-1",
+          "text": "一塊淺褐泥地，表面有鞋印。",
+          "correct": true,
+          "role": "correct_sounding_short",
+          "source_chunk": "でもあるんだ",
+          "source_chunk_id": 4
+        },
+        {
+          "id": "demoarunda-2",
+          "text": "一隻手掌正按住泥地喺度摩。",
+          "correct": true,
+          "role": "correct_sounding_short",
+          "source_chunk": "でもあるんだ",
+          "source_chunk_id": 4
+        },
+        {
+          "id": "demoarunda-3",
+          "text": "一隻黑羽毛尖嘴烏鴉。",
+          "correct": true,
+          "role": "correct_sounding_short",
+          "source_chunk": "でもあるんだ",
+          "source_chunk_id": 4
+        },
+        {
+          "id": "demoarunda-4",
+          "text": "一截淺灰石板路。",
+          "correct": true,
+          "role": "correct_sounding_short",
+          "source_chunk": "でもあるんだ",
+          "source_chunk_id": 4
+        },
+        {
+          "id": "demoarunda-5",
+          "text": "一隻完整淺啡殼雞蛋。",
+          "correct": true,
+          "role": "correct_sounding_short",
+          "source_chunk": "でもあるんだ",
+          "source_chunk_id": 4
+        }
+      ],
+      "correct_texts": [
+        "一塊淺褐泥地，表面有鞋印。",
+        "一隻手掌正按住泥地喺度摩。",
+        "一隻黑羽毛尖嘴烏鴉。",
+        "一截淺灰石板路。",
+        "一隻完整淺啡殼雞蛋。"
+      ],
+      "distractor_chunk_count": [
+        1,
+        2
+      ],
+      "distractor_pool": [
+        {
+          "id": "aruimi",
+          "chunk": "ある意味",
+          "chunk_id": 1,
+          "pieces": [
+            {
+              "id": "aruimi-1",
+              "text": "一隻企喺度、全身黑羽毛、尖嘴向側望嘅烏鴉。"
+            },
+            {
+              "id": "aruimi-2",
+              "text": "一截淺灰石板路，石面有淡淡水漬。"
+            },
+            {
+              "id": "aruimi-3",
+              "text": "一件掛起、淺藍短袖圓領薄布衫。"
+            },
+            {
+              "id": "aruimi-4",
+              "text": "一碗冒熱煙、幼條小麥麵，麵條捲喺白瓷碗入面。"
+            }
+          ]
+        },
+        {
+          "id": "taisetsuna",
+          "chunk": "大切な",
+          "chunk_id": 2,
+          "pieces": [
+            {
+              "id": "taisetsuna-1",
+              "text": "一個企喺地嘅黑色圓形車呔。"
+            },
+            {
+              "id": "taisetsuna-2",
+              "text": "一件掛起嘅淺藍短袖圓領薄布衫。"
+            },
+            {
+              "id": "taisetsuna-3",
+              "text": "一條黃黑間紋、身軀彎曲嘅蛇。"
+            },
+            {
+              "id": "taisetsuna-4",
+              "text": "一根淺灰直立石柱。"
+            },
+            {
+              "id": "taisetsuna-5",
+              "text": "石柱腳露出一隻尖銳白牙。"
+            }
+          ]
+        },
+        {
+          "id": "shoudan",
+          "chunk": "商談",
+          "chunk_id": 3,
+          "pieces": [
+            {
+              "id": "shoudan-1",
+              "text": "一把黑色細齒髮梳。"
+            },
+            {
+              "id": "shoudan-2",
+              "text": "一隻全身黑羽毛、尖嘴嘅烏鴉。"
+            },
+            {
+              "id": "shoudan-3",
+              "text": "一隻熱騰騰、蛋黃半熟嘅煎蛋。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

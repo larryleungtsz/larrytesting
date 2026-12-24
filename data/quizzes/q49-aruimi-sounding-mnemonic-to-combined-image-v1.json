@@ -1,0 +1,86 @@
+{
+  "quiz_id": "q49-aruimi-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "ある意味 大切な商談でもあるんだ",
+  "chunk": {
+    "id": 1,
+    "text": "ある意味",
+    "name": "ある意味",
+    "roman": "aruimi",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/aruimi/aruimi-combined.png",
+  "image_size": {
+    "width": 1280,
+    "height": 720
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "一隻企喺度、全身黑羽毛、尖嘴向側望嘅烏鴉。",
+      "sounding": "鴉",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 30.0,
+        "top": 22.0,
+        "width": 33.0,
+        "height": 56.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "一截淺灰石板路，石面有淡淡水漬。",
+      "sounding": "路",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 28.0,
+        "top": 68.0,
+        "width": 30.0,
+        "height": 24.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "一件掛起、淺藍短袖圓領薄布衫。",
+      "sounding": "衣",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 58.0,
+        "top": 0.0,
+        "width": 24.0,
+        "height": 72.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p4",
+      "order": 4,
+      "prompt": "一碗冒熱煙、幼條小麥麵，麵條捲喺白瓷碗入面。",
+      "sounding": "麵",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 72.0,
+        "top": 58.0,
+        "width": 24.0,
+        "height": 37.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

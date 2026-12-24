@@ -1,0 +1,47 @@
+{
+  "quiz_id": "meaning-object-shoudan-v1",
+  "objective": "meaning_object_select_and_tap",
+  "q_number": "Q3",
+  "level": 1,
+  "variant": 1,
+  "sentence": "ある意味 大切な商談でもあるんだ",
+  "chunk": {
+    "id": 3,
+    "text": "商談"
+  },
+  "slides": [
+    {
+      "type": "prompt",
+      "text": "會議枱兩邊對坐，枱面文件同公事包。"
+    },
+    {
+      "type": "tap",
+      "image": "images/aruimi/shoudan-combined.png",
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            2,
+            4
+          ],
+          [
+            98,
+            4
+          ],
+          [
+            99,
+            66
+          ],
+          [
+            2,
+            67
+          ]
+        ]
+      }
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct_box"
+  }
+}

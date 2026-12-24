@@ -412,7 +412,7 @@ test('播放正確答案 plays official audio, becomes 重播, and shows 下一�
 });
 
 test('cache params, heading, and README describe the self-check', function () {
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261224bbq') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261224aruimi') !== -1);
   assert.ok(read('group.html').indexOf('css/app.css?v=20261224poly') !== -1);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261223v2') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('yifa-to-spoken-target-') !== -1") !== -1);

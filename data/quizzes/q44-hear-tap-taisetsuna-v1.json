@@ -1,0 +1,65 @@
+{
+  "quiz_id": "q44-hear-tap-taisetsuna-v1",
+  "q_number": "Q44",
+  "question_title": "聽到就撳",
+  "objective": "hear_and_tap",
+  "level": 1,
+  "variant": 1,
+  "sentence": "ある意味 大切な商談でもあるんだ",
+  "chunk": {
+    "id": 2,
+    "text": "大切な",
+    "name": "大切な"
+  },
+  "instruction": "聽到呢個字就要撳",
+  "target_writing": "大切な",
+  "chunk_audio": "audio/aruimi/taisetsuna/chunk-taisetsuna.mp3",
+  "draw_count": 2,
+  "rates": [
+    1,
+    0.5,
+    0.25
+  ],
+  "items": [
+    {
+      "n": 1,
+      "file": "audio/aruimi/q44/taisetsuna/clip01_vhkwe1yc.mp3",
+      "sentence": "今日は大切なことは何度でもっていうタイトル",
+      "mixed_sentence": "今日嘅題目係大切な嘢要講幾多次都得",
+      "valid_file_start": 1.04,
+      "valid_file_end": 2.36
+    },
+    {
+      "n": 2,
+      "file": "audio/aruimi/q44/taisetsuna/clip02_zzg6w2r6.mp3",
+      "sentence": "大切な人がうまくいっていない時に",
+      "mixed_sentence": "大切な人唔順利嘅時候",
+      "valid_file_start": 0.78,
+      "valid_file_end": 2.22
+    },
+    {
+      "n": 3,
+      "file": "audio/aruimi/q44/taisetsuna/clip03_ianjhmkf.mp3",
+      "sentence": "大切なものといえば",
+      "mixed_sentence": "講到大切な嘅嘢",
+      "valid_file_start": 0.8,
+      "valid_file_end": 2.72
+    },
+    {
+      "n": 4,
+      "file": "audio/aruimi/q44/taisetsuna/clip04_oqva8gkj.mp3",
+      "sentence": "大切なことは",
+      "mixed_sentence": "大切な嘅嘢係",
+      "valid_file_start": 0.94,
+      "valid_file_end": 2.32
+    },
+    {
+      "n": 5,
+      "file": "audio/aruimi/q44/taisetsuna/clip05_frfrqdcy.mp3",
+      "sentence": "ねえ 大切な人",
+      "mixed_sentence": "呢，大切な人",
+      "valid_file_start": 1.06,
+      "valid_file_end": 2.54
+    }
+  ]
+}

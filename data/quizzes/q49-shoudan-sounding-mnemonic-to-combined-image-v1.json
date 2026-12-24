@@ -1,0 +1,71 @@
+{
+  "quiz_id": "q49-shoudan-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "ある意味 大切な商談でもあるんだ",
+  "chunk": {
+    "id": 3,
+    "text": "商談",
+    "name": "商談",
+    "roman": "shoudan",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/aruimi/shoudan-combined.png",
+  "image_size": {
+    "width": 1280,
+    "height": 720
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "一把黑色細齒髮梳。",
+      "sounding": "梳",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 34.0,
+        "top": 70.0,
+        "width": 16.0,
+        "height": 16.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "一隻全身黑羽毛、尖嘴嘅烏鴉。",
+      "sounding": "烏",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 57.0,
+        "top": 60.0,
+        "width": 21.0,
+        "height": 30.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "一隻熱騰騰、蛋黃半熟嘅煎蛋。",
+      "sounding": "蛋",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 66.0,
+        "top": 68.0,
+        "width": 20.0,
+        "height": 28.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}
