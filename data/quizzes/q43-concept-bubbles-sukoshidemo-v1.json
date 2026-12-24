@@ -97,11 +97,11 @@
       "shuffle": true,
       "order_fixed": false,
       "bubbles_order_note": "bubbles 陣列次序只係草稿書寫次序：先本 chunk 短概念，再本 chunk 場合譯法，再干擾。顯示次序唔固定。",
-      "bubble_count": 9,
+      "bubble_count": 8,
       "correct_count": 5,
       "correct_concept_count": 4,
       "correct_translation_count": 1,
-      "distractor_count": 4,
+      "distractor_count": 3,
       "distractor_count_rule": "保留 v1 已揀嘅其他 chunk 短概念干擾，另外再加正好一個同 passage 其他 chunk 嘅場合譯法。加完之後干擾數：極く、狭い、路地の、少しでも＝4；奥に、ひっそりと＝3；ある、店で、気を抜くと、見落としてしまう＝4。",
       "bubbles": [
         {
@@ -150,15 +150,6 @@
           "source": "this chunk's locked passage contextual translation short name"
         },
         {
-          "id": "b6",
-          "text": "程度達到極限",
-          "correct": false,
-          "role": "distractor",
-          "source_chunk": "極く",
-          "source_chunk_id": 1,
-          "source": "accepted short-concept cut of another chunk in the same passage"
-        },
-        {
           "id": "b7",
           "text": "一個長長的深邃木走廊模型",
           "correct": false,
@@ -203,7 +194,7 @@
         "wrong_message_placement": "floating_at_bottom",
         "on_wrong_do_not_reveal_answer": true
       },
-      "distractor_concept_count": 3,
+      "distractor_concept_count": 2,
       "distractor_translation_count": 1
     }
   ],
@@ -211,13 +202,6 @@
     "status": "proposed_not_locked",
     "rule": "保留 v1 已揀嘅其他 chunk 短概念干擾。另外加正好一個干擾，係同 passage 其他 chunk 嘅場合譯法。唔用本 chunk 自己嘅場合譯法做干擾。新加譯法干擾最好唔好同本題已有短概念干擾來自同一個 chunk。呢個新加譯法揀法未由 Larry 逐個鎖。",
     "picks": [
-      {
-        "text": "程度達到極限",
-        "role": "distractor",
-        "source_chunk": "極く",
-        "source_chunk_id": 1,
-        "kept_from_v1": true
-      },
       {
         "text": "一個長長的深邃木走廊模型",
         "role": "distractor",

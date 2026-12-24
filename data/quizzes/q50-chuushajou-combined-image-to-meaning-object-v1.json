@@ -221,14 +221,6 @@
           "source_chunk_id": 1
         },
         {
-          "id": "b5",
-          "text": "由停車場計起、拉開一段距離",
-          "correct": true,
-          "role": "correct_concept",
-          "source_chunk": "駐車場から",
-          "source_chunk_id": 1
-        },
-        {
           "id": "d1",
           "text": "銀邊奶白底圓形金屬指針錶",
           "correct": false,
@@ -251,8 +243,7 @@
         "藍底白字「P」字停車場牌",
         "鐵柱扣實黃色拉尺鐵勾",
         "尺帶向外拉到好遠",
-        "駁住拉尺盒",
-        "由停車場計起、拉開一段距離"
+        "駁住拉尺盒"
       ]
     }
   ]

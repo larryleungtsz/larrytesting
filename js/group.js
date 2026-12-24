@@ -756,6 +756,21 @@
 
   function quizCacheQuery(meta) {
     const file = meta && meta.file ? String(meta.file) : '';
+    if (
+      file.indexOf('meaning-object-') !== -1 ||
+      file.indexOf('q43-concept-bubbles-') !== -1 ||
+      (file.indexOf('q45-') !== -1 && file.indexOf('object-description-to-meaning-') !== -1) ||
+      file.indexOf('q47-goku-native-meaning-to-meaning-object-') !== -1 ||
+      file.indexOf('q49-goku-sounding-mnemonic-to-combined-image-') !== -1 ||
+      file.indexOf('q49-rojino-sounding-mnemonic-to-combined-image-') !== -1 ||
+      (file.indexOf('q50-') !== -1 && file.indexOf('combined-image-to-meaning-object-') !== -1) ||
+      (file.indexOf('q51-') !== -1 && file.indexOf('yifa-to-meaning-object-link-') !== -1) ||
+      file.indexOf('q57-goku-combined-image-to-sounding-object-') !== -1 ||
+      file.indexOf('q57-rojino-combined-image-to-sounding-object-') !== -1 ||
+      file.indexOf('q60-goku-yifa-to-sounding-object-') !== -1 ||
+      file.indexOf('q60-rojino-yifa-to-sounding-object-') !== -1 ||
+      file.indexOf('story-roji-3-') !== -1
+    ) return '?v=20261224rel';
     if (file.indexOf('yifa-to-yue-example-') !== -1) return '?v=20261221semai';
     if (file.indexOf('q59-goku-passage-yifa-to-yue-example-') !== -1) return '?v=20261221semai';
     if (file.indexOf('q59-semai-passage-yifa-to-yue-example-') !== -1) return '?v=20261221semai';

@@ -97,9 +97,9 @@
       "shuffle": true,
       "order_fixed": false,
       "bubbles_order_note": "bubbles 陣列次序只係草稿書寫次序：先本 chunk 短概念，再本 chunk 場合譯法，再干擾。顯示次序唔固定。",
-      "bubble_count": 9,
-      "correct_count": 5,
-      "correct_concept_count": 4,
+      "bubble_count": 8,
+      "correct_count": 4,
+      "correct_concept_count": 3,
       "correct_translation_count": 1,
       "distractor_count": 4,
       "distractor_count_rule": "保留 v1 已揀嘅其他 chunk 短概念干擾，另外再加正好一個同 passage 其他 chunk 嘅場合譯法。加完之後干擾數：極く、狭い、路地の、少しでも＝4；奥に、ひっそりと＝3；ある、店で、気を抜くと、見落としてしまう＝4。",
@@ -125,15 +125,6 @@
         {
           "id": "b3",
           "text": "寫著「MAX」的紅色小旗子",
-          "correct": true,
-          "role": "correct_concept",
-          "source_chunk": "極く",
-          "source_chunk_id": 1,
-          "source": "accepted short-concept cut"
-        },
-        {
-          "id": "b4",
-          "text": "程度達到極限",
           "correct": true,
           "role": "correct_concept",
           "source_chunk": "極く",
@@ -190,7 +181,6 @@
         "一根巨大的溫度計雕像",
         "裡面的紅色液柱頂穿了頂部的玻璃",
         "寫著「MAX」的紅色小旗子",
-        "程度達到極限",
         "極之"
       ],
       "interaction": {

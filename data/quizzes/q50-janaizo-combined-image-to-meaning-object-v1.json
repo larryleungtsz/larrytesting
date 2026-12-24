@@ -81,36 +81,27 @@
           "source_chunk_id": 6
         },
         {
-          "id": "b3",
-          "text": "代表「唔係咋」",
-          "correct": true,
-          "role": "correct_concept",
-          "source_chunk": "じゃないぞ",
-          "source_chunk_id": 6
-        },
-        {
           "id": "d1",
-          "text": "攤開向外肉色右手停胸前，代表「聽住啊」。",
+          "text": "攤開向外肉色右手停胸前。",
           "correct": false,
           "role": "distractor"
         },
         {
           "id": "d2",
-          "text": "圓木餐枱圍六隻同款木椅，代表「大家」。",
+          "text": "圓木餐枱圍六隻同款木椅。",
           "correct": false,
           "role": "distractor"
         },
         {
           "id": "d3",
-          "text": "座枱日曆紅圈圈住「今日」，代表「今日」。",
+          "text": "座枱日曆紅圈圈住「今日」。",
           "correct": false,
           "role": "distractor"
         }
       ],
       "correct_texts": [
         "大紅圓牌",
-        "正中白色粗「×」",
-        "代表「唔係咋」"
+        "正中白色粗「×」"
       ]
     }
   ]

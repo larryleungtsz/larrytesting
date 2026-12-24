@@ -23,17 +23,17 @@ const SENTENCE = '極く狭い路地の奥にひっそりとある店で、少�
 const STEM = '極其';
 const Q2_TAIL = '請點選與這個詞相關的物件同區域。';
 const FAIL = '唔啱';
-const CORRECT = '一根巨大的溫度計雕像，裡面的紅色液柱頂穿了頂部的玻璃，瘋狂向上噴出一個寫著「MAX」的紅色小旗子，代表程度達到極限。';
+const CORRECT = '一根巨大的溫度計雕像，裡面的紅色液柱頂穿了頂部的玻璃，瘋狂向上噴出一個寫著「MAX」的紅色小旗子。';
 const POOL = [
   ['MO2', '狭い', '兩面極度靠近、夾縫寬度僅能容下一個掌心的垂直混凝土牆壁，牆中間塞著一把被壓得扁扁的量尺。'],
-  ['MO3', '路地の', '一塊復古的金屬路牌，上面描繪著兩側高樓夾著細長小巷的圖案，下方懸掛著一個鎖頭連結環（代表「的」的屬性連結）。'],
+  ['MO3', '路地の', '一塊復古的金屬路牌，上面描繪著兩側高樓夾著細長小巷的圖案，下方懸掛著一個鎖頭連結環。'],
   ['MO4', '奥に', '一個長長的深邃木走廊模型，盡頭有一顆發光的紅色目標圓點，邊緣帶有箭頭指著漆黑的最底端。'],
   ['MO5', 'ひっそりと', '一個戴著黑色口罩的石膏人頭雕像，唇前豎著一根白皙的手指，正做出標準的「噓——（靜音）」靜態手勢。'],
   ['MO6', 'ある', '空掌向上攤開、掌心剛托住一件小物停住'],
   ['MO7', '店で', '一座帶有紅白相間遮陽棚的古典小店鋪模型，門口掛著一塊厚重的圓形「LOCATION / 在此處」地標定位針立牌。'],
   ['MO8', '少しでも', '一柄金屬精密滴管，管口正懸掛著一滴小到幾乎看不見、極其微小的晶瑩水珠，滴管旁還刻著「0.001 ml」的微量標記。'],
   ['MO9', '気を抜くと', '一根張得極緊、卻在中間出現裂痕並開始有些鬆弛鬆脫的粗麻繩，旁邊立著一個全身肌肉放鬆、垂頭喪氣的鬆懈草人雕像。'],
-  ['MO10', '見落としてしまう', '一副鏡片被厚厚灰塵遮蔽的黑色黑框眼鏡，眼鏡前擺著一個打著紅色巨大大叉叉（✖）的眼球圖騰，代表眼睛掠過卻錯失目標。'],
+  ['MO10', '見落としてしまう', '一副鏡片被厚厚灰塵遮蔽的黑色黑框眼鏡，眼鏡前擺著一個打著紅色巨大大叉叉（✖）的眼球圖騰。'],
 ];
 const DEMO = [
   CORRECT,
@@ -302,7 +302,7 @@ test('極く Q47 stays on disk and off the practice group beside ある Q33', fu
   assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261223v2') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q47-goku-native-meaning-to-meaning-object-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf("return '?v=" + CACHE + "'") !== -1);
-  assert.ok(read('group.html').indexOf('js/group.js?v=20261224unlock') !== -1);
+  assert.ok(read('group.html').indexOf('js/group.js?v=20261224rel') !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261224bbq') !== -1);
   assert.ok(read('index.html').indexOf('js/app.js?v=20261224unlock') !== -1);
   assert.ok(read('js/group.js').indexOf("quiz.objective === 'native_meaning_to_meaning_object'") !== -1);

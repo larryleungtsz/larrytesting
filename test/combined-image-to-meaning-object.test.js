@@ -32,7 +32,6 @@ const CORRECT = [
   '一根巨大的溫度計雕像',
   '裡面的紅色液柱頂穿了頂部的玻璃',
   '寫著「MAX」的紅色小旗子',
-  '程度達到極限',
 ];
 const DISTRACTORS = [
   '一個鎖頭連結環',
@@ -270,7 +269,7 @@ test('極く Q50 stays on disk and off the practice group beside Q54', function 
   }, HOTSPOT);
   assert.strictEqual(quiz.slides[0].hotspot.unit, 'percent');
   const bubbles = quiz.slides[1].bubbles;
-  assert.strictEqual(bubbles.length, 7);
+  assert.strictEqual(bubbles.length, 6);
   assert.deepStrictEqual(bubbles.filter(function (bubble) { return bubble.correct; }).map(function (bubble) { return bubble.text; }), CORRECT);
   assert.deepStrictEqual(bubbles.filter(function (bubble) { return !bubble.correct; }).map(function (bubble) { return bubble.text; }), DISTRACTORS);
   EXCLUDED.forEach(function (text) {
@@ -354,13 +353,13 @@ test('slide 1 draws the meaning hotspot and does not grade a picture tap', funct
     height: prepared[0].hotspot.height,
   }, HOTSPOT);
   assert.strictEqual(prepared[1].instruction, INSTRUCTION);
-  assert.strictEqual(prepared[1].bubbles.length, 7);
+  assert.strictEqual(prepared[1].bubbles.length, 6);
   assert.ok(!prepared[1].bubbles.some(function (bubble) { return EXCLUDED.indexOf(bubble.text) !== -1; }));
   const q43 = JSON.parse(read('data/quizzes/q43-concept-bubbles-goku-v1.json'));
   const q43Prepared = QuizRunner.conceptBubbleSlides(q43);
   assert.strictEqual(q43Prepared[0].instruction, Q43_PREVIEW);
   assert.strictEqual(q43Prepared[0].button, '下一步');
-  assert.strictEqual(q43Prepared[1].bubbles.length, 9);
+  assert.strictEqual(q43Prepared[1].bubbles.length, 8);
   const prev = Math.random;
   Math.random = function () { return 0; };
   let ui;
@@ -433,7 +432,7 @@ test('slide 2 shuffles seven bubbles and a wrong tap floats 唔啱', function ()
     return node.textContent === '提交' || node.textContent === '確認' || node.textContent === '下一步';
   }));
   const shown = visibleBubbles(host).map(function (node) { return node.textContent; });
-  assert.strictEqual(shown.length, 7);
+  assert.strictEqual(shown.length, 6);
   assert.deepStrictEqual(shown.slice().sort(), writing.slice().sort());
   assert.notDeepStrictEqual(shown, writing);
   assert.deepStrictEqual(shown, writing.slice(1).concat(writing.slice(0, 1)));
@@ -452,7 +451,7 @@ test('slide 2 shuffles seven bubbles and a wrong tap floats 唔啱', function ()
   assert.strictEqual(firstCorrect.hidden, true);
   assert.strictEqual(ui.passed.n, 0);
   assert.ok(visibleBubbles(host).some(function (node) { return node.textContent === DISTRACTORS[0]; }));
-  assert.strictEqual(visibleBubbles(host).length, 6);
+  assert.strictEqual(visibleBubbles(host).length, 5);
   CORRECT.slice(1).forEach(function (text) {
     const btn = visibleBubbles(host).filter(function (node) { return node.textContent === text; })[0];
     assert.ok(btn, text);

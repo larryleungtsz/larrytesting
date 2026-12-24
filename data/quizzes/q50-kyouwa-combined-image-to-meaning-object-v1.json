@@ -77,36 +77,27 @@
           "source_chunk_id": 3
         },
         {
-          "id": "b3",
-          "text": "代表「今日」",
-          "correct": true,
-          "role": "correct_concept",
-          "source_chunk": "今日は",
-          "source_chunk_id": 3
-        },
-        {
           "id": "d1",
-          "text": "攤開向外肉色右手停胸前，代表「聽住啊」。",
+          "text": "攤開向外肉色右手停胸前。",
           "correct": false,
           "role": "distractor"
         },
         {
           "id": "d2",
-          "text": "圓木餐枱圍六隻同款木椅，代表「大家」。",
+          "text": "圓木餐枱圍六隻同款木椅。",
           "correct": false,
           "role": "distractor"
         },
         {
           "id": "d3",
-          "text": "灰白素色無圖案細紙盒，代表「淨係普通」。",
+          "text": "灰白素色無圖案細紙盒。",
           "correct": false,
           "role": "distractor"
         }
       ],
       "correct_texts": [
         "座枱日曆",
-        "紅圈圈住「今日」",
-        "代表「今日」"
+        "紅圈圈住「今日」"
       ]
     }
   ]

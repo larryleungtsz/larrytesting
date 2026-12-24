@@ -40,7 +40,7 @@
   },
   "stimulus": {
     "kind": "meaning_object_text",
-    "text": "一塊復古的金屬路牌，上面描繪著兩側高樓夾著細長小巷的圖案，下方懸掛著一個鎖頭連結環（代表「的」的屬性連結）。",
+    "text": "一塊復古的金屬路牌，上面描繪著兩側高樓夾著細長小巷的圖案，下方懸掛著一個鎖頭連結環。",
     "show_chunk_text": false,
     "show_object_meaning_relation": false
   },
