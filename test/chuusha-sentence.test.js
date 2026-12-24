@@ -90,6 +90,42 @@ assert.strictEqual(q3hanare.slides[1].hotspot.points.length, 28);
 const q39hanare = JSON.parse(read('data/quizzes/q39-cloze-speak-chunk-hanaretemasune-v1.json'));
 assert.strictEqual(q39hanare.cloze_sentence, '間新開嘅拉麵舖離地鐵站行過去要二十分鐘，真係___。');
 
+const groupJs = read('js/group.js');
+assert.ok(groupJs.indexOf("if (file.indexOf('hanaretemasune') !== -1) return '?v=' + HANARETEMASUNE_CACHE;") !== -1);
+assert.ok(groupJs.indexOf("HANARETEMASUNE_CACHE = '20261224hana'") !== -1);
+[
+  'meaning-object-hanaretemasune-v1.json',
+  'sounding-hanaretemasune-v1.json',
+  'example-listen-hanaretemasune-v1.json',
+  'pronunciation-contrast-hanaretemasune-v1.json',
+  'q39-cloze-speak-chunk-hanaretemasune-v1.json',
+  'q44-hear-tap-hanaretemasune-v1.json',
+  'q49-hanaretemasune-sounding-mnemonic-to-combined-image-v1.json',
+  'q50-hanaretemasune-combined-image-to-meaning-object-v1.json',
+  'q51-hanaretemasune-yifa-to-meaning-object-link-v1.json',
+  'q52-hanaretemasune-sounding-short-to-sounding-split-link-v1.json',
+  'q53-hanaretemasune-sounding-object-description-to-sounding-split-v1.json',
+  'q54-hanaretemasune-sounding-mnemonic-to-spoken-japanese-v1.json',
+  'q55-hanaretemasune-combined-image-to-sounding-short-bubbles-v1.json',
+  'q56-hanaretemasune-listen-sounding-pieces-combined-image-v1.json',
+  'q57-hanaretemasune-combined-image-to-sounding-object-v1.json',
+  'q59-hanaretemasune-passage-yifa-to-yue-example-v1.json',
+  'q60-hanaretemasune-yifa-to-sounding-object-v1.json',
+  'q61-hanaretemasune-sounding-object-to-speaking-v1.json',
+  'yifa-to-yue-example-hanaretemasune-v1.json',
+  'shadow-025-hanaretemasune-v1.json',
+  'shadow-05-hanaretemasune-v1.json',
+  'yifa-to-spoken-target-hanaretemasune-v1.json',
+].forEach(function (file) {
+  assert.ok(file.indexOf('hanaretemasune') !== -1, file);
+});
+assert.ok(groupJs.indexOf("value.indexOf('audio/chuusha/hanaretemasune/')") !== -1);
+assert.ok(groupJs.indexOf("value.indexOf('audio/chuusha/q10/hanaretemasune-')") !== -1);
+assert.ok(groupJs.indexOf("value.indexOf('audio/chuusha/q33/hanaretemasune/')") !== -1);
+assert.ok(groupJs.indexOf("value.indexOf('audio/chuusha/q44/hanaretemasune/')") !== -1);
+assert.ok(groupJs.indexOf("value.indexOf('images/chuusha/hanaretemasune-combined.png')") !== -1);
+assert.ok(groupJs.indexOf('cacheBustReplacedHanaretemasuneAssets') !== -1);
+
 const q33 = JSON.parse(read('data/quizzes/pronunciation-contrast-kekkou-v1.json'));
 assert.deepStrictEqual(q33.classification.slides[0].bins.map(function (bin) { return bin.label; }), ['男聲', '女聲']);
 assert.ok(q33.reading_type_pools['女聲'].clips.some(function (clip) { return clip.file === 'cut01r_4989.mp3'; }));
