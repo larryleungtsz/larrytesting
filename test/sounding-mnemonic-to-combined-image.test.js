@@ -321,7 +321,7 @@ test('極く Q49 stays on disk and off the practice group beside Q54', function 
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261223v2') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q49-goku-sounding-mnemonic-to-combined-image-') !== -1") !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261224bbq') !== -1);
-  assert.ok(read('index.html').indexOf('js/app.js?v=20261224bbq') !== -1);
+  assert.ok(read('index.html').indexOf('js/app.js?v=20261224unlock') !== -1);
   const how = read('README.md').split('\n').filter(function (line) {
     return line.indexOf('Q49 `' + QUIZ_ID + '`') === 0;
   });

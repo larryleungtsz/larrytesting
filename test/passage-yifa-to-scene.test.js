@@ -372,7 +372,7 @@ test('Q58 stays on disk off the list, and only Q59 極く is live', function () 
   assert.ok(read('js/group.js').indexOf("quiz.objective === 'passage_yifa_to_scene'") !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261224bbq') !== -1);
   assert.ok(read('group.html').indexOf(PREVIOUS_CACHE) === -1);
-  assert.ok(read('index.html').indexOf('js/app.js?v=20261224bbq') !== -1);
+  assert.ok(read('index.html').indexOf('js/app.js?v=20261224unlock') !== -1);
   assert.strictEqual(QuizRunner.PASSAGE_YIFA_SCENE_STEP_LABEL, TITLE);
   assert.strictEqual(QuizRunner.PASSAGE_YIFA_SCENE_YIFA, YIFA);
   assert.strictEqual(QuizRunner.PASSAGE_YIFA_SCENE_REMEMBER_LABEL, REMEMBER);

@@ -1,6 +1,7 @@
 (async function () {
   const params = new URLSearchParams(location.search);
   const slug = params.get('slug');
+  const runUnlocked = params.get('run') === 'unlocked';
   const titleEl = document.getElementById('group-title');
   const metaEl = document.getElementById('group-meta');
   const queueEl = document.getElementById('queue-list');
@@ -257,6 +258,15 @@
         )
       : [1];
   if (admittedPracticeIds.indexOf(practiceChunkId) === -1) {
+    if (runUnlocked) {
+      if (!continueUnlockedRunOrStop()) {
+        titleEl.textContent = practiceChunkLabel || '找不到 chunk';
+        doneEl.hidden = false;
+        doneEl.textContent =
+          (window.UnlockedRun && UnlockedRun.EMPTY_MESSAGE) || '而家冇解鎖嘅題。';
+      }
+      return;
+    }
     titleEl.textContent = practiceChunkLabel || '找不到 chunk';
     metaEl.textContent = '呢個 chunk 未加入。上一個 chunk 做完 T1，再等 6 小時之後先可以開始。';
     return;
@@ -569,6 +579,9 @@
     });
   }
   let queue = buildDueQueue();
+  if (runUnlocked) {
+    queue = filterUnlockedRunQueue(queue);
+  }
   if (fixtureMode) {
     let payload = null;
     try {
@@ -836,6 +849,7 @@
         return;
       }
       const saved = saveSessionIfNeeded('complete');
+      if (runUnlocked && continueUnlockedRunOrStop()) return;
       const timeBit = saved
         ? ' · 用時 ' + Timing.formatDuration(Timing.practiceTotalMs(saved))
         : '';
@@ -960,6 +974,7 @@
       return;
     }
     queue = buildDueQueue();
+    if (runUnlocked) queue = filterUnlockedRunQueue(queue);
     updateMeta(queue.length);
     renderQueue();
     paintPracticeWait();
@@ -1048,6 +1063,7 @@
   });
   startBtn.hidden = false;
   paintPracticeWait();
+  if (runUnlocked) startUnlockedRun();
 
   function paintPracticeWait() {
     if (fixtureMode || !practiceSequence) return;
@@ -1058,6 +1074,66 @@
     doneEl.hidden = false;
     doneEl.textContent = gate.message;
     updateMeta(0);
+  }
+
+  function unlockedRunSlot(groupSlug, chunkId) {
+    return typeof Progress.getPracticeSlot === 'function'
+      ? Progress.getPracticeSlot(groupSlug, chunkId)
+      : null;
+  }
+
+  function currentUnlockedSnapshot() {
+    if (!window.UnlockedRun || typeof UnlockedRun.readSnapshot !== 'function') return null;
+    return UnlockedRun.readSnapshot();
+  }
+
+  function remainingUnlockedItems() {
+    const snapshot = currentUnlockedSnapshot();
+    if (!snapshot || !window.UnlockedRun) return [];
+    return UnlockedRun.remainingItems(snapshot, unlockedRunSlot);
+  }
+
+  function filterUnlockedRunQueue(dueQueue) {
+    const remaining = remainingUnlockedItems();
+    const allowed = window.UnlockedRun
+      ? UnlockedRun.sequencesForChunk(remaining, slug, practiceChunkId)
+      : Object.create(null);
+    return (dueQueue || []).filter(function (item) {
+      return item && item.meta && allowed[item.meta.sequence | 0];
+    });
+  }
+
+  function continueUnlockedRunOrStop() {
+    if (!runUnlocked || !window.UnlockedRun) return false;
+    const remaining = remainingUnlockedItems();
+    const next = UnlockedRun.nextChunkTarget(remaining, slug, practiceChunkId);
+    if (next) {
+      location.href = UnlockedRun.hrefFor(next, params.get('now'));
+      return true;
+    }
+    UnlockedRun.clearSnapshot();
+    return false;
+  }
+
+  function startUnlockedRun() {
+    const remaining = remainingUnlockedItems();
+    if (!remaining.length) {
+      startBtn.hidden = true;
+      runnerEl.hidden = true;
+      doneEl.hidden = false;
+      doneEl.textContent =
+        (window.UnlockedRun && UnlockedRun.EMPTY_MESSAGE) || '而家冇解鎖嘅題。';
+      if (window.UnlockedRun) UnlockedRun.clearSnapshot();
+      updateMeta(0);
+      return;
+    }
+    const allowedHere = UnlockedRun.sequencesForChunk(remaining, slug, practiceChunkId);
+    const hasHere = Object.keys(allowedHere).length > 0;
+    if (!hasHere || !queue.length) {
+      continueUnlockedRunOrStop();
+      return;
+    }
+    startBtn.click();
   }
 
   // Persist partial session if user leaves after completing ≥1 quiz

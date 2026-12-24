@@ -162,6 +162,46 @@
   }
 
   renderPassage();
+  bindUnlockedRun();
+
+  function bindUnlockedRun() {
+    const btn = document.getElementById('unlocked-run-btn');
+    const statusEl = document.getElementById('unlocked-run-status');
+    if (!btn) return;
+    if (window.UnlockedRun && UnlockedRun.LABEL) btn.textContent = UnlockedRun.LABEL;
+    btn.addEventListener('click', function () {
+      const items =
+        window.UnlockedRun && typeof UnlockedRun.unlockedQuestions === 'function'
+          ? UnlockedRun.unlockedQuestions(
+              groups,
+              manifestsBySlug,
+              function (groupSlug, chunkId) {
+                return typeof Progress.getPracticeSlot === 'function'
+                  ? Progress.getPracticeSlot(groupSlug, chunkId)
+                  : null;
+              },
+              nowMs
+            )
+          : [];
+      if (!items.length) {
+        if (statusEl) {
+          statusEl.hidden = false;
+          statusEl.textContent =
+            (window.UnlockedRun && UnlockedRun.EMPTY_MESSAGE) || '而家冇解鎖嘅題。';
+        }
+        return;
+      }
+      if (statusEl) {
+        statusEl.hidden = true;
+        statusEl.textContent = '';
+      }
+      if (window.UnlockedRun && typeof UnlockedRun.saveSnapshot === 'function') {
+        UnlockedRun.saveSnapshot(items, nowMs);
+      }
+      const nowQuery = params.get('now');
+      location.href = UnlockedRun.hrefFor(items[0], nowQuery);
+    });
+  }
 
   function escapeHtml(s) {
     return String(s)
