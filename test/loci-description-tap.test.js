@@ -263,7 +263,7 @@ test('ten official Q1 quizzes stay on disk and off the manifest; Q39–Q46 stay 
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261224bbq') !== -1);
   assert.ok(read('group.html').indexOf('js/group.js?v=20261224rel') !== -1);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261223v2') !== -1);
-  assert.ok(read('index.html').indexOf('js/app.js?v=20261224unlock') !== -1);
+  assert.ok(read('index.html').indexOf('js/app.js?v=20261224due') !== -1);
   const how = read('README.md').split('\n').filter(function (line) {
     return line.indexOf('Q1 `loci_description_tap` 暫時下架') !== -1;
   });
