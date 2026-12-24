@@ -1,0 +1,101 @@
+{
+  "quiz_id": "q49-demoarunda-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "ある意味 大切な商談でもあるんだ",
+  "chunk": {
+    "id": 4,
+    "text": "でもあるんだ",
+    "name": "でもあるんだ",
+    "roman": "demoarunda",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/aruimi/demoarunda-combined.png",
+  "image_size": {
+    "width": 1280,
+    "height": 720
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "一塊淺褐泥地，表面有鞋印。",
+      "sounding": "地",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 1.0,
+        "top": 48.0,
+        "width": 27.0,
+        "height": 47.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "一隻手掌正按住泥地喺度摩。",
+      "sounding": "摩",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 0.0,
+        "top": 54.0,
+        "width": 24.0,
+        "height": 40.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "一隻黑羽毛尖嘴烏鴉。",
+      "sounding": "鴉",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 68.0,
+        "top": 42.0,
+        "width": 27.0,
+        "height": 36.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p4",
+      "order": 4,
+      "prompt": "一截淺灰石板路。",
+      "sounding": "路",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 25.0,
+        "top": 78.0,
+        "width": 73.0,
+        "height": 20.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p5",
+      "order": 5,
+      "prompt": "一隻完整淺啡殼雞蛋。",
+      "sounding": "蛋",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 72.0,
+        "top": 78.0,
+        "width": 20.0,
+        "height": 18.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

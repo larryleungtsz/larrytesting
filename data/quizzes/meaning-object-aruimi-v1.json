@@ -1,0 +1,63 @@
+{
+  "quiz_id": "meaning-object-aruimi-v1",
+  "objective": "meaning_object_select_and_tap",
+  "q_number": "Q3",
+  "level": 1,
+  "variant": 1,
+  "sentence": "ある意味 大切な商談でもあるんだ",
+  "chunk": {
+    "id": 1,
+    "text": "ある意味"
+  },
+  "slides": [
+    {
+      "type": "prompt",
+      "text": "透明量杯水位停喺 300 同 400 之間。"
+    },
+    {
+      "type": "tap",
+      "image": "images/aruimi/aruimi-combined.png",
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            3,
+            20
+          ],
+          [
+            26,
+            20
+          ],
+          [
+            29,
+            32
+          ],
+          [
+            29,
+            78
+          ],
+          [
+            25,
+            86
+          ],
+          [
+            7,
+            88
+          ],
+          [
+            2,
+            76
+          ],
+          [
+            1,
+            40
+          ]
+        ]
+      }
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct_box"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "quiz_id": "pronunciation-contrast-demoarunda-v1",
+  "objective": "pronunciation_contrast",
+  "q_number": "Q33",
+  "revision": "classification-one-slide-v1",
+  "level": 1,
+  "variant": 1,
+  "sentence": "ある意味 大切な商談でもあるんだ",
+  "chunk": {
+    "id": 4,
+    "text": "でもあるんだ",
+    "name": "でもあるんだ"
+  },
+  "confirmed_reading_types": [
+    "男聲",
+    "女聲"
+  ],
+  "reading_type_pools": {
+    "男聲": {
+      "reading_type": "男聲",
+      "clips": [
+        {
+          "clip_id": "cut02_n0hj5x9c.mp3",
+          "passage_palace_url": "https://listen.style/p/ochitsuki-fukabori/n0hj5x9c",
+          "sentence_name": "言っているということでもあるんだけどね",
+          "youtube_video_id": "cut02_n0hj5x9c.mp3",
+          "file": "cut02_n0hj5x9c.mp3",
+          "url": "audio/aruimi/q33/demoarunda/cut02_n0hj5x9c.mp3"
+        },
+        {
+          "clip_id": "cut03_ljnbj5ec.mp3",
+          "passage_palace_url": "https://listen.style/p/marketer_radio/ljnbj5ec",
+          "sentence_name": "それまで見ていかないとわからないというのが答えでもあるんだけど",
+          "youtube_video_id": "cut03_ljnbj5ec.mp3",
+          "file": "cut03_ljnbj5ec.mp3",
+          "url": "audio/aruimi/q33/demoarunda/cut03_ljnbj5ec.mp3"
+        },
+        {
+          "clip_id": "cut04_n0hj5x9c.mp3",
+          "passage_palace_url": "https://listen.style/p/ochitsuki-fukabori/n0hj5x9c",
+          "sentence_name": "でもあるんだ、自分の中で。",
+          "youtube_video_id": "cut04_n0hj5x9c.mp3",
+          "file": "cut04_n0hj5x9c.mp3",
+          "url": "audio/aruimi/q33/demoarunda/cut04_n0hj5x9c.mp3"
+        },
+        {
+          "clip_id": "cut05_npyeolsq.mp3",
+          "passage_palace_url": "https://listen.style/p/alstudio/npyeolsq",
+          "sentence_name": "食べないっていうのはある意味不自然なのかなっていう意識でもあるんだよね",
+          "youtube_video_id": "cut05_npyeolsq.mp3",
+          "file": "cut05_npyeolsq.mp3",
+          "url": "audio/aruimi/q33/demoarunda/cut05_npyeolsq.mp3"
+        }
+      ]
+    },
+    "女聲": {
+      "reading_type": "女聲",
+      "clips": [
+        {
+          "clip_id": "cut01_hwh5ytaj.mp3",
+          "passage_palace_url": "https://listen.style/p/mioyumetukiyo/hwh5ytaj",
+          "sentence_name": "挑戦でもあるんだなって思い",
+          "youtube_video_id": "cut01_hwh5ytaj.mp3",
+          "file": "cut01_hwh5ytaj.mp3",
+          "url": "audio/aruimi/q33/demoarunda/cut01_hwh5ytaj.mp3"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "答啱！",
+    "slides": [
+      {
+        "id": "voice_gender",
+        "bins": [
+          {
+            "id": "male",
+            "label": "男聲"
+          },
+          {
+            "id": "female",
+            "label": "女聲"
+          }
+        ]
+      }
+    ],
+    "placements": {
+      "男聲": {
+        "voice_gender": "male"
+      },
+      "女聲": {
+        "voice_gender": "female"
+      }
+    }
+  }
+}

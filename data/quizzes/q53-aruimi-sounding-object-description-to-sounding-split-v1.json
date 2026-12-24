@@ -1,0 +1,54 @@
+{
+  "quiz_id": "q53-aruimi-sounding-object-description-to-sounding-split-v1",
+  "objective": "sounding_object_description_to_sounding_split",
+  "q_number": "Q53",
+  "level": 1,
+  "variant": 1,
+  "sentence": "ある意味 大切な商談でもあるんだ",
+  "passage_slug": "aruimi-taisetsuna-shoudan-demoarunda",
+  "chunk": {
+    "id": 1,
+    "text": "ある意味",
+    "name": "ある意味",
+    "roman": "aruimi",
+    "show_on_question": false
+  },
+  "correct": "鴉路衣麵",
+  "distractor_count": 3,
+  "distractor_pool": [
+    {
+      "chunk": "大切な",
+      "chunk_id": 2,
+      "text": "呔衣蛇柱牙"
+    },
+    {
+      "chunk": "商談",
+      "chunk_id": 3,
+      "text": "梳烏蛋"
+    },
+    {
+      "chunk": "でもあるんだ",
+      "chunk_id": 4,
+      "text": "地摩鴉路蛋"
+    }
+  ],
+  "slides": [
+    {
+      "slide": 1,
+      "type": "sounding_object_description",
+      "instruction": "",
+      "text": "黑羽毛尖嘴烏鴉企喺淺灰石板路中段，路旁掛住一件淺藍圓領薄布衫，衫下擺一碗冒煙幼麵。",
+      "button": "已經記好"
+    },
+    {
+      "slide": 2,
+      "type": "sounding_split_choice",
+      "instruction": "揀番啱既諧音",
+      "correct": "鴉路衣麵",
+      "choice_count": 4,
+      "distractor_count": 3,
+      "shuffle": true,
+      "fail_message": "唔啱"
+    }
+  ]
+}

@@ -436,7 +436,7 @@ test('the pure Cantonese cloze stays on disk and off the practice queue for 極�
   assert.strictEqual(slides[0].asr, false);
   assert.strictEqual(slides[0].scoring, false);
   assert.strictEqual(QuizRunner.CLOZE_SPEAK_STEP_LABEL, '比1句 → 讀番句 chunk');
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261224bbq') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261224aruimi') !== -1);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261223v2') !== -1);
   assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261223v2') !== -1);
   assert.ok(read('js/group.js').indexOf("return '?v=" + CACHE + "'") !== -1);

@@ -1,0 +1,59 @@
+{
+  "quiz_id": "meaning-object-demoarunda-v1",
+  "objective": "meaning_object_select_and_tap",
+  "q_number": "Q3",
+  "level": 1,
+  "variant": 1,
+  "sentence": "ある意味 大切な商談でもあるんだ",
+  "chunk": {
+    "id": 4,
+    "text": "でもあるんだ"
+  },
+  "slides": [
+    {
+      "type": "prompt",
+      "text": "展品同時掛藍同橙兩張分類卡。"
+    },
+    {
+      "type": "tap",
+      "image": "images/aruimi/demoarunda-combined.png",
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            28,
+            8
+          ],
+          [
+            72,
+            5
+          ],
+          [
+            78,
+            78
+          ],
+          [
+            70,
+            88
+          ],
+          [
+            32,
+            90
+          ],
+          [
+            22,
+            80
+          ],
+          [
+            22,
+            20
+          ]
+        ]
+      }
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct_box"
+  }
+}

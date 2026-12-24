@@ -1,0 +1,194 @@
+{
+  "quiz_id": "q55-aruimi-combined-image-to-sounding-short-bubbles-v1",
+  "objective": "combined_image_to_sounding_short_bubbles",
+  "q_number": "Q55",
+  "level": 1,
+  "variant": 1,
+  "sentence": "ある意味 大切な商談でもあるんだ",
+  "passage_slug": "aruimi-taisetsuna-shoudan-demoarunda",
+  "chunk": {
+    "id": 1,
+    "text": "ある意味",
+    "name": "ある意味",
+    "roman": "aruimi",
+    "show_on_question": false
+  },
+  "instruction": "請撳相關嘅概念",
+  "slides": [
+    {
+      "slide": 1,
+      "type": "palace_hotspot_preview",
+      "instruction": "",
+      "instruction_shown": false,
+      "image": "images/aruimi/aruimi-combined.png",
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            30.5,
+            18
+          ],
+          [
+            55,
+            8
+          ],
+          [
+            78,
+            5
+          ],
+          [
+            92,
+            25
+          ],
+          [
+            98,
+            70
+          ],
+          [
+            90,
+            95
+          ],
+          [
+            55,
+            98
+          ],
+          [
+            30.5,
+            90
+          ],
+          [
+            30.5,
+            50
+          ]
+        ]
+      },
+      "button": "已記住張圖"
+    },
+    {
+      "slide": 2,
+      "type": "concept_bubbles",
+      "instruction": "請撳相關嘅概念",
+      "bubbles_built_at_runtime": true,
+      "correct_bubbles": [
+        {
+          "id": "aruimi-1",
+          "text": "一隻企喺度、全身黑羽毛、尖嘴向側望嘅烏鴉。",
+          "correct": true,
+          "role": "correct_sounding_short",
+          "source_chunk": "ある意味",
+          "source_chunk_id": 1
+        },
+        {
+          "id": "aruimi-2",
+          "text": "一截淺灰石板路，石面有淡淡水漬。",
+          "correct": true,
+          "role": "correct_sounding_short",
+          "source_chunk": "ある意味",
+          "source_chunk_id": 1
+        },
+        {
+          "id": "aruimi-3",
+          "text": "一件掛起、淺藍短袖圓領薄布衫。",
+          "correct": true,
+          "role": "correct_sounding_short",
+          "source_chunk": "ある意味",
+          "source_chunk_id": 1
+        },
+        {
+          "id": "aruimi-4",
+          "text": "一碗冒熱煙、幼條小麥麵，麵條捲喺白瓷碗入面。",
+          "correct": true,
+          "role": "correct_sounding_short",
+          "source_chunk": "ある意味",
+          "source_chunk_id": 1
+        }
+      ],
+      "correct_texts": [
+        "一隻企喺度、全身黑羽毛、尖嘴向側望嘅烏鴉。",
+        "一截淺灰石板路，石面有淡淡水漬。",
+        "一件掛起、淺藍短袖圓領薄布衫。",
+        "一碗冒熱煙、幼條小麥麵，麵條捲喺白瓷碗入面。"
+      ],
+      "distractor_chunk_count": [
+        1,
+        2
+      ],
+      "distractor_pool": [
+        {
+          "id": "taisetsuna",
+          "chunk": "大切な",
+          "chunk_id": 2,
+          "pieces": [
+            {
+              "id": "taisetsuna-1",
+              "text": "一個企喺地嘅黑色圓形車呔。"
+            },
+            {
+              "id": "taisetsuna-2",
+              "text": "一件掛起嘅淺藍短袖圓領薄布衫。"
+            },
+            {
+              "id": "taisetsuna-3",
+              "text": "一條黃黑間紋、身軀彎曲嘅蛇。"
+            },
+            {
+              "id": "taisetsuna-4",
+              "text": "一根淺灰直立石柱。"
+            },
+            {
+              "id": "taisetsuna-5",
+              "text": "石柱腳露出一隻尖銳白牙。"
+            }
+          ]
+        },
+        {
+          "id": "shoudan",
+          "chunk": "商談",
+          "chunk_id": 3,
+          "pieces": [
+            {
+              "id": "shoudan-1",
+              "text": "一把黑色細齒髮梳。"
+            },
+            {
+              "id": "shoudan-2",
+              "text": "一隻全身黑羽毛、尖嘴嘅烏鴉。"
+            },
+            {
+              "id": "shoudan-3",
+              "text": "一隻熱騰騰、蛋黃半熟嘅煎蛋。"
+            }
+          ]
+        },
+        {
+          "id": "demoarunda",
+          "chunk": "でもあるんだ",
+          "chunk_id": 4,
+          "pieces": [
+            {
+              "id": "demoarunda-1",
+              "text": "一塊淺褐泥地，表面有鞋印。"
+            },
+            {
+              "id": "demoarunda-2",
+              "text": "一隻手掌正按住泥地喺度摩。"
+            },
+            {
+              "id": "demoarunda-3",
+              "text": "一隻黑羽毛尖嘴烏鴉。"
+            },
+            {
+              "id": "demoarunda-4",
+              "text": "一截淺灰石板路。"
+            },
+            {
+              "id": "demoarunda-5",
+              "text": "一隻完整淺啡殼雞蛋。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

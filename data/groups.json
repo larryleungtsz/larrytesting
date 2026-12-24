@@ -106,6 +106,29 @@
           "text": "じゃないぞ"
         }
       ]
+    },
+    {
+      "slug": "aruimi-taisetsuna-shoudan-demoarunda",
+      "title": "ある意味 大切な商談でもあるんだ",
+      "sentence": "ある意味 大切な商談でもあるんだ",
+      "chunks": [
+        {
+          "id": 1,
+          "text": "ある意味"
+        },
+        {
+          "id": 2,
+          "text": "大切な"
+        },
+        {
+          "id": 3,
+          "text": "商談"
+        },
+        {
+          "id": 4,
+          "text": "でもあるんだ"
+        }
+      ]
     }
   ]
 }

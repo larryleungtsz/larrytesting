@@ -1,0 +1,53 @@
+{
+  "quiz_id": "sounding-taisetsuna-v1",
+  "objective": "pronunciation_sounding_select",
+  "q_number": "Q6",
+  "level": 1,
+  "variant": 1,
+  "sentence": "ある意味 大切な商談でもあるんだ",
+  "chunk": {
+    "id": 2,
+    "text": "大切な"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/aruimi/taisetsuna/chunk-taisetsuna.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "呔衣蛇柱牙",
+      "distractors": [
+        "鴉路衣麵",
+        "梳烏蛋",
+        "地摩鴉路蛋"
+      ],
+      "shuffle": true
+    },
+    {
+      "type": "sounding_piece",
+      "pieces": [
+        "呔",
+        "衣",
+        "蛇",
+        "柱",
+        "牙"
+      ],
+      "options": [
+        "一個企喺地嘅黑色圓形車呔。",
+        "一件掛起嘅淺藍短袖圓領薄布衫。",
+        "一條黃黑間紋、身軀彎曲嘅蛇。",
+        "一根淺灰直立石柱。",
+        "石柱腳露出一隻尖銳白牙。"
+      ],
+      "shuffle": true
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

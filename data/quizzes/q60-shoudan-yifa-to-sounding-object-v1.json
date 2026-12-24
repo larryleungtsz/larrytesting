@@ -1,0 +1,68 @@
+{
+  "quiz_id": "q60-shoudan-yifa-to-sounding-object-v1",
+  "objective": "yifa_to_sounding_object",
+  "q_number": "Q60",
+  "level": 1,
+  "variant": 1,
+  "sentence": "ある意味 大切な商談でもあるんだ",
+  "passage_slug": "aruimi-taisetsuna-shoudan-demoarunda",
+  "chunk": {
+    "id": 3,
+    "text": "商談",
+    "name": "商談",
+    "roman": "shoudan",
+    "show_on_question": false
+  },
+  "passage_yifa": "商談",
+  "instruction": "喺張圖點番同發音有關既物件",
+  "image": "images/aruimi/shoudan-combined.png",
+  "image_size": {
+    "width": 1280,
+    "height": 720
+  },
+  "hotspot": {
+    "shape": "polygon",
+    "unit": "percent",
+    "points": [
+      [
+        32,
+        50
+      ],
+      [
+        70,
+        48
+      ],
+      [
+        90,
+        65
+      ],
+      [
+        90,
+        98
+      ],
+      [
+        35,
+        98
+      ],
+      [
+        30,
+        70
+      ]
+    ]
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "type": "yifa_preview",
+      "shown_text": "商談",
+      "instruction": "",
+      "button": "我已經記住咗"
+    },
+    {
+      "slide": 2,
+      "type": "combined_image_sounding_object_tap",
+      "instruction": "喺張圖點番同發音有關既物件",
+      "image": "images/aruimi/shoudan-combined.png"
+    }
+  ]
+}

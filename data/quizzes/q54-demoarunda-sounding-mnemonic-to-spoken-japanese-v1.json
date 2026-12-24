@@ -1,0 +1,26 @@
+{
+  "quiz_id": "q54-demoarunda-sounding-mnemonic-to-spoken-japanese-v1",
+  "objective": "sounding_mnemonic_to_spoken_japanese",
+  "q_number": "Q54",
+  "level": 1,
+  "variant": 1,
+  "sentence": "ある意味 大切な商談でもあるんだ",
+  "passage_slug": "aruimi-taisetsuna-shoudan-demoarunda",
+  "chunk": {
+    "id": 4,
+    "text": "でもあるんだ",
+    "name": "でもあるんだ",
+    "audio_url": "audio/aruimi/demoarunda/chunk-demoarunda.mp3"
+  },
+  "prompt": "地摩鴉路蛋",
+  "instruction": "請讀出對應既日文",
+  "spoken_target": "でもあるんだ",
+  "pages": [
+    {
+      "page": 1,
+      "kind": "sounding_mnemonic_prompt_and_record",
+      "prompt": "地摩鴉路蛋",
+      "instruction": "請讀出對應既日文"
+    }
+  ]
+}

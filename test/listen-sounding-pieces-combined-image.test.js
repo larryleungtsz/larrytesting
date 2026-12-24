@@ -364,9 +364,9 @@ test('Q56 is registered after Q54 and Q55, and unloaded quizzes stay off', funct
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261223v2') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q56-goku-listen-sounding-pieces-combined-image-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf("quiz.objective === 'listen_sounding_pieces_combined_image'") !== -1);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261224bbq') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261224aruimi') !== -1);
   assert.ok(read('group.html').indexOf(PREVIOUS_CACHE) === -1);
-  assert.ok(read('index.html').indexOf('js/app.js?v=20261224due') !== -1);
+  assert.ok(read('index.html').indexOf('js/app.js?v=20261224aruimi') !== -1);
   assert.strictEqual(QuizRunner.LISTEN_SOUNDING_PIECES_STEP_LABEL, TITLE);
   const how = read('README.md').split('\n').filter(function (line) {
     return line.indexOf('Q56 `' + QUIZ_ID + '`') === 0;

@@ -4,7 +4,7 @@
   }
   const list = document.getElementById('group-list');
   list.innerHTML = '';
-  const [groupsRes, manifestRes, semaiManifestRes, rojinoManifestRes, okuniManifestRes, chuushaManifestRes, kekkouManifestRes, hanareManifestRes, iikaManifestRes, minnaManifestRes, kyouwaManifestRes, tadanoManifestRes, bbqManifestRes, janaizoManifestRes] = await Promise.all([
+  const [groupsRes, manifestRes, semaiManifestRes, rojinoManifestRes, okuniManifestRes, chuushaManifestRes, kekkouManifestRes, hanareManifestRes, iikaManifestRes, minnaManifestRes, kyouwaManifestRes, tadanoManifestRes, bbqManifestRes, janaizoManifestRes, aruimiManifestRes, taisetsunaManifestRes, shoudanManifestRes, demoarundaManifestRes] = await Promise.all([
     fetch('data/groups.json'),
     fetch('data/manifest.json?v=20261223v2'),
     fetch('data/manifest-semai.json?v=20261223v2'),
@@ -19,6 +19,10 @@
     fetch('data/manifest-tadano.json?v=20261224bbq'),
     fetch('data/manifest-bbq.json?v=20261224bbq'),
     fetch('data/manifest-janaizo.json?v=20261224bbq'),
+    fetch('data/manifest-aruimi.json?v=20261224aruimi'),
+    fetch('data/manifest-taisetsuna.json?v=20261224aruimi'),
+    fetch('data/manifest-shoudan.json?v=20261224aruimi'),
+    fetch('data/manifest-demoarunda.json?v=20261224aruimi'),
   ]);
   const groupsData = await groupsRes.json();
   const manifestsBySlug = {
@@ -40,6 +44,12 @@
       4: await tadanoManifestRes.json(),
       5: await bbqManifestRes.json(),
       6: await janaizoManifestRes.json(),
+    },
+    'aruimi-taisetsuna-shoudan-demoarunda': {
+      1: await aruimiManifestRes.json(),
+      2: await taisetsunaManifestRes.json(),
+      3: await shoudanManifestRes.json(),
+      4: await demoarundaManifestRes.json(),
     },
   };
   if (typeof Progress.reconcileEnteredT1 === 'function') {

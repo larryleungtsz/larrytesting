@@ -319,16 +319,16 @@ test('極く Q53 stays on disk and off the practice group beside Q54', function 
   const q53Files = fs.readdirSync(path.join(root, 'data/quizzes')).filter(function (name) {
     return name.indexOf('q53-') === 0;
   });
-  assert.deepStrictEqual(q53Files.slice().sort(), [QUIZ_ID + '.json', 'q53-semai-sounding-object-description-to-sounding-split-v1.json', 'q53-rojino-sounding-object-description-to-sounding-split-v1.json', 'q53-okuni-sounding-object-description-to-sounding-split-v1.json', 'q53-chuushajou-sounding-object-description-to-sounding-split-v1.json', 'q53-kekkou-sounding-object-description-to-sounding-split-v1.json', 'q53-hanaretemasune-sounding-object-description-to-sounding-split-v1.json', 'q53-iika-sounding-object-description-to-sounding-split-v1.json', 'q53-minna-sounding-object-description-to-sounding-split-v1.json', 'q53-kyouwa-sounding-object-description-to-sounding-split-v1.json', 'q53-tadano-sounding-object-description-to-sounding-split-v1.json', 'q53-bbq-sounding-object-description-to-sounding-split-v1.json', 'q53-janaizo-sounding-object-description-to-sounding-split-v1.json'].sort());
+  assert.deepStrictEqual(q53Files.slice().sort(), [QUIZ_ID + '.json', 'q53-semai-sounding-object-description-to-sounding-split-v1.json', 'q53-rojino-sounding-object-description-to-sounding-split-v1.json', 'q53-okuni-sounding-object-description-to-sounding-split-v1.json', 'q53-chuushajou-sounding-object-description-to-sounding-split-v1.json', 'q53-kekkou-sounding-object-description-to-sounding-split-v1.json', 'q53-hanaretemasune-sounding-object-description-to-sounding-split-v1.json', 'q53-iika-sounding-object-description-to-sounding-split-v1.json', 'q53-minna-sounding-object-description-to-sounding-split-v1.json', 'q53-kyouwa-sounding-object-description-to-sounding-split-v1.json', 'q53-tadano-sounding-object-description-to-sounding-split-v1.json', 'q53-bbq-sounding-object-description-to-sounding-split-v1.json', 'q53-janaizo-sounding-object-description-to-sounding-split-v1.json', 'q53-aruimi-sounding-object-description-to-sounding-split-v1.json', 'q53-taisetsuna-sounding-object-description-to-sounding-split-v1.json', 'q53-shoudan-sounding-object-description-to-sounding-split-v1.json', 'q53-demoarunda-sounding-object-description-to-sounding-split-v1.json'].sort());
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261223v2') !== -1);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=' + PREVIOUS_CACHE) === -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q53-goku-sounding-object-description-to-sounding-split-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf("quiz.objective === 'sounding_object_description_to_sounding_split'") !== -1);
   assert.ok(read('js/group.js').indexOf("firstObjective === 'sounding_object_description_to_sounding_split'") !== -1);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261224bbq') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261224aruimi') !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=' + PREVIOUS_CACHE) === -1);
   assert.ok(read('group.html').indexOf('css/app.css?v=20261224poly') !== -1);
-  assert.ok(read('index.html').indexOf('js/app.js?v=20261224due') !== -1);
+  assert.ok(read('index.html').indexOf('js/app.js?v=20261224aruimi') !== -1);
   assert.strictEqual(QuizRunner.SOUNDING_SPLIT_CHOICE_STEP_LABEL, TITLE);
   assert.strictEqual(QuizRunner.SOUNDING_SPLIT_CHOICE_DESCRIPTION, DESCRIPTION);
   assert.strictEqual(QuizRunner.SOUNDING_SPLIT_CHOICE_REMEMBER_LABEL, REMEMBER);

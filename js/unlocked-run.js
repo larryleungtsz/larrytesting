@@ -28,6 +28,12 @@
       5: 'data/manifest-bbq.json?v=20261224bbq',
       6: 'data/manifest-janaizo.json?v=20261224bbq',
     },
+    'aruimi-taisetsuna-shoudan-demoarunda': {
+      1: 'data/manifest-aruimi.json?v=20261224aruimi',
+      2: 'data/manifest-taisetsuna.json?v=20261224aruimi',
+      3: 'data/manifest-shoudan.json?v=20261224aruimi',
+      4: 'data/manifest-demoarunda.json?v=20261224aruimi',
+    },
   };
 
   function scheduleApi() {

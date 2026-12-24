@@ -22,6 +22,7 @@
   const chunkParamEarly = params.get('chunk');
   const chuushaGroup = slug === 'chuushajou-kara-kekkou-hanaretemasune';
   const bbqGroup = slug === 'iika-minna-kyouwa-tadano-bbq-janaizo';
+  const aruimiGroup = slug === 'aruimi-taisetsuna-shoudan-demoarunda';
   const bbqManifestByChunk = {
     '1': 'data/manifest-iika.json?v=20261224bbq',
     '2': 'data/manifest-minna.json?v=20261224bbq',
@@ -30,7 +31,15 @@
     '5': 'data/manifest-bbq.json?v=20261224bbq',
     '6': 'data/manifest-janaizo.json?v=20261224bbq',
   };
-  const manifestUrl = bbqGroup
+  const aruimiManifestByChunk = {
+    '1': 'data/manifest-aruimi.json?v=20261224aruimi',
+    '2': 'data/manifest-taisetsuna.json?v=20261224aruimi',
+    '3': 'data/manifest-shoudan.json?v=20261224aruimi',
+    '4': 'data/manifest-demoarunda.json?v=20261224aruimi',
+  };
+  const manifestUrl = aruimiGroup
+    ? (aruimiManifestByChunk[chunkParamEarly] || aruimiManifestByChunk['1'])
+    : bbqGroup
     ? (bbqManifestByChunk[chunkParamEarly] || bbqManifestByChunk['1'])
     : chuushaGroup
     ? (chunkParamEarly === '3'
@@ -45,7 +54,14 @@
         : chunkParamEarly === '2'
           ? 'data/manifest-semai.json?v=20261223v2'
           : 'data/manifest.json?v=20261223v2');
-  const manifestFetches = bbqGroup
+  const manifestFetches = aruimiGroup
+    ? [
+        fetch('data/manifest-aruimi.json?v=20261224aruimi'),
+        fetch('data/manifest-taisetsuna.json?v=20261224aruimi'),
+        fetch('data/manifest-shoudan.json?v=20261224aruimi'),
+        fetch('data/manifest-demoarunda.json?v=20261224aruimi'),
+      ]
+    : bbqGroup
     ? [
         fetch('data/manifest-iika.json?v=20261224bbq'),
         fetch('data/manifest-minna.json?v=20261224bbq'),

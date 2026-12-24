@@ -1,0 +1,24 @@
+{
+  "quiz_id": "q39-cloze-speak-chunk-demoarunda-v1",
+  "objective": "cloze_speak_chunk",
+  "q_number": "Q39",
+  "level": 1,
+  "variant": 1,
+  "sentence": "ある意味 大切な商談でもあるんだ",
+  "cloze_sentence": "呢份工___挑戰___，唔好掉以輕心。",
+  "spoken_target": "でもあるんだ",
+  "chunk": {
+    "id": 4,
+    "text": "でもあるんだ",
+    "name": "でもあるんだ",
+    "audio_url": "audio/aruimi/demoarunda/chunk-demoarunda.mp3"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "kind": "cloze_prompt_and_record",
+      "cloze_sentence": "呢份工___挑戰___，唔好掉以輕心。",
+      "instruction": "請讀出上面空位嘅日文"
+    }
+  ]
+}

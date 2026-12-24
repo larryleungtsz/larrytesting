@@ -63,8 +63,8 @@ assert.strictEqual(UnlockedRun.LABEL, '做而家解鎖嘅題');
 assert.ok(read('index.html').indexOf('id="unlocked-run-btn"') !== -1);
 assert.ok(read('index.html').indexOf('做而家解鎖嘅題') !== -1);
 assert.ok(read('index.html').indexOf('到期 0 題') !== -1);
-assert.ok(read('index.html').indexOf('js/unlocked-run.js?v=20261224unlock') !== -1);
-assert.ok(read('index.html').indexOf('js/app.js?v=20261224due') !== -1);
+assert.ok(read('index.html').indexOf('js/unlocked-run.js?v=20261224aruimi') !== -1);
+assert.ok(read('index.html').indexOf('js/app.js?v=20261224aruimi') !== -1);
 assert.ok(read('js/app.js').indexOf('UnlockedRun.unlockedQuestions') !== -1);
 assert.ok(read('js/app.js').indexOf("label + ' · 到期 '") !== -1);
 assert.ok(read('js/app.js').indexOf('currentUnlockedItems().length') !== -1);
@@ -74,8 +74,8 @@ assert.ok(read('js/group.js').indexOf("params.get('run') === 'unlocked'") !== -1
 assert.ok(read('js/group.js').indexOf('filterUnlockedRunQueue') !== -1);
 assert.ok(read('js/group.js').indexOf('continueUnlockedRunOrStop') !== -1);
 assert.ok(read('js/group.js').indexOf('startUnlockedRun') !== -1);
-assert.ok(read('group.html').indexOf('js/unlocked-run.js?v=20261224unlock') !== -1);
-assert.ok(read('group.html').indexOf('js/group.js?v=20261224rel') !== -1);
+assert.ok(read('group.html').indexOf('js/unlocked-run.js?v=20261224aruimi') !== -1);
+assert.ok(read('group.html').indexOf('js/group.js?v=20261224aruimi') !== -1);
 assert.ok(read('js/schedule.js').indexOf('PRACTICE_T1_T2_WAIT_MS') !== -1);
 assert.strictEqual(Schedule.PRACTICE_T1_T2_WAIT_MS, 6 * 3600 * 1000);
 
@@ -86,7 +86,7 @@ const fresh = UnlockedRun.unlockedQuestions(
   nowFresh
 );
 assert.ok(fresh.length > 0, 'fresh site has unlocked T1 questions');
-assert.strictEqual(fresh.length, 6, 'fresh shortcut queues the three first-chunk T1 pairs');
+assert.strictEqual(fresh.length, 8, 'fresh shortcut queues the four first-chunk T1 pairs');
 assert.deepStrictEqual(
   fresh.map(function (item) { return item.slug + ':' + item.chunkId; }).filter(function (key, i, all) {
     return all.indexOf(key) === i;
@@ -95,6 +95,7 @@ assert.deepStrictEqual(
     'goku-semai-roji:1',
     'chuushajou-kara-kekkou-hanaretemasune:1',
     'iika-minna-kyouwa-tadano-bbq-janaizo:1',
+    'aruimi-taisetsuna-shoudan-demoarunda:1',
   ]
 );
 fresh.forEach(function (item) {
@@ -136,6 +137,7 @@ assert.deepStrictEqual(
   [
     'chuushajou-kara-kekkou-hanaretemasune:1',
     'iika-minna-kyouwa-tadano-bbq-janaizo:1',
+    'aruimi-taisetsuna-shoudan-demoarunda:1',
   ]
 );
 
@@ -177,6 +179,10 @@ const allWaitingSlots = {
   ),
   'iika-minna-kyouwa-tadano-bbq-janaizo:1': finishT1(
     manifestsBySlug['iika-minna-kyouwa-tadano-bbq-janaizo'][1],
+    t1FinishedAt
+  ),
+  'aruimi-taisetsuna-shoudan-demoarunda:1': finishT1(
+    manifestsBySlug['aruimi-taisetsuna-shoudan-demoarunda'][1],
     t1FinishedAt
   ),
 };
@@ -247,9 +253,9 @@ assert.strictEqual(
 );
 const last = UnlockedRun.nextChunkTarget(
   remainingAfterFirstChunk.filter(function (item) {
-    return item.slug === 'iika-minna-kyouwa-tadano-bbq-janaizo';
+    return item.slug === 'aruimi-taisetsuna-shoudan-demoarunda';
   }),
-  'iika-minna-kyouwa-tadano-bbq-janaizo',
+  'aruimi-taisetsuna-shoudan-demoarunda',
   1
 );
 assert.strictEqual(last, null);

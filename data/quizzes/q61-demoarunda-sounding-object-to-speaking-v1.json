@@ -1,0 +1,101 @@
+{
+  "quiz_id": "q61-demoarunda-sounding-object-to-speaking-v1",
+  "objective": "sounding_object_to_speaking",
+  "q_number": "Q61",
+  "level": 1,
+  "variant": 1,
+  "sentence": "ある意味 大切な商談でもあるんだ",
+  "passage_slug": "aruimi-taisetsuna-shoudan-demoarunda",
+  "chunk": {
+    "id": 4,
+    "text": "でもあるんだ",
+    "name": "でもあるんだ",
+    "roman": "demoarunda",
+    "show_on_question": false
+  },
+  "instruction": "請錄低日文讀音",
+  "image": "images/aruimi/demoarunda-combined.png",
+  "hotspot": {
+    "shape": "polygon",
+    "unit": "percent",
+    "points": [
+      [
+        0,
+        32
+      ],
+      [
+        62,
+        30
+      ],
+      [
+        84,
+        30
+      ],
+      [
+        99,
+        40
+      ],
+      [
+        99.5,
+        98.5
+      ],
+      [
+        22,
+        99
+      ],
+      [
+        0,
+        96
+      ]
+    ]
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "type": "palace_hotspot_preview",
+      "instruction": "",
+      "instruction_shown": false,
+      "image": "images/aruimi/demoarunda-combined.png",
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            0,
+            32
+          ],
+          [
+            62,
+            30
+          ],
+          [
+            84,
+            30
+          ],
+          [
+            99,
+            40
+          ],
+          [
+            99.5,
+            98.5
+          ],
+          [
+            22,
+            99
+          ],
+          [
+            0,
+            96
+          ]
+        ]
+      },
+      "button": "已記住張圖"
+    },
+    {
+      "slide": 2,
+      "type": "sounding_object_prompt_and_record",
+      "instruction": "請錄低日文讀音"
+    }
+  ]
+}
