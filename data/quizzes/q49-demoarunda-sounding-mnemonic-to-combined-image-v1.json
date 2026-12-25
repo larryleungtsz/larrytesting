@@ -15,21 +15,21 @@
   "instruction": "請點圖中相應既物件",
   "image": "images/aruimi/demoarunda-combined.png",
   "image_size": {
-    "width": 1280,
-    "height": 720
+    "width": 1344,
+    "height": 756
   },
   "prompts": [
     {
       "id": "p1",
       "order": 1,
-      "prompt": "一塊淺褐泥地，表面有鞋印。",
-      "sounding": "地",
+      "prompt": "淺原木色帶五個黑圓按孔同深啡吹口嘅迷你木質長吹管。",
+      "sounding": "笛",
       "show_sounding": false,
       "hotspot": {
-        "left": 1.0,
-        "top": 48.0,
-        "width": 27.0,
-        "height": 47.0,
+        "left": 10.4,
+        "top": 80.4,
+        "width": 20.5,
+        "height": 14.8,
         "unit": "percent"
       },
       "on_correct": "next_prompt"
@@ -37,14 +37,14 @@
     {
       "id": "p2",
       "order": 2,
-      "prompt": "一隻手掌正按住泥地喺度摩。",
-      "sounding": "摩",
+      "prompt": "鮮紅圓拱傘蓋佈滿立體白圓點、配米白肥厚粗莖嘅陶瓷菌類擺設。",
+      "sounding": "蘑",
       "show_sounding": false,
       "hotspot": {
-        "left": 0.0,
-        "top": 54.0,
-        "width": 24.0,
-        "height": 40.0,
+        "left": 31.0,
+        "top": 77.6,
+        "width": 9.8,
+        "height": 18.0,
         "unit": "percent"
       },
       "on_correct": "next_prompt"
@@ -52,14 +52,14 @@
     {
       "id": "p3",
       "order": 3,
-      "prompt": "一隻黑羽毛尖嘴烏鴉。",
-      "sounding": "鴉",
+      "prompt": "鮮黃色光滑圓潤、配橙色扁嘴同黑圓眼嘅橡膠浮水小禽玩偶。",
+      "sounding": "鴨",
       "show_sounding": false,
       "hotspot": {
-        "left": 68.0,
-        "top": 42.0,
-        "width": 27.0,
-        "height": 36.0,
+        "left": 44.7,
+        "top": 79.0,
+        "width": 10.8,
+        "height": 17.5,
         "unit": "percent"
       },
       "on_correct": "next_prompt"
@@ -67,14 +67,14 @@
     {
       "id": "p4",
       "order": 4,
-      "prompt": "一截淺灰石板路。",
-      "sounding": "路",
+      "prompt": "亮橙紅色帶一對粗大巨鉗、長細觸鬚同分節尾嘅陶瓷甲殼海產。",
+      "sounding": "龍",
       "show_sounding": false,
       "hotspot": {
-        "left": 25.0,
-        "top": 78.0,
-        "width": 73.0,
-        "height": 20.0,
+        "left": 58.2,
+        "top": 79.2,
+        "width": 18.5,
+        "height": 16.7,
         "unit": "percent"
       },
       "on_correct": "next_prompt"
@@ -82,14 +82,14 @@
     {
       "id": "p5",
       "order": 5,
-      "prompt": "一隻完整淺啡殼雞蛋。",
-      "sounding": "蛋",
+      "prompt": "霧面銀灰拉絲金屬方身、掀開頂蓋露出多孔防風罩嘅翻蓋點火器。",
+      "sounding": "打",
       "show_sounding": false,
       "hotspot": {
-        "left": 72.0,
-        "top": 78.0,
-        "width": 20.0,
-        "height": 18.0,
+        "left": 75.6,
+        "top": 72.8,
+        "width": 12.3,
+        "height": 21.8,
         "unit": "percent"
       },
       "on_correct": "next_question"

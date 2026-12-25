@@ -1,0 +1,25 @@
+{
+  "quiz_id": "yifa-to-spoken-target-nanoni-v1",
+  "objective": "yifa_to_spoken_target",
+  "q_number": "Q34",
+  "level": 1,
+  "variant": 1,
+  "sentence": "大切な商談なのに 連れてきちゃったんすか",
+  "chunk": {
+    "id": 1,
+    "text": "なのに",
+    "name": "なのに",
+    "audio_url": "audio/nanoni/nanoni/chunk-nanoni.mp3"
+  },
+  "yifa_short_name_pool": [
+    "明明係"
+  ],
+  "confirmed_senses": [
+    {
+      "sense_id": "S1",
+      "yifa_short_name_pool": [
+        "明明係"
+      ]
+    }
+  ]
+}

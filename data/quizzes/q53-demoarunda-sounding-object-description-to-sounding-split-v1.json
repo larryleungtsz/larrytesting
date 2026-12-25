@@ -13,7 +13,7 @@
     "roman": "demoarunda",
     "show_on_question": false
   },
-  "correct": "地摩鴉路蛋",
+  "correct": "笛蘑鴨龍打",
   "distractor_count": 3,
   "distractor_pool": [
     {
@@ -29,7 +29,7 @@
     {
       "chunk": "商談",
       "chunk_id": 3,
-      "text": "梳烏蛋"
+      "text": "掃單"
     }
   ],
   "slides": [
@@ -37,14 +37,14 @@
       "slide": 1,
       "type": "sounding_object_description",
       "instruction": "",
-      "text": "淺褐泥地上一隻手掌正摩住地面，旁有黑羽毛尖嘴烏鴉企喺淺灰石板路中段，路邊放住一隻完整淺啡殼雞蛋。",
+      "text": "淺原木五孔木質長吹管、紅白圓點陶瓷菌類擺設、鮮黃橙嘴橡膠小禽玩偶、亮橙紅雙鉗陶瓷甲殼海產同霧銀掀蓋金屬點火器，由左至右並排擺喺前方桌面。",
       "button": "已經記好"
     },
     {
       "slide": 2,
       "type": "sounding_split_choice",
       "instruction": "揀番啱既諧音",
-      "correct": "地摩鴉路蛋",
+      "correct": "笛蘑鴨龍打",
       "choice_count": 4,
       "distractor_count": 3,
       "shuffle": true,

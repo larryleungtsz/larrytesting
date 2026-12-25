@@ -191,7 +191,7 @@ test('writing_to_sounding stays on T01 and its quiz files are not in the bank', 
   const groups = JSON.parse(read('data/groups.json'));
   const manifest = JSON.parse(read('data/manifest.json'));
   const schedule = JSON.parse(read('data/schedule.json'));
-  assert.strictEqual(groups.groups.length, 4);
+  assert.strictEqual(groups.groups.length, 5);
   const group = groups.groups[0];
   assert.strictEqual(group.slug, 'goku-semai-roji');
   assert.strictEqual(group.chunks.length, 10);

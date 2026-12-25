@@ -20,36 +20,28 @@
       "reading_type": "男聲",
       "clips": [
         {
-          "clip_id": "cut02_n0hj5x9c.mp3",
-          "passage_palace_url": "https://listen.style/p/ochitsuki-fukabori/n0hj5x9c",
-          "sentence_name": "言っているということでもあるんだけどね",
-          "youtube_video_id": "cut02_n0hj5x9c.mp3",
-          "file": "cut02_n0hj5x9c.mp3",
-          "url": "audio/aruimi/q33/demoarunda/cut02_n0hj5x9c.mp3"
+          "clip_id": "cut01_hoikubase.mp3",
+          "passage_palace_url": "https://listen.style/p/hoikubase/efbr01un",
+          "sentence_name": "楽しい遊びでもあるんだよね。",
+          "youtube_video_id": "cut01_hoikubase.mp3",
+          "file": "cut01_hoikubase.mp3",
+          "url": "audio/aruimi/q33/demoarunda/cut01_hoikubase.mp3"
         },
         {
-          "clip_id": "cut03_ljnbj5ec.mp3",
-          "passage_palace_url": "https://listen.style/p/marketer_radio/ljnbj5ec",
-          "sentence_name": "それまで見ていかないとわからないというのが答えでもあるんだけど",
-          "youtube_video_id": "cut03_ljnbj5ec.mp3",
-          "file": "cut03_ljnbj5ec.mp3",
-          "url": "audio/aruimi/q33/demoarunda/cut03_ljnbj5ec.mp3"
+          "clip_id": "cut02_momoyama.mp3",
+          "passage_palace_url": "https://listen.style/p/uhx7mp9o/y0ctqxyb",
+          "sentence_name": "クリエイティビティが本当に必要なのかみたいな話でもあるんだよね。",
+          "youtube_video_id": "cut02_momoyama.mp3",
+          "file": "cut02_momoyama.mp3",
+          "url": "audio/aruimi/q33/demoarunda/cut02_momoyama.mp3"
         },
         {
-          "clip_id": "cut04_n0hj5x9c.mp3",
-          "passage_palace_url": "https://listen.style/p/ochitsuki-fukabori/n0hj5x9c",
-          "sentence_name": "でもあるんだ、自分の中で。",
-          "youtube_video_id": "cut04_n0hj5x9c.mp3",
-          "file": "cut04_n0hj5x9c.mp3",
-          "url": "audio/aruimi/q33/demoarunda/cut04_n0hj5x9c.mp3"
-        },
-        {
-          "clip_id": "cut05_npyeolsq.mp3",
-          "passage_palace_url": "https://listen.style/p/alstudio/npyeolsq",
-          "sentence_name": "食べないっていうのはある意味不自然なのかなっていう意識でもあるんだよね",
-          "youtube_video_id": "cut05_npyeolsq.mp3",
-          "file": "cut05_npyeolsq.mp3",
-          "url": "audio/aruimi/q33/demoarunda/cut05_npyeolsq.mp3"
+          "clip_id": "cut03_sonomachi.mp3",
+          "passage_palace_url": "https://listen.style/p/sonomachi/ttxrgdfx",
+          "sentence_name": "むしろやっぱ、その、遠くにあるものがきっかけでもあるんだけど、",
+          "youtube_video_id": "cut03_sonomachi.mp3",
+          "file": "cut03_sonomachi.mp3",
+          "url": "audio/aruimi/q33/demoarunda/cut03_sonomachi.mp3"
         }
       ]
     },
@@ -57,12 +49,20 @@
       "reading_type": "女聲",
       "clips": [
         {
-          "clip_id": "cut01_hwh5ytaj.mp3",
-          "passage_palace_url": "https://listen.style/p/mioyumetukiyo/hwh5ytaj",
-          "sentence_name": "挑戦でもあるんだなって思い",
-          "youtube_video_id": "cut01_hwh5ytaj.mp3",
-          "file": "cut01_hwh5ytaj.mp3",
-          "url": "audio/aruimi/q33/demoarunda/cut01_hwh5ytaj.mp3"
+          "clip_id": "cut04_seyposi.mp3",
+          "passage_palace_url": "https://listen.style/p/seyposi/t5fzkwim",
+          "sentence_name": "ちゃんとね、相手の話を最後まで聞こうっていう意味では、そこは長所でもあるんだけど、",
+          "youtube_video_id": "cut04_seyposi.mp3",
+          "file": "cut04_seyposi.mp3",
+          "url": "audio/aruimi/q33/demoarunda/cut04_seyposi.mp3"
+        },
+        {
+          "clip_id": "cut05_kosodate.mp3",
+          "passage_palace_url": "https://listen.style/p/kosodate-ajiwai/7ojehwrf",
+          "sentence_name": "子供の課題って親の課題でもあるんだよって言ったところで、",
+          "youtube_video_id": "cut05_kosodate.mp3",
+          "file": "cut05_kosodate.mp3",
+          "url": "audio/aruimi/q33/demoarunda/cut05_kosodate.mp3"
         }
       ]
     }

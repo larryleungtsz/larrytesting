@@ -4,7 +4,7 @@
   }
   const list = document.getElementById('group-list');
   list.innerHTML = '';
-  const [groupsRes, manifestRes, semaiManifestRes, rojinoManifestRes, okuniManifestRes, chuushaManifestRes, kekkouManifestRes, hanareManifestRes, iikaManifestRes, minnaManifestRes, kyouwaManifestRes, tadanoManifestRes, bbqManifestRes, janaizoManifestRes, aruimiManifestRes, taisetsunaManifestRes, shoudanManifestRes, demoarundaManifestRes] = await Promise.all([
+  const [groupsRes, manifestRes, semaiManifestRes, rojinoManifestRes, okuniManifestRes, chuushaManifestRes, kekkouManifestRes, hanareManifestRes, iikaManifestRes, minnaManifestRes, kyouwaManifestRes, tadanoManifestRes, bbqManifestRes, janaizoManifestRes, aruimiManifestRes, taisetsunaManifestRes, shoudanManifestRes, demoarundaManifestRes, nanoniManifestRes] = await Promise.all([
     fetch('data/groups.json'),
     fetch('data/manifest.json?v=20261223v2'),
     fetch('data/manifest-semai.json?v=20261223v2'),
@@ -23,6 +23,7 @@
     fetch('data/manifest-taisetsuna.json?v=20261224aruimi'),
     fetch('data/manifest-shoudan.json?v=20261224aruimi'),
     fetch('data/manifest-demoarunda.json?v=20261224aruimi'),
+    fetch('data/manifest-nanoni.json?v=20261225nanoni'),
   ]);
   const groupsData = await groupsRes.json();
   const manifestsBySlug = {
@@ -50,6 +51,9 @@
       2: await taisetsunaManifestRes.json(),
       3: await shoudanManifestRes.json(),
       4: await demoarundaManifestRes.json(),
+    },
+    'taisetsuna-shoudan-nanoni': {
+      1: await nanoniManifestRes.json(),
     },
   };
   if (typeof Progress.reconcileEnteredT1 === 'function') {
@@ -87,6 +91,23 @@
     });
   }
 
+  function followOnFor(group) {
+    const pred = Schedule.PRACTICE_GROUP_PREDECESSOR && Schedule.PRACTICE_GROUP_PREDECESSOR[group.slug];
+    if (!pred) return null;
+    const prevGroup = groups.find(function (g) { return g && g.slug === pred.slug; });
+    const manifests = manifestsBySlug[pred.slug] || {};
+    const source = manifests[pred.chunkId | 0];
+    const quizzes = source ? (source.quizzes || []).filter(function (q) {
+      return (!prevGroup || q.sentence === prevGroup.sentence) && (q.chunk_id | 0) === (pred.chunkId | 0);
+    }) : [];
+    return {
+      quizzes: quizzes,
+      state: typeof Progress.getPracticeSlot === 'function'
+        ? Progress.getPracticeSlot(pred.slug, pred.chunkId)
+        : null,
+    };
+  }
+
   function admittedIds(group) {
     const ids = practiceChunkIds(group);
     if (typeof Schedule.admittedPracticeChunkIds === 'function') {
@@ -98,11 +119,13 @@
             ? Progress.getPracticeSlot(group.slug, chunkId)
             : null;
         },
-        nowMs
+        nowMs,
+        followOnFor(group)
       );
     }
     return ids.length ? [ids[0]] : [];
   }
+
 
   function dueCountForChunk(group, chunkId) {
     const quizzes = quizzesForChunk(group, chunkId);

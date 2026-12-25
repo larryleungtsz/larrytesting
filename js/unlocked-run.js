@@ -34,6 +34,9 @@
       3: 'data/manifest-shoudan.json?v=20261224aruimi',
       4: 'data/manifest-demoarunda.json?v=20261224aruimi',
     },
+    'taisetsuna-shoudan-nanoni': {
+      1: 'data/manifest-nanoni.json?v=20261225nanoni',
+    },
   };
 
   function scheduleApi() {
@@ -85,7 +88,17 @@
               function (chunkId) {
                 return typeof getSlotState === 'function' ? getSlotState(group.slug, chunkId) : null;
               },
-              now
+              now,
+              (function () {
+                const pred = Schedule && Schedule.PRACTICE_GROUP_PREDECESSOR && Schedule.PRACTICE_GROUP_PREDECESSOR[group.slug];
+                if (!pred) return null;
+                const prevGroup = (groups || []).find(function (g) { return g && g.slug === pred.slug; });
+                const prevManifests = (manifestsBySlug && manifestsBySlug[pred.slug]) || {};
+                return {
+                  quizzes: quizzesForChunk(prevGroup || { sentence: null }, prevManifests, pred.chunkId),
+                  state: typeof getSlotState === 'function' ? getSlotState(pred.slug, pred.chunkId) : null,
+                };
+              })()
             )
           : ids.length
             ? [ids[0]]

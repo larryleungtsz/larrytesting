@@ -1,0 +1,28 @@
+{
+  "quiz_id": "example-listen-nanoni-v1",
+  "objective": "example_sentences_listening",
+  "q_number": "Q10",
+  "level": 1,
+  "variant": 1,
+  "sentence": "大切な商談なのに 連れてきちゃったんすか",
+  "chunk": {
+    "id": 1,
+    "text": "なのに"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽例句。",
+      "audio": "audio/nanoni/q10/nanoni-L1-L2-L3.mp3",
+      "self_check": true,
+      "l1": "1. 明明係星期日，佢今日竟然仲要返公司加班。\n2. 明明係免費嘅講座，點解今日嚟嘅人咁少嘅？\n3. 明明係咁簡單嘅問題，佢竟然諗咗成個鐘都答唔出。",
+      "gloss": "1. 明明係星期日，佢今日竟然仲要返公司加班。\n2. 明明係免費嘅講座，點解今日嚟嘅人咁少嘅？\n3. 明明係咁簡單嘅問題，佢竟然諗咗成個鐘都答唔出。"
+    }
+  ],
+  "feedback": {
+    "on_tick": "pass",
+    "on_cross": "retry"
+  },
+  "example_l1": "1. 明明係星期日，佢今日竟然仲要返公司加班。\n2. 明明係免費嘅講座，點解今日嚟嘅人咁少嘅？\n3. 明明係咁簡單嘅問題，佢竟然諗咗成個鐘都答唔出。",
+  "example_sentences": "1. 日曜日なのに、彼は今日も会社に行って残業してるんですよ。\n2. 無料の講座なのに、どうして今日参加した人がこんなに少ないんだろう。\n3. こんなに簡単な問題なのに、一時間考えても答えられなかったんです。"
+}

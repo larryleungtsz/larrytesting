@@ -1,0 +1,98 @@
+{
+  "quiz_id": "pronunciation-contrast-nanoni-v1",
+  "objective": "pronunciation_contrast",
+  "q_number": "Q33",
+  "revision": "classification-one-slide-v1",
+  "level": 1,
+  "variant": 1,
+  "sentence": "大切な商談なのに 連れてきちゃったんすか",
+  "chunk": {
+    "id": 1,
+    "text": "なのに",
+    "name": "なのに"
+  },
+  "confirmed_reading_types": [
+    "男聲",
+    "女聲"
+  ],
+  "reading_type_pools": {
+    "男聲": {
+      "reading_type": "男聲",
+      "clips": [
+        {
+          "clip_id": "cut01_transform.mp3",
+          "passage_palace_url": "https://listen.style/p/transform/4bkvscd8",
+          "sentence_name": "それって考えてみりゃ誰でも気づいたはずなのに、なんで僕たちは気づかなかったんだろうっていうことになる。",
+          "youtube_video_id": "cut01_transform.mp3",
+          "file": "cut01_transform.mp3",
+          "url": "audio/nanoni/q33/nanoni/cut01_transform.mp3"
+        },
+        {
+          "clip_id": "cut02_fujita.mp3",
+          "passage_palace_url": "https://listen.style/p/fujita-isamu/ue5blmxm",
+          "sentence_name": "自分ではね、こう真摯にこうね、伝えたつもりなのに、相手には思うように伝わらないこと。",
+          "youtube_video_id": "cut02_fujita.mp3",
+          "file": "cut02_fujita.mp3",
+          "url": "audio/nanoni/q33/nanoni/cut02_fujita.mp3"
+        },
+        {
+          "clip_id": "cut03_zerokara.mp3",
+          "passage_palace_url": "https://listen.style/p/zero-kara/ffb9cadi",
+          "sentence_name": "なんか毎回同じなのに来てんのかな、すごいなって最初は知らなかったから思ったけど、",
+          "youtube_video_id": "cut03_zerokara.mp3",
+          "file": "cut03_zerokara.mp3",
+          "url": "audio/nanoni/q33/nanoni/cut03_zerokara.mp3"
+        }
+      ]
+    },
+    "女聲": {
+      "reading_type": "女聲",
+      "clips": [
+        {
+          "clip_id": "cut04_lbv.mp3",
+          "passage_palace_url": "https://listen.style/p/lbv832f1/0hmswbil",
+          "sentence_name": "で、なんか選んでるつもりなのに、実はその自分が選ばれているような感覚がするみたいなことを書いてて、",
+          "youtube_video_id": "cut04_lbv.mp3",
+          "file": "cut04_lbv.mp3",
+          "url": "audio/nanoni/q33/nanoni/cut04_lbv.mp3"
+        },
+        {
+          "clip_id": "cut05_kariniga.mp3",
+          "passage_palace_url": "https://listen.style/p/kariniga/623rfaq2",
+          "sentence_name": "いっつも誰かに自分から連絡してるはずなのに、気づいたら嫌われる人とかね。",
+          "youtube_video_id": "cut05_kariniga.mp3",
+          "file": "cut05_kariniga.mp3",
+          "url": "audio/nanoni/q33/nanoni/cut05_kariniga.mp3"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "答啱！",
+    "slides": [
+      {
+        "id": "voice_gender",
+        "bins": [
+          {
+            "id": "male",
+            "label": "男聲"
+          },
+          {
+            "id": "female",
+            "label": "女聲"
+          }
+        ]
+      }
+    ],
+    "placements": {
+      "男聲": {
+        "voice_gender": "male"
+      },
+      "女聲": {
+        "voice_gender": "female"
+      }
+    }
+  }
+}

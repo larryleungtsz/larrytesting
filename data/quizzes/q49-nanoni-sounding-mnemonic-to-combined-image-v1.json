@@ -1,0 +1,71 @@
+{
+  "quiz_id": "q49-nanoni-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "大切な商談なのに 連れてきちゃったんすか",
+  "chunk": {
+    "id": 1,
+    "text": "なのに",
+    "name": "なのに",
+    "roman": "nanoni",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/nanoni/nanoni-combined.png",
+  "image_size": {
+    "width": 1344,
+    "height": 756
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "亮天藍圓身配雙銀鈴同無數字刻度白面嘅雙腳響鈴座鐘。",
+      "sounding": "鬧",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 15.6,
+        "top": 51.1,
+        "width": 17.1,
+        "height": 40.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "深啡木托配淺木橫弓臂、銀弦同古銅扳機嘅迷你水平射箭器。",
+      "sounding": "弩",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 37.0,
+        "top": 70.6,
+        "width": 27.6,
+        "height": 24.4,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "兩端微尖、帶細密果皮油孔同翠綠葉嘅鮮黃色橢圓柑橘果。",
+      "sounding": "檸",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 66.6,
+        "top": 54.9,
+        "width": 21.2,
+        "height": 35.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

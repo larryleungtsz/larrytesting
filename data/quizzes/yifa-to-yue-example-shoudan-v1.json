@@ -25,42 +25,42 @@
       "sense": "S1",
       "sense_title": "商談",
       "tid": "S1-T1",
-      "yifa_short": "商談",
+      "yifa_short": "傾生意",
       "label": "譯法",
       "correct_pool": [
         {
           "id": "E1",
-          "original_yue": "聽日朝早有個商談，記得帶齊文件。",
-          "cleaned_yue": "聽日朝早有個，記得帶齊文件。",
-          "display_yue": "聽日朝早有個____，記得帶齊文件。",
+          "original_yue": "聽日下晝我要同個日本客傾生意，今晚要整理好份報價單。",
+          "cleaned_yue": "聽日下晝我要同個日本客，今晚要整理好份報價單。",
+          "display_yue": "聽日下晝我要同個日本客____，今晚要整理好份報價單。",
           "display_status": "ok",
           "blank_occurrences": 1,
-          "blank_short": "商談",
-          "blank_match_short": "商談",
+          "blank_short": "傾生意",
+          "blank_match_short": "傾生意",
           "blank_mode": "literal",
           "display_note": null
         },
         {
           "id": "E2",
-          "original_yue": "呢場商談談咗成個下晝。",
-          "cleaned_yue": "呢場談咗成個下晝。",
-          "display_yue": "呢場____談咗成個下晝。",
+          "original_yue": "今次飛去東京主要係同廠商傾生意，順便確定埋出年嘅入貨價。",
+          "cleaned_yue": "今次飛去東京主要係同廠商，順便確定埋出年嘅入貨價。",
+          "display_yue": "今次飛去東京主要係同廠商____，順便確定埋出年嘅入貨價。",
           "display_status": "ok",
           "blank_occurrences": 1,
-          "blank_short": "商談",
-          "blank_match_short": "商談",
+          "blank_short": "傾生意",
+          "blank_match_short": "傾生意",
           "blank_mode": "literal",
           "display_note": null
         },
         {
           "id": "E3",
-          "original_yue": "佢專責處理海外商談。",
-          "cleaned_yue": "佢專責處理海外。",
-          "display_yue": "佢專責處理海外____。",
+          "original_yue": "今日呢場飯局表面上係食飯，其實係同新客戶傾生意。",
+          "cleaned_yue": "今日呢場飯局表面上係食飯，其實係同新客戶。",
+          "display_yue": "今日呢場飯局表面上係食飯，其實係同新客戶____。",
           "display_status": "ok",
           "blank_occurrences": 1,
-          "blank_short": "商談",
-          "blank_match_short": "商談",
+          "blank_short": "傾生意",
+          "blank_match_short": "傾生意",
           "blank_mode": "literal",
           "display_note": null
         }
@@ -127,27 +127,27 @@
           "source_eid": "taisetsuna-E3"
         },
         {
-          "cleaned_yue": "呢份工挑戰，唔好掉以輕心。",
-          "original_yue": "呢份工都係挑戰嚟㗎，唔好掉以輕心。",
-          "display_yue": "呢份工____挑戰____，唔好掉以輕心。",
+          "cleaned_yue": "呢次聚會唔止係食飯聯誼，一個認識新朋友嘅好機會嚟㗎。",
+          "original_yue": "呢次聚會唔止係食飯聯誼，亦都係一個認識新朋友嘅好機會嚟㗎。",
+          "display_yue": "呢次聚會唔止係食飯聯誼，____一個認識新朋友嘅好機會嚟㗎。",
           "source_chunk": "でもあるんだ",
-          "source_yifa": "都係…嚟㗎",
+          "source_yifa": "亦都係",
           "source_eid": "demoarunda-E1"
         },
         {
-          "cleaned_yue": "佢講嗰句提醒。",
-          "original_yue": "佢講嗰句都係提醒嚟㗎。",
-          "display_yue": "佢講嗰句____提醒____。",
+          "cleaned_yue": "佢唔止係我職場上嘅前輩，我相識多年嘅好朋友嚟㗎。",
+          "original_yue": "佢唔止係我職場上嘅前輩，亦都係我相識多年嘅好朋友嚟㗎。",
+          "display_yue": "佢唔止係我職場上嘅前輩，____我相識多年嘅好朋友嚟㗎。",
           "source_chunk": "でもあるんだ",
-          "source_yifa": "都係…嚟㗎",
+          "source_yifa": "亦都係",
           "source_eid": "demoarunda-E2"
         },
         {
-          "cleaned_yue": "呢趟旅程考驗。",
-          "original_yue": "呢趟旅程都係考驗嚟㗎。",
-          "display_yue": "呢趟旅程____考驗____。",
+          "cleaned_yue": "今次去大阪唔止係放假旅行，一次幫公司考察市場嘅行程嚟㗎。",
+          "original_yue": "今次去大阪唔止係放假旅行，亦都係一次幫公司考察市場嘅行程嚟㗎。",
+          "display_yue": "今次去大阪唔止係放假旅行，____一次幫公司考察市場嘅行程嚟㗎。",
           "source_chunk": "でもあるんだ",
-          "source_yifa": "都係…嚟㗎",
+          "source_yifa": "亦都係",
           "source_eid": "demoarunda-E3"
         }
       ],
@@ -201,27 +201,27 @@
           "source_eid": "taisetsuna-E3"
         },
         {
-          "cleaned_yue": "呢份工挑戰，唔好掉以輕心。",
-          "original_yue": "呢份工都係挑戰嚟㗎，唔好掉以輕心。",
-          "display_yue": "呢份工____挑戰____，唔好掉以輕心。",
+          "cleaned_yue": "呢次聚會唔止係食飯聯誼，一個認識新朋友嘅好機會嚟㗎。",
+          "original_yue": "呢次聚會唔止係食飯聯誼，亦都係一個認識新朋友嘅好機會嚟㗎。",
+          "display_yue": "呢次聚會唔止係食飯聯誼，____一個認識新朋友嘅好機會嚟㗎。",
           "source_chunk": "でもあるんだ",
-          "source_yifa": "都係…嚟㗎",
+          "source_yifa": "亦都係",
           "source_eid": "demoarunda-E1"
         },
         {
-          "cleaned_yue": "佢講嗰句提醒。",
-          "original_yue": "佢講嗰句都係提醒嚟㗎。",
-          "display_yue": "佢講嗰句____提醒____。",
+          "cleaned_yue": "佢唔止係我職場上嘅前輩，我相識多年嘅好朋友嚟㗎。",
+          "original_yue": "佢唔止係我職場上嘅前輩，亦都係我相識多年嘅好朋友嚟㗎。",
+          "display_yue": "佢唔止係我職場上嘅前輩，____我相識多年嘅好朋友嚟㗎。",
           "source_chunk": "でもあるんだ",
-          "source_yifa": "都係…嚟㗎",
+          "source_yifa": "亦都係",
           "source_eid": "demoarunda-E2"
         },
         {
-          "cleaned_yue": "呢趟旅程考驗。",
-          "original_yue": "呢趟旅程都係考驗嚟㗎。",
-          "display_yue": "呢趟旅程____考驗____。",
+          "cleaned_yue": "今次去大阪唔止係放假旅行，一次幫公司考察市場嘅行程嚟㗎。",
+          "original_yue": "今次去大阪唔止係放假旅行，亦都係一次幫公司考察市場嘅行程嚟㗎。",
+          "display_yue": "今次去大阪唔止係放假旅行，____一次幫公司考察市場嘅行程嚟㗎。",
           "source_chunk": "でもあるんだ",
-          "source_yifa": "都係…嚟㗎",
+          "source_yifa": "亦都係",
           "source_eid": "demoarunda-E3"
         }
       ]

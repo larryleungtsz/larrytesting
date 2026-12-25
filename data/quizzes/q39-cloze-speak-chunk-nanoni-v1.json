@@ -1,0 +1,24 @@
+{
+  "quiz_id": "q39-cloze-speak-chunk-nanoni-v1",
+  "objective": "cloze_speak_chunk",
+  "q_number": "Q39",
+  "level": 1,
+  "variant": 1,
+  "sentence": "大切な商談なのに 連れてきちゃったんすか",
+  "cloze_sentence": "___星期日，佢今日竟然仲要返公司加班。",
+  "spoken_target": "なのに",
+  "chunk": {
+    "id": 1,
+    "text": "なのに",
+    "name": "なのに",
+    "audio_url": "audio/nanoni/nanoni/chunk-nanoni.mp3"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "kind": "cloze_prompt_and_record",
+      "cloze_sentence": "___星期日，佢今日竟然仲要返公司加班。",
+      "instruction": "請讀出上面空位嘅日文"
+    }
+  ]
+}

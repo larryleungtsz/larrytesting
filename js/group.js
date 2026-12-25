@@ -23,6 +23,7 @@
   const chuushaGroup = slug === 'chuushajou-kara-kekkou-hanaretemasune';
   const bbqGroup = slug === 'iika-minna-kyouwa-tadano-bbq-janaizo';
   const aruimiGroup = slug === 'aruimi-taisetsuna-shoudan-demoarunda';
+  const nanoniGroup = slug === 'taisetsuna-shoudan-nanoni';
   const bbqManifestByChunk = {
     '1': 'data/manifest-iika.json?v=20261224bbq',
     '2': 'data/manifest-minna.json?v=20261224bbq',
@@ -37,7 +38,9 @@
     '3': 'data/manifest-shoudan.json?v=20261224aruimi',
     '4': 'data/manifest-demoarunda.json?v=20261224aruimi',
   };
-  const manifestUrl = aruimiGroup
+  const manifestUrl = nanoniGroup
+    ? 'data/manifest-nanoni.json?v=20261225nanoni'
+    : aruimiGroup
     ? (aruimiManifestByChunk[chunkParamEarly] || aruimiManifestByChunk['1'])
     : bbqGroup
     ? (bbqManifestByChunk[chunkParamEarly] || bbqManifestByChunk['1'])
@@ -54,7 +57,12 @@
         : chunkParamEarly === '2'
           ? 'data/manifest-semai.json?v=20261223v2'
           : 'data/manifest.json?v=20261223v2');
-  const manifestFetches = aruimiGroup
+  const manifestFetches = nanoniGroup
+    ? [
+        fetch('data/manifest-nanoni.json?v=20261225nanoni'),
+        fetch('data/manifest-demoarunda.json?v=20261224aruimi'),
+      ]
+    : aruimiGroup
     ? [
         fetch('data/manifest-aruimi.json?v=20261224aruimi'),
         fetch('data/manifest-taisetsuna.json?v=20261224aruimi'),
@@ -270,7 +278,17 @@
               ? Progress.getPracticeSlot(slug, chunkId)
               : null;
           },
-          nowMs
+          nowMs,
+          nanoniGroup
+            ? {
+                quizzes: ((practiceManifests[2] || {}).quizzes || []).filter(function (q) {
+                  return q.sentence === 'ある意味 大切な商談でもあるんだ' && (q.chunk_id | 0) === 4;
+                }),
+                state: typeof Progress.getPracticeSlot === 'function'
+                  ? Progress.getPracticeSlot('aruimi-taisetsuna-shoudan-demoarunda', 4)
+                  : null,
+              }
+            : null
         )
       : [1];
   if (admittedPracticeIds.indexOf(practiceChunkId) === -1) {
@@ -847,12 +865,13 @@
   const TADANO_CACHE = '20261225sibtadano';
   const BBQ_CHUNK_CACHE = '20261225sibbbqchunk';
   const JANAIZO_CACHE = '20261225sibjanaizo';
-  const ARUIMI_CACHE = '20261225sibaruimi';
-  const TAISETSUNA_CACHE = '20261225sibtaisetsuna';
+  const ARUIMI_CACHE = '20261225sib2aruimi';
+  const TAISETSUNA_CACHE = '20261225sib2taisetsuna';
   const MINNA_CACHE = '20261225sibminna';
   const KYOUWA_CACHE = '20261225sibkyouwa';
-  const SHOUDAN_CACHE = '20261225sibshoudan';
-  const DEMOARUNDA_CACHE = '20261225sibdemoarunda';
+  const SHOUDAN_CACHE = '20261225freshshoudan';
+  const DEMOARUNDA_CACHE = '20261225freshdemoarunda';
+  const NANONI_CACHE = '20261225freshnanoni';
 
   function replacedFiveChunkAsset(url) {
     const value = String(url || '');
@@ -892,6 +911,24 @@
       value.indexOf('audio/aruimi/q44/taisetsuna/') !== -1 ||
       value.indexOf('images/aruimi/taisetsuna-combined.png') !== -1
     ) return TAISETSUNA_CACHE;
+    if (
+      value.indexOf('audio/aruimi/shoudan/') !== -1 ||
+      value.indexOf('audio/aruimi/q10/shoudan-') !== -1 ||
+      value.indexOf('audio/aruimi/q33/shoudan/') !== -1 ||
+      value.indexOf('audio/aruimi/q44/shoudan/') !== -1 ||
+      value.indexOf('images/aruimi/shoudan-combined.png') !== -1
+    ) return SHOUDAN_CACHE;
+    if (
+      value.indexOf('audio/aruimi/demoarunda/') !== -1 ||
+      value.indexOf('audio/aruimi/q10/demoarunda-') !== -1 ||
+      value.indexOf('audio/aruimi/q33/demoarunda/') !== -1 ||
+      value.indexOf('audio/aruimi/q44/demoarunda/') !== -1 ||
+      value.indexOf('images/aruimi/demoarunda-combined.png') !== -1
+    ) return DEMOARUNDA_CACHE;
+    if (
+      value.indexOf('audio/nanoni/') !== -1 ||
+      value.indexOf('images/nanoni/') !== -1
+    ) return NANONI_CACHE;
     if (
       value.indexOf('audio/bbq/minna/') !== -1 ||
       value.indexOf('audio/bbq/q10/minna-') !== -1 ||
@@ -946,6 +983,7 @@
     if (file.indexOf('aruimi') !== -1) return '?v=' + ARUIMI_CACHE;
     if (file.indexOf('shoudan') !== -1) return '?v=' + SHOUDAN_CACHE;
     if (file.indexOf('demoarunda') !== -1) return '?v=' + DEMOARUNDA_CACHE;
+    if (file.indexOf('nanoni') !== -1) return '?v=' + NANONI_CACHE;
     if (
       file.indexOf('-bbq-') !== -1 ||
       file.indexOf('meaning-object-bbq-') !== -1 ||

@@ -1,0 +1,48 @@
+{
+  "quiz_id": "sounding-nanoni-v1",
+  "objective": "pronunciation_sounding_select",
+  "q_number": "Q6",
+  "level": 1,
+  "variant": 1,
+  "sentence": "大切な商談なのに 連れてきちゃったんすか",
+  "chunk": {
+    "id": 1,
+    "text": "なのに"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/nanoni/nanoni/chunk-nanoni.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "鬧弩檸",
+      "distractors": [
+        "梯蛇豬南",
+        "掃單"
+      ],
+      "shuffle": true
+    },
+    {
+      "type": "sounding_piece",
+      "pieces": [
+        "鬧",
+        "弩",
+        "檸"
+      ],
+      "options": [
+        "亮天藍圓身配雙銀鈴同無數字刻度白面嘅雙腳響鈴座鐘。",
+        "深啡木托配淺木橫弓臂、銀弦同古銅扳機嘅迷你水平射箭器。",
+        "兩端微尖、帶細密果皮油孔同翠綠葉嘅鮮黃色橢圓柑橘果。"
+      ],
+      "shuffle": true
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}
