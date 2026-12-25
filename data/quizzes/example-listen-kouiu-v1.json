@@ -1,0 +1,28 @@
+{
+  "quiz_id": "example-listen-kouiu-v1",
+  "objective": "example_sentences_listening",
+  "q_number": "Q10",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いやいや こういう事に早すぎるって事はないぞ",
+  "chunk": {
+    "id": 2,
+    "text": "こういう"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽例句。",
+      "audio": "audio/iyaiya/q10/kouiu-L1-L2-L3.mp3",
+      "self_check": true,
+      "l1": "1. 我平時好少睇呢種書，但呢本真係寫得好吸引。\n2. 處理呢種情況最緊要保持冷靜，唔好咁快慌。\n3. 難得大家聚埋一齊，我最鍾意就係呢種輕鬆嘅氣氛。",
+      "gloss": "1. 我平時好少睇呢種書，但呢本真係寫得好吸引。\n2. 處理呢種情況最緊要保持冷靜，唔好咁快慌。\n3. 難得大家聚埋一齊，我最鍾意就係呢種輕鬆嘅氣氛。"
+    }
+  ],
+  "feedback": {
+    "on_tick": "pass",
+    "on_cross": "retry"
+  },
+  "example_l1": "1. 我平時好少睇呢種書，但呢本真係寫得好吸引。\n2. 處理呢種情況最緊要保持冷靜，唔好咁快慌。\n3. 難得大家聚埋一齊，我最鍾意就係呢種輕鬆嘅氣氛。",
+  "example_sentences": "1. 普段はあまりこういう本を読まないんですが、これは本当に面白いですね。\n2. こういう状況では、慌てずに冷静に対応することが一番大事ですよ。\n3. せっかくみんなで集まったんですから、こういうリラックスした雰囲気が一番好きです。"
+}

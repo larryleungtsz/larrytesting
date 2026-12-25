@@ -38,8 +38,35 @@
     '3': 'data/manifest-shoudan.json?v=20261224aruimi',
     '4': 'data/manifest-demoarunda.json?v=20261224aruimi',
   };
-  const manifestUrl = nanoniGroup
-    ? 'data/manifest-nanoni.json?v=20261225nanoni'
+  function laterGroupManifestsEarly(groupSlug) {
+    const maps = {
+      'taisetsuna-shoudan-nanoni': {
+        '1': 'data/manifest-nanoni.json?v=20261225nanoni',
+        '2': 'data/manifest-tsuretekichattansuka.json?v=20261225tsurete',
+      },
+      'doushitemo-tsureteikette-urusakutena': {
+        '1': 'data/manifest-doushitemo.json?v=20261226later',
+        '2': 'data/manifest-tsureteikette.json?v=20261226later',
+        '3': 'data/manifest-urusakutena.json?v=20261226later',
+      },
+      'asokossune-chotto-tsukuno-hayakattadesukane': {
+        '1': 'data/manifest-asokossune.json?v=20261226later',
+        '2': 'data/manifest-tsukuno.json?v=20261226later',
+        '3': 'data/manifest-hayakattadesukane.json?v=20261226later',
+      },
+      'iyaiya-kouiu-kotoni-hayasugirutte-kotowa-naizo': {
+        '1': 'data/manifest-iyaiya.json?v=20261226later',
+        '2': 'data/manifest-kouiu.json?v=20261226later',
+        '3': 'data/manifest-kotoni.json?v=20261226later',
+        '4': 'data/manifest-hayasugirutte.json?v=20261226later',
+        '5': 'data/manifest-kotowa.json?v=20261226later',
+        '6': 'data/manifest-naizo.json?v=20261226later',
+      },
+    };
+    return maps[groupSlug] || null;
+  }
+  const manifestUrl = laterGroupManifestsEarly(slug)
+    ? (laterGroupManifestsEarly(slug)[chunkParamEarly] || laterGroupManifestsEarly(slug)['1'])
     : aruimiGroup
     ? (aruimiManifestByChunk[chunkParamEarly] || aruimiManifestByChunk['1'])
     : bbqGroup
@@ -57,11 +84,64 @@
         : chunkParamEarly === '2'
           ? 'data/manifest-semai.json?v=20261223v2'
           : 'data/manifest.json?v=20261223v2');
-  const manifestFetches = nanoniGroup
-    ? [
-        fetch('data/manifest-nanoni.json?v=20261225nanoni'),
-        fetch('data/manifest-demoarunda.json?v=20261224aruimi'),
-      ]
+  // Later sentence groups (V2 practice). Each chunk has its own manifest.
+  // The predecessor manifest is kept apart so it never takes a chunk slot.
+  const laterGroupManifests = {
+    'taisetsuna-shoudan-nanoni': {
+      1: 'data/manifest-nanoni.json?v=20261225nanoni',
+      2: 'data/manifest-tsuretekichattansuka.json?v=20261225tsurete',
+    },
+    'doushitemo-tsureteikette-urusakutena': {
+      1: 'data/manifest-doushitemo.json?v=20261226later',
+      2: 'data/manifest-tsureteikette.json?v=20261226later',
+      3: 'data/manifest-urusakutena.json?v=20261226later',
+    },
+    'asokossune-chotto-tsukuno-hayakattadesukane': {
+      1: 'data/manifest-asokossune.json?v=20261226later',
+      2: 'data/manifest-tsukuno.json?v=20261226later',
+      3: 'data/manifest-hayakattadesukane.json?v=20261226later',
+    },
+    'iyaiya-kouiu-kotoni-hayasugirutte-kotowa-naizo': {
+      1: 'data/manifest-iyaiya.json?v=20261226later',
+      2: 'data/manifest-kouiu.json?v=20261226later',
+      3: 'data/manifest-kotoni.json?v=20261226later',
+      4: 'data/manifest-hayasugirutte.json?v=20261226later',
+      5: 'data/manifest-kotowa.json?v=20261226later',
+      6: 'data/manifest-naizo.json?v=20261226later',
+    },
+  };
+  const laterGroupPredecessor = {
+    'taisetsuna-shoudan-nanoni': {
+      url: 'data/manifest-demoarunda.json?v=20261224aruimi',
+      slug: 'aruimi-taisetsuna-shoudan-demoarunda',
+      chunkId: 4,
+      sentence: 'ある意味 大切な商談でもあるんだ',
+    },
+    'doushitemo-tsureteikette-urusakutena': {
+      url: 'data/manifest-tsuretekichattansuka.json?v=20261225tsurete',
+      slug: 'taisetsuna-shoudan-nanoni',
+      chunkId: 2,
+      sentence: '大切な商談なのに 連れてきちゃったんすか',
+    },
+    'asokossune-chotto-tsukuno-hayakattadesukane': {
+      url: 'data/manifest-urusakutena.json?v=20261226later',
+      slug: 'doushitemo-tsureteikette-urusakutena',
+      chunkId: 3,
+      sentence: 'どうしても連れていけってうるさくてな',
+    },
+    'iyaiya-kouiu-kotoni-hayasugirutte-kotowa-naizo': {
+      url: 'data/manifest-hayakattadesukane.json?v=20261226later',
+      slug: 'asokossune-chotto-tsukuno-hayakattadesukane',
+      chunkId: 3,
+      sentence: 'あそこっすね ちょっと 着くの 早かったですかね',
+    },
+  };
+  const laterGroup = !!laterGroupManifests[slug];
+  const laterChunkIds = laterGroup
+    ? Object.keys(laterGroupManifests[slug]).map(function (id) { return id | 0; }).sort(function (a, b) { return a - b; })
+    : [];
+  const manifestFetches = laterGroup
+    ? laterChunkIds.map(function (id) { return fetch(laterGroupManifests[slug][id]); })
     : aruimiGroup
     ? [
         fetch('data/manifest-aruimi.json?v=20261224aruimi'),
@@ -101,7 +181,12 @@
   const manifest = await manifestRes.json();
   const practiceManifests = {};
   for (let i = 0; i < practiceManifestResponses.length; i++) {
-    practiceManifests[i + 1] = await practiceManifestResponses[i].json();
+    const slot = laterGroup ? laterChunkIds[i] : i + 1;
+    practiceManifests[slot] = await practiceManifestResponses[i].json();
+  }
+  let laterPredecessorManifest = null;
+  if (laterGroup && laterGroupPredecessor[slug]) {
+    laterPredecessorManifest = await (await fetch(laterGroupPredecessor[slug].url)).json();
   }
   const schedule = await scheduleRes.json();
   const group = (groupsData.groups || []).find((g) => g.slug === slug);
@@ -279,13 +364,14 @@
               : null;
           },
           nowMs,
-          nanoniGroup
+          laterGroup && laterGroupPredecessor[slug]
             ? {
-                quizzes: ((practiceManifests[2] || {}).quizzes || []).filter(function (q) {
-                  return q.sentence === 'ある意味 大切な商談でもあるんだ' && (q.chunk_id | 0) === 4;
+                quizzes: ((laterPredecessorManifest || {}).quizzes || []).filter(function (q) {
+                  const pred = laterGroupPredecessor[slug];
+                  return q.sentence === pred.sentence && (q.chunk_id | 0) === (pred.chunkId | 0);
                 }),
                 state: typeof Progress.getPracticeSlot === 'function'
-                  ? Progress.getPracticeSlot('aruimi-taisetsuna-shoudan-demoarunda', 4)
+                  ? Progress.getPracticeSlot(laterGroupPredecessor[slug].slug, laterGroupPredecessor[slug].chunkId)
                   : null,
               }
             : null

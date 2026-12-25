@@ -1,0 +1,64 @@
+{
+  "quiz_id": "q53-naizo-sounding-object-description-to-sounding-split-v1",
+  "objective": "sounding_object_description_to_sounding_split",
+  "q_number": "Q53",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いやいや こういう事に早すぎるって事はないぞ",
+  "passage_slug": "iyaiya-kouiu-kotoni-hayasugirutte-kotowa-naizo",
+  "chunk": {
+    "id": 6,
+    "text": "ないぞ",
+    "name": "ないぞ",
+    "roman": "naizo",
+    "show_on_question": false
+  },
+  "correct": "奶鎖",
+  "distractor_count": 3,
+  "distractor_pool": [
+    {
+      "chunk": "いやいや",
+      "chunk_id": 1,
+      "text": "耳椰意野"
+    },
+    {
+      "chunk": "こういう",
+      "chunk_id": 2,
+      "text": "高羽"
+    },
+    {
+      "chunk": "事に",
+      "chunk_id": 3,
+      "text": "高陀檸"
+    },
+    {
+      "chunk": "早すぎるって",
+      "chunk_id": 4,
+      "text": "哈野薯機鹿地"
+    },
+    {
+      "chunk": "事は",
+      "chunk_id": 5,
+      "text": "高拖畫"
+    }
+  ],
+  "slides": [
+    {
+      "slide": 1,
+      "type": "sounding_object_description",
+      "instruction": "",
+      "text": "盛滿純白飲品配粉藍蓋暖黃吮嘴嘅無刻度嬰兒飲樽，同拉絲金黃厚銅方身配亮銀U字鋼扣嘅無字金屬掛扣，由左至右排喺前方桌面。",
+      "button": "已經記好"
+    },
+    {
+      "slide": 2,
+      "type": "sounding_split_choice",
+      "instruction": "揀番啱既諧音",
+      "correct": "奶鎖",
+      "choice_count": 4,
+      "distractor_count": 3,
+      "shuffle": true,
+      "fail_message": "唔啱"
+    }
+  ]
+}

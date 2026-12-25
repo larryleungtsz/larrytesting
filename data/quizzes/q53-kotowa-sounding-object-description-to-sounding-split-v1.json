@@ -1,0 +1,64 @@
+{
+  "quiz_id": "q53-kotowa-sounding-object-description-to-sounding-split-v1",
+  "objective": "sounding_object_description_to_sounding_split",
+  "q_number": "Q53",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いやいや こういう事に早すぎるって事はないぞ",
+  "passage_slug": "iyaiya-kouiu-kotoni-hayasugirutte-kotowa-naizo",
+  "chunk": {
+    "id": 5,
+    "text": "事は",
+    "name": "事は",
+    "roman": "kotowa",
+    "show_on_question": false
+  },
+  "correct": "高拖畫",
+  "distractor_count": 3,
+  "distractor_pool": [
+    {
+      "chunk": "いやいや",
+      "chunk_id": 1,
+      "text": "耳椰意野"
+    },
+    {
+      "chunk": "こういう",
+      "chunk_id": 2,
+      "text": "高羽"
+    },
+    {
+      "chunk": "事に",
+      "chunk_id": 3,
+      "text": "高陀檸"
+    },
+    {
+      "chunk": "早すぎるって",
+      "chunk_id": 4,
+      "text": "哈野薯機鹿地"
+    },
+    {
+      "chunk": "ないぞ",
+      "chunk_id": 6,
+      "text": "奶鎖"
+    }
+  ],
+  "slides": [
+    {
+      "slide": 1,
+      "type": "sounding_object_description",
+      "instruction": "",
+      "text": "深綠平底橡膠短座頂住嘅白色凹點運動小白球、一對暖陶土橙燈芯絨露趾平底室內軟鞋，同淺原木迷你三角架托住嘅翠綠山丘藍天油彩布面作品，由左至右排喺前方桌面。",
+      "button": "已經記好"
+    },
+    {
+      "slide": 2,
+      "type": "sounding_split_choice",
+      "instruction": "揀番啱既諧音",
+      "correct": "高拖畫",
+      "choice_count": 4,
+      "distractor_count": 3,
+      "shuffle": true,
+      "fail_message": "唔啱"
+    }
+  ]
+}

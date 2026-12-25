@@ -1,0 +1,57 @@
+{
+  "quiz_id": "sounding-hayasugirutte-v1",
+  "objective": "pronunciation_sounding_select",
+  "q_number": "Q6",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いやいや こういう事に早すぎるって事はないぞ",
+  "chunk": {
+    "id": 4,
+    "text": "早すぎるって"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/iyaiya/hayasugirutte/chunk-hayasugirutte.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "哈野薯機鹿地",
+      "distractors": [
+        "耳椰意野",
+        "高羽",
+        "高陀檸",
+        "高拖畫",
+        "奶鎖"
+      ],
+      "shuffle": true
+    },
+    {
+      "type": "sounding_piece",
+      "pieces": [
+        "哈",
+        "野",
+        "薯",
+        "機",
+        "鹿",
+        "地"
+      ],
+      "options": [
+        "淺米啡網紋橢圓硬皮切開露出鮮橙色厚果肉同淡黃籽核嘅橢圓瓜果。",
+        "蜜糖啡藤條編織附拱形提手同雙開蓋、邊緣探出紅白格仔布嘅長方提籃。",
+        "淨色鮮紅無字紙盒入面豎滿一條條金黃香脆長條炸物。",
+        "亮銀配湖水藍金屬外殼、圓頂天線頭配發亮黃眼同方形身軀嘅復古玩具公仔。",
+        "溫潤栗啡色光面陶瓷造、頭頂長出一對分叉深啡長角嘅直立森林四足走獸擺設。",
+        "深藍海洋配翠綠大陸、斜架喺弧形黃銅支架同圓木座上嘅無字球形立體模型。"
+      ],
+      "shuffle": true
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

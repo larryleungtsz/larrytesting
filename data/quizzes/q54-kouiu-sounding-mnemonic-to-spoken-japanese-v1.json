@@ -1,0 +1,26 @@
+{
+  "quiz_id": "q54-kouiu-sounding-mnemonic-to-spoken-japanese-v1",
+  "objective": "sounding_mnemonic_to_spoken_japanese",
+  "q_number": "Q54",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いやいや こういう事に早すぎるって事はないぞ",
+  "passage_slug": "iyaiya-kouiu-kotoni-hayasugirutte-kotowa-naizo",
+  "chunk": {
+    "id": 2,
+    "text": "こういう",
+    "name": "こういう",
+    "audio_url": "audio/iyaiya/kouiu/chunk-kouiu.mp3"
+  },
+  "prompt": "高羽",
+  "instruction": "請讀出對應既日文",
+  "spoken_target": "こういう",
+  "pages": [
+    {
+      "page": 1,
+      "kind": "sounding_mnemonic_prompt_and_record",
+      "prompt": "高羽",
+      "instruction": "請讀出對應既日文"
+    }
+  ]
+}

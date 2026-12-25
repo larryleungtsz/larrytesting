@@ -1,0 +1,87 @@
+{
+  "quiz_id": "meaning-object-hayasugirutte-v1",
+  "objective": "meaning_object_select_and_tap",
+  "q_number": "Q3",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いやいや こういう事に早すぎるって事はないぞ",
+  "chunk": {
+    "id": 4,
+    "text": "早すぎるって"
+  },
+  "slides": [
+    {
+      "type": "prompt",
+      "text": "深褐紅木長方底座上建有一個米白牆身嘅迷你睡房角落，後牆白框窗外掛住深藍夜空、彎彎金黃新月同點點小星；單人木床蓋住淺藍棉被，著黃白條紋睡衣嘅小人喺床邊坐起張口、一手攤掌向前攔住、一手指向窗外夜空，床前企住一個著深灰外套、揹住大橄欖綠背囊兼拖住行李喼嘅小人。"
+    },
+    {
+      "type": "tap",
+      "image": "images/iyaiya/hayasugirutte-combined.png",
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            41.1,
+            7.3
+          ],
+          [
+            66.6,
+            10.4
+          ],
+          [
+            67.8,
+            11.5
+          ],
+          [
+            67.6,
+            45.9
+          ],
+          [
+            69.1,
+            47.4
+          ],
+          [
+            69.4,
+            50.7
+          ],
+          [
+            62.9,
+            62.0
+          ],
+          [
+            59.4,
+            62.2
+          ],
+          [
+            36.4,
+            56.6
+          ],
+          [
+            31.3,
+            55.3
+          ],
+          [
+            30.6,
+            54.1
+          ],
+          [
+            30.5,
+            51.5
+          ],
+          [
+            32.5,
+            48.5
+          ],
+          [
+            32.2,
+            13.6
+          ]
+        ]
+      }
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct_box"
+  }
+}

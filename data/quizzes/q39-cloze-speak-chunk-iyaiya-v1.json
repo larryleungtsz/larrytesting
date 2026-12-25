@@ -1,0 +1,24 @@
+{
+  "quiz_id": "q39-cloze-speak-chunk-iyaiya-v1",
+  "objective": "cloze_speak_chunk",
+  "q_number": "Q39",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いやいや こういう事に早すぎるって事はないぞ",
+  "cloze_sentence": "___，你完全冇阻住我，我啱啱都係坐喺度等緊朋友啫。",
+  "spoken_target": "いやいや",
+  "chunk": {
+    "id": 1,
+    "text": "いやいや",
+    "name": "いやいや",
+    "audio_url": "audio/iyaiya/iyaiya/chunk-iyaiya.mp3"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "kind": "cloze_prompt_and_record",
+      "cloze_sentence": "___，你完全冇阻住我，我啱啱都係坐喺度等緊朋友啫。",
+      "instruction": "請讀出上面空位嘅日文"
+    }
+  ]
+}

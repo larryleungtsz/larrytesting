@@ -38,6 +38,24 @@
       1: 'data/manifest-nanoni.json?v=20261225tsurete',
       2: 'data/manifest-tsuretekichattansuka.json?v=20261225tsurete',
     },
+    'doushitemo-tsureteikette-urusakutena': {
+      1: 'data/manifest-doushitemo.json?v=20261226later',
+      2: 'data/manifest-tsureteikette.json?v=20261226later',
+      3: 'data/manifest-urusakutena.json?v=20261226later',
+    },
+    'asokossune-chotto-tsukuno-hayakattadesukane': {
+      1: 'data/manifest-asokossune.json?v=20261226later',
+      2: 'data/manifest-tsukuno.json?v=20261226later',
+      3: 'data/manifest-hayakattadesukane.json?v=20261226later',
+    },
+    'iyaiya-kouiu-kotoni-hayasugirutte-kotowa-naizo': {
+      1: 'data/manifest-iyaiya.json?v=20261226later',
+      2: 'data/manifest-kouiu.json?v=20261226later',
+      3: 'data/manifest-kotoni.json?v=20261226later',
+      4: 'data/manifest-hayasugirutte.json?v=20261226later',
+      5: 'data/manifest-kotowa.json?v=20261226later',
+      6: 'data/manifest-naizo.json?v=20261226later',
+    },
   };
 
   function scheduleApi() {

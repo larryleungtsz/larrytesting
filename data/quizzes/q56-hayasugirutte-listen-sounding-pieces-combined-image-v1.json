@@ -1,0 +1,91 @@
+{
+  "quiz_id": "q56-hayasugirutte-listen-sounding-pieces-combined-image-v1",
+  "objective": "listen_sounding_pieces_combined_image",
+  "q_number": "Q56",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いやいや こういう事に早すぎるって事はないぞ",
+  "passage_slug": "iyaiya-kouiu-kotoni-hayasugirutte-kotowa-naizo",
+  "chunk": {
+    "id": 4,
+    "text": "早すぎるって",
+    "name": "早すぎるって",
+    "roman": "hayasugirutte",
+    "show_on_question": false
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/iyaiya/hayasugirutte/chunk-hayasugirutte.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "slide": 2,
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "哈野薯機鹿地",
+      "distractors": [
+        "耳椰意野",
+        "高羽",
+        "高陀檸",
+        "高拖畫",
+        "奶鎖"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 3,
+      "type": "sounding_piece",
+      "pieces": [
+        "哈",
+        "野",
+        "薯",
+        "機",
+        "鹿",
+        "地"
+      ],
+      "options": [
+        "淺米啡網紋橢圓硬皮切開露出鮮橙色厚果肉同淡黃籽核嘅橢圓瓜果。",
+        "蜜糖啡藤條編織附拱形提手同雙開蓋、邊緣探出紅白格仔布嘅長方提籃。",
+        "淨色鮮紅無字紙盒入面豎滿一條條金黃香脆長條炸物。",
+        "亮銀配湖水藍金屬外殼、圓頂天線頭配發亮黃眼同方形身軀嘅復古玩具公仔。",
+        "溫潤栗啡色光面陶瓷造、頭頂長出一對分叉深啡長角嘅直立森林四足走獸擺設。",
+        "深藍海洋配翠綠大陸、斜架喺弧形黃銅支架同圓木座上嘅無字球形立體模型。"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 4,
+      "type": "select_image",
+      "instruction": "揀啱圖",
+      "correct": "images/iyaiya/hayasugirutte-combined.png",
+      "distractors": [
+        "images/aruimi/aruimi-combined.png",
+        "images/aruimi/taisetsuna-combined.png",
+        "images/aruimi/shoudan-combined.png",
+        "images/aruimi/demoarunda-combined.png",
+        "images/nanoni/nanoni-combined.png",
+        "images/nanoni/tsuretekichattansuka-combined.png",
+        "images/bbq/iika-combined.png",
+        "images/bbq/minna-combined.png",
+        "images/bbq/kyouwa-combined.png",
+        "images/chuusha/chuushajou-kara-combined.png",
+        "images/chuusha/kekkou-combined.png",
+        "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/goku-combined-v1.jpeg",
+        "images/iyaiya/iyaiya-combined.png",
+        "images/iyaiya/kouiu-combined.png",
+        "images/iyaiya/kotoni-combined.png",
+        "images/iyaiya/kotowa-combined.png",
+        "images/iyaiya/naizo-combined.png"
+      ],
+      "shuffle": true,
+      "submit_button": false
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "quiz_id": "q44-hear-tap-iyaiya-v1",
+  "q_number": "Q44",
+  "question_title": "聽到就撳",
+  "objective": "hear_and_tap",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いやいや こういう事に早すぎるって事はないぞ",
+  "chunk": {
+    "id": 1,
+    "text": "いやいや",
+    "name": "いやいや"
+  },
+  "instruction": "聽到呢個字就要撳",
+  "target_writing": "いやいや",
+  "chunk_audio": "audio/iyaiya/iyaiya/chunk-iyaiya.mp3",
+  "draw_count": 2,
+  "rates": [
+    1,
+    0.5,
+    0.25
+  ],
+  "items": [
+    {
+      "n": 1,
+      "file": "audio/iyaiya/q44/iyaiya/clip01_eigashitasugi.mp3",
+      "sentence": "そうですね。まあまあ、甘くなってしまうのかなっていうのはありますけど、たぶん女性から見たら、いやいや、まだまだっすよみたいな。",
+      "mixed_sentence": "按每段實際聽到嘅日文成句翻譯為自然香港廣東話口語，目標保留日文「いやいや」（並已逐句覆檢將「いやいや」換成廣東話留低譯法「唔係唔係」仍為自然地道香港廣東話）。",
+      "valid_file_start": 8.215,
+      "valid_file_end": 9.24
+    },
+    {
+      "n": 2,
+      "file": "audio/iyaiya/q44/iyaiya/clip02_hanzohanda.mp3",
+      "sentence": "ちょっと今、Uターンですね、あの、したいんですけど、犬が拒否してますね。いやいや、もう帰るよ、帰るよ。",
+      "mixed_sentence": "我而家想調頭呀，係呀，不過隻狗仔唔肯喎。いやいや，返屋企啦返屋企啦。",
+      "valid_file_start": 6.015,
+      "valid_file_end": 6.835
+    },
+    {
+      "n": 3,
+      "file": "audio/iyaiya/q44/iyaiya/clip03_shucagedie.mp3",
+      "sentence": "ちょっと言っていいかわかんないから、まるまるここカットしてるかもしれないけど。すみません。いやいや。はい。",
+      "mixed_sentence": "唔知講唔講得，呢段可能成段剪走咗㗎喇。唔好意思。いやいや。係。",
+      "valid_file_start": 4.97,
+      "valid_file_end": 5.965
+    },
+    {
+      "n": 4,
+      "file": "audio/iyaiya/q44/iyaiya/clip04_coharu.mp3",
+      "sentence": "スーパーサイヤ人になる薬、でした。いやいや、サンタさんも困るでしょう。",
+      "mixed_sentence": "係「變身做超級撒亞人嘅藥」。いやいや，聖誕老人都會好頭痛啦。",
+      "valid_file_start": 4.35,
+      "valid_file_end": 5.6
+    },
+    {
+      "n": 5,
+      "file": "audio/iyaiya/q44/iyaiya/clip05_kashi.mp3",
+      "sentence": "で、結果が出ませんってクレーム言ってくるから、いやいや、リピートしてないじゃん",
+      "mixed_sentence": "跟住佢哋投訴話冇效果，我就話いやいや，你都冇翻買喎！",
+      "valid_file_start": 3.105,
+      "valid_file_end": 4.065
+    }
+  ]
+}

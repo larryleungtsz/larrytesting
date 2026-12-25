@@ -1,0 +1,116 @@
+{
+  "quiz_id": "q49-hayasugirutte-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いやいや こういう事に早すぎるって事はないぞ",
+  "chunk": {
+    "id": 4,
+    "text": "早すぎるって",
+    "name": "早すぎるって",
+    "roman": "hayasugirutte",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/iyaiya/hayasugirutte-combined.png",
+  "image_size": {
+    "width": 1344,
+    "height": 756
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "淺米啡網紋橢圓硬皮切開露出鮮橙色厚果肉同淡黃籽核嘅橢圓瓜果。",
+      "sounding": "哈",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 4.4,
+        "top": 69.8,
+        "width": 15.8,
+        "height": 26.5,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "蜜糖啡藤條編織附拱形提手同雙開蓋、邊緣探出紅白格仔布嘅長方提籃。",
+      "sounding": "野",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 20.3,
+        "top": 65.9,
+        "width": 17.8,
+        "height": 29.6,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "淨色鮮紅無字紙盒入面豎滿一條條金黃香脆長條炸物。",
+      "sounding": "薯",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 39.1,
+        "top": 67.7,
+        "width": 13.2,
+        "height": 27.2,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p4",
+      "order": 4,
+      "prompt": "亮銀配湖水藍金屬外殼、圓頂天線頭配發亮黃眼同方形身軀嘅復古玩具公仔。",
+      "sounding": "機",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 53.5,
+        "top": 63.8,
+        "width": 11.0,
+        "height": 31.5,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p5",
+      "order": 5,
+      "prompt": "溫潤栗啡色光面陶瓷造、頭頂長出一對分叉深啡長角嘅直立森林四足走獸擺設。",
+      "sounding": "鹿",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 65.7,
+        "top": 62.6,
+        "width": 15.6,
+        "height": 32.7,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p6",
+      "order": 6,
+      "prompt": "深藍海洋配翠綠大陸、斜架喺弧形黃銅支架同圓木座上嘅無字球形立體模型。",
+      "sounding": "地",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 82.4,
+        "top": 63.4,
+        "width": 13.2,
+        "height": 32.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

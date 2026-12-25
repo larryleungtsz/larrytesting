@@ -1,0 +1,98 @@
+{
+  "quiz_id": "pronunciation-contrast-kotoni-v1",
+  "objective": "pronunciation_contrast",
+  "q_number": "Q33",
+  "revision": "classification-one-slide-v1",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いやいや こういう事に早すぎるって事はないぞ",
+  "chunk": {
+    "id": 3,
+    "text": "事に",
+    "name": "事に"
+  },
+  "confirmed_reading_types": [
+    "男聲",
+    "女聲"
+  ],
+  "reading_type_pools": {
+    "男聲": {
+      "reading_type": "男聲",
+      "clips": [
+        {
+          "clip_id": "cut01_transform.mp3",
+          "passage_palace_url": "https://listen.style/p/transform/4bkvscd8",
+          "sentence_name": "その人たちは、7年後は社会人になって、こういうことにお金を使う人が増えるっていうのは、分かるはずなんだけども。",
+          "youtube_video_id": "cut01_transform.mp3",
+          "file": "cut01_transform.mp3",
+          "url": "audio/iyaiya/q33/kotoni/cut01_transform.mp3"
+        },
+        {
+          "clip_id": "cut02_itojuku.mp3",
+          "passage_palace_url": "https://listen.style/p/itojuku/nqsxfq0p",
+          "sentence_name": "ま、家族の中に法曹が、また法律関係の方いらっしゃれば、そういうことに身近に接することができますよね。",
+          "youtube_video_id": "cut02_itojuku.mp3",
+          "file": "cut02_itojuku.mp3",
+          "url": "audio/iyaiya/q33/kotoni/cut02_itojuku.mp3"
+        },
+        {
+          "clip_id": "cut03_goshushoradio2.mp3",
+          "passage_palace_url": "https://listen.style/p/goshushoradio2/dislike-disappointment-get-to-the-root",
+          "sentence_name": "もともと最初から答えはないし、読めないから。8割9割自分のことに集中してしゃべってるので。",
+          "youtube_video_id": "cut03_goshushoradio2.mp3",
+          "file": "cut03_goshushoradio2.mp3",
+          "url": "audio/iyaiya/q33/kotoni/cut03_goshushoradio2.mp3"
+        }
+      ]
+    },
+    "女聲": {
+      "reading_type": "女聲",
+      "clips": [
+        {
+          "clip_id": "cut04_hoshitokujira.mp3",
+          "passage_palace_url": "https://listen.style/p/hoshitokujira/o74mvrst",
+          "sentence_name": "あ、なんか、あなたは細かいことに、すごい誠意を持って仕事をしていますみたいな。",
+          "youtube_video_id": "cut04_hoshitokujira.mp3",
+          "file": "cut04_hoshitokujira.mp3",
+          "url": "audio/iyaiya/q33/kotoni/cut04_hoshitokujira.mp3"
+        },
+        {
+          "clip_id": "cut05_gooddays366.mp3",
+          "passage_palace_url": "https://listen.style/p/gooddays366/gvg5y0b6",
+          "sentence_name": "ねえ、雨はなんかすごく嫌いではないけれど、なんか予定がこう変わったりとか、そういうことに自分自身が追いつかないっていうね。",
+          "youtube_video_id": "cut05_gooddays366.mp3",
+          "file": "cut05_gooddays366.mp3",
+          "url": "audio/iyaiya/q33/kotoni/cut05_gooddays366.mp3"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "答啱！",
+    "slides": [
+      {
+        "id": "voice_gender",
+        "bins": [
+          {
+            "id": "male",
+            "label": "男聲"
+          },
+          {
+            "id": "female",
+            "label": "女聲"
+          }
+        ]
+      }
+    ],
+    "placements": {
+      "男聲": {
+        "voice_gender": "male"
+      },
+      "女聲": {
+        "voice_gender": "female"
+      }
+    }
+  }
+}

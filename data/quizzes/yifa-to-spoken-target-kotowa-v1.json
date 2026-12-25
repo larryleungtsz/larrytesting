@@ -1,0 +1,25 @@
+{
+  "quiz_id": "yifa-to-spoken-target-kotowa-v1",
+  "objective": "yifa_to_spoken_target",
+  "q_number": "Q34",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いやいや こういう事に早すぎるって事はないぞ",
+  "chunk": {
+    "id": 5,
+    "text": "事は",
+    "name": "事は",
+    "audio_url": "audio/iyaiya/kotowa/chunk-kotowa.mp3"
+  },
+  "yifa_short_name_pool": [
+    "事係"
+  ],
+  "confirmed_senses": [
+    {
+      "sense_id": "S1",
+      "yifa_short_name_pool": [
+        "事係"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "quiz_id": "sounding-kotoni-v1",
+  "objective": "pronunciation_sounding_select",
+  "q_number": "Q6",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いやいや こういう事に早すぎるって事はないぞ",
+  "chunk": {
+    "id": 3,
+    "text": "事に"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/iyaiya/kotoni/chunk-kotoni.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "高陀檸",
+      "distractors": [
+        "耳椰意野",
+        "高羽",
+        "哈野薯機鹿地",
+        "高拖畫",
+        "奶鎖"
+      ],
+      "shuffle": true
+    },
+    {
+      "type": "sounding_piece",
+      "pieces": [
+        "高",
+        "陀",
+        "檸"
+      ],
+      "options": [
+        "酒紅色亮漆尖頭配幼長斜跟嘅單隻女裝晚宴皮鞋。",
+        "淺原木車製、腰身髹寶藍配奶白橫紋、底部裝亮銀尖針嘅圓錐旋轉木玩意。",
+        "鮮黃色凹凸果皮配翠綠葉片、旁放半個切開露淺黃果瓣嘅橢圓酸柑鮮果。"
+      ],
+      "shuffle": true
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

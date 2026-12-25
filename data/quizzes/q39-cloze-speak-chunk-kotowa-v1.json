@@ -1,0 +1,24 @@
+{
+  "quiz_id": "q39-cloze-speak-chunk-kotowa-v1",
+  "objective": "cloze_speak_chunk",
+  "q_number": "Q39",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いやいや こういう事に早すぎるって事はないぞ",
+  "cloze_sentence": "咁離譜嘅___絕對唔會發生㗎。",
+  "spoken_target": "事は",
+  "chunk": {
+    "id": 5,
+    "text": "事は",
+    "name": "事は",
+    "audio_url": "audio/iyaiya/kotowa/chunk-kotowa.mp3"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "kind": "cloze_prompt_and_record",
+      "cloze_sentence": "咁離譜嘅___絕對唔會發生㗎。",
+      "instruction": "請讀出上面空位嘅日文"
+    }
+  ]
+}

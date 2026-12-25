@@ -1,0 +1,28 @@
+{
+  "quiz_id": "example-listen-kotoni-v1",
+  "objective": "example_sentences_listening",
+  "q_number": "Q10",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いやいや こういう事に早すぎるって事はないぞ",
+  "chunk": {
+    "id": 3,
+    "text": "事に"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽例句。",
+      "audio": "audio/iyaiya/q10/kotoni-L1-L2-L3.mp3",
+      "self_check": true,
+      "l1": "1. 花咁多心思喺啲無謂嘅事上面，真係有啲唔抵。\n2. 佢喺自己鍾意嘅事上面特別肯落力，做足成日都唔會厭。\n3. 呢種關乎安全嘅事上面，千祈唔可以貪快偷工減料。",
+      "gloss": "1. 花咁多心思喺啲無謂嘅事上面，真係有啲唔抵。\n2. 佢喺自己鍾意嘅事上面特別肯落力，做足成日都唔會厭。\n3. 呢種關乎安全嘅事上面，千祈唔可以貪快偷工減料。"
+    }
+  ],
+  "feedback": {
+    "on_tick": "pass",
+    "on_cross": "retry"
+  },
+  "example_l1": "1. 花咁多心思喺啲無謂嘅事上面，真係有啲唔抵。\n2. 佢喺自己鍾意嘅事上面特別肯落力，做足成日都唔會厭。\n3. 呢種關乎安全嘅事上面，千祈唔可以貪快偷工減料。",
+  "example_sentences": "1. どうでもいいことにそんなに気を遣うのは、本当にもったいないよ。\n2. 彼は自分の好きなことにすごく力を入れるから、一日中やっていても飽きないんだ。\n3. こういう安全に関わることに、急いで手を抜いちゃだめだよ。"
+}

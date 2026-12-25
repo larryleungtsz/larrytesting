@@ -1,0 +1,28 @@
+{
+  "quiz_id": "example-listen-kotowa-v1",
+  "objective": "example_sentences_listening",
+  "q_number": "Q10",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いやいや こういう事に早すぎるって事はないぞ",
+  "chunk": {
+    "id": 5,
+    "text": "事は"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽例句。",
+      "audio": "audio/iyaiya/q10/kotowa-L1-L2-L3.mp3",
+      "self_check": true,
+      "l1": "1. 咁離譜嘅事係絕對唔會發生㗎。\n2. 已經過去咗嘅事係冇辦法重新嚟過㗎。\n3. 自己親口應承過嘅事係一定要做到嘅。",
+      "gloss": "1. 咁離譜嘅事係絕對唔會發生㗎。\n2. 已經過去咗嘅事係冇辦法重新嚟過㗎。\n3. 自己親口應承過嘅事係一定要做到嘅。"
+    }
+  ],
+  "feedback": {
+    "on_tick": "pass",
+    "on_cross": "retry"
+  },
+  "example_l1": "1. 咁離譜嘅事係絕對唔會發生㗎。\n2. 已經過去咗嘅事係冇辦法重新嚟過㗎。\n3. 自己親口應承過嘅事係一定要做到嘅。",
+  "example_sentences": "1. そんな無茶苦茶なことは絶対に起きないよ。\n2. もう過ぎてしまったことは、やり直せないよ。\n3. 自分で約束したことは、必ず守らないといけないよ。"
+}
