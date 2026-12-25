@@ -23,43 +23,43 @@
   "items": [
     {
       "n": 1,
-      "file": "audio/bbq/q44/minna/clip01_police-impersonation-fraud-1096-billion-.mp3",
-      "sentence": "いません。体はみんな少しずつ変わっていく。その変化に合わせて…",
-      "mixed_sentence": "…唔喺度。身體みんな都係慢慢改變。配合嗰個變化…",
-      "valid_file_start": 1.04,
-      "valid_file_end": 1.84
+      "file": "audio/bbq/q44/minna/clip01_rony.mp3",
+      "sentence": "結構進まなくて、みんなから優しくね、サポートを受けてたんですよ。優しくですよ。",
+      "mixed_sentence": "進度都幾停滯唔前，咁就一直受到みんな好溫柔咁支援囉，真係好溫柔嗰隻。",
+      "valid_file_start": 2.05,
+      "valid_file_end": 2.885
     },
     {
       "n": 2,
-      "file": "audio/bbq/q44/minna/clip02_gzrcbnmd.mp3",
-      "sentence": "みんなが思っている以上に…",
-      "mixed_sentence": "比みんな想像中仲要…",
-      "valid_file_start": 1.26,
-      "valid_file_end": 2.26
+      "file": "audio/bbq/q44/minna/clip02_aoba.mp3",
+      "sentence": "来年こそ、みんなが家計と向き合ってもらいたいなって思う。",
+      "mixed_sentence": "出年真係希望みんな可以好好面對自己嘅家庭開支啦。",
+      "valid_file_start": 1.315,
+      "valid_file_end": 2.12
     },
     {
       "n": 3,
-      "file": "audio/bbq/q44/minna/clip03_eo3oqcvb.mp3",
-      "sentence": "だから、もしみんなが群がっている人気メニューばかりをお皿に乗せ…",
-      "mixed_sentence": "所以，如果淨係將みんな圍住搶嘅人氣菜式放入碟…",
-      "valid_file_start": 1.06,
-      "valid_file_end": 1.93
+      "file": "audio/bbq/q44/minna/clip03_sozoku.mp3",
+      "sentence": "ご自身も笑顔だし、周りにいる人もみんな笑顔でね、家族も笑顔をたくさん見れる。",
+      "mixed_sentence": "自己笑得好開心，周圍みんな都笑晒口，屋企人亦可以見到好多笑容。",
+      "valid_file_start": 2.045,
+      "valid_file_end": 2.75
     },
     {
       "n": 4,
-      "file": "audio/bbq/q44/minna/clip04_qb7vjlho.mp3",
-      "sentence": "っていうのは、みんなで話し合って決める多数決でもなければ…",
-      "mixed_sentence": "即係話，既唔係由みんな傾過決定嘅多數表決…",
-      "valid_file_start": 0.93,
-      "valid_file_end": 1.84
+      "file": "audio/bbq/q44/minna/clip04_puniko.mp3",
+      "sentence": "今夜はね、改めて家族みんなでクリスマスパーティーをしようかなっていうふうに思っています。",
+      "mixed_sentence": "今晚呢，我諗住同屋企人再正正式式、みんな一齊開個聖誕派對呀。",
+      "valid_file_start": 2.165,
+      "valid_file_end": 2.98
     },
     {
       "n": 5,
-      "file": "audio/bbq/q44/minna/clip05_1665.mp3",
-      "sentence": "大晦日、家族みんなが集まります。全部で6人で集まります。",
-      "mixed_sentence": "除夕，屋企人みんな會聚埋一齊。全部加埋 6 個人聚埋。",
-      "valid_file_start": 1.08,
-      "valid_file_end": 1.97
+      "file": "audio/bbq/q44/minna/clip05_usage.mp3",
+      "sentence": "これ本当に、ま、40代みんな好きなんじゃないかなっていうふうに思いますね。",
+      "mixed_sentence": "呢個真係，嗯，我諗四十幾歲嘅人、みんな都會鍾意㗎喎。",
+      "valid_file_start": 2.205,
+      "valid_file_end": 3.005
     }
   ]
 }

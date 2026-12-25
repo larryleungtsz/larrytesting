@@ -20,36 +20,28 @@
       "reading_type": "男聲",
       "clips": [
         {
-          "clip_id": "cut01_song-baby-can-ride-sadamu-first-child.mp3",
-          "passage_palace_url": "https://listen.style/p/annobigbang/song-baby-can-ride-sadamu-first-child",
-          "sentence_name": "1日目はまぁ、あのー、今日はまだ全然っていう感じだった",
-          "youtube_video_id": "cut01_song-baby-can-ride-sadamu-first-child.mp3",
-          "file": "cut01_song-baby-can-ride-sadamu-first-child.mp3",
-          "url": "audio/bbq/q33/kyouwa/cut01_song-baby-can-ride-sadamu-first-child.mp3"
+          "clip_id": "cut01_karaage.mp3",
+          "passage_palace_url": "https://listen.style/p/karaage0703/csi3dldg",
+          "sentence_name": "そうですね、今日はですね、2026年の振り返りをしようかなと思っています。",
+          "youtube_video_id": "cut01_karaage.mp3",
+          "file": "cut01_karaage.mp3",
+          "url": "audio/bbq/q33/kyouwa/cut01_karaage.mp3"
         },
         {
-          "clip_id": "cut02_us-inflation-slows-rate-hike-rare-earth.mp3",
-          "passage_palace_url": "https://listen.style/p/news30/us-inflation-slows-rate-hike-rare-earth",
-          "sentence_name": "あなたのもとに届きます。今日はそのつながりを一つずつ確かめていきます。そこ…",
-          "youtube_video_id": "cut02_us-inflation-slows-rate-hike-rare-earth.mp3",
-          "file": "cut02_us-inflation-slows-rate-hike-rare-earth.mp3",
-          "url": "audio/bbq/q33/kyouwa/cut02_us-inflation-slows-rate-hike-rare-earth.mp3"
+          "clip_id": "cut03_nagara.mp3",
+          "passage_palace_url": "https://listen.style/p/nagara/hsrdypcu",
+          "sentence_name": "はい、じゃあ今日はここまでです。",
+          "youtube_video_id": "cut03_nagara.mp3",
+          "file": "cut03_nagara.mp3",
+          "url": "audio/bbq/q33/kyouwa/cut03_nagara.mp3"
         },
         {
-          "clip_id": "cut03_solidarity-or-copy-paste-postwar-worst-r.mp3",
-          "passage_palace_url": "https://listen.style/p/sanpiryouron/solidarity-or-copy-paste-postwar-worst-relay",
-          "sentence_name": "評論の時間です。今日は2026年12月24日",
-          "youtube_video_id": "cut03_solidarity-or-copy-paste-postwar-worst-r.mp3",
-          "file": "cut03_solidarity-or-copy-paste-postwar-worst-r.mp3",
-          "url": "audio/bbq/q33/kyouwa/cut03_solidarity-or-copy-paste-postwar-worst-r.mp3"
-        },
-        {
-          "clip_id": "cut05_7khzoxwj.mp3",
-          "passage_palace_url": "local:7khzoxwj.m4a",
-          "sentence_name": "で、今日はですね、なぜただ働きをするのか…",
-          "youtube_video_id": "cut05_7khzoxwj.mp3",
-          "file": "cut05_7khzoxwj.mp3",
-          "url": "audio/bbq/q33/kyouwa/cut05_7khzoxwj.mp3"
+          "clip_id": "cut05_hanzo.mp3",
+          "passage_palace_url": "https://listen.style/p/hanzohanda/episode-501-26-12-24-walking-record",
+          "sentence_name": "ということで、え、今日はクリスマスイブなのかな。",
+          "youtube_video_id": "cut05_hanzo.mp3",
+          "file": "cut05_hanzo.mp3",
+          "url": "audio/bbq/q33/kyouwa/cut05_hanzo.mp3"
         }
       ]
     },
@@ -57,12 +49,20 @@
       "reading_type": "女聲",
       "clips": [
         {
-          "clip_id": "cut04_police-impersonation-fraud-1096-billion-.mp3",
-          "passage_palace_url": "https://listen.style/p/shokutokurashi/police-impersonation-fraud-1096-billion-yen",
-          "sentence_name": "…の最新ニュースの時間です。今日は2026年12月24日木曜日",
-          "youtube_video_id": "cut04_police-impersonation-fraud-1096-billion-.mp3",
-          "file": "cut04_police-impersonation-fraud-1096-billion-.mp3",
-          "url": "audio/bbq/q33/kyouwa/cut04_police-impersonation-fraud-1096-billion-.mp3"
+          "clip_id": "cut02_botanic.mp3",
+          "passage_palace_url": "https://listen.style/p/botaniclifemoments/botanic-short-trip-winter-kyoto-botanical-garden",
+          "sentence_name": "見応えがありそうな温室なので、今日はこちらをすごくね、楽しみにしていたんです。",
+          "youtube_video_id": "cut02_botanic.mp3",
+          "file": "cut02_botanic.mp3",
+          "url": "audio/bbq/q33/kyouwa/cut02_botanic.mp3"
+        },
+        {
+          "clip_id": "cut04_silqty.mp3",
+          "passage_palace_url": "https://listen.style/p/silqtyism/hylno5el",
+          "sentence_name": "さあ、今日は12月25日、クリスマスですね。",
+          "youtube_video_id": "cut04_silqty.mp3",
+          "file": "cut04_silqty.mp3",
+          "url": "audio/bbq/q33/kyouwa/cut04_silqty.mp3"
         }
       ]
     }

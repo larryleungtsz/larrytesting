@@ -12,14 +12,14 @@
     "name": "ただの",
     "audio_url": "audio/bbq/tadano/chunk-tadano.mp3"
   },
-  "prompt": "撻打糯",
+  "prompt": "塔蛋腦",
   "instruction": "請讀出對應既日文",
   "spoken_target": "ただの",
   "pages": [
     {
       "page": 1,
       "kind": "sounding_mnemonic_prompt_and_record",
-      "prompt": "撻打糯",
+      "prompt": "塔蛋腦",
       "instruction": "請讀出對應既日文"
     }
   ]

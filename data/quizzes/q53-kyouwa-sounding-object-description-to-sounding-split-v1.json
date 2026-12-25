@@ -13,7 +13,7 @@
     "roman": "kyouwa",
     "show_on_question": false
   },
-  "correct": "橋烏蝦",
+  "correct": "橋蛙",
   "distractor_count": 3,
   "distractor_pool": [
     {
@@ -47,14 +47,14 @@
       "slide": 1,
       "type": "sounding_object_description",
       "instruction": "",
-      "text": "灰石拱橋欄杆上停住一隻黑羽毛烏鴉，橋邊掛住一隻連殼長鬚橙紅熟蝦。",
+      "text": "鮮綠色光滑陶瓷、頭頂凸出一對大眼同蹼腳嘅兩棲小動物，伏喺中間拱起呈弧形、兩側帶鮮紅欄杆同木柱嘅迷你過河通道上面。",
       "button": "已經記好"
     },
     {
       "slide": 2,
       "type": "sounding_split_choice",
       "instruction": "揀番啱既諧音",
-      "correct": "橋烏蝦",
+      "correct": "橋蛙",
       "choice_count": 4,
       "distractor_count": 3,
       "shuffle": true,

@@ -230,7 +230,7 @@ assert.ok(read('index.html').indexOf('開始只得極く') !== -1);
 assert.ok(read('js/app.js').indexOf('PRACTICE_CHUNK_IDS') !== -1);
 assert.ok(read('index.html').indexOf('開始只得極く') !== -1);
 assert.ok(read('index.html').indexOf('js/app.js?v=20261224aruimi') !== -1);
-assert.ok(read('group.html').indexOf('js/group.js?v=20261225iika') !== -1);
+assert.ok(read('group.html').indexOf('js/group.js?v=20261225five') !== -1);
 assert.ok(read('group.html').indexOf('href="index.html"') !== -1);
 
 const store = {};

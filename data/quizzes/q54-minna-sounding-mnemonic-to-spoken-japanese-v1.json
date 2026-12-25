@@ -12,14 +12,14 @@
     "name": "みんな",
     "audio_url": "audio/bbq/minna/chunk-minna.mp3"
   },
-  "prompt": "麵銀梨",
+  "prompt": "棉奶",
   "instruction": "請讀出對應既日文",
   "spoken_target": "みんな",
   "pages": [
     {
       "page": 1,
       "kind": "sounding_mnemonic_prompt_and_record",
-      "prompt": "麵銀梨",
+      "prompt": "棉奶",
       "instruction": "請讀出對應既日文"
     }
   ]

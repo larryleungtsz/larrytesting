@@ -33,9 +33,9 @@
       "correct_pool": [
         {
           "id": "E1",
-          "original_yue": "週末去公園搞燒烤，記帶炭同夾。",
-          "cleaned_yue": "週末去公園搞，記帶炭同夾。",
-          "display_yue": "週末去公園搞____，記帶炭同夾。",
+          "original_yue": "呢個星期日天氣咁涼爽，不如約埋班朋友去郊野公園燒烤啦。",
+          "cleaned_yue": "呢個星期日天氣咁涼爽，不如約埋班朋友去郊野公園啦。",
+          "display_yue": "呢個星期日天氣咁涼爽，不如約埋班朋友去郊野公園____啦。",
           "display_status": "ok",
           "blank_occurrences": 1,
           "blank_short": "燒烤",
@@ -45,9 +45,9 @@
         },
         {
           "id": "E2",
-          "original_yue": "今晚屋企天台有燒烤，你嚟唔嚟？",
-          "cleaned_yue": "今晚屋企天台有，你嚟唔嚟？",
-          "display_yue": "今晚屋企天台有____，你嚟唔嚟？",
+          "original_yue": "聽日去海灘燒烤之前，記得買定炭、叉同埋啲醃好嘅雞翼喎。",
+          "cleaned_yue": "聽日去海灘之前，記得買定炭、叉同埋啲醃好嘅雞翼喎。",
+          "display_yue": "聽日去海灘____之前，記得買定炭、叉同埋啲醃好嘅雞翼喎。",
           "display_status": "ok",
           "blank_occurrences": 1,
           "blank_short": "燒烤",
@@ -57,9 +57,9 @@
         },
         {
           "id": "E3",
-          "original_yue": "呢次燒烤啲肉特別多，唔使自己買。",
-          "cleaned_yue": "呢次啲肉特別多，唔使自己買。",
-          "display_yue": "呢次____啲肉特別多，唔使自己買。",
+          "original_yue": "每次秋天一到，我就最鍾意同屋企人喺天台一邊吹風一邊燒烤。",
+          "cleaned_yue": "每次秋天一到，我就最鍾意同屋企人喺天台一邊吹風一邊。",
+          "display_yue": "每次秋天一到，我就最鍾意同屋企人喺天台一邊吹風一邊____。",
           "display_status": "ok",
           "blank_occurrences": 1,
           "blank_short": "燒烤",

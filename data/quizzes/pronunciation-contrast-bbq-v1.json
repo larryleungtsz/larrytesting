@@ -20,36 +20,28 @@
       "reading_type": "男聲",
       "clips": [
         {
-          "clip_id": "cut01_0twwb9ja.mp3",
-          "passage_palace_url": "existing",
-          "sentence_name": "身近なバーベキューを例に、電熱について…",
-          "youtube_video_id": "cut01_0twwb9ja.mp3",
-          "file": "cut01_0twwb9ja.mp3",
-          "url": "audio/bbq/q33/bbq/cut01_0twwb9ja.mp3"
+          "clip_id": "cut01_bignobleman.mp3",
+          "passage_palace_url": "https://listen.style/p/bignobleman/135-english-learning-bonenkai-in-english",
+          "sentence_name": "答えはビーチです。ビーチでバーベキューをしていました。",
+          "youtube_video_id": "cut01_bignobleman.mp3",
+          "file": "cut01_bignobleman.mp3",
+          "url": "audio/bbq/q33/bbq/cut01_bignobleman.mp3"
         },
         {
-          "clip_id": "cut02_vqnyocso.mp3",
-          "passage_palace_url": "https://listen.style/p/yuuki/vqnyocso",
-          "sentence_name": "（牛の前足を）丸々1本仕入れたバーベキューイベントでございます。こちらもなかなかですね",
-          "youtube_video_id": "cut02_vqnyocso.mp3",
-          "file": "cut02_vqnyocso.mp3",
-          "url": "audio/bbq/q33/bbq/cut02_vqnyocso.mp3"
+          "clip_id": "cut03_oreomo.mp3",
+          "passage_palace_url": "https://listen.style/p/oreomo/5lkipaar",
+          "sentence_name": "夏はバーベキューするし、例えばハロウィンはハロウィンパーティーしたわけよ。",
+          "youtube_video_id": "cut03_oreomo.mp3",
+          "file": "cut03_oreomo.mp3",
+          "url": "audio/bbq/q33/bbq/cut03_oreomo.mp3"
         },
         {
-          "clip_id": "cut03_dtscxnxj.mp3",
-          "passage_palace_url": "https://listen.style/p/yuuki/dtscxnxj",
-          "sentence_name": "（牛の）前足を1本仕入れたバーベキューイベント第2回でございます",
-          "youtube_video_id": "cut03_dtscxnxj.mp3",
-          "file": "cut03_dtscxnxj.mp3",
-          "url": "audio/bbq/q33/bbq/cut03_dtscxnxj.mp3"
-        },
-        {
-          "clip_id": "cut04_zuatgxc3.mp3",
-          "passage_palace_url": "local:zuatgxc3.mp3",
-          "sentence_name": "この島とかね、船で渡って学生たちとバーベキューしに行ったりとかしたことあるけど",
-          "youtube_video_id": "cut04_zuatgxc3.mp3",
-          "file": "cut04_zuatgxc3.mp3",
-          "url": "audio/bbq/q33/bbq/cut04_zuatgxc3.mp3"
+          "clip_id": "cut05_ishi.mp3",
+          "passage_palace_url": "https://listen.style/p/ishi/vk1vmcmz",
+          "sentence_name": "個人的には花見とかバーベキュー、あとは新幹線の中とか、海とかでのビールは、まあOKかなって思ってるんですけど。",
+          "youtube_video_id": "cut05_ishi.mp3",
+          "file": "cut05_ishi.mp3",
+          "url": "audio/bbq/q33/bbq/cut05_ishi.mp3"
         }
       ]
     },
@@ -57,12 +49,20 @@
       "reading_type": "女聲",
       "clips": [
         {
-          "clip_id": "cut05_9r7gulck.mp3",
-          "passage_palace_url": "local:9Cyu6J5LsrE_head.full.m4a",
-          "sentence_name": "…やられてて、そのね、年に1回、夏季実習の報告会を兼ねた交流会としてバーベキューが行われています。",
-          "youtube_video_id": "cut05_9r7gulck.mp3",
-          "file": "cut05_9r7gulck.mp3",
-          "url": "audio/bbq/q33/bbq/cut05_9r7gulck.mp3"
+          "clip_id": "cut02_ishibakuzou.mp3",
+          "passage_palace_url": "https://listen.style/p/ishibakuzou/9r7gulck",
+          "sentence_name": "夏期実習の報告会を兼ねた交流会としてバーベキューが行われてます。",
+          "youtube_video_id": "cut02_ishibakuzou.mp3",
+          "file": "cut02_ishibakuzou.mp3",
+          "url": "audio/bbq/q33/bbq/cut02_ishibakuzou.mp3"
+        },
+        {
+          "clip_id": "cut04_hoshitokujira.mp3",
+          "passage_palace_url": "https://listen.style/p/hoshitokujira/o74mvrst",
+          "sentence_name": "飼い犬たちとやったバーベキューのどっちか。",
+          "youtube_video_id": "cut04_hoshitokujira.mp3",
+          "file": "cut04_hoshitokujira.mp3",
+          "url": "audio/bbq/q33/bbq/cut04_hoshitokujira.mp3"
         }
       ]
     }

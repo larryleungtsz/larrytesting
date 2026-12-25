@@ -15,21 +15,21 @@
   "instruction": "請點圖中相應既物件",
   "image": "images/bbq/bbq-combined.png",
   "image_size": {
-    "width": 1280,
-    "height": 720
+    "width": 1344,
+    "height": 756
   },
   "prompts": [
     {
       "id": "p1",
       "order": 1,
-      "prompt": "白裇衫黑框眼鏡爸爸公仔",
-      "sounding": "爸",
+      "prompt": "上下兩層帶玻璃窗、車身無字嘅鮮紅迷你雙層載客車。",
+      "sounding": "巴",
       "show_sounding": false,
       "hotspot": {
-        "left": 5.0,
-        "top": 22.0,
-        "width": 27.0,
-        "height": 66.0,
+        "left": 28.3,
+        "top": 58.0,
+        "width": 25.9,
+        "height": 36.7,
         "unit": "percent"
       },
       "on_correct": "next_prompt"
@@ -37,14 +37,14 @@
     {
       "id": "p2",
       "order": 2,
-      "prompt": "黃身啤酒罐",
+      "prompt": "裝滿金黃氣泡飲品、頂部堆滿厚白泡嘅粗柄玻璃大杯。",
       "sounding": "啤",
       "show_sounding": false,
       "hotspot": {
-        "left": 72.0,
-        "top": 42.0,
-        "width": 16.0,
-        "height": 36.0,
+        "left": 55.4,
+        "top": 51.4,
+        "width": 17.5,
+        "height": 40.4,
         "unit": "percent"
       },
       "on_correct": "next_prompt"
@@ -52,14 +52,14 @@
     {
       "id": "p3",
       "order": 3,
-      "prompt": "鮮黃橙嘴小橡皮鴨",
-      "sounding": "Q",
+      "prompt": "馬蹄弧形帶內側細齒、頂部連蝴蝶結嘅鮮紫硬膠髮飾。",
+      "sounding": "箍",
       "show_sounding": false,
       "hotspot": {
-        "left": 68.0,
-        "top": 48.0,
-        "width": 14.0,
-        "height": 20.0,
+        "left": 33.2,
+        "top": 23.1,
+        "width": 17.2,
+        "height": 41.1,
         "unit": "percent"
       },
       "on_correct": "next_question"

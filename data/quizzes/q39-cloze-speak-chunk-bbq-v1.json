@@ -5,7 +5,7 @@
   "level": 1,
   "variant": 1,
   "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
-  "cloze_sentence": "週末去公園搞___，記帶炭同夾。",
+  "cloze_sentence": "呢個星期日天氣咁涼爽，不如約埋班朋友去郊野公園___啦。",
   "spoken_target": "バーベキュー",
   "chunk": {
     "id": 5,
@@ -17,7 +17,7 @@
     {
       "page": 1,
       "kind": "cloze_prompt_and_record",
-      "cloze_sentence": "週末去公園搞___，記帶炭同夾。",
+      "cloze_sentence": "呢個星期日天氣咁涼爽，不如約埋班朋友去郊野公園___啦。",
       "instruction": "請讀出上面空位嘅日文"
     }
   ]

@@ -20,12 +20,28 @@
       "reading_type": "男聲",
       "clips": [
         {
-          "clip_id": "cut02_gzrcbnmd.mp3",
-          "passage_palace_url": "https://listen.style/p/takakiroku/gzrcbnmd",
-          "sentence_name": "みんなが思っている以上に…",
-          "youtube_video_id": "cut02_gzrcbnmd.mp3",
-          "file": "cut02_gzrcbnmd.mp3",
-          "url": "audio/bbq/q33/minna/cut02_gzrcbnmd.mp3"
+          "clip_id": "cut01_rony.mp3",
+          "passage_palace_url": "https://listen.style/p/rony/smq40ykx",
+          "sentence_name": "結構進まなくて、みんなから優しくね、サポートを受けてたんですよ。優しくですよ。",
+          "youtube_video_id": "cut01_rony.mp3",
+          "file": "cut01_rony.mp3",
+          "url": "audio/bbq/q33/minna/cut01_rony.mp3"
+        },
+        {
+          "clip_id": "cut03_sozoku.mp3",
+          "passage_palace_url": "https://listen.style/p/sozoku_school/zr5qql8u",
+          "sentence_name": "ご自身も笑顔だし、周りにいる人もみんな笑顔でね、家族も笑顔をたくさん見れる。",
+          "youtube_video_id": "cut03_sozoku.mp3",
+          "file": "cut03_sozoku.mp3",
+          "url": "audio/bbq/q33/minna/cut03_sozoku.mp3"
+        },
+        {
+          "clip_id": "cut05_usage.mp3",
+          "passage_palace_url": "https://listen.style/p/usage/zc8ijegw",
+          "sentence_name": "これ本当に、ま、40代みんな好きなんじゃないかなっていうふうに思いますね。",
+          "youtube_video_id": "cut05_usage.mp3",
+          "file": "cut05_usage.mp3",
+          "url": "audio/bbq/q33/minna/cut05_usage.mp3"
         }
       ]
     },
@@ -33,36 +49,20 @@
       "reading_type": "女聲",
       "clips": [
         {
-          "clip_id": "cut01_police-impersonation-fraud-1096-billion-.mp3",
-          "passage_palace_url": "https://listen.style/p/shokutokurashi/police-impersonation-fraud-1096-billion-yen",
-          "sentence_name": "いません。体はみんな少しずつ変わっていく。その変化に合わせて…",
-          "youtube_video_id": "cut01_police-impersonation-fraud-1096-billion-.mp3",
-          "file": "cut01_police-impersonation-fraud-1096-billion-.mp3",
-          "url": "audio/bbq/q33/minna/cut01_police-impersonation-fraud-1096-billion-.mp3"
+          "clip_id": "cut02_aoba.mp3",
+          "passage_palace_url": "https://listen.style/p/aoba_moneycoach/n1xcjl4x",
+          "sentence_name": "来年こそ、みんなが家計と向き合ってもらいたいなって思う。",
+          "youtube_video_id": "cut02_aoba.mp3",
+          "file": "cut02_aoba.mp3",
+          "url": "audio/bbq/q33/minna/cut02_aoba.mp3"
         },
         {
-          "clip_id": "cut03_eo3oqcvb.mp3",
-          "passage_palace_url": "https://listen.style/p/nengoro/eo3oqcvb",
-          "sentence_name": "だから、もしみんなが群がっている人気メニューばかりをお皿に乗せ…",
-          "youtube_video_id": "cut03_eo3oqcvb.mp3",
-          "file": "cut03_eo3oqcvb.mp3",
-          "url": "audio/bbq/q33/minna/cut03_eo3oqcvb.mp3"
-        },
-        {
-          "clip_id": "cut04_qb7vjlho.mp3",
-          "passage_palace_url": "https://listen.style/p/meefm/qb7vjlho",
-          "sentence_name": "っていうのは、みんなで話し合って決める多数決でもなければ…",
-          "youtube_video_id": "cut04_qb7vjlho.mp3",
-          "file": "cut04_qb7vjlho.mp3",
-          "url": "audio/bbq/q33/minna/cut04_qb7vjlho.mp3"
-        },
-        {
-          "clip_id": "cut05_1665.mp3",
-          "passage_palace_url": "local:1665.mp3",
-          "sentence_name": "大晦日、家族みんなが集まります。全部で6人で集まります。",
-          "youtube_video_id": "cut05_1665.mp3",
-          "file": "cut05_1665.mp3",
-          "url": "audio/bbq/q33/minna/cut05_1665.mp3"
+          "clip_id": "cut04_puniko.mp3",
+          "passage_palace_url": "https://listen.style/p/puniko-mylife/k36bvhro",
+          "sentence_name": "今夜はね、改めて家族みんなでクリスマスパーティーをしようかなっていうふうに思っています。",
+          "youtube_video_id": "cut04_puniko.mp3",
+          "file": "cut04_puniko.mp3",
+          "url": "audio/bbq/q33/minna/cut04_puniko.mp3"
         }
       ]
     }

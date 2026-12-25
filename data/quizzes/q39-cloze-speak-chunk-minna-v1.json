@@ -5,7 +5,7 @@
   "level": 1,
   "variant": 1,
   "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
-  "cloze_sentence": "___一齊幫手執枱啦。",
+  "cloze_sentence": "___一陣記住準時喺門口集合，唔好遲到喎。",
   "spoken_target": "みんな",
   "chunk": {
     "id": 2,
@@ -17,7 +17,7 @@
     {
       "page": 1,
       "kind": "cloze_prompt_and_record",
-      "cloze_sentence": "___一齊幫手執枱啦。",
+      "cloze_sentence": "___一陣記住準時喺門口集合，唔好遲到喎。",
       "instruction": "請讀出上面空位嘅日文"
     }
   ]

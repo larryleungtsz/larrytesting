@@ -33,9 +33,9 @@
       "correct_pool": [
         {
           "id": "E1",
-          "original_yue": "大家一齊幫手執枱啦。",
-          "cleaned_yue": "一齊幫手執枱啦。",
-          "display_yue": "____一齊幫手執枱啦。",
+          "original_yue": "大家一陣記住準時喺門口集合，唔好遲到喎。",
+          "cleaned_yue": "一陣記住準時喺門口集合，唔好遲到喎。",
+          "display_yue": "____一陣記住準時喺門口集合，唔好遲到喎。",
           "display_status": "ok",
           "blank_occurrences": 1,
           "blank_short": "大家",
@@ -45,9 +45,9 @@
         },
         {
           "id": "E2",
-          "original_yue": "今日大家準時到就得。",
-          "cleaned_yue": "今日準時到就得。",
-          "display_yue": "今日____準時到就得。",
+          "original_yue": "呢件事大家都好關心，不如一齊傾下點處理啦。",
+          "cleaned_yue": "呢件事都好關心，不如一齊傾下點處理啦。",
+          "display_yue": "呢件事____都好關心，不如一齊傾下點處理啦。",
           "display_status": "ok",
           "blank_occurrences": 1,
           "blank_short": "大家",
@@ -57,9 +57,9 @@
         },
         {
           "id": "E3",
-          "original_yue": "多謝大家今日抽空過嚟。",
-          "cleaned_yue": "多謝今日抽空過嚟。",
-          "display_yue": "多謝____今日抽空過嚟。",
+          "original_yue": "今次旅行玩得好開心，多謝大家幫手安排行程。",
+          "cleaned_yue": "今次旅行玩得好開心，多謝幫手安排行程。",
+          "display_yue": "今次旅行玩得好開心，多謝____幫手安排行程。",
           "display_status": "ok",
           "blank_occurrences": 1,
           "blank_short": "大家",

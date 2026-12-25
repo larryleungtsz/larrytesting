@@ -23,43 +23,43 @@
   "items": [
     {
       "n": 1,
-      "file": "audio/aruimi/q44/aruimi/clip01_litud6s1.mp3",
-      "sentence": "ある意味 大切な商談でもあるんだ",
-      "mixed_sentence": "所以，總覺得ある意味好似變咗一個特別嘅地方",
-      "valid_file_start": 0.9,
-      "valid_file_end": 1.72
+      "file": "audio/aruimi/q44/aruimi/clip01_chariderryu.mp3",
+      "sentence": "ま、こんな結論だったので、ある意味一番いい結論ですね。",
+      "mixed_sentence": "嗱，既然係咁嘅結論，ある意味已經係最好嘅結論嚟㗎啦。",
+      "valid_file_start": 1.945,
+      "valid_file_end": 2.865
     },
     {
       "n": 2,
-      "file": "audio/aruimi/q44/aruimi/clip02_aodoxqvj.mp3",
-      "sentence": "なっているのかなと思うんですけれどもある意味合理的ですしユーザーにとってはあり",
-      "mixed_sentence": "諗住係咪變成咁呢，不過ある意味好合理，對用戶嚟講都…",
-      "valid_file_start": 2.24,
-      "valid_file_end": 3.24
+      "file": "audio/aruimi/q44/aruimi/clip02_yf0dgbat.mp3",
+      "sentence": "ま、起業ってね、ある意味リスクを考えるとね、えーっとそれなりにあるわけですよ。",
+      "mixed_sentence": "創業呢樣嘢呀，ある意味如果計埋風險嘅話呢，其實都真係有返咁上下㗎。",
+      "valid_file_start": 0.725,
+      "valid_file_end": 1.58
     },
     {
       "n": 3,
-      "file": "audio/aruimi/q44/aruimi/clip03_w3hpctqa.mp3",
-      "sentence": "ある意味見ないようにしてた部分も見えてくるんです",
-      "mixed_sentence": "ある意味之前刻意唔睇嗰啲部分都會睇到",
-      "valid_file_start": 0.9,
-      "valid_file_end": 2.26
+      "file": "audio/aruimi/q44/aruimi/clip03_shiranaifutari.mp3",
+      "sentence": "もうフリーランスっていうよりは、まあ、ある意味一人でも会社社長っていうか。",
+      "mixed_sentence": "與其話係自由工作者，ある意味就算得自己一個人都算係公司老闆咁囉。",
+      "valid_file_start": 1.15,
+      "valid_file_end": 1.94
     },
     {
       "n": 4,
-      "file": "audio/aruimi/q44/aruimi/clip04_w3hpctqa.mp3",
-      "sentence": "ある意味で人に合わせるっていうことができる それも相手の",
-      "mixed_sentence": "ある意味可以配合對面；連對方都…",
-      "valid_file_start": 0.9,
-      "valid_file_end": 2.16
+      "file": "audio/aruimi/q44/aruimi/clip04_yorokobigarden.mp3",
+      "sentence": "で、そういうふうに感情が動くっていうのもある意味自然現象？",
+      "mixed_sentence": "咁樣情緒有波動呢樣嘢，ある意味都算係自然現象嚟㗎？",
+      "valid_file_start": 2.245,
+      "valid_file_end": 2.985
     },
     {
       "n": 5,
-      "file": "audio/aruimi/q44/aruimi/clip05_e61ylcmx.mp3",
-      "sentence": "挫折してあれを毎日配信できる人はある意味すげーなって思うわけですよね",
-      "mixed_sentence": "挫敗過之後，覺得可以每日出片嘅人係ある意味好勁",
-      "valid_file_start": 3.3,
-      "valid_file_end": 4.14
+      "file": "audio/aruimi/q44/aruimi/clip05_yafoononeiro.mp3",
+      "sentence": "あの、なんていうか、ある意味そういうこう昭和の寂しさというかね、",
+      "mixed_sentence": "即係點講呢，ある意味就係嗰種昭和時代嘅寂寞感咁樣啦。",
+      "valid_file_start": 1.825,
+      "valid_file_end": 2.77
     }
   ]
 }

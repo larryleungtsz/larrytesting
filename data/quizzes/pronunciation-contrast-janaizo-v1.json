@@ -20,36 +20,28 @@
       "reading_type": "男聲",
       "clips": [
         {
-          "clip_id": "cut01_yt_2M_i5NwSwPs.mp3",
-          "passage_palace_url": "existing",
-          "sentence_name": "普通の文字じゃないぞ。そうつぶやいたのは、アメリカのハーバー…",
-          "youtube_video_id": "cut01_yt_2M_i5NwSwPs.mp3",
-          "file": "cut01_yt_2M_i5NwSwPs.mp3",
-          "url": "audio/bbq/q33/janaizo/cut01_yt_2M_i5NwSwPs.mp3"
+          "clip_id": "cut03_suichu.mp3",
+          "passage_palace_url": "https://listen.style/p/suichunokaisyaintachi/wmmwt4ls",
+          "sentence_name": "なんかどうやらそうじゃないぞってなって、",
+          "youtube_video_id": "cut03_suichu.mp3",
+          "file": "cut03_suichu.mp3",
+          "url": "audio/bbq/q33/janaizo/cut03_suichu.mp3"
         },
         {
-          "clip_id": "cut03_eESfk-Jhd7k.mp3",
-          "passage_palace_url": "local:eESfk-Jhd7k_head.full.m4a",
-          "sentence_name": "そんな奴らじゃないぞ",
-          "youtube_video_id": "cut03_eESfk-Jhd7k.mp3",
-          "file": "cut03_eESfk-Jhd7k.mp3",
-          "url": "audio/bbq/q33/janaizo/cut03_eESfk-Jhd7k.mp3"
+          "clip_id": "cut04_entj.mp3",
+          "passage_palace_url": "https://listen.style/p/entj_podcast/11",
+          "sentence_name": "そういう意味で、その、そんなめちゃくちゃ頑張ってることだけが偉いわけじゃないぞっていうところに。",
+          "youtube_video_id": "cut04_entj.mp3",
+          "file": "cut04_entj.mp3",
+          "url": "audio/bbq/q33/janaizo/cut04_entj.mp3"
         },
         {
-          "clip_id": "cut04_9azgouax.mp3",
-          "passage_palace_url": "local:9azgouax.m4a",
-          "sentence_name": "この時にラジオ撮ってんじゃないぞ、というところもあるんですが",
-          "youtube_video_id": "cut04_9azgouax.mp3",
-          "file": "cut04_9azgouax.mp3",
-          "url": "audio/bbq/q33/janaizo/cut04_9azgouax.mp3"
-        },
-        {
-          "clip_id": "cut05_advent2026-15.mp3",
-          "passage_palace_url": "local:advent2026-15.mp3",
-          "sentence_name": "…これはちょっとあんまり良い比喩じゃないぞと。一番致命的なのは…",
-          "youtube_video_id": "cut05_advent2026-15.mp3",
-          "file": "cut05_advent2026-15.mp3",
-          "url": "audio/bbq/q33/janaizo/cut05_advent2026-15.mp3"
+          "clip_id": "cut05_retup.mp3",
+          "passage_palace_url": "https://listen.style/p/re-tup/advent2026-15",
+          "sentence_name": "これはちょっと、あんまりいい比喩じゃないぞと。",
+          "youtube_video_id": "cut05_retup.mp3",
+          "file": "cut05_retup.mp3",
+          "url": "audio/bbq/q33/janaizo/cut05_retup.mp3"
         }
       ]
     },
@@ -57,12 +49,20 @@
       "reading_type": "女聲",
       "clips": [
         {
-          "clip_id": "cut02_rjhls0c2.mp3",
+          "clip_id": "cut01_mica.mp3",
+          "passage_palace_url": "https://listen.style/p/mica/wkbbkv4v",
+          "sentence_name": "いや、そんな名前じゃないぞみたいな言われ方ありません？",
+          "youtube_video_id": "cut01_mica.mp3",
+          "file": "cut01_mica.mp3",
+          "url": "audio/bbq/q33/janaizo/cut01_mica.mp3"
+        },
+        {
+          "clip_id": "cut02_reina.mp3",
           "passage_palace_url": "https://listen.style/p/reina__lifecoach385/rjhls0c2",
-          "sentence_name": "まだまだこんなもんじゃないぞ、っていうふうに、もっともっとこう…",
-          "youtube_video_id": "cut02_rjhls0c2.mp3",
-          "file": "cut02_rjhls0c2.mp3",
-          "url": "audio/bbq/q33/janaizo/cut02_rjhls0c2.mp3"
+          "sentence_name": "自分はまだまだこんなもんじゃないぞっていうふうに、もっともっとこう豊かにとか向上していく。",
+          "youtube_video_id": "cut02_reina.mp3",
+          "file": "cut02_reina.mp3",
+          "url": "audio/bbq/q33/janaizo/cut02_reina.mp3"
         }
       ]
     }

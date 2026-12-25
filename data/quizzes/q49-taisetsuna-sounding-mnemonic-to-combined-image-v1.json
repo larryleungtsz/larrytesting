@@ -15,21 +15,21 @@
   "instruction": "請點圖中相應既物件",
   "image": "images/aruimi/taisetsuna-combined.png",
   "image_size": {
-    "width": 1280,
-    "height": 720
+    "width": 1344,
+    "height": 756
   },
   "prompts": [
     {
       "id": "p1",
       "order": 1,
-      "prompt": "一個企喺地嘅黑色圓形車呔。",
-      "sounding": "呔",
+      "prompt": "鮮藍色雙柱配五級橫踏板嘅迷你塗漆木質攀爬架。",
+      "sounding": "梯",
       "show_sounding": false,
       "hotspot": {
-        "left": 1.0,
-        "top": 14.0,
-        "width": 32.0,
-        "height": 76.0,
+        "left": 12.4,
+        "top": 72.9,
+        "width": 22.0,
+        "height": 20.6,
         "unit": "percent"
       },
       "on_correct": "next_prompt"
@@ -37,14 +37,14 @@
     {
       "id": "p2",
       "order": 2,
-      "prompt": "一件掛起嘅淺藍短袖圓領薄布衫。",
-      "sounding": "衣",
+      "prompt": "盤捲成圈、帶翠綠菱紋同吐細紅舌嘅光滑陶瓷無腳長條爬蟲。",
+      "sounding": "蛇",
       "show_sounding": false,
       "hotspot": {
-        "left": 58.0,
-        "top": 6.0,
-        "width": 22.0,
-        "height": 42.0,
+        "left": 32.6,
+        "top": 73.0,
+        "width": 14.1,
+        "height": 23.0,
         "unit": "percent"
       },
       "on_correct": "next_prompt"
@@ -52,14 +52,14 @@
     {
       "id": "p3",
       "order": 3,
-      "prompt": "一條黃黑間紋、身軀彎曲嘅蛇。",
-      "sounding": "蛇",
+      "prompt": "圓滾滾嫩粉紅色、配扁圓雙孔鼻同捲尾嘅光滑陶瓷小家畜擺設。",
+      "sounding": "豬",
       "show_sounding": false,
       "hotspot": {
-        "left": 70.0,
-        "top": 25.0,
-        "width": 24.0,
-        "height": 33.0,
+        "left": 53.6,
+        "top": 68.4,
+        "width": 16.0,
+        "height": 26.4,
         "unit": "percent"
       },
       "on_correct": "next_prompt"
@@ -67,29 +67,14 @@
     {
       "id": "p4",
       "order": 4,
-      "prompt": "一根淺灰直立石柱。",
-      "sounding": "柱",
+      "prompt": "表面帶深直坑紋、頂部連彎曲深綠果蒂嘅圓扁亮橙色大瓜。",
+      "sounding": "南",
       "show_sounding": false,
       "hotspot": {
-        "left": 74.0,
-        "top": 15.0,
-        "width": 24.0,
-        "height": 75.0,
-        "unit": "percent"
-      },
-      "on_correct": "next_prompt"
-    },
-    {
-      "id": "p5",
-      "order": 5,
-      "prompt": "石柱腳露出一隻尖銳白牙。",
-      "sounding": "牙",
-      "show_sounding": false,
-      "hotspot": {
-        "left": 72.0,
-        "top": 80.0,
-        "width": 16.0,
-        "height": 16.0,
+        "left": 69.8,
+        "top": 56.2,
+        "width": 17.1,
+        "height": 30.7,
         "unit": "percent"
       },
       "on_correct": "next_question"

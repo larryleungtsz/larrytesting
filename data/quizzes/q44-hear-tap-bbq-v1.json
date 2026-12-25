@@ -23,43 +23,43 @@
   "items": [
     {
       "n": 1,
-      "file": "audio/bbq/q44/bbq/clip01_0twwb9ja.mp3",
-      "sentence": "身近なバーベキューを例に、電熱について…",
-      "mixed_sentence": "用身邊嘅バーベキュー做例子，講吓熱傳導…",
-      "valid_file_start": 1.02,
-      "valid_file_end": 2.38
+      "file": "audio/bbq/q44/bbq/clip01_bignobleman.mp3",
+      "sentence": "答えはビーチです。ビーチでバーベキューをしていました。",
+      "mixed_sentence": "答案係海灘。當時喺海灘嗰度バーベキュー緊。",
+      "valid_file_start": 3.465,
+      "valid_file_end": 4.5
     },
     {
       "n": 2,
-      "file": "audio/bbq/q44/bbq/clip02_vqnyocso.mp3",
-      "sentence": "（牛の前足を）丸々1本仕入れたバーベキューイベントでございます。こちらもなかなかですね",
-      "mixed_sentence": "成隻入貨嘅バーベキュー活動嚟㗎。呢個都幾…",
-      "valid_file_start": 1.09,
-      "valid_file_end": 1.96
+      "file": "audio/bbq/q44/bbq/clip02_ishibakuzou.mp3",
+      "sentence": "夏期実習の報告会を兼ねた交流会としてバーベキューが行われてます。",
+      "mixed_sentence": "作為結合暑期實習報告會嘅交流活動，會舉辦バーベキュー。",
+      "valid_file_start": 3.465,
+      "valid_file_end": 4.48
     },
     {
       "n": 3,
-      "file": "audio/bbq/q44/bbq/clip03_dtscxnxj.mp3",
-      "sentence": "（牛の）前足を1本仕入れたバーベキューイベント第2回でございます",
-      "mixed_sentence": "入咗成隻前腿嘅バーベキュー活動第 2 回嚟㗎",
-      "valid_file_start": 1.12,
-      "valid_file_end": 2.085
+      "file": "audio/bbq/q44/bbq/clip03_oreomo.mp3",
+      "sentence": "夏はバーベキューするし、例えばハロウィンはハロウィンパーティーしたわけよ。",
+      "mixed_sentence": "夏天又會去バーベキュー，好似萬聖節咁就開萬聖節派對㗎嘛。",
+      "valid_file_start": 0.695,
+      "valid_file_end": 1.86
     },
     {
       "n": 4,
-      "file": "audio/bbq/q44/bbq/clip04_zuatgxc3.mp3",
-      "sentence": "この島とかね、船で渡って学生たちとバーベキューしに行ったりとかしたことあるけど",
-      "mixed_sentence": "呢啲島呀，坐船過去同啲學生一齊去バーベキュー都試過，不過…",
-      "valid_file_start": 2.94,
-      "valid_file_end": 3.835
+      "file": "audio/bbq/q44/bbq/clip04_hoshitokujira.mp3",
+      "sentence": "飼い犬たちとやったバーベキューのどっちか。",
+      "mixed_sentence": "同班愛犬一齊搞嘅バーベキュー，兩樣之中嘅其中一樣。",
+      "valid_file_start": 1.395,
+      "valid_file_end": 2.37
     },
     {
       "n": 5,
-      "file": "audio/bbq/q44/bbq/clip05_9r7gulck.mp3",
-      "sentence": "…やられてて、そのね、年に1回、夏季実習の報告会を兼ねた交流会としてバーベキューが行われています。",
-      "mixed_sentence": "…搞緊，嗰個呢，每年一次，作為兼做夏季實習報告會嘅交流會，會搞バーベキュー。",
-      "valid_file_start": 5.86,
-      "valid_file_end": 7.26
+      "file": "audio/bbq/q44/bbq/clip05_ishi.mp3",
+      "sentence": "個人的には花見とかバーベキュー、あとは新幹線の中とか、海とかでのビールは、まあOKかなって思ってるんですけど。",
+      "mixed_sentence": "我個人嚟講就覺得賞花呀、バーベキュー呀，仲有喺新幹線入面或者海邊飲啤酒，都算係OK嘅。",
+      "valid_file_start": 2.02,
+      "valid_file_end": 3.07
     }
   ]
 }

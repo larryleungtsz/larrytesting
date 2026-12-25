@@ -5,7 +5,7 @@
   "level": 1,
   "variant": 1,
   "sentence": "ある意味 大切な商談でもあるんだ",
-  "cloze_sentence": "呢單係___商談，唔好遲到。",
+  "cloze_sentence": "聽日有一場___會議，我今晚要早啲準備好啲資料。",
   "spoken_target": "大切な",
   "chunk": {
     "id": 2,
@@ -17,7 +17,7 @@
     {
       "page": 1,
       "kind": "cloze_prompt_and_record",
-      "cloze_sentence": "呢單係___商談，唔好遲到。",
+      "cloze_sentence": "聽日有一場___會議，我今晚要早啲準備好啲資料。",
       "instruction": "請讀出上面空位嘅日文"
     }
   ]

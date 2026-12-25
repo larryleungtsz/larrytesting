@@ -13,7 +13,7 @@
     "roman": "tadano",
     "show_on_question": false
   },
-  "correct": "撻打糯",
+  "correct": "塔蛋腦",
   "distractor_count": 3,
   "distractor_pool": [
     {
@@ -47,14 +47,14 @@
       "slide": 1,
       "type": "sounding_object_description",
       "instruction": "",
-      "text": "金黃蛋撻旁企黑色打氣筒，筒頂載住沾粉白糯米飯糰。",
+      "text": "古銅色鏤空網格尖頂迷你高架模型腳側，緊貼裂開鋸齒口承住亮黃球心嘅純白橢圓硬殼，旁邊再緊挨粉紅曲折溝紋兩瓣立體器官模型。",
       "button": "已經記好"
     },
     {
       "slide": 2,
       "type": "sounding_split_choice",
       "instruction": "揀番啱既諧音",
-      "correct": "撻打糯",
+      "correct": "塔蛋腦",
       "choice_count": 4,
       "distractor_count": 3,
       "shuffle": true,

@@ -33,9 +33,9 @@
       "correct_pool": [
         {
           "id": "E1",
-          "original_yue": "今日天氣好熱，記得出街帶水。",
-          "cleaned_yue": "天氣好熱，記得出街帶水。",
-          "display_yue": "____天氣好熱，記得出街帶水。",
+          "original_yue": "今日天氣咁好，不如一齊出去行下山啦。",
+          "cleaned_yue": "天氣咁好，不如一齊出去行下山啦。",
+          "display_yue": "____天氣咁好，不如一齊出去行下山啦。",
           "display_status": "ok",
           "blank_occurrences": 1,
           "blank_short": "今日",
@@ -45,9 +45,9 @@
         },
         {
           "id": "E2",
-          "original_yue": "今日我早走一陣，聽日先補。",
-          "cleaned_yue": "我早走一陣，聽日先補。",
-          "display_yue": "____我早走一陣，聽日先補。",
+          "original_yue": "今日唔使返工，我可以好好休息下。",
+          "cleaned_yue": "唔使返工，我可以好好休息下。",
+          "display_yue": "____唔使返工，我可以好好休息下。",
           "display_status": "ok",
           "blank_occurrences": 1,
           "blank_short": "今日",
@@ -57,9 +57,9 @@
         },
         {
           "id": "E3",
-          "original_yue": "今日係佢生日，我哋準備咗個蛋糕。",
-          "cleaned_yue": "係佢生日，我哋準備咗個蛋糕。",
-          "display_yue": "____係佢生日，我哋準備咗個蛋糕。",
+          "original_yue": "今日係佢生日，我哋特登訂咗個蛋糕慶祝。",
+          "cleaned_yue": "係佢生日，我哋特登訂咗個蛋糕慶祝。",
+          "display_yue": "____係佢生日，我哋特登訂咗個蛋糕慶祝。",
           "display_status": "ok",
           "blank_occurrences": 1,
           "blank_short": "今日",

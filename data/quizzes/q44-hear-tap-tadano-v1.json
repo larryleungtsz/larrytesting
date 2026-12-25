@@ -23,43 +23,43 @@
   "items": [
     {
       "n": 1,
-      "file": "audio/bbq/q44/tadano/clip01_gzrcbnmd.mp3",
-      "sentence": "ただの緊急報告ですが…",
-      "mixed_sentence": "ただの緊急報告啫，不過…",
-      "valid_file_start": 1.42,
-      "valid_file_end": 2.42
+      "file": "audio/bbq/q44/tadano/clip01_nori.mp3",
+      "sentence": "ちなみに、まあ何でも言葉で返せばいいという話ではありません。ただの連絡とか、まあ確認だけだったらスタンプで十分ですし。",
+      "mixed_sentence": "順帶一提，其實唔係話乜嘢都要用文字覆先得嘅。ただの聯絡或者確認嘅話，覆個貼圖已經夠晒喇。",
+      "valid_file_start": 3.845,
+      "valid_file_end": 4.71
     },
     {
       "n": 2,
-      "file": "audio/bbq/q44/tadano/clip02_45ybvvyw.mp3",
-      "sentence": "最初はただの防衛だ。傷つかないための鎧…",
-      "mixed_sentence": "一開始ただの防衛啫。係唔想受傷而築起嘅盔甲…",
-      "valid_file_start": 1.35,
-      "valid_file_end": 2.32
+      "file": "audio/bbq/q44/tadano/clip02_kon.mp3",
+      "sentence": "なんていうか、ただのタイマーじゃなくて、なんかもっと一緒に作業をしている、",
+      "mixed_sentence": "點講呢，唔係ただの計時器，而係更有種一齊做嘢嘅感覺。",
+      "valid_file_start": 0.565,
+      "valid_file_end": 1.395
     },
     {
       "n": 3,
-      "file": "audio/bbq/q44/tadano/clip03_weeyw54l.mp3",
-      "sentence": "この時期なんてただのお祭りとか祭日も…",
-      "mixed_sentence": "呢個時期ただの節日或者公眾假期都…",
-      "valid_file_start": 1.08,
-      "valid_file_end": 2.0
+      "file": "audio/bbq/q44/tadano/clip03_kurarin.mp3",
+      "sentence": "だから、まあ副業禁止だから動けませんっていうのはただの言い訳かなっていうふうに思いますね。",
+      "mixed_sentence": "所以話，話因為禁止副業所以郁唔到，我覺得呢個係ただの藉口囉。",
+      "valid_file_start": 2.825,
+      "valid_file_end": 3.715
     },
     {
       "n": 4,
-      "file": "audio/bbq/q44/tadano/clip04_pdnxojgu.mp3",
-      "sentence": "忘れてしまったらただのおじさんになっちゃったりとかね",
-      "mixed_sentence": "如果唔記得咗，就會變咗ただの大叔咁囉",
-      "valid_file_start": 1.07,
-      "valid_file_end": 1.975
+      "file": "audio/bbq/q44/tadano/clip04_karin.mp3",
+      "sentence": "うん、ただのいい人で終わらないんですよ。",
+      "mixed_sentence": "嗯，唔會淨係做一個ただの好人就算㗎嘛。",
+      "valid_file_start": 0.755,
+      "valid_file_end": 1.79
     },
     {
       "n": 5,
-      "file": "audio/bbq/q44/tadano/clip05_50-suzumiya-haruhi-the-disappearance.mp3",
-      "sentence": "…にですね。ただの人間には興味ありません。この中に…",
-      "mixed_sentence": "…呢。我對ただの人類冇興趣。呢度入面…",
-      "valid_file_start": 1.14,
-      "valid_file_end": 2.1
+      "file": "audio/bbq/q44/tadano/clip05_yaoyasan.mp3",
+      "sentence": "ゆず七味ね。ただの七味じゃなくて、ゆずが入った七味が売ってるんですけど。",
+      "mixed_sentence": "柚子七味粉呢，佢哋賣嘅唔係ただの七味粉，而係加咗柚子入去嘅七味粉嚟㗎。",
+      "valid_file_start": 0.92,
+      "valid_file_end": 1.7
     }
   ]
 }

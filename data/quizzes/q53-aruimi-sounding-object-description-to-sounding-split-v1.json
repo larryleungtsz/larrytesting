@@ -13,7 +13,7 @@
     "roman": "aruimi",
     "show_on_question": false
   },
-  "correct": "鴉路衣麵",
+  "correct": "啞螺耳咪",
   "distractor_count": 3,
   "distractor_pool": [
     {
@@ -37,14 +37,14 @@
       "slide": 1,
       "type": "sounding_object_description",
       "instruction": "",
-      "text": "黑羽毛尖嘴烏鴉企喺淺灰石板路中段，路旁掛住一件淺藍圓領薄布衫，衫下擺一碗冒煙幼麵。",
+      "text": "亮紫頭戴式聽音器、鮮紅六角包膠銀柄健身手舉鐵、米白珊瑚粉開口捲殼海貝同銀網球頭深黑柄手持收音器，由左至右並排擺喺前方桌面。",
       "button": "已經記好"
     },
     {
       "slide": 2,
       "type": "sounding_split_choice",
       "instruction": "揀番啱既諧音",
-      "correct": "鴉路衣麵",
+      "correct": "啞螺耳咪",
       "choice_count": 4,
       "distractor_count": 3,
       "shuffle": true,
