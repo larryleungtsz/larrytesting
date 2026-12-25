@@ -15,21 +15,21 @@
   "instruction": "請點圖中相應既物件",
   "image": "images/bbq/iika-combined.png",
   "image_size": {
-    "width": 1280,
-    "height": 720
+    "width": 1344,
+    "height": 756
   },
   "prompts": [
     {
       "id": "p1",
       "order": 1,
-      "prompt": "淺木色四腳細木椅",
-      "sounding": "椅",
+      "prompt": "帶銀色金屬彎勾嘅鮮藍色塑膠三角形掛衫架。",
+      "sounding": "衣",
       "show_sounding": false,
       "hotspot": {
-        "left": 30.0,
-        "top": 18.0,
-        "width": 48.0,
-        "height": 77.0,
+        "left": 23.0,
+        "top": 42.2,
+        "width": 33.2,
+        "height": 43.6,
         "unit": "percent"
       },
       "on_correct": "next_prompt"
@@ -37,14 +37,14 @@
     {
       "id": "p2",
       "order": 2,
-      "prompt": "淺藍圓領薄衫",
-      "sounding": "衣",
+      "prompt": "淋滿紅番茄肉醬同綠葉嘅一碟金黃長條幼麵。",
+      "sounding": "意",
       "show_sounding": false,
       "hotspot": {
-        "left": 38.0,
-        "top": 8.0,
-        "width": 34.0,
-        "height": 54.0,
+        "left": 31.3,
+        "top": 69.0,
+        "width": 37.5,
+        "height": 25.7,
         "unit": "percent"
       },
       "on_correct": "next_prompt"
@@ -52,14 +52,14 @@
     {
       "id": "p3",
       "order": 3,
-      "prompt": "紅心A紙牌",
+      "prompt": "對摺打開、入面彈出立體紅心嘅粉紅厚紙片。",
       "sounding": "卡",
       "show_sounding": false,
       "hotspot": {
-        "left": 58.0,
-        "top": 40.0,
-        "width": 10.0,
-        "height": 18.0,
+        "left": 56.6,
+        "top": 49.8,
+        "width": 18.9,
+        "height": 33.7,
         "unit": "percent"
       },
       "on_correct": "next_question"
