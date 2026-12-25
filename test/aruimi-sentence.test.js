@@ -86,7 +86,7 @@ assert.ok(q44t.items[0].file.indexOf('clip01_fujita.mp3') !== -1);
 
 const q6aruimi = JSON.parse(read('data/quizzes/sounding-aruimi-v1.json'));
 assert.strictEqual(q6aruimi.slides[1].correct, '啞螺耳咪');
-assert.deepStrictEqual(q6aruimi.slides[1].distractors, ['呔衣蛇柱牙', '梳烏蛋', '地摩鴉路蛋']);
+assert.deepStrictEqual(q6aruimi.slides[1].distractors, ['梯蛇豬南', '梳烏蛋', '地摩鴉路蛋']);
 
 const q6taisetsuna = JSON.parse(read('data/quizzes/sounding-taisetsuna-v1.json'));
 assert.strictEqual(q6taisetsuna.slides[1].correct, '梯蛇豬南');
@@ -131,8 +131,25 @@ assert.ok(read('index.html').indexOf('ある意味 大切な商談でもある�
 assert.ok(fs.existsSync(path.join(root, 'images/aruimi/aruimi-combined.png')));
 assert.ok(fs.existsSync(path.join(root, 'audio/aruimi/q33/demoarunda/cut01_hwh5ytaj.mp3')));
 assert.ok(read('data/quizzes/q51-aruimi-yifa-to-meaning-object-link-v1.json').indexOf('代表「') === -1);
-assert.ok(read('js/group.js').indexOf("ARUIMI_CACHE = '20261225aruimi'") !== -1);
-assert.ok(read('js/group.js').indexOf("TAISETSUNA_CACHE = '20261225taisetsuna'") !== -1);
+assert.ok(read('js/group.js').indexOf("ARUIMI_CACHE = '20261225sibaruimi'") !== -1);
+assert.ok(read('js/group.js').indexOf("TAISETSUNA_CACHE = '20261225sibtaisetsuna'") !== -1);
+assert.ok(read('js/group.js').indexOf("SHOUDAN_CACHE = '20261225sibshoudan'") !== -1);
+assert.ok(read('js/group.js').indexOf("DEMOARUNDA_CACHE = '20261225sibdemoarunda'") !== -1);
+
+const q51aruimi = JSON.parse(read('data/quizzes/q51-aruimi-yifa-to-meaning-object-link-v1.json'));
+assert.strictEqual(q51aruimi.pairs[1].left, '重要嘅');
+assert.strictEqual(q51aruimi.pairs[1].right, '木座古銅天平秤，左盤放純金磚重重墜低，右盤放白羽毛高翹。');
+assert.strictEqual(q51aruimi.pairs[2].left, '商談');
+assert.strictEqual(q51aruimi.pairs[2].right, '會議枱兩邊對坐，枱面文件同公事包。');
+const q51shoudan = JSON.parse(read('data/quizzes/q51-shoudan-yifa-to-meaning-object-link-v1.json'));
+assert.strictEqual(q51shoudan.pairs[0].right, '深灰木座上兩塊部分交疊嘅藍黃玻璃圓片，中間疊出翠綠區。');
+assert.strictEqual(q51shoudan.pairs[1].left, '重要嘅');
+assert.strictEqual(q51shoudan.pairs[2].left, '商談');
+assert.strictEqual(q51shoudan.pairs[2].right, '會議枱兩邊對坐，枱面文件同公事包。');
+const q52shoudan = JSON.parse(read('data/quizzes/q52-shoudan-sounding-short-to-sounding-split-link-v1.json'));
+assert.deepStrictEqual(q52shoudan.chunks[0].pieces.map(function (piece) { return piece.right; }), ['啞', '螺', '耳', '咪']);
+assert.deepStrictEqual(q52shoudan.chunks[1].pieces.map(function (piece) { return piece.right; }), ['梯', '蛇', '豬', '南']);
+assert.deepStrictEqual(q52shoudan.chunks[2].pieces.map(function (piece) { return piece.right; }), ['梳', '烏', '蛋']);
 assert.ok(fs.existsSync(path.join(root, 'audio/aruimi/q44/aruimi/clip01_chariderryu.mp3')));
 assert.ok(fs.existsSync(path.join(root, 'audio/aruimi/q33/taisetsuna/cut01_fujita.mp3')));
 

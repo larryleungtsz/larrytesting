@@ -258,19 +258,19 @@
         },
         {
           "id": "d1",
-          "text": "攤開向外肉色右手停胸前。",
+          "text": "石膏半身雕像，右手兜喺耳背，左手面側豎起食指。",
           "correct": false,
           "role": "distractor"
         },
         {
           "id": "d2",
-          "text": "座枱日曆紅圈圈住「今日」。",
+          "text": "無字方格座枱月曆，前格劃灰交叉，緊接一格紅圈插紅頭針。",
           "correct": false,
           "role": "distractor"
         },
         {
           "id": "d3",
-          "text": "灰白素色無圖案細紙盒。",
+          "text": "木托盤三隻陶瓷杯，左右鑲金戴皇冠，正中紅杯墊放全素純白杯。",
           "correct": false,
           "role": "distractor"
         }

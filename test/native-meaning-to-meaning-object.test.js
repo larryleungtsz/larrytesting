@@ -302,7 +302,7 @@ test('極く Q47 stays on disk and off the practice group beside ある Q33', fu
   assert.ok(read('js/app.js').indexOf('data/manifest.json?v=20261223v2') !== -1);
   assert.ok(read('js/group.js').indexOf("file.indexOf('q47-goku-native-meaning-to-meaning-object-') !== -1") !== -1);
   assert.ok(read('js/group.js').indexOf("return '?v=" + CACHE + "'") !== -1);
-  assert.ok(read('group.html').indexOf('js/group.js?v=20261225five') !== -1);
+  assert.ok(read('group.html').indexOf('js/group.js?v=20261225sib') !== -1);
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261224aruimi') !== -1);
   assert.ok(read('index.html').indexOf('js/app.js?v=20261224aruimi') !== -1);
   assert.ok(read('js/group.js').indexOf("quiz.objective === 'native_meaning_to_meaning_object'") !== -1);

@@ -807,7 +807,7 @@
     return node;
   }
 
-  const IIKA_CACHE = '20261225iika';
+  const IIKA_CACHE = '20261225sibiika';
 
   function replacedIikaAsset(url) {
     const value = String(url || '');
@@ -844,13 +844,15 @@
     return node;
   }
 
-  const TADANO_CACHE = '20261225tadano';
-  const BBQ_CHUNK_CACHE = '20261225bbqchunk';
-  const JANAIZO_CACHE = '20261225janaizo';
-  const ARUIMI_CACHE = '20261225aruimi';
-  const TAISETSUNA_CACHE = '20261225taisetsuna';
-  const MINNA_CACHE = '20261225minna';
-  const KYOUWA_CACHE = '20261225kyouwa';
+  const TADANO_CACHE = '20261225sibtadano';
+  const BBQ_CHUNK_CACHE = '20261225sibbbqchunk';
+  const JANAIZO_CACHE = '20261225sibjanaizo';
+  const ARUIMI_CACHE = '20261225sibaruimi';
+  const TAISETSUNA_CACHE = '20261225sibtaisetsuna';
+  const MINNA_CACHE = '20261225sibminna';
+  const KYOUWA_CACHE = '20261225sibkyouwa';
+  const SHOUDAN_CACHE = '20261225sibshoudan';
+  const DEMOARUNDA_CACHE = '20261225sibdemoarunda';
 
   function replacedFiveChunkAsset(url) {
     const value = String(url || '');
@@ -942,6 +944,8 @@
     if (file.indexOf('janaizo') !== -1) return '?v=' + JANAIZO_CACHE;
     if (file.indexOf('taisetsuna') !== -1) return '?v=' + TAISETSUNA_CACHE;
     if (file.indexOf('aruimi') !== -1) return '?v=' + ARUIMI_CACHE;
+    if (file.indexOf('shoudan') !== -1) return '?v=' + SHOUDAN_CACHE;
+    if (file.indexOf('demoarunda') !== -1) return '?v=' + DEMOARUNDA_CACHE;
     if (
       file.indexOf('-bbq-') !== -1 ||
       file.indexOf('meaning-object-bbq-') !== -1 ||

@@ -131,7 +131,7 @@ assert.strictEqual(q3tadano.slides[1].hotspot.points.length, 41);
 
 const q6tadano = JSON.parse(read('data/quizzes/sounding-tadano-v1.json'));
 assert.strictEqual(q6tadano.slides[1].correct, '塔蛋腦');
-assert.deepStrictEqual(q6tadano.slides[1].distractors, ['椅衣卡', '麵銀梨', '橋烏蝦']);
+assert.deepStrictEqual(q6tadano.slides[1].distractors, ['衣意卡', '棉奶', '橋蛙']);
 
 const q6bbq = JSON.parse(read('data/quizzes/sounding-bbq-v1.json'));
 assert.strictEqual(q6bbq.slides[1].correct, '巴啤箍');
@@ -169,17 +169,42 @@ assert.strictEqual(q10.slides[0].audio, 'audio/bbq/q10/iika-L1-L2-L3.mp3');
 const q6 = JSON.parse(read('data/quizzes/sounding-iika-v1.json'));
 assert.strictEqual(q6.slides[1].distractors.length, 3);
 assert.strictEqual(q6.slides[1].correct, '衣意卡');
-assert.deepStrictEqual(q6.slides[1].distractors, ['麵銀梨', '橋烏蝦', '撻打糯']);
+assert.deepStrictEqual(q6.slides[1].distractors, ['棉奶', '橋蛙', '塔蛋腦']);
 assert.ok(q6.slides[1].distractors.indexOf('衣意卡') === -1);
 
 const groupJs = read('js/group.js');
 assert.ok(groupJs.indexOf("if (file.indexOf('iika') !== -1) return '?v=' + IIKA_CACHE;") !== -1);
-assert.ok(groupJs.indexOf("IIKA_CACHE = '20261225iika'") !== -1);
-assert.ok(groupJs.indexOf("MINNA_CACHE = '20261225minna'") !== -1);
-assert.ok(groupJs.indexOf("KYOUWA_CACHE = '20261225kyouwa'") !== -1);
-assert.ok(groupJs.indexOf("TADANO_CACHE = '20261225tadano'") !== -1);
-assert.ok(groupJs.indexOf("BBQ_CHUNK_CACHE = '20261225bbqchunk'") !== -1);
-assert.ok(groupJs.indexOf("JANAIZO_CACHE = '20261225janaizo'") !== -1);
+assert.ok(groupJs.indexOf("IIKA_CACHE = '20261225sibiika'") !== -1);
+assert.ok(groupJs.indexOf("MINNA_CACHE = '20261225sibminna'") !== -1);
+assert.ok(groupJs.indexOf("KYOUWA_CACHE = '20261225sibkyouwa'") !== -1);
+assert.ok(groupJs.indexOf("TADANO_CACHE = '20261225sibtadano'") !== -1);
+assert.ok(groupJs.indexOf("BBQ_CHUNK_CACHE = '20261225sibbbqchunk'") !== -1);
+assert.ok(groupJs.indexOf("JANAIZO_CACHE = '20261225sibjanaizo'") !== -1);
+
+const q51tadano = JSON.parse(read('data/quizzes/q51-tadano-yifa-to-meaning-object-link-v1.json'));
+assert.deepStrictEqual(
+  q51tadano.pairs.map(function (pair) { return [pair.id, pair.left, pair.right]; }),
+  [
+    ['iika', '聽好呀', '石膏半身雕像，右手兜喺耳背，左手面側豎起食指。'],
+    ['minna', '大家', '深木圓座上六個彩色木雕小人，手拖手圍成一個圓圈。'],
+    ['kyouwa', '今日', '無字方格座枱月曆，前格劃灰交叉，緊接一格紅圈插紅頭針。'],
+    ['tadano', '普通', '木托盤三隻陶瓷杯，左右鑲金戴皇冠，正中紅杯墊放全素純白杯。'],
+    ['bbq', '燒烤', '黑圓摺腳炭爐，紅炭銀網上烤住金黃雞翼同彩椒肉串。'],
+    ['janaizo', '唔係㗎', '啞黑底托鮮紅圓環斜槓無字禁止牌，頂部裝亮紅圓頂警示燈。'],
+  ]
+);
+const q51iika = JSON.parse(read('data/quizzes/q51-iika-yifa-to-meaning-object-link-v1.json'));
+assert.strictEqual(q51iika.pairs[0].left, '聽好呀');
+assert.strictEqual(q51iika.pairs[3].left, '普通');
+assert.strictEqual(q51iika.pairs[5].left, '唔係㗎');
+const q52tadano = JSON.parse(read('data/quizzes/q52-tadano-sounding-short-to-sounding-split-link-v1.json'));
+assert.deepStrictEqual(
+  q52tadano.chunks.map(function (chunk) { return chunk.pieces.map(function (piece) { return piece.right; }); }),
+  [['衣', '意', '卡'], ['棉', '奶'], ['橋', '蛙'], ['塔', '蛋', '腦'], ['巴', '啤', '箍'], ['榨', '泥', '座']]
+);
+const q52iika = JSON.parse(read('data/quizzes/q52-iika-sounding-short-to-sounding-split-link-v1.json'));
+assert.deepStrictEqual(q52iika.chunks[0].pieces.map(function (piece) { return piece.right; }), ['衣', '意', '卡']);
+assert.deepStrictEqual(q52iika.chunks[1].pieces.map(function (piece) { return piece.right; }), ['棉', '奶']);
 [
   'meaning-object-tadano-v1.json',
   'sounding-tadano-v1.json',

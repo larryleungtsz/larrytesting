@@ -79,27 +79,27 @@
       },
       "distractors": [
         {
-          "cleaned_yue": "呢單係商談，唔好遲到。",
-          "original_yue": "呢單係重要商談，唔好遲到。",
-          "display_yue": "呢單係____商談，唔好遲到。",
+          "cleaned_yue": "聽日有一場會議，我今晚要早啲準備好啲資料。",
+          "original_yue": "聽日有一場重要嘅會議，我今晚要早啲準備好啲資料。",
+          "display_yue": "聽日有一場____會議，我今晚要早啲準備好啲資料。",
           "source_chunk": "大切な",
-          "source_yifa": "重要",
+          "source_yifa": "重要嘅",
           "source_eid": "taisetsuna-E1"
         },
         {
-          "cleaned_yue": "對佢嚟講，家人比乜都。",
-          "original_yue": "對佢嚟講，家人比乜都重要。",
-          "display_yue": "對佢嚟講，家人比乜都____。",
+          "cleaned_yue": "呢個係一個決定，你最好同屋企人商量清楚先。",
+          "original_yue": "呢個係一個重要嘅決定，你最好同屋企人商量清楚先。",
+          "display_yue": "呢個係一個____決定，你最好同屋企人商量清楚先。",
           "source_chunk": "大切な",
-          "source_yifa": "重要",
+          "source_yifa": "重要嘅",
           "source_eid": "taisetsuna-E2"
         },
         {
-          "cleaned_yue": "今次會議討論緊幾個決定。",
-          "original_yue": "今次會議討論緊幾個重要決定。",
-          "display_yue": "今次會議討論緊幾個____決定。",
+          "cleaned_yue": "呢份合約入面寫住好多條款，簽名之前一定要睇清楚。",
+          "original_yue": "呢份合約入面寫住好多重要嘅條款，簽名之前一定要睇清楚。",
+          "display_yue": "呢份合約入面寫住好多____條款，簽名之前一定要睇清楚。",
           "source_chunk": "大切な",
-          "source_yifa": "重要",
+          "source_yifa": "重要嘅",
           "source_eid": "taisetsuna-E3"
         },
         {
@@ -153,27 +153,27 @@
       ],
       "distractor_pool": [
         {
-          "cleaned_yue": "呢單係商談，唔好遲到。",
-          "original_yue": "呢單係重要商談，唔好遲到。",
-          "display_yue": "呢單係____商談，唔好遲到。",
+          "cleaned_yue": "聽日有一場會議，我今晚要早啲準備好啲資料。",
+          "original_yue": "聽日有一場重要嘅會議，我今晚要早啲準備好啲資料。",
+          "display_yue": "聽日有一場____會議，我今晚要早啲準備好啲資料。",
           "source_chunk": "大切な",
-          "source_yifa": "重要",
+          "source_yifa": "重要嘅",
           "source_eid": "taisetsuna-E1"
         },
         {
-          "cleaned_yue": "對佢嚟講，家人比乜都。",
-          "original_yue": "對佢嚟講，家人比乜都重要。",
-          "display_yue": "對佢嚟講，家人比乜都____。",
+          "cleaned_yue": "呢個係一個決定，你最好同屋企人商量清楚先。",
+          "original_yue": "呢個係一個重要嘅決定，你最好同屋企人商量清楚先。",
+          "display_yue": "呢個係一個____決定，你最好同屋企人商量清楚先。",
           "source_chunk": "大切な",
-          "source_yifa": "重要",
+          "source_yifa": "重要嘅",
           "source_eid": "taisetsuna-E2"
         },
         {
-          "cleaned_yue": "今次會議討論緊幾個決定。",
-          "original_yue": "今次會議討論緊幾個重要決定。",
-          "display_yue": "今次會議討論緊幾個____決定。",
+          "cleaned_yue": "呢份合約入面寫住好多條款，簽名之前一定要睇清楚。",
+          "original_yue": "呢份合約入面寫住好多重要嘅條款，簽名之前一定要睇清楚。",
+          "display_yue": "呢份合約入面寫住好多____條款，簽名之前一定要睇清楚。",
           "source_chunk": "大切な",
-          "source_yifa": "重要",
+          "source_yifa": "重要嘅",
           "source_eid": "taisetsuna-E3"
         },
         {

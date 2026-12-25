@@ -79,51 +79,51 @@
       },
       "distractors": [
         {
-          "cleaned_yue": "，呢份工都算幾有挑戰性。",
-          "original_yue": "某程度上，呢份工都算幾有挑戰性。",
-          "display_yue": "____，呢份工都算幾有挑戰性。",
+          "cleaned_yue": "，呢次聚餐都算係一次好重要嘅交流機會。",
+          "original_yue": "某程度上，呢次聚餐都算係一次好重要嘅交流機會。",
+          "display_yue": "____，呢次聚餐都算係一次好重要嘅交流機會。",
           "source_chunk": "ある意味",
           "source_yifa": "某程度上",
           "source_eid": "aruimi-E1"
         },
         {
-          "cleaned_yue": "佢講得啱，不過細節仲要再核。",
-          "original_yue": "某程度上佢講得啱，不過細節仲要再核。",
-          "display_yue": "____佢講得啱，不過細節仲要再核。",
+          "cleaned_yue": "佢講嘅嘢都幾有道理，唔可以話佢完全錯晒。",
+          "original_yue": "佢講嘅嘢某程度上都幾有道理，唔可以話佢完全錯晒。",
+          "display_yue": "佢講嘅嘢____都幾有道理，唔可以話佢完全錯晒。",
           "source_chunk": "ある意味",
           "source_yifa": "某程度上",
           "source_eid": "aruimi-E2"
         },
         {
-          "cleaned_yue": "呢次比賽係熱身，唔好太緊張。",
-          "original_yue": "呢次比賽某程度上係熱身，唔好太緊張。",
-          "display_yue": "呢次比賽____係熱身，唔好太緊張。",
+          "cleaned_yue": "呢場比賽輸咗，反而令我哋學到更加多嘢。",
+          "original_yue": "呢場比賽輸咗，某程度上反而令我哋學到更加多嘢。",
+          "display_yue": "呢場比賽輸咗，____反而令我哋學到更加多嘢。",
           "source_chunk": "ある意味",
           "source_yifa": "某程度上",
           "source_eid": "aruimi-E3"
         },
         {
-          "cleaned_yue": "呢單係商談，唔好遲到。",
-          "original_yue": "呢單係重要商談，唔好遲到。",
-          "display_yue": "呢單係____商談，唔好遲到。",
+          "cleaned_yue": "聽日有一場會議，我今晚要早啲準備好啲資料。",
+          "original_yue": "聽日有一場重要嘅會議，我今晚要早啲準備好啲資料。",
+          "display_yue": "聽日有一場____會議，我今晚要早啲準備好啲資料。",
           "source_chunk": "大切な",
-          "source_yifa": "重要",
+          "source_yifa": "重要嘅",
           "source_eid": "taisetsuna-E1"
         },
         {
-          "cleaned_yue": "對佢嚟講，家人比乜都。",
-          "original_yue": "對佢嚟講，家人比乜都重要。",
-          "display_yue": "對佢嚟講，家人比乜都____。",
+          "cleaned_yue": "呢個係一個決定，你最好同屋企人商量清楚先。",
+          "original_yue": "呢個係一個重要嘅決定，你最好同屋企人商量清楚先。",
+          "display_yue": "呢個係一個____決定，你最好同屋企人商量清楚先。",
           "source_chunk": "大切な",
-          "source_yifa": "重要",
+          "source_yifa": "重要嘅",
           "source_eid": "taisetsuna-E2"
         },
         {
-          "cleaned_yue": "今次會議討論緊幾個決定。",
-          "original_yue": "今次會議討論緊幾個重要決定。",
-          "display_yue": "今次會議討論緊幾個____決定。",
+          "cleaned_yue": "呢份合約入面寫住好多條款，簽名之前一定要睇清楚。",
+          "original_yue": "呢份合約入面寫住好多重要嘅條款，簽名之前一定要睇清楚。",
+          "display_yue": "呢份合約入面寫住好多____條款，簽名之前一定要睇清楚。",
           "source_chunk": "大切な",
-          "source_yifa": "重要",
+          "source_yifa": "重要嘅",
           "source_eid": "taisetsuna-E3"
         },
         {
@@ -201,51 +201,51 @@
       ],
       "distractor_pool": [
         {
-          "cleaned_yue": "，呢份工都算幾有挑戰性。",
-          "original_yue": "某程度上，呢份工都算幾有挑戰性。",
-          "display_yue": "____，呢份工都算幾有挑戰性。",
+          "cleaned_yue": "，呢次聚餐都算係一次好重要嘅交流機會。",
+          "original_yue": "某程度上，呢次聚餐都算係一次好重要嘅交流機會。",
+          "display_yue": "____，呢次聚餐都算係一次好重要嘅交流機會。",
           "source_chunk": "ある意味",
           "source_yifa": "某程度上",
           "source_eid": "aruimi-E1"
         },
         {
-          "cleaned_yue": "佢講得啱，不過細節仲要再核。",
-          "original_yue": "某程度上佢講得啱，不過細節仲要再核。",
-          "display_yue": "____佢講得啱，不過細節仲要再核。",
+          "cleaned_yue": "佢講嘅嘢都幾有道理，唔可以話佢完全錯晒。",
+          "original_yue": "佢講嘅嘢某程度上都幾有道理，唔可以話佢完全錯晒。",
+          "display_yue": "佢講嘅嘢____都幾有道理，唔可以話佢完全錯晒。",
           "source_chunk": "ある意味",
           "source_yifa": "某程度上",
           "source_eid": "aruimi-E2"
         },
         {
-          "cleaned_yue": "呢次比賽係熱身，唔好太緊張。",
-          "original_yue": "呢次比賽某程度上係熱身，唔好太緊張。",
-          "display_yue": "呢次比賽____係熱身，唔好太緊張。",
+          "cleaned_yue": "呢場比賽輸咗，反而令我哋學到更加多嘢。",
+          "original_yue": "呢場比賽輸咗，某程度上反而令我哋學到更加多嘢。",
+          "display_yue": "呢場比賽輸咗，____反而令我哋學到更加多嘢。",
           "source_chunk": "ある意味",
           "source_yifa": "某程度上",
           "source_eid": "aruimi-E3"
         },
         {
-          "cleaned_yue": "呢單係商談，唔好遲到。",
-          "original_yue": "呢單係重要商談，唔好遲到。",
-          "display_yue": "呢單係____商談，唔好遲到。",
+          "cleaned_yue": "聽日有一場會議，我今晚要早啲準備好啲資料。",
+          "original_yue": "聽日有一場重要嘅會議，我今晚要早啲準備好啲資料。",
+          "display_yue": "聽日有一場____會議，我今晚要早啲準備好啲資料。",
           "source_chunk": "大切な",
-          "source_yifa": "重要",
+          "source_yifa": "重要嘅",
           "source_eid": "taisetsuna-E1"
         },
         {
-          "cleaned_yue": "對佢嚟講，家人比乜都。",
-          "original_yue": "對佢嚟講，家人比乜都重要。",
-          "display_yue": "對佢嚟講，家人比乜都____。",
+          "cleaned_yue": "呢個係一個決定，你最好同屋企人商量清楚先。",
+          "original_yue": "呢個係一個重要嘅決定，你最好同屋企人商量清楚先。",
+          "display_yue": "呢個係一個____決定，你最好同屋企人商量清楚先。",
           "source_chunk": "大切な",
-          "source_yifa": "重要",
+          "source_yifa": "重要嘅",
           "source_eid": "taisetsuna-E2"
         },
         {
-          "cleaned_yue": "今次會議討論緊幾個決定。",
-          "original_yue": "今次會議討論緊幾個重要決定。",
-          "display_yue": "今次會議討論緊幾個____決定。",
+          "cleaned_yue": "呢份合約入面寫住好多條款，簽名之前一定要睇清楚。",
+          "original_yue": "呢份合約入面寫住好多重要嘅條款，簽名之前一定要睇清楚。",
+          "display_yue": "呢份合約入面寫住好多____條款，簽名之前一定要睇清楚。",
           "source_chunk": "大切な",
-          "source_yifa": "重要",
+          "source_yifa": "重要嘅",
           "source_eid": "taisetsuna-E3"
         },
         {

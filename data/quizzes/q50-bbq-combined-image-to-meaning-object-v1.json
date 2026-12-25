@@ -294,19 +294,19 @@
         },
         {
           "id": "d1",
-          "text": "攤開向外肉色右手停胸前。",
+          "text": "石膏半身雕像，右手兜喺耳背，左手面側豎起食指。",
           "correct": false,
           "role": "distractor"
         },
         {
           "id": "d2",
-          "text": "圓木餐枱圍六隻同款木椅。",
+          "text": "深木圓座上六個彩色木雕小人，手拖手圍成一個圓圈。",
           "correct": false,
           "role": "distractor"
         },
         {
           "id": "d3",
-          "text": "座枱日曆紅圈圈住「今日」。",
+          "text": "無字方格座枱月曆，前格劃灰交叉，緊接一格紅圈插紅頭針。",
           "correct": false,
           "role": "distractor"
         }
