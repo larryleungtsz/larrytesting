@@ -1,0 +1,240 @@
+{
+  "quiz_id": "q50-tsukuno-combined-image-to-meaning-object-v1",
+  "objective": "combined_image_to_meaning_object",
+  "q_number": "Q50",
+  "title": "combined image → 意思物件",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あそこっすね ちょっと 着くの 早かったですかね",
+  "chunk": {
+    "id": 2,
+    "text": "着くの",
+    "name": "着くの",
+    "roman": "tsukuno",
+    "show_on_question": false
+  },
+  "instruction": "請撳相關嘅概念",
+  "slides": [
+    {
+      "slide": 1,
+      "type": "palace_hotspot_preview",
+      "instruction": "",
+      "instruction_shown": false,
+      "image": "images/asokossune/tsukuno-combined.png",
+      "show_hotspot": true,
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            62.4,
+            10.3
+          ],
+          [
+            64.8,
+            10.8
+          ],
+          [
+            67.6,
+            15.2
+          ],
+          [
+            67.8,
+            28.7
+          ],
+          [
+            72.2,
+            27.2
+          ],
+          [
+            70.9,
+            25.4
+          ],
+          [
+            71.0,
+            22.8
+          ],
+          [
+            71.8,
+            21.3
+          ],
+          [
+            74.6,
+            21.4
+          ],
+          [
+            76.9,
+            24.7
+          ],
+          [
+            79.2,
+            24.2
+          ],
+          [
+            80.0,
+            25.7
+          ],
+          [
+            79.9,
+            27.8
+          ],
+          [
+            82.4,
+            32.5
+          ],
+          [
+            83.4,
+            32.3
+          ],
+          [
+            84.6,
+            34.5
+          ],
+          [
+            94.2,
+            41.1
+          ],
+          [
+            95.0,
+            43.7
+          ],
+          [
+            94.9,
+            45.8
+          ],
+          [
+            93.8,
+            47.8
+          ],
+          [
+            30.0,
+            71.8
+          ],
+          [
+            10.8,
+            59.8
+          ],
+          [
+            10.0,
+            60.7
+          ],
+          [
+            6.3,
+            56.2
+          ],
+          [
+            6.2,
+            49.9
+          ],
+          [
+            7.4,
+            45.9
+          ],
+          [
+            19.3,
+            42.3
+          ],
+          [
+            19.0,
+            39.8
+          ],
+          [
+            20.1,
+            38.4
+          ],
+          [
+            19.7,
+            23.1
+          ],
+          [
+            21.2,
+            19.4
+          ],
+          [
+            27.5,
+            18.0
+          ],
+          [
+            28.6,
+            16.8
+          ],
+          [
+            30.1,
+            17.5
+          ],
+          [
+            48.2,
+            13.5
+          ],
+          [
+            49.0,
+            12.4
+          ],
+          [
+            52.4,
+            12.7
+          ]
+        ]
+      },
+      "button": "已記住張圖"
+    },
+    {
+      "slide": 2,
+      "type": "concept_bubbles",
+      "instruction": "請撳相關嘅概念",
+      "shuffle": true,
+      "bubbles": [
+        {
+          "id": "b1",
+          "text": "鐵軌盡頭嘅紅白相間終點止衝擋",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "着くの",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "b2",
+          "text": "停定喺淺沙色石月台旁嘅小火車廂",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "着くの",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "b3",
+          "text": "火車廂側面雙扇車門向兩側打開",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "着くの",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "b4",
+          "text": "橙毛衣小人拎藍旅行袋踏上月台",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "着くの",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "d1",
+          "text": "圓木座左邊黃外套小人指向遠處紅頂木亭，身旁灰背心小人順勢望過去。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d2",
+          "text": "胡桃木座小店捲閘未開，門口圓枱仲反轉擺住兩張木椅，黃衫小人抬腕睇錶托下巴歪頭。",
+          "correct": false,
+          "role": "distractor"
+        }
+      ],
+      "correct_texts": [
+        "鐵軌盡頭嘅紅白相間終點止衝擋",
+        "停定喺淺沙色石月台旁嘅小火車廂",
+        "火車廂側面雙扇車門向兩側打開",
+        "橙毛衣小人拎藍旅行袋踏上月台"
+      ]
+    }
+  ]
+}

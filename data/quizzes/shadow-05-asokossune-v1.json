@@ -1,0 +1,22 @@
+{
+  "quiz_id": "shadow-05-asokossune-v1",
+  "objective": "tone_shadowing_05",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あそこっすね ちょっと 着くの 早かったですかね",
+  "chunk": {
+    "id": 1,
+    "text": "あそこっすね"
+  },
+  "slides": [
+    {
+      "type": "audio_shadow",
+      "instruction": "請聽 0.5× 詞塊示範，然後開始錄音跟讀。",
+      "audio": "audio/asokossune/asokossune/chunk-asokossune.mp3",
+      "rate": 0.5
+    }
+  ],
+  "feedback": {
+    "on_complete": "pass"
+  }
+}

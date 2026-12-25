@@ -1,0 +1,49 @@
+{
+  "quiz_id": "q53-tsukuno-sounding-object-description-to-sounding-split-v1",
+  "objective": "sounding_object_description_to_sounding_split",
+  "q_number": "Q53",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あそこっすね ちょっと 着くの 早かったですかね",
+  "passage_slug": "asokossune-chotto-tsukuno-hayakattadesukane",
+  "chunk": {
+    "id": 2,
+    "text": "着くの",
+    "name": "着くの",
+    "roman": "tsukuno",
+    "show_on_question": false
+  },
+  "correct": "廚古老",
+  "distractor_count": 3,
+  "distractor_pool": [
+    {
+      "chunk": "あそこっすね",
+      "chunk_id": 1,
+      "text": "牙梳高樹鈕"
+    },
+    {
+      "chunk": "早かったですかね",
+      "chunk_id": 3,
+      "text": "蝦椰鴿打碟書咖奶"
+    }
+  ],
+  "slides": [
+    {
+      "slide": 1,
+      "type": "sounding_object_description",
+      "instruction": "",
+      "text": "純白高身百褶圓頂高帽頭飾、紅啡木身銀弦白碼中式橫臥彈撥樂器同淺灰陶瓷粉紅大耳捲尾迷你動物擺設，由左至右排喺前方桌面。",
+      "button": "已經記好"
+    },
+    {
+      "slide": 2,
+      "type": "sounding_split_choice",
+      "instruction": "揀番啱既諧音",
+      "correct": "廚古老",
+      "choice_count": 4,
+      "distractor_count": 3,
+      "shuffle": true,
+      "fail_message": "唔啱"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "quiz_id": "q56-hayakattadesukane-listen-sounding-pieces-combined-image-v1",
+  "objective": "listen_sounding_pieces_combined_image",
+  "q_number": "Q56",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あそこっすね ちょっと 着くの 早かったですかね",
+  "passage_slug": "asokossune-chotto-tsukuno-hayakattadesukane",
+  "chunk": {
+    "id": 3,
+    "text": "早かったですかね",
+    "name": "早かったですかね",
+    "roman": "hayakattadesukane",
+    "show_on_question": false
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/asokossune/hayakattadesukane/chunk-hayakattadesukane.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "slide": 2,
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "蝦椰鴿打碟書咖奶",
+      "distractors": [
+        "牙梳高樹鈕",
+        "廚古老"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 3,
+      "type": "sounding_piece",
+      "pieces": [
+        "蝦",
+        "椰",
+        "鴿",
+        "打",
+        "碟",
+        "書",
+        "咖",
+        "奶"
+      ],
+      "options": [
+        "鮮橙紅色彎身熟透帶尾扇同節紋外殼嘅海產甲殼食物模型。",
+        "深啡色表面佈滿粗纖維絨毛嘅橢圓硬殼熱帶大果實。",
+        "淺灰身軀配黑翅紋同翠綠亮澤頸羽嘅企立陶瓷鳥類擺設。",
+        "拉絲黃銅造、翻開頂蓋露出銀色防風罩嘅長方金屬點火器具。",
+        "純白亮釉配寶藍邊飾、微斜立於小木托上嘅圓形扁平瓷盤。",
+        "墨綠粗布硬殼精裝、配米白厚頁邊且直立擺放嘅無字厚冊。",
+        "純白小瓷杯盛滿深啡色熱飲配淺啡泡沫，旁放幾粒深烘烤豆。",
+        "透明圓柱容器裝滿乳白液體，配薰衣草紫蓋環同琥珀色軟膠嘴。"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 4,
+      "type": "select_image",
+      "instruction": "揀啱圖",
+      "correct": "images/asokossune/hayakattadesukane-combined.png",
+      "distractors": [
+        "images/aruimi/aruimi-combined.png",
+        "images/aruimi/taisetsuna-combined.png",
+        "images/aruimi/shoudan-combined.png",
+        "images/aruimi/demoarunda-combined.png",
+        "images/nanoni/nanoni-combined.png",
+        "images/nanoni/tsuretekichattansuka-combined.png",
+        "images/bbq/iika-combined.png",
+        "images/bbq/minna-combined.png",
+        "images/bbq/kyouwa-combined.png",
+        "images/chuusha/chuushajou-kara-combined.png",
+        "images/chuusha/kekkou-combined.png",
+        "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/goku-combined-v1.jpeg",
+        "images/asokossune/asokossune-combined.png",
+        "images/asokossune/tsukuno-combined.png"
+      ],
+      "shuffle": true,
+      "submit_button": false
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

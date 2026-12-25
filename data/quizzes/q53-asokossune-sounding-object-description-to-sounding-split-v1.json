@@ -1,0 +1,49 @@
+{
+  "quiz_id": "q53-asokossune-sounding-object-description-to-sounding-split-v1",
+  "objective": "sounding_object_description_to_sounding_split",
+  "q_number": "Q53",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あそこっすね ちょっと 着くの 早かったですかね",
+  "passage_slug": "asokossune-chotto-tsukuno-hayakattadesukane",
+  "chunk": {
+    "id": 1,
+    "text": "あそこっすね",
+    "name": "あそこっすね",
+    "roman": "asokossune",
+    "show_on_question": false
+  },
+  "correct": "牙梳高樹鈕",
+  "distractor_count": 3,
+  "distractor_pool": [
+    {
+      "chunk": "着くの",
+      "chunk_id": 2,
+      "text": "廚古老"
+    },
+    {
+      "chunk": "早かったですかね",
+      "chunk_id": 3,
+      "text": "蝦椰鴿打碟書咖奶"
+    }
+  ],
+  "slides": [
+    {
+      "slide": 1,
+      "type": "sounding_object_description",
+      "instruction": "",
+      "text": "純白陶瓷大臼齒模型、淺琥珀闊齒木質理髮用具、亮紅漆皮尖頭細長跟女裝單隻鞋履、粗陶盆翠綠針葉迷你盆景同深寶藍四孔厚圓縫衣配件，由左至右排喺前方桌面。",
+      "button": "已經記好"
+    },
+    {
+      "slide": 2,
+      "type": "sounding_split_choice",
+      "instruction": "揀番啱既諧音",
+      "correct": "牙梳高樹鈕",
+      "choice_count": 4,
+      "distractor_count": 3,
+      "shuffle": true,
+      "fail_message": "唔啱"
+    }
+  ]
+}

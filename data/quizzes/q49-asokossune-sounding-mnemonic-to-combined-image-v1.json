@@ -1,0 +1,101 @@
+{
+  "quiz_id": "q49-asokossune-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あそこっすね ちょっと 着くの 早かったですかね",
+  "chunk": {
+    "id": 1,
+    "text": "あそこっすね",
+    "name": "あそこっすね",
+    "roman": "asokossune",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/asokossune/asokossune-combined.png",
+  "image_size": {
+    "width": 1344,
+    "height": 756
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "純白亮釉陶瓷造、頂面圓潤帶淺溝配底部三隻圓腳嘅大臼齒模型。",
+      "sounding": "牙",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 5.7,
+        "top": 56.5,
+        "width": 12.3,
+        "height": 31.5,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "淺琥珀色拋光木質造、弧形厚背配一排整齊闊齒嘅理髮用具。",
+      "sounding": "梳",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 19.3,
+        "top": 65.5,
+        "width": 21.2,
+        "height": 21.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "亮紅漆皮造、尖頭細幼長鞋跟、優雅弧形鞋身嘅女裝單隻鞋履。",
+      "sounding": "高",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 42.0,
+        "top": 58.1,
+        "width": 21.7,
+        "height": 28.4,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p4",
+      "order": 4,
+      "prompt": "淺啡粗陶矮盆入面種住、啡色彎曲粗幹配層層翠綠針葉冠嘅迷你盆景。",
+      "sounding": "樹",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 63.3,
+        "top": 54.0,
+        "width": 17.8,
+        "height": 33.2,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p5",
+      "order": 5,
+      "prompt": "深寶藍厚身圓形、中央帶四個圓形穿線細孔同微凸外邊嘅縫衣配件。",
+      "sounding": "鈕",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 81.5,
+        "top": 62.8,
+        "width": 13.0,
+        "height": 23.5,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

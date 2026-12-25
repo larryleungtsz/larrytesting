@@ -1,0 +1,26 @@
+{
+  "quiz_id": "q54-hayakattadesukane-sounding-mnemonic-to-spoken-japanese-v1",
+  "objective": "sounding_mnemonic_to_spoken_japanese",
+  "q_number": "Q54",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あそこっすね ちょっと 着くの 早かったですかね",
+  "passage_slug": "asokossune-chotto-tsukuno-hayakattadesukane",
+  "chunk": {
+    "id": 3,
+    "text": "早かったですかね",
+    "name": "早かったですかね",
+    "audio_url": "audio/asokossune/hayakattadesukane/chunk-hayakattadesukane.mp3"
+  },
+  "prompt": "蝦椰鴿打碟書咖奶",
+  "instruction": "請讀出對應既日文",
+  "spoken_target": "早かったですかね",
+  "pages": [
+    {
+      "page": 1,
+      "kind": "sounding_mnemonic_prompt_and_record",
+      "prompt": "蝦椰鴿打碟書咖奶",
+      "instruction": "請讀出對應既日文"
+    }
+  ]
+}

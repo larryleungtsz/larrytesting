@@ -1,0 +1,26 @@
+{
+  "quiz_id": "q54-tsukuno-sounding-mnemonic-to-spoken-japanese-v1",
+  "objective": "sounding_mnemonic_to_spoken_japanese",
+  "q_number": "Q54",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あそこっすね ちょっと 着くの 早かったですかね",
+  "passage_slug": "asokossune-chotto-tsukuno-hayakattadesukane",
+  "chunk": {
+    "id": 2,
+    "text": "着くの",
+    "name": "着くの",
+    "audio_url": "audio/asokossune/tsukuno/chunk-tsukuno.mp3"
+  },
+  "prompt": "廚古老",
+  "instruction": "請讀出對應既日文",
+  "spoken_target": "着くの",
+  "pages": [
+    {
+      "page": 1,
+      "kind": "sounding_mnemonic_prompt_and_record",
+      "prompt": "廚古老",
+      "instruction": "請讀出對應既日文"
+    }
+  ]
+}

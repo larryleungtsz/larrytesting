@@ -1,0 +1,28 @@
+{
+  "quiz_id": "example-listen-hayakattadesukane-v1",
+  "objective": "example_sentences_listening",
+  "q_number": "Q10",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あそこっすね ちょっと 着くの 早かったですかね",
+  "chunk": {
+    "id": 3,
+    "text": "早かったですかね"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽例句。",
+      "audio": "audio/asokossune/q10/hayakattadesukane-L1-L2-L3.mp3",
+      "self_check": true,
+      "l1": "1. 條街啲鋪頭仲未開門，我哋咁就出嚟，係咪早咗呢？\n2. 戲院門口仲未有人排隊，我哋今次過嚟係咪早咗呢？\n3. 個會仲有成個鐘先開始，我哋而家入會議室，係咪早咗呢？",
+      "gloss": "1. 條街啲鋪頭仲未開門，我哋咁就出嚟，係咪早咗呢？\n2. 戲院門口仲未有人排隊，我哋今次過嚟係咪早咗呢？\n3. 個會仲有成個鐘先開始，我哋而家入會議室，係咪早咗呢？"
+    }
+  ],
+  "feedback": {
+    "on_tick": "pass",
+    "on_cross": "retry"
+  },
+  "example_l1": "1. 條街啲鋪頭仲未開門，我哋咁就出嚟，係咪早咗呢？\n2. 戲院門口仲未有人排隊，我哋今次過嚟係咪早咗呢？\n3. 個會仲有成個鐘先開始，我哋而家入會議室，係咪早咗呢？",
+  "example_sentences": "1. 通りのお店はまだ開いていませんね、この時間に出てきたのは早かったですかね。\n2. 映画館の前にはまだ誰も並んでいませんね、来るのが早かったですかね。\n3. 会議が始まるまでまだ一時間もありますよ、今入るのは早かったですかね。"
+}

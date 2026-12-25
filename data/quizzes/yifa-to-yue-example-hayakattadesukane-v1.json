@@ -1,0 +1,182 @@
+{
+  "quiz_id": "yifa-to-yue-example-hayakattadesukane-v1",
+  "objective": "yifa_to_yue_example",
+  "q_number": "Q36",
+  "question_title": "譯法 → 揀返廣東話例子",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あそこっすね ちょっと 着くの 早かったですかね",
+  "chunk": {
+    "id": 3,
+    "text": "早かったですかね",
+    "name": "早かったですかね"
+  },
+  "item_spec": {
+    "prompt": "以下邊句例子啱",
+    "learner_facing_prompt": "以下邊句例子啱",
+    "grading": {
+      "on_fail_message": "情況不對",
+      "on_fail_allow_retry": true,
+      "on_fail_do_not_reveal_answers": true
+    }
+  },
+  "pages": [
+    {
+      "sense": "S1",
+      "sense_title": "早かったですかね",
+      "tid": "S1-T1",
+      "yifa_short": "係咪早咗呢",
+      "label": "譯法",
+      "correct_pool": [
+        {
+          "id": "E1",
+          "original_yue": "條街啲鋪頭仲未開門，我哋咁就出嚟，係咪早咗呢？",
+          "cleaned_yue": "條街啲鋪頭仲未開門，我哋咁就出嚟，？",
+          "display_yue": "條街啲鋪頭仲未開門，我哋咁就出嚟，____？",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "係咪早咗呢",
+          "blank_match_short": "係咪早咗呢",
+          "blank_mode": "literal",
+          "display_note": null
+        },
+        {
+          "id": "E2",
+          "original_yue": "戲院門口仲未有人排隊，我哋今次過嚟係咪早咗呢？",
+          "cleaned_yue": "戲院門口仲未有人排隊，我哋今次過嚟？",
+          "display_yue": "戲院門口仲未有人排隊，我哋今次過嚟____？",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "係咪早咗呢",
+          "blank_match_short": "係咪早咗呢",
+          "blank_mode": "literal",
+          "display_note": null
+        },
+        {
+          "id": "E3",
+          "original_yue": "個會仲有成個鐘先開始，我哋而家入會議室，係咪早咗呢？",
+          "cleaned_yue": "個會仲有成個鐘先開始，我哋而家入會議室，？",
+          "display_yue": "個會仲有成個鐘先開始，我哋而家入會議室，____？",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "係咪早咗呢",
+          "blank_match_short": "係咪早咗呢",
+          "blank_mode": "literal",
+          "display_note": null
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw_min": 1,
+        "draw_max": 3,
+        "draw_range": [
+          1,
+          2,
+          3
+        ],
+        "from_pool_size": 3,
+        "locked": false
+      },
+      "distractors": [
+        {
+          "cleaned_yue": "前面掛住紅色燈籠嗰間拉麵鋪，，唔使再行過龍喇。",
+          "original_yue": "前面掛住紅色燈籠嗰間拉麵鋪，係嗰度喎，唔使再行過龍喇。",
+          "display_yue": "前面掛住紅色燈籠嗰間拉麵鋪，____，唔使再行過龍喇。",
+          "source_chunk": "あそこっすね",
+          "source_yifa": "係嗰度喎",
+          "source_eid": "asokossune-E1"
+        },
+        {
+          "cleaned_yue": "睇返手機個地圖，對面馬路轉角棟白色大樓，，行過去兩分鐘就到。",
+          "original_yue": "睇返手機個地圖，對面馬路轉角棟白色大樓，係嗰度喎，行過去兩分鐘就到。",
+          "display_yue": "睇返手機個地圖，對面馬路轉角棟白色大樓，____，行過去兩分鐘就到。",
+          "source_chunk": "あそこっすね",
+          "source_yifa": "係嗰度喎",
+          "source_eid": "asokossune-E2"
+        },
+        {
+          "cleaned_yue": "你睇前面停滿晒車個大草坪，，大家都已經到齊等緊我哋喇。",
+          "original_yue": "你睇前面停滿晒車個大草坪，係嗰度喎，大家都已經到齊等緊我哋喇。",
+          "display_yue": "你睇前面停滿晒車個大草坪，____，大家都已經到齊等緊我哋喇。",
+          "source_chunk": "あそこっすね",
+          "source_yifa": "係嗰度喎",
+          "source_eid": "asokossune-E3"
+        },
+        {
+          "cleaned_yue": "條路今日完全冇塞車，我哋比原定早咗成廿分鐘。",
+          "original_yue": "條路今日完全冇塞車，我哋到達比原定早咗成廿分鐘。",
+          "display_yue": "條路今日完全冇塞車，我哋____比原定早咗成廿分鐘。",
+          "source_chunk": "着くの",
+          "source_yifa": "到達",
+          "source_eid": "tsukuno-E1"
+        },
+        {
+          "cleaned_yue": "出面落緊大雨，佢哋應該會比約好嘅時間遲少少。",
+          "original_yue": "出面落緊大雨，佢哋到達應該會比約好嘅時間遲少少。",
+          "display_yue": "出面落緊大雨，佢哋____應該會比約好嘅時間遲少少。",
+          "source_chunk": "着くの",
+          "source_yifa": "到達",
+          "source_eid": "tsukuno-E2"
+        },
+        {
+          "cleaned_yue": "間餐廳仲未開門，我哋今次真係太早喇，不如喺附近行陣先。",
+          "original_yue": "間餐廳仲未開門，我哋今次到達真係太早喇，不如喺附近行陣先。",
+          "display_yue": "間餐廳仲未開門，我哋今次____真係太早喇，不如喺附近行陣先。",
+          "source_chunk": "着くの",
+          "source_yifa": "到達",
+          "source_eid": "tsukuno-E3"
+        }
+      ],
+      "distractor_pool": [
+        {
+          "cleaned_yue": "前面掛住紅色燈籠嗰間拉麵鋪，，唔使再行過龍喇。",
+          "original_yue": "前面掛住紅色燈籠嗰間拉麵鋪，係嗰度喎，唔使再行過龍喇。",
+          "display_yue": "前面掛住紅色燈籠嗰間拉麵鋪，____，唔使再行過龍喇。",
+          "source_chunk": "あそこっすね",
+          "source_yifa": "係嗰度喎",
+          "source_eid": "asokossune-E1"
+        },
+        {
+          "cleaned_yue": "睇返手機個地圖，對面馬路轉角棟白色大樓，，行過去兩分鐘就到。",
+          "original_yue": "睇返手機個地圖，對面馬路轉角棟白色大樓，係嗰度喎，行過去兩分鐘就到。",
+          "display_yue": "睇返手機個地圖，對面馬路轉角棟白色大樓，____，行過去兩分鐘就到。",
+          "source_chunk": "あそこっすね",
+          "source_yifa": "係嗰度喎",
+          "source_eid": "asokossune-E2"
+        },
+        {
+          "cleaned_yue": "你睇前面停滿晒車個大草坪，，大家都已經到齊等緊我哋喇。",
+          "original_yue": "你睇前面停滿晒車個大草坪，係嗰度喎，大家都已經到齊等緊我哋喇。",
+          "display_yue": "你睇前面停滿晒車個大草坪，____，大家都已經到齊等緊我哋喇。",
+          "source_chunk": "あそこっすね",
+          "source_yifa": "係嗰度喎",
+          "source_eid": "asokossune-E3"
+        },
+        {
+          "cleaned_yue": "條路今日完全冇塞車，我哋比原定早咗成廿分鐘。",
+          "original_yue": "條路今日完全冇塞車，我哋到達比原定早咗成廿分鐘。",
+          "display_yue": "條路今日完全冇塞車，我哋____比原定早咗成廿分鐘。",
+          "source_chunk": "着くの",
+          "source_yifa": "到達",
+          "source_eid": "tsukuno-E1"
+        },
+        {
+          "cleaned_yue": "出面落緊大雨，佢哋應該會比約好嘅時間遲少少。",
+          "original_yue": "出面落緊大雨，佢哋到達應該會比約好嘅時間遲少少。",
+          "display_yue": "出面落緊大雨，佢哋____應該會比約好嘅時間遲少少。",
+          "source_chunk": "着くの",
+          "source_yifa": "到達",
+          "source_eid": "tsukuno-E2"
+        },
+        {
+          "cleaned_yue": "間餐廳仲未開門，我哋今次真係太早喇，不如喺附近行陣先。",
+          "original_yue": "間餐廳仲未開門，我哋今次到達真係太早喇，不如喺附近行陣先。",
+          "display_yue": "間餐廳仲未開門，我哋今次____真係太早喇，不如喺附近行陣先。",
+          "source_chunk": "着くの",
+          "source_yifa": "到達",
+          "source_eid": "tsukuno-E3"
+        }
+      ]
+    }
+  ]
+}

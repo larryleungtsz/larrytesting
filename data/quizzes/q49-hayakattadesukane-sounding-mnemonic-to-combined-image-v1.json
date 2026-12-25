@@ -1,0 +1,146 @@
+{
+  "quiz_id": "q49-hayakattadesukane-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あそこっすね ちょっと 着くの 早かったですかね",
+  "chunk": {
+    "id": 3,
+    "text": "早かったですかね",
+    "name": "早かったですかね",
+    "roman": "hayakattadesukane",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/asokossune/hayakattadesukane-combined.png",
+  "image_size": {
+    "width": 1344,
+    "height": 756
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "鮮橙紅色彎身熟透帶尾扇同節紋外殼嘅海產甲殼食物模型。",
+      "sounding": "蝦",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 4.0,
+        "top": 70.2,
+        "width": 12.1,
+        "height": 21.2,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "深啡色表面佈滿粗纖維絨毛嘅橢圓硬殼熱帶大果實。",
+      "sounding": "椰",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 15.2,
+        "top": 70.2,
+        "width": 11.8,
+        "height": 22.1,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "淺灰身軀配黑翅紋同翠綠亮澤頸羽嘅企立陶瓷鳥類擺設。",
+      "sounding": "鴿",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 26.0,
+        "top": 67.6,
+        "width": 13.3,
+        "height": 25.4,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p4",
+      "order": 4,
+      "prompt": "拉絲黃銅造、翻開頂蓋露出銀色防風罩嘅長方金屬點火器具。",
+      "sounding": "打",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 38.5,
+        "top": 69.8,
+        "width": 11.4,
+        "height": 22.2,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p5",
+      "order": 5,
+      "prompt": "純白亮釉配寶藍邊飾、微斜立於小木托上嘅圓形扁平瓷盤。",
+      "sounding": "碟",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 49.7,
+        "top": 64.8,
+        "width": 14.2,
+        "height": 27.1,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p6",
+      "order": 6,
+      "prompt": "墨綠粗布硬殼精裝、配米白厚頁邊且直立擺放嘅無字厚冊。",
+      "sounding": "書",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 63.5,
+        "top": 62.3,
+        "width": 12.4,
+        "height": 30.7,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p7",
+      "order": 7,
+      "prompt": "純白小瓷杯盛滿深啡色熱飲配淺啡泡沫，旁放幾粒深烘烤豆。",
+      "sounding": "咖",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 75.6,
+        "top": 74.1,
+        "width": 11.8,
+        "height": 19.2,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p8",
+      "order": 8,
+      "prompt": "透明圓柱容器裝滿乳白液體，配薰衣草紫蓋環同琥珀色軟膠嘴。",
+      "sounding": "奶",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 86.9,
+        "top": 59.5,
+        "width": 9.0,
+        "height": 33.2,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

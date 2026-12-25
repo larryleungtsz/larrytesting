@@ -1,0 +1,146 @@
+{
+  "quiz_id": "q52-asokossune-sounding-short-to-sounding-split-link-v1",
+  "objective": "sounding_short_to_sounding_split_link",
+  "q_number": "Q52",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あそこっすね ちょっと 着くの 早かったですかね",
+  "passage_slug": "asokossune-chotto-tsukuno-hayakattadesukane",
+  "chunk": {
+    "id": 1,
+    "text": "あそこっすね",
+    "name": "あそこっすね",
+    "roman": "asokossune",
+    "show_on_question": false
+  },
+  "instruction": "左邊連去右邊",
+  "submit_label": "提交",
+  "extra_chunk_counts": [
+    1,
+    2
+  ],
+  "sampling": {
+    "always_include_required": true,
+    "draw_from": "same_sentence_only",
+    "never_draw": [],
+    "include_every_piece_of_drawn_chunk": true,
+    "shuffle_columns": "independent"
+  },
+  "grading": {
+    "grade_on_submit_only": true,
+    "require_all_connected": true,
+    "one_to_one": true,
+    "on_wrong": "mark_wrong_lines_and_name_left",
+    "reveal_correct_pairing": false,
+    "on_correct": "next_question"
+  },
+  "chunks": [
+    {
+      "id": "asokossune",
+      "chunk": "あそこっすね",
+      "chunk_id": 1,
+      "required": true,
+      "never_draw": false,
+      "pieces": [
+        {
+          "id": "asokossune-1",
+          "left": "純白亮釉陶瓷造、頂面圓潤帶淺溝配底部三隻圓腳嘅大臼齒模型。",
+          "right": "牙"
+        },
+        {
+          "id": "asokossune-2",
+          "left": "淺琥珀色拋光木質造、弧形厚背配一排整齊闊齒嘅理髮用具。",
+          "right": "梳"
+        },
+        {
+          "id": "asokossune-3",
+          "left": "亮紅漆皮造、尖頭細幼長鞋跟、優雅弧形鞋身嘅女裝單隻鞋履。",
+          "right": "高"
+        },
+        {
+          "id": "asokossune-4",
+          "left": "淺啡粗陶矮盆入面種住、啡色彎曲粗幹配層層翠綠針葉冠嘅迷你盆景。",
+          "right": "樹"
+        },
+        {
+          "id": "asokossune-5",
+          "left": "深寶藍厚身圓形、中央帶四個圓形穿線細孔同微凸外邊嘅縫衣配件。",
+          "right": "鈕"
+        }
+      ]
+    },
+    {
+      "id": "tsukuno",
+      "chunk": "着くの",
+      "chunk_id": 2,
+      "required": false,
+      "never_draw": false,
+      "pieces": [
+        {
+          "id": "tsukuno-1",
+          "left": "純白厚棉布縫製、高身直褶配蓬鬆圓頂同寬身頭帶嘅白色高帽頭飾。",
+          "right": "廚"
+        },
+        {
+          "id": "tsukuno-2",
+          "left": "紅啡亮漆木造、弧形長箱配銀色琴弦同白色斜排琴碼嘅中式橫臥彈撥樂器。",
+          "right": "古"
+        },
+        {
+          "id": "tsukuno-3",
+          "left": "淺灰亮釉陶瓷造、尖鼻配粉紅大圓耳、黑圓眼同細長捲尾嘅迷你動物擺設。",
+          "right": "老"
+        }
+      ]
+    },
+    {
+      "id": "hayakattadesukane",
+      "chunk": "早かったですかね",
+      "chunk_id": 3,
+      "required": false,
+      "never_draw": false,
+      "pieces": [
+        {
+          "id": "hayakattadesukane-1",
+          "left": "鮮橙紅色彎身熟透帶尾扇同節紋外殼嘅海產甲殼食物模型。",
+          "right": "蝦"
+        },
+        {
+          "id": "hayakattadesukane-2",
+          "left": "深啡色表面佈滿粗纖維絨毛嘅橢圓硬殼熱帶大果實。",
+          "right": "椰"
+        },
+        {
+          "id": "hayakattadesukane-3",
+          "left": "淺灰身軀配黑翅紋同翠綠亮澤頸羽嘅企立陶瓷鳥類擺設。",
+          "right": "鴿"
+        },
+        {
+          "id": "hayakattadesukane-4",
+          "left": "拉絲黃銅造、翻開頂蓋露出銀色防風罩嘅長方金屬點火器具。",
+          "right": "打"
+        },
+        {
+          "id": "hayakattadesukane-5",
+          "left": "純白亮釉配寶藍邊飾、微斜立於小木托上嘅圓形扁平瓷盤。",
+          "right": "碟"
+        },
+        {
+          "id": "hayakattadesukane-6",
+          "left": "墨綠粗布硬殼精裝、配米白厚頁邊且直立擺放嘅無字厚冊。",
+          "right": "書"
+        },
+        {
+          "id": "hayakattadesukane-7",
+          "left": "純白小瓷杯盛滿深啡色熱飲配淺啡泡沫，旁放幾粒深烘烤豆。",
+          "right": "咖"
+        },
+        {
+          "id": "hayakattadesukane-8",
+          "left": "透明圓柱容器裝滿乳白液體，配薰衣草紫蓋環同琥珀色軟膠嘴。",
+          "right": "奶"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "quiz_id": "pronunciation-contrast-tsukuno-v1",
+  "objective": "pronunciation_contrast",
+  "q_number": "Q33",
+  "revision": "classification-one-slide-v1",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あそこっすね ちょっと 着くの 早かったですかね",
+  "chunk": {
+    "id": 2,
+    "text": "着くの",
+    "name": "着くの"
+  },
+  "confirmed_reading_types": [
+    "男聲",
+    "女聲"
+  ],
+  "reading_type_pools": {
+    "男聲": {
+      "reading_type": "男聲",
+      "clips": [
+        {
+          "clip_id": "cut01_kotetsu.mp3",
+          "passage_palace_url": "https://listen.style/p/kotetsu/cbg7wp8u",
+          "sentence_name": "えー、だいたいいつも家に着くのが、まあ7時ぐらいになっちゃうんで、",
+          "youtube_video_id": "cut01_kotetsu.mp3",
+          "file": "cut01_kotetsu.mp3",
+          "url": "audio/asokossune/q33/tsukuno/cut01_kotetsu.mp3"
+        },
+        {
+          "clip_id": "cut02_haken.mp3",
+          "passage_palace_url": "https://listen.style/p/haken-maru/o4fctto8",
+          "sentence_name": "無事にね、ちょっと家に帰りたいと思います。家に着くのはもう、6時前くらいかな、この様子だと。",
+          "youtube_video_id": "cut02_haken.mp3",
+          "file": "cut02_haken.mp3",
+          "url": "audio/asokossune/q33/tsukuno/cut02_haken.mp3"
+        },
+        {
+          "clip_id": "cut03_yarukinai.mp3",
+          "passage_palace_url": "https://listen.style/p/yarukinai-fm/motdjayt",
+          "sentence_name": "東京から行くってのはなくて。はい、はい、はい。で、めっちゃすぐ着くのよ。",
+          "youtube_video_id": "cut03_yarukinai.mp3",
+          "file": "cut03_yarukinai.mp3",
+          "url": "audio/asokossune/q33/tsukuno/cut03_yarukinai.mp3"
+        }
+      ]
+    },
+    "女聲": {
+      "reading_type": "女聲",
+      "clips": [
+        {
+          "clip_id": "cut04_momo.mp3",
+          "passage_palace_url": "https://listen.style/p/momo_ouchishigoto/hsvfnkmn",
+          "sentence_name": "あ、10分で着くの？え、だったら行こうかな。",
+          "youtube_video_id": "cut04_momo.mp3",
+          "file": "cut04_momo.mp3",
+          "url": "audio/asokossune/q33/tsukuno/cut04_momo.mp3"
+        },
+        {
+          "clip_id": "cut05_snack.mp3",
+          "passage_palace_url": "https://listen.style/p/snack_aitodoku/love-and-toxicity-friend-and-me",
+          "sentence_name": "フランスの初日の夜は着くのも遅いし、そんななんかかしこまったところレストラン予約しなくてもいいよねと思ってて、",
+          "youtube_video_id": "cut05_snack.mp3",
+          "file": "cut05_snack.mp3",
+          "url": "audio/asokossune/q33/tsukuno/cut05_snack.mp3"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "答啱！",
+    "slides": [
+      {
+        "id": "voice_gender",
+        "bins": [
+          {
+            "id": "male",
+            "label": "男聲"
+          },
+          {
+            "id": "female",
+            "label": "女聲"
+          }
+        ]
+      }
+    ],
+    "placements": {
+      "男聲": {
+        "voice_gender": "male"
+      },
+      "女聲": {
+        "voice_gender": "female"
+      }
+    }
+  }
+}
