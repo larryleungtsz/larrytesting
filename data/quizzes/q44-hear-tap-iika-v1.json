@@ -23,43 +23,43 @@
   "items": [
     {
       "n": 1,
-      "file": "audio/bbq/q44/iika/clip01_yt_0b7twNCAFtM.mp3",
-      "sentence": "いいか、うつ、よく聴いとけ。",
-      "mixed_sentence": "いいか，うつ，聽清楚喇。",
-      "valid_file_start": 1.08,
-      "valid_file_end": 2.19
+      "file": "audio/bbq/q44/iika/clip01_extradio.mp3",
+      "sentence": "いいか、よく聞け。今から言うことを実行しろ。",
+      "mixed_sentence": "いいか，留心聽住。而家我講嘅嘢你即刻去做。",
+      "valid_file_start": 0.6,
+      "valid_file_end": 1.56
     },
     {
       "n": 2,
-      "file": "audio/bbq/q44/iika/clip02_yt_ytBBcMwbpII.mp3",
-      "sentence": "いいかみんな、養成所に闇…",
-      "mixed_sentence": "いいか大家，養成所有黑幕…",
-      "valid_file_start": 0.68,
-      "valid_file_end": 1.521
+      "file": "audio/bbq/q44/iika/clip02_brrravooo.mp3",
+      "sentence": "いいか、よく聞け。私は一度も自分のことをハンドメイド作家と名乗ったことはないんじゃ。",
+      "mixed_sentence": "いいか，留心聽住。我一次都未曾自稱過自己係手作作家㗎。",
+      "valid_file_start": 0.325,
+      "valid_file_end": 1.36
     },
     {
       "n": 3,
-      "file": "audio/bbq/q44/iika/clip03_owlmvfgi.mp3",
-      "sentence": "いいか、よく聞け、私は一度も…",
-      "mixed_sentence": "いいか，聽清楚，我一次都未…",
-      "valid_file_start": 1.11,
-      "valid_file_end": 2.1
+      "file": "audio/bbq/q44/iika/clip03_chutsuma.mp3",
+      "sentence": "お父さんは、いいか、よく聞け息子と。",
+      "mixed_sentence": "爸爸就話，いいか，乖仔你留心聽住呀。",
+      "valid_file_start": 1.285,
+      "valid_file_end": 2.06
     },
     {
       "n": 4,
-      "file": "audio/bbq/q44/iika/clip04_kk5qtq50.mp3",
-      "sentence": "皆さんで消えるから大丈夫だ、そして、いいか、よく聞け、10代のクリエイター、そして20代まで生き残ったクリエイター",
-      "mixed_sentence": "大家一齊消失就冇事，然後いいか，聽清楚，十幾歲嘅創作者，同埋捱到二十幾歲嘅創作者",
-      "valid_file_start": 3.24,
-      "valid_file_end": 4.05
+      "file": "audio/bbq/q44/iika/clip04_prome.mp3",
+      "sentence": "俺がやり方を教えてやる。いいか、よーく聞いとけ。",
+      "mixed_sentence": "我教點樣做畀你聽。いいか，你同我好——好聽實喇。",
+      "valid_file_start": 1.72,
+      "valid_file_end": 2.6
     },
     {
       "n": 5,
-      "file": "audio/bbq/q44/iika/clip05_xnneiqpr.mp3",
-      "sentence": "お父さんの反応は正反対だったと。お父さんは「いいか、よく聞け、息子とカリフォルニアのあの高級住宅街で、日本人の見た目をしたお前が庭を手入れしていたら、論理的に確率的にどう考えてもそれは庭師だと思うよ」と言ってきたと。そして彼のお父さんが…",
-      "mixed_sentence": "話佢爸爸嘅反應完全相反。佢爸爸同個仔講：「いいか，聽清楚，喺加州嗰個高級住宅區，你一個日本人樣嘅人喺度整理緊花園，無論點樣理性、點樣計概率，都會覺得你係園丁。」之後佢爸爸…",
-      "valid_file_start": 3.43,
-      "valid_file_end": 4.22
+      "file": "audio/bbq/q44/iika/clip05_metagri.mp3",
+      "sentence": "僕は王道という言葉が好きだから悪い意味には絶対に使わない。いいか、覚えておくがいい。学問には王道しかない。",
+      "mixed_sentence": "我好鍾意「王道」呢個詞，所以絕對唔會用喺唔好嘅意思度。いいか，記住啦。做學問係得王道一條路㗎。",
+      "valid_file_start": 4.57,
+      "valid_file_end": 5.375
     }
   ]
 }

@@ -807,9 +807,47 @@
     return node;
   }
 
+  const IIKA_CACHE = '20261225iika';
+
+  function replacedIikaAsset(url) {
+    const value = String(url || '');
+    if (!value || value.indexOf('?') !== -1) return false;
+    return (
+      value.indexOf('audio/bbq/iika/') !== -1 ||
+      value.indexOf('audio/bbq/q10/iika-') !== -1 ||
+      value.indexOf('audio/bbq/q33/iika/') !== -1 ||
+      value.indexOf('audio/bbq/q44/iika/') !== -1 ||
+      value.indexOf('images/bbq/iika-combined.png') !== -1
+    );
+  }
+
+  function cacheBustReplacedIikaAssets(node) {
+    if (!node || typeof node !== 'object') return node;
+    if (Array.isArray(node)) {
+      for (let i = 0; i < node.length; i++) {
+        if (typeof node[i] === 'string' && replacedIikaAsset(node[i])) {
+          node[i] = node[i] + '?v=' + IIKA_CACHE;
+        } else {
+          cacheBustReplacedIikaAssets(node[i]);
+        }
+      }
+      return node;
+    }
+    Object.keys(node).forEach(function (key) {
+      const value = node[key];
+      if (typeof value === 'string' && replacedIikaAsset(value)) {
+        node[key] = value + '?v=' + IIKA_CACHE;
+      } else if (value && typeof value === 'object') {
+        cacheBustReplacedIikaAssets(value);
+      }
+    });
+    return node;
+  }
+
   function quizCacheQuery(meta) {
     const file = meta && meta.file ? String(meta.file) : '';
     if (file.indexOf('hanaretemasune') !== -1) return '?v=' + HANARETEMASUNE_CACHE;
+    if (file.indexOf('iika') !== -1) return '?v=' + IIKA_CACHE;
     if (
       file.indexOf('meaning-object-') !== -1 ||
       file.indexOf('q43-concept-bubbles-') !== -1 ||
@@ -929,9 +967,9 @@
     }
     const item = queue[0];
     if (activeSession && !item.fixture) activeSession.startQuiz(item.meta);
-    const quiz = cacheBustReplacedHanaretemasuneAssets(
+    const quiz = cacheBustReplacedIikaAssets(cacheBustReplacedHanaretemasuneAssets(
       item.quiz || await (await fetch(item.meta.file + quizCacheQuery(item.meta))).json()
-    );
+    ));
     showRunningTitle(quiz);
     if (document.body && document.body.classList) {
       if (quiz && quiz.objective === 'sounding_object_description_to_sounding_split') {
