@@ -5,7 +5,7 @@
   "level": 1,
   "variant": 1,
   "sentence": "いいか みんな今日はただのバーベキューじゃないぞ",
-  "cloze_sentence": "___天氣好熱，記得出街帶水。",
+  "cloze_sentence": "___天氣咁好，不如一齊出去行下山啦。",
   "spoken_target": "今日は",
   "chunk": {
     "id": 3,
@@ -17,7 +17,7 @@
     {
       "page": 1,
       "kind": "cloze_prompt_and_record",
-      "cloze_sentence": "___天氣好熱，記得出街帶水。",
+      "cloze_sentence": "___天氣咁好，不如一齊出去行下山啦。",
       "instruction": "請讀出上面空位嘅日文"
     }
   ]

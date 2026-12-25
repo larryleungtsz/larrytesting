@@ -15,21 +15,21 @@
   "instruction": "請點圖中相應既物件",
   "image": "images/aruimi/aruimi-combined.png",
   "image_size": {
-    "width": 1280,
-    "height": 720
+    "width": 1344,
+    "height": 756
   },
   "prompts": [
     {
       "id": "p1",
       "order": 1,
-      "prompt": "一隻企喺度、全身黑羽毛、尖嘴向側望嘅烏鴉。",
-      "sounding": "鴉",
+      "prompt": "兩端六角鮮紅包膠配銀色防滑握柄嘅單支健身手舉鐵。",
+      "sounding": "啞",
       "show_sounding": false,
       "hotspot": {
-        "left": 30.0,
-        "top": 22.0,
-        "width": 33.0,
-        "height": 56.0,
+        "left": 34.0,
+        "top": 67.5,
+        "width": 20.2,
+        "height": 24.1,
         "unit": "percent"
       },
       "on_correct": "next_prompt"
@@ -37,14 +37,14 @@
     {
       "id": "p2",
       "order": 2,
-      "prompt": "一截淺灰石板路，石面有淡淡水漬。",
-      "sounding": "路",
+      "prompt": "帶盤捲凸紋、尖頂同珊瑚粉開口嘅米白天然捲殼海貝。",
+      "sounding": "螺",
       "show_sounding": false,
       "hotspot": {
-        "left": 28.0,
-        "top": 68.0,
-        "width": 30.0,
-        "height": 24.0,
+        "left": 53.4,
+        "top": 67.0,
+        "width": 16.1,
+        "height": 20.8,
         "unit": "percent"
       },
       "on_correct": "next_prompt"
@@ -52,14 +52,14 @@
     {
       "id": "p3",
       "order": 3,
-      "prompt": "一件掛起、淺藍短袖圓領薄布衫。",
-      "sounding": "衣",
+      "prompt": "配厚軟墊圓罩同弧形頭帶嘅亮紫色頭戴式聽音器。",
+      "sounding": "耳",
       "show_sounding": false,
       "hotspot": {
-        "left": 58.0,
-        "top": 0.0,
-        "width": 24.0,
-        "height": 72.0,
+        "left": 11.3,
+        "top": 67.8,
+        "width": 22.6,
+        "height": 21.2,
         "unit": "percent"
       },
       "on_correct": "next_prompt"
@@ -67,14 +67,14 @@
     {
       "id": "p4",
       "order": 4,
-      "prompt": "一碗冒熱煙、幼條小麥麵，麵條捲喺白瓷碗入面。",
-      "sounding": "麵",
+      "prompt": "配銀色金屬網球頭同深黑圓柱握柄嘅經典手持收音器。",
+      "sounding": "咪",
       "show_sounding": false,
       "hotspot": {
-        "left": 72.0,
-        "top": 58.0,
-        "width": 24.0,
-        "height": 37.0,
+        "left": 69.4,
+        "top": 73.9,
+        "width": 19.4,
+        "height": 16.4,
         "unit": "percent"
       },
       "on_correct": "next_question"

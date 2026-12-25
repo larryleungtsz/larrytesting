@@ -23,43 +23,43 @@
   "items": [
     {
       "n": 1,
-      "file": "audio/bbq/q44/kyouwa/clip01_song-baby-can-ride-sadamu-first-child.mp3",
-      "sentence": "1日目はまぁ、あのー、今日はまだ全然っていう感じだった",
-      "mixed_sentence": "第一日嘛，嗰個，今日は仲係完全未…嘅感覺",
-      "valid_file_start": 1.98,
-      "valid_file_end": 2.82
+      "file": "audio/bbq/q44/kyouwa/clip01_karaage.mp3",
+      "sentence": "そうですね、今日はですね、2026年の振り返りをしようかなと思っています。",
+      "mixed_sentence": "係呀，今日は呢，我諗住同大家回顧下 2026 年嘅事。",
+      "valid_file_start": 0.735,
+      "valid_file_end": 1.505
     },
     {
       "n": 2,
-      "file": "audio/bbq/q44/kyouwa/clip02_us-inflation-slows-rate-hike-rare-earth.mp3",
-      "sentence": "あなたのもとに届きます。今日はそのつながりを一つずつ確かめていきます。そこ…",
-      "mixed_sentence": "會送到你手上。今日は會逐一確認嗰個連繫。嗰度…",
-      "valid_file_start": 1.34,
-      "valid_file_end": 2.04
+      "file": "audio/bbq/q44/kyouwa/clip02_botanic.mp3",
+      "sentence": "見応えがありそうな温室なので、今日はこちらをすごくね、楽しみにしていたんです。",
+      "mixed_sentence": "呢個溫室睇落好有睇頭，所以今日は我都好期待過嚟參觀㗎。",
+      "valid_file_start": 3.64,
+      "valid_file_end": 4.4
     },
     {
       "n": 3,
-      "file": "audio/bbq/q44/kyouwa/clip03_solidarity-or-copy-paste-postwar-worst-r.mp3",
-      "sentence": "評論の時間です。今日は2026年12月24日",
-      "mixed_sentence": "而家係評論時間。今日は係 2026 年 12 月 24 日",
-      "valid_file_start": 1.07,
-      "valid_file_end": 1.9
+      "file": "audio/bbq/q44/kyouwa/clip03_nagara.mp3",
+      "sentence": "はい、じゃあ今日はここまでです。",
+      "mixed_sentence": "好啦，咁今日は就講到呢度為止。",
+      "valid_file_start": 1.21,
+      "valid_file_end": 1.965
     },
     {
       "n": 4,
-      "file": "audio/bbq/q44/kyouwa/clip04_police-impersonation-fraud-1096-billion-.mp3",
-      "sentence": "…の最新ニュースの時間です。今日は2026年12月24日木曜日",
-      "mixed_sentence": "…而家係最新消息時間。今日は係 2026 年 12 月 24 日星期四",
-      "valid_file_start": 1.29,
-      "valid_file_end": 2.05
+      "file": "audio/bbq/q44/kyouwa/clip04_silqty.mp3",
+      "sentence": "さあ、今日は12月25日、クリスマスですね。",
+      "mixed_sentence": "好喇，今日は係 12 月 25 號聖誕節喎。",
+      "valid_file_start": 0.62,
+      "valid_file_end": 1.53
     },
     {
       "n": 5,
-      "file": "audio/bbq/q44/kyouwa/clip05_7khzoxwj.mp3",
-      "sentence": "で、今日はですね、なぜただ働きをするのか…",
-      "mixed_sentence": "咁，今日はね，點解要做白工呢…",
-      "valid_file_start": 0.69,
-      "valid_file_end": 1.7
+      "file": "audio/bbq/q44/kyouwa/clip05_hanzo.mp3",
+      "sentence": "ということで、え、今日はクリスマスイブなのかな。",
+      "mixed_sentence": "咁樣講起上嚟，嗯，今日は應該係平安夜係咪呀？",
+      "valid_file_start": 0.99,
+      "valid_file_end": 1.865
     }
   ]
 }

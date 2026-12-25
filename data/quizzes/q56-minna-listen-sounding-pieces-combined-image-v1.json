@@ -26,11 +26,11 @@
       "slide": 2,
       "type": "select_text",
       "instruction": "選出正確的諧音串。",
-      "correct": "麵銀梨",
+      "correct": "棉奶",
       "distractors": [
-        "椅衣卡",
-        "橋烏蝦",
-        "撻打糯"
+        "衣意卡",
+        "橋蛙",
+        "塔蛋腦"
       ],
       "shuffle": true
     },
@@ -38,14 +38,12 @@
       "slide": 3,
       "type": "sounding_piece",
       "pieces": [
-        "麵",
-        "銀",
-        "梨"
+        "棉",
+        "奶"
       ],
       "options": [
-        "熱煙幼麵",
-        "銀色圓幣",
-        "切開露白肉青黃梨"
+        "插喺幼木棍上、蓬鬆雲朵狀嘅粉紅白色拉絲糖球。",
+        "裝滿純白牛乳、頂配淺藍膠圈同矽膠吸嘴嘅透明膠樽。"
       ],
       "shuffle": true
     },

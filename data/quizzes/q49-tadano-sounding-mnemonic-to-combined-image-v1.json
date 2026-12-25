@@ -15,21 +15,21 @@
   "instruction": "請點圖中相應既物件",
   "image": "images/bbq/tadano-combined.png",
   "image_size": {
-    "width": 1280,
-    "height": 720
+    "width": 1344,
+    "height": 756
   },
   "prompts": [
     {
       "id": "p1",
       "order": 1,
-      "prompt": "金黃蛋撻",
-      "sounding": "撻",
+      "prompt": "四腳向上收窄、鏤空金屬網格尖頂嘅古銅色迷你高架地標模型。",
+      "sounding": "塔",
       "show_sounding": false,
       "hotspot": {
-        "left": 32.0,
-        "top": 58.0,
-        "width": 26.0,
-        "height": 30.0,
+        "left": 29.6,
+        "top": 34.6,
+        "width": 16.0,
+        "height": 55.2,
         "unit": "percent"
       },
       "on_correct": "next_prompt"
@@ -37,14 +37,14 @@
     {
       "id": "p2",
       "order": 2,
-      "prompt": "黑色打氣筒",
-      "sounding": "打",
+      "prompt": "裂開鋸齒口嘅純白光滑橢圓硬殼，入面承住圓潤亮黃色球心。",
+      "sounding": "蛋",
       "show_sounding": false,
       "hotspot": {
-        "left": 42.0,
-        "top": 8.0,
-        "width": 26.0,
-        "height": 70.0,
+        "left": 44.4,
+        "top": 67.4,
+        "width": 11.4,
+        "height": 21.4,
         "unit": "percent"
       },
       "on_correct": "next_prompt"
@@ -52,14 +52,14 @@
     {
       "id": "p3",
       "order": 3,
-      "prompt": "沾粉白糯米飯糰",
-      "sounding": "糯",
+      "prompt": "粉紅色表面佈滿曲折圓潤溝紋、分為左右兩瓣嘅立體器官模型。",
+      "sounding": "腦",
       "show_sounding": false,
       "hotspot": {
-        "left": 48.0,
-        "top": 5.0,
-        "width": 17.0,
-        "height": 17.0,
+        "left": 56.6,
+        "top": 62.0,
+        "width": 17.5,
+        "height": 25.6,
         "unit": "percent"
       },
       "on_correct": "next_question"

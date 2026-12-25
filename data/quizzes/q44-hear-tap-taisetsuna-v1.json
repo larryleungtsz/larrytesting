@@ -23,43 +23,43 @@
   "items": [
     {
       "n": 1,
-      "file": "audio/aruimi/q44/taisetsuna/clip01_vhkwe1yc.mp3",
-      "sentence": "今日は大切なことは何度でもっていうタイトル",
-      "mixed_sentence": "今日嘅題目係大切な嘢要講幾多次都得",
-      "valid_file_start": 1.04,
-      "valid_file_end": 2.36
+      "file": "audio/aruimi/q44/taisetsuna/clip01_fujita.mp3",
+      "sentence": "これも、ゆるく楽しく自分らしく生きるための大切な考え方だと思っています。",
+      "mixed_sentence": "呢個亦係令自己可以輕鬆開心、活出自我嘅大切な諗法嚟㗎。",
+      "valid_file_start": 3.185,
+      "valid_file_end": 4.205
     },
     {
       "n": 2,
-      "file": "audio/aruimi/q44/taisetsuna/clip02_zzg6w2r6.mp3",
-      "sentence": "大切な人がうまくいっていない時に",
-      "mixed_sentence": "大切な人唔順利嘅時候",
-      "valid_file_start": 0.78,
-      "valid_file_end": 2.22
+      "file": "audio/aruimi/q44/taisetsuna/clip02_flickr.mp3",
+      "sentence": "でも建てる前の段階ですね、やっぱね、計画段階で大切なことっていうのがあって、まあそれをお話ししていきたいと考えてます。",
+      "mixed_sentence": "不過喺起樓之前嗰個階段呢，始終喺計劃階段係有啲大切な嘢要留意，我就諗住同大家講下呢啲嘢。",
+      "valid_file_start": 2.86,
+      "valid_file_end": 3.76
     },
     {
       "n": 3,
-      "file": "audio/aruimi/q44/taisetsuna/clip03_ianjhmkf.mp3",
-      "sentence": "大切なものといえば",
-      "mixed_sentence": "講到大切な嘅嘢",
-      "valid_file_start": 0.8,
-      "valid_file_end": 2.72
+      "file": "audio/aruimi/q44/taisetsuna/clip03_sota.mp3",
+      "sentence": "でも、めっちゃ大切なことはちゃんと揃ってます。",
+      "mixed_sentence": "不過呢，勁大切な嘢其實已經齊晒㗎喇。",
+      "valid_file_start": 0.995,
+      "valid_file_end": 1.925
     },
     {
       "n": 4,
-      "file": "audio/aruimi/q44/taisetsuna/clip04_oqva8gkj.mp3",
-      "sentence": "大切なことは",
-      "mixed_sentence": "大切な嘅嘢係",
-      "valid_file_start": 0.94,
-      "valid_file_end": 2.32
+      "file": "audio/aruimi/q44/taisetsuna/clip04_irohalab.mp3",
+      "sentence": "自分にとって多分大切なことなんだと思うんですよね。",
+      "mixed_sentence": "對自己嚟講，呢樣應該係一件大切な事嚟㗎。",
+      "valid_file_start": 1.275,
+      "valid_file_end": 2.305
     },
     {
       "n": 5,
-      "file": "audio/aruimi/q44/taisetsuna/clip05_frfrqdcy.mp3",
-      "sentence": "ねえ 大切な人",
-      "mixed_sentence": "呢，大切な人",
-      "valid_file_start": 1.06,
-      "valid_file_end": 2.54
+      "file": "audio/aruimi/q44/taisetsuna/clip05_mica.mp3",
+      "sentence": "ま、これは、風邪とかっていうよりは、もう日常から大切なことだとは思うんですけど、",
+      "mixed_sentence": "嗱，呢樣嘢與其話係感冒嗰陣先理，不如話平時日常就已經係一件大切な事嚟㗎啦。",
+      "valid_file_start": 3.27,
+      "valid_file_end": 4.225
     }
   ]
 }

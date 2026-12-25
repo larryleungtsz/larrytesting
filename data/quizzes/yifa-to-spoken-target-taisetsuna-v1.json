@@ -12,13 +12,13 @@
     "audio_url": "audio/aruimi/taisetsuna/chunk-taisetsuna.mp3"
   },
   "yifa_short_name_pool": [
-    "重要"
+    "重要嘅"
   ],
   "confirmed_senses": [
     {
       "sense_id": "S1",
       "yifa_short_name_pool": [
-        "重要"
+        "重要嘅"
       ]
     }
   ]

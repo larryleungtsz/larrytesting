@@ -13,13 +13,13 @@
     "roman": "taisetsuna",
     "show_on_question": false
   },
-  "correct": "呔衣蛇柱牙",
+  "correct": "梯蛇豬南",
   "distractor_count": 3,
   "distractor_pool": [
     {
       "chunk": "ある意味",
       "chunk_id": 1,
-      "text": "鴉路衣麵"
+      "text": "啞螺耳咪"
     },
     {
       "chunk": "商談",
@@ -37,14 +37,14 @@
       "slide": 1,
       "type": "sounding_object_description",
       "instruction": "",
-      "text": "黑色圓形車呔企喺地，呔旁掛住一件淺藍圓領薄布衫，衫側一條黃黑間紋蛇繞住淺灰石柱，柱腳露出一隻尖銳白牙。",
+      "text": "鮮藍五級迷你塗漆攀爬架、翠綠菱紋吐紅舌陶瓷盤捲爬蟲、嫩粉扁鼻捲尾陶瓷小家畜同亮橙深直紋綠蒂大瓜，由左至右並排擺喺前方桌面。",
       "button": "已經記好"
     },
     {
       "slide": 2,
       "type": "sounding_split_choice",
       "instruction": "揀番啱既諧音",
-      "correct": "呔衣蛇柱牙",
+      "correct": "梯蛇豬南",
       "choice_count": 4,
       "distractor_count": 3,
       "shuffle": true,

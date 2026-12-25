@@ -13,33 +13,33 @@
     "roman": "bbq",
     "show_on_question": false
   },
-  "correct": "爸啤Q",
+  "correct": "巴啤箍",
   "distractor_count": 3,
   "distractor_pool": [
     {
       "chunk": "いいか",
       "chunk_id": 1,
-      "text": "椅衣卡"
+      "text": "衣意卡"
     },
     {
       "chunk": "みんな",
       "chunk_id": 2,
-      "text": "麵銀梨"
+      "text": "棉奶"
     },
     {
       "chunk": "今日は",
       "chunk_id": 3,
-      "text": "橋烏蝦"
+      "text": "橋蛙"
     },
     {
       "chunk": "ただの",
       "chunk_id": 4,
-      "text": "撻打糯"
+      "text": "塔蛋腦"
     },
     {
       "chunk": "じゃないぞ",
       "chunk_id": 6,
-      "text": "渣梨椅座"
+      "text": "榨泥座"
     }
   ],
   "slides": [
@@ -47,14 +47,14 @@
       "slide": 1,
       "type": "sounding_object_description",
       "instruction": "",
-      "text": "白裇衫黑框眼鏡爸爸公仔旁放黃身啤酒罐，罐頂企住鮮黃橙嘴小橡皮鴨。",
+      "text": "鮮紅無字迷你雙層載客車車頂架住馬蹄弧形帶細齒同蝴蝶結嘅鮮紫硬膠髮飾，車側緊貼裝滿金黃氣泡飲品同厚白泡嘅粗柄玻璃大杯。",
       "button": "已經記好"
     },
     {
       "slide": 2,
       "type": "sounding_split_choice",
       "instruction": "揀番啱既諧音",
-      "correct": "爸啤Q",
+      "correct": "巴啤箍",
       "choice_count": 4,
       "distractor_count": 3,
       "shuffle": true,

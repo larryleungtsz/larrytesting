@@ -13,33 +13,33 @@
     "roman": "janaizo",
     "show_on_question": false
   },
-  "correct": "渣梨椅座",
+  "correct": "榨泥座",
   "distractor_count": 3,
   "distractor_pool": [
     {
       "chunk": "いいか",
       "chunk_id": 1,
-      "text": "椅衣卡"
+      "text": "衣意卡"
     },
     {
       "chunk": "みんな",
       "chunk_id": 2,
-      "text": "麵銀梨"
+      "text": "棉奶"
     },
     {
       "chunk": "今日は",
       "chunk_id": 3,
-      "text": "橋烏蝦"
+      "text": "橋蛙"
     },
     {
       "chunk": "ただの",
       "chunk_id": 4,
-      "text": "撻打糯"
+      "text": "塔蛋腦"
     },
     {
       "chunk": "バーベキュー",
       "chunk_id": 5,
-      "text": "爸啤Q"
+      "text": "巴啤箍"
     }
   ],
   "slides": [
@@ -47,14 +47,14 @@
       "slide": 1,
       "type": "sounding_object_description",
       "instruction": "",
-      "text": "淺木細椅座面墊住深藍厚座墊，椅旁碟裝咖啡渣，右邊挨住切開青黃梨。",
+      "text": "雕花金框配寶藍絲絨墊嘅迷你高背皇室扶手椅前面，緊貼鮮黃直稜圓錐頭手動壓果器，同埋純白小瓷碟上嘅深啡濕潤園土丘。",
       "button": "已經記好"
     },
     {
       "slide": 2,
       "type": "sounding_split_choice",
       "instruction": "揀番啱既諧音",
-      "correct": "渣梨椅座",
+      "correct": "榨泥座",
       "choice_count": 4,
       "distractor_count": 3,
       "shuffle": true,

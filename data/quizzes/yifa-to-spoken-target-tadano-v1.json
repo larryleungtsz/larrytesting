@@ -12,13 +12,13 @@
     "audio_url": "audio/bbq/tadano/chunk-tadano.mp3"
   },
   "yifa_short_name_pool": [
-    "淨係普通"
+    "普通"
   ],
   "confirmed_senses": [
     {
       "sense_id": "S1",
       "yifa_short_name_pool": [
-        "淨係普通"
+        "普通"
       ]
     }
   ]

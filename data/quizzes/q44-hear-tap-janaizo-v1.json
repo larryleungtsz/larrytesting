@@ -23,43 +23,43 @@
   "items": [
     {
       "n": 1,
-      "file": "audio/bbq/q44/janaizo/clip01_yt_2M_i5NwSwPs.mp3",
-      "sentence": "普通の文字じゃないぞ。そうつぶやいたのは、アメリカのハーバー…",
-      "mixed_sentence": "普通嘅文字じゃないぞ。咁樣自言自語嘅，係美國嘅哈巴…",
-      "valid_file_start": 0.96,
-      "valid_file_end": 2.0
+      "file": "audio/bbq/q44/janaizo/clip01_mica.mp3",
+      "sentence": "いや、そんな名前じゃないぞみたいな言われ方ありません？",
+      "mixed_sentence": "唔係呀，你有冇試過俾人用「嗰個名じゃないぞ」呢種語氣講過呀？",
+      "valid_file_start": 0.845,
+      "valid_file_end": 1.775
     },
     {
       "n": 2,
-      "file": "audio/bbq/q44/janaizo/clip02_rjhls0c2.mp3",
-      "sentence": "まだまだこんなもんじゃないぞ、っていうふうに、もっともっとこう…",
-      "mixed_sentence": "仲差好遠じゃないぞ，咁樣，仲要再…",
-      "valid_file_start": 1.0,
-      "valid_file_end": 2.16
+      "file": "audio/bbq/q44/janaizo/clip02_reina.mp3",
+      "sentence": "自分はまだまだこんなもんじゃないぞっていうふうに、もっともっとこう豊かにとか向上していく。",
+      "mixed_sentence": "抱住「自己仲遠遠得呢啲程度じゃないぞ」咁樣嘅心態，不斷令自己變得更豐盛同進步。",
+      "valid_file_start": 1.77,
+      "valid_file_end": 2.815
     },
     {
       "n": 3,
-      "file": "audio/bbq/q44/janaizo/clip03_eESfk-Jhd7k_q44pad.mp3",
-      "sentence": "そんな奴らじゃないぞ",
-      "mixed_sentence": "我哋嗰種人じゃないぞ",
-      "valid_file_start": 0.965,
-      "valid_file_end": 2.14
+      "file": "audio/bbq/q44/janaizo/clip03_suichu.mp3",
+      "sentence": "なんかどうやらそうじゃないぞってなって、",
+      "mixed_sentence": "好似發覺「睇嚟係咁樣じゃないぞ」，跟住就……",
+      "valid_file_start": 1.275,
+      "valid_file_end": 2.345
     },
     {
       "n": 4,
-      "file": "audio/bbq/q44/janaizo/clip04_9azgouax.mp3",
-      "sentence": "この時にラジオ撮ってんじゃないぞ、というところもあるんですが",
-      "mixed_sentence": "呢個時候錄緊電台じゃないぞ，都有咁嘅情況，不過…",
-      "valid_file_start": 1.06,
-      "valid_file_end": 2.02
+      "file": "audio/bbq/q44/janaizo/clip04_entj.mp3",
+      "sentence": "そういう意味で、その、そんなめちゃくちゃ頑張ってることだけが偉いわけじゃないぞっていうところに。",
+      "mixed_sentence": "從呢個意思嚟講，即係話「淨係死命咁博先至算叻じゃないぞ」呢一點。",
+      "valid_file_start": 4.785,
+      "valid_file_end": 5.84
     },
     {
       "n": 5,
-      "file": "audio/bbq/q44/janaizo/clip05_advent2026-15.mp3",
-      "sentence": "…これはちょっとあんまり良い比喩じゃないぞと。一番致命的なのは…",
-      "mixed_sentence": "…呢個有啲幾好嘅比喩じゃないぞ。最致命嘅係…",
-      "valid_file_start": 1.04,
-      "valid_file_end": 2.08
+      "file": "audio/bbq/q44/janaizo/clip05_retup.mp3",
+      "sentence": "これはちょっと、あんまりいい比喩じゃないぞと。",
+      "mixed_sentence": "心諗「呢個似乎算係個好比喻じゃないぞ」咁樣。",
+      "valid_file_start": 3.44,
+      "valid_file_end": 4.405
     }
   ]
 }

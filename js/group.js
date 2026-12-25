@@ -807,7 +807,7 @@
     return node;
   }
 
-  const IIKA_CACHE = '20261225iika';
+  const IIKA_CACHE = '20261225sibiika';
 
   function replacedIikaAsset(url) {
     const value = String(url || '');
@@ -844,10 +844,120 @@
     return node;
   }
 
+  const TADANO_CACHE = '20261225sibtadano';
+  const BBQ_CHUNK_CACHE = '20261225sibbbqchunk';
+  const JANAIZO_CACHE = '20261225sibjanaizo';
+  const ARUIMI_CACHE = '20261225sibaruimi';
+  const TAISETSUNA_CACHE = '20261225sibtaisetsuna';
+  const MINNA_CACHE = '20261225sibminna';
+  const KYOUWA_CACHE = '20261225sibkyouwa';
+  const SHOUDAN_CACHE = '20261225sibshoudan';
+  const DEMOARUNDA_CACHE = '20261225sibdemoarunda';
+
+  function replacedFiveChunkAsset(url) {
+    const value = String(url || '');
+    if (!value || value.indexOf('?') !== -1) return '';
+    if (
+      value.indexOf('audio/bbq/tadano/') !== -1 ||
+      value.indexOf('audio/bbq/q10/tadano-') !== -1 ||
+      value.indexOf('audio/bbq/q33/tadano/') !== -1 ||
+      value.indexOf('audio/bbq/q44/tadano/') !== -1 ||
+      value.indexOf('images/bbq/tadano-combined.png') !== -1
+    ) return TADANO_CACHE;
+    if (
+      value.indexOf('audio/bbq/bbq/') !== -1 ||
+      value.indexOf('audio/bbq/q10/bbq-') !== -1 ||
+      value.indexOf('audio/bbq/q33/bbq/') !== -1 ||
+      value.indexOf('audio/bbq/q44/bbq/') !== -1 ||
+      value.indexOf('images/bbq/bbq-combined.png') !== -1
+    ) return BBQ_CHUNK_CACHE;
+    if (
+      value.indexOf('audio/bbq/janaizo/') !== -1 ||
+      value.indexOf('audio/bbq/q10/janaizo-') !== -1 ||
+      value.indexOf('audio/bbq/q33/janaizo/') !== -1 ||
+      value.indexOf('audio/bbq/q44/janaizo/') !== -1 ||
+      value.indexOf('images/bbq/janaizo-combined.png') !== -1
+    ) return JANAIZO_CACHE;
+    if (
+      value.indexOf('audio/aruimi/aruimi/') !== -1 ||
+      value.indexOf('audio/aruimi/q10/aruimi-') !== -1 ||
+      value.indexOf('audio/aruimi/q33/aruimi/') !== -1 ||
+      value.indexOf('audio/aruimi/q44/aruimi/') !== -1 ||
+      value.indexOf('images/aruimi/aruimi-combined.png') !== -1
+    ) return ARUIMI_CACHE;
+    if (
+      value.indexOf('audio/aruimi/taisetsuna/') !== -1 ||
+      value.indexOf('audio/aruimi/q10/taisetsuna-') !== -1 ||
+      value.indexOf('audio/aruimi/q33/taisetsuna/') !== -1 ||
+      value.indexOf('audio/aruimi/q44/taisetsuna/') !== -1 ||
+      value.indexOf('images/aruimi/taisetsuna-combined.png') !== -1
+    ) return TAISETSUNA_CACHE;
+    if (
+      value.indexOf('audio/bbq/minna/') !== -1 ||
+      value.indexOf('audio/bbq/q10/minna-') !== -1 ||
+      value.indexOf('audio/bbq/q33/minna/') !== -1 ||
+      value.indexOf('audio/bbq/q44/minna/') !== -1 ||
+      value.indexOf('images/bbq/minna-combined.png') !== -1
+    ) return MINNA_CACHE;
+    if (
+      value.indexOf('audio/bbq/kyouwa/') !== -1 ||
+      value.indexOf('audio/bbq/q10/kyouwa-') !== -1 ||
+      value.indexOf('audio/bbq/q33/kyouwa/') !== -1 ||
+      value.indexOf('audio/bbq/q44/kyouwa/') !== -1 ||
+      value.indexOf('images/bbq/kyouwa-combined.png') !== -1
+    ) return KYOUWA_CACHE;
+    return '';
+  }
+
+  function cacheBustReplacedFiveChunkAssets(node) {
+    if (!node || typeof node !== 'object') return node;
+    if (Array.isArray(node)) {
+      for (let i = 0; i < node.length; i++) {
+        if (typeof node[i] === 'string') {
+          const cache = replacedFiveChunkAsset(node[i]);
+          if (cache) node[i] = node[i] + '?v=' + cache;
+        } else {
+          cacheBustReplacedFiveChunkAssets(node[i]);
+        }
+      }
+      return node;
+    }
+    Object.keys(node).forEach(function (key) {
+      const value = node[key];
+      if (typeof value === 'string') {
+        const cache = replacedFiveChunkAsset(value);
+        if (cache) node[key] = value + '?v=' + cache;
+      } else if (value && typeof value === 'object') {
+        cacheBustReplacedFiveChunkAssets(value);
+      }
+    });
+    return node;
+  }
+
   function quizCacheQuery(meta) {
     const file = meta && meta.file ? String(meta.file) : '';
     if (file.indexOf('hanaretemasune') !== -1) return '?v=' + HANARETEMASUNE_CACHE;
     if (file.indexOf('iika') !== -1) return '?v=' + IIKA_CACHE;
+    if (file.indexOf('minna') !== -1) return '?v=' + MINNA_CACHE;
+    if (file.indexOf('kyouwa') !== -1) return '?v=' + KYOUWA_CACHE;
+    if (file.indexOf('tadano') !== -1) return '?v=' + TADANO_CACHE;
+    if (file.indexOf('janaizo') !== -1) return '?v=' + JANAIZO_CACHE;
+    if (file.indexOf('taisetsuna') !== -1) return '?v=' + TAISETSUNA_CACHE;
+    if (file.indexOf('aruimi') !== -1) return '?v=' + ARUIMI_CACHE;
+    if (file.indexOf('shoudan') !== -1) return '?v=' + SHOUDAN_CACHE;
+    if (file.indexOf('demoarunda') !== -1) return '?v=' + DEMOARUNDA_CACHE;
+    if (
+      file.indexOf('-bbq-') !== -1 ||
+      file.indexOf('meaning-object-bbq-') !== -1 ||
+      file.indexOf('sounding-bbq-') !== -1 ||
+      file.indexOf('example-listen-bbq-') !== -1 ||
+      file.indexOf('pronunciation-contrast-bbq-') !== -1 ||
+      file.indexOf('q44-hear-tap-bbq-') !== -1 ||
+      file.indexOf('shadow-025-bbq-') !== -1 ||
+      file.indexOf('shadow-05-bbq-') !== -1 ||
+      file.indexOf('yifa-to-spoken-target-bbq-') !== -1 ||
+      file.indexOf('yifa-to-yue-example-bbq-') !== -1
+    ) return '?v=' + BBQ_CHUNK_CACHE;
     if (
       file.indexOf('meaning-object-') !== -1 ||
       file.indexOf('q43-concept-bubbles-') !== -1 ||
@@ -967,9 +1077,9 @@
     }
     const item = queue[0];
     if (activeSession && !item.fixture) activeSession.startQuiz(item.meta);
-    const quiz = cacheBustReplacedIikaAssets(cacheBustReplacedHanaretemasuneAssets(
+    const quiz = cacheBustReplacedFiveChunkAssets(cacheBustReplacedIikaAssets(cacheBustReplacedHanaretemasuneAssets(
       item.quiz || await (await fetch(item.meta.file + quizCacheQuery(item.meta))).json()
-    ));
+    )));
     showRunningTitle(quiz);
     if (document.body && document.body.classList) {
       if (quiz && quiz.objective === 'sounding_object_description_to_sounding_split') {

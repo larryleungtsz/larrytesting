@@ -106,13 +106,13 @@
         },
         {
           "id": "d1",
-          "text": "透明量杯水位停喺 300 同 400 之間。",
+          "text": "深灰木座上兩塊部分交疊嘅藍黃玻璃圓片，中間疊出翠綠區。",
           "correct": false,
           "role": "distractor"
         },
         {
           "id": "d2",
-          "text": "射燈下金扣厚皮文件夾。",
+          "text": "木座古銅天平秤，左盤放純金磚重重墜低，右盤放白羽毛高翹。",
           "correct": false,
           "role": "distractor"
         },

@@ -13,33 +13,33 @@
     "roman": "minna",
     "show_on_question": false
   },
-  "correct": "麵銀梨",
+  "correct": "棉奶",
   "distractor_count": 3,
   "distractor_pool": [
     {
       "chunk": "いいか",
       "chunk_id": 1,
-      "text": "椅衣卡"
+      "text": "衣意卡"
     },
     {
       "chunk": "今日は",
       "chunk_id": 3,
-      "text": "橋烏蝦"
+      "text": "橋蛙"
     },
     {
       "chunk": "ただの",
       "chunk_id": 4,
-      "text": "撻打糯"
+      "text": "塔蛋腦"
     },
     {
       "chunk": "バーベキュー",
       "chunk_id": 5,
-      "text": "爸啤Q"
+      "text": "巴啤箍"
     },
     {
       "chunk": "じゃないぞ",
       "chunk_id": 6,
-      "text": "渣梨椅座"
+      "text": "榨泥座"
     }
   ],
   "slides": [
@@ -47,14 +47,14 @@
       "slide": 1,
       "type": "sounding_object_description",
       "instruction": "",
-      "text": "熱煙幼麵碗旁放一枚銀色圓幣，右邊挨住切開露白肉青黃梨。",
+      "text": "插喺幼木棍上、蓬鬆雲朵狀嘅粉紅白色拉絲糖球斜斜挨住裝滿純白牛乳、頂配淺藍膠圈同矽膠吸嘴嘅透明膠樽。",
       "button": "已經記好"
     },
     {
       "slide": 2,
       "type": "sounding_split_choice",
       "instruction": "揀番啱既諧音",
-      "correct": "麵銀梨",
+      "correct": "棉奶",
       "choice_count": 4,
       "distractor_count": 3,
       "shuffle": true,

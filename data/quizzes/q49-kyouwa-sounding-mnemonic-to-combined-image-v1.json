@@ -15,21 +15,21 @@
   "instruction": "請點圖中相應既物件",
   "image": "images/bbq/kyouwa-combined.png",
   "image_size": {
-    "width": 1280,
-    "height": 720
+    "width": 1344,
+    "height": 756
   },
   "prompts": [
     {
       "id": "p1",
       "order": 1,
-      "prompt": "灰石拱橋",
+      "prompt": "中間拱起呈弧形、兩側帶鮮紅欄杆同木柱嘅迷你過河通道。",
       "sounding": "橋",
       "show_sounding": false,
       "hotspot": {
-        "left": 38.0,
-        "top": 28.0,
-        "width": 50.0,
-        "height": 54.0,
+        "left": 33.4,
+        "top": 58.3,
+        "width": 48.1,
+        "height": 36.6,
         "unit": "percent"
       },
       "on_correct": "next_prompt"
@@ -37,29 +37,14 @@
     {
       "id": "p2",
       "order": 2,
-      "prompt": "黑羽毛烏鴉",
-      "sounding": "烏",
+      "prompt": "鮮綠色光滑陶瓷、頭頂凸出一對大眼同蹼腳嘅兩棲小動物。",
+      "sounding": "蛙",
       "show_sounding": false,
       "hotspot": {
-        "left": 55.0,
-        "top": 12.0,
-        "width": 17.0,
-        "height": 23.0,
-        "unit": "percent"
-      },
-      "on_correct": "next_prompt"
-    },
-    {
-      "id": "p3",
-      "order": 3,
-      "prompt": "連殼長鬚橙紅熟蝦",
-      "sounding": "蝦",
-      "show_sounding": false,
-      "hotspot": {
-        "left": 48.0,
-        "top": 35.0,
-        "width": 30.0,
-        "height": 37.0,
+        "left": 52.6,
+        "top": 47.4,
+        "width": 16.7,
+        "height": 28.2,
         "unit": "percent"
       },
       "on_correct": "next_question"

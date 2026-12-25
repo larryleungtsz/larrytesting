@@ -15,21 +15,21 @@
   "instruction": "請點圖中相應既物件",
   "image": "images/bbq/janaizo-combined.png",
   "image_size": {
-    "width": 1280,
-    "height": 720
+    "width": 1344,
+    "height": 756
   },
   "prompts": [
     {
       "id": "p1",
       "order": 1,
-      "prompt": "碟裝咖啡渣",
-      "sounding": "渣",
+      "prompt": "帶直稜圓錐頭、多孔隔盤同側柄嘅鮮黃手動壓果器。",
+      "sounding": "榨",
       "show_sounding": false,
       "hotspot": {
-        "left": 5.0,
-        "top": 55.0,
-        "width": 27.0,
-        "height": 33.0,
+        "left": 33.6,
+        "top": 66.9,
+        "width": 18.7,
+        "height": 29.0,
         "unit": "percent"
       },
       "on_correct": "next_prompt"
@@ -37,14 +37,14 @@
     {
       "id": "p2",
       "order": 2,
-      "prompt": "切開青黃梨",
-      "sounding": "梨",
+      "prompt": "盛喺純白淺圓小瓷碟上、帶細粒嘅深啡濕潤園土丘。",
+      "sounding": "泥",
       "show_sounding": false,
       "hotspot": {
-        "left": 30.0,
-        "top": 52.0,
-        "width": 18.0,
-        "height": 36.0,
+        "left": 54.8,
+        "top": 76.0,
+        "width": 21.3,
+        "height": 18.1,
         "unit": "percent"
       },
       "on_correct": "next_prompt"
@@ -52,29 +52,14 @@
     {
       "id": "p3",
       "order": 3,
-      "prompt": "淺木細椅",
-      "sounding": "椅",
-      "show_sounding": false,
-      "hotspot": {
-        "left": 55.0,
-        "top": 42.0,
-        "width": 35.0,
-        "height": 53.0,
-        "unit": "percent"
-      },
-      "on_correct": "next_prompt"
-    },
-    {
-      "id": "p4",
-      "order": 4,
-      "prompt": "深藍厚座墊",
+      "prompt": "雕花閃亮金框配寶藍絲絨厚墊嘅迷你高背皇室扶手椅。",
       "sounding": "座",
       "show_sounding": false,
       "hotspot": {
-        "left": 58.0,
-        "top": 55.0,
-        "width": 24.0,
-        "height": 23.0,
+        "left": 23.1,
+        "top": 40.7,
+        "width": 19.8,
+        "height": 50.1,
         "unit": "percent"
       },
       "on_correct": "next_question"
