@@ -1,0 +1,83 @@
+{
+  "quiz_id": "q56-tsuretekichattansuka-listen-sounding-pieces-combined-image-v1",
+  "objective": "listen_sounding_pieces_combined_image",
+  "q_number": "Q56",
+  "level": 1,
+  "variant": 1,
+  "sentence": "大切な商談なのに 連れてきちゃったんすか",
+  "passage_slug": "taisetsuna-shoudan-nanoni",
+  "chunk": {
+    "id": 2,
+    "text": "連れてきちゃったんすか",
+    "name": "連れてきちゃったんすか",
+    "roman": "tsuretekichattansuka",
+    "show_on_question": false
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/nanoni/tsuretekichattansuka/chunk-tsuretekichattansuka.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "slide": 2,
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "珠鏈笛旗插頭銀書架",
+      "distractors": [
+        "梯蛇豬南",
+        "掃單",
+        "鬧弩檸"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 3,
+      "type": "sounding_piece",
+      "pieces": [
+        "珠鏈",
+        "笛",
+        "旗",
+        "插頭",
+        "銀",
+        "書架"
+      ],
+      "options": [
+        "盤成一圈、串滿米白光澤圓粒嘅光滑長條頸飾。",
+        "帶一排圓孔同細紅流蘇嘅淺黃色中空細長竹管樂器。",
+        "企喺圓木座上、細長木杆頂掛住純紅無字三角形布幅。",
+        "鮮橙色厚實方身、帶兩支亮灰金屬扁腳同短捲黑線嘅駁電配件。",
+        "兩端微翹、表面光滑無紋嘅亮灰白色金屬船形元寶。",
+        "湖水藍雙層迷你木格櫃，入面企滿無字純色硬皮薄冊。"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 4,
+      "type": "select_image",
+      "instruction": "揀啱圖",
+      "correct": "images/nanoni/tsuretekichattansuka-combined.png",
+      "distractors": [
+        "images/aruimi/aruimi-combined.png",
+        "images/aruimi/taisetsuna-combined.png",
+        "images/aruimi/shoudan-combined.png",
+        "images/aruimi/demoarunda-combined.png",
+        "images/nanoni/nanoni-combined.png",
+        "images/bbq/iika-combined.png",
+        "images/bbq/minna-combined.png",
+        "images/bbq/kyouwa-combined.png",
+        "images/chuusha/chuushajou-kara-combined.png",
+        "images/chuusha/kekkou-combined.png",
+        "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/goku-combined-v1.jpeg"
+      ],
+      "shuffle": true,
+      "submit_button": false
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

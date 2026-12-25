@@ -4,7 +4,7 @@
   }
   const list = document.getElementById('group-list');
   list.innerHTML = '';
-  const [groupsRes, manifestRes, semaiManifestRes, rojinoManifestRes, okuniManifestRes, chuushaManifestRes, kekkouManifestRes, hanareManifestRes, iikaManifestRes, minnaManifestRes, kyouwaManifestRes, tadanoManifestRes, bbqManifestRes, janaizoManifestRes, aruimiManifestRes, taisetsunaManifestRes, shoudanManifestRes, demoarundaManifestRes, nanoniManifestRes] = await Promise.all([
+  const [groupsRes, manifestRes, semaiManifestRes, rojinoManifestRes, okuniManifestRes, chuushaManifestRes, kekkouManifestRes, hanareManifestRes, iikaManifestRes, minnaManifestRes, kyouwaManifestRes, tadanoManifestRes, bbqManifestRes, janaizoManifestRes, aruimiManifestRes, taisetsunaManifestRes, shoudanManifestRes, demoarundaManifestRes, nanoniManifestRes, tsureteManifestRes] = await Promise.all([
     fetch('data/groups.json'),
     fetch('data/manifest.json?v=20261223v2'),
     fetch('data/manifest-semai.json?v=20261223v2'),
@@ -23,7 +23,8 @@
     fetch('data/manifest-taisetsuna.json?v=20261224aruimi'),
     fetch('data/manifest-shoudan.json?v=20261224aruimi'),
     fetch('data/manifest-demoarunda.json?v=20261224aruimi'),
-    fetch('data/manifest-nanoni.json?v=20261225nanoni'),
+    fetch('data/manifest-nanoni.json?v=20261225tsurete'),
+    fetch('data/manifest-tsuretekichattansuka.json?v=20261225tsurete'),
   ]);
   const groupsData = await groupsRes.json();
   const manifestsBySlug = {
@@ -54,6 +55,7 @@
     },
     'taisetsuna-shoudan-nanoni': {
       1: await nanoniManifestRes.json(),
+      2: await tsureteManifestRes.json(),
     },
   };
   if (typeof Progress.reconcileEnteredT1 === 'function') {

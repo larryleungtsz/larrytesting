@@ -1,0 +1,26 @@
+{
+  "quiz_id": "q54-tsuretekichattansuka-sounding-mnemonic-to-spoken-japanese-v1",
+  "objective": "sounding_mnemonic_to_spoken_japanese",
+  "q_number": "Q54",
+  "level": 1,
+  "variant": 1,
+  "sentence": "大切な商談なのに 連れてきちゃったんすか",
+  "passage_slug": "taisetsuna-shoudan-nanoni",
+  "chunk": {
+    "id": 2,
+    "text": "連れてきちゃったんすか",
+    "name": "連れてきちゃったんすか",
+    "audio_url": "audio/nanoni/tsuretekichattansuka/chunk-tsuretekichattansuka.mp3"
+  },
+  "prompt": "珠鏈笛旗插頭銀書架",
+  "instruction": "請讀出對應既日文",
+  "spoken_target": "連れてきちゃったんすか",
+  "pages": [
+    {
+      "page": 1,
+      "kind": "sounding_mnemonic_prompt_and_record",
+      "prompt": "珠鏈笛旗插頭銀書架",
+      "instruction": "請讀出對應既日文"
+    }
+  ]
+}

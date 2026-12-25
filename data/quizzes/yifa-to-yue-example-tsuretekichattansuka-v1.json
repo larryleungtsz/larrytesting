@@ -1,0 +1,230 @@
+{
+  "quiz_id": "yifa-to-yue-example-tsuretekichattansuka-v1",
+  "objective": "yifa_to_yue_example",
+  "q_number": "Q36",
+  "question_title": "譯法 → 揀返廣東話例子",
+  "level": 1,
+  "variant": 1,
+  "sentence": "大切な商談なのに 連れてきちゃったんすか",
+  "chunk": {
+    "id": 2,
+    "text": "連れてきちゃったんすか",
+    "name": "連れてきちゃったんすか"
+  },
+  "item_spec": {
+    "prompt": "以下邊句例子啱",
+    "learner_facing_prompt": "以下邊句例子啱",
+    "grading": {
+      "on_fail_message": "情況不對",
+      "on_fail_allow_retry": true,
+      "on_fail_do_not_reveal_answers": true
+    }
+  },
+  "pages": [
+    {
+      "sense": "S1",
+      "sense_title": "連れてきちゃったんすか",
+      "tid": "S1-T1",
+      "yifa_short": "竟然帶咗嚟㗎咩",
+      "label": "譯法",
+      "correct_pool": [
+        {
+          "id": "E1",
+          "original_yue": "呢間餐廳唔准帶寵物入嚟㗎，你竟然帶咗嚟㗎咩？",
+          "cleaned_yue": "呢間餐廳唔准帶寵物入嚟㗎，你？",
+          "display_yue": "呢間餐廳唔准帶寵物入嚟㗎，你____？",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "竟然帶咗嚟㗎咩",
+          "blank_match_short": "竟然帶咗嚟㗎咩",
+          "blank_mode": "literal",
+          "display_note": null
+        },
+        {
+          "id": "E2",
+          "original_yue": "明明話淨係得我哋兩個人傾計，你竟然帶咗嚟㗎咩？",
+          "cleaned_yue": "明明話淨係得我哋兩個人傾計，你？",
+          "display_yue": "明明話淨係得我哋兩個人傾計，你____？",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "竟然帶咗嚟㗎咩",
+          "blank_match_short": "竟然帶咗嚟㗎咩",
+          "blank_mode": "literal",
+          "display_note": null
+        },
+        {
+          "id": "E3",
+          "original_yue": "今日出面落咁大雨，個細路仲發緊燒，你竟然帶咗嚟㗎咩？",
+          "cleaned_yue": "今日出面落咁大雨，個細路仲發緊燒，你？",
+          "display_yue": "今日出面落咁大雨，個細路仲發緊燒，你____？",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "竟然帶咗嚟㗎咩",
+          "blank_match_short": "竟然帶咗嚟㗎咩",
+          "blank_mode": "literal",
+          "display_note": null
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw_min": 1,
+        "draw_max": 3,
+        "draw_range": [
+          1,
+          2,
+          3
+        ],
+        "from_pool_size": 3,
+        "locked": false
+      },
+      "distractors": [
+        {
+          "cleaned_yue": "聽日有一場會議，我今晚要早啲準備好啲資料。",
+          "original_yue": "聽日有一場重要嘅會議，我今晚要早啲準備好啲資料。",
+          "display_yue": "聽日有一場____會議，我今晚要早啲準備好啲資料。",
+          "source_chunk": "大切な",
+          "source_yifa": "重要嘅",
+          "source_eid": "taisetsuna-E1"
+        },
+        {
+          "cleaned_yue": "呢個係一個決定，你最好同屋企人商量清楚先。",
+          "original_yue": "呢個係一個重要嘅決定，你最好同屋企人商量清楚先。",
+          "display_yue": "呢個係一個____決定，你最好同屋企人商量清楚先。",
+          "source_chunk": "大切な",
+          "source_yifa": "重要嘅",
+          "source_eid": "taisetsuna-E2"
+        },
+        {
+          "cleaned_yue": "呢份合約入面寫住好多條款，簽名之前一定要睇清楚。",
+          "original_yue": "呢份合約入面寫住好多重要嘅條款，簽名之前一定要睇清楚。",
+          "display_yue": "呢份合約入面寫住好多____條款，簽名之前一定要睇清楚。",
+          "source_chunk": "大切な",
+          "source_yifa": "重要嘅",
+          "source_eid": "taisetsuna-E3"
+        },
+        {
+          "cleaned_yue": "聽日下晝我要同個日本客，今晚要整理好份報價單。",
+          "original_yue": "聽日下晝我要同個日本客傾生意，今晚要整理好份報價單。",
+          "display_yue": "聽日下晝我要同個日本客____，今晚要整理好份報價單。",
+          "source_chunk": "商談",
+          "source_yifa": "傾生意",
+          "source_eid": "shoudan-E1"
+        },
+        {
+          "cleaned_yue": "今次飛去東京主要係同廠商，順便確定埋出年嘅入貨價。",
+          "original_yue": "今次飛去東京主要係同廠商傾生意，順便確定埋出年嘅入貨價。",
+          "display_yue": "今次飛去東京主要係同廠商____，順便確定埋出年嘅入貨價。",
+          "source_chunk": "商談",
+          "source_yifa": "傾生意",
+          "source_eid": "shoudan-E2"
+        },
+        {
+          "cleaned_yue": "今日呢場飯局表面上係食飯，其實係同新客戶。",
+          "original_yue": "今日呢場飯局表面上係食飯，其實係同新客戶傾生意。",
+          "display_yue": "今日呢場飯局表面上係食飯，其實係同新客戶____。",
+          "source_chunk": "商談",
+          "source_yifa": "傾生意",
+          "source_eid": "shoudan-E3"
+        },
+        {
+          "cleaned_yue": "星期日，佢今日竟然仲要返公司加班。",
+          "original_yue": "明明係星期日，佢今日竟然仲要返公司加班。",
+          "display_yue": "____星期日，佢今日竟然仲要返公司加班。",
+          "source_chunk": "なのに",
+          "source_yifa": "明明係",
+          "source_eid": "nanoni-E1"
+        },
+        {
+          "cleaned_yue": "免費嘅講座，點解今日嚟嘅人咁少嘅？",
+          "original_yue": "明明係免費嘅講座，點解今日嚟嘅人咁少嘅？",
+          "display_yue": "____免費嘅講座，點解今日嚟嘅人咁少嘅？",
+          "source_chunk": "なのに",
+          "source_yifa": "明明係",
+          "source_eid": "nanoni-E2"
+        },
+        {
+          "cleaned_yue": "咁簡單嘅問題，佢竟然諗咗成個鐘都答唔出。",
+          "original_yue": "明明係咁簡單嘅問題，佢竟然諗咗成個鐘都答唔出。",
+          "display_yue": "____咁簡單嘅問題，佢竟然諗咗成個鐘都答唔出。",
+          "source_chunk": "なのに",
+          "source_yifa": "明明係",
+          "source_eid": "nanoni-E3"
+        }
+      ],
+      "distractor_pool": [
+        {
+          "cleaned_yue": "聽日有一場會議，我今晚要早啲準備好啲資料。",
+          "original_yue": "聽日有一場重要嘅會議，我今晚要早啲準備好啲資料。",
+          "display_yue": "聽日有一場____會議，我今晚要早啲準備好啲資料。",
+          "source_chunk": "大切な",
+          "source_yifa": "重要嘅",
+          "source_eid": "taisetsuna-E1"
+        },
+        {
+          "cleaned_yue": "呢個係一個決定，你最好同屋企人商量清楚先。",
+          "original_yue": "呢個係一個重要嘅決定，你最好同屋企人商量清楚先。",
+          "display_yue": "呢個係一個____決定，你最好同屋企人商量清楚先。",
+          "source_chunk": "大切な",
+          "source_yifa": "重要嘅",
+          "source_eid": "taisetsuna-E2"
+        },
+        {
+          "cleaned_yue": "呢份合約入面寫住好多條款，簽名之前一定要睇清楚。",
+          "original_yue": "呢份合約入面寫住好多重要嘅條款，簽名之前一定要睇清楚。",
+          "display_yue": "呢份合約入面寫住好多____條款，簽名之前一定要睇清楚。",
+          "source_chunk": "大切な",
+          "source_yifa": "重要嘅",
+          "source_eid": "taisetsuna-E3"
+        },
+        {
+          "cleaned_yue": "聽日下晝我要同個日本客，今晚要整理好份報價單。",
+          "original_yue": "聽日下晝我要同個日本客傾生意，今晚要整理好份報價單。",
+          "display_yue": "聽日下晝我要同個日本客____，今晚要整理好份報價單。",
+          "source_chunk": "商談",
+          "source_yifa": "傾生意",
+          "source_eid": "shoudan-E1"
+        },
+        {
+          "cleaned_yue": "今次飛去東京主要係同廠商，順便確定埋出年嘅入貨價。",
+          "original_yue": "今次飛去東京主要係同廠商傾生意，順便確定埋出年嘅入貨價。",
+          "display_yue": "今次飛去東京主要係同廠商____，順便確定埋出年嘅入貨價。",
+          "source_chunk": "商談",
+          "source_yifa": "傾生意",
+          "source_eid": "shoudan-E2"
+        },
+        {
+          "cleaned_yue": "今日呢場飯局表面上係食飯，其實係同新客戶。",
+          "original_yue": "今日呢場飯局表面上係食飯，其實係同新客戶傾生意。",
+          "display_yue": "今日呢場飯局表面上係食飯，其實係同新客戶____。",
+          "source_chunk": "商談",
+          "source_yifa": "傾生意",
+          "source_eid": "shoudan-E3"
+        },
+        {
+          "cleaned_yue": "星期日，佢今日竟然仲要返公司加班。",
+          "original_yue": "明明係星期日，佢今日竟然仲要返公司加班。",
+          "display_yue": "____星期日，佢今日竟然仲要返公司加班。",
+          "source_chunk": "なのに",
+          "source_yifa": "明明係",
+          "source_eid": "nanoni-E1"
+        },
+        {
+          "cleaned_yue": "免費嘅講座，點解今日嚟嘅人咁少嘅？",
+          "original_yue": "明明係免費嘅講座，點解今日嚟嘅人咁少嘅？",
+          "display_yue": "____免費嘅講座，點解今日嚟嘅人咁少嘅？",
+          "source_chunk": "なのに",
+          "source_yifa": "明明係",
+          "source_eid": "nanoni-E2"
+        },
+        {
+          "cleaned_yue": "咁簡單嘅問題，佢竟然諗咗成個鐘都答唔出。",
+          "original_yue": "明明係咁簡單嘅問題，佢竟然諗咗成個鐘都答唔出。",
+          "display_yue": "____咁簡單嘅問題，佢竟然諗咗成個鐘都答唔出。",
+          "source_chunk": "なのに",
+          "source_yifa": "明明係",
+          "source_eid": "nanoni-E3"
+        }
+      ]
+    }
+  ]
+}

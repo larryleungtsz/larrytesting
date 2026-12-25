@@ -1,0 +1,28 @@
+{
+  "quiz_id": "example-listen-tsuretekichattansuka-v1",
+  "objective": "example_sentences_listening",
+  "q_number": "Q10",
+  "level": 1,
+  "variant": 1,
+  "sentence": "大切な商談なのに 連れてきちゃったんすか",
+  "chunk": {
+    "id": 2,
+    "text": "連れてきちゃったんすか"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽例句。",
+      "audio": "audio/nanoni/q10/tsuretekichattansuka-L1-L2-L3.mp3",
+      "self_check": true,
+      "l1": "1. 呢間餐廳唔准帶寵物入嚟㗎，你竟然帶咗嚟㗎咩？\n2. 明明話淨係得我哋兩個人傾計，你竟然帶咗嚟㗎咩？\n3. 今日出面落咁大雨，個細路仲發緊燒，你竟然帶咗嚟㗎咩？",
+      "gloss": "1. 呢間餐廳唔准帶寵物入嚟㗎，你竟然帶咗嚟㗎咩？\n2. 明明話淨係得我哋兩個人傾計，你竟然帶咗嚟㗎咩？\n3. 今日出面落咁大雨，個細路仲發緊燒，你竟然帶咗嚟㗎咩？"
+    }
+  ],
+  "feedback": {
+    "on_tick": "pass",
+    "on_cross": "retry"
+  },
+  "example_l1": "1. 呢間餐廳唔准帶寵物入嚟㗎，你竟然帶咗嚟㗎咩？\n2. 明明話淨係得我哋兩個人傾計，你竟然帶咗嚟㗎咩？\n3. 今日出面落咁大雨，個細路仲發緊燒，你竟然帶咗嚟㗎咩？",
+  "example_sentences": "1. このレストラン、ペット禁止ですよ、連れてきちゃったんすか？\n2. 二人だけで話すって言ってたのに、連れてきちゃったんすか？\n3. 今日はこんなに大雨で、子どもも熱があるのに、連れてきちゃったんすか？"
+}

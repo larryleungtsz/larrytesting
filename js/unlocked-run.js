@@ -35,7 +35,8 @@
       4: 'data/manifest-demoarunda.json?v=20261224aruimi',
     },
     'taisetsuna-shoudan-nanoni': {
-      1: 'data/manifest-nanoni.json?v=20261225nanoni',
+      1: 'data/manifest-nanoni.json?v=20261225tsurete',
+      2: 'data/manifest-tsuretekichattansuka.json?v=20261225tsurete',
     },
   };
 
