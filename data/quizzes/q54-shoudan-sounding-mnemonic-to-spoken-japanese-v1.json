@@ -12,14 +12,14 @@
     "name": "商談",
     "audio_url": "audio/aruimi/shoudan/chunk-shoudan.mp3"
   },
-  "prompt": "梳烏蛋",
+  "prompt": "掃單",
   "instruction": "請讀出對應既日文",
   "spoken_target": "商談",
   "pages": [
     {
       "page": 1,
       "kind": "sounding_mnemonic_prompt_and_record",
-      "prompt": "梳烏蛋",
+      "prompt": "掃單",
       "instruction": "請讀出對應既日文"
     }
   ]

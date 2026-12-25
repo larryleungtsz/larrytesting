@@ -1,0 +1,49 @@
+{
+  "quiz_id": "q53-nanoni-sounding-object-description-to-sounding-split-v1",
+  "objective": "sounding_object_description_to_sounding_split",
+  "q_number": "Q53",
+  "level": 1,
+  "variant": 1,
+  "sentence": "大切な商談なのに 連れてきちゃったんすか",
+  "passage_slug": "taisetsuna-shoudan-nanoni",
+  "chunk": {
+    "id": 1,
+    "text": "なのに",
+    "name": "なのに",
+    "roman": "nanoni",
+    "show_on_question": false
+  },
+  "correct": "鬧弩檸",
+  "distractor_count": 3,
+  "distractor_pool": [
+    {
+      "chunk": "大切な",
+      "chunk_id": 2,
+      "text": "梯蛇豬南"
+    },
+    {
+      "chunk": "商談",
+      "chunk_id": 3,
+      "text": "掃單"
+    }
+  ],
+  "slides": [
+    {
+      "slide": 1,
+      "type": "sounding_object_description",
+      "instruction": "",
+      "text": "亮天藍雙銀鈴無數字白面響鈴座鐘、深啡木托淺木橫弓臂迷你水平射箭器同連翠綠葉嘅鮮黃橢圓柑橘果，由左至右並排擺喺前方桌面。",
+      "button": "已經記好"
+    },
+    {
+      "slide": 2,
+      "type": "sounding_split_choice",
+      "instruction": "揀番啱既諧音",
+      "correct": "鬧弩檸",
+      "choice_count": 4,
+      "distractor_count": 3,
+      "shuffle": true,
+      "fail_message": "唔啱"
+    }
+  ]
+}

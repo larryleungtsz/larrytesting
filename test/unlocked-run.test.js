@@ -63,8 +63,8 @@ assert.strictEqual(UnlockedRun.LABEL, '做而家解鎖嘅題');
 assert.ok(read('index.html').indexOf('id="unlocked-run-btn"') !== -1);
 assert.ok(read('index.html').indexOf('做而家解鎖嘅題') !== -1);
 assert.ok(read('index.html').indexOf('到期 0 題') !== -1);
-assert.ok(read('index.html').indexOf('js/unlocked-run.js?v=20261224aruimi') !== -1);
-assert.ok(read('index.html').indexOf('js/app.js?v=20261224aruimi') !== -1);
+assert.ok(read('index.html').indexOf('js/unlocked-run.js?v=20261225nanoni') !== -1);
+assert.ok(read('index.html').indexOf('js/app.js?v=20261225nanoni') !== -1);
 assert.ok(read('js/app.js').indexOf('UnlockedRun.unlockedQuestions') !== -1);
 assert.ok(read('js/app.js').indexOf("label + ' · 到期 '") !== -1);
 assert.ok(read('js/app.js').indexOf('currentUnlockedItems().length') !== -1);
@@ -74,8 +74,8 @@ assert.ok(read('js/group.js').indexOf("params.get('run') === 'unlocked'") !== -1
 assert.ok(read('js/group.js').indexOf('filterUnlockedRunQueue') !== -1);
 assert.ok(read('js/group.js').indexOf('continueUnlockedRunOrStop') !== -1);
 assert.ok(read('js/group.js').indexOf('startUnlockedRun') !== -1);
-assert.ok(read('group.html').indexOf('js/unlocked-run.js?v=20261224aruimi') !== -1);
-assert.ok(read('group.html').indexOf('js/group.js?v=20261225sib') !== -1);
+assert.ok(read('group.html').indexOf('js/unlocked-run.js?v=20261225nanoni') !== -1);
+assert.ok(read('group.html').indexOf('js/group.js?v=20261225fresh') !== -1);
 assert.ok(read('js/schedule.js').indexOf('PRACTICE_T1_T2_WAIT_MS') !== -1);
 assert.strictEqual(Schedule.PRACTICE_T1_T2_WAIT_MS, 6 * 3600 * 1000);
 
@@ -217,7 +217,16 @@ function homepageDueTotal(getSlotState, nowMs) {
       function (chunkId) {
         return typeof getSlotState === 'function' ? getSlotState(group.slug, chunkId) : null;
       },
-      nowMs
+      nowMs,
+      (function () {
+        const pred = Schedule.PRACTICE_GROUP_PREDECESSOR && Schedule.PRACTICE_GROUP_PREDECESSOR[group.slug];
+        if (!pred) return null;
+        const prevGroup = groups.find(function (g) { return g && g.slug === pred.slug; });
+        return {
+          quizzes: UnlockedRun.quizzesForChunk(prevGroup, manifestsBySlug[pred.slug], pred.chunkId),
+          state: typeof getSlotState === 'function' ? getSlotState(pred.slug, pred.chunkId) : null,
+        };
+      })()
     );
     admitted.forEach(function (chunkId) {
       total += homepageDueCountForChunk(group, chunkId, getSlotState, nowMs);

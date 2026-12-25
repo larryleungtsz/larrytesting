@@ -12,7 +12,7 @@
     "text": "でもあるんだ",
     "name": "でもあるんだ"
   },
-  "passage_yifa": "都係…嚟㗎",
+  "passage_yifa": "亦都係",
   "page_count": 1,
   "item_spec": {
     "prompt": "以下邊句例子啱",
@@ -28,43 +28,43 @@
       "sense": "S1",
       "sense_title": "でもあるんだ",
       "tid": "S1-T1",
-      "yifa_short": "都係…嚟㗎",
+      "yifa_short": "亦都係",
       "label": "譯法",
       "correct_pool": [
         {
           "id": "E1",
-          "original_yue": "呢份工都係挑戰嚟㗎，唔好掉以輕心。",
-          "cleaned_yue": "呢份工挑戰，唔好掉以輕心。",
-          "display_yue": "呢份工____挑戰____，唔好掉以輕心。",
+          "original_yue": "呢次聚會唔止係食飯聯誼，亦都係一個認識新朋友嘅好機會嚟㗎。",
+          "cleaned_yue": "呢次聚會唔止係食飯聯誼，一個認識新朋友嘅好機會嚟㗎。",
+          "display_yue": "呢次聚會唔止係食飯聯誼，____一個認識新朋友嘅好機會嚟㗎。",
           "display_status": "ok",
-          "blank_occurrences": 2,
-          "blank_short": "都係…嚟㗎",
-          "blank_match_short": "都係…嚟㗎",
-          "blank_mode": "two_blank_AB",
+          "blank_occurrences": 1,
+          "blank_short": "亦都係",
+          "blank_match_short": "亦都係",
+          "blank_mode": "literal",
           "display_note": null
         },
         {
           "id": "E2",
-          "original_yue": "佢講嗰句都係提醒嚟㗎。",
-          "cleaned_yue": "佢講嗰句提醒。",
-          "display_yue": "佢講嗰句____提醒____。",
+          "original_yue": "佢唔止係我職場上嘅前輩，亦都係我相識多年嘅好朋友嚟㗎。",
+          "cleaned_yue": "佢唔止係我職場上嘅前輩，我相識多年嘅好朋友嚟㗎。",
+          "display_yue": "佢唔止係我職場上嘅前輩，____我相識多年嘅好朋友嚟㗎。",
           "display_status": "ok",
-          "blank_occurrences": 2,
-          "blank_short": "都係…嚟㗎",
-          "blank_match_short": "都係…嚟㗎",
-          "blank_mode": "two_blank_AB",
+          "blank_occurrences": 1,
+          "blank_short": "亦都係",
+          "blank_match_short": "亦都係",
+          "blank_mode": "literal",
           "display_note": null
         },
         {
           "id": "E3",
-          "original_yue": "呢趟旅程都係考驗嚟㗎。",
-          "cleaned_yue": "呢趟旅程考驗。",
-          "display_yue": "呢趟旅程____考驗____。",
+          "original_yue": "今次去大阪唔止係放假旅行，亦都係一次幫公司考察市場嘅行程嚟㗎。",
+          "cleaned_yue": "今次去大阪唔止係放假旅行，一次幫公司考察市場嘅行程嚟㗎。",
+          "display_yue": "今次去大阪唔止係放假旅行，____一次幫公司考察市場嘅行程嚟㗎。",
           "display_status": "ok",
-          "blank_occurrences": 2,
-          "blank_short": "都係…嚟㗎",
-          "blank_match_short": "都係…嚟㗎",
-          "blank_mode": "two_blank_AB",
+          "blank_occurrences": 1,
+          "blank_short": "亦都係",
+          "blank_match_short": "亦都係",
+          "blank_mode": "literal",
           "display_note": null
         }
       ],
@@ -130,76 +130,28 @@
           "source_eid": "taisetsuna-E3"
         },
         {
-          "cleaned_yue": "聽日朝早有個，記得帶齊文件。",
-          "original_yue": "聽日朝早有個商談，記得帶齊文件。",
-          "display_yue": "聽日朝早有個____，記得帶齊文件。",
+          "cleaned_yue": "聽日下晝我要同個日本客，今晚要整理好份報價單。",
+          "original_yue": "聽日下晝我要同個日本客傾生意，今晚要整理好份報價單。",
+          "display_yue": "聽日下晝我要同個日本客____，今晚要整理好份報價單。",
           "source_chunk": "商談",
-          "source_yifa": "商談",
+          "source_yifa": "傾生意",
           "source_eid": "shoudan-E1"
         },
         {
-          "cleaned_yue": "呢場談咗成個下晝。",
-          "original_yue": "呢場商談談咗成個下晝。",
-          "display_yue": "呢場____談咗成個下晝。",
+          "cleaned_yue": "今次飛去東京主要係同廠商，順便確定埋出年嘅入貨價。",
+          "original_yue": "今次飛去東京主要係同廠商傾生意，順便確定埋出年嘅入貨價。",
+          "display_yue": "今次飛去東京主要係同廠商____，順便確定埋出年嘅入貨價。",
           "source_chunk": "商談",
-          "source_yifa": "商談",
+          "source_yifa": "傾生意",
           "source_eid": "shoudan-E2"
         },
         {
-          "cleaned_yue": "佢專責處理海外。",
-          "original_yue": "佢專責處理海外商談。",
-          "display_yue": "佢專責處理海外____。",
+          "cleaned_yue": "今日呢場飯局表面上係食飯，其實係同新客戶。",
+          "original_yue": "今日呢場飯局表面上係食飯，其實係同新客戶傾生意。",
+          "display_yue": "今日呢場飯局表面上係食飯，其實係同新客戶____。",
           "source_chunk": "商談",
-          "source_yifa": "商談",
+          "source_yifa": "傾生意",
           "source_eid": "shoudan-E3"
-        },
-        {
-          "cleaned_yue": "嗰度專賣二手黑膠唱片嘅週末成日有發燒友過嚟尋寶。",
-          "original_yue": "嗰度係一間專賣二手黑膠唱片嘅舖，週末成日有發燒友過嚟尋寶。",
-          "display_yue": "嗰度____專賣二手黑膠唱片嘅____週末成日有發燒友過嚟尋寶。",
-          "source_chunk": "店で",
-          "source_yifa": "係一間…舖，",
-          "source_eid": "misede-S2-T1-E1"
-        },
-        {
-          "cleaned_yue": "呢度由兩公婆打理咗四十幾年嘅老字號五金街坊配乜嘢舊零件都搵到。",
-          "original_yue": "呢度係一間由兩公婆打理咗四十幾年嘅老字號五金舖，街坊配乜嘢舊零件都搵到。",
-          "display_yue": "呢度____由兩公婆打理咗四十幾年嘅老字號五金____街坊配乜嘢舊零件都搵到。",
-          "source_chunk": "店で",
-          "source_yifa": "係一間…舖，",
-          "source_eid": "misede-S2-T1-E2"
-        },
-        {
-          "cleaned_yue": "嗰度採用全預約制嘅手工西裝由度身到起貨大概要等三個禮拜。",
-          "original_yue": "嗰度係一間採用全預約制嘅手工西裝舖，由度身到起貨大概要等三個禮拜。",
-          "display_yue": "嗰度____採用全預約制嘅手工西裝____由度身到起貨大概要等三個禮拜。",
-          "source_chunk": "店で",
-          "source_yifa": "係一間…舖，",
-          "source_eid": "misede-S2-T1-E3"
-        },
-        {
-          "cleaned_yue": "考古隊拎住探射燈，小心翼翼地穴推進。",
-          "original_yue": "考古隊拎住探射燈，小心翼翼向地穴深處推進。",
-          "display_yue": "考古隊拎住探射燈，小心翼翼____地穴____推進。",
-          "source_chunk": "奥に",
-          "source_yifa": "向…深處",
-          "source_eid": "okuni-S2-T2-E2"
-        },
-        {
-          "cleaned_yue": "棵老松樹啲根泥土紮到好實，打十號風球都吹唔冧。",
-          "original_yue": "棵老松樹啲根向泥土深處紮到好實，打十號風球都吹唔冧。",
-          "display_yue": "棵老松樹啲根____泥土____紮到好實，打十號風球都吹唔冧。",
-          "source_chunk": "奥に",
-          "source_yifa": "向…深處",
-          "source_eid": "okuni-S2-T2-E3"
-        },
-        {
-          "cleaned_yue": "行山嗰陣覺得頭暈，只要唔舒服少少都要即刻停低唞下。",
-          "original_yue": "行山嗰陣覺得頭暈，只要唔舒服少少都要即刻停低唞下。",
-          "display_yue": "行山嗰陣覺得頭暈，____唔舒服____都要即刻停低唞下。",
-          "source_chunk": "少しでも",
-          "source_yifa": "只要…少少",
-          "source_eid": "sukoshidemo-existing"
         }
       ],
       "distractor_pool": [
@@ -252,76 +204,28 @@
           "source_eid": "taisetsuna-E3"
         },
         {
-          "cleaned_yue": "聽日朝早有個，記得帶齊文件。",
-          "original_yue": "聽日朝早有個商談，記得帶齊文件。",
-          "display_yue": "聽日朝早有個____，記得帶齊文件。",
+          "cleaned_yue": "聽日下晝我要同個日本客，今晚要整理好份報價單。",
+          "original_yue": "聽日下晝我要同個日本客傾生意，今晚要整理好份報價單。",
+          "display_yue": "聽日下晝我要同個日本客____，今晚要整理好份報價單。",
           "source_chunk": "商談",
-          "source_yifa": "商談",
+          "source_yifa": "傾生意",
           "source_eid": "shoudan-E1"
         },
         {
-          "cleaned_yue": "呢場談咗成個下晝。",
-          "original_yue": "呢場商談談咗成個下晝。",
-          "display_yue": "呢場____談咗成個下晝。",
+          "cleaned_yue": "今次飛去東京主要係同廠商，順便確定埋出年嘅入貨價。",
+          "original_yue": "今次飛去東京主要係同廠商傾生意，順便確定埋出年嘅入貨價。",
+          "display_yue": "今次飛去東京主要係同廠商____，順便確定埋出年嘅入貨價。",
           "source_chunk": "商談",
-          "source_yifa": "商談",
+          "source_yifa": "傾生意",
           "source_eid": "shoudan-E2"
         },
         {
-          "cleaned_yue": "佢專責處理海外。",
-          "original_yue": "佢專責處理海外商談。",
-          "display_yue": "佢專責處理海外____。",
+          "cleaned_yue": "今日呢場飯局表面上係食飯，其實係同新客戶。",
+          "original_yue": "今日呢場飯局表面上係食飯，其實係同新客戶傾生意。",
+          "display_yue": "今日呢場飯局表面上係食飯，其實係同新客戶____。",
           "source_chunk": "商談",
-          "source_yifa": "商談",
+          "source_yifa": "傾生意",
           "source_eid": "shoudan-E3"
-        },
-        {
-          "cleaned_yue": "嗰度專賣二手黑膠唱片嘅週末成日有發燒友過嚟尋寶。",
-          "original_yue": "嗰度係一間專賣二手黑膠唱片嘅舖，週末成日有發燒友過嚟尋寶。",
-          "display_yue": "嗰度____專賣二手黑膠唱片嘅____週末成日有發燒友過嚟尋寶。",
-          "source_chunk": "店で",
-          "source_yifa": "係一間…舖，",
-          "source_eid": "misede-S2-T1-E1"
-        },
-        {
-          "cleaned_yue": "呢度由兩公婆打理咗四十幾年嘅老字號五金街坊配乜嘢舊零件都搵到。",
-          "original_yue": "呢度係一間由兩公婆打理咗四十幾年嘅老字號五金舖，街坊配乜嘢舊零件都搵到。",
-          "display_yue": "呢度____由兩公婆打理咗四十幾年嘅老字號五金____街坊配乜嘢舊零件都搵到。",
-          "source_chunk": "店で",
-          "source_yifa": "係一間…舖，",
-          "source_eid": "misede-S2-T1-E2"
-        },
-        {
-          "cleaned_yue": "嗰度採用全預約制嘅手工西裝由度身到起貨大概要等三個禮拜。",
-          "original_yue": "嗰度係一間採用全預約制嘅手工西裝舖，由度身到起貨大概要等三個禮拜。",
-          "display_yue": "嗰度____採用全預約制嘅手工西裝____由度身到起貨大概要等三個禮拜。",
-          "source_chunk": "店で",
-          "source_yifa": "係一間…舖，",
-          "source_eid": "misede-S2-T1-E3"
-        },
-        {
-          "cleaned_yue": "考古隊拎住探射燈，小心翼翼地穴推進。",
-          "original_yue": "考古隊拎住探射燈，小心翼翼向地穴深處推進。",
-          "display_yue": "考古隊拎住探射燈，小心翼翼____地穴____推進。",
-          "source_chunk": "奥に",
-          "source_yifa": "向…深處",
-          "source_eid": "okuni-S2-T2-E2"
-        },
-        {
-          "cleaned_yue": "棵老松樹啲根泥土紮到好實，打十號風球都吹唔冧。",
-          "original_yue": "棵老松樹啲根向泥土深處紮到好實，打十號風球都吹唔冧。",
-          "display_yue": "棵老松樹啲根____泥土____紮到好實，打十號風球都吹唔冧。",
-          "source_chunk": "奥に",
-          "source_yifa": "向…深處",
-          "source_eid": "okuni-S2-T2-E3"
-        },
-        {
-          "cleaned_yue": "行山嗰陣覺得頭暈，只要唔舒服少少都要即刻停低唞下。",
-          "original_yue": "行山嗰陣覺得頭暈，只要唔舒服少少都要即刻停低唞下。",
-          "display_yue": "行山嗰陣覺得頭暈，____唔舒服____都要即刻停低唞下。",
-          "source_chunk": "少しでも",
-          "source_yifa": "只要…少少",
-          "source_eid": "sukoshidemo-existing"
         }
       ]
     }

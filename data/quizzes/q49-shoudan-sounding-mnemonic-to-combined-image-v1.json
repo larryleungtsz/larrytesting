@@ -15,21 +15,21 @@
   "instruction": "請點圖中相應既物件",
   "image": "images/aruimi/shoudan-combined.png",
   "image_size": {
-    "width": 1280,
-    "height": 720
+    "width": 1344,
+    "height": 756
   },
   "prompts": [
     {
       "id": "p1",
       "order": 1,
-      "prompt": "一把黑色細齒髮梳。",
-      "sounding": "梳",
+      "prompt": "淺原木長圓柄配鮮紅繩紮緊金黃硬草毛嘅迷你清潔長柄刷。",
+      "sounding": "掃",
       "show_sounding": false,
       "hotspot": {
-        "left": 34.0,
-        "top": 70.0,
-        "width": 16.0,
-        "height": 16.0,
+        "left": 15.0,
+        "top": 68.4,
+        "width": 30.5,
+        "height": 26.2,
         "unit": "percent"
       },
       "on_correct": "next_prompt"
@@ -37,29 +37,14 @@
     {
       "id": "p2",
       "order": 2,
-      "prompt": "一隻全身黑羽毛、尖嘴嘅烏鴉。",
-      "sounding": "烏",
+      "prompt": "鮮湖水藍車架配雙黑膠圓轆、彎把同啡座墊嘅迷你雙輪腳踏車。",
+      "sounding": "單",
       "show_sounding": false,
       "hotspot": {
-        "left": 57.0,
-        "top": 60.0,
-        "width": 21.0,
-        "height": 30.0,
-        "unit": "percent"
-      },
-      "on_correct": "next_prompt"
-    },
-    {
-      "id": "p3",
-      "order": 3,
-      "prompt": "一隻熱騰騰、蛋黃半熟嘅煎蛋。",
-      "sounding": "蛋",
-      "show_sounding": false,
-      "hotspot": {
-        "left": 66.0,
-        "top": 68.0,
-        "width": 20.0,
-        "height": 28.0,
+        "left": 59.0,
+        "top": 55.2,
+        "width": 26.5,
+        "height": 36.6,
         "unit": "percent"
       },
       "on_correct": "next_question"

@@ -23,43 +23,43 @@
   "items": [
     {
       "n": 1,
-      "file": "audio/aruimi/q44/shoudan/clip01_ebpjasuu.mp3",
-      "sentence": "一商談ですね。",
-      "mixed_sentence": "一次商談嚟㗎",
-      "valid_file_start": 0.86,
-      "valid_file_end": 1.96
+      "file": "audio/aruimi/q44/shoudan/clip01_sozoku.mp3",
+      "sentence": "ビジネス交流と商談を目的としたコミュニティなんですけれども",
+      "mixed_sentence": "呢個係一個以商業交流同商談為目的嘅社群嚟㗎。",
+      "valid_file_start": 1.015,
+      "valid_file_end": 1.97
     },
     {
       "n": 2,
-      "file": "audio/aruimi/q44/shoudan/clip02_ebpjasuu.mp3",
-      "sentence": "商談化をしたいネクストステップに進む",
-      "mixed_sentence": "想將佢變成商談、推去下一步",
-      "valid_file_start": 0.84,
-      "valid_file_end": 1.96
+      "file": "audio/aruimi/q44/shoudan/clip02_li0rztli.mp3",
+      "sentence": "あとは、こう、例えばお客さんとの商談においても、こう知識において見劣りせず会話することができるようになったし、",
+      "mixed_sentence": "另外呢，例如喺同客人做商談嘅時候，都可以喺知識上唔輸蝕噉同對方傾到偈。",
+      "valid_file_start": 2.975,
+      "valid_file_end": 3.89
     },
     {
       "n": 3,
-      "file": "audio/aruimi/q44/shoudan/clip03_d8aflonn.mp3",
-      "sentence": "普通に商談するとき、今日のゴールって決める。",
-      "mixed_sentence": "平常去商談嘅時候，會定好今日目標",
-      "valid_file_start": 0.9,
-      "valid_file_end": 2.2
+      "file": "audio/aruimi/q44/shoudan/clip03_bumpei.mp3",
+      "sentence": "フィールドセールスなどが、えー、その商談に対して、えー、提案をして、えー、受注、クロージングをしていくと。",
+      "mixed_sentence": "外勤銷售團隊就會針對嗰場商談提出方案，再去促成訂單同埋埋單成交。",
+      "valid_file_start": 2.54,
+      "valid_file_end": 3.48
     },
     {
       "n": 4,
-      "file": "audio/aruimi/q44/shoudan/clip04_d8aflonn.mp3",
-      "sentence": "仲良くなることだけがゴールの商談というのは極論これはあります",
-      "mixed_sentence": "淨係以搞好關係做目標嘅商談，極端嚟講係有嘅",
-      "valid_file_start": 0.9,
-      "valid_file_end": 1.76
+      "file": "audio/aruimi/q44/shoudan/clip04_yoshino.mp3",
+      "sentence": "ワンポイント講座です。商談で失敗しないために、今日は一つ禁句をお伝えしたいと思います。",
+      "mixed_sentence": "呢個係重點小講座。為咗喺商談入面唔好失手，今日想同大家分享一句禁忌說話。",
+      "valid_file_start": 3.005,
+      "valid_file_end": 4.09
     },
     {
       "n": 5,
-      "file": "audio/aruimi/q44/shoudan/clip05_bbrpreir.mp3",
-      "sentence": "テーマは、商談で使っているフレームワークってあるんです。",
-      "mixed_sentence": "主題係商談入面用緊嘅框架",
-      "valid_file_start": 0.84,
-      "valid_file_end": 1.9
+      "file": "audio/aruimi/q44/shoudan/clip05_salesline.mp3",
+      "sentence": "対面での商談を減らすだけでも、体力的にだいぶ楽になるはずです。",
+      "mixed_sentence": "淨係減少面對面嘅商談，體力上都應該會輕鬆好多㗎。",
+      "valid_file_start": 0.955,
+      "valid_file_end": 1.92
     }
   ]
 }

@@ -12,13 +12,13 @@
     "audio_url": "audio/aruimi/shoudan/chunk-shoudan.mp3"
   },
   "yifa_short_name_pool": [
-    "商談"
+    "傾生意"
   ],
   "confirmed_senses": [
     {
       "sense_id": "S1",
       "yifa_short_name_pool": [
-        "商談"
+        "傾生意"
       ]
     }
   ]

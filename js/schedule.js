@@ -781,12 +781,33 @@
    * only when the previous chunk has finished T1 and the 6-hour wait after
    * T1 has elapsed — the moment that previous chunk's T2 can start.
    */
-  function admittedPracticeChunkIds(chunkIds, quizzesByChunk, getSlotState, now) {
+  /**
+   * Cross-sentence follow-on. The first practice chunk of a later sentence
+   * group waits for the last practice chunk of the earlier sentence, using
+   * the same rule as the next chunk inside one sentence: that chunk finished
+   * T1 and the 6-hour wait after T1 has elapsed.
+   * 「大切な商談なのに 連れてきちゃったんすか」 skips 大切な and 商談, so なのに
+   * follows でもあるんだ.
+   */
+  const PRACTICE_GROUP_PREDECESSOR = {
+    'taisetsuna-shoudan-nanoni': {
+      slug: 'aruimi-taisetsuna-shoudan-demoarunda',
+      chunkId: 4,
+    },
+  };
+
+  function admittedPracticeChunkIds(chunkIds, quizzesByChunk, getSlotState, now, followOn) {
     const ids = chunkIds || [];
     const out = [];
     for (let i = 0; i < ids.length; i++) {
       const id = ids[i];
       if (i === 0) {
+        if (
+          followOn &&
+          !practiceChunkAllowsNext(followOn.quizzes || [], followOn.state || null, now)
+        ) {
+          break;
+        }
         out.push(id);
         continue;
       }
@@ -952,6 +973,7 @@
     practiceT1Finished,
     practiceChunkAllowsNext,
     admittedPracticeChunkIds,
+    PRACTICE_GROUP_PREDECESSOR,
     PRACTICE_T1_T2_WAIT_MS,
     PRACTICE_T2_T3_WAIT_MS,
     PRACTICE_T3_T4_WAIT_MS,

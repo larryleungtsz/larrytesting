@@ -129,6 +129,17 @@
           "text": "でもあるんだ"
         }
       ]
+    },
+    {
+      "slug": "taisetsuna-shoudan-nanoni",
+      "title": "大切な商談なのに 連れてきちゃったんすか",
+      "sentence": "大切な商談なのに 連れてきちゃったんすか",
+      "chunks": [
+        {
+          "id": 1,
+          "text": "なのに"
+        }
+      ]
     }
   ]
 }

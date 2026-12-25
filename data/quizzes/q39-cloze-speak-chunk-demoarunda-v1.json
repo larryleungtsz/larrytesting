@@ -5,7 +5,7 @@
   "level": 1,
   "variant": 1,
   "sentence": "ある意味 大切な商談でもあるんだ",
-  "cloze_sentence": "呢份工___挑戰___，唔好掉以輕心。",
+  "cloze_sentence": "呢次聚會唔止係食飯聯誼，___一個認識新朋友嘅好機會嚟㗎。",
   "spoken_target": "でもあるんだ",
   "chunk": {
     "id": 4,
@@ -17,7 +17,7 @@
     {
       "page": 1,
       "kind": "cloze_prompt_and_record",
-      "cloze_sentence": "呢份工___挑戰___，唔好掉以輕心。",
+      "cloze_sentence": "呢次聚會唔止係食飯聯誼，___一個認識新朋友嘅好機會嚟㗎。",
       "instruction": "請讀出上面空位嘅日文"
     }
   ]

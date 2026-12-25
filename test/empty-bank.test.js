@@ -137,7 +137,7 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
   const manifest = JSON.parse(read('data/manifest.json'));
   const sentence = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
   const names = ['極く', '狭い', '路地の', '奥に', 'ひっそりと', 'ある', '店で', '少しでも', '気を抜くと', '見落としてしまう'];
-  assert.strictEqual(groups.groups.length, 4);
+  assert.strictEqual(groups.groups.length, 5);
   const group = groups.groups[0];
   assert.strictEqual(group.slug, 'goku-semai-roji');
   assert.strictEqual(group.title, sentence);
@@ -897,28 +897,28 @@ test('live catalog has no form_familiarity or handwriting_shadowing; both quiz f
     'yifa-to-spoken-target-shoudan-v1.json',
     'q39-cloze-speak-chunk-shoudan-v1.json',
     'q61-shoudan-sounding-object-to-speaking-v1.json',
-    'q51-demoarunda-yifa-to-meaning-object-link-v1.json',
-    'shadow-05-demoarunda-v1.json',
-    'shadow-025-demoarunda-v1.json',
-    'yifa-to-yue-example-demoarunda-v1.json',
-    'q59-demoarunda-passage-yifa-to-yue-example-v1.json',
-    'q50-demoarunda-combined-image-to-meaning-object-v1.json',
-    'meaning-object-demoarunda-v1.json',
-    'q56-demoarunda-listen-sounding-pieces-combined-image-v1.json',
-    'sounding-demoarunda-v1.json',
-    'pronunciation-contrast-demoarunda-v1.json',
-    'q57-demoarunda-combined-image-to-sounding-object-v1.json',
-    'q49-demoarunda-sounding-mnemonic-to-combined-image-v1.json',
-    'q44-hear-tap-demoarunda-v1.json',
-    'q55-demoarunda-combined-image-to-sounding-short-bubbles-v1.json',
-    'q52-demoarunda-sounding-short-to-sounding-split-link-v1.json',
-    'example-listen-demoarunda-v1.json',
-    'q60-demoarunda-yifa-to-sounding-object-v1.json',
-    'q53-demoarunda-sounding-object-description-to-sounding-split-v1.json',
-    'q54-demoarunda-sounding-mnemonic-to-spoken-japanese-v1.json',
-    'yifa-to-spoken-target-demoarunda-v1.json',
-    'q39-cloze-speak-chunk-demoarunda-v1.json',
-    'q61-demoarunda-sounding-object-to-speaking-v1.json',
+    'q51-demoarunda-yifa-to-meaning-object-link-v1.json', 'q51-nanoni-yifa-to-meaning-object-link-v1.json',
+    'shadow-05-demoarunda-v1.json', 'shadow-05-nanoni-v1.json',
+    'shadow-025-demoarunda-v1.json', 'shadow-025-nanoni-v1.json',
+    'yifa-to-yue-example-demoarunda-v1.json', 'yifa-to-yue-example-nanoni-v1.json',
+    'q59-demoarunda-passage-yifa-to-yue-example-v1.json', 'q59-nanoni-passage-yifa-to-yue-example-v1.json',
+    'q50-demoarunda-combined-image-to-meaning-object-v1.json', 'q50-nanoni-combined-image-to-meaning-object-v1.json',
+    'meaning-object-demoarunda-v1.json', 'meaning-object-nanoni-v1.json',
+    'q56-demoarunda-listen-sounding-pieces-combined-image-v1.json', 'q56-nanoni-listen-sounding-pieces-combined-image-v1.json',
+    'sounding-demoarunda-v1.json', 'sounding-nanoni-v1.json',
+    'pronunciation-contrast-demoarunda-v1.json', 'pronunciation-contrast-nanoni-v1.json',
+    'q57-demoarunda-combined-image-to-sounding-object-v1.json', 'q57-nanoni-combined-image-to-sounding-object-v1.json',
+    'q49-demoarunda-sounding-mnemonic-to-combined-image-v1.json', 'q49-nanoni-sounding-mnemonic-to-combined-image-v1.json',
+    'q44-hear-tap-demoarunda-v1.json', 'q44-hear-tap-nanoni-v1.json',
+    'q55-demoarunda-combined-image-to-sounding-short-bubbles-v1.json', 'q55-nanoni-combined-image-to-sounding-short-bubbles-v1.json',
+    'q52-demoarunda-sounding-short-to-sounding-split-link-v1.json', 'q52-nanoni-sounding-short-to-sounding-split-link-v1.json',
+    'example-listen-demoarunda-v1.json', 'example-listen-nanoni-v1.json',
+    'q60-demoarunda-yifa-to-sounding-object-v1.json', 'q60-nanoni-yifa-to-sounding-object-v1.json',
+    'q53-demoarunda-sounding-object-description-to-sounding-split-v1.json', 'q53-nanoni-sounding-object-description-to-sounding-split-v1.json',
+    'q54-demoarunda-sounding-mnemonic-to-spoken-japanese-v1.json', 'q54-nanoni-sounding-mnemonic-to-spoken-japanese-v1.json',
+    'yifa-to-spoken-target-demoarunda-v1.json', 'yifa-to-spoken-target-nanoni-v1.json',
+    'q39-cloze-speak-chunk-demoarunda-v1.json', 'q39-cloze-speak-chunk-nanoni-v1.json',
+    'q61-demoarunda-sounding-object-to-speaking-v1.json', 'q61-nanoni-sounding-object-to-speaking-v1.json',
   ]).sort(byName));
   assert.ok(!fs.existsSync(path.join(root, 'data/fixtures')));
   assert.ok(!fs.existsSync(path.join(root, 'data/audio')));

@@ -1,0 +1,65 @@
+{
+  "quiz_id": "q44-hear-tap-nanoni-v1",
+  "q_number": "Q44",
+  "question_title": "聽到就撳",
+  "objective": "hear_and_tap",
+  "level": 1,
+  "variant": 1,
+  "sentence": "大切な商談なのに 連れてきちゃったんすか",
+  "chunk": {
+    "id": 1,
+    "text": "なのに",
+    "name": "なのに"
+  },
+  "instruction": "聽到呢個字就要撳",
+  "target_writing": "なのに",
+  "chunk_audio": "audio/nanoni/nanoni/chunk-nanoni.mp3",
+  "draw_count": 2,
+  "rates": [
+    1,
+    0.5,
+    0.25
+  ],
+  "items": [
+    {
+      "n": 1,
+      "file": "audio/nanoni/q44/nanoni/clip01_transform.mp3",
+      "sentence": "それって考えてみりゃ誰でも気づいたはずなのに、なんで僕たちは気づかなかったんだろうっていうことになる。",
+      "mixed_sentence": "嗰件事諗深一層明明係人人都應該留意到なのに，點解我哋當初會冇發現到呢。",
+      "valid_file_start": 2.45,
+      "valid_file_end": 3.465
+    },
+    {
+      "n": 2,
+      "file": "audio/nanoni/q44/nanoni/clip02_fujita.mp3",
+      "sentence": "自分ではね、こう真摯にこうね、伝えたつもりなのに、相手には思うように伝わらないこと。",
+      "mixed_sentence": "自己明明係好認真咁諗住講清楚畀對方聽なのに，點知對方完全領會唔到自己嘅意思。",
+      "valid_file_start": 3.785,
+      "valid_file_end": 4.755
+    },
+    {
+      "n": 3,
+      "file": "audio/nanoni/q44/nanoni/clip03_zerokara.mp3",
+      "sentence": "なんか毎回同じなのに来てんのかな、すごいなって最初は知らなかったから思ったけど、",
+      "mixed_sentence": "我初頭唔知仲以為每次都係一樣なのに啲人都仲嚟食，真係好犀利呀。",
+      "valid_file_start": 1.25,
+      "valid_file_end": 2.115
+    },
+    {
+      "n": 4,
+      "file": "audio/nanoni/q44/nanoni/clip04_lbv.mp3",
+      "sentence": "で、なんか選んでるつもりなのに、実はその自分が選ばれているような感覚がするみたいなことを書いてて、",
+      "mixed_sentence": "明明係以為自己揀緊本書なのに，其實感覺上反而似係本書揀緊自己咁。",
+      "valid_file_start": 1.905,
+      "valid_file_end": 3.15
+    },
+    {
+      "n": 5,
+      "file": "audio/nanoni/q44/nanoni/clip05_kariniga.mp3",
+      "sentence": "いっつも誰かに自分から連絡してるはずなのに、気づいたら嫌われる人とかね。",
+      "mixed_sentence": "平時次次都明明係自己主動搵人聯絡なのに，唔知點解最後反而俾人討厭嗰啲人呢。",
+      "valid_file_start": 2.015,
+      "valid_file_end": 2.875
+    }
+  ]
+}
