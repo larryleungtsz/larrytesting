@@ -1,0 +1,288 @@
+{
+  "quiz_id": "q50-tsureteikette-combined-image-to-meaning-object-v1",
+  "objective": "combined_image_to_meaning_object",
+  "q_number": "Q50",
+  "title": "combined image → 意思物件",
+  "level": 1,
+  "variant": 1,
+  "sentence": "どうしても連れていけってうるさくてな",
+  "chunk": {
+    "id": 2,
+    "text": "連れていけって",
+    "name": "連れていけって",
+    "roman": "tsureteikette",
+    "show_on_question": false
+  },
+  "instruction": "請撳相關嘅概念",
+  "slides": [
+    {
+      "slide": 1,
+      "type": "palace_hotspot_preview",
+      "instruction": "",
+      "instruction_shown": false,
+      "image": "images/doushitemo/tsureteikette-combined.png",
+      "show_hotspot": true,
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            65.3,
+            58.3
+          ],
+          [
+            65.3,
+            71.4
+          ],
+          [
+            64.7,
+            72.4
+          ],
+          [
+            35.0,
+            72.4
+          ],
+          [
+            34.5,
+            71.4
+          ],
+          [
+            34.5,
+            58.3
+          ],
+          [
+            36.7,
+            51.5
+          ],
+          [
+            39.2,
+            51.3
+          ],
+          [
+            40.6,
+            48.0
+          ],
+          [
+            40.1,
+            45.4
+          ],
+          [
+            40.4,
+            44.8
+          ],
+          [
+            38.7,
+            42.1
+          ],
+          [
+            38.7,
+            40.7
+          ],
+          [
+            39.8,
+            36.5
+          ],
+          [
+            41.5,
+            34.0
+          ],
+          [
+            41.0,
+            32.5
+          ],
+          [
+            41.1,
+            30.2
+          ],
+          [
+            42.7,
+            27.1
+          ],
+          [
+            44.4,
+            26.9
+          ],
+          [
+            46.9,
+            30.8
+          ],
+          [
+            46.3,
+            32.4
+          ],
+          [
+            46.5,
+            34.5
+          ],
+          [
+            45.9,
+            35.8
+          ],
+          [
+            48.8,
+            35.1
+          ],
+          [
+            48.8,
+            34.3
+          ],
+          [
+            50.3,
+            30.7
+          ],
+          [
+            50.2,
+            29.8
+          ],
+          [
+            50.9,
+            28.3
+          ],
+          [
+            52.3,
+            20.1
+          ],
+          [
+            54.0,
+            16.7
+          ],
+          [
+            53.7,
+            14.9
+          ],
+          [
+            54.0,
+            11.8
+          ],
+          [
+            56.0,
+            9.1
+          ],
+          [
+            57.8,
+            9.6
+          ],
+          [
+            59.1,
+            11.8
+          ],
+          [
+            59.4,
+            16.3
+          ],
+          [
+            58.6,
+            18.5
+          ],
+          [
+            57.3,
+            20.1
+          ],
+          [
+            58.1,
+            26.1
+          ],
+          [
+            58.1,
+            38.0
+          ],
+          [
+            59.2,
+            38.3
+          ],
+          [
+            60.0,
+            40.7
+          ],
+          [
+            60.5,
+            48.9
+          ],
+          [
+            59.3,
+            50.4
+          ],
+          [
+            59.7,
+            51.0
+          ],
+          [
+            60.6,
+            50.2
+          ],
+          [
+            62.4,
+            51.3
+          ],
+          [
+            63.5,
+            50.9
+          ],
+          [
+            64.1,
+            52.0
+          ]
+        ]
+      },
+      "button": "已記住張圖"
+    },
+    {
+      "slide": 2,
+      "type": "concept_bubbles",
+      "instruction": "請撳相關嘅概念",
+      "shuffle": true,
+      "bubbles": [
+        {
+          "id": "b1",
+          "text": "淺灰石紋長方座上兩個木雕小人",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "連れていけって",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "b2",
+          "text": "深綠外套大人拎行李箱向右邁步",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "連れていけって",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "b3",
+          "text": "紅衫揹鮮黃小背囊嘅細路",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "連れていけって",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "b4",
+          "text": "細路抬頭張大口緊扯外套後擺",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "連れていけって",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "d1",
+          "text": "木座紅磚矮牆，連鐵鏈嘅啞黑大鐵球喺正中撞穿缺口，底座散落碎磚。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d2",
+          "text": "圓木座深藍毛衣小人皺眉掩實雙耳，頭肩三隻綠黃小鸚鵡貼耳張大喙。",
+          "correct": false,
+          "role": "distractor"
+        }
+      ],
+      "correct_texts": [
+        "淺灰石紋長方座上兩個木雕小人",
+        "深綠外套大人拎行李箱向右邁步",
+        "紅衫揹鮮黃小背囊嘅細路",
+        "細路抬頭張大口緊扯外套後擺"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "quiz_id": "pronunciation-contrast-urusakutena-v1",
+  "objective": "pronunciation_contrast",
+  "q_number": "Q33",
+  "revision": "classification-one-slide-v1",
+  "level": 1,
+  "variant": 1,
+  "sentence": "どうしても連れていけってうるさくてな",
+  "chunk": {
+    "id": 3,
+    "text": "うるさくてな",
+    "name": "うるさくてな"
+  },
+  "confirmed_reading_types": [
+    "男聲",
+    "女聲"
+  ],
+  "reading_type_pools": {
+    "男聲": {
+      "reading_type": "男聲",
+      "clips": [
+        {
+          "clip_id": "cut04_show.mp3",
+          "passage_palace_url": "https://listen.style/p/show/fdtsymzp",
+          "sentence_name": "あの、日本剣玉協会の人たちっていうのがすごくうるさくて。",
+          "youtube_video_id": "cut04_show.mp3",
+          "file": "cut04_show.mp3",
+          "url": "audio/doushitemo/q33/urusakutena/cut04_show.mp3"
+        },
+        {
+          "clip_id": "cut05_hobohachi.mp3",
+          "passage_palace_url": "https://listen.style/p/hobohachi/mtuzhqvp",
+          "sentence_name": "僕はそうですね、あの、親がうるさくて、実家にいた時は毎年、その、歯医者さんに行きなさい。",
+          "youtube_video_id": "cut05_hobohachi.mp3",
+          "file": "cut05_hobohachi.mp3",
+          "url": "audio/doushitemo/q33/urusakutena/cut05_hobohachi.mp3"
+        }
+      ]
+    },
+    "女聲": {
+      "reading_type": "女聲",
+      "clips": [
+        {
+          "clip_id": "cut01_takamiya.mp3",
+          "passage_palace_url": "https://listen.style/p/takamiya/xlejc0sb",
+          "sentence_name": "ジャケットのボタンも止めんでええわ思っとったんやけど、もうまあ石場さんがうるさくてな。ちゃんとせえちゃんとせえ言うて。",
+          "youtube_video_id": "cut01_takamiya.mp3",
+          "file": "cut01_takamiya.mp3",
+          "url": "audio/doushitemo/q33/urusakutena/cut01_takamiya.mp3"
+        },
+        {
+          "clip_id": "cut02_dekoponfm.mp3",
+          "passage_palace_url": "https://listen.style/p/dekoponfm/yziuzav4",
+          "sentence_name": "いや、地元の連れがさ、もうちょっと飲み行きたいってうるさくてさ、みたいな。",
+          "youtube_video_id": "cut02_dekoponfm.mp3",
+          "file": "cut02_dekoponfm.mp3",
+          "url": "audio/doushitemo/q33/urusakutena/cut02_dekoponfm.mp3"
+        },
+        {
+          "clip_id": "cut03_naoko.mp3",
+          "passage_palace_url": "https://listen.style/p/naoko_nyat/q01jrbev",
+          "sentence_name": "全くふみちゃんが、松屋で牛丼食べながらオフ会しようってうるさくてしょうがない。",
+          "youtube_video_id": "cut03_naoko.mp3",
+          "file": "cut03_naoko.mp3",
+          "url": "audio/doushitemo/q33/urusakutena/cut03_naoko.mp3"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "答啱！",
+    "slides": [
+      {
+        "id": "voice_gender",
+        "bins": [
+          {
+            "id": "male",
+            "label": "男聲"
+          },
+          {
+            "id": "female",
+            "label": "女聲"
+          }
+        ]
+      }
+    ],
+    "placements": {
+      "男聲": {
+        "voice_gender": "male"
+      },
+      "女聲": {
+        "voice_gender": "female"
+      }
+    }
+  }
+}

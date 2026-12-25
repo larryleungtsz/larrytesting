@@ -1,0 +1,25 @@
+{
+  "quiz_id": "yifa-to-spoken-target-tsureteikette-v1",
+  "objective": "yifa_to_spoken_target",
+  "q_number": "Q34",
+  "level": 1,
+  "variant": 1,
+  "sentence": "どうしても連れていけってうるさくてな",
+  "chunk": {
+    "id": 2,
+    "text": "連れていけって",
+    "name": "連れていけって",
+    "audio_url": "audio/doushitemo/tsureteikette/chunk-tsureteikette.mp3"
+  },
+  "yifa_short_name_pool": [
+    "叫我帶佢去"
+  ],
+  "confirmed_senses": [
+    {
+      "sense_id": "S1",
+      "yifa_short_name_pool": [
+        "叫我帶佢去"
+      ]
+    }
+  ]
+}

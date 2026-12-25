@@ -1,0 +1,85 @@
+{
+  "quiz_id": "q56-tsureteikette-listen-sounding-pieces-combined-image-v1",
+  "objective": "listen_sounding_pieces_combined_image",
+  "q_number": "Q56",
+  "level": 1,
+  "variant": 1,
+  "sentence": "どうしても連れていけってうるさくてな",
+  "passage_slug": "doushitemo-tsureteikette-urusakutena",
+  "chunk": {
+    "id": 2,
+    "text": "連れていけって",
+    "name": "連れていけって",
+    "roman": "tsureteikette",
+    "show_on_question": false
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/doushitemo/tsureteikette/chunk-tsureteikette.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "slide": 2,
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "柱梨釘椅棋碟",
+      "distractors": [
+        "刀獅艇帽",
+        "壺鹿鯊鼓枱錨"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 3,
+      "type": "sounding_piece",
+      "pieces": [
+        "柱",
+        "梨",
+        "釘",
+        "椅",
+        "棋",
+        "碟"
+      ],
+      "options": [
+        "純白石膏雕製、直身刻滿垂直凹槽配上下方托嘅迷你古希臘圓石座。",
+        "金黃帶微細褐斑、上窄下圓配短啡果柄同鮮綠嫩葉嘅香甜鮮果。",
+        "平頂圓帽配粗直長身同尖銳尾端嘅亮銀厚身金屬五金尖件。",
+        "淺橡木造、帶直條高靠背、方座面同四條直腳嘅迷你單人坐具。",
+        "深胡桃木雕製、圓座上刻住駿馬頭輪廓嘅經典西洋對弈木偶子。",
+        "邊緣微翹、外圈繪有細幼寶藍彩邊嘅純白亮釉圓形淺口盛器。"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 4,
+      "type": "select_image",
+      "instruction": "揀啱圖",
+      "correct": "images/doushitemo/tsureteikette-combined.png",
+      "distractors": [
+        "images/aruimi/aruimi-combined.png",
+        "images/aruimi/taisetsuna-combined.png",
+        "images/aruimi/shoudan-combined.png",
+        "images/aruimi/demoarunda-combined.png",
+        "images/nanoni/nanoni-combined.png",
+        "images/nanoni/tsuretekichattansuka-combined.png",
+        "images/bbq/iika-combined.png",
+        "images/bbq/minna-combined.png",
+        "images/bbq/kyouwa-combined.png",
+        "images/chuusha/chuushajou-kara-combined.png",
+        "images/chuusha/kekkou-combined.png",
+        "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/goku-combined-v1.jpeg",
+        "images/doushitemo/doushitemo-combined.png",
+        "images/doushitemo/urusakutena-combined.png"
+      ],
+      "shuffle": true,
+      "submit_button": false
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

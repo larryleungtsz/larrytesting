@@ -1,0 +1,24 @@
+{
+  "quiz_id": "q39-cloze-speak-chunk-urusakutena-v1",
+  "objective": "cloze_speak_chunk",
+  "q_number": "Q39",
+  "level": 1,
+  "variant": 1,
+  "sentence": "どうしても連れていけってうるさくてな",
+  "cloze_sentence": "個細路見我買新電話就係咁問幾時有得玩，___。",
+  "spoken_target": "うるさくてな",
+  "chunk": {
+    "id": 3,
+    "text": "うるさくてな",
+    "name": "うるさくてな",
+    "audio_url": "audio/doushitemo/urusakutena/chunk-urusakutena.mp3"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "kind": "cloze_prompt_and_record",
+      "cloze_sentence": "個細路見我買新電話就係咁問幾時有得玩，___。",
+      "instruction": "請讀出上面空位嘅日文"
+    }
+  ]
+}

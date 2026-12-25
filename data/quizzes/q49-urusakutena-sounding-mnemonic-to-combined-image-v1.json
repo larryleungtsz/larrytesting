@@ -1,0 +1,116 @@
+{
+  "quiz_id": "q49-urusakutena-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "どうしても連れていけってうるさくてな",
+  "chunk": {
+    "id": 3,
+    "text": "うるさくてな",
+    "name": "うるさくてな",
+    "roman": "urusakutena",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/doushitemo/urusakutena-combined.png",
+  "image_size": {
+    "width": 1344,
+    "height": 756
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "紅啡啞光陶泥造、圓腹配彎長細嘴、拱柄同圓珠蓋嘅中式小茶具。",
+      "sounding": "壺",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 4.6,
+        "top": 67.3,
+        "width": 19.1,
+        "height": 24.6,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "淺啡原木雕製、身帶白圓斑、頭頂長分叉短角嘅四足走獸擺設。",
+      "sounding": "鹿",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 23.2,
+        "top": 60.1,
+        "width": 12.9,
+        "height": 31.2,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "藍灰啞面光滑身軀、背豎尖三角高鰭配新月尾鰭嘅海洋魚模型。",
+      "sounding": "鯊",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 33.9,
+        "top": 73.4,
+        "width": 19.3,
+        "height": 19.3,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p4",
+      "order": 4,
+      "prompt": "鮮紅圓木身嵌金釘、配米白繃皮圓面同兩支幼木棒嘅敲擊樂器。",
+      "sounding": "鼓",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 52.9,
+        "top": 69.6,
+        "width": 15.6,
+        "height": 22.9,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p5",
+      "order": 5,
+      "prompt": "淺原木光滑圓形面板配四條筆直幼木腳嘅迷你高身圓形小傢俬。",
+      "sounding": "枱",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 67.9,
+        "top": 63.4,
+        "width": 14.6,
+        "height": 28.4,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p6",
+      "order": 6,
+      "prompt": "深黑鑄鐵造、頂帶圓環配橫桿直幹同對稱彎尖雙爪嘅船用重勾件。",
+      "sounding": "錨",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 81.8,
+        "top": 63.1,
+        "width": 13.8,
+        "height": 28.6,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

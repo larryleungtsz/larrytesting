@@ -1,0 +1,86 @@
+{
+  "quiz_id": "q49-doushitemo-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "どうしても連れていけってうるさくてな",
+  "chunk": {
+    "id": 1,
+    "text": "どうしても",
+    "name": "どうしても",
+    "roman": "doushitemo",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/doushitemo/doushitemo-combined.png",
+  "image_size": {
+    "width": 1344,
+    "height": 756
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "淺原木柄配亮銀厚身寬面金屬刃片嘅日常廚房切割用具。",
+      "sounding": "刀",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 6.0,
+        "top": 61.8,
+        "width": 24.2,
+        "height": 26.4,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "端坐桌面、頸周長滿濃密啡橙鬃毛嘅金黃光滑陶瓷獸王擺設。",
+      "sounding": "獅",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 32.3,
+        "top": 53.7,
+        "width": 12.1,
+        "height": 32.8,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "淺原木弧形船身、配兩條橫坐板同雙木槳嘅迷你手划小船。",
+      "sounding": "艇",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 48.0,
+        "top": 60.6,
+        "width": 21.0,
+        "height": 28.7,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p4",
+      "order": 4,
+      "prompt": "淺米黃細密編織、帶寬闊圓邊簷同寶藍緞帶嘅圓頂遮陽頭飾。",
+      "sounding": "帽",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 70.5,
+        "top": 57.8,
+        "width": 25.7,
+        "height": 30.2,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

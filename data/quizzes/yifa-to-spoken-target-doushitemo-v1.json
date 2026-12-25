@@ -1,0 +1,25 @@
+{
+  "quiz_id": "yifa-to-spoken-target-doushitemo-v1",
+  "objective": "yifa_to_spoken_target",
+  "q_number": "Q34",
+  "level": 1,
+  "variant": 1,
+  "sentence": "どうしても連れていけってうるさくてな",
+  "chunk": {
+    "id": 1,
+    "text": "どうしても",
+    "name": "どうしても",
+    "audio_url": "audio/doushitemo/doushitemo/chunk-doushitemo.mp3"
+  },
+  "yifa_short_name_pool": [
+    "點都要"
+  ],
+  "confirmed_senses": [
+    {
+      "sense_id": "S1",
+      "yifa_short_name_pool": [
+        "點都要"
+      ]
+    }
+  ]
+}

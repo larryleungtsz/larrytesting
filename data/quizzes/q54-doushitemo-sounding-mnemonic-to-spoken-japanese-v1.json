@@ -1,0 +1,26 @@
+{
+  "quiz_id": "q54-doushitemo-sounding-mnemonic-to-spoken-japanese-v1",
+  "objective": "sounding_mnemonic_to_spoken_japanese",
+  "q_number": "Q54",
+  "level": 1,
+  "variant": 1,
+  "sentence": "どうしても連れていけってうるさくてな",
+  "passage_slug": "doushitemo-tsureteikette-urusakutena",
+  "chunk": {
+    "id": 1,
+    "text": "どうしても",
+    "name": "どうしても",
+    "audio_url": "audio/doushitemo/doushitemo/chunk-doushitemo.mp3"
+  },
+  "prompt": "刀獅艇帽",
+  "instruction": "請讀出對應既日文",
+  "spoken_target": "どうしても",
+  "pages": [
+    {
+      "page": 1,
+      "kind": "sounding_mnemonic_prompt_and_record",
+      "prompt": "刀獅艇帽",
+      "instruction": "請讀出對應既日文"
+    }
+  ]
+}

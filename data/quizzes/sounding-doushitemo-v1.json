@@ -1,0 +1,50 @@
+{
+  "quiz_id": "sounding-doushitemo-v1",
+  "objective": "pronunciation_sounding_select",
+  "q_number": "Q6",
+  "level": 1,
+  "variant": 1,
+  "sentence": "どうしても連れていけってうるさくてな",
+  "chunk": {
+    "id": 1,
+    "text": "どうしても"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/doushitemo/doushitemo/chunk-doushitemo.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "刀獅艇帽",
+      "distractors": [
+        "柱梨釘椅棋碟",
+        "壺鹿鯊鼓枱錨"
+      ],
+      "shuffle": true
+    },
+    {
+      "type": "sounding_piece",
+      "pieces": [
+        "刀",
+        "獅",
+        "艇",
+        "帽"
+      ],
+      "options": [
+        "淺原木柄配亮銀厚身寬面金屬刃片嘅日常廚房切割用具。",
+        "端坐桌面、頸周長滿濃密啡橙鬃毛嘅金黃光滑陶瓷獸王擺設。",
+        "淺原木弧形船身、配兩條橫坐板同雙木槳嘅迷你手划小船。",
+        "淺米黃細密編織、帶寬闊圓邊簷同寶藍緞帶嘅圓頂遮陽頭飾。"
+      ],
+      "shuffle": true
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

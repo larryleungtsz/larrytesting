@@ -1,0 +1,85 @@
+{
+  "quiz_id": "q56-urusakutena-listen-sounding-pieces-combined-image-v1",
+  "objective": "listen_sounding_pieces_combined_image",
+  "q_number": "Q56",
+  "level": 1,
+  "variant": 1,
+  "sentence": "どうしても連れていけってうるさくてな",
+  "passage_slug": "doushitemo-tsureteikette-urusakutena",
+  "chunk": {
+    "id": 3,
+    "text": "うるさくてな",
+    "name": "うるさくてな",
+    "roman": "urusakutena",
+    "show_on_question": false
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/doushitemo/urusakutena/chunk-urusakutena.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "slide": 2,
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "壺鹿鯊鼓枱錨",
+      "distractors": [
+        "刀獅艇帽",
+        "柱梨釘椅棋碟"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 3,
+      "type": "sounding_piece",
+      "pieces": [
+        "壺",
+        "鹿",
+        "鯊",
+        "鼓",
+        "枱",
+        "錨"
+      ],
+      "options": [
+        "紅啡啞光陶泥造、圓腹配彎長細嘴、拱柄同圓珠蓋嘅中式小茶具。",
+        "淺啡原木雕製、身帶白圓斑、頭頂長分叉短角嘅四足走獸擺設。",
+        "藍灰啞面光滑身軀、背豎尖三角高鰭配新月尾鰭嘅海洋魚模型。",
+        "鮮紅圓木身嵌金釘、配米白繃皮圓面同兩支幼木棒嘅敲擊樂器。",
+        "淺原木光滑圓形面板配四條筆直幼木腳嘅迷你高身圓形小傢俬。",
+        "深黑鑄鐵造、頂帶圓環配橫桿直幹同對稱彎尖雙爪嘅船用重勾件。"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 4,
+      "type": "select_image",
+      "instruction": "揀啱圖",
+      "correct": "images/doushitemo/urusakutena-combined.png",
+      "distractors": [
+        "images/aruimi/aruimi-combined.png",
+        "images/aruimi/taisetsuna-combined.png",
+        "images/aruimi/shoudan-combined.png",
+        "images/aruimi/demoarunda-combined.png",
+        "images/nanoni/nanoni-combined.png",
+        "images/nanoni/tsuretekichattansuka-combined.png",
+        "images/bbq/iika-combined.png",
+        "images/bbq/minna-combined.png",
+        "images/bbq/kyouwa-combined.png",
+        "images/chuusha/chuushajou-kara-combined.png",
+        "images/chuusha/kekkou-combined.png",
+        "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/goku-combined-v1.jpeg",
+        "images/doushitemo/doushitemo-combined.png",
+        "images/doushitemo/tsureteikette-combined.png"
+      ],
+      "shuffle": true,
+      "submit_button": false
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

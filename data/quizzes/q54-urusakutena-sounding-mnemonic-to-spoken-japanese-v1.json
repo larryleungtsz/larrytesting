@@ -1,0 +1,26 @@
+{
+  "quiz_id": "q54-urusakutena-sounding-mnemonic-to-spoken-japanese-v1",
+  "objective": "sounding_mnemonic_to_spoken_japanese",
+  "q_number": "Q54",
+  "level": 1,
+  "variant": 1,
+  "sentence": "どうしても連れていけってうるさくてな",
+  "passage_slug": "doushitemo-tsureteikette-urusakutena",
+  "chunk": {
+    "id": 3,
+    "text": "うるさくてな",
+    "name": "うるさくてな",
+    "audio_url": "audio/doushitemo/urusakutena/chunk-urusakutena.mp3"
+  },
+  "prompt": "壺鹿鯊鼓枱錨",
+  "instruction": "請讀出對應既日文",
+  "spoken_target": "うるさくてな",
+  "pages": [
+    {
+      "page": 1,
+      "kind": "sounding_mnemonic_prompt_and_record",
+      "prompt": "壺鹿鯊鼓枱錨",
+      "instruction": "請讀出對應既日文"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "quiz_id": "q53-tsureteikette-sounding-object-description-to-sounding-split-v1",
+  "objective": "sounding_object_description_to_sounding_split",
+  "q_number": "Q53",
+  "level": 1,
+  "variant": 1,
+  "sentence": "どうしても連れていけってうるさくてな",
+  "passage_slug": "doushitemo-tsureteikette-urusakutena",
+  "chunk": {
+    "id": 2,
+    "text": "連れていけって",
+    "name": "連れていけって",
+    "roman": "tsureteikette",
+    "show_on_question": false
+  },
+  "correct": "柱梨釘椅棋碟",
+  "distractor_count": 3,
+  "distractor_pool": [
+    {
+      "chunk": "どうしても",
+      "chunk_id": 1,
+      "text": "刀獅艇帽"
+    },
+    {
+      "chunk": "うるさくてな",
+      "chunk_id": 3,
+      "text": "壺鹿鯊鼓枱錨"
+    }
+  ],
+  "slides": [
+    {
+      "slide": 1,
+      "type": "sounding_object_description",
+      "instruction": "",
+      "text": "白石膏直槽圓石座、金黃綠葉鮮果、亮銀平頂五金尖件、淺橡木迷你單人坐具、深胡桃木馬頭對弈木偶子同寶藍幼邊白瓷淺口盛器，由左至右排喺前方桌面。",
+      "button": "已經記好"
+    },
+    {
+      "slide": 2,
+      "type": "sounding_split_choice",
+      "instruction": "揀番啱既諧音",
+      "correct": "柱梨釘椅棋碟",
+      "choice_count": 4,
+      "distractor_count": 3,
+      "shuffle": true,
+      "fail_message": "唔啱"
+    }
+  ]
+}
