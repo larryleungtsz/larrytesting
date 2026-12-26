@@ -1,0 +1,98 @@
+{
+  "quiz_id": "pronunciation-contrast-hayasugirutte-v1",
+  "objective": "pronunciation_contrast",
+  "q_number": "Q33",
+  "revision": "classification-one-slide-v1",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いやいや こういう事に早すぎるって事はないぞ",
+  "chunk": {
+    "id": 4,
+    "text": "早すぎるって",
+    "name": "早すぎるって"
+  },
+  "confirmed_reading_types": [
+    "男聲",
+    "女聲"
+  ],
+  "reading_type_pools": {
+    "男聲": {
+      "reading_type": "男聲",
+      "clips": [
+        {
+          "clip_id": "cut01_hannariprog.mp3",
+          "passage_palace_url": "https://listen.style/p/hannariprog/tjdbp7rt",
+          "sentence_name": "だから、まあ、こうできる間に、早すぎるっていうことは考えないようにしようっていうのは思ってますね。",
+          "youtube_video_id": "cut01_hannariprog.mp3",
+          "file": "cut01_hannariprog.mp3",
+          "url": "audio/iyaiya/q33/hayasugirutte/cut01_hannariprog.mp3"
+        },
+        {
+          "clip_id": "cut02_sokoani.mp3",
+          "passage_palace_url": "https://listen.style/p/sokoani/9ynavcz5",
+          "sentence_name": "そうじゃないと、あの、ジムが出てくるのが早すぎるって話になっちゃうから。",
+          "youtube_video_id": "cut02_sokoani.mp3",
+          "file": "cut02_sokoani.mp3",
+          "url": "audio/iyaiya/q33/hayasugirutte/cut02_sokoani.mp3"
+        },
+        {
+          "clip_id": "cut03_secare.mp3",
+          "passage_palace_url": "https://listen.style/p/sec_are/ybd56gf0",
+          "sentence_name": "まだ、振り返るにはまだ早すぎるっていうか。",
+          "youtube_video_id": "cut03_secare.mp3",
+          "file": "cut03_secare.mp3",
+          "url": "audio/iyaiya/q33/hayasugirutte/cut03_secare.mp3"
+        }
+      ]
+    },
+    "女聲": {
+      "reading_type": "女聲",
+      "clips": [
+        {
+          "clip_id": "cut04_homeedu.mp3",
+          "passage_palace_url": "https://listen.style/p/ljfrggcu/uisa5hdp",
+          "sentence_name": "これからまだまだ子育て中の私たち、働き盛りの私たちには、早すぎるっていうかね、持て余しちゃうなと。",
+          "youtube_video_id": "cut04_homeedu.mp3",
+          "file": "cut04_homeedu.mp3",
+          "url": "audio/iyaiya/q33/hayasugirutte/cut04_homeedu.mp3"
+        },
+        {
+          "clip_id": "cut05_withotamama.mp3",
+          "passage_palace_url": "https://listen.style/p/withotamama/8mkqeqpb",
+          "sentence_name": "1時半に目が覚めたのね。早すぎるって思ったけど。",
+          "youtube_video_id": "cut05_withotamama.mp3",
+          "file": "cut05_withotamama.mp3",
+          "url": "audio/iyaiya/q33/hayasugirutte/cut05_withotamama.mp3"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "答啱！",
+    "slides": [
+      {
+        "id": "voice_gender",
+        "bins": [
+          {
+            "id": "male",
+            "label": "男聲"
+          },
+          {
+            "id": "female",
+            "label": "女聲"
+          }
+        ]
+      }
+    ],
+    "placements": {
+      "男聲": {
+        "voice_gender": "male"
+      },
+      "女聲": {
+        "voice_gender": "female"
+      }
+    }
+  }
+}

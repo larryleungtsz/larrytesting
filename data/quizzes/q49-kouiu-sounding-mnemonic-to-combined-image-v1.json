@@ -1,0 +1,56 @@
+{
+  "quiz_id": "q49-kouiu-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いやいや こういう事に早すぎるって事はないぞ",
+  "chunk": {
+    "id": 2,
+    "text": "こういう",
+    "name": "こういう",
+    "roman": "kouiu",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/iyaiya/kouiu-combined.png",
+  "image_size": {
+    "width": 1344,
+    "height": 756
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "純白表面佈滿細密圓凹點、穩立喺鮮紅平底短木托上嘅白色小硬球。",
+      "sounding": "高",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 26.9,
+        "top": 54.1,
+        "width": 12.4,
+        "height": 37.7,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "米白圓頭軟木配寶藍腰環、尾端圍成錐形一圈純白長毛嘅輕巧球具。",
+      "sounding": "羽",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 57.6,
+        "top": 45.1,
+        "width": 19.5,
+        "height": 45.5,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

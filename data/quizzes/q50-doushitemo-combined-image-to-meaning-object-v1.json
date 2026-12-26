@@ -1,0 +1,224 @@
+{
+  "quiz_id": "q50-doushitemo-combined-image-to-meaning-object-v1",
+  "objective": "combined_image_to_meaning_object",
+  "q_number": "Q50",
+  "title": "combined image → 意思物件",
+  "level": 1,
+  "variant": 1,
+  "sentence": "どうしても連れていけってうるさくてな",
+  "chunk": {
+    "id": 1,
+    "text": "どうしても",
+    "name": "どうしても",
+    "roman": "doushitemo",
+    "show_on_question": false
+  },
+  "instruction": "請撳相關嘅概念",
+  "slides": [
+    {
+      "slide": 1,
+      "type": "palace_hotspot_preview",
+      "instruction": "",
+      "instruction_shown": false,
+      "image": "images/doushitemo/doushitemo-combined.png",
+      "show_hotspot": true,
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            76.2,
+            63.0
+          ],
+          [
+            75.2,
+            64.0
+          ],
+          [
+            24.5,
+            63.8
+          ],
+          [
+            23.9,
+            62.7
+          ],
+          [
+            24.3,
+            57.5
+          ],
+          [
+            27.6,
+            43.9
+          ],
+          [
+            28.6,
+            41.9
+          ],
+          [
+            28.6,
+            39.7
+          ],
+          [
+            29.8,
+            38.9
+          ],
+          [
+            29.2,
+            22.1
+          ],
+          [
+            29.5,
+            19.4
+          ],
+          [
+            30.3,
+            18.4
+          ],
+          [
+            33.6,
+            18.9
+          ],
+          [
+            33.9,
+            18.4
+          ],
+          [
+            37.3,
+            18.9
+          ],
+          [
+            37.7,
+            18.4
+          ],
+          [
+            44.5,
+            18.9
+          ],
+          [
+            53.1,
+            18.4
+          ],
+          [
+            53.6,
+            18.9
+          ],
+          [
+            54.8,
+            16.0
+          ],
+          [
+            56.1,
+            16.5
+          ],
+          [
+            56.7,
+            15.6
+          ],
+          [
+            57.6,
+            16.0
+          ],
+          [
+            58.3,
+            18.0
+          ],
+          [
+            59.2,
+            18.9
+          ],
+          [
+            59.7,
+            18.4
+          ],
+          [
+            69.9,
+            18.5
+          ],
+          [
+            70.8,
+            20.5
+          ],
+          [
+            70.2,
+            38.5
+          ],
+          [
+            71.4,
+            39.6
+          ],
+          [
+            71.4,
+            41.9
+          ],
+          [
+            72.4,
+            43.8
+          ],
+          [
+            75.6,
+            57.1
+          ]
+        ]
+      },
+      "button": "已記住張圖"
+    },
+    {
+      "slide": 2,
+      "type": "concept_bubbles",
+      "instruction": "請撳相關嘅概念",
+      "shuffle": true,
+      "bubbles": [
+        {
+          "id": "b1",
+          "text": "深胡桃木長方座上嘅紅磚矮牆",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "どうしても",
+          "source_chunk_id": 1
+        },
+        {
+          "id": "b2",
+          "text": "連住短粗鐵鏈嘅啞黑鑄鐵大圓球",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "どうしても",
+          "source_chunk_id": 1
+        },
+        {
+          "id": "b3",
+          "text": "大圓球喺牆身正中撞穿鋸齒缺口",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "どうしても",
+          "source_chunk_id": 1
+        },
+        {
+          "id": "b4",
+          "text": "底座周圍散落幾塊碎紅磚",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "どうしても",
+          "source_chunk_id": 1
+        },
+        {
+          "id": "d1",
+          "text": "石座深綠外套大人拎行李箱邁步，揹鮮黃背囊細路張口緊扯外套後擺。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d2",
+          "text": "圓木座深藍毛衣小人皺眉掩實雙耳，頭肩三隻綠黃小鸚鵡貼耳張大喙。",
+          "correct": false,
+          "role": "distractor"
+        }
+      ],
+      "correct_texts": [
+        "深胡桃木長方座上嘅紅磚矮牆",
+        "連住短粗鐵鏈嘅啞黑鑄鐵大圓球",
+        "大圓球喺牆身正中撞穿鋸齒缺口",
+        "底座周圍散落幾塊碎紅磚"
+      ]
+    }
+  ]
+}

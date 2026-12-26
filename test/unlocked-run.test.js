@@ -63,8 +63,8 @@ assert.strictEqual(UnlockedRun.LABEL, '做而家解鎖嘅題');
 assert.ok(read('index.html').indexOf('id="unlocked-run-btn"') !== -1);
 assert.ok(read('index.html').indexOf('做而家解鎖嘅題') !== -1);
 assert.ok(read('index.html').indexOf('到期 0 題') !== -1);
-assert.ok(read('index.html').indexOf('js/unlocked-run.js?v=20261225nanoni') !== -1);
-assert.ok(read('index.html').indexOf('js/app.js?v=20261225nanoni') !== -1);
+assert.ok(read('index.html').indexOf('js/unlocked-run.js?v=20261226later') !== -1);
+assert.ok(read('index.html').indexOf('js/app.js?v=20261226later') !== -1);
 assert.ok(read('js/app.js').indexOf('UnlockedRun.unlockedQuestions') !== -1);
 assert.ok(read('js/app.js').indexOf("label + ' · 到期 '") !== -1);
 assert.ok(read('js/app.js').indexOf('currentUnlockedItems().length') !== -1);
@@ -74,8 +74,8 @@ assert.ok(read('js/group.js').indexOf("params.get('run') === 'unlocked'") !== -1
 assert.ok(read('js/group.js').indexOf('filterUnlockedRunQueue') !== -1);
 assert.ok(read('js/group.js').indexOf('continueUnlockedRunOrStop') !== -1);
 assert.ok(read('js/group.js').indexOf('startUnlockedRun') !== -1);
-assert.ok(read('group.html').indexOf('js/unlocked-run.js?v=20261225nanoni') !== -1);
-assert.ok(read('group.html').indexOf('js/group.js?v=20261225fresh') !== -1);
+assert.ok(read('group.html').indexOf('js/unlocked-run.js?v=20261226later') !== -1);
+assert.ok(read('group.html').indexOf('js/group.js?v=20261226later') !== -1);
 assert.ok(read('js/schedule.js').indexOf('PRACTICE_T1_T2_WAIT_MS') !== -1);
 assert.strictEqual(Schedule.PRACTICE_T1_T2_WAIT_MS, 6 * 3600 * 1000);
 

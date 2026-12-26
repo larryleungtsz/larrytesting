@@ -1,0 +1,48 @@
+{
+  "quiz_id": "sounding-tsukuno-v1",
+  "objective": "pronunciation_sounding_select",
+  "q_number": "Q6",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あそこっすね ちょっと 着くの 早かったですかね",
+  "chunk": {
+    "id": 2,
+    "text": "着くの"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/asokossune/tsukuno/chunk-tsukuno.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "廚古老",
+      "distractors": [
+        "牙梳高樹鈕",
+        "蝦椰鴿打碟書咖奶"
+      ],
+      "shuffle": true
+    },
+    {
+      "type": "sounding_piece",
+      "pieces": [
+        "廚",
+        "古",
+        "老"
+      ],
+      "options": [
+        "純白厚棉布縫製、高身直褶配蓬鬆圓頂同寬身頭帶嘅白色高帽頭飾。",
+        "紅啡亮漆木造、弧形長箱配銀色琴弦同白色斜排琴碼嘅中式橫臥彈撥樂器。",
+        "淺灰亮釉陶瓷造、尖鼻配粉紅大圓耳、黑圓眼同細長捲尾嘅迷你動物擺設。"
+      ],
+      "shuffle": true
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

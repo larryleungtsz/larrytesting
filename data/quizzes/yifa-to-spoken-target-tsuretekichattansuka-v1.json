@@ -1,0 +1,25 @@
+{
+  "quiz_id": "yifa-to-spoken-target-tsuretekichattansuka-v1",
+  "objective": "yifa_to_spoken_target",
+  "q_number": "Q34",
+  "level": 1,
+  "variant": 1,
+  "sentence": "大切な商談なのに 連れてきちゃったんすか",
+  "chunk": {
+    "id": 2,
+    "text": "連れてきちゃったんすか",
+    "name": "連れてきちゃったんすか",
+    "audio_url": "audio/nanoni/tsuretekichattansuka/chunk-tsuretekichattansuka.mp3"
+  },
+  "yifa_short_name_pool": [
+    "竟然帶咗嚟㗎咩"
+  ],
+  "confirmed_senses": [
+    {
+      "sense_id": "S1",
+      "yifa_short_name_pool": [
+        "竟然帶咗嚟㗎咩"
+      ]
+    }
+  ]
+}

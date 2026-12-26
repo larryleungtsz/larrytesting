@@ -1,0 +1,25 @@
+{
+  "quiz_id": "yifa-to-spoken-target-naizo-v1",
+  "objective": "yifa_to_spoken_target",
+  "q_number": "Q34",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いやいや こういう事に早すぎるって事はないぞ",
+  "chunk": {
+    "id": 6,
+    "text": "ないぞ",
+    "name": "ないぞ",
+    "audio_url": "audio/iyaiya/naizo/chunk-naizo.mp3"
+  },
+  "yifa_short_name_pool": [
+    "唔會有㗎"
+  ],
+  "confirmed_senses": [
+    {
+      "sense_id": "S1",
+      "yifa_short_name_pool": [
+        "唔會有㗎"
+      ]
+    }
+  ]
+}

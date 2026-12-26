@@ -138,6 +138,79 @@
         {
           "id": 1,
           "text": "なのに"
+        },
+        {
+          "id": 2,
+          "text": "連れてきちゃったんすか"
+        }
+      ]
+    },
+    {
+      "slug": "doushitemo-tsureteikette-urusakutena",
+      "title": "どうしても連れていけってうるさくてな",
+      "sentence": "どうしても連れていけってうるさくてな",
+      "chunks": [
+        {
+          "id": 1,
+          "text": "どうしても"
+        },
+        {
+          "id": 2,
+          "text": "連れていけって"
+        },
+        {
+          "id": 3,
+          "text": "うるさくてな"
+        }
+      ]
+    },
+    {
+      "slug": "asokossune-chotto-tsukuno-hayakattadesukane",
+      "title": "あそこっすね ちょっと 着くの 早かったですかね",
+      "sentence": "あそこっすね ちょっと 着くの 早かったですかね",
+      "chunks": [
+        {
+          "id": 1,
+          "text": "あそこっすね"
+        },
+        {
+          "id": 2,
+          "text": "着くの"
+        },
+        {
+          "id": 3,
+          "text": "早かったですかね"
+        }
+      ]
+    },
+    {
+      "slug": "iyaiya-kouiu-kotoni-hayasugirutte-kotowa-naizo",
+      "title": "いやいや こういう事に早すぎるって事はないぞ",
+      "sentence": "いやいや こういう事に早すぎるって事はないぞ",
+      "chunks": [
+        {
+          "id": 1,
+          "text": "いやいや"
+        },
+        {
+          "id": 2,
+          "text": "こういう"
+        },
+        {
+          "id": 3,
+          "text": "事に"
+        },
+        {
+          "id": 4,
+          "text": "早すぎるって"
+        },
+        {
+          "id": 5,
+          "text": "事は"
+        },
+        {
+          "id": 6,
+          "text": "ないぞ"
         }
       ]
     }

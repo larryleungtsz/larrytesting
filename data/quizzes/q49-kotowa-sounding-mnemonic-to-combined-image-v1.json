@@ -1,0 +1,71 @@
+{
+  "quiz_id": "q49-kotowa-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いやいや こういう事に早すぎるって事はないぞ",
+  "chunk": {
+    "id": 5,
+    "text": "事は",
+    "name": "事は",
+    "roman": "kotowa",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/iyaiya/kotowa-combined.png",
+  "image_size": {
+    "width": 1344,
+    "height": 756
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "白色佈滿細密均勻凹點嘅圓形運動小白球，穩放喺深綠平底橡膠短座頂部。",
+      "sounding": "高",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 23.9,
+        "top": 67.3,
+        "width": 10.6,
+        "height": 27.2,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "一對並排擺放、暖陶土橙色直紋燈芯絨面露趾平底室內軟鞋。",
+      "sounding": "拖",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 38.8,
+        "top": 72.5,
+        "width": 22.8,
+        "height": 24.2,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "淺原木迷你三角支撐架上托住一幅油彩翠綠山丘配藍天白雲嘅小布面作品。",
+      "sounding": "畫",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 64.7,
+        "top": 63.5,
+        "width": 13.8,
+        "height": 32.3,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

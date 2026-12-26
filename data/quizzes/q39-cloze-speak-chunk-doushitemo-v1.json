@@ -1,0 +1,24 @@
+{
+  "quiz_id": "q39-cloze-speak-chunk-doushitemo-v1",
+  "objective": "cloze_speak_chunk",
+  "q_number": "Q39",
+  "level": 1,
+  "variant": 1,
+  "sentence": "どうしても連れていけってうるさくてな",
+  "cloze_sentence": "呢部戲我等咗好耐喇，今晚放工幾攰我都___入戲院睇。",
+  "spoken_target": "どうしても",
+  "chunk": {
+    "id": 1,
+    "text": "どうしても",
+    "name": "どうしても",
+    "audio_url": "audio/doushitemo/doushitemo/chunk-doushitemo.mp3"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "kind": "cloze_prompt_and_record",
+      "cloze_sentence": "呢部戲我等咗好耐喇，今晚放工幾攰我都___入戲院睇。",
+      "instruction": "請讀出上面空位嘅日文"
+    }
+  ]
+}

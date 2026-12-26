@@ -1,0 +1,116 @@
+{
+  "quiz_id": "q49-tsuretekichattansuka-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "大切な商談なのに 連れてきちゃったんすか",
+  "chunk": {
+    "id": 2,
+    "text": "連れてきちゃったんすか",
+    "name": "連れてきちゃったんすか",
+    "roman": "tsuretekichattansuka",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/nanoni/tsuretekichattansuka-combined.png",
+  "image_size": {
+    "width": 1344,
+    "height": 756
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "盤成一圈、串滿米白光澤圓粒嘅光滑長條頸飾。",
+      "sounding": "珠鏈",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 14.1,
+        "top": 82.3,
+        "width": 15.1,
+        "height": 12.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "帶一排圓孔同細紅流蘇嘅淺黃色中空細長竹管樂器。",
+      "sounding": "笛",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 11.9,
+        "top": 71.5,
+        "width": 32.0,
+        "height": 23.9,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "企喺圓木座上、細長木杆頂掛住純紅無字三角形布幅。",
+      "sounding": "旗",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 41.9,
+        "top": 59.0,
+        "width": 11.3,
+        "height": 28.6,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p4",
+      "order": 4,
+      "prompt": "鮮橙色厚實方身、帶兩支亮灰金屬扁腳同短捲黑線嘅駁電配件。",
+      "sounding": "插頭",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 49.5,
+        "top": 78.5,
+        "width": 13.1,
+        "height": 15.1,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p5",
+      "order": 5,
+      "prompt": "兩端微翹、表面光滑無紋嘅亮灰白色金屬船形元寶。",
+      "sounding": "銀",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 64.9,
+        "top": 80.4,
+        "width": 12.0,
+        "height": 12.9,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p6",
+      "order": 6,
+      "prompt": "湖水藍雙層迷你木格櫃，入面企滿無字純色硬皮薄冊。",
+      "sounding": "書架",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 71.2,
+        "top": 49.1,
+        "width": 16.6,
+        "height": 36.3,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

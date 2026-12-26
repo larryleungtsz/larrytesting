@@ -1,0 +1,86 @@
+{
+  "quiz_id": "q49-iyaiya-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いやいや こういう事に早すぎるって事はないぞ",
+  "chunk": {
+    "id": 1,
+    "text": "いやいや",
+    "name": "いやいや",
+    "roman": "iyaiya",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/iyaiya/iyaiya-combined.png",
+  "image_size": {
+    "width": 1344,
+    "height": 756
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "薄荷綠啞面弧形頭帶配黑色厚軟圓罩嘅頭戴式聽歌用具。",
+      "sounding": "耳",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 7.1,
+        "top": 45.6,
+        "width": 21.1,
+        "height": 47.5,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "深啡粗纖維硬殼對半剖開、露出雪白厚果肉嘅熱帶圓果實。",
+      "sounding": "椰",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 30.1,
+        "top": 63.2,
+        "width": 17.0,
+        "height": 28.8,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "純白圓瓷碟入面捲成小丘、淋滿鮮紅番茄醬配綠葉嘅長條西式麵食。",
+      "sounding": "意",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 48.0,
+        "top": 67.1,
+        "width": 24.4,
+        "height": 25.5,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p4",
+      "order": 4,
+      "prompt": "深褐濃密剛毛陶瓷造、長鼻配一對向上彎象牙白長獠牙嘅山林四足走獸擺設。",
+      "sounding": "野",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 72.6,
+        "top": 56.6,
+        "width": 21.4,
+        "height": 36.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

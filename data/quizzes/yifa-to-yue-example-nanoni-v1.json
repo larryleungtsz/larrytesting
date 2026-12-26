@@ -125,6 +125,30 @@
           "source_chunk": "商談",
           "source_yifa": "傾生意",
           "source_eid": "shoudan-E3"
+        },
+        {
+          "cleaned_yue": "呢間餐廳唔准帶寵物入嚟㗎，你？",
+          "original_yue": "呢間餐廳唔准帶寵物入嚟㗎，你竟然帶咗嚟㗎咩？",
+          "display_yue": "呢間餐廳唔准帶寵物入嚟㗎，你____？",
+          "source_chunk": "連れてきちゃったんすか",
+          "source_yifa": "竟然帶咗嚟㗎咩",
+          "source_eid": "tsuretekichattansuka-E1"
+        },
+        {
+          "cleaned_yue": "明明話淨係得我哋兩個人傾計，你？",
+          "original_yue": "明明話淨係得我哋兩個人傾計，你竟然帶咗嚟㗎咩？",
+          "display_yue": "明明話淨係得我哋兩個人傾計，你____？",
+          "source_chunk": "連れてきちゃったんすか",
+          "source_yifa": "竟然帶咗嚟㗎咩",
+          "source_eid": "tsuretekichattansuka-E2"
+        },
+        {
+          "cleaned_yue": "今日出面落咁大雨，個細路仲發緊燒，你？",
+          "original_yue": "今日出面落咁大雨，個細路仲發緊燒，你竟然帶咗嚟㗎咩？",
+          "display_yue": "今日出面落咁大雨，個細路仲發緊燒，你____？",
+          "source_chunk": "連れてきちゃったんすか",
+          "source_yifa": "竟然帶咗嚟㗎咩",
+          "source_eid": "tsuretekichattansuka-E3"
         }
       ],
       "distractor_pool": [
@@ -175,6 +199,30 @@
           "source_chunk": "商談",
           "source_yifa": "傾生意",
           "source_eid": "shoudan-E3"
+        },
+        {
+          "cleaned_yue": "呢間餐廳唔准帶寵物入嚟㗎，你？",
+          "original_yue": "呢間餐廳唔准帶寵物入嚟㗎，你竟然帶咗嚟㗎咩？",
+          "display_yue": "呢間餐廳唔准帶寵物入嚟㗎，你____？",
+          "source_chunk": "連れてきちゃったんすか",
+          "source_yifa": "竟然帶咗嚟㗎咩",
+          "source_eid": "tsuretekichattansuka-E1"
+        },
+        {
+          "cleaned_yue": "明明話淨係得我哋兩個人傾計，你？",
+          "original_yue": "明明話淨係得我哋兩個人傾計，你竟然帶咗嚟㗎咩？",
+          "display_yue": "明明話淨係得我哋兩個人傾計，你____？",
+          "source_chunk": "連れてきちゃったんすか",
+          "source_yifa": "竟然帶咗嚟㗎咩",
+          "source_eid": "tsuretekichattansuka-E2"
+        },
+        {
+          "cleaned_yue": "今日出面落咁大雨，個細路仲發緊燒，你？",
+          "original_yue": "今日出面落咁大雨，個細路仲發緊燒，你竟然帶咗嚟㗎咩？",
+          "display_yue": "今日出面落咁大雨，個細路仲發緊燒，你____？",
+          "source_chunk": "連れてきちゃったんすか",
+          "source_yifa": "竟然帶咗嚟㗎咩",
+          "source_eid": "tsuretekichattansuka-E3"
         }
       ]
     }

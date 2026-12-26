@@ -1,0 +1,24 @@
+{
+  "quiz_id": "q39-cloze-speak-chunk-hayakattadesukane-v1",
+  "objective": "cloze_speak_chunk",
+  "q_number": "Q39",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あそこっすね ちょっと 着くの 早かったですかね",
+  "cloze_sentence": "條街啲鋪頭仲未開門，我哋咁就出嚟，___？",
+  "spoken_target": "早かったですかね",
+  "chunk": {
+    "id": 3,
+    "text": "早かったですかね",
+    "name": "早かったですかね",
+    "audio_url": "audio/asokossune/hayakattadesukane/chunk-hayakattadesukane.mp3"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "kind": "cloze_prompt_and_record",
+      "cloze_sentence": "條街啲鋪頭仲未開門，我哋咁就出嚟，___？",
+      "instruction": "請讀出上面空位嘅日文"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "quiz_id": "q39-cloze-speak-chunk-tsukuno-v1",
+  "objective": "cloze_speak_chunk",
+  "q_number": "Q39",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あそこっすね ちょっと 着くの 早かったですかね",
+  "cloze_sentence": "條路今日完全冇塞車，我哋___比原定早咗成廿分鐘。",
+  "spoken_target": "着くの",
+  "chunk": {
+    "id": 2,
+    "text": "着くの",
+    "name": "着くの",
+    "audio_url": "audio/asokossune/tsukuno/chunk-tsukuno.mp3"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "kind": "cloze_prompt_and_record",
+      "cloze_sentence": "條路今日完全冇塞車，我哋___比原定早咗成廿分鐘。",
+      "instruction": "請讀出上面空位嘅日文"
+    }
+  ]
+}

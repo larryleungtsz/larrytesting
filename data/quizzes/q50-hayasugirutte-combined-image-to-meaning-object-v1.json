@@ -1,0 +1,166 @@
+{
+  "quiz_id": "q50-hayasugirutte-combined-image-to-meaning-object-v1",
+  "objective": "combined_image_to_meaning_object",
+  "q_number": "Q50",
+  "title": "combined image → 意思物件",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いやいや こういう事に早すぎるって事はないぞ",
+  "chunk": {
+    "id": 4,
+    "text": "早すぎるって",
+    "name": "早すぎるって",
+    "roman": "hayasugirutte",
+    "show_on_question": false
+  },
+  "instruction": "請撳相關嘅概念",
+  "slides": [
+    {
+      "slide": 1,
+      "type": "palace_hotspot_preview",
+      "instruction": "",
+      "instruction_shown": false,
+      "image": "images/iyaiya/hayasugirutte-combined.png",
+      "show_hotspot": true,
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            41.1,
+            7.3
+          ],
+          [
+            66.6,
+            10.4
+          ],
+          [
+            67.8,
+            11.5
+          ],
+          [
+            67.6,
+            45.9
+          ],
+          [
+            69.1,
+            47.4
+          ],
+          [
+            69.4,
+            50.7
+          ],
+          [
+            62.9,
+            62.0
+          ],
+          [
+            59.4,
+            62.2
+          ],
+          [
+            36.4,
+            56.6
+          ],
+          [
+            31.3,
+            55.3
+          ],
+          [
+            30.6,
+            54.1
+          ],
+          [
+            30.5,
+            51.5
+          ],
+          [
+            32.5,
+            48.5
+          ],
+          [
+            32.2,
+            13.6
+          ]
+        ]
+      },
+      "button": "已記住張圖"
+    },
+    {
+      "slide": 2,
+      "type": "concept_bubbles",
+      "instruction": "請撳相關嘅概念",
+      "shuffle": true,
+      "bubbles": [
+        {
+          "id": "b1",
+          "text": "迷你睡房白框窗外掛住深藍夜空同新月",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "早すぎるって",
+          "source_chunk_id": 4
+        },
+        {
+          "id": "b2",
+          "text": "床前灰褸小人揹住大背囊兼拖住行李喼",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "早すぎるって",
+          "source_chunk_id": 4
+        },
+        {
+          "id": "b3",
+          "text": "條紋睡衣小人坐喺床邊張口舉掌向前攔",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "早すぎるって",
+          "source_chunk_id": 4
+        },
+        {
+          "id": "b4",
+          "text": "睡衣小人另一手伸指指向窗外夜空新月",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "早すぎるって",
+          "source_chunk_id": 4
+        },
+        {
+          "id": "d1",
+          "text": "橢圓石座上深藍西裝小人雙手遞出黃禮盒，棗紅毛衣小人微仰側頭胸前豎雙掌向外擺動。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d2",
+          "text": "石板座三格木盒分放仙人掌、向日葵同薰衣草小盆栽，藍衫小人托起一盆仙人掌並指向同款盆栽。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d3",
+          "text": "石座上平放焦糖啡雙扣公事包，啞黑彎頸小燈照正包面，燕麥白毛衣小人俯身雙掌按喺包面。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d4",
+          "text": "胡桃木圓展台酒紅絲絨墊上放深藍灰古銅扣事務盒，芥末黃毛衣小人左手扶盒、右手攤掌指向盒身。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d5",
+          "text": "灰石六角座上蓄鬚格仔衫小人左手按住橫倒嘅深啡空藤籃，右手抬高掌心向外擺手。",
+          "correct": false,
+          "role": "distractor"
+        }
+      ],
+      "correct_texts": [
+        "迷你睡房白框窗外掛住深藍夜空同新月",
+        "床前灰褸小人揹住大背囊兼拖住行李喼",
+        "條紋睡衣小人坐喺床邊張口舉掌向前攔",
+        "睡衣小人另一手伸指指向窗外夜空新月"
+      ]
+    }
+  ]
+}

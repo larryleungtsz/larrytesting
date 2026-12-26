@@ -1,0 +1,65 @@
+{
+  "quiz_id": "q44-hear-tap-kouiu-v1",
+  "q_number": "Q44",
+  "question_title": "聽到就撳",
+  "objective": "hear_and_tap",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いやいや こういう事に早すぎるって事はないぞ",
+  "chunk": {
+    "id": 2,
+    "text": "こういう",
+    "name": "こういう"
+  },
+  "instruction": "聽到呢個字就要撳",
+  "target_writing": "こういう",
+  "chunk_audio": "audio/iyaiya/kouiu/chunk-kouiu.mp3",
+  "draw_count": 2,
+  "rates": [
+    1,
+    0.5,
+    0.25
+  ],
+  "items": [
+    {
+      "n": 1,
+      "file": "audio/iyaiya/q44/kouiu/clip01_ktszk.mp3",
+      "sentence": "あ、この2枚は明らかにここがズレてるせいで、こういう結果になっちゃってますよ、みたいに怒られて。",
+      "mixed_sentence": "按每段實際聽到嘅日文成句翻譯為自然香港廣東話口語，目標語詞保留日文「こういう」（已逐句覆檢換回廣東話留低譯法「呢種」均為自然地道香港廣東話）。",
+      "valid_file_start": 2.765,
+      "valid_file_end": 3.77
+    },
+    {
+      "n": 2,
+      "file": "audio/iyaiya/q44/kouiu/clip02_ochitsuki.mp3",
+      "sentence": "なんか、いや俺がやりたいのは、そう、こういう組み合わせの方がいいよっていう、その、なんか知識みたいなものは、なんか絶対頭の中にあった方がいいな",
+      "mixed_sentence": "即係，唔係呀，我想做嘅係，啱，覺得こういう組合會好啲喎，嗰啲類似知識咁嘅嘢，我覺得一定要放喺個腦入面會好啲囉。",
+      "valid_file_start": 1.905,
+      "valid_file_end": 2.69
+    },
+    {
+      "n": 3,
+      "file": "audio/iyaiya/q44/kouiu/clip03_hentabi.mp3",
+      "sentence": "いつもだったら嫁ちゃんがいるから、いや、さっきこういうことあってさー、ってすぐ言える。",
+      "mixed_sentence": "平時嘅話因為老婆喺度嘛，我就可以即刻同佢講「喂，頭先發生咗こういう事呀」。",
+      "valid_file_start": 2.34,
+      "valid_file_end": 3.07
+    },
+    {
+      "n": 4,
+      "file": "audio/iyaiya/q44/kouiu/clip04_mylifemyway.mp3",
+      "sentence": "まあ、今の方は、こういうなんか物を売ってていいわね、みたいな。",
+      "mixed_sentence": "唉，而家嘅人真係好喇，可以賣こういう嘢呀咁樣。",
+      "valid_file_start": 2.355,
+      "valid_file_end": 3.535
+    },
+    {
+      "n": 5,
+      "file": "audio/iyaiya/q44/kouiu/clip05_ayano.mp3",
+      "sentence": "あーいいね、でもこの色ちょっと好きじゃないからこれに変えてとか、全部普通にこういう感じで言っただけ。",
+      "mixed_sentence": "呀幾好喎，但係呢隻色我唔係好鍾意，幫我轉呢隻啦咁樣，全部都係好平常咁用こういう感覺講出嚟啫。",
+      "valid_file_start": 3.665,
+      "valid_file_end": 4.45
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "quiz_id": "q44-hear-tap-tsuretekichattansuka-v1",
+  "q_number": "Q44",
+  "question_title": "聽到就撳",
+  "objective": "hear_and_tap",
+  "level": 1,
+  "variant": 1,
+  "sentence": "大切な商談なのに 連れてきちゃったんすか",
+  "chunk": {
+    "id": 2,
+    "text": "連れてきちゃったんすか",
+    "name": "連れてきちゃったんすか"
+  },
+  "instruction": "聽到呢個字就要撳",
+  "target_writing": "連れてきちゃった",
+  "chunk_audio": "audio/nanoni/tsuretekichattansuka/chunk-tsuretekichattansuka.mp3",
+  "draw_count": 2,
+  "rates": [
+    1,
+    0.5,
+    0.25
+  ],
+  "items": [
+    {
+      "n": 1,
+      "file": "audio/nanoni/q44/tsuretekichattansuka/clip01_notruntoday.mp3",
+      "sentence": "いや、あの三輪車のところ連れてきちゃったんじゃないですか？みたいなこと言っててさ。",
+      "mixed_sentence": "按每段實際聽到嘅日文成句翻譯為自然香港廣東話，目標核心保留日文「連れてきちゃった」。",
+      "valid_file_start": 1.64,
+      "valid_file_end": 2.685
+    },
+    {
+      "n": 2,
+      "file": "audio/nanoni/q44/tsuretekichattansuka/clip02_zushireco.mp3",
+      "sentence": "でもなんか学校の友達も、たまにこうなんか連れてきちゃったみたいな子もいるんですよ。",
+      "mixed_sentence": "不過呢，有時都會有啲細路係好似順手將學校嘅朋友都連れてきちゃった咁㗎喎。",
+      "valid_file_start": 2.905,
+      "valid_file_end": 3.945
+    },
+    {
+      "n": 3,
+      "file": "audio/nanoni/q44/tsuretekichattansuka/clip03_soredeitta.mp3",
+      "sentence": "なんかでさ、みんなで遊ぶってなった時にさ、連れてきちゃったりしてみ？",
+      "mixed_sentence": "試諗下如果大家一齊出去玩嗰陣，無啦啦連れてきちゃった嘅話點算呀？",
+      "valid_file_start": 2.45,
+      "valid_file_end": 3.715
+    },
+    {
+      "n": 4,
+      "file": "audio/nanoni/q44/tsuretekichattansuka/clip04_lele_nao09.mp3",
+      "sentence": "なんか札幌で連れてきちゃったかな。",
+      "mixed_sentence": "唔知係咪喺札幌嗰邊連れてきちゃった呢。",
+      "valid_file_start": 1.025,
+      "valid_file_end": 2.225
+    },
+    {
+      "n": 5,
+      "file": "audio/nanoni/q44/tsuretekichattansuka/clip05_obatalk.mp3",
+      "sentence": "でもどうする？変なの連れてきちゃったら、悩むよー。",
+      "mixed_sentence": "不過點算呀？如果將啲奇奇怪怪嘅人連れてきちゃった嘅話，真係會好煩惱㗎喎。",
+      "valid_file_start": 0.845,
+      "valid_file_end": 1.985
+    }
+  ]
+}

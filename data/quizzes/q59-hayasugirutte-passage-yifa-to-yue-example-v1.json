@@ -1,0 +1,329 @@
+{
+  "quiz_id": "q59-hayasugirutte-passage-yifa-to-yue-example-v1",
+  "objective": "passage_yifa_to_yue_example",
+  "q_number": "Q59",
+  "question_title": "譯法 → 揀返廣東話例子",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いやいや こういう事に早すぎるって事はないぞ",
+  "passage_slug": "iyaiya-kouiu-kotoni-hayasugirutte-kotowa-naizo",
+  "chunk": {
+    "id": 4,
+    "text": "早すぎるって",
+    "name": "早すぎるって"
+  },
+  "passage_yifa": "話太早",
+  "page_count": 1,
+  "item_spec": {
+    "prompt": "以下邊句例子啱",
+    "learner_facing_prompt": "以下邊句例子啱",
+    "grading": {
+      "on_fail_message": "情況不對",
+      "on_fail_allow_retry": true,
+      "on_fail_do_not_reveal_answers": true
+    }
+  },
+  "pages": [
+    {
+      "sense": "S1",
+      "sense_title": "早すぎるって",
+      "tid": "S1-T1",
+      "yifa_short": "話太早",
+      "label": "譯法",
+      "correct_pool": [
+        {
+          "id": "E1",
+          "original_yue": "而家開始準備退休，可能會有人話太早，但越早計劃其實越安心。",
+          "cleaned_yue": "而家開始準備退休，可能會有人，但越早計劃其實越安心。",
+          "display_yue": "而家開始準備退休，可能會有人____，但越早計劃其實越安心。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "話太早",
+          "blank_match_short": "話太早",
+          "blank_mode": "literal",
+          "display_note": null
+        },
+        {
+          "id": "E2",
+          "original_yue": "學外語從來都冇話太早嘅，趁細個開始接觸仲更容易上手。",
+          "cleaned_yue": "學外語從來都冇嘅，趁細個開始接觸仲更容易上手。",
+          "display_yue": "學外語從來都冇____嘅，趁細個開始接觸仲更容易上手。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "話太早",
+          "blank_match_short": "話太早",
+          "blank_mode": "literal",
+          "display_note": null
+        },
+        {
+          "id": "E3",
+          "original_yue": "定期做身體檢查根本邊有話太早㗎，等到唔舒服先去睇醫生就遲喇。",
+          "cleaned_yue": "定期做身體檢查根本邊有㗎，等到唔舒服先去睇醫生就遲喇。",
+          "display_yue": "定期做身體檢查根本邊有____㗎，等到唔舒服先去睇醫生就遲喇。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "話太早",
+          "blank_match_short": "話太早",
+          "blank_mode": "literal",
+          "display_note": null
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw_min": 1,
+        "draw_max": 3,
+        "draw_range": [
+          1,
+          2,
+          3
+        ],
+        "from_pool_size": 3,
+        "locked": false
+      },
+      "distractors": [
+        {
+          "cleaned_yue": "，你完全冇阻住我，我啱啱都係坐喺度等緊朋友啫。",
+          "original_yue": "唔係唔係，你完全冇阻住我，我啱啱都係坐喺度等緊朋友啫。",
+          "display_yue": "____，你完全冇阻住我，我啱啱都係坐喺度等緊朋友啫。",
+          "source_chunk": "いやいや",
+          "source_yifa": "唔係唔係",
+          "source_eid": "iyaiya-E1"
+        },
+        {
+          "cleaned_yue": "，呢啲小事一啲都唔麻煩，順手幫你攞過去好快啫。",
+          "original_yue": "唔係唔係，呢啲小事一啲都唔麻煩，順手幫你攞過去好快啫。",
+          "display_yue": "____，呢啲小事一啲都唔麻煩，順手幫你攞過去好快啫。",
+          "source_chunk": "いやいや",
+          "source_yifa": "唔係唔係",
+          "source_eid": "iyaiya-E2"
+        },
+        {
+          "cleaned_yue": "，邊有你講到咁犀利呀，我都係啱啱開始學咗冇耐。",
+          "original_yue": "唔係唔係，邊有你講到咁犀利呀，我都係啱啱開始學咗冇耐。",
+          "display_yue": "____，邊有你講到咁犀利呀，我都係啱啱開始學咗冇耐。",
+          "source_chunk": "いやいや",
+          "source_yifa": "唔係唔係",
+          "source_eid": "iyaiya-E3"
+        },
+        {
+          "cleaned_yue": "我平時好少睇書，但呢本真係寫得好吸引。",
+          "original_yue": "我平時好少睇呢種書，但呢本真係寫得好吸引。",
+          "display_yue": "我平時好少睇____書，但呢本真係寫得好吸引。",
+          "source_chunk": "こういう",
+          "source_yifa": "呢種",
+          "source_eid": "kouiu-E1"
+        },
+        {
+          "cleaned_yue": "處理情況最緊要保持冷靜，唔好咁快慌。",
+          "original_yue": "處理呢種情況最緊要保持冷靜，唔好咁快慌。",
+          "display_yue": "處理____情況最緊要保持冷靜，唔好咁快慌。",
+          "source_chunk": "こういう",
+          "source_yifa": "呢種",
+          "source_eid": "kouiu-E2"
+        },
+        {
+          "cleaned_yue": "難得大家聚埋一齊，我最鍾意就係輕鬆嘅氣氛。",
+          "original_yue": "難得大家聚埋一齊，我最鍾意就係呢種輕鬆嘅氣氛。",
+          "display_yue": "難得大家聚埋一齊，我最鍾意就係____輕鬆嘅氣氛。",
+          "source_chunk": "こういう",
+          "source_yifa": "呢種",
+          "source_eid": "kouiu-E3"
+        },
+        {
+          "cleaned_yue": "花咁多心思喺啲無謂嘅，真係有啲唔抵。",
+          "original_yue": "花咁多心思喺啲無謂嘅事上面，真係有啲唔抵。",
+          "display_yue": "花咁多心思喺啲無謂嘅____，真係有啲唔抵。",
+          "source_chunk": "事に",
+          "source_yifa": "事上面",
+          "source_eid": "kotoni-E1"
+        },
+        {
+          "cleaned_yue": "佢喺自己鍾意嘅特別肯落力，做足成日都唔會厭。",
+          "original_yue": "佢喺自己鍾意嘅事上面特別肯落力，做足成日都唔會厭。",
+          "display_yue": "佢喺自己鍾意嘅____特別肯落力，做足成日都唔會厭。",
+          "source_chunk": "事に",
+          "source_yifa": "事上面",
+          "source_eid": "kotoni-E2"
+        },
+        {
+          "cleaned_yue": "呢種關乎安全嘅，千祈唔可以貪快偷工減料。",
+          "original_yue": "呢種關乎安全嘅事上面，千祈唔可以貪快偷工減料。",
+          "display_yue": "呢種關乎安全嘅____，千祈唔可以貪快偷工減料。",
+          "source_chunk": "事に",
+          "source_yifa": "事上面",
+          "source_eid": "kotoni-E3"
+        },
+        {
+          "cleaned_yue": "咁離譜嘅絕對唔會發生㗎。",
+          "original_yue": "咁離譜嘅事係絕對唔會發生㗎。",
+          "display_yue": "咁離譜嘅____絕對唔會發生㗎。",
+          "source_chunk": "事は",
+          "source_yifa": "事係",
+          "source_eid": "kotowa-E1"
+        },
+        {
+          "cleaned_yue": "已經過去咗嘅冇辦法重新嚟過㗎。",
+          "original_yue": "已經過去咗嘅事係冇辦法重新嚟過㗎。",
+          "display_yue": "已經過去咗嘅____冇辦法重新嚟過㗎。",
+          "source_chunk": "事は",
+          "source_yifa": "事係",
+          "source_eid": "kotowa-E2"
+        },
+        {
+          "cleaned_yue": "自己親口應承過嘅一定要做到嘅。",
+          "original_yue": "自己親口應承過嘅事係一定要做到嘅。",
+          "display_yue": "自己親口應承過嘅____一定要做到嘅。",
+          "source_chunk": "事は",
+          "source_yifa": "事係",
+          "source_eid": "kotowa-E3"
+        },
+        {
+          "cleaned_yue": "只要肯踏出第一步，太遲開始嘅事係。",
+          "original_yue": "只要肯踏出第一步，太遲開始嘅事係唔會有㗎。",
+          "display_yue": "只要肯踏出第一步，太遲開始嘅事係____。",
+          "source_chunk": "ないぞ",
+          "source_yifa": "唔會有㗎",
+          "source_eid": "naizo-E1"
+        },
+        {
+          "cleaned_yue": "呢個偏僻小鎮一到半夜，仲開住門嘅餐廳係。",
+          "original_yue": "呢個偏僻小鎮一到半夜，仲開住門嘅餐廳係唔會有㗎。",
+          "display_yue": "呢個偏僻小鎮一到半夜，仲開住門嘅餐廳係____。",
+          "source_chunk": "ないぞ",
+          "source_yifa": "唔會有㗎",
+          "source_eid": "naizo-E2"
+        },
+        {
+          "cleaned_yue": "你放心啦，咁麻煩嘅規矩喺我哋呢度係。",
+          "original_yue": "你放心啦，咁麻煩嘅規矩喺我哋呢度係唔會有㗎。",
+          "display_yue": "你放心啦，咁麻煩嘅規矩喺我哋呢度係____。",
+          "source_chunk": "ないぞ",
+          "source_yifa": "唔會有㗎",
+          "source_eid": "naizo-E3"
+        }
+      ],
+      "distractor_pool": [
+        {
+          "cleaned_yue": "，你完全冇阻住我，我啱啱都係坐喺度等緊朋友啫。",
+          "original_yue": "唔係唔係，你完全冇阻住我，我啱啱都係坐喺度等緊朋友啫。",
+          "display_yue": "____，你完全冇阻住我，我啱啱都係坐喺度等緊朋友啫。",
+          "source_chunk": "いやいや",
+          "source_yifa": "唔係唔係",
+          "source_eid": "iyaiya-E1"
+        },
+        {
+          "cleaned_yue": "，呢啲小事一啲都唔麻煩，順手幫你攞過去好快啫。",
+          "original_yue": "唔係唔係，呢啲小事一啲都唔麻煩，順手幫你攞過去好快啫。",
+          "display_yue": "____，呢啲小事一啲都唔麻煩，順手幫你攞過去好快啫。",
+          "source_chunk": "いやいや",
+          "source_yifa": "唔係唔係",
+          "source_eid": "iyaiya-E2"
+        },
+        {
+          "cleaned_yue": "，邊有你講到咁犀利呀，我都係啱啱開始學咗冇耐。",
+          "original_yue": "唔係唔係，邊有你講到咁犀利呀，我都係啱啱開始學咗冇耐。",
+          "display_yue": "____，邊有你講到咁犀利呀，我都係啱啱開始學咗冇耐。",
+          "source_chunk": "いやいや",
+          "source_yifa": "唔係唔係",
+          "source_eid": "iyaiya-E3"
+        },
+        {
+          "cleaned_yue": "我平時好少睇書，但呢本真係寫得好吸引。",
+          "original_yue": "我平時好少睇呢種書，但呢本真係寫得好吸引。",
+          "display_yue": "我平時好少睇____書，但呢本真係寫得好吸引。",
+          "source_chunk": "こういう",
+          "source_yifa": "呢種",
+          "source_eid": "kouiu-E1"
+        },
+        {
+          "cleaned_yue": "處理情況最緊要保持冷靜，唔好咁快慌。",
+          "original_yue": "處理呢種情況最緊要保持冷靜，唔好咁快慌。",
+          "display_yue": "處理____情況最緊要保持冷靜，唔好咁快慌。",
+          "source_chunk": "こういう",
+          "source_yifa": "呢種",
+          "source_eid": "kouiu-E2"
+        },
+        {
+          "cleaned_yue": "難得大家聚埋一齊，我最鍾意就係輕鬆嘅氣氛。",
+          "original_yue": "難得大家聚埋一齊，我最鍾意就係呢種輕鬆嘅氣氛。",
+          "display_yue": "難得大家聚埋一齊，我最鍾意就係____輕鬆嘅氣氛。",
+          "source_chunk": "こういう",
+          "source_yifa": "呢種",
+          "source_eid": "kouiu-E3"
+        },
+        {
+          "cleaned_yue": "花咁多心思喺啲無謂嘅，真係有啲唔抵。",
+          "original_yue": "花咁多心思喺啲無謂嘅事上面，真係有啲唔抵。",
+          "display_yue": "花咁多心思喺啲無謂嘅____，真係有啲唔抵。",
+          "source_chunk": "事に",
+          "source_yifa": "事上面",
+          "source_eid": "kotoni-E1"
+        },
+        {
+          "cleaned_yue": "佢喺自己鍾意嘅特別肯落力，做足成日都唔會厭。",
+          "original_yue": "佢喺自己鍾意嘅事上面特別肯落力，做足成日都唔會厭。",
+          "display_yue": "佢喺自己鍾意嘅____特別肯落力，做足成日都唔會厭。",
+          "source_chunk": "事に",
+          "source_yifa": "事上面",
+          "source_eid": "kotoni-E2"
+        },
+        {
+          "cleaned_yue": "呢種關乎安全嘅，千祈唔可以貪快偷工減料。",
+          "original_yue": "呢種關乎安全嘅事上面，千祈唔可以貪快偷工減料。",
+          "display_yue": "呢種關乎安全嘅____，千祈唔可以貪快偷工減料。",
+          "source_chunk": "事に",
+          "source_yifa": "事上面",
+          "source_eid": "kotoni-E3"
+        },
+        {
+          "cleaned_yue": "咁離譜嘅絕對唔會發生㗎。",
+          "original_yue": "咁離譜嘅事係絕對唔會發生㗎。",
+          "display_yue": "咁離譜嘅____絕對唔會發生㗎。",
+          "source_chunk": "事は",
+          "source_yifa": "事係",
+          "source_eid": "kotowa-E1"
+        },
+        {
+          "cleaned_yue": "已經過去咗嘅冇辦法重新嚟過㗎。",
+          "original_yue": "已經過去咗嘅事係冇辦法重新嚟過㗎。",
+          "display_yue": "已經過去咗嘅____冇辦法重新嚟過㗎。",
+          "source_chunk": "事は",
+          "source_yifa": "事係",
+          "source_eid": "kotowa-E2"
+        },
+        {
+          "cleaned_yue": "自己親口應承過嘅一定要做到嘅。",
+          "original_yue": "自己親口應承過嘅事係一定要做到嘅。",
+          "display_yue": "自己親口應承過嘅____一定要做到嘅。",
+          "source_chunk": "事は",
+          "source_yifa": "事係",
+          "source_eid": "kotowa-E3"
+        },
+        {
+          "cleaned_yue": "只要肯踏出第一步，太遲開始嘅事係。",
+          "original_yue": "只要肯踏出第一步，太遲開始嘅事係唔會有㗎。",
+          "display_yue": "只要肯踏出第一步，太遲開始嘅事係____。",
+          "source_chunk": "ないぞ",
+          "source_yifa": "唔會有㗎",
+          "source_eid": "naizo-E1"
+        },
+        {
+          "cleaned_yue": "呢個偏僻小鎮一到半夜，仲開住門嘅餐廳係。",
+          "original_yue": "呢個偏僻小鎮一到半夜，仲開住門嘅餐廳係唔會有㗎。",
+          "display_yue": "呢個偏僻小鎮一到半夜，仲開住門嘅餐廳係____。",
+          "source_chunk": "ないぞ",
+          "source_yifa": "唔會有㗎",
+          "source_eid": "naizo-E2"
+        },
+        {
+          "cleaned_yue": "你放心啦，咁麻煩嘅規矩喺我哋呢度係。",
+          "original_yue": "你放心啦，咁麻煩嘅規矩喺我哋呢度係唔會有㗎。",
+          "display_yue": "你放心啦，咁麻煩嘅規矩喺我哋呢度係____。",
+          "source_chunk": "ないぞ",
+          "source_yifa": "唔會有㗎",
+          "source_eid": "naizo-E3"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "quiz_id": "sounding-kouiu-v1",
+  "objective": "pronunciation_sounding_select",
+  "q_number": "Q6",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いやいや こういう事に早すぎるって事はないぞ",
+  "chunk": {
+    "id": 2,
+    "text": "こういう"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/iyaiya/kouiu/chunk-kouiu.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "高羽",
+      "distractors": [
+        "耳椰意野",
+        "高陀檸",
+        "哈野薯機鹿地",
+        "高拖畫",
+        "奶鎖"
+      ],
+      "shuffle": true
+    },
+    {
+      "type": "sounding_piece",
+      "pieces": [
+        "高",
+        "羽"
+      ],
+      "options": [
+        "純白表面佈滿細密圓凹點、穩立喺鮮紅平底短木托上嘅白色小硬球。",
+        "米白圓頭軟木配寶藍腰環、尾端圍成錐形一圈純白長毛嘅輕巧球具。"
+      ],
+      "shuffle": true
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

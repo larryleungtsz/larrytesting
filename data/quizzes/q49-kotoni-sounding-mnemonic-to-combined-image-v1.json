@@ -1,0 +1,71 @@
+{
+  "quiz_id": "q49-kotoni-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いやいや こういう事に早すぎるって事はないぞ",
+  "chunk": {
+    "id": 3,
+    "text": "事に",
+    "name": "事に",
+    "roman": "kotoni",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/iyaiya/kotoni-combined.png",
+  "image_size": {
+    "width": 1344,
+    "height": 756
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "酒紅色亮漆尖頭配幼長斜跟嘅單隻女裝晚宴皮鞋。",
+      "sounding": "高",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 16.9,
+        "top": 58.5,
+        "width": 22.7,
+        "height": 34.7,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "淺原木車製、腰身髹寶藍配奶白橫紋、底部裝亮銀尖針嘅圓錐旋轉木玩意。",
+      "sounding": "陀",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 44.4,
+        "top": 66.3,
+        "width": 16.1,
+        "height": 25.9,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "鮮黃色凹凸果皮配翠綠葉片、旁放半個切開露淺黃果瓣嘅橢圓酸柑鮮果。",
+      "sounding": "檸",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 65.2,
+        "top": 63.9,
+        "width": 21.1,
+        "height": 29.8,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

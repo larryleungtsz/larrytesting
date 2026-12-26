@@ -1,0 +1,98 @@
+{
+  "quiz_id": "pronunciation-contrast-doushitemo-v1",
+  "objective": "pronunciation_contrast",
+  "q_number": "Q33",
+  "revision": "classification-one-slide-v1",
+  "level": 1,
+  "variant": 1,
+  "sentence": "どうしても連れていけってうるさくてな",
+  "chunk": {
+    "id": 1,
+    "text": "どうしても",
+    "name": "どうしても"
+  },
+  "confirmed_reading_types": [
+    "男聲",
+    "女聲"
+  ],
+  "reading_type_pools": {
+    "男聲": {
+      "reading_type": "男聲",
+      "clips": [
+        {
+          "clip_id": "cut01_teiji.mp3",
+          "passage_palace_url": "https://listen.style/p/i-want-to-go-home-on-time/ng3xgtp5",
+          "sentence_name": "電子書籍じゃなくて、紙の単行本でどうしても欲しくって、ついつい買ってしまいました。",
+          "youtube_video_id": "cut01_teiji.mp3",
+          "file": "cut01_teiji.mp3",
+          "url": "audio/doushitemo/q33/doushitemo/cut01_teiji.mp3"
+        },
+        {
+          "clip_id": "cut02_greenfielder.mp3",
+          "passage_palace_url": "https://listen.style/p/greenfielder/knee-concerns-return-shopping-list-news-connect-the-journal",
+          "sentence_name": "まあ、あと、どうしても買いたいものとしては、あれですね、電子レンジで焼き魚が焼けるやつ。",
+          "youtube_video_id": "cut02_greenfielder.mp3",
+          "file": "cut02_greenfielder.mp3",
+          "url": "audio/doushitemo/q33/doushitemo/cut02_greenfielder.mp3"
+        },
+        {
+          "clip_id": "cut03_harapei.mp3",
+          "passage_palace_url": "https://listen.style/p/harapei/ovhu0k1q",
+          "sentence_name": "ただ僕も、ま、最初はあんまり結婚式についてね、どうしてもやりたいっていう感じじゃなかったんですけども。",
+          "youtube_video_id": "cut03_harapei.mp3",
+          "file": "cut03_harapei.mp3",
+          "url": "audio/doushitemo/q33/doushitemo/cut03_harapei.mp3"
+        }
+      ]
+    },
+    "女聲": {
+      "reading_type": "女聲",
+      "clips": [
+        {
+          "clip_id": "cut04_jewelry.mp3",
+          "passage_palace_url": "https://listen.style/p/brassknuckles_in_jewelrybox/x4bf9eam",
+          "sentence_name": "こういう専門を持ってるんだっていうことの証明だなっていうふうに思ったから、どうしても取りたかったんですよね。",
+          "youtube_video_id": "cut04_jewelry.mp3",
+          "file": "cut04_jewelry.mp3",
+          "url": "audio/doushitemo/q33/doushitemo/cut04_jewelry.mp3"
+        },
+        {
+          "clip_id": "cut05_himolabo.mp3",
+          "passage_palace_url": "https://listen.style/p/himolabo/fgv4vlyx",
+          "sentence_name": "ガトーショコラをね、作ったんですよ、どうしても食べたくて。",
+          "youtube_video_id": "cut05_himolabo.mp3",
+          "file": "cut05_himolabo.mp3",
+          "url": "audio/doushitemo/q33/doushitemo/cut05_himolabo.mp3"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "答啱！",
+    "slides": [
+      {
+        "id": "voice_gender",
+        "bins": [
+          {
+            "id": "male",
+            "label": "男聲"
+          },
+          {
+            "id": "female",
+            "label": "女聲"
+          }
+        ]
+      }
+    ],
+    "placements": {
+      "男聲": {
+        "voice_gender": "male"
+      },
+      "女聲": {
+        "voice_gender": "female"
+      }
+    }
+  }
+}

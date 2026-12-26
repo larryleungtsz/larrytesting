@@ -1,0 +1,98 @@
+{
+  "quiz_id": "pronunciation-contrast-asokossune-v1",
+  "objective": "pronunciation_contrast",
+  "q_number": "Q33",
+  "revision": "classification-one-slide-v1",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あそこっすね ちょっと 着くの 早かったですかね",
+  "chunk": {
+    "id": 1,
+    "text": "あそこっすね",
+    "name": "あそこっすね"
+  },
+  "confirmed_reading_types": [
+    "男聲",
+    "女聲"
+  ],
+  "reading_type_pools": {
+    "男聲": {
+      "reading_type": "男聲",
+      "clips": [
+        {
+          "clip_id": "cut01_yarukinai.mp3",
+          "passage_palace_url": "https://listen.style/p/yarukinai-fm/4fum9iyc",
+          "sentence_name": "なんか雪の、雪のところを登って、祠に入るじゃないですか。はい、はい、はい。あそこっすね。あ、そうなんだ。",
+          "youtube_video_id": "cut01_yarukinai.mp3",
+          "file": "cut01_yarukinai.mp3",
+          "url": "audio/asokossune/q33/asokossune/cut01_yarukinai.mp3"
+        },
+        {
+          "clip_id": "cut02_suisei.mp3",
+          "passage_palace_url": "https://listen.style/p/suiseiimmigration/avkovd2d",
+          "sentence_name": "鴨川等間隔の写真を撮るならあそこが多分一番多い。あそこっすね。はい。観光客の人も多いっすよね。",
+          "youtube_video_id": "cut02_suisei.mp3",
+          "file": "cut02_suisei.mp3",
+          "url": "audio/asokossune/q33/asokossune/cut02_suisei.mp3"
+        },
+        {
+          "clip_id": "cut03_gaikiyoku.mp3",
+          "passage_palace_url": "https://listen.style/p/gaikiyokufm/jhxptaf5",
+          "sentence_name": "で、人がまあ一人、あそこですねっていうのを言ってて",
+          "youtube_video_id": "cut03_gaikiyoku.mp3",
+          "file": "cut03_gaikiyoku.mp3",
+          "url": "audio/asokossune/q33/asokossune/cut03_gaikiyoku.mp3"
+        }
+      ]
+    },
+    "女聲": {
+      "reading_type": "女聲",
+      "clips": [
+        {
+          "clip_id": "cut04_mami.mp3",
+          "passage_palace_url": "https://listen.style/p/mami33/gfgvmaby",
+          "sentence_name": "うん、行ったことあります。浅草寺、あそこですね、一番ね、あの大きいところ。",
+          "youtube_video_id": "cut04_mami.mp3",
+          "file": "cut04_mami.mp3",
+          "url": "audio/asokossune/q33/asokossune/cut04_mami.mp3"
+        },
+        {
+          "clip_id": "cut05_kyunto.mp3",
+          "passage_palace_url": "https://listen.style/p/kbs_kyunto/ncxiay74",
+          "sentence_name": "あ、そっか、今これ流れてるのあそこですね。皆さん今リッスンで聞いてもらってる。",
+          "youtube_video_id": "cut05_kyunto.mp3",
+          "file": "cut05_kyunto.mp3",
+          "url": "audio/asokossune/q33/asokossune/cut05_kyunto.mp3"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "答啱！",
+    "slides": [
+      {
+        "id": "voice_gender",
+        "bins": [
+          {
+            "id": "male",
+            "label": "男聲"
+          },
+          {
+            "id": "female",
+            "label": "女聲"
+          }
+        ]
+      }
+    ],
+    "placements": {
+      "男聲": {
+        "voice_gender": "male"
+      },
+      "女聲": {
+        "voice_gender": "female"
+      }
+    }
+  }
+}

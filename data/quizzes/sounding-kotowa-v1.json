@@ -1,0 +1,51 @@
+{
+  "quiz_id": "sounding-kotowa-v1",
+  "objective": "pronunciation_sounding_select",
+  "q_number": "Q6",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いやいや こういう事に早すぎるって事はないぞ",
+  "chunk": {
+    "id": 5,
+    "text": "事は"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/iyaiya/kotowa/chunk-kotowa.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "高拖畫",
+      "distractors": [
+        "耳椰意野",
+        "高羽",
+        "高陀檸",
+        "哈野薯機鹿地",
+        "奶鎖"
+      ],
+      "shuffle": true
+    },
+    {
+      "type": "sounding_piece",
+      "pieces": [
+        "高",
+        "拖",
+        "畫"
+      ],
+      "options": [
+        "白色佈滿細密均勻凹點嘅圓形運動小白球，穩放喺深綠平底橡膠短座頂部。",
+        "一對並排擺放、暖陶土橙色直紋燈芯絨面露趾平底室內軟鞋。",
+        "淺原木迷你三角支撐架上托住一幅油彩翠綠山丘配藍天白雲嘅小布面作品。"
+      ],
+      "shuffle": true
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

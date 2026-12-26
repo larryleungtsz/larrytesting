@@ -1,0 +1,25 @@
+{
+  "quiz_id": "yifa-to-spoken-target-urusakutena-v1",
+  "objective": "yifa_to_spoken_target",
+  "q_number": "Q34",
+  "level": 1,
+  "variant": 1,
+  "sentence": "どうしても連れていけってうるさくてな",
+  "chunk": {
+    "id": 3,
+    "text": "うるさくてな",
+    "name": "うるさくてな",
+    "audio_url": "audio/doushitemo/urusakutena/chunk-urusakutena.mp3"
+  },
+  "yifa_short_name_pool": [
+    "煩住晒呀嘛"
+  ],
+  "confirmed_senses": [
+    {
+      "sense_id": "S1",
+      "yifa_short_name_pool": [
+        "煩住晒呀嘛"
+      ]
+    }
+  ]
+}

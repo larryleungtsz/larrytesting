@@ -1,0 +1,262 @@
+{
+  "quiz_id": "q50-tsuretekichattansuka-combined-image-to-meaning-object-v1",
+  "objective": "combined_image_to_meaning_object",
+  "q_number": "Q50",
+  "title": "combined image → 意思物件",
+  "level": 1,
+  "variant": 1,
+  "sentence": "大切な商談なのに 連れてきちゃったんすか",
+  "chunk": {
+    "id": 2,
+    "text": "連れてきちゃったんすか",
+    "name": "連れてきちゃったんすか",
+    "roman": "tsuretekichattansuka",
+    "show_on_question": false
+  },
+  "instruction": "請撳相關嘅概念",
+  "slides": [
+    {
+      "slide": 1,
+      "type": "palace_hotspot_preview",
+      "instruction": "",
+      "instruction_shown": false,
+      "image": "images/nanoni/tsuretekichattansuka-combined.png",
+      "show_hotspot": true,
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            38.1,
+            12.1
+          ],
+          [
+            38.2,
+            7.8
+          ],
+          [
+            39.9,
+            7.8
+          ],
+          [
+            40.0,
+            12.1
+          ],
+          [
+            43.4,
+            12.1
+          ],
+          [
+            45.0,
+            10.1
+          ],
+          [
+            47.2,
+            8.6
+          ],
+          [
+            49.7,
+            8.0
+          ],
+          [
+            52.4,
+            8.5
+          ],
+          [
+            54.6,
+            10.0
+          ],
+          [
+            56.0,
+            12.1
+          ],
+          [
+            60.0,
+            12.1
+          ],
+          [
+            60.1,
+            7.8
+          ],
+          [
+            61.9,
+            7.8
+          ],
+          [
+            62.0,
+            12.1
+          ],
+          [
+            66.8,
+            12.1
+          ],
+          [
+            68.2,
+            13.4
+          ],
+          [
+            68.4,
+            16.5
+          ],
+          [
+            67.8,
+            28.0
+          ],
+          [
+            67.7,
+            37.5
+          ],
+          [
+            68.8,
+            38.2
+          ],
+          [
+            69.0,
+            42.3
+          ],
+          [
+            69.7,
+            43.8
+          ],
+          [
+            69.5,
+            47.6
+          ],
+          [
+            68.9,
+            48.2
+          ],
+          [
+            68.7,
+            76.2
+          ],
+          [
+            68.0,
+            78.6
+          ],
+          [
+            66.4,
+            79.6
+          ],
+          [
+            33.4,
+            79.6
+          ],
+          [
+            31.9,
+            78.6
+          ],
+          [
+            31.3,
+            76.2
+          ],
+          [
+            31.0,
+            48.2
+          ],
+          [
+            30.4,
+            47.6
+          ],
+          [
+            30.3,
+            43.8
+          ],
+          [
+            31.0,
+            42.3
+          ],
+          [
+            31.1,
+            38.2
+          ],
+          [
+            32.3,
+            37.5
+          ],
+          [
+            32.2,
+            28.0
+          ],
+          [
+            31.6,
+            16.5
+          ],
+          [
+            31.8,
+            13.4
+          ],
+          [
+            33.1,
+            12.1
+          ]
+        ]
+      },
+      "button": "已記住張圖"
+    },
+    {
+      "slide": 2,
+      "type": "concept_bubbles",
+      "instruction": "請撳相關嘅概念",
+      "shuffle": true,
+      "bubbles": [
+        {
+          "id": "b1",
+          "text": "企立桌面嘅啞黑皮革公事包",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "連れてきちゃったんすか",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "b2",
+          "text": "頂部打開露出米白文件夾",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "連れてきちゃったんすか",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "b3",
+          "text": "戴細紅頸圈嘅毛茸茸金啡小狗",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "連れてきちゃったんすか",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "b4",
+          "text": "小狗喺包口探身瞪大眼張望",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "連れてきちゃったんすか",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "d1",
+          "text": "木座古銅天平秤，左盤放純金磚重重墜低，右盤放白羽毛高翹。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d2",
+          "text": "木會議枱後西裝小人握手，枱面放啡公事包同白文件夾配銀筆。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d3",
+          "text": "深木方座透明厚冰磚，正中插住點著橘黃火苗嘅鮮紅粗蠟燭。",
+          "correct": false,
+          "role": "distractor"
+        }
+      ],
+      "correct_texts": [
+        "企立桌面嘅啞黑皮革公事包",
+        "頂部打開露出米白文件夾",
+        "戴細紅頸圈嘅毛茸茸金啡小狗",
+        "小狗喺包口探身瞪大眼張望"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "quiz_id": "yifa-to-spoken-target-tsukuno-v1",
+  "objective": "yifa_to_spoken_target",
+  "q_number": "Q34",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あそこっすね ちょっと 着くの 早かったですかね",
+  "chunk": {
+    "id": 2,
+    "text": "着くの",
+    "name": "着くの",
+    "audio_url": "audio/asokossune/tsukuno/chunk-tsukuno.mp3"
+  },
+  "yifa_short_name_pool": [
+    "到達"
+  ],
+  "confirmed_senses": [
+    {
+      "sense_id": "S1",
+      "yifa_short_name_pool": [
+        "到達"
+      ]
+    }
+  ]
+}

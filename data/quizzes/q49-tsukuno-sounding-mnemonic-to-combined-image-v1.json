@@ -1,0 +1,71 @@
+{
+  "quiz_id": "q49-tsukuno-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あそこっすね ちょっと 着くの 早かったですかね",
+  "chunk": {
+    "id": 2,
+    "text": "着くの",
+    "name": "着くの",
+    "roman": "tsukuno",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/asokossune/tsukuno-combined.png",
+  "image_size": {
+    "width": 1344,
+    "height": 756
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "純白厚棉布縫製、高身直褶配蓬鬆圓頂同寬身頭帶嘅白色高帽頭飾。",
+      "sounding": "廚",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 8.0,
+        "top": 53.7,
+        "width": 22.8,
+        "height": 39.9,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "紅啡亮漆木造、弧形長箱配銀色琴弦同白色斜排琴碼嘅中式橫臥彈撥樂器。",
+      "sounding": "古",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 34.5,
+        "top": 63.0,
+        "width": 36.5,
+        "height": 31.9,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "淺灰亮釉陶瓷造、尖鼻配粉紅大圓耳、黑圓眼同細長捲尾嘅迷你動物擺設。",
+      "sounding": "老",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 74.6,
+        "top": 54.0,
+        "width": 18.2,
+        "height": 38.4,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

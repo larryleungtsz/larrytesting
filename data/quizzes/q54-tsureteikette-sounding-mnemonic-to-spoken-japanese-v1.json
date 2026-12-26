@@ -1,0 +1,26 @@
+{
+  "quiz_id": "q54-tsureteikette-sounding-mnemonic-to-spoken-japanese-v1",
+  "objective": "sounding_mnemonic_to_spoken_japanese",
+  "q_number": "Q54",
+  "level": 1,
+  "variant": 1,
+  "sentence": "どうしても連れていけってうるさくてな",
+  "passage_slug": "doushitemo-tsureteikette-urusakutena",
+  "chunk": {
+    "id": 2,
+    "text": "連れていけって",
+    "name": "連れていけって",
+    "audio_url": "audio/doushitemo/tsureteikette/chunk-tsureteikette.mp3"
+  },
+  "prompt": "柱梨釘椅棋碟",
+  "instruction": "請讀出對應既日文",
+  "spoken_target": "連れていけって",
+  "pages": [
+    {
+      "page": 1,
+      "kind": "sounding_mnemonic_prompt_and_record",
+      "prompt": "柱梨釘椅棋碟",
+      "instruction": "請讀出對應既日文"
+    }
+  ]
+}

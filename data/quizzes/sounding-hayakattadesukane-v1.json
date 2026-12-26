@@ -1,0 +1,58 @@
+{
+  "quiz_id": "sounding-hayakattadesukane-v1",
+  "objective": "pronunciation_sounding_select",
+  "q_number": "Q6",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あそこっすね ちょっと 着くの 早かったですかね",
+  "chunk": {
+    "id": 3,
+    "text": "早かったですかね"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/asokossune/hayakattadesukane/chunk-hayakattadesukane.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "蝦椰鴿打碟書咖奶",
+      "distractors": [
+        "牙梳高樹鈕",
+        "廚古老"
+      ],
+      "shuffle": true
+    },
+    {
+      "type": "sounding_piece",
+      "pieces": [
+        "蝦",
+        "椰",
+        "鴿",
+        "打",
+        "碟",
+        "書",
+        "咖",
+        "奶"
+      ],
+      "options": [
+        "鮮橙紅色彎身熟透帶尾扇同節紋外殼嘅海產甲殼食物模型。",
+        "深啡色表面佈滿粗纖維絨毛嘅橢圓硬殼熱帶大果實。",
+        "淺灰身軀配黑翅紋同翠綠亮澤頸羽嘅企立陶瓷鳥類擺設。",
+        "拉絲黃銅造、翻開頂蓋露出銀色防風罩嘅長方金屬點火器具。",
+        "純白亮釉配寶藍邊飾、微斜立於小木托上嘅圓形扁平瓷盤。",
+        "墨綠粗布硬殼精裝、配米白厚頁邊且直立擺放嘅無字厚冊。",
+        "純白小瓷杯盛滿深啡色熱飲配淺啡泡沫，旁放幾粒深烘烤豆。",
+        "透明圓柱容器裝滿乳白液體，配薰衣草紫蓋環同琥珀色軟膠嘴。"
+      ],
+      "shuffle": true
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

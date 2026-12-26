@@ -1,0 +1,116 @@
+{
+  "quiz_id": "q49-tsureteikette-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "どうしても連れていけってうるさくてな",
+  "chunk": {
+    "id": 2,
+    "text": "連れていけって",
+    "name": "連れていけって",
+    "roman": "tsureteikette",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/doushitemo/tsureteikette-combined.png",
+  "image_size": {
+    "width": 1344,
+    "height": 756
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "純白石膏雕製、直身刻滿垂直凹槽配上下方托嘅迷你古希臘圓石座。",
+      "sounding": "柱",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 7.7,
+        "top": 60.1,
+        "width": 9.9,
+        "height": 30.8,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "金黃帶微細褐斑、上窄下圓配短啡果柄同鮮綠嫩葉嘅香甜鮮果。",
+      "sounding": "梨",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 20.5,
+        "top": 61.1,
+        "width": 12.0,
+        "height": 29.1,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "平頂圓帽配粗直長身同尖銳尾端嘅亮銀厚身金屬五金尖件。",
+      "sounding": "釘",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 34.6,
+        "top": 76.9,
+        "width": 15.0,
+        "height": 14.5,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p4",
+      "order": 4,
+      "prompt": "淺橡木造、帶直條高靠背、方座面同四條直腳嘅迷你單人坐具。",
+      "sounding": "椅",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 51.2,
+        "top": 60.3,
+        "width": 10.9,
+        "height": 31.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p5",
+      "order": 5,
+      "prompt": "深胡桃木雕製、圓座上刻住駿馬頭輪廓嘅經典西洋對弈木偶子。",
+      "sounding": "棋",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 65.8,
+        "top": 67.1,
+        "width": 7.2,
+        "height": 23.2,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p6",
+      "order": 6,
+      "prompt": "邊緣微翹、外圈繪有細幼寶藍彩邊嘅純白亮釉圓形淺口盛器。",
+      "sounding": "碟",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 74.7,
+        "top": 74.9,
+        "width": 19.6,
+        "height": 16.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

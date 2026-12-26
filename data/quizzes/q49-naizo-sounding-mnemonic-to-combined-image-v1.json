@@ -1,0 +1,56 @@
+{
+  "quiz_id": "q49-naizo-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いやいや こういう事に早すぎるって事はないぞ",
+  "chunk": {
+    "id": 6,
+    "text": "ないぞ",
+    "name": "ないぞ",
+    "roman": "naizo",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/iyaiya/naizo-combined.png",
+  "image_size": {
+    "width": 1344,
+    "height": 756
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "盛滿純白飲品、配粉藍圓環蓋同暖黃軟膠吮嘴嘅無刻度圓潤嬰兒飲樽。",
+      "sounding": "奶",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 33.1,
+        "top": 64.0,
+        "width": 9.6,
+        "height": 32.9,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "拉絲金黃厚銅方身、正面光滑無字、頂部扣住亮銀圓弧U字鋼扣嘅金屬掛扣。",
+      "sounding": "鎖",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 56.4,
+        "top": 68.8,
+        "width": 10.2,
+        "height": 27.1,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

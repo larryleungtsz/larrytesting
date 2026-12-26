@@ -1,0 +1,49 @@
+{
+  "quiz_id": "q53-doushitemo-sounding-object-description-to-sounding-split-v1",
+  "objective": "sounding_object_description_to_sounding_split",
+  "q_number": "Q53",
+  "level": 1,
+  "variant": 1,
+  "sentence": "どうしても連れていけってうるさくてな",
+  "passage_slug": "doushitemo-tsureteikette-urusakutena",
+  "chunk": {
+    "id": 1,
+    "text": "どうしても",
+    "name": "どうしても",
+    "roman": "doushitemo",
+    "show_on_question": false
+  },
+  "correct": "刀獅艇帽",
+  "distractor_count": 3,
+  "distractor_pool": [
+    {
+      "chunk": "連れていけって",
+      "chunk_id": 2,
+      "text": "柱梨釘椅棋碟"
+    },
+    {
+      "chunk": "うるさくてな",
+      "chunk_id": 3,
+      "text": "壺鹿鯊鼓枱錨"
+    }
+  ],
+  "slides": [
+    {
+      "slide": 1,
+      "type": "sounding_object_description",
+      "instruction": "",
+      "text": "淺木柄亮銀寬面廚房切割用具、濃密啡橙鬃毛金黃陶瓷獸王擺設、淺木配雙槳迷你手划小船同寶藍緞帶米黃編織遮陽頭飾，由左至右排喺前方桌面。",
+      "button": "已經記好"
+    },
+    {
+      "slide": 2,
+      "type": "sounding_split_choice",
+      "instruction": "揀番啱既諧音",
+      "correct": "刀獅艇帽",
+      "choice_count": 4,
+      "distractor_count": 3,
+      "shuffle": true,
+      "fail_message": "唔啱"
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "quiz_id": "yifa-to-yue-example-doushitemo-v1",
+  "objective": "yifa_to_yue_example",
+  "q_number": "Q36",
+  "question_title": "譯法 → 揀返廣東話例子",
+  "level": 1,
+  "variant": 1,
+  "sentence": "どうしても連れていけってうるさくてな",
+  "chunk": {
+    "id": 1,
+    "text": "どうしても",
+    "name": "どうしても"
+  },
+  "item_spec": {
+    "prompt": "以下邊句例子啱",
+    "learner_facing_prompt": "以下邊句例子啱",
+    "grading": {
+      "on_fail_message": "情況不對",
+      "on_fail_allow_retry": true,
+      "on_fail_do_not_reveal_answers": true
+    }
+  },
+  "pages": [
+    {
+      "sense": "S1",
+      "sense_title": "どうしても",
+      "tid": "S1-T1",
+      "yifa_short": "點都要",
+      "label": "譯法",
+      "correct_pool": [
+        {
+          "id": "E1",
+          "original_yue": "呢部戲我等咗好耐喇，今晚放工幾攰我都點都要入戲院睇。",
+          "cleaned_yue": "呢部戲我等咗好耐喇，今晚放工幾攰我都入戲院睇。",
+          "display_yue": "呢部戲我等咗好耐喇，今晚放工幾攰我都____入戲院睇。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "點都要",
+          "blank_match_short": "點都要",
+          "blank_mode": "literal",
+          "display_note": null
+        },
+        {
+          "id": "E2",
+          "original_yue": "個細路見到架玩具車就唔肯走，喊晒口話點都要買返屋企。",
+          "cleaned_yue": "個細路見到架玩具車就唔肯走，喊晒口話買返屋企。",
+          "display_yue": "個細路見到架玩具車就唔肯走，喊晒口話____買返屋企。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "點都要",
+          "blank_match_short": "點都要",
+          "blank_mode": "literal",
+          "display_note": null
+        },
+        {
+          "id": "E3",
+          "original_yue": "聽日出面落大雨都好，呢件大事我點都要親身過去同佢交代。",
+          "cleaned_yue": "聽日出面落大雨都好，呢件大事我親身過去同佢交代。",
+          "display_yue": "聽日出面落大雨都好，呢件大事我____親身過去同佢交代。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "點都要",
+          "blank_match_short": "點都要",
+          "blank_mode": "literal",
+          "display_note": null
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw_min": 1,
+        "draw_max": 3,
+        "draw_range": [
+          1,
+          2,
+          3
+        ],
+        "from_pool_size": 3,
+        "locked": false
+      },
+      "distractors": [
+        {
+          "cleaned_yue": "個細路知道我今日去郊遊，一早執好晒嘢係咁。",
+          "original_yue": "個細路知道我今日去郊遊，一早執好晒嘢係咁叫我帶佢去。",
+          "display_yue": "個細路知道我今日去郊遊，一早執好晒嘢係咁____。",
+          "source_chunk": "連れていけって",
+          "source_yifa": "叫我帶佢去",
+          "source_eid": "tsureteikette-E1"
+        },
+        {
+          "cleaned_yue": "阿妹聽到我週末約咗朋友去主題樂園，噚晚打嚟嘈咗半個鐘。",
+          "original_yue": "阿妹聽到我週末約咗朋友去主題樂園，噚晚打嚟嘈咗半個鐘叫我帶佢去。",
+          "display_yue": "阿妹聽到我週末約咗朋友去主題樂園，噚晚打嚟嘈咗半個鐘____。",
+          "source_chunk": "連れていけって",
+          "source_yifa": "叫我帶佢去",
+          "source_eid": "tsureteikette-E2"
+        },
+        {
+          "cleaned_yue": "佢見我攞住釣魚裝備準備出門口，即刻衝過嚟拉住我。",
+          "original_yue": "佢見我攞住釣魚裝備準備出門口，即刻衝過嚟拉住我叫我帶佢去。",
+          "display_yue": "佢見我攞住釣魚裝備準備出門口，即刻衝過嚟拉住我____。",
+          "source_chunk": "連れていけって",
+          "source_yifa": "叫我帶佢去",
+          "source_eid": "tsureteikette-E3"
+        },
+        {
+          "cleaned_yue": "個細路見我買新電話就係咁問幾時有得玩，。",
+          "original_yue": "個細路見我買新電話就係咁問幾時有得玩，煩住晒呀嘛。",
+          "display_yue": "個細路見我買新電話就係咁問幾時有得玩，____。",
+          "source_chunk": "うるさくてな",
+          "source_yifa": "煩住晒呀嘛",
+          "source_eid": "urusakutena-E1"
+        },
+        {
+          "cleaned_yue": "阿妹知道我去東京之後，日日傳訊息催我幫佢買手信，。",
+          "original_yue": "阿妹知道我去東京之後，日日傳訊息催我幫佢買手信，煩住晒呀嘛。",
+          "display_yue": "阿妹知道我去東京之後，日日傳訊息催我幫佢買手信，____。",
+          "source_chunk": "うるさくてな",
+          "source_yifa": "煩住晒呀嘛",
+          "source_eid": "urusakutena-E2"
+        },
+        {
+          "cleaned_yue": "老竇由上個禮拜開始日日打電話提我早啲返屋企食飯，。",
+          "original_yue": "老竇由上個禮拜開始日日打電話提我早啲返屋企食飯，煩住晒呀嘛。",
+          "display_yue": "老竇由上個禮拜開始日日打電話提我早啲返屋企食飯，____。",
+          "source_chunk": "うるさくてな",
+          "source_yifa": "煩住晒呀嘛",
+          "source_eid": "urusakutena-E3"
+        }
+      ],
+      "distractor_pool": [
+        {
+          "cleaned_yue": "個細路知道我今日去郊遊，一早執好晒嘢係咁。",
+          "original_yue": "個細路知道我今日去郊遊，一早執好晒嘢係咁叫我帶佢去。",
+          "display_yue": "個細路知道我今日去郊遊，一早執好晒嘢係咁____。",
+          "source_chunk": "連れていけって",
+          "source_yifa": "叫我帶佢去",
+          "source_eid": "tsureteikette-E1"
+        },
+        {
+          "cleaned_yue": "阿妹聽到我週末約咗朋友去主題樂園，噚晚打嚟嘈咗半個鐘。",
+          "original_yue": "阿妹聽到我週末約咗朋友去主題樂園，噚晚打嚟嘈咗半個鐘叫我帶佢去。",
+          "display_yue": "阿妹聽到我週末約咗朋友去主題樂園，噚晚打嚟嘈咗半個鐘____。",
+          "source_chunk": "連れていけって",
+          "source_yifa": "叫我帶佢去",
+          "source_eid": "tsureteikette-E2"
+        },
+        {
+          "cleaned_yue": "佢見我攞住釣魚裝備準備出門口，即刻衝過嚟拉住我。",
+          "original_yue": "佢見我攞住釣魚裝備準備出門口，即刻衝過嚟拉住我叫我帶佢去。",
+          "display_yue": "佢見我攞住釣魚裝備準備出門口，即刻衝過嚟拉住我____。",
+          "source_chunk": "連れていけって",
+          "source_yifa": "叫我帶佢去",
+          "source_eid": "tsureteikette-E3"
+        },
+        {
+          "cleaned_yue": "個細路見我買新電話就係咁問幾時有得玩，。",
+          "original_yue": "個細路見我買新電話就係咁問幾時有得玩，煩住晒呀嘛。",
+          "display_yue": "個細路見我買新電話就係咁問幾時有得玩，____。",
+          "source_chunk": "うるさくてな",
+          "source_yifa": "煩住晒呀嘛",
+          "source_eid": "urusakutena-E1"
+        },
+        {
+          "cleaned_yue": "阿妹知道我去東京之後，日日傳訊息催我幫佢買手信，。",
+          "original_yue": "阿妹知道我去東京之後，日日傳訊息催我幫佢買手信，煩住晒呀嘛。",
+          "display_yue": "阿妹知道我去東京之後，日日傳訊息催我幫佢買手信，____。",
+          "source_chunk": "うるさくてな",
+          "source_yifa": "煩住晒呀嘛",
+          "source_eid": "urusakutena-E2"
+        },
+        {
+          "cleaned_yue": "老竇由上個禮拜開始日日打電話提我早啲返屋企食飯，。",
+          "original_yue": "老竇由上個禮拜開始日日打電話提我早啲返屋企食飯，煩住晒呀嘛。",
+          "display_yue": "老竇由上個禮拜開始日日打電話提我早啲返屋企食飯，____。",
+          "source_chunk": "うるさくてな",
+          "source_yifa": "煩住晒呀嘛",
+          "source_eid": "urusakutena-E3"
+        }
+      ]
+    }
+  ]
+}

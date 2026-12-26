@@ -1,0 +1,314 @@
+{
+  "quiz_id": "q50-iyaiya-combined-image-to-meaning-object-v1",
+  "objective": "combined_image_to_meaning_object",
+  "q_number": "Q50",
+  "title": "combined image → 意思物件",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いやいや こういう事に早すぎるって事はないぞ",
+  "chunk": {
+    "id": 1,
+    "text": "いやいや",
+    "name": "いやいや",
+    "roman": "iyaiya",
+    "show_on_question": false
+  },
+  "instruction": "請撳相關嘅概念",
+  "slides": [
+    {
+      "slide": 1,
+      "type": "palace_hotspot_preview",
+      "instruction": "",
+      "instruction_shown": false,
+      "image": "images/iyaiya/iyaiya-combined.png",
+      "show_hotspot": true,
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            54.8,
+            9.5
+          ],
+          [
+            56.2,
+            9.5
+          ],
+          [
+            57.5,
+            10.7
+          ],
+          [
+            58.0,
+            12.3
+          ],
+          [
+            57.9,
+            15.9
+          ],
+          [
+            60.0,
+            19.0
+          ],
+          [
+            60.7,
+            21.6
+          ],
+          [
+            60.9,
+            27.6
+          ],
+          [
+            61.8,
+            36.0
+          ],
+          [
+            61.2,
+            37.0
+          ],
+          [
+            60.9,
+            39.2
+          ],
+          [
+            60.6,
+            51.1
+          ],
+          [
+            62.5,
+            52.2
+          ],
+          [
+            63.5,
+            53.8
+          ],
+          [
+            63.6,
+            60.7
+          ],
+          [
+            62.6,
+            62.2
+          ],
+          [
+            61.0,
+            63.1
+          ],
+          [
+            56.8,
+            63.8
+          ],
+          [
+            41.0,
+            63.6
+          ],
+          [
+            37.6,
+            62.3
+          ],
+          [
+            36.8,
+            61.0
+          ],
+          [
+            36.8,
+            54.2
+          ],
+          [
+            38.2,
+            52.1
+          ],
+          [
+            40.4,
+            51.1
+          ],
+          [
+            40.3,
+            43.8
+          ],
+          [
+            39.4,
+            35.2
+          ],
+          [
+            39.7,
+            30.3
+          ],
+          [
+            39.3,
+            23.5
+          ],
+          [
+            39.7,
+            21.7
+          ],
+          [
+            40.6,
+            20.4
+          ],
+          [
+            40.5,
+            17.2
+          ],
+          [
+            41.1,
+            14.3
+          ],
+          [
+            42.4,
+            12.0
+          ],
+          [
+            45.1,
+            12.6
+          ],
+          [
+            46.0,
+            14.9
+          ],
+          [
+            46.0,
+            17.5
+          ],
+          [
+            45.2,
+            20.5
+          ],
+          [
+            45.7,
+            22.4
+          ],
+          [
+            46.3,
+            22.5
+          ],
+          [
+            46.7,
+            23.7
+          ],
+          [
+            47.2,
+            21.7
+          ],
+          [
+            48.4,
+            21.7
+          ],
+          [
+            48.8,
+            25.1
+          ],
+          [
+            49.5,
+            23.5
+          ],
+          [
+            51.0,
+            23.4
+          ],
+          [
+            51.3,
+            23.9
+          ],
+          [
+            53.1,
+            23.7
+          ],
+          [
+            53.5,
+            25.3
+          ],
+          [
+            54.2,
+            19.8
+          ],
+          [
+            53.5,
+            18.3
+          ],
+          [
+            52.9,
+            11.8
+          ]
+        ]
+      },
+      "button": "已記住張圖"
+    },
+    {
+      "slide": 2,
+      "type": "concept_bubbles",
+      "instruction": "請撳相關嘅概念",
+      "shuffle": true,
+      "bubbles": [
+        {
+          "id": "b1",
+          "text": "淺米灰橢圓石底座上嘅兩個樹脂小人",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "いやいや",
+          "source_chunk_id": 1
+        },
+        {
+          "id": "b2",
+          "text": "右邊深藍西裝小人欠身雙手遞出黃禮盒",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "いやいや",
+          "source_chunk_id": 1
+        },
+        {
+          "id": "b3",
+          "text": "左邊棗紅毛衣小人身體微仰並輕輕側頭",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "いやいや",
+          "source_chunk_id": 1
+        },
+        {
+          "id": "b4",
+          "text": "棗紅毛衣小人胸前同時豎起雙掌向外擺",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "いやいや",
+          "source_chunk_id": 1
+        },
+        {
+          "id": "d1",
+          "text": "石板座三格木盒分放仙人掌、向日葵同薰衣草小盆栽，藍衫小人托起一盆仙人掌並指向同款盆栽。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d2",
+          "text": "石座上平放焦糖啡雙扣公事包，啞黑彎頸小燈照正包面，燕麥白毛衣小人俯身雙掌按喺包面。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d3",
+          "text": "紅木座迷你睡房窗外仲係新月夜空，床邊睡衣小人張口舉掌攔住揹背囊拖喼小人並指向窗外夜空。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d4",
+          "text": "胡桃木圓展台酒紅絲絨墊上放深藍灰古銅扣事務盒，芥末黃毛衣小人左手扶盒、右手攤掌指向盒身。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d5",
+          "text": "灰石六角座上蓄鬚格仔衫小人左手按住橫倒嘅深啡空藤籃，右手抬高掌心向外擺手。",
+          "correct": false,
+          "role": "distractor"
+        }
+      ],
+      "correct_texts": [
+        "淺米灰橢圓石底座上嘅兩個樹脂小人",
+        "右邊深藍西裝小人欠身雙手遞出黃禮盒",
+        "左邊棗紅毛衣小人身體微仰並輕輕側頭",
+        "棗紅毛衣小人胸前同時豎起雙掌向外擺"
+      ]
+    }
+  ]
+}

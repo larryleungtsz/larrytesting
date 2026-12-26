@@ -1,0 +1,194 @@
+{
+  "quiz_id": "q50-kouiu-combined-image-to-meaning-object-v1",
+  "objective": "combined_image_to_meaning_object",
+  "q_number": "Q50",
+  "title": "combined image → 意思物件",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いやいや こういう事に早すぎるって事はないぞ",
+  "chunk": {
+    "id": 2,
+    "text": "こういう",
+    "name": "こういう",
+    "roman": "kouiu",
+    "show_on_question": false
+  },
+  "instruction": "請撳相關嘅概念",
+  "slides": [
+    {
+      "slide": 1,
+      "type": "palace_hotspot_preview",
+      "instruction": "",
+      "instruction_shown": false,
+      "image": "images/iyaiya/kouiu-combined.png",
+      "show_hotspot": true,
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            32.1,
+            15.7
+          ],
+          [
+            68.1,
+            15.9
+          ],
+          [
+            69.3,
+            21.0
+          ],
+          [
+            69.2,
+            25.4
+          ],
+          [
+            69.6,
+            26.1
+          ],
+          [
+            70.8,
+            26.2
+          ],
+          [
+            71.4,
+            26.9
+          ],
+          [
+            72.9,
+            32.8
+          ],
+          [
+            74.3,
+            39.9
+          ],
+          [
+            74.3,
+            42.7
+          ],
+          [
+            73.4,
+            43.3
+          ],
+          [
+            67.8,
+            43.3
+          ],
+          [
+            28.9,
+            43.4
+          ],
+          [
+            25.8,
+            43.0
+          ],
+          [
+            25.6,
+            42.7
+          ],
+          [
+            25.6,
+            40.3
+          ],
+          [
+            27.7,
+            30.0
+          ],
+          [
+            28.5,
+            26.9
+          ],
+          [
+            30.5,
+            25.8
+          ],
+          [
+            30.7,
+            21.0
+          ],
+          [
+            31.7,
+            16.3
+          ]
+        ]
+      },
+      "button": "已記住張圖"
+    },
+    {
+      "slide": 2,
+      "type": "concept_bubbles",
+      "instruction": "請撳相關嘅概念",
+      "shuffle": true,
+      "bubbles": [
+        {
+          "id": "b1",
+          "text": "淺橡木展示盒分成三格擺放三款盆栽",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "こういう",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "b2",
+          "text": "左中右三格分放仙人掌向日葵薰衣草",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "こういう",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "b3",
+          "text": "藍衫小人左手托起一盆翠綠小仙人掌",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "こういう",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "b4",
+          "text": "小人右手伸指指向左格同款仙人掌盆栽",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "こういう",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "d1",
+          "text": "橢圓石座上深藍西裝小人雙手遞出黃禮盒，棗紅毛衣小人微仰側頭胸前豎雙掌向外擺動。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d2",
+          "text": "石座上平放焦糖啡雙扣公事包，啞黑彎頸小燈照正包面，燕麥白毛衣小人俯身雙掌按喺包面。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d3",
+          "text": "紅木座迷你睡房窗外仲係新月夜空，床邊睡衣小人張口舉掌攔住揹背囊拖喼小人並指向窗外夜空。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d4",
+          "text": "胡桃木圓展台酒紅絲絨墊上放深藍灰古銅扣事務盒，芥末黃毛衣小人左手扶盒、右手攤掌指向盒身。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d5",
+          "text": "灰石六角座上蓄鬚格仔衫小人左手按住橫倒嘅深啡空藤籃，右手抬高掌心向外擺手。",
+          "correct": false,
+          "role": "distractor"
+        }
+      ],
+      "correct_texts": [
+        "淺橡木展示盒分成三格擺放三款盆栽",
+        "左中右三格分放仙人掌向日葵薰衣草",
+        "藍衫小人左手托起一盆翠綠小仙人掌",
+        "小人右手伸指指向左格同款仙人掌盆栽"
+      ]
+    }
+  ]
+}

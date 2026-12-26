@@ -1,0 +1,49 @@
+{
+  "quiz_id": "q53-hayakattadesukane-sounding-object-description-to-sounding-split-v1",
+  "objective": "sounding_object_description_to_sounding_split",
+  "q_number": "Q53",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あそこっすね ちょっと 着くの 早かったですかね",
+  "passage_slug": "asokossune-chotto-tsukuno-hayakattadesukane",
+  "chunk": {
+    "id": 3,
+    "text": "早かったですかね",
+    "name": "早かったですかね",
+    "roman": "hayakattadesukane",
+    "show_on_question": false
+  },
+  "correct": "蝦椰鴿打碟書咖奶",
+  "distractor_count": 3,
+  "distractor_pool": [
+    {
+      "chunk": "あそこっすね",
+      "chunk_id": 1,
+      "text": "牙梳高樹鈕"
+    },
+    {
+      "chunk": "着くの",
+      "chunk_id": 2,
+      "text": "廚古老"
+    }
+  ],
+  "slides": [
+    {
+      "slide": 1,
+      "type": "sounding_object_description",
+      "instruction": "",
+      "text": "橙紅彎身海產甲殼模型、深啡絨毛硬殼熱帶大果實、淺灰綠頸陶瓷鳥類擺設、翻蓋黃銅點火器具、木托藍邊白圓瓷盤、墨綠布面無字厚冊、白瓷杯深啡熱飲連烘烤豆同紫環軟嘴乳白透明樽，由左至右排喺前方桌面。",
+      "button": "已經記好"
+    },
+    {
+      "slide": 2,
+      "type": "sounding_split_choice",
+      "instruction": "揀番啱既諧音",
+      "correct": "蝦椰鴿打碟書咖奶",
+      "choice_count": 4,
+      "distractor_count": 3,
+      "shuffle": true,
+      "fail_message": "唔啱"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "quiz_id": "example-listen-naizo-v1",
+  "objective": "example_sentences_listening",
+  "q_number": "Q10",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いやいや こういう事に早すぎるって事はないぞ",
+  "chunk": {
+    "id": 6,
+    "text": "ないぞ"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽例句。",
+      "audio": "audio/iyaiya/q10/naizo-L1-L2-L3.mp3",
+      "self_check": true,
+      "l1": "1. 只要肯踏出第一步，太遲開始嘅事係唔會有㗎。\n2. 呢個偏僻小鎮一到半夜，仲開住門嘅餐廳係唔會有㗎。\n3. 你放心啦，咁麻煩嘅規矩喺我哋呢度係唔會有㗎。",
+      "gloss": "1. 只要肯踏出第一步，太遲開始嘅事係唔會有㗎。\n2. 呢個偏僻小鎮一到半夜，仲開住門嘅餐廳係唔會有㗎。\n3. 你放心啦，咁麻煩嘅規矩喺我哋呢度係唔會有㗎。"
+    }
+  ],
+  "feedback": {
+    "on_tick": "pass",
+    "on_cross": "retry"
+  },
+  "example_l1": "1. 只要肯踏出第一步，太遲開始嘅事係唔會有㗎。\n2. 呢個偏僻小鎮一到半夜，仲開住門嘅餐廳係唔會有㗎。\n3. 你放心啦，咁麻煩嘅規矩喺我哋呢度係唔會有㗎。",
+  "example_sentences": "1. 最初の一歩さえ踏み出せば、始めるのが遅すぎるなんてことはないぞ。\n2. こんな山奥の小さな町では、真夜中にあいているレストランなんてないぞ。\n3. 安心してくれ、そんな面倒なルールはうちにはないぞ。"
+}

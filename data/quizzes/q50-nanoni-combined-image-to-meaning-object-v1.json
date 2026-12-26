@@ -255,6 +255,12 @@
           "text": "木會議枱後西裝小人握手，枱面放啡公事包同白文件夾配銀筆。",
           "correct": false,
           "role": "distractor"
+        },
+        {
+          "id": "d3",
+          "text": "打開頂口嘅啞黑公事包，戴紅頸圈毛茸茸金啡小狗探身張望。",
+          "correct": false,
+          "role": "distractor"
         }
       ],
       "correct_texts": [

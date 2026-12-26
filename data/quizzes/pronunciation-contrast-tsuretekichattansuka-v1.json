@@ -1,0 +1,98 @@
+{
+  "quiz_id": "pronunciation-contrast-tsuretekichattansuka-v1",
+  "objective": "pronunciation_contrast",
+  "q_number": "Q33",
+  "revision": "classification-one-slide-v1",
+  "level": 1,
+  "variant": 1,
+  "sentence": "大切な商談なのに 連れてきちゃったんすか",
+  "chunk": {
+    "id": 2,
+    "text": "連れてきちゃったんすか",
+    "name": "連れてきちゃったんすか"
+  },
+  "confirmed_reading_types": [
+    "男聲",
+    "女聲"
+  ],
+  "reading_type_pools": {
+    "男聲": {
+      "reading_type": "男聲",
+      "clips": [
+        {
+          "clip_id": "cut01_notruntoday.mp3",
+          "passage_palace_url": "https://listen.style/p/notruntoday/ehvhnygz",
+          "sentence_name": "いや、あの三輪車のところ連れてきちゃったんじゃないですか？みたいなこと言っててさ。",
+          "youtube_video_id": "cut01_notruntoday.mp3",
+          "file": "cut01_notruntoday.mp3",
+          "url": "audio/nanoni/q33/tsuretekichattansuka/cut01_notruntoday.mp3"
+        },
+        {
+          "clip_id": "cut02_zushireco.mp3",
+          "passage_palace_url": "https://listen.style/p/zushireco/6lcqmkcb",
+          "sentence_name": "でもなんか学校の友達も、たまにこうなんか連れてきちゃったみたいな子もいるんですよ。",
+          "youtube_video_id": "cut02_zushireco.mp3",
+          "file": "cut02_zushireco.mp3",
+          "url": "audio/nanoni/q33/tsuretekichattansuka/cut02_zushireco.mp3"
+        },
+        {
+          "clip_id": "cut03_soredeitta.mp3",
+          "passage_palace_url": "https://listen.style/p/soredeittaradio/m7ly7y2l",
+          "sentence_name": "なんかでさ、みんなで遊ぶってなった時にさ、連れてきちゃったりしてみ？",
+          "youtube_video_id": "cut03_soredeitta.mp3",
+          "file": "cut03_soredeitta.mp3",
+          "url": "audio/nanoni/q33/tsuretekichattansuka/cut03_soredeitta.mp3"
+        }
+      ]
+    },
+    "女聲": {
+      "reading_type": "女聲",
+      "clips": [
+        {
+          "clip_id": "cut04_lele_nao09.mp3",
+          "passage_palace_url": "https://listen.style/p/lele_nao09/9khicp5p",
+          "sentence_name": "なんか札幌で連れてきちゃったかな。",
+          "youtube_video_id": "cut04_lele_nao09.mp3",
+          "file": "cut04_lele_nao09.mp3",
+          "url": "audio/nanoni/q33/tsuretekichattansuka/cut04_lele_nao09.mp3"
+        },
+        {
+          "clip_id": "cut05_obatalk.mp3",
+          "passage_palace_url": "https://listen.style/p/obatalk/jg1colxk",
+          "sentence_name": "でもどうする？変なの連れてきちゃったら、悩むよー。",
+          "youtube_video_id": "cut05_obatalk.mp3",
+          "file": "cut05_obatalk.mp3",
+          "url": "audio/nanoni/q33/tsuretekichattansuka/cut05_obatalk.mp3"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "答啱！",
+    "slides": [
+      {
+        "id": "voice_gender",
+        "bins": [
+          {
+            "id": "male",
+            "label": "男聲"
+          },
+          {
+            "id": "female",
+            "label": "女聲"
+          }
+        ]
+      }
+    ],
+    "placements": {
+      "男聲": {
+        "voice_gender": "male"
+      },
+      "女聲": {
+        "voice_gender": "female"
+      }
+    }
+  }
+}

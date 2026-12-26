@@ -1,0 +1,83 @@
+{
+  "quiz_id": "q56-asokossune-listen-sounding-pieces-combined-image-v1",
+  "objective": "listen_sounding_pieces_combined_image",
+  "q_number": "Q56",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あそこっすね ちょっと 着くの 早かったですかね",
+  "passage_slug": "asokossune-chotto-tsukuno-hayakattadesukane",
+  "chunk": {
+    "id": 1,
+    "text": "あそこっすね",
+    "name": "あそこっすね",
+    "roman": "asokossune",
+    "show_on_question": false
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/asokossune/asokossune/chunk-asokossune.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "slide": 2,
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "牙梳高樹鈕",
+      "distractors": [
+        "廚古老",
+        "蝦椰鴿打碟書咖奶"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 3,
+      "type": "sounding_piece",
+      "pieces": [
+        "牙",
+        "梳",
+        "高",
+        "樹",
+        "鈕"
+      ],
+      "options": [
+        "純白亮釉陶瓷造、頂面圓潤帶淺溝配底部三隻圓腳嘅大臼齒模型。",
+        "淺琥珀色拋光木質造、弧形厚背配一排整齊闊齒嘅理髮用具。",
+        "亮紅漆皮造、尖頭細幼長鞋跟、優雅弧形鞋身嘅女裝單隻鞋履。",
+        "淺啡粗陶矮盆入面種住、啡色彎曲粗幹配層層翠綠針葉冠嘅迷你盆景。",
+        "深寶藍厚身圓形、中央帶四個圓形穿線細孔同微凸外邊嘅縫衣配件。"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 4,
+      "type": "select_image",
+      "instruction": "揀啱圖",
+      "correct": "images/asokossune/asokossune-combined.png",
+      "distractors": [
+        "images/aruimi/aruimi-combined.png",
+        "images/aruimi/taisetsuna-combined.png",
+        "images/aruimi/shoudan-combined.png",
+        "images/aruimi/demoarunda-combined.png",
+        "images/nanoni/nanoni-combined.png",
+        "images/nanoni/tsuretekichattansuka-combined.png",
+        "images/bbq/iika-combined.png",
+        "images/bbq/minna-combined.png",
+        "images/bbq/kyouwa-combined.png",
+        "images/chuusha/chuushajou-kara-combined.png",
+        "images/chuusha/kekkou-combined.png",
+        "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/goku-combined-v1.jpeg",
+        "images/asokossune/tsukuno-combined.png",
+        "images/asokossune/hayakattadesukane-combined.png"
+      ],
+      "shuffle": true,
+      "submit_button": false
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

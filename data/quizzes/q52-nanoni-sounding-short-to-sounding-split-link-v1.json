@@ -106,6 +106,45 @@
           "right": "檸"
         }
       ]
+    },
+    {
+      "id": "tsuretekichattansuka",
+      "chunk": "連れてきちゃったんすか",
+      "chunk_id": 2,
+      "required": false,
+      "never_draw": false,
+      "pieces": [
+        {
+          "id": "tsuretekichattansuka-1",
+          "left": "盤成一圈、串滿米白光澤圓粒嘅光滑長條頸飾。",
+          "right": "珠鏈"
+        },
+        {
+          "id": "tsuretekichattansuka-2",
+          "left": "帶一排圓孔同細紅流蘇嘅淺黃色中空細長竹管樂器。",
+          "right": "笛"
+        },
+        {
+          "id": "tsuretekichattansuka-3",
+          "left": "企喺圓木座上、細長木杆頂掛住純紅無字三角形布幅。",
+          "right": "旗"
+        },
+        {
+          "id": "tsuretekichattansuka-4",
+          "left": "鮮橙色厚實方身、帶兩支亮灰金屬扁腳同短捲黑線嘅駁電配件。",
+          "right": "插頭"
+        },
+        {
+          "id": "tsuretekichattansuka-5",
+          "left": "兩端微翹、表面光滑無紋嘅亮灰白色金屬船形元寶。",
+          "right": "銀"
+        },
+        {
+          "id": "tsuretekichattansuka-6",
+          "left": "湖水藍雙層迷你木格櫃，入面企滿無字純色硬皮薄冊。",
+          "right": "書架"
+        }
+      ]
     }
   ]
 }

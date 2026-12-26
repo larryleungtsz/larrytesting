@@ -794,6 +794,20 @@
       slug: 'aruimi-taisetsuna-shoudan-demoarunda',
       chunkId: 4,
     },
+    // Later sentences follow the last practice chunk of the sentence before,
+    // with the same rule: that chunk finished T1 and the 6-hour wait elapsed.
+    'doushitemo-tsureteikette-urusakutena': {
+      slug: 'taisetsuna-shoudan-nanoni',
+      chunkId: 2,
+    },
+    'asokossune-chotto-tsukuno-hayakattadesukane': {
+      slug: 'doushitemo-tsureteikette-urusakutena',
+      chunkId: 3,
+    },
+    'iyaiya-kouiu-kotoni-hayasugirutte-kotowa-naizo': {
+      slug: 'asokossune-chotto-tsukuno-hayakattadesukane',
+      chunkId: 3,
+    },
   };
 
   function admittedPracticeChunkIds(chunkIds, quizzesByChunk, getSlotState, now, followOn) {

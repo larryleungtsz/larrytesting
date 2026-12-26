@@ -1,0 +1,25 @@
+{
+  "quiz_id": "yifa-to-spoken-target-asokossune-v1",
+  "objective": "yifa_to_spoken_target",
+  "q_number": "Q34",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あそこっすね ちょっと 着くの 早かったですかね",
+  "chunk": {
+    "id": 1,
+    "text": "あそこっすね",
+    "name": "あそこっすね",
+    "audio_url": "audio/asokossune/asokossune/chunk-asokossune.mp3"
+  },
+  "yifa_short_name_pool": [
+    "係嗰度喎"
+  ],
+  "confirmed_senses": [
+    {
+      "sense_id": "S1",
+      "yifa_short_name_pool": [
+        "係嗰度喎"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "quiz_id": "q39-cloze-speak-chunk-naizo-v1",
+  "objective": "cloze_speak_chunk",
+  "q_number": "Q39",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いやいや こういう事に早すぎるって事はないぞ",
+  "cloze_sentence": "只要肯踏出第一步，太遲開始嘅事係___。",
+  "spoken_target": "ないぞ",
+  "chunk": {
+    "id": 6,
+    "text": "ないぞ",
+    "name": "ないぞ",
+    "audio_url": "audio/iyaiya/naizo/chunk-naizo.mp3"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "kind": "cloze_prompt_and_record",
+      "cloze_sentence": "只要肯踏出第一步，太遲開始嘅事係___。",
+      "instruction": "請讀出上面空位嘅日文"
+    }
+  ]
+}

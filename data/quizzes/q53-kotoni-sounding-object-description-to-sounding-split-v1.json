@@ -1,0 +1,64 @@
+{
+  "quiz_id": "q53-kotoni-sounding-object-description-to-sounding-split-v1",
+  "objective": "sounding_object_description_to_sounding_split",
+  "q_number": "Q53",
+  "level": 1,
+  "variant": 1,
+  "sentence": "いやいや こういう事に早すぎるって事はないぞ",
+  "passage_slug": "iyaiya-kouiu-kotoni-hayasugirutte-kotowa-naizo",
+  "chunk": {
+    "id": 3,
+    "text": "事に",
+    "name": "事に",
+    "roman": "kotoni",
+    "show_on_question": false
+  },
+  "correct": "高陀檸",
+  "distractor_count": 3,
+  "distractor_pool": [
+    {
+      "chunk": "いやいや",
+      "chunk_id": 1,
+      "text": "耳椰意野"
+    },
+    {
+      "chunk": "こういう",
+      "chunk_id": 2,
+      "text": "高羽"
+    },
+    {
+      "chunk": "早すぎるって",
+      "chunk_id": 4,
+      "text": "哈野薯機鹿地"
+    },
+    {
+      "chunk": "事は",
+      "chunk_id": 5,
+      "text": "高拖畫"
+    },
+    {
+      "chunk": "ないぞ",
+      "chunk_id": 6,
+      "text": "奶鎖"
+    }
+  ],
+  "slides": [
+    {
+      "slide": 1,
+      "type": "sounding_object_description",
+      "instruction": "",
+      "text": "酒紅亮漆尖頭幼長斜跟單隻女裝皮鞋、寶藍奶白橫紋銀尖針原木圓錐旋轉玩意同鮮黃連綠葉橢圓酸柑鮮果配切開半瓣，由左至右排喺前方桌面。",
+      "button": "已經記好"
+    },
+    {
+      "slide": 2,
+      "type": "sounding_split_choice",
+      "instruction": "揀番啱既諧音",
+      "correct": "高陀檸",
+      "choice_count": 4,
+      "distractor_count": 3,
+      "shuffle": true,
+      "fail_message": "唔啱"
+    }
+  ]
+}
