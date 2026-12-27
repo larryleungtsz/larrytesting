@@ -4,7 +4,7 @@
   }
   const list = document.getElementById('group-list');
   list.innerHTML = '';
-  const [groupsRes, manifestRes, semaiManifestRes, rojinoManifestRes, okuniManifestRes, chuushaManifestRes, kekkouManifestRes, hanareManifestRes, iikaManifestRes, minnaManifestRes, kyouwaManifestRes, tadanoManifestRes, bbqManifestRes, janaizoManifestRes, aruimiManifestRes, taisetsunaManifestRes, shoudanManifestRes, demoarundaManifestRes, nanoniManifestRes, tsureteManifestRes, doushitemoManifestRes, tsureteiketteManifestRes, urusakutenaManifestRes, asokossuneManifestRes, tsukunoManifestRes, hayakattadesukaneManifestRes, iyaiyaManifestRes, kouiuManifestRes, kotoniManifestRes, hayasugirutteManifestRes, kotowaManifestRes, naizoManifestRes, arewaManifestRes, tashikaManifestRes, beigetsushojinoManifestRes, korewaManifestRes, futabashojinoManifestRes, noharasanManifestRes, janaidesukaManifestRes, ohisashiburidesuneManifestRes, batsudasanManifestRes, moshikashiteManifestRes, sochiramoManifestRes, tareisannoManifestRes, osasoideManifestRes, masakaManifestRes, raibarunoManifestRes, madeManifestRes] = await Promise.all([
+  const [groupsRes, manifestRes, semaiManifestRes, rojinoManifestRes, okuniManifestRes, chuushaManifestRes, kekkouManifestRes, hanareManifestRes, iikaManifestRes, minnaManifestRes, kyouwaManifestRes, tadanoManifestRes, bbqManifestRes, janaizoManifestRes, aruimiManifestRes, taisetsunaManifestRes, shoudanManifestRes, demoarundaManifestRes, nanoniManifestRes, tsureteManifestRes, doushitemoManifestRes, tsureteiketteManifestRes, urusakutenaManifestRes, asokossuneManifestRes, tsukunoManifestRes, hayakattadesukaneManifestRes, iyaiyaManifestRes, kouiuManifestRes, kotoniManifestRes, hayasugirutteManifestRes, kotowaManifestRes, naizoManifestRes, arewaManifestRes, tashikaManifestRes, beigetsushojinoManifestRes, korewaManifestRes, futabashojinoManifestRes, noharasanManifestRes, janaidesukaManifestRes, ohisashiburidesuneManifestRes, batsudasanManifestRes, moshikashiteManifestRes, sochiramoManifestRes, tareisannoManifestRes, osasoideManifestRes, masakaManifestRes, raibarunoManifestRes, madeManifestRes, yobareteitananteManifestRes, touchanManifestRes] = await Promise.all([
     fetch('data/groups.json'),
     fetch('data/manifest.json?v=20261223v2'),
     fetch('data/manifest-semai.json?v=20261223v2'),
@@ -53,6 +53,8 @@
     fetch('data/manifest-masaka.json?v=20261227masaka'),
     fetch('data/manifest-raibaruno.json?v=20261227raibaruno'),
     fetch('data/manifest-made.json?v=20261227raibaruno'),
+    fetch('data/manifest-yobareteitanante.json?v=20261227yobare'),
+    fetch('data/manifest-touchan.json?v=20261227yobare'),
   ]);
   const groupsData = await groupsRes.json();
   const manifestsBySlug = {
@@ -128,6 +130,10 @@
       1: await masakaManifestRes.json(),
       2: await raibarunoManifestRes.json(),
       3: await madeManifestRes.json(),
+      4: await yobareteitananteManifestRes.json(),
+    },
+    'touchan-oratachimo-hayaku-youishite-oniku-tabeyo': {
+      1: await touchanManifestRes.json(),
     },
   };
   if (typeof Progress.reconcileEnteredT1 === 'function') {

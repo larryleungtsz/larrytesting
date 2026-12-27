@@ -25,11 +25,12 @@ const groups = loadJson('data/groups.json').groups;
 const bySlug = {};
 groups.forEach(function (group) { bySlug[group.slug] = group; });
 
-assert.strictEqual(groups[groups.length - 5].slug, 'arewa-tashika-beigetsushojino');
-assert.strictEqual(groups[groups.length - 4].slug, 'korewa-futabashojino-noharasan-janaidesuka');
-assert.strictEqual(groups[groups.length - 3].slug, 'ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide');
-assert.strictEqual(groups[groups.length - 2].slug, 'moshikashite-sochiramo-tareisanno-osasoide');
-assert.strictEqual(groups[groups.length - 1].slug, 'masaka-raibaruno-made-yobareteitanante');
+assert.strictEqual(groups[groups.length - 6].slug, 'arewa-tashika-beigetsushojino');
+assert.strictEqual(groups[groups.length - 5].slug, 'korewa-futabashojino-noharasan-janaidesuka');
+assert.strictEqual(groups[groups.length - 4].slug, 'ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide');
+assert.strictEqual(groups[groups.length - 3].slug, 'moshikashite-sochiramo-tareisanno-osasoide');
+assert.strictEqual(groups[groups.length - 2].slug, 'masaka-raibaruno-made-yobareteitanante');
+assert.strictEqual(groups[groups.length - 1].slug, 'touchan-oratachimo-hayaku-youishite-oniku-tabeyo');
 
 assert.deepStrictEqual(bySlug['arewa-tashika-beigetsushojino'].chunks.map(function (c) { return c.text; }), [
   'あれは', '確か', '米月商事の',
@@ -55,12 +56,18 @@ assert.strictEqual(
 );
 assert.deepStrictEqual(
   bySlug['masaka-raibaruno-made-yobareteitanante'].chunks.map(function (c) { return c.text; }),
-  ['まさか', 'ライバルの', 'まで']
+  ['まさか', 'ライバルの', 'まで', '呼ばれていたなんて']
 );
 assert.strictEqual(bySlug['masaka-raibaruno-made-yobareteitanante'].sentence, 'まさか ライバルの まで 呼ばれていたなんて');
 assert.ok(bySlug['masaka-raibaruno-made-yobareteitanante'].chunks.every(function (c) {
-  return c.text !== '米月商事' && c.text !== '呼ばれていたなんて';
+  return c.text !== '米月商事';
 }));
+assert.deepStrictEqual(
+  bySlug['touchan-oratachimo-hayaku-youishite-oniku-tabeyo'].chunks.map(function (c) { return c.text; }),
+  ['父ちゃん']
+);
+assert.strictEqual(bySlug['touchan-oratachimo-hayaku-youishite-oniku-tabeyo'].title, '父ちゃん オラたちも 早く 用意して お肉 食べよ');
+assert.strictEqual(bySlug['touchan-oratachimo-hayaku-youishite-oniku-tabeyo'].sentence, '父ちゃん オラたちも 早く 用意して お肉 食べよ');
 
 const liveKeys = [
   ['arewa', 1, 'あれは 確か 米月商事の'],
@@ -79,6 +86,8 @@ const liveKeys = [
   ['masaka', 1, 'まさか ライバルの まで 呼ばれていたなんて'],
   ['raibaruno', 2, 'まさか ライバルの まで 呼ばれていたなんて'],
   ['made', 3, 'まさか ライバルの まで 呼ばれていたなんて'],
+  ['yobareteitanante', 4, 'まさか ライバルの まで 呼ばれていたなんて'],
+  ['touchan', 1, '父ちゃん オラたちも 早く 用意して お肉 食べよ'],
 ];
 
 const iyaiya = loadJson('data/manifest-iyaiya.json');
@@ -180,9 +189,26 @@ assert.ok(read('index.html').indexOf('お久しぶりですね做完 T1，再等
 assert.ok(read('index.html').indexOf('まさか ライバルの まで 呼ばれていたなんて開始只得まさか') !== -1);
 assert.ok(read('index.html').indexOf('まさか做完 T1，再等 6 小時之後，先加入ライバルの') !== -1);
 assert.ok(read('index.html').indexOf('ライバルの做完 T1，再等 6 小時之後，先加入まで') !== -1);
+assert.ok(read('index.html').indexOf('まで做完 T1，再等 6 小時之後，先加入呼ばれていたなんて') !== -1);
+assert.ok(read('index.html').indexOf('まさか做完 T1，再等 1 小時之後，先加入父ちゃん') !== -1);
+assert.ok(read('index.html').indexOf('父ちゃん オラたちも 早く 用意して お肉 食べよ開始只得父ちゃん') !== -1);
+assert.ok(read('index.html').indexOf('お久しぶりですね 場津田さん開始只得お久しぶりですね') !== -1);
+assert.ok(read('index.html').indexOf('もしかして そちらも 多礼賀さんの お誘いで開始只得もしかして') !== -1);
 assert.ok(read('js/app.js').indexOf('data/manifest-masaka.json?v=20261227masaka') !== -1);
 assert.ok(read('js/app.js').indexOf('data/manifest-raibaruno.json?v=20261227raibaruno') !== -1);
 assert.ok(read('js/app.js').indexOf('data/manifest-made.json?v=20261227raibaruno') !== -1);
+assert.ok(read('js/app.js').indexOf('data/manifest-yobareteitanante.json?v=20261227yobare') !== -1);
+assert.ok(read('js/app.js').indexOf('data/manifest-touchan.json?v=20261227yobare') !== -1);
+assert.ok(fs.existsSync(path.join(root, 'audio/masaka/yobareteitanante/chunk-yobareteitanante.mp3')));
+assert.ok(fs.existsSync(path.join(root, 'audio/touchan/touchan/chunk-touchan.mp3')));
+assert.ok(fs.existsSync(path.join(root, 'images/masaka/yobareteitanante-combined.png')));
+assert.ok(fs.existsSync(path.join(root, 'images/touchan/touchan-combined.png')));
+assert.ok(fs.existsSync(path.join(root, 'audio/masaka/q10/yobareteitanante-L1-L2-L3.mp3')));
+assert.ok(fs.existsSync(path.join(root, 'audio/touchan/q10/touchan-L1-L2-L3.mp3')));
+['meaning-object-yobareteitanante-v1.json', 'meaning-object-touchan-v1.json'].forEach(function (name) {
+  const quiz = loadJson('data/quizzes/' + name);
+  assert.ok(quiz.slides[0].text.indexOf('代表「譯法」') === -1, name);
+});
 
 const q33b = loadJson('data/quizzes/pronunciation-contrast-batsudasan-v1.json');
 assert.deepStrictEqual(q33b.confirmed_reading_types, ['男聲']);

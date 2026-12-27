@@ -1,0 +1,25 @@
+{
+  "quiz_id": "yifa-to-spoken-target-touchan-v1",
+  "objective": "yifa_to_spoken_target",
+  "q_number": "Q34",
+  "level": 1,
+  "variant": 1,
+  "sentence": "父ちゃん オラたちも 早く 用意して お肉 食べよ",
+  "chunk": {
+    "id": 1,
+    "text": "父ちゃん",
+    "name": "父ちゃん",
+    "audio_url": "audio/touchan/touchan/chunk-touchan.mp3"
+  },
+  "yifa_short_name_pool": [
+    "爸爸"
+  ],
+  "confirmed_senses": [
+    {
+      "sense_id": "S1",
+      "yifa_short_name_pool": [
+        "爸爸"
+      ]
+    }
+  ]
+}

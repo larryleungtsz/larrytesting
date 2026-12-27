@@ -2904,7 +2904,13 @@
       (leftKey === 'aruimi' && rightKey === 'taisetsuna') ||
       (leftKey === 'taisetsuna' && rightKey === 'aruimi') ||
       (leftKey === 'aruimi' && rightKey === 'demoarunda') ||
-      (leftKey === 'demoarunda' && rightKey === 'aruimi');
+      (leftKey === 'demoarunda' && rightKey === 'aruimi') ||
+      (leftKey === 'masaka' && rightKey === 'made') ||
+      (leftKey === 'made' && rightKey === 'masaka') ||
+      (leftKey === 'raibaruno' && rightKey === 'yobareteitanante') ||
+      (leftKey === 'yobareteitanante' && rightKey === 'raibaruno') ||
+      (leftKey === 'made' && rightKey === 'yobareteitanante') ||
+      (leftKey === 'yobareteitanante' && rightKey === 'made');
   }
 
   /**

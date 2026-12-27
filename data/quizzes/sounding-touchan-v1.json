@@ -1,0 +1,48 @@
+{
+  "quiz_id": "sounding-touchan-v1",
+  "objective": "pronunciation_sounding_select",
+  "q_number": "Q6",
+  "level": 1,
+  "variant": 1,
+  "sentence": "父ちゃん オラたちも 早く 用意して お肉 食べよ",
+  "chunk": {
+    "id": 1,
+    "text": "父ちゃん"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/touchan/touchan/chunk-touchan.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "兔鏟",
+      "distractors": [
+        "馬沙咖",
+        "拉巴老腦",
+        "馬地",
+        "搖巴鯉提打南地"
+      ],
+      "shuffle": true
+    },
+    {
+      "type": "sounding_piece",
+      "pieces": [
+        "とう",
+        "ちゃん"
+      ],
+      "options": [
+        "雪白光面陶瓷造、豎起一對內側帶淡粉紅嘅長耳朵、黑亮圓眼配圓滾滾短尾嘅蹲坐小動物擺設。",
+        "淺原木D形握柄連短直木桿、前端配拉絲亮銀弧面微尖金屬斗嘅迷你挖土工具。"
+      ],
+      "shuffle": true
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

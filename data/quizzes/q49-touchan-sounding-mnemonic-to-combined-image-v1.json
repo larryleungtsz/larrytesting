@@ -1,0 +1,56 @@
+{
+  "quiz_id": "q49-touchan-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "父ちゃん オラたちも 早く 用意して お肉 食べよ",
+  "chunk": {
+    "id": 1,
+    "text": "父ちゃん",
+    "name": "父ちゃん",
+    "roman": "touchan",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/touchan/touchan-combined.png",
+  "image_size": {
+    "width": 1344,
+    "height": 756
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "雪白光面陶瓷造、豎起一對內側帶淡粉紅嘅長耳朵、黑亮圓眼配圓滾滾短尾嘅蹲坐小動物擺設。",
+      "sounding": "とう",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 25.8,
+        "top": 57.5,
+        "width": 14.0,
+        "height": 34.7,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "淺原木D形握柄連短直木桿、前端配拉絲亮銀弧面微尖金屬斗嘅迷你挖土工具。",
+      "sounding": "ちゃん",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 52.1,
+        "top": 73.9,
+        "width": 23.1,
+        "height": 21.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

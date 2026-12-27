@@ -1,0 +1,60 @@
+{
+  "quiz_id": "sounding-yobareteitanante-v1",
+  "objective": "pronunciation_sounding_select",
+  "q_number": "Q6",
+  "level": 1,
+  "variant": 1,
+  "sentence": "まさか ライバルの まで 呼ばれていたなんて",
+  "chunk": {
+    "id": 4,
+    "text": "呼ばれていたなんて"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/masaka/yobareteitanante/chunk-yobareteitanante.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "搖巴鯉提打南地",
+      "distractors": [
+        "窩氣鯊士布梨的士女",
+        "巴豬打山",
+        "毛士咖匙聽",
+        "梳磁喇帽",
+        "塔梨咖山腦",
+        "鵝沙梳耳地"
+      ],
+      "shuffle": true
+    },
+    {
+      "type": "sounding_piece",
+      "pieces": [
+        "よ",
+        "ば",
+        "れ",
+        "てい",
+        "た",
+        "なん",
+        "て"
+      ],
+      "options": [
+        "鮮紅亮漆木質雙圓盤、中軸纏繞米白棉線並垂出指環繩圈嘅經典手玩線軸圓盤。",
+        "鮮黃配奶白雙層車身、帶黑膠車轆同透明車窗嘅無字迷你雙層載客車模型。",
+        "瓷白身軀綴朱紅與墨黑斑紋、雙鰭展開嘅光面陶瓷觀賞游魚擺設。",
+        "一串粒粒飽滿晶瑩深紫色圓果實、頂部連住翠綠枝梗嘅串狀鮮果。",
+        "拉絲亮銀金屬長方盒、掀開頂蓋露出多孔防風罩嘅無字袖珍金屬點火器。",
+        "飽滿鮮橙色帶深凹直棱紋、頂部連捲曲深綠短蒂嘅圓扁果蔬。",
+        "湖水藍短圓柄配純白厚實粗棉繩流蘇頭、微微向右斜靠嘅迷你家居清潔用具。"
+      ],
+      "shuffle": true
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

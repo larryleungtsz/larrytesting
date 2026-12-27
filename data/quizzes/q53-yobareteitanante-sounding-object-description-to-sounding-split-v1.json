@@ -1,0 +1,69 @@
+{
+  "quiz_id": "q53-yobareteitanante-sounding-object-description-to-sounding-split-v1",
+  "objective": "sounding_object_description_to_sounding_split",
+  "q_number": "Q53",
+  "level": 1,
+  "variant": 1,
+  "sentence": "まさか ライバルの まで 呼ばれていたなんて",
+  "passage_slug": "masaka-raibaruno-made-yobareteitanante",
+  "chunk": {
+    "id": 4,
+    "text": "呼ばれていたなんて",
+    "name": "呼ばれていたなんて",
+    "roman": "yobareteitanante",
+    "show_on_question": false
+  },
+  "correct": "搖巴鯉提打南地",
+  "distractor_count": 3,
+  "distractor_pool": [
+    {
+      "chunk": "お久しぶりですね",
+      "chunk_id": 1,
+      "text": "窩氣鯊士布梨的士女"
+    },
+    {
+      "chunk": "場津田さん",
+      "chunk_id": 2,
+      "text": "巴豬打山"
+    },
+    {
+      "chunk": "もしかして",
+      "chunk_id": 3,
+      "text": "毛士咖匙聽"
+    },
+    {
+      "chunk": "そちらも",
+      "chunk_id": 4,
+      "text": "梳磁喇帽"
+    },
+    {
+      "chunk": "多礼賀さんの",
+      "chunk_id": 5,
+      "text": "塔梨咖山腦"
+    },
+    {
+      "chunk": "お誘いで",
+      "chunk_id": 6,
+      "text": "鵝沙梳耳地"
+    }
+  ],
+  "slides": [
+    {
+      "slide": 1,
+      "type": "sounding_object_description",
+      "instruction": "",
+      "text": "鮮紅亮漆纏白線木質手玩圓盤、鮮黃奶白無字迷你雙層載客車、白底朱紅黑斑陶瓷觀賞魚擺設、一串深紫鮮果、掀蓋亮銀無字袖珍點火器、鮮橙直紋綠蒂圓扁果蔬同湖水藍短柄白棉繩束頭迷你清潔用具，由左至右排喺前方桌面。",
+      "button": "已經記好"
+    },
+    {
+      "slide": 2,
+      "type": "sounding_split_choice",
+      "instruction": "揀番啱既諧音",
+      "correct": "搖巴鯉提打南地",
+      "choice_count": 4,
+      "distractor_count": 3,
+      "shuffle": true,
+      "fail_message": "唔啱"
+    }
+  ]
+}

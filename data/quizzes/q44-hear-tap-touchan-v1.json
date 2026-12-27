@@ -1,0 +1,65 @@
+{
+  "quiz_id": "q44-hear-tap-touchan-v1",
+  "q_number": "Q44",
+  "question_title": "聽到就撳",
+  "objective": "hear_and_tap",
+  "level": 1,
+  "variant": 1,
+  "sentence": "父ちゃん オラたちも 早く 用意して お肉 食べよ",
+  "chunk": {
+    "id": 1,
+    "text": "父ちゃん",
+    "name": "父ちゃん"
+  },
+  "instruction": "聽到呢個字就要撳",
+  "target_writing": "父ちゃん",
+  "chunk_audio": "audio/touchan/touchan/chunk-touchan.mp3",
+  "draw_count": 2,
+  "rates": [
+    1,
+    0.5,
+    0.25
+  ],
+  "items": [
+    {
+      "n": 1,
+      "file": "audio/touchan/q44/touchan/clip01_iyakado.mp3",
+      "sentence": "この前、次女の運動会があったんだけど、もう父ちゃん来んといてって言われて、次女に。",
+      "mixed_sentence": "早排二女有運動會，點知二女同我講「父ちゃん唔好嚟呀」。",
+      "valid_file_start": 4.46,
+      "valid_file_end": 5.355
+    },
+    {
+      "n": 2,
+      "file": "audio/touchan/q44/touchan/clip02_omoideya.mp3",
+      "sentence": "僕がオーケストラにいるもんですからですけど、オーケストラの連中の家族っていうのも、やっぱりまあせっかく父ちゃんが出るなら聞きに行こうかって娘が来てくれたりとか、そういうことはありますが",
+      "mixed_sentence": "因為我喺管弦樂團入面嘛，樂團班人嘅屋企人呢，都係會諗住難得父ちゃん出場不如去聽下啦，個女就會過嚟捧場，係有呢啲情況嘅",
+      "valid_file_start": 7.285,
+      "valid_file_end": 8.12
+    },
+    {
+      "n": 3,
+      "file": "audio/touchan/q44/touchan/clip03_koko3788.mp3",
+      "sentence": "まあ、同居の父母。同居の父母。自分の父ちゃん、母ちゃんですよね。",
+      "mixed_sentence": "即係同住嘅父母啦，同住嘅父母，即係自己嘅父ちゃん、媽媽囉。",
+      "valid_file_start": 4.705,
+      "valid_file_end": 5.64
+    },
+    {
+      "n": 4,
+      "file": "audio/touchan/q44/touchan/clip04_kaiho.mp3",
+      "sentence": "固定電話時代、あ、ほんとそうですよ。うちは父ちゃんが怖いから、昭和だから。",
+      "mixed_sentence": "固網電話年代呀，係真係咁㗎。我屋企係因為父ちゃん好惡，始終係昭和年代嘛。",
+      "valid_file_start": 4.795,
+      "valid_file_end": 5.775
+    },
+    {
+      "n": 5,
+      "file": "audio/touchan/q44/touchan/clip05_romaco.mp3",
+      "sentence": "そう、あの、もともとなんかな、そう、あの、なんか父ちゃんな、そう、大学卒業して、それでその後な、あのちゃんとしっか、なんか仕事とかもついたんだけれども",
+      "mixed_sentence": "係呀，嗰個呢，原本係咁嘅，父ちゃん呢，大學畢業之後呢，跟住就正正經經搵到份工做嘅",
+      "valid_file_start": 3.87,
+      "valid_file_end": 4.77
+    }
+  ]
+}

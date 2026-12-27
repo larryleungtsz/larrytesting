@@ -127,6 +127,10 @@ assert.deepStrictEqual(Schedule.PRACTICE_GROUP_PREDECESSOR, {
     slug: 'moshikashite-sochiramo-tareisanno-osasoide',
     chunkId: 3,
   },
+  'touchan-oratachimo-hayaku-youishite-oniku-tabeyo': {
+    slug: 'masaka-raibaruno-made-yobareteitanante',
+    chunkId: 1,
+  },
 });
 assert.ok(!Schedule.PRACTICE_GROUP_PREDECESSOR['chuushajou-kara-kekkou-hanaretemasune']);
 assert.ok(!Schedule.PRACTICE_GROUP_PREDECESSOR['iika-minna-kyouwa-tadano-bbq-janaizo']);
@@ -171,12 +175,20 @@ assert.strictEqual(
 );
 assert.deepStrictEqual(
   groupsBySlug['masaka-raibaruno-made-yobareteitanante'].chunks.map(function (chunk) { return chunk.text; }),
-  ['まさか', 'ライバルの', 'まで']
+  ['まさか', 'ライバルの', 'まで', '呼ばれていたなんて']
 );
 assert.ok(
   groupsBySlug['masaka-raibaruno-made-yobareteitanante'].chunks.every(function (chunk) {
-    return chunk.text !== '米月商事' && chunk.text !== '呼ばれていたなんて';
+    return chunk.text !== '米月商事';
   })
+);
+assert.strictEqual(
+  groupsBySlug['touchan-oratachimo-hayaku-youishite-oniku-tabeyo'].chunks[0].text,
+  '父ちゃん'
+);
+assert.deepStrictEqual(
+  groupsBySlug['touchan-oratachimo-hayaku-youishite-oniku-tabeyo'].chunks.map(function (chunk) { return chunk.text; }),
+  ['父ちゃん']
 );
 
 const homepage = read('index.html');
@@ -198,6 +210,11 @@ assert.ok(homepage.indexOf('お久しぶりですね做完 T1，再等 1 小時�
 assert.ok(homepage.indexOf('まさか ライバルの まで 呼ばれていたなんて開始只得まさか') !== -1);
 assert.ok(homepage.indexOf('まさか做完 T1，再等 6 小時之後，先加入ライバルの') !== -1);
 assert.ok(homepage.indexOf('ライバルの做完 T1，再等 6 小時之後，先加入まで') !== -1);
+assert.ok(homepage.indexOf('まで做完 T1，再等 6 小時之後，先加入呼ばれていたなんて') !== -1);
+assert.ok(homepage.indexOf('まさか做完 T1，再等 1 小時之後，先加入父ちゃん') !== -1);
+assert.ok(homepage.indexOf('父ちゃん オラたちも 早く 用意して お肉 食べよ開始只得父ちゃん') !== -1);
+assert.ok(homepage.indexOf('お久しぶりですね 場津田さん開始只得お久しぶりですね') !== -1);
+assert.ok(homepage.indexOf('もしかして そちらも 多礼賀さんの お誘いで開始只得もしかして') !== -1);
 assert.ok(homepage.indexOf('双葉商事の做完 T1，再等 6 小時之後，先加入野原さん') !== -1);
 assert.ok(homepage.indexOf('野原さん做完 T1，再等 6 小時之後，先加入じゃないですか?') !== -1);
 assert.ok(homepage.indexOf('野原さん未有材料，じゃないですか?未加入') === -1);
@@ -206,9 +223,9 @@ assert.ok(homepage.indexOf('要等でもあるんだ做完 T1，再等 6 小時�
 assert.ok(homepage.indexOf('連れてきちゃったんすか做完 T1，再等 6 小時之後，先加入どうしても') === -1);
 assert.ok(homepage.indexOf('うるさくてな做完 T1，再等 6 小時之後，先加入あそこっすね') === -1);
 assert.ok(homepage.indexOf('早かったですかね做完 T1，再等 6 小時之後，先加入いやいや') === -1);
-assert.ok(homepage.indexOf('js/schedule.js?v=20261227split') !== -1);
-assert.ok(read('group.html').indexOf('js/schedule.js?v=20261227split') !== -1);
-assert.ok(read('group.html').indexOf('js/group.js?v=20261227split') !== -1);
+assert.ok(homepage.indexOf('js/schedule.js?v=20261227yobare') !== -1);
+assert.ok(read('group.html').indexOf('js/schedule.js?v=20261227yobare') !== -1);
+assert.ok(read('group.html').indexOf('js/group.js?v=20261227yobare') !== -1);
 assert.ok(read('js/group.js').indexOf("chunkId: 1") !== -1);
 assert.ok(read('js/group.js').indexOf("url: 'data/manifest-aruimi.json?v=20261224aruimi'") !== -1);
 assert.ok(read('js/group.js').indexOf("url: 'data/manifest-nanoni.json?v=20261225nanoni'") !== -1);
@@ -234,6 +251,7 @@ const laterSlugs = [
   'ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide',
   'moshikashite-sochiramo-tareisanno-osasoide',
   'masaka-raibaruno-made-yobareteitanante',
+  'touchan-oratachimo-hayaku-youishite-oniku-tabeyo',
 ];
 const independentSlugs = [
   'goku-semai-roji',
@@ -928,6 +946,104 @@ assert.deepStrictEqual(
   ),
   [1, 2],
   'まで does not unlock from まさか; 米月商事 is skip so まで follows ライバルの'
+);
+
+const madeT1FinishedAt = new Date(madeReadyAt).toISOString();
+const afterMadeT1 = {
+  'ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide:1': finishT1(
+    manifestsBySlug['ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide'][1],
+    t1FinishedAt
+  ),
+  'moshikashite-sochiramo-tareisanno-osasoide:3': finishT1(
+    manifestsBySlug['moshikashite-sochiramo-tareisanno-osasoide'][3],
+    new Date(hourReadyAt).toISOString()
+  ),
+  'masaka-raibaruno-made-yobareteitanante:1': finishT1(
+    manifestsBySlug['masaka-raibaruno-made-yobareteitanante'][1],
+    new Date(masakaReadyAt).toISOString()
+  ),
+  'masaka-raibaruno-made-yobareteitanante:2': finishT1(
+    manifestsBySlug['masaka-raibaruno-made-yobareteitanante'][2],
+    raibarunoT1FinishedAt
+  ),
+  'masaka-raibaruno-made-yobareteitanante:3': finishT1(
+    manifestsBySlug['masaka-raibaruno-made-yobareteitanante'][3],
+    madeT1FinishedAt
+  ),
+};
+const almostAfterMade = madeReadyAt + Schedule.PRACTICE_T1_T2_WAIT_MS - 1;
+const yobareReadyAt = madeReadyAt + Schedule.PRACTICE_T1_T2_WAIT_MS;
+assert.deepStrictEqual(
+  admittedFor(
+    groupsBySlug['masaka-raibaruno-made-yobareteitanante'],
+    groups,
+    manifestsBySlug,
+    slotStore(afterMadeT1),
+    almostAfterMade
+  ),
+  [1, 2, 3],
+  '呼ばれていたなんて still waits 6 hours after まで T1'
+);
+assert.deepStrictEqual(
+  admittedFor(
+    groupsBySlug['masaka-raibaruno-made-yobareteitanante'],
+    groups,
+    manifestsBySlug,
+    slotStore(afterMadeT1),
+    yobareReadyAt
+  ),
+  [1, 2, 3, 4],
+  '呼ばれていたなんて joins after まで T1 plus 6 hours'
+);
+assert.deepStrictEqual(
+  admittedFor(
+    groupsBySlug['touchan-oratachimo-hayaku-youishite-oniku-tabeyo'],
+    groups,
+    manifestsBySlug,
+    slotStore(afterMasakaT1),
+    masakaT1FinishedAt + Schedule.PRACTICE_CROSS_SENTENCE_WAIT_MS - 1
+  ),
+  [],
+  '父ちゃん still waits 1 hour after まさか T1'
+);
+assert.deepStrictEqual(
+  admittedFor(
+    groupsBySlug['touchan-oratachimo-hayaku-youishite-oniku-tabeyo'],
+    groups,
+    manifestsBySlug,
+    slotStore(afterMasakaT1),
+    masakaT1FinishedAt + Schedule.PRACTICE_CROSS_SENTENCE_WAIT_MS
+  ),
+  [1],
+  '父ちゃん unlocks 1 hour after まさか finished T1, without 呼ばれていたなんて'
+);
+assert.deepStrictEqual(
+  admittedFor(
+    groupsBySlug['touchan-oratachimo-hayaku-youishite-oniku-tabeyo'],
+    groups,
+    manifestsBySlug,
+    slotStore(afterMadeT1),
+    yobareReadyAt
+  ),
+  [1],
+  'finishing まで or 呼ばれていたなんて is not required to unlock 父ちゃん'
+);
+const yobareOnlyT1 = {
+  'masaka-raibaruno-made-yobareteitanante:4': finishT1(
+    manifestsBySlug['masaka-raibaruno-made-yobareteitanante'][4],
+    t1FinishedAt
+  ),
+};
+assert.deepStrictEqual(
+  admittedFor(
+    groupsBySlug['touchan-oratachimo-hayaku-youishite-oniku-tabeyo'],
+    groups,
+    manifestsBySlug,
+    slotStore(yobareOnlyT1),
+    sixHoursReadyAt
+  ),
+  [],
+  'finishing 呼ばれていたなんて T1 does not unlock 父ちゃん'
 );
 
 console.log('cross-sentence unlock tests passed');

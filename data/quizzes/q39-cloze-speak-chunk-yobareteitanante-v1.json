@@ -1,0 +1,24 @@
+{
+  "quiz_id": "q39-cloze-speak-chunk-yobareteitanante-v1",
+  "objective": "cloze_speak_chunk",
+  "q_number": "Q39",
+  "level": 1,
+  "variant": 1,
+  "sentence": "まさか ライバルの まで 呼ばれていたなんて",
+  "cloze_sentence": "連平時好少出席聚會嘅高橋先生都___，真係好意外。",
+  "spoken_target": "呼ばれていたなんて",
+  "chunk": {
+    "id": 4,
+    "text": "呼ばれていたなんて",
+    "name": "呼ばれていたなんて",
+    "audio_url": "audio/masaka/yobareteitanante/chunk-yobareteitanante.mp3"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "kind": "cloze_prompt_and_record",
+      "cloze_sentence": "連平時好少出席聚會嘅高橋先生都___，真係好意外。",
+      "instruction": "請讀出上面空位嘅日文"
+    }
+  ]
+}

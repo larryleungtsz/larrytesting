@@ -1,0 +1,104 @@
+{
+  "quiz_id": "q56-yobareteitanante-listen-sounding-pieces-combined-image-v1",
+  "objective": "listen_sounding_pieces_combined_image",
+  "q_number": "Q56",
+  "level": 1,
+  "variant": 1,
+  "sentence": "まさか ライバルの まで 呼ばれていたなんて",
+  "passage_slug": "masaka-raibaruno-made-yobareteitanante",
+  "chunk": {
+    "id": 4,
+    "text": "呼ばれていたなんて",
+    "name": "呼ばれていたなんて",
+    "roman": "yobareteitanante",
+    "show_on_question": false
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/masaka/yobareteitanante/chunk-yobareteitanante.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "slide": 2,
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "搖巴鯉提打南地",
+      "distractors": [
+        "窩氣鯊士布梨的士女",
+        "巴豬打山",
+        "毛士咖匙聽",
+        "梳磁喇帽",
+        "塔梨咖山腦",
+        "鵝沙梳耳地"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 3,
+      "type": "sounding_piece",
+      "pieces": [
+        "よ",
+        "ば",
+        "れ",
+        "てい",
+        "た",
+        "なん",
+        "て"
+      ],
+      "options": [
+        "鮮紅亮漆木質雙圓盤、中軸纏繞米白棉線並垂出指環繩圈嘅經典手玩線軸圓盤。",
+        "鮮黃配奶白雙層車身、帶黑膠車轆同透明車窗嘅無字迷你雙層載客車模型。",
+        "瓷白身軀綴朱紅與墨黑斑紋、雙鰭展開嘅光面陶瓷觀賞游魚擺設。",
+        "一串粒粒飽滿晶瑩深紫色圓果實、頂部連住翠綠枝梗嘅串狀鮮果。",
+        "拉絲亮銀金屬長方盒、掀開頂蓋露出多孔防風罩嘅無字袖珍金屬點火器。",
+        "飽滿鮮橙色帶深凹直棱紋、頂部連捲曲深綠短蒂嘅圓扁果蔬。",
+        "湖水藍短圓柄配純白厚實粗棉繩流蘇頭、微微向右斜靠嘅迷你家居清潔用具。"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 4,
+      "type": "select_image",
+      "instruction": "揀啱圖",
+      "correct": "images/masaka/yobareteitanante-combined.png",
+      "distractors": [
+        "images/aruimi/aruimi-combined.png",
+        "images/aruimi/taisetsuna-combined.png",
+        "images/aruimi/shoudan-combined.png",
+        "images/aruimi/demoarunda-combined.png",
+        "images/nanoni/nanoni-combined.png",
+        "images/nanoni/tsuretekichattansuka-combined.png",
+        "images/bbq/iika-combined.png",
+        "images/bbq/minna-combined.png",
+        "images/bbq/kyouwa-combined.png",
+        "images/chuusha/chuushajou-kara-combined.png",
+        "images/chuusha/kekkou-combined.png",
+        "images/iyaiya/iyaiya-combined.png",
+        "images/iyaiya/kouiu-combined.png",
+        "images/iyaiya/kotoni-combined.png",
+        "images/iyaiya/hayasugirutte-combined.png",
+        "images/iyaiya/kotowa-combined.png",
+        "images/iyaiya/naizo-combined.png",
+        "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/goku-combined-v1.jpeg",
+        "images/ohisashiburidesune/ohisashiburidesune-combined.png",
+        "images/ohisashiburidesune/batsudasan-combined.png",
+        "images/ohisashiburidesune/moshikashite-combined.png",
+        "images/ohisashiburidesune/sochiramo-combined.png",
+        "images/ohisashiburidesune/tareisanno-combined.png",
+        "images/ohisashiburidesune/osasoide-combined.png",
+        "images/masaka/masaka-combined.png",
+        "images/masaka/raibaruno-combined.png",
+        "images/masaka/made-combined.png"
+      ],
+      "shuffle": true,
+      "submit_button": false
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

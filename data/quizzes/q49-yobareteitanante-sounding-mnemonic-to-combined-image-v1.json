@@ -1,0 +1,131 @@
+{
+  "quiz_id": "q49-yobareteitanante-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "まさか ライバルの まで 呼ばれていたなんて",
+  "chunk": {
+    "id": 4,
+    "text": "呼ばれていたなんて",
+    "name": "呼ばれていたなんて",
+    "roman": "yobareteitanante",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/masaka/yobareteitanante-combined.png",
+  "image_size": {
+    "width": 1344,
+    "height": 756
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "鮮紅亮漆木質雙圓盤、中軸纏繞米白棉線並垂出指環繩圈嘅經典手玩線軸圓盤。",
+      "sounding": "よ",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 4.9,
+        "top": 65.7,
+        "width": 12.9,
+        "height": 23.3,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "鮮黃配奶白雙層車身、帶黑膠車轆同透明車窗嘅無字迷你雙層載客車模型。",
+      "sounding": "ば",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 17.0,
+        "top": 65.9,
+        "width": 15.7,
+        "height": 22.8,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "瓷白身軀綴朱紅與墨黑斑紋、雙鰭展開嘅光面陶瓷觀賞游魚擺設。",
+      "sounding": "れ",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 29.3,
+        "top": 66.9,
+        "width": 17.3,
+        "height": 23.9,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p4",
+      "order": 4,
+      "prompt": "一串粒粒飽滿晶瑩深紫色圓果實、頂部連住翠綠枝梗嘅串狀鮮果。",
+      "sounding": "てい",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 43.8,
+        "top": 68.3,
+        "width": 15.9,
+        "height": 23.5,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p5",
+      "order": 5,
+      "prompt": "拉絲亮銀金屬長方盒、掀開頂蓋露出多孔防風罩嘅無字袖珍金屬點火器。",
+      "sounding": "た",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 58.7,
+        "top": 66.4,
+        "width": 14.2,
+        "height": 22.9,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p6",
+      "order": 6,
+      "prompt": "飽滿鮮橙色帶深凹直棱紋、頂部連捲曲深綠短蒂嘅圓扁果蔬。",
+      "sounding": "なん",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 71.4,
+        "top": 54.0,
+        "width": 16.0,
+        "height": 26.3,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p7",
+      "order": 7,
+      "prompt": "湖水藍短圓柄配純白厚實粗棉繩流蘇頭、微微向右斜靠嘅迷你家居清潔用具。",
+      "sounding": "て",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 78.8,
+        "top": 52.0,
+        "width": 16.1,
+        "height": 41.1,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}
