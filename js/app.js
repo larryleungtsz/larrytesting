@@ -331,7 +331,11 @@
         UnlockedRun.saveSnapshot(items, nowMs);
       }
       const nowQuery = params.get('now');
-      location.href = UnlockedRun.hrefFor(items[0], nowQuery);
+      const first =
+        window.UnlockedRun && typeof UnlockedRun.pickRandomChunk === 'function'
+          ? UnlockedRun.pickRandomChunk(items)
+          : items[0];
+      location.href = UnlockedRun.hrefFor(first, nowQuery);
     });
   }
 
