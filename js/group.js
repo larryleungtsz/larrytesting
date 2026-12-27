@@ -485,7 +485,8 @@
                   ? Progress.getPracticeSlot(laterGroupPredecessor[slug].slug, laterGroupPredecessor[slug].chunkId)
                   : null,
               }
-            : null
+            : null,
+          slug
         )
       : [1];
   if (admittedPracticeIds.indexOf(practiceChunkId) === -1) {

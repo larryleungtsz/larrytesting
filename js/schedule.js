@@ -803,6 +803,35 @@
    * T1 has elapsed — the moment that previous chunk's T2 can start.
    */
   /**
+   * Temporary unlock for sentences already on the site. Each listed group's
+   * first practice chunk is admitted immediately, even when the previous
+   * sentence's first chunk has not finished T1 plus 1 hour. Later chunks
+   * inside the same sentence still wait 6 hours after the previous chunk's
+   * T1. Sentences added later are not listed here, so they still follow
+   * PRACTICE_GROUP_PREDECESSOR and the 1-hour cross-sentence wait.
+   */
+  const PRACTICE_TEMP_UNLOCK_CURRENT_FIRST_CHUNKS = {
+    'goku-semai-roji': true,
+    'chuushajou-kara-kekkou-hanaretemasune': true,
+    'iika-minna-kyouwa-tadano-bbq-janaizo': true,
+    'aruimi-taisetsuna-shoudan-demoarunda': true,
+    'taisetsuna-shoudan-nanoni': true,
+    'doushitemo-tsureteikette-urusakutena': true,
+    'asokossune-chotto-tsukuno-hayakattadesukane': true,
+    'iyaiya-kouiu-kotoni-hayasugirutte-kotowa-naizo': true,
+    'arewa-tashika-beigetsushojino': true,
+    'korewa-futabashojino-noharasan-janaidesuka': true,
+    'ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide': true,
+    'moshikashite-sochiramo-tareisanno-osasoide': true,
+    'masaka-raibaruno-made-yobareteitanante': true,
+    'touchan-oratachimo-hayaku-youishite-oniku-tabeyo': true,
+  };
+
+  function firstPracticeChunkTempUnlocked(groupSlug) {
+    return !!(groupSlug && PRACTICE_TEMP_UNLOCK_CURRENT_FIRST_CHUNKS[groupSlug]);
+  }
+
+  /**
    * Cross-sentence follow-on. The first practice chunk of a later sentence
    * waits for the previous sentence's first practice chunk: that chunk
    * finished T1 and the 1-hour wait after T1 has elapsed. The previous
@@ -810,6 +839,8 @@
    * not in the practice list, such as ちょっと, are skipped.
    * 「大切な商談なのに 連れてきちゃったんすか」 skips 大切な and 商談, so its
    * first practice chunk is なのに, which follows ある意味.
+   * Current sentences listed in PRACTICE_TEMP_UNLOCK_CURRENT_FIRST_CHUNKS
+   * skip this wait for their first practice chunk only.
    */
   const PRACTICE_GROUP_PREDECESSOR = {
     'taisetsuna-shoudan-nanoni': {
@@ -866,7 +897,7 @@
     return false;
   }
 
-  function admittedPracticeChunkIds(chunkIds, quizzesByChunk, getSlotState, now, followOn) {
+  function admittedPracticeChunkIds(chunkIds, quizzesByChunk, getSlotState, now, followOn, groupSlug) {
     const ids = chunkIds || [];
     const out = [];
     for (let i = 0; i < ids.length; i++) {
@@ -874,6 +905,7 @@
       if (i === 0) {
         if (
           followOn &&
+          !firstPracticeChunkTempUnlocked(groupSlug) &&
           !practiceChunkAllowsNextSentence(followOn.quizzes || [], followOn.state || null, now)
         ) {
           break;
@@ -1045,6 +1077,8 @@
     practiceChunkAllowsNext,
     practiceChunkAllowsNextSentence,
     admittedPracticeChunkIds,
+    firstPracticeChunkTempUnlocked,
+    PRACTICE_TEMP_UNLOCK_CURRENT_FIRST_CHUNKS,
     PRACTICE_GROUP_PREDECESSOR,
     PRACTICE_T1_T2_WAIT_MS,
     PRACTICE_CROSS_SENTENCE_WAIT_MS,
