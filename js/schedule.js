@@ -840,11 +840,27 @@
       slug: 'korewa-futabashojino-noharasan-janaidesuka',
       chunkId: 1,
     },
-    'masaka-raibaruno-made-yobareteitanante': {
+    'moshikashite-sochiramo-tareisanno-osasoide': {
       slug: 'ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide',
       chunkId: 1,
     },
+    'masaka-raibaruno-made-yobareteitanante': {
+      slug: 'moshikashite-sochiramo-tareisanno-osasoide',
+      chunkId: 3,
+    },
   };
+
+  /**
+   * Quiz rows still store the sentence they were packed with.
+   * After a card split, group.sentence is the displayed sentence and
+   * group.legacySentence keeps the packed sentence so existing quizzes load.
+   */
+  function quizMatchesGroupSentence(quiz, group) {
+    if (!quiz || !group) return false;
+    if (quiz.sentence === group.sentence) return true;
+    if (group.legacySentence && quiz.sentence === group.legacySentence) return true;
+    return false;
+  }
 
   function admittedPracticeChunkIds(chunkIds, quizzesByChunk, getSlotState, now, followOn) {
     const ids = chunkIds || [];
@@ -1017,6 +1033,7 @@
     compareObjectives,
     compareDueQueueItems,
     quizzesForPracticeChunk,
+    quizMatchesGroupSentence,
     fixedPracticeSequence,
     practiceSequenceGate,
     practiceSlotComplete,

@@ -76,6 +76,8 @@
       'ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide': {
         '1': 'data/manifest-ohisashiburidesune.json?v=20261227three',
         '2': 'data/manifest-batsudasan.json?v=20261227three',
+      },
+      'moshikashite-sochiramo-tareisanno-osasoide': {
         '3': 'data/manifest-moshikashite.json?v=20261227three',
         '4': 'data/manifest-sochiramo.json?v=20261227three',
         '5': 'data/manifest-tareisanno.json?v=20261227three',
@@ -89,8 +91,12 @@
     };
     return maps[groupSlug] || null;
   }
+  function firstManifestKey(map) {
+    const keys = Object.keys(map || {}).sort(function (a, b) { return (a | 0) - (b | 0); });
+    return keys[0];
+  }
   const manifestUrl = laterGroupManifestsEarly(slug)
-    ? (laterGroupManifestsEarly(slug)[chunkParamEarly] || laterGroupManifestsEarly(slug)['1'])
+    ? (laterGroupManifestsEarly(slug)[chunkParamEarly] || laterGroupManifestsEarly(slug)[firstManifestKey(laterGroupManifestsEarly(slug))])
     : aruimiGroup
     ? (aruimiManifestByChunk[chunkParamEarly] || aruimiManifestByChunk['1'])
     : bbqGroup
@@ -147,6 +153,8 @@
     'ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide': {
       1: 'data/manifest-ohisashiburidesune.json?v=20261227three',
       2: 'data/manifest-batsudasan.json?v=20261227three',
+    },
+    'moshikashite-sochiramo-tareisanno-osasoide': {
       3: 'data/manifest-moshikashite.json?v=20261227three',
       4: 'data/manifest-sochiramo.json?v=20261227three',
       5: 'data/manifest-tareisanno.json?v=20261227three',
@@ -201,11 +209,19 @@
       chunkId: 1,
       sentence: 'これは 双葉商事の 野原さん じゃないですか?',
     },
-    'masaka-raibaruno-made-yobareteitanante': {
+    'moshikashite-sochiramo-tareisanno-osasoide': {
       url: 'data/manifest-ohisashiburidesune.json?v=20261227three',
       slug: 'ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide',
       chunkId: 1,
-      sentence: 'お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで',
+      sentence: 'お久しぶりですね 場津田さん',
+      legacySentence: 'お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで',
+    },
+    'masaka-raibaruno-made-yobareteitanante': {
+      url: 'data/manifest-moshikashite.json?v=20261227three',
+      slug: 'moshikashite-sochiramo-tareisanno-osasoide',
+      chunkId: 3,
+      sentence: 'もしかして そちらも 多礼賀さんの お誘いで',
+      legacySentence: 'お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで',
     },
   };
   const laterGroup = !!laterGroupManifests[slug];
@@ -269,7 +285,9 @@
 
   const passageTitle = group.title || group.sentence;
   const chunkParam = params.get('chunk');
-  const practiceChunkId = chunkParam == null || chunkParam === '' ? 1 : (chunkParam | 0);
+  const firstGroupChunkId =
+    group.chunks && group.chunks[0] && group.chunks[0].id != null ? group.chunks[0].id | 0 : 1;
+  const practiceChunkId = chunkParam == null || chunkParam === '' ? firstGroupChunkId : (chunkParam | 0);
   const practiceChunkRow = (group.chunks || []).find(function (chunk) {
     return chunk && (chunk.id | 0) === practiceChunkId;
   });
@@ -417,11 +435,18 @@
     return;
   }
 
+  function quizSentenceMatches(quiz, sentenceGroup) {
+    if (typeof Schedule.quizMatchesGroupSentence === 'function') {
+      return Schedule.quizMatchesGroupSentence(quiz, sentenceGroup);
+    }
+    return !!(quiz && sentenceGroup && quiz.sentence === sentenceGroup.sentence);
+  }
+
   function quizzesForPracticeChunkId(chunkId) {
     const source = practiceManifests[chunkId | 0];
     if (!source) return [];
     return (source.quizzes || []).filter(function (q) {
-      return q.sentence === group.sentence && (q.chunk_id | 0) === (chunkId | 0);
+      return quizSentenceMatches(q, group) && (q.chunk_id | 0) === (chunkId | 0);
     });
   }
 
@@ -440,7 +465,7 @@
             ? {
                 quizzes: ((laterPredecessorManifest || {}).quizzes || []).filter(function (q) {
                   const pred = laterGroupPredecessor[slug];
-                  return q.sentence === pred.sentence && (q.chunk_id | 0) === (pred.chunkId | 0);
+                  return quizSentenceMatches(q, pred) && (q.chunk_id | 0) === (pred.chunkId | 0);
                 }),
                 state: typeof Progress.getPracticeSlot === 'function'
                   ? Progress.getPracticeSlot(laterGroupPredecessor[slug].slug, laterGroupPredecessor[slug].chunkId)
@@ -469,16 +494,16 @@
   }
 
   const groupQuizzes = (manifest.quizzes || []).filter((q) => {
-    if (q.kind === 'passage') return q.sentence === group.sentence;
+    if (q.kind === 'passage') return quizSentenceMatches(q, group);
     if (q.kind === 'sentence') {
       if (!sentenceIds.has(q.sentence_id)) return false;
       if (q.group_slug && q.group_slug !== group.slug) return false;
-      if (q.sentence && q.sentence !== group.sentence) return false;
+      if (q.sentence && !quizSentenceMatches(q, group)) return false;
       return true;
     }
     return (
       chunks.some((c) => c.id === q.chunk_id) &&
-      q.sentence === group.sentence &&
+      quizSentenceMatches(q, group) &&
       (q.chunk_id | 0) === practiceChunkId
     );
   });

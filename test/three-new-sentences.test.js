@@ -25,9 +25,10 @@ const groups = loadJson('data/groups.json').groups;
 const bySlug = {};
 groups.forEach(function (group) { bySlug[group.slug] = group; });
 
-assert.strictEqual(groups[groups.length - 4].slug, 'arewa-tashika-beigetsushojino');
-assert.strictEqual(groups[groups.length - 3].slug, 'korewa-futabashojino-noharasan-janaidesuka');
-assert.strictEqual(groups[groups.length - 2].slug, 'ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide');
+assert.strictEqual(groups[groups.length - 5].slug, 'arewa-tashika-beigetsushojino');
+assert.strictEqual(groups[groups.length - 4].slug, 'korewa-futabashojino-noharasan-janaidesuka');
+assert.strictEqual(groups[groups.length - 3].slug, 'ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide');
+assert.strictEqual(groups[groups.length - 2].slug, 'moshikashite-sochiramo-tareisanno-osasoide');
 assert.strictEqual(groups[groups.length - 1].slug, 'masaka-raibaruno-made-yobareteitanante');
 
 assert.deepStrictEqual(bySlug['arewa-tashika-beigetsushojino'].chunks.map(function (c) { return c.text; }), [
@@ -38,7 +39,19 @@ assert.deepStrictEqual(bySlug['korewa-futabashojino-noharasan-janaidesuka'].chun
 ]);
 assert.deepStrictEqual(
   bySlug['ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide'].chunks.map(function (c) { return c.text; }),
-  ['お久しぶりですね', '場津田さん', 'もしかして', 'そちらも', '多礼賀さんの', 'お誘いで']
+  ['お久しぶりですね', '場津田さん']
+);
+assert.strictEqual(
+  bySlug['ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide'].sentence,
+  'お久しぶりですね 場津田さん'
+);
+assert.deepStrictEqual(
+  bySlug['moshikashite-sochiramo-tareisanno-osasoide'].chunks.map(function (c) { return c.text; }),
+  ['もしかして', 'そちらも', '多礼賀さんの', 'お誘いで']
+);
+assert.strictEqual(
+  bySlug['moshikashite-sochiramo-tareisanno-osasoide'].sentence,
+  'もしかして そちらも 多礼賀さんの お誘いで'
 );
 assert.deepStrictEqual(
   bySlug['masaka-raibaruno-made-yobareteitanante'].chunks.map(function (c) { return c.text; }),
@@ -161,7 +174,9 @@ assert.ok(fs.existsSync(path.join(root, q44r.items[0].file)));
 const q44made = loadJson('data/quizzes/q44-hear-tap-made-v1.json');
 assert.strictEqual(q44made.items[0].mixed_sentence, '舉例講，見到身邊嘅人開開心心咁挑戰緊啲咩、或者活出真我嘅樣，唔知點解 まで 自己都得到勇氣。');
 assert.ok(fs.existsSync(path.join(root, q44made.items[0].file)));
-assert.ok(read('index.html').indexOf('お久しぶりですね做完 T1，再等 1 小時之後，先加入まさか') !== -1);
+assert.ok(read('index.html').indexOf('お久しぶりですね做完 T1，再等 1 小時之後，先加入もしかして') !== -1);
+assert.ok(read('index.html').indexOf('もしかして做完 T1，再等 1 小時之後，先加入まさか') !== -1);
+assert.ok(read('index.html').indexOf('お久しぶりですね做完 T1，再等 1 小時之後，先加入まさか') === -1);
 assert.ok(read('index.html').indexOf('まさか ライバルの まで 呼ばれていたなんて開始只得まさか') !== -1);
 assert.ok(read('index.html').indexOf('まさか做完 T1，再等 6 小時之後，先加入ライバルの') !== -1);
 assert.ok(read('index.html').indexOf('ライバルの做完 T1，再等 6 小時之後，先加入まで') !== -1);

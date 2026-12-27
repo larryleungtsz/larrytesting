@@ -401,9 +401,75 @@
     return groupSlug + ':schedule-v2:' + id;
   }
 
+  /**
+   * After 「お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで」
+   * was split, もしかして / そちらも / 多礼賀さんの / お誘いで keep their old
+   * practice keys under the original slug and chunk ids 3–6. Reads merge
+   * those keys. Writes go to the new slug and never clear the old keys.
+   */
+  const PRACTICE_SLOT_LEGACY = {
+    'moshikashite-sochiramo-tareisanno-osasoide': {
+      slug: 'ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide',
+      chunkIds: { 3: 3, 4: 4, 5: 5, 6: 6 },
+    },
+  };
+
+  function earlierIso(a, b) {
+    if (!isIso(a)) return isIso(b) ? b : null;
+    if (!isIso(b)) return a;
+    return Date.parse(a) <= Date.parse(b) ? a : b;
+  }
+
+  function laterIso(a, b) {
+    if (!isIso(a)) return isIso(b) ? b : null;
+    if (!isIso(b)) return a;
+    return Date.parse(a) >= Date.parse(b) ? a : b;
+  }
+
+  function mergePracticeSlots(a, b) {
+    const left = copyPracticeSlot(a || emptyPracticeSlot());
+    const right = copyPracticeSlot(b || emptyPracticeSlot());
+    const seen = Object.create(null);
+    const completed = [];
+    left.completedSequences.concat(right.completedSequences).forEach(function (n) {
+      const seq = n | 0;
+      if (!seq || seen[seq]) return;
+      seen[seq] = true;
+      completed.push(seq);
+    });
+    completed.sort(function (x, y) { return x - y; });
+    const out = { completedSequences: completed };
+    for (let n = 1; n <= 17; n++) {
+      const key = 't' + n + 'FinishedAt';
+      out[key] = earlierIso(left[key], right[key]);
+    }
+    const updated = laterIso(left.updatedAt, right.updatedAt);
+    if (updated) out.updatedAt = updated;
+    return out;
+  }
+
+  function legacyPracticeSlotKey(groupSlug, chunkId) {
+    const alias = PRACTICE_SLOT_LEGACY[groupSlug];
+    if (!alias) return null;
+    const id = chunkId == null || chunkId === '' ? 1 : (chunkId | 0);
+    const legacyId = alias.chunkIds[id];
+    if (legacyId == null) return null;
+    return practiceSlotKey(alias.slug, legacyId);
+  }
+
+  function readPracticeSlot(all, groupSlug, chunkId) {
+    const current = all.practiceSlots[practiceSlotKey(groupSlug, chunkId)];
+    const legacyKey = legacyPracticeSlotKey(groupSlug, chunkId);
+    const legacy = legacyKey ? all.practiceSlots[legacyKey] : null;
+    if (!current && !legacy) return emptyPracticeSlot();
+    if (!legacy) return copyPracticeSlot(current);
+    if (!current) return copyPracticeSlot(legacy);
+    return mergePracticeSlots(current, legacy);
+  }
+
   function getPracticeSlot(groupSlug, chunkId) {
     const all = loadAll();
-    return all.practiceSlots[practiceSlotKey(groupSlug, chunkId)] || emptyPracticeSlot();
+    return readPracticeSlot(all, groupSlug, chunkId);
   }
 
   /**
@@ -417,7 +483,7 @@
   function markPracticeSequenceStep(groupSlug, sequence, slot, slotSequences, nowIso, chunkId) {
     const all = loadAll();
     const key = practiceSlotKey(groupSlug, chunkId);
-    const cur = copyPracticeSlot(all.practiceSlots[key] || emptyPracticeSlot());
+    const cur = copyPracticeSlot(readPracticeSlot(all, groupSlug, chunkId));
     const seq = sequence | 0;
     if (seq && cur.completedSequences.indexOf(seq) === -1) {
       cur.completedSequences.push(seq);
@@ -458,6 +524,7 @@
     getPracticeSlot,
     markPracticeSequenceStep,
     practiceSlotKey,
+    PRACTICE_SLOT_LEGACY,
     chunkKey,
     sentenceUnitKey,
     markPassed,

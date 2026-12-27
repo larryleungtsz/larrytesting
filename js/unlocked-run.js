@@ -70,6 +70,8 @@
     'ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide': {
       1: 'data/manifest-ohisashiburidesune.json?v=20261227three',
       2: 'data/manifest-batsudasan.json?v=20261227three',
+    },
+    'moshikashite-sochiramo-tareisanno-osasoide': {
       3: 'data/manifest-moshikashite.json?v=20261227three',
       4: 'data/manifest-sochiramo.json?v=20261227three',
       5: 'data/manifest-tareisanno.json?v=20261227three',
@@ -100,9 +102,13 @@
   function quizzesForChunk(group, manifestsByChunk, chunkId) {
     const source = manifestsByChunk && manifestsByChunk[chunkId | 0];
     if (!source) return [];
-    const sentence = group && group.sentence;
+    const Schedule = scheduleApi();
     return (source.quizzes || []).filter(function (q) {
-      return q && q.sentence === sentence && (q.chunk_id | 0) === (chunkId | 0);
+      const sentenceOk =
+        Schedule && typeof Schedule.quizMatchesGroupSentence === 'function'
+          ? Schedule.quizMatchesGroupSentence(q, group)
+          : q && group && q.sentence === group.sentence;
+      return q && sentenceOk && (q.chunk_id | 0) === (chunkId | 0);
     });
   }
 

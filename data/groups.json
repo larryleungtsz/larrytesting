@@ -258,8 +258,9 @@
     },
     {
       "slug": "ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide",
-      "title": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
-      "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+      "title": "お久しぶりですね 場津田さん",
+      "sentence": "お久しぶりですね 場津田さん",
+      "legacySentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
       "chunks": [
         {
           "id": 1,
@@ -268,7 +269,15 @@
         {
           "id": 2,
           "text": "場津田さん"
-        },
+        }
+      ]
+    },
+    {
+      "slug": "moshikashite-sochiramo-tareisanno-osasoide",
+      "title": "もしかして そちらも 多礼賀さんの お誘いで",
+      "sentence": "もしかして そちらも 多礼賀さんの お誘いで",
+      "legacySentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+      "chunks": [
         {
           "id": 3,
           "text": "もしかして"
