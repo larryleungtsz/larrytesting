@@ -1,0 +1,98 @@
+{
+  "quiz_id": "pronunciation-contrast-masaka-v1",
+  "objective": "pronunciation_contrast",
+  "q_number": "Q33",
+  "revision": "classification-one-slide-v1",
+  "level": 1,
+  "variant": 1,
+  "sentence": "まさか ライバルの まで 呼ばれていたなんて",
+  "chunk": {
+    "id": 1,
+    "text": "まさか",
+    "name": "まさか"
+  },
+  "confirmed_reading_types": [
+    "男聲",
+    "女聲"
+  ],
+  "reading_type_pools": {
+    "男聲": {
+      "reading_type": "男聲",
+      "clips": [
+        {
+          "clip_id": "cut01_orunepo3.mp3",
+          "passage_palace_url": "https://listen.style/p/orunepo3/episode-527-broadcast",
+          "sentence_name": "もう、だから、もう、でも、二人ともまさかフリーだとは思わず、もうパートナーいるもの、結婚しているもの、思い込み。",
+          "youtube_video_id": "cut01_orunepo3.mp3",
+          "file": "cut01_orunepo3.mp3",
+          "url": "audio/masaka/q33/masaka/cut01_orunepo3.mp3"
+        },
+        {
+          "clip_id": "cut02_kuchukoen.mp3",
+          "passage_palace_url": "https://listen.style/p/kuchu_koen/4wooafy2",
+          "sentence_name": "だから、でもそうだね、まさか戻ってきて働くとは思ってなかった。",
+          "youtube_video_id": "cut02_kuchukoen.mp3",
+          "file": "cut02_kuchukoen.mp3",
+          "url": "audio/masaka/q33/masaka/cut02_kuchukoen.mp3"
+        }
+      ]
+    },
+    "女聲": {
+      "reading_type": "女聲",
+      "clips": [
+        {
+          "clip_id": "cut03_ayano.mp3",
+          "passage_palace_url": "https://listen.style/p/ayano_zaitaku_hodohodo/vkh1hkpd",
+          "sentence_name": "私、あの、なんかね、自分がまさか円形脱毛症になるとは思わなかったんですけど、あ、全然今元気だし。",
+          "youtube_video_id": "cut03_ayano.mp3",
+          "file": "cut03_ayano.mp3",
+          "url": "audio/masaka/q33/masaka/cut03_ayano.mp3"
+        },
+        {
+          "clip_id": "cut04_torauhdanwa.mp3",
+          "passage_palace_url": "https://listen.style/p/torauh_danwa/vol-4-subscriptions-shisonen-magazines-ai-canva",
+          "sentence_name": "いや、私捨てちゃったかなあ。なんか、まさか雑誌がこんなにすぐなくなると思ってなくて、結構捨てちゃった雑誌とかもすごい多いから。",
+          "youtube_video_id": "cut04_torauhdanwa.mp3",
+          "file": "cut04_torauhdanwa.mp3",
+          "url": "audio/masaka/q33/masaka/cut04_torauhdanwa.mp3"
+        },
+        {
+          "clip_id": "cut05_zgfm.mp3",
+          "passage_palace_url": "https://listen.style/p/zg_fm/ksdchyky",
+          "sentence_name": "ワークショップがこないだあって、それに参加してきて、まさか本人いると思ってなくて。",
+          "youtube_video_id": "cut05_zgfm.mp3",
+          "file": "cut05_zgfm.mp3",
+          "url": "audio/masaka/q33/masaka/cut05_zgfm.mp3"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "答啱！",
+    "slides": [
+      {
+        "id": "voice_gender",
+        "bins": [
+          {
+            "id": "male",
+            "label": "男聲"
+          },
+          {
+            "id": "female",
+            "label": "女聲"
+          }
+        ]
+      }
+    ],
+    "placements": {
+      "男聲": {
+        "voice_gender": "male"
+      },
+      "女聲": {
+        "voice_gender": "female"
+      }
+    }
+  }
+}

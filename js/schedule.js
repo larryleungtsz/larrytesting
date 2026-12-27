@@ -840,6 +840,10 @@
       slug: 'korewa-futabashojino-noharasan-janaidesuka',
       chunkId: 1,
     },
+    'masaka-raibaruno-made-yobareteitanante': {
+      slug: 'ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide',
+      chunkId: 1,
+    },
   };
 
   function admittedPracticeChunkIds(chunkIds, quizzesByChunk, getSlotState, now, followOn) {

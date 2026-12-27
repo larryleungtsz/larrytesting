@@ -1,0 +1,28 @@
+{
+  "quiz_id": "example-listen-masaka-v1",
+  "objective": "example_sentences_listening",
+  "q_number": "Q10",
+  "level": 1,
+  "variant": 1,
+  "sentence": "まさか ライバルの まで 呼ばれていたなんて",
+  "chunk": {
+    "id": 1,
+    "text": "まさか"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽例句。",
+      "audio": "audio/masaka/q10/masaka-L1-L2-L3.mp3",
+      "self_check": true,
+      "l1": "1. 估唔到連平日從來唔遲到嘅佐藤都錯過咗早班車！\n2. 估唔到間咁細嘅街坊麵舖居然會上咗旅遊雜誌封面！\n3. 估唔到三月尾仲會突然落起咁大場雪！",
+      "gloss": "1. 估唔到連平日從來唔遲到嘅佐藤都錯過咗早班車！\n2. 估唔到間咁細嘅街坊麵舖居然會上咗旅遊雜誌封面！\n3. 估唔到三月尾仲會突然落起咁大場雪！"
+    }
+  ],
+  "feedback": {
+    "on_tick": "pass",
+    "on_cross": "retry"
+  },
+  "example_l1": "1. 估唔到連平日從來唔遲到嘅佐藤都錯過咗早班車！\n2. 估唔到間咁細嘅街坊麵舖居然會上咗旅遊雜誌封面！\n3. 估唔到三月尾仲會突然落起咁大場雪！",
+  "example_sentences": "1. まさか普段絶対に遅刻しない佐藤さんまで始発に乗り遅れるなんて。\n2. まさかあんなに小さな地元のラーメン屋さんが旅行雑誌の表紙を飾るなんて。\n3. まさか三月の終わりにこんなに大雪が降るなんて。"
+}

@@ -1,0 +1,65 @@
+{
+  "quiz_id": "q44-hear-tap-masaka-v1",
+  "q_number": "Q44",
+  "question_title": "聽到就撳",
+  "objective": "hear_and_tap",
+  "level": 1,
+  "variant": 1,
+  "sentence": "まさか ライバルの まで 呼ばれていたなんて",
+  "chunk": {
+    "id": 1,
+    "text": "まさか",
+    "name": "まさか"
+  },
+  "instruction": "聽到呢個字就要撳",
+  "target_writing": "まさか",
+  "chunk_audio": "audio/masaka/masaka/chunk-masaka.mp3",
+  "draw_count": 2,
+  "rates": [
+    1,
+    0.5,
+    0.25
+  ],
+  "items": [
+    {
+      "n": 1,
+      "file": "audio/masaka/q44/masaka/clip01_orunepo3.mp3",
+      "sentence": "もう、だから、もう、でも、二人ともまさかフリーだとは思わず、もうパートナーいるもの、結婚しているもの、思い込み。",
+      "mixed_sentence": "咁即係，但係兩個人都まさか會係單身，一直當咗對方已經有伴侶、已經結咗婚，純粹係先入為主。",
+      "valid_file_start": 3.71,
+      "valid_file_end": 4.605
+    },
+    {
+      "n": 2,
+      "file": "audio/masaka/q44/masaka/clip02_kuchukoen.mp3",
+      "sentence": "だから、でもそうだね、まさか戻ってきて働くとは思ってなかった。",
+      "mixed_sentence": "所以，不過都係嘅，まさか最後會返嚟呢度做嘢，真係完全出乎意料。",
+      "valid_file_start": 2.195,
+      "valid_file_end": 3.095
+    },
+    {
+      "n": 3,
+      "file": "audio/masaka/q44/masaka/clip03_ayano.mp3",
+      "sentence": "私、あの、なんかね、自分がまさか円形脱毛症になるとは思わなかったんですけど、あ、全然今元気だし。",
+      "mixed_sentence": "我呢，即係，まさか自己竟然會生鬼剃頭，之前真係完全冇預過㗎，啊不過我而家完全好精神嘅。",
+      "valid_file_start": 3.26,
+      "valid_file_end": 4.15
+    },
+    {
+      "n": 4,
+      "file": "audio/masaka/q44/masaka/clip04_torauhdanwa.mp3",
+      "sentence": "いや、私捨てちゃったかなあ。なんか、まさか雑誌がこんなにすぐなくなると思ってなくて、結構捨てちゃった雑誌とかもすごい多いから。",
+      "mixed_sentence": "唉，我係咪揼咗喇呢。即係，まさか本雜誌會咁快停刊消失，之前完全冇為意，所以我揼咗好多本雜誌。",
+      "valid_file_start": 3.08,
+      "valid_file_end": 3.95
+    },
+    {
+      "n": 5,
+      "file": "audio/masaka/q44/masaka/clip05_zgfm.mp3",
+      "sentence": "ワークショップがこないだあって、それに参加してきて、まさか本人いると思ってなくて。",
+      "mixed_sentence": "早排有個工作坊，我就報咗名去參加，まさか原作者本人竟然喺現場，之前完全冇為意到。",
+      "valid_file_start": 4.44,
+      "valid_file_end": 5.3
+    }
+  ]
+}

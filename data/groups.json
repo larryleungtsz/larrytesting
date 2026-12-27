@@ -286,6 +286,17 @@
           "text": "お誘いで"
         }
       ]
+    },
+    {
+      "slug": "masaka-raibaruno-made-yobareteitanante",
+      "title": "まさか ライバルの まで 呼ばれていたなんて",
+      "sentence": "まさか ライバルの まで 呼ばれていたなんて",
+      "chunks": [
+        {
+          "id": 1,
+          "text": "まさか"
+        }
+      ]
     }
   ]
 }
