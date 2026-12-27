@@ -2,6 +2,8 @@
  * Front-page shortcut run: currently unlocked practice questions only.
  * Uses the same chunk admission and T-slot gate as the group page.
  * Does not change waits, T1 unlock, or which chunks are admitted.
+ * After the shortcut starts, the next chunk is chosen at random from
+ * the chunks that are still eligible and unfinished for this run.
  */
 (function (global) {
   const STORAGE_KEY = 'larrytesting-unlocked-run-v1';
@@ -121,9 +123,10 @@
   }
 
   /**
-   * Questions unlocked right now, in site order:
+   * Questions unlocked right now:
    * groups.json order, then admitted chunks, then the current T-slot steps.
    * Locked chunks and waiting T slots are left out.
+   * Chunk visit order for the shortcut is chosen separately, at random.
    */
   function unlockedQuestions(groups, manifestsBySlug, getSlotState, nowMs) {
     const Schedule = scheduleApi();
@@ -245,24 +248,53 @@
     return set;
   }
 
-  function nextChunkTarget(items, slug, chunkId) {
-    const list = items || [];
-    let seenCurrent = false;
-    for (let i = 0; i < list.length; i++) {
-      const item = list[i];
-      if (!item) continue;
-      if (!seenCurrent) {
-        if (item.slug === slug && (item.chunkId | 0) === (chunkId | 0)) seenCurrent = true;
-        continue;
-      }
-      if (item.slug !== slug || (item.chunkId | 0) !== (chunkId | 0)) {
-        return { slug: item.slug, chunkId: item.chunkId | 0 };
-      }
-    }
-    if (!seenCurrent && list.length) {
-      return { slug: list[0].slug, chunkId: list[0].chunkId | 0 };
-    }
-    return null;
+  function chunkKey(slug, chunkId) {
+    return String(slug || '') + ':' + (chunkId | 0);
+  }
+
+  /**
+   * Unique chunks that still have unfinished eligible questions.
+   * Pool membership comes from unlockedQuestions / remainingItems:
+   * admitted chunks with a current due T, not every unfinished locked chunk.
+   */
+  function eligibleUnfinishedChunks(items) {
+    const seen = Object.create(null);
+    const out = [];
+    (items || []).forEach(function (item) {
+      if (!item || !item.slug) return;
+      const key = chunkKey(item.slug, item.chunkId);
+      if (seen[key]) return;
+      seen[key] = true;
+      out.push({ slug: item.slug, chunkId: item.chunkId | 0 });
+    });
+    return out;
+  }
+
+  function randomIndex(length, randomFn) {
+    const n = length | 0;
+    if (n <= 0) return -1;
+    const rnd = typeof randomFn === 'function' ? randomFn : Math.random;
+    let x = Number(rnd());
+    if (!(x >= 0 && x < 1)) x = 0;
+    return Math.floor(x * n);
+  }
+
+  function pickRandomChunk(items, randomFn) {
+    const chunks = eligibleUnfinishedChunks(items);
+    const index = randomIndex(chunks.length, randomFn);
+    return index < 0 ? null : chunks[index];
+  }
+
+  /**
+   * After one chunk's snapshotted steps finish, pick the next chunk at
+   * random from whatever eligible unfinished chunks remain. The current
+   * chunk is left out so the run stays one chunk at a time.
+   */
+  function nextChunkTarget(items, slug, chunkId, randomFn) {
+    const remaining = (items || []).filter(function (item) {
+      return item && !(item.slug === slug && (item.chunkId | 0) === (chunkId | 0));
+    });
+    return pickRandomChunk(remaining, randomFn);
   }
 
   function hrefFor(target, nowParam) {
@@ -311,6 +343,8 @@
     clearSnapshot,
     remainingItems,
     sequencesForChunk,
+    eligibleUnfinishedChunks,
+    pickRandomChunk,
     nextChunkTarget,
     hrefFor,
     loadManifestsBySlug,
