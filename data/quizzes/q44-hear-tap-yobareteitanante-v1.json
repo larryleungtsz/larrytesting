@@ -1,0 +1,65 @@
+{
+  "quiz_id": "q44-hear-tap-yobareteitanante-v1",
+  "q_number": "Q44",
+  "question_title": "聽到就撳",
+  "objective": "hear_and_tap",
+  "level": 1,
+  "variant": 1,
+  "sentence": "まさか ライバルの まで 呼ばれていたなんて",
+  "chunk": {
+    "id": 4,
+    "text": "呼ばれていたなんて",
+    "name": "呼ばれていたなんて"
+  },
+  "instruction": "聽到呢個字就要撳",
+  "target_writing": "呼ばれていたなんて",
+  "chunk_audio": "audio/masaka/yobareteitanante/chunk-yobareteitanante.mp3",
+  "draw_count": 2,
+  "rates": [
+    1,
+    0.5,
+    0.25
+  ],
+  "items": [
+    {
+      "n": 1,
+      "file": "audio/masaka/q44/yobareteitanante/clip01_shinchan_backup.mp3",
+      "sentence": "まさか、ライバルの米月商事まで呼ばれていたなんて",
+      "mixed_sentence": "估唔到連對手米月商事都呼ばれていたなんて！",
+      "valid_file_start": 2.7,
+      "valid_file_end": 4.12
+    },
+    {
+      "n": 2,
+      "file": "audio/masaka/q44/yobareteitanante/clip02_ossanfm.mp3",
+      "sentence": "そうそう。ちょうどそのポッドキャスト始めたタイミングで、あたりでゲストに呼ばれていたのかしら。",
+      "mixed_sentence": "係呀係呀，啱啱好就喺佢開始做 Podcast 嗰段時間左右，佢做嘉賓呼ばれていた係咪呀。",
+      "valid_file_start": 4.375,
+      "valid_file_end": 5.555
+    },
+    {
+      "n": 3,
+      "file": "audio/masaka/q44/yobareteitanante/clip03_entame.mp3",
+      "sentence": "ま、ミルクは、あの、エントリー作品の発表イベントに呼ばれていたので、",
+      "mixed_sentence": "嗱，M!LK 呢，因為之前入圍作品發表活動都呼ばれていた，所以……",
+      "valid_file_start": 3.22,
+      "valid_file_end": 4.435
+    },
+    {
+      "n": 4,
+      "file": "audio/masaka/q44/yobareteitanante/clip04_shinrin.mp3",
+      "sentence": "そうしましたところ、まあ、ゲストに呼ばれてたのが、こう、文筆家の方だったんですね。",
+      "mixed_sentence": "點知之後呢，做嘉賓呼ばれてた嗰位，原來係一位作家嚟㗎喎。",
+      "valid_file_start": 2.795,
+      "valid_file_end": 3.93
+    },
+    {
+      "n": 5,
+      "file": "audio/masaka/q44/yobareteitanante/clip05_ycstudy.mp3",
+      "sentence": "本当ですね、そうなんだ。じゃあ前まで呼ばれてたけど呼ばれなくなった人とかもいるんですね。",
+      "mixed_sentence": "真係喎，原來係咁。咁即係都有啲以前呼ばれてた但之後冇再獲邀嘅人啦喎。",
+      "valid_file_start": 1.78,
+      "valid_file_end": 2.77
+    }
+  ]
+}

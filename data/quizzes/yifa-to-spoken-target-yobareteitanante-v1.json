@@ -1,0 +1,25 @@
+{
+  "quiz_id": "yifa-to-spoken-target-yobareteitanante-v1",
+  "objective": "yifa_to_spoken_target",
+  "q_number": "Q34",
+  "level": 1,
+  "variant": 1,
+  "sentence": "まさか ライバルの まで 呼ばれていたなんて",
+  "chunk": {
+    "id": 4,
+    "text": "呼ばれていたなんて",
+    "name": "呼ばれていたなんて",
+    "audio_url": "audio/masaka/yobareteitanante/chunk-yobareteitanante.mp3"
+  },
+  "yifa_short_name_pool": [
+    "竟然俾人請咗"
+  ],
+  "confirmed_senses": [
+    {
+      "sense_id": "S1",
+      "yifa_short_name_pool": [
+        "竟然俾人請咗"
+      ]
+    }
+  ]
+}

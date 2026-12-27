@@ -1,0 +1,26 @@
+{
+  "quiz_id": "q54-touchan-sounding-mnemonic-to-spoken-japanese-v1",
+  "objective": "sounding_mnemonic_to_spoken_japanese",
+  "q_number": "Q54",
+  "level": 1,
+  "variant": 1,
+  "sentence": "父ちゃん オラたちも 早く 用意して お肉 食べよ",
+  "passage_slug": "touchan-oratachimo-hayaku-youishite-oniku-tabeyo",
+  "chunk": {
+    "id": 1,
+    "text": "父ちゃん",
+    "name": "父ちゃん",
+    "audio_url": "audio/touchan/touchan/chunk-touchan.mp3"
+  },
+  "prompt": "兔鏟",
+  "instruction": "請讀出對應既日文",
+  "spoken_target": "父ちゃん",
+  "pages": [
+    {
+      "page": 1,
+      "kind": "sounding_mnemonic_prompt_and_record",
+      "prompt": "兔鏟",
+      "instruction": "請讀出對應既日文"
+    }
+  ]
+}

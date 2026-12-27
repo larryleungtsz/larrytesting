@@ -312,6 +312,21 @@
         {
           "id": 3,
           "text": "まで"
+        },
+        {
+          "id": 4,
+          "text": "呼ばれていたなんて"
+        }
+      ]
+    },
+    {
+      "slug": "touchan-oratachimo-hayaku-youishite-oniku-tabeyo",
+      "title": "父ちゃん オラたちも 早く 用意して お肉 食べよ",
+      "sentence": "父ちゃん オラたちも 早く 用意して お肉 食べよ",
+      "chunks": [
+        {
+          "id": 1,
+          "text": "父ちゃん"
         }
       ]
     }

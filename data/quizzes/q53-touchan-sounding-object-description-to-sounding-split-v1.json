@@ -1,0 +1,59 @@
+{
+  "quiz_id": "q53-touchan-sounding-object-description-to-sounding-split-v1",
+  "objective": "sounding_object_description_to_sounding_split",
+  "q_number": "Q53",
+  "level": 1,
+  "variant": 1,
+  "sentence": "父ちゃん オラたちも 早く 用意して お肉 食べよ",
+  "passage_slug": "touchan-oratachimo-hayaku-youishite-oniku-tabeyo",
+  "chunk": {
+    "id": 1,
+    "text": "父ちゃん",
+    "name": "父ちゃん",
+    "roman": "touchan",
+    "show_on_question": false
+  },
+  "correct": "兔鏟",
+  "distractor_count": 3,
+  "distractor_pool": [
+    {
+      "chunk": "まさか",
+      "chunk_id": 1,
+      "text": "馬沙咖"
+    },
+    {
+      "chunk": "ライバルの",
+      "chunk_id": 2,
+      "text": "拉巴老腦"
+    },
+    {
+      "chunk": "まで",
+      "chunk_id": 3,
+      "text": "馬地"
+    },
+    {
+      "chunk": "呼ばれていたなんて",
+      "chunk_id": 4,
+      "text": "搖巴鯉提打南地"
+    }
+  ],
+  "slides": [
+    {
+      "slide": 1,
+      "type": "sounding_object_description",
+      "instruction": "",
+      "text": "雪白光面長耳淡粉紅耳內側陶瓷蹲坐小動物擺設，同淺原木D形柄拉絲亮銀微尖金屬斗迷你挖土工具，由左至右排喺前方桌面。",
+      "button": "已經記好"
+    },
+    {
+      "slide": 2,
+      "type": "sounding_split_choice",
+      "instruction": "揀番啱既諧音",
+      "correct": "兔鏟",
+      "choice_count": 4,
+      "distractor_count": 3,
+      "shuffle": true,
+      "fail_message": "唔啱"
+    }
+  ]
+}

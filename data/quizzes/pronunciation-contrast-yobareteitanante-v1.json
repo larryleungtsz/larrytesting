@@ -1,0 +1,98 @@
+{
+  "quiz_id": "pronunciation-contrast-yobareteitanante-v1",
+  "objective": "pronunciation_contrast",
+  "q_number": "Q33",
+  "revision": "classification-one-slide-v1",
+  "level": 1,
+  "variant": 1,
+  "sentence": "まさか ライバルの まで 呼ばれていたなんて",
+  "chunk": {
+    "id": 4,
+    "text": "呼ばれていたなんて",
+    "name": "呼ばれていたなんて"
+  },
+  "confirmed_reading_types": [
+    "男聲",
+    "女聲"
+  ],
+  "reading_type_pools": {
+    "男聲": {
+      "reading_type": "男聲",
+      "clips": [
+        {
+          "clip_id": "cut01_shinchan_backup.mp3",
+          "passage_palace_url": "https://youtu.be/4WkB8QbMRbA",
+          "sentence_name": "まさか、ライバルの米月商事まで呼ばれていたなんて",
+          "youtube_video_id": "4WkB8QbMRbA",
+          "file": "cut01_shinchan_backup.mp3",
+          "url": "audio/masaka/q33/yobareteitanante/cut01_shinchan_backup.mp3"
+        },
+        {
+          "clip_id": "cut02_ossanfm.mp3",
+          "passage_palace_url": "https://listen.style/p/ossanfm/l67wmi5r",
+          "sentence_name": "そうそう。ちょうどそのポッドキャスト始めたタイミングで、あたりでゲストに呼ばれていたのかしら。",
+          "youtube_video_id": "cut02_ossanfm.mp3",
+          "file": "cut02_ossanfm.mp3",
+          "url": "audio/masaka/q33/yobareteitanante/cut02_ossanfm.mp3"
+        },
+        {
+          "clip_id": "cut03_entame.mp3",
+          "passage_palace_url": "https://listen.style/p/6lahndmz/ejvyp086",
+          "sentence_name": "ま、ミルクは、あの、エントリー作品の発表イベントに呼ばれていたので、",
+          "youtube_video_id": "cut03_entame.mp3",
+          "file": "cut03_entame.mp3",
+          "url": "audio/masaka/q33/yobareteitanante/cut03_entame.mp3"
+        }
+      ]
+    },
+    "女聲": {
+      "reading_type": "女聲",
+      "clips": [
+        {
+          "clip_id": "cut04_shinrin.mp3",
+          "passage_palace_url": "https://listen.style/p/shinrin_voicediary/vlya9xtk",
+          "sentence_name": "そうしましたところ、まあ、ゲストに呼ばれてたのが、こう、文筆家の方だったんですね。",
+          "youtube_video_id": "cut04_shinrin.mp3",
+          "file": "cut04_shinrin.mp3",
+          "url": "audio/masaka/q33/yobareteitanante/cut04_shinrin.mp3"
+        },
+        {
+          "clip_id": "cut05_ycstudy.mp3",
+          "passage_palace_url": "https://listen.style/p/d2ikvxgx/uw8wqmys",
+          "sentence_name": "本当ですね、そうなんだ。じゃあ前まで呼ばれてたけど呼ばれなくなった人とかもいるんですね。",
+          "youtube_video_id": "cut05_ycstudy.mp3",
+          "file": "cut05_ycstudy.mp3",
+          "url": "audio/masaka/q33/yobareteitanante/cut05_ycstudy.mp3"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "答啱！",
+    "slides": [
+      {
+        "id": "voice_gender",
+        "bins": [
+          {
+            "id": "male",
+            "label": "男聲"
+          },
+          {
+            "id": "female",
+            "label": "女聲"
+          }
+        ]
+      }
+    ],
+    "placements": {
+      "男聲": {
+        "voice_gender": "male"
+      },
+      "女聲": {
+        "voice_gender": "female"
+      }
+    }
+  }
+}

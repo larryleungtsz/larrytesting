@@ -1,0 +1,374 @@
+{
+  "quiz_id": "yifa-to-yue-example-yobareteitanante-v1",
+  "objective": "yifa_to_yue_example",
+  "q_number": "Q36",
+  "question_title": "譯法 → 揀返廣東話例子",
+  "level": 1,
+  "variant": 1,
+  "sentence": "まさか ライバルの まで 呼ばれていたなんて",
+  "chunk": {
+    "id": 4,
+    "text": "呼ばれていたなんて",
+    "name": "呼ばれていたなんて"
+  },
+  "item_spec": {
+    "prompt": "以下邊句例子啱",
+    "learner_facing_prompt": "以下邊句例子啱",
+    "grading": {
+      "on_fail_message": "情況不對",
+      "on_fail_allow_retry": true,
+      "on_fail_do_not_reveal_answers": true
+    }
+  },
+  "pages": [
+    {
+      "sense": "S1",
+      "sense_title": "呼ばれていたなんて",
+      "tid": "S1-T1",
+      "yifa_short": "竟然俾人請咗",
+      "label": "譯法",
+      "correct_pool": [
+        {
+          "id": "E1",
+          "original_yue": "連平時好少出席聚會嘅高橋先生都竟然俾人請咗，真係好意外。",
+          "cleaned_yue": "連平時好少出席聚會嘅高橋先生都，真係好意外。",
+          "display_yue": "連平時好少出席聚會嘅高橋先生都____，真係好意外。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "竟然俾人請咗",
+          "blank_match_short": "竟然俾人請咗",
+          "blank_mode": "literal",
+          "display_note": null
+        },
+        {
+          "id": "E2",
+          "original_yue": "今次嘅週年晚宴，連退休咁耐嘅前校長都竟然俾人請咗！",
+          "cleaned_yue": "今次嘅週年晚宴，連退休咁耐嘅前校長都！",
+          "display_yue": "今次嘅週年晚宴，連退休咁耐嘅前校長都____！",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "竟然俾人請咗",
+          "blank_match_short": "竟然俾人請咗",
+          "blank_mode": "literal",
+          "display_note": null
+        },
+        {
+          "id": "E3",
+          "original_yue": "原來唔止我哋部門，連隔籬組嘅新同事都竟然俾人請咗去食飯，我都唔知添。",
+          "cleaned_yue": "原來唔止我哋部門，連隔籬組嘅新同事都去食飯，我都唔知添。",
+          "display_yue": "原來唔止我哋部門，連隔籬組嘅新同事都____去食飯，我都唔知添。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "竟然俾人請咗",
+          "blank_match_short": "竟然俾人請咗",
+          "blank_mode": "literal",
+          "display_note": null
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw_min": 1,
+        "draw_max": 3,
+        "draw_range": [
+          1,
+          2,
+          3
+        ],
+        "from_pool_size": 3,
+        "locked": false
+      },
+      "distractors": [
+        {
+          "cleaned_yue": "林小姐，，你近排份新工適應得點呀？",
+          "original_yue": "林小姐，好耐冇見喇喎，你近排份新工適應得點呀？",
+          "display_yue": "林小姐，____，你近排份新工適應得點呀？",
+          "source_chunk": "お久しぶりですね",
+          "source_yifa": "好耐冇見喇喎",
+          "source_eid": "ohisashiburidesune-E1"
+        },
+        {
+          "cleaned_yue": "咦，咁巧喺車站撞到你，諗返轉頭我哋都真係。",
+          "original_yue": "咦，咁巧喺車站撞到你，諗返轉頭我哋都真係好耐冇見喇喎。",
+          "display_yue": "咦，咁巧喺車站撞到你，諗返轉頭我哋都真係____。",
+          "source_chunk": "お久しぶりですね",
+          "source_yifa": "好耐冇見喇喎",
+          "source_eid": "ohisashiburidesune-E2"
+        },
+        {
+          "cleaned_yue": "自從舊年夏天舊生聚會之後，同各位都。",
+          "original_yue": "自從舊年夏天舊生聚會之後，同各位都好耐冇見喇喎。",
+          "display_yue": "自從舊年夏天舊生聚會之後，同各位都____。",
+          "source_chunk": "お久しぶりですね",
+          "source_yifa": "好耐冇見喇喎",
+          "source_eid": "ohisashiburidesune-E3"
+        },
+        {
+          "cleaned_yue": "好耐冇見喇，，近排公司嘅新企劃進行得順唔順利呀？",
+          "original_yue": "好耐冇見喇，場津田先生，近排公司嘅新企劃進行得順唔順利呀？",
+          "display_yue": "好耐冇見喇，____，近排公司嘅新企劃進行得順唔順利呀？",
+          "source_chunk": "場津田さん",
+          "source_yifa": "場津田先生",
+          "source_eid": "batsudasan-E1"
+        },
+        {
+          "cleaned_yue": "頭先喺接待處遇到，佢話一陣會親自過嚟同我哋打招呼。",
+          "original_yue": "頭先喺接待處遇到場津田先生，佢話一陣會親自過嚟同我哋打招呼。",
+          "display_yue": "頭先喺接待處遇到____，佢話一陣會親自過嚟同我哋打招呼。",
+          "source_chunk": "場津田さん",
+          "source_yifa": "場津田先生",
+          "source_eid": "batsudasan-E2"
+        },
+        {
+          "cleaned_yue": "今次嘅交流會多得幫手聯絡，先可以咁快落實到場地。",
+          "original_yue": "今次嘅交流會多得場津田先生幫手聯絡，先可以咁快落實到場地。",
+          "display_yue": "今次嘅交流會多得____幫手聯絡，先可以咁快落實到場地。",
+          "source_chunk": "場津田さん",
+          "source_yifa": "場津田先生",
+          "source_eid": "batsudasan-E3"
+        },
+        {
+          "cleaned_yue": "你咁急住拎晒啲文件走，突然間要趕住去開會？",
+          "original_yue": "你咁急住拎晒啲文件走，唔通突然間要趕住去開會？",
+          "display_yue": "你咁急住拎晒啲文件走，____突然間要趕住去開會？",
+          "source_chunk": "もしかして",
+          "source_yifa": "唔通",
+          "source_eid": "moshikashite-E1"
+        },
+        {
+          "cleaned_yue": "見你企喺門口周圍搵嘢，你唔記得帶鎖匙出街？",
+          "original_yue": "見你企喺門口周圍搵嘢，唔通你唔記得帶鎖匙出街？",
+          "display_yue": "見你企喺門口周圍搵嘢，____你唔記得帶鎖匙出街？",
+          "source_chunk": "もしかして",
+          "source_yifa": "唔通",
+          "source_eid": "moshikashite-E2"
+        },
+        {
+          "cleaned_yue": "佢今日成朝都笑到見牙唔見眼，終於收到好消息？",
+          "original_yue": "佢今日成朝都笑到見牙唔見眼，唔通終於收到好消息？",
+          "display_yue": "佢今日成朝都笑到見牙唔見眼，____終於收到好消息？",
+          "source_chunk": "もしかして",
+          "source_yifa": "唔通",
+          "source_eid": "moshikashite-E3"
+        },
+        {
+          "cleaned_yue": "聽日個商務會議，唔知會唔會派代表出席呢？",
+          "original_yue": "聽日個商務會議，唔知你嗰邊都會唔會派代表出席呢？",
+          "display_yue": "聽日個商務會議，唔知____會唔會派代表出席呢？",
+          "source_chunk": "そちらも",
+          "source_yifa": "你嗰邊都",
+          "source_eid": "sochiramo-E1"
+        },
+        {
+          "cleaned_yue": "我哋公司今朝一直落大雨，落緊雨呀？",
+          "original_yue": "我哋公司今朝一直落大雨，你嗰邊都落緊雨呀？",
+          "display_yue": "我哋公司今朝一直落大雨，____落緊雨呀？",
+          "source_chunk": "そちらも",
+          "source_yifa": "你嗰邊都",
+          "source_eid": "sochiramo-E2"
+        },
+        {
+          "cleaned_yue": "原來會出席今次交流會呀，咁我就放心晒啦。",
+          "original_yue": "原來你嗰邊都會出席今次交流會呀，咁我就放心晒啦。",
+          "display_yue": "原來____會出席今次交流會呀，咁我就放心晒啦。",
+          "source_chunk": "そちらも",
+          "source_yifa": "你嗰邊都",
+          "source_eid": "sochiramo-E3"
+        },
+        {
+          "cleaned_yue": "今朝收到電郵，話下個禮拜二要開會。",
+          "original_yue": "今朝收到多禮賀先生嘅電郵，話下個禮拜二要開會。",
+          "display_yue": "今朝收到____電郵，話下個禮拜二要開會。",
+          "source_chunk": "多礼賀さんの",
+          "source_yifa": "多禮賀先生嘅",
+          "source_eid": "tareisanno-E1"
+        },
+        {
+          "cleaned_yue": "唔該幫我將呢份文件放喺枱面呀。",
+          "original_yue": "唔該幫我將呢份文件放喺多禮賀先生嘅枱面呀。",
+          "display_yue": "唔該幫我將呢份文件放喺____枱面呀。",
+          "source_chunk": "多礼賀さんの",
+          "source_yifa": "多禮賀先生嘅",
+          "source_eid": "tareisanno-E2"
+        },
+        {
+          "cleaned_yue": "呢個計劃可以咁快傾掂，多得晒介紹呀。",
+          "original_yue": "呢個計劃可以咁快傾掂，多得晒多禮賀先生嘅介紹呀。",
+          "display_yue": "呢個計劃可以咁快傾掂，多得晒____介紹呀。",
+          "source_chunk": "多礼賀さんの",
+          "source_yifa": "多禮賀先生嘅",
+          "source_eid": "tareisanno-E3"
+        },
+        {
+          "cleaned_yue": "我今次係喺舊同事嘅，專登請假出席呢個聚會。",
+          "original_yue": "我今次係喺舊同事嘅邀請之下，專登請假出席呢個聚會。",
+          "display_yue": "我今次係喺舊同事嘅____，專登請假出席呢個聚會。",
+          "source_chunk": "お誘いで",
+          "source_yifa": "邀請之下",
+          "source_eid": "osasoide-E1"
+        },
+        {
+          "cleaned_yue": "佢平時好少出街，今次都係喺朋友嘅先肯一齊去旅行。",
+          "original_yue": "佢平時好少出街，今次都係喺朋友嘅邀請之下先肯一齊去旅行。",
+          "display_yue": "佢平時好少出街，今次都係喺朋友嘅____先肯一齊去旅行。",
+          "source_chunk": "お誘いで",
+          "source_yifa": "邀請之下",
+          "source_eid": "osasoide-E2"
+        },
+        {
+          "cleaned_yue": "我當初都係喺大學師兄嘅，先開始接觸呢項運動。",
+          "original_yue": "我當初都係喺大學師兄嘅邀請之下，先開始接觸呢項運動。",
+          "display_yue": "我當初都係喺大學師兄嘅____，先開始接觸呢項運動。",
+          "source_chunk": "お誘いで",
+          "source_yifa": "邀請之下",
+          "source_eid": "osasoide-E3"
+        }
+      ],
+      "distractor_pool": [
+        {
+          "cleaned_yue": "林小姐，，你近排份新工適應得點呀？",
+          "original_yue": "林小姐，好耐冇見喇喎，你近排份新工適應得點呀？",
+          "display_yue": "林小姐，____，你近排份新工適應得點呀？",
+          "source_chunk": "お久しぶりですね",
+          "source_yifa": "好耐冇見喇喎",
+          "source_eid": "ohisashiburidesune-E1"
+        },
+        {
+          "cleaned_yue": "咦，咁巧喺車站撞到你，諗返轉頭我哋都真係。",
+          "original_yue": "咦，咁巧喺車站撞到你，諗返轉頭我哋都真係好耐冇見喇喎。",
+          "display_yue": "咦，咁巧喺車站撞到你，諗返轉頭我哋都真係____。",
+          "source_chunk": "お久しぶりですね",
+          "source_yifa": "好耐冇見喇喎",
+          "source_eid": "ohisashiburidesune-E2"
+        },
+        {
+          "cleaned_yue": "自從舊年夏天舊生聚會之後，同各位都。",
+          "original_yue": "自從舊年夏天舊生聚會之後，同各位都好耐冇見喇喎。",
+          "display_yue": "自從舊年夏天舊生聚會之後，同各位都____。",
+          "source_chunk": "お久しぶりですね",
+          "source_yifa": "好耐冇見喇喎",
+          "source_eid": "ohisashiburidesune-E3"
+        },
+        {
+          "cleaned_yue": "好耐冇見喇，，近排公司嘅新企劃進行得順唔順利呀？",
+          "original_yue": "好耐冇見喇，場津田先生，近排公司嘅新企劃進行得順唔順利呀？",
+          "display_yue": "好耐冇見喇，____，近排公司嘅新企劃進行得順唔順利呀？",
+          "source_chunk": "場津田さん",
+          "source_yifa": "場津田先生",
+          "source_eid": "batsudasan-E1"
+        },
+        {
+          "cleaned_yue": "頭先喺接待處遇到，佢話一陣會親自過嚟同我哋打招呼。",
+          "original_yue": "頭先喺接待處遇到場津田先生，佢話一陣會親自過嚟同我哋打招呼。",
+          "display_yue": "頭先喺接待處遇到____，佢話一陣會親自過嚟同我哋打招呼。",
+          "source_chunk": "場津田さん",
+          "source_yifa": "場津田先生",
+          "source_eid": "batsudasan-E2"
+        },
+        {
+          "cleaned_yue": "今次嘅交流會多得幫手聯絡，先可以咁快落實到場地。",
+          "original_yue": "今次嘅交流會多得場津田先生幫手聯絡，先可以咁快落實到場地。",
+          "display_yue": "今次嘅交流會多得____幫手聯絡，先可以咁快落實到場地。",
+          "source_chunk": "場津田さん",
+          "source_yifa": "場津田先生",
+          "source_eid": "batsudasan-E3"
+        },
+        {
+          "cleaned_yue": "你咁急住拎晒啲文件走，突然間要趕住去開會？",
+          "original_yue": "你咁急住拎晒啲文件走，唔通突然間要趕住去開會？",
+          "display_yue": "你咁急住拎晒啲文件走，____突然間要趕住去開會？",
+          "source_chunk": "もしかして",
+          "source_yifa": "唔通",
+          "source_eid": "moshikashite-E1"
+        },
+        {
+          "cleaned_yue": "見你企喺門口周圍搵嘢，你唔記得帶鎖匙出街？",
+          "original_yue": "見你企喺門口周圍搵嘢，唔通你唔記得帶鎖匙出街？",
+          "display_yue": "見你企喺門口周圍搵嘢，____你唔記得帶鎖匙出街？",
+          "source_chunk": "もしかして",
+          "source_yifa": "唔通",
+          "source_eid": "moshikashite-E2"
+        },
+        {
+          "cleaned_yue": "佢今日成朝都笑到見牙唔見眼，終於收到好消息？",
+          "original_yue": "佢今日成朝都笑到見牙唔見眼，唔通終於收到好消息？",
+          "display_yue": "佢今日成朝都笑到見牙唔見眼，____終於收到好消息？",
+          "source_chunk": "もしかして",
+          "source_yifa": "唔通",
+          "source_eid": "moshikashite-E3"
+        },
+        {
+          "cleaned_yue": "聽日個商務會議，唔知會唔會派代表出席呢？",
+          "original_yue": "聽日個商務會議，唔知你嗰邊都會唔會派代表出席呢？",
+          "display_yue": "聽日個商務會議，唔知____會唔會派代表出席呢？",
+          "source_chunk": "そちらも",
+          "source_yifa": "你嗰邊都",
+          "source_eid": "sochiramo-E1"
+        },
+        {
+          "cleaned_yue": "我哋公司今朝一直落大雨，落緊雨呀？",
+          "original_yue": "我哋公司今朝一直落大雨，你嗰邊都落緊雨呀？",
+          "display_yue": "我哋公司今朝一直落大雨，____落緊雨呀？",
+          "source_chunk": "そちらも",
+          "source_yifa": "你嗰邊都",
+          "source_eid": "sochiramo-E2"
+        },
+        {
+          "cleaned_yue": "原來會出席今次交流會呀，咁我就放心晒啦。",
+          "original_yue": "原來你嗰邊都會出席今次交流會呀，咁我就放心晒啦。",
+          "display_yue": "原來____會出席今次交流會呀，咁我就放心晒啦。",
+          "source_chunk": "そちらも",
+          "source_yifa": "你嗰邊都",
+          "source_eid": "sochiramo-E3"
+        },
+        {
+          "cleaned_yue": "今朝收到電郵，話下個禮拜二要開會。",
+          "original_yue": "今朝收到多禮賀先生嘅電郵，話下個禮拜二要開會。",
+          "display_yue": "今朝收到____電郵，話下個禮拜二要開會。",
+          "source_chunk": "多礼賀さんの",
+          "source_yifa": "多禮賀先生嘅",
+          "source_eid": "tareisanno-E1"
+        },
+        {
+          "cleaned_yue": "唔該幫我將呢份文件放喺枱面呀。",
+          "original_yue": "唔該幫我將呢份文件放喺多禮賀先生嘅枱面呀。",
+          "display_yue": "唔該幫我將呢份文件放喺____枱面呀。",
+          "source_chunk": "多礼賀さんの",
+          "source_yifa": "多禮賀先生嘅",
+          "source_eid": "tareisanno-E2"
+        },
+        {
+          "cleaned_yue": "呢個計劃可以咁快傾掂，多得晒介紹呀。",
+          "original_yue": "呢個計劃可以咁快傾掂，多得晒多禮賀先生嘅介紹呀。",
+          "display_yue": "呢個計劃可以咁快傾掂，多得晒____介紹呀。",
+          "source_chunk": "多礼賀さんの",
+          "source_yifa": "多禮賀先生嘅",
+          "source_eid": "tareisanno-E3"
+        },
+        {
+          "cleaned_yue": "我今次係喺舊同事嘅，專登請假出席呢個聚會。",
+          "original_yue": "我今次係喺舊同事嘅邀請之下，專登請假出席呢個聚會。",
+          "display_yue": "我今次係喺舊同事嘅____，專登請假出席呢個聚會。",
+          "source_chunk": "お誘いで",
+          "source_yifa": "邀請之下",
+          "source_eid": "osasoide-E1"
+        },
+        {
+          "cleaned_yue": "佢平時好少出街，今次都係喺朋友嘅先肯一齊去旅行。",
+          "original_yue": "佢平時好少出街，今次都係喺朋友嘅邀請之下先肯一齊去旅行。",
+          "display_yue": "佢平時好少出街，今次都係喺朋友嘅____先肯一齊去旅行。",
+          "source_chunk": "お誘いで",
+          "source_yifa": "邀請之下",
+          "source_eid": "osasoide-E2"
+        },
+        {
+          "cleaned_yue": "我當初都係喺大學師兄嘅，先開始接觸呢項運動。",
+          "original_yue": "我當初都係喺大學師兄嘅邀請之下，先開始接觸呢項運動。",
+          "display_yue": "我當初都係喺大學師兄嘅____，先開始接觸呢項運動。",
+          "source_chunk": "お誘いで",
+          "source_yifa": "邀請之下",
+          "source_eid": "osasoide-E3"
+        }
+      ]
+    }
+  ]
+}

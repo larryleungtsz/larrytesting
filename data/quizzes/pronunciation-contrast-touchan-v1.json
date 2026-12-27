@@ -1,0 +1,98 @@
+{
+  "quiz_id": "pronunciation-contrast-touchan-v1",
+  "objective": "pronunciation_contrast",
+  "q_number": "Q33",
+  "revision": "classification-one-slide-v1",
+  "level": 1,
+  "variant": 1,
+  "sentence": "父ちゃん オラたちも 早く 用意して お肉 食べよ",
+  "chunk": {
+    "id": 1,
+    "text": "父ちゃん",
+    "name": "父ちゃん"
+  },
+  "confirmed_reading_types": [
+    "男聲",
+    "女聲"
+  ],
+  "reading_type_pools": {
+    "男聲": {
+      "reading_type": "男聲",
+      "clips": [
+        {
+          "clip_id": "cut01_iyakado.mp3",
+          "passage_palace_url": "https://listen.style/p/iyakado/1rj7z8nw",
+          "sentence_name": "この前、次女の運動会があったんだけど、もう父ちゃん来んといてって言われて、次女に。",
+          "youtube_video_id": "cut01_iyakado.mp3",
+          "file": "cut01_iyakado.mp3",
+          "url": "audio/touchan/q33/touchan/cut01_iyakado.mp3"
+        },
+        {
+          "clip_id": "cut02_omoideya.mp3",
+          "passage_palace_url": "https://listen.style/p/omoideya/of112w3c",
+          "sentence_name": "僕がオーケストラにいるもんですからですけど、オーケストラの連中の家族っていうのも、やっぱりまあせっかく父ちゃんが出るなら聞きに行こうかって娘が来てくれたりとか、そういうことはありますが",
+          "youtube_video_id": "cut02_omoideya.mp3",
+          "file": "cut02_omoideya.mp3",
+          "url": "audio/touchan/q33/touchan/cut02_omoideya.mp3"
+        },
+        {
+          "clip_id": "cut03_koko3788.mp3",
+          "passage_palace_url": "https://listen.style/p/koko3788/jvepxiju",
+          "sentence_name": "まあ、同居の父母。同居の父母。自分の父ちゃん、母ちゃんですよね。",
+          "youtube_video_id": "cut03_koko3788.mp3",
+          "file": "cut03_koko3788.mp3",
+          "url": "audio/touchan/q33/touchan/cut03_koko3788.mp3"
+        }
+      ]
+    },
+    "女聲": {
+      "reading_type": "女聲",
+      "clips": [
+        {
+          "clip_id": "cut04_kaiho.mp3",
+          "passage_palace_url": "https://listen.style/p/kaiho/ahaevrna",
+          "sentence_name": "固定電話時代、あ、ほんとそうですよ。うちは父ちゃんが怖いから、昭和だから。",
+          "youtube_video_id": "cut04_kaiho.mp3",
+          "file": "cut04_kaiho.mp3",
+          "url": "audio/touchan/q33/touchan/cut04_kaiho.mp3"
+        },
+        {
+          "clip_id": "cut05_romaco.mp3",
+          "passage_palace_url": "https://listen.style/p/romaco_0810/g1r4ycn5",
+          "sentence_name": "そう、あの、もともとなんかな、そう、あの、なんか父ちゃんな、そう、大学卒業して、それでその後な、あのちゃんとしっか、なんか仕事とかもついたんだけれども",
+          "youtube_video_id": "cut05_romaco.mp3",
+          "file": "cut05_romaco.mp3",
+          "url": "audio/touchan/q33/touchan/cut05_romaco.mp3"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "答啱！",
+    "slides": [
+      {
+        "id": "voice_gender",
+        "bins": [
+          {
+            "id": "male",
+            "label": "男聲"
+          },
+          {
+            "id": "female",
+            "label": "女聲"
+          }
+        ]
+      }
+    ],
+    "placements": {
+      "男聲": {
+        "voice_gender": "male"
+      },
+      "女聲": {
+        "voice_gender": "female"
+      }
+    }
+  }
+}

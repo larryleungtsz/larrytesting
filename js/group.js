@@ -87,6 +87,10 @@
         '1': 'data/manifest-masaka.json?v=20261227masaka',
         '2': 'data/manifest-raibaruno.json?v=20261227raibaruno',
         '3': 'data/manifest-made.json?v=20261227raibaruno',
+        '4': 'data/manifest-yobareteitanante.json?v=20261227yobare',
+      },
+      'touchan-oratachimo-hayaku-youishite-oniku-tabeyo': {
+        '1': 'data/manifest-touchan.json?v=20261227yobare',
       },
     };
     return maps[groupSlug] || null;
@@ -164,6 +168,10 @@
       1: 'data/manifest-masaka.json?v=20261227masaka',
       2: 'data/manifest-raibaruno.json?v=20261227raibaruno',
       3: 'data/manifest-made.json?v=20261227raibaruno',
+      4: 'data/manifest-yobareteitanante.json?v=20261227yobare',
+    },
+    'touchan-oratachimo-hayaku-youishite-oniku-tabeyo': {
+      1: 'data/manifest-touchan.json?v=20261227yobare',
     },
   };
   const laterGroupPredecessor = {
@@ -222,6 +230,12 @@
       chunkId: 3,
       sentence: 'もしかして そちらも 多礼賀さんの お誘いで',
       legacySentence: 'お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで',
+    },
+    'touchan-oratachimo-hayaku-youishite-oniku-tabeyo': {
+      url: 'data/manifest-masaka.json?v=20261227masaka',
+      slug: 'masaka-raibaruno-made-yobareteitanante',
+      chunkId: 1,
+      sentence: 'まさか ライバルの まで 呼ばれていたなんて',
     },
   };
   const laterGroup = !!laterGroupManifests[slug];

@@ -1,0 +1,24 @@
+{
+  "quiz_id": "q39-cloze-speak-chunk-touchan-v1",
+  "objective": "cloze_speak_chunk",
+  "q_number": "Q39",
+  "level": 1,
+  "variant": 1,
+  "sentence": "父ちゃん オラたちも 早く 用意して お肉 食べよ",
+  "cloze_sentence": "___一放工返到屋企，就會同我哋一齊喺客廳砌積木。",
+  "spoken_target": "父ちゃん",
+  "chunk": {
+    "id": 1,
+    "text": "父ちゃん",
+    "name": "父ちゃん",
+    "audio_url": "audio/touchan/touchan/chunk-touchan.mp3"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "kind": "cloze_prompt_and_record",
+      "cloze_sentence": "___一放工返到屋企，就會同我哋一齊喺客廳砌積木。",
+      "instruction": "請讀出上面空位嘅日文"
+    }
+  ]
+}

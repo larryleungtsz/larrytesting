@@ -848,6 +848,10 @@
       slug: 'moshikashite-sochiramo-tareisanno-osasoide',
       chunkId: 3,
     },
+    'touchan-oratachimo-hayaku-youishite-oniku-tabeyo': {
+      slug: 'masaka-raibaruno-made-yobareteitanante',
+      chunkId: 1,
+    },
   };
 
   /**
