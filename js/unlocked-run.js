@@ -56,6 +56,23 @@
       5: 'data/manifest-kotowa.json?v=20261226later',
       6: 'data/manifest-naizo.json?v=20261226later',
     },
+    'arewa-tashika-beigetsushojino': {
+      1: 'data/manifest-arewa.json?v=20261227three',
+      2: 'data/manifest-tashika.json?v=20261227three',
+      3: 'data/manifest-beigetsushojino.json?v=20261227three',
+    },
+    'korewa-futabashojino-noharasan-janaidesuka': {
+      1: 'data/manifest-korewa.json?v=20261227three',
+      2: 'data/manifest-futabashojino.json?v=20261227three',
+    },
+    'ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide': {
+      1: 'data/manifest-ohisashiburidesune.json?v=20261227three',
+      2: 'data/manifest-batsudasan.json?v=20261227three',
+      3: 'data/manifest-moshikashite.json?v=20261227three',
+      4: 'data/manifest-sochiramo.json?v=20261227three',
+      5: 'data/manifest-tareisanno.json?v=20261227three',
+      6: 'data/manifest-osasoide.json?v=20261227three',
+    },
   };
 
   function scheduleApi() {

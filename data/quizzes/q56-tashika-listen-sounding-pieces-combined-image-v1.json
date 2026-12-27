@@ -1,0 +1,85 @@
+{
+  "quiz_id": "q56-tashika-listen-sounding-pieces-combined-image-v1",
+  "objective": "listen_sounding_pieces_combined_image",
+  "q_number": "Q56",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あれは 確か 米月商事の",
+  "passage_slug": "arewa-tashika-beigetsushojino",
+  "chunk": {
+    "id": 2,
+    "text": "確か",
+    "name": "確か",
+    "roman": "tashika",
+    "show_on_question": false
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/arewa/tashika/chunk-tashika.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "slide": 2,
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "打士咖",
+      "distractors": [
+        "啞利畫",
+        "啤鋸豬梳芝腦"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 3,
+      "type": "sounding_piece",
+      "pieces": [
+        "打",
+        "士",
+        "咖"
+      ],
+      "options": [
+        "拉絲亮銀金屬方形翻蓋點火用具，頂蓋向左掀開，露出銀色多孔防風罩同細長棉芯。",
+        "一粒飽滿鮮紅、表面佈滿細小淡黃籽點、頂部連住翠綠鋸齒花萼嘅心形鮮果。",
+        "白瓷圓碟托住白瓷矮杯，杯內盛滿深褐熱飲配奶白心形拉花，碟邊擺放三粒中縫深焙黑褐豆粒。"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 4,
+      "type": "select_image",
+      "instruction": "揀啱圖",
+      "correct": "images/arewa/tashika-combined.png",
+      "distractors": [
+        "images/aruimi/aruimi-combined.png",
+        "images/aruimi/taisetsuna-combined.png",
+        "images/aruimi/shoudan-combined.png",
+        "images/aruimi/demoarunda-combined.png",
+        "images/nanoni/nanoni-combined.png",
+        "images/nanoni/tsuretekichattansuka-combined.png",
+        "images/bbq/iika-combined.png",
+        "images/bbq/minna-combined.png",
+        "images/bbq/kyouwa-combined.png",
+        "images/chuusha/chuushajou-kara-combined.png",
+        "images/chuusha/kekkou-combined.png",
+        "images/iyaiya/iyaiya-combined.png",
+        "images/iyaiya/kouiu-combined.png",
+        "images/iyaiya/kotoni-combined.png",
+        "images/iyaiya/hayasugirutte-combined.png",
+        "images/iyaiya/kotowa-combined.png",
+        "images/iyaiya/naizo-combined.png",
+        "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/goku-combined-v1.jpeg",
+        "images/arewa/arewa-combined.png",
+        "images/arewa/beigetsushojino-combined.png"
+      ],
+      "shuffle": true,
+      "submit_button": false
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

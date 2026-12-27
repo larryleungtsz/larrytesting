@@ -1,0 +1,28 @@
+{
+  "quiz_id": "example-listen-ohisashiburidesune-v1",
+  "objective": "example_sentences_listening",
+  "q_number": "Q10",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "chunk": {
+    "id": 1,
+    "text": "お久しぶりですね"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽例句。",
+      "audio": "audio/ohisashiburidesune/q10/ohisashiburidesune-L1-L2-L3.mp3",
+      "self_check": true,
+      "l1": "1. 林小姐，好耐冇見喇喎，你近排份新工適應得點呀？\n2. 咦，咁巧喺車站撞到你，諗返轉頭我哋都真係好耐冇見喇喎。\n3. 自從舊年夏天舊生聚會之後，同各位都好耐冇見喇喎。",
+      "gloss": "1. 林小姐，好耐冇見喇喎，你近排份新工適應得點呀？\n2. 咦，咁巧喺車站撞到你，諗返轉頭我哋都真係好耐冇見喇喎。\n3. 自從舊年夏天舊生聚會之後，同各位都好耐冇見喇喎。"
+    }
+  ],
+  "feedback": {
+    "on_tick": "pass",
+    "on_cross": "retry"
+  },
+  "example_l1": "1. 林小姐，好耐冇見喇喎，你近排份新工適應得點呀？\n2. 咦，咁巧喺車站撞到你，諗返轉頭我哋都真係好耐冇見喇喎。\n3. 自從舊年夏天舊生聚會之後，同各位都好耐冇見喇喎。",
+  "example_sentences": "1. 林さん、お久しぶりですね。最近、新しいお仕事には慣れましたか。\n2. あれ、駅でお会いするなんて偶然ですね。思えば本当にお久しぶりですね。\n3. 去年の夏の同窓会以来、皆さんともお久しぶりですね。"
+}

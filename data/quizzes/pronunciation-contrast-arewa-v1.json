@@ -1,0 +1,98 @@
+{
+  "quiz_id": "pronunciation-contrast-arewa-v1",
+  "objective": "pronunciation_contrast",
+  "q_number": "Q33",
+  "revision": "classification-one-slide-v1",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あれは 確か 米月商事の",
+  "chunk": {
+    "id": 1,
+    "text": "あれは",
+    "name": "あれは"
+  },
+  "confirmed_reading_types": [
+    "男聲",
+    "女聲"
+  ],
+  "reading_type_pools": {
+    "男聲": {
+      "reading_type": "男聲",
+      "clips": [
+        {
+          "clip_id": "cut01_yasashisaangle.mp3",
+          "passage_palace_url": "https://listen.style/p/yasashisa-angle/z0jent3x",
+          "sentence_name": "あ、でもそうだよね。目もね、あれは筋肉で調整してるんだよね、厚さ。",
+          "youtube_video_id": "cut01_yasashisaangle.mp3",
+          "file": "cut01_yasashisaangle.mp3",
+          "url": "audio/arewa/q33/arewa/cut01_yasashisaangle.mp3"
+        },
+        {
+          "clip_id": "cut02_shirampa.mp3",
+          "passage_palace_url": "https://listen.style/p/shirampa/mxox0zvt",
+          "sentence_name": "めちゃめちゃでかかったですね。すごかったです、あれは。あの、ちょっとぜひ興味ある人は一度見に行ってもらいたい",
+          "youtube_video_id": "cut02_shirampa.mp3",
+          "file": "cut02_shirampa.mp3",
+          "url": "audio/arewa/q33/arewa/cut02_shirampa.mp3"
+        }
+      ]
+    },
+    "女聲": {
+      "reading_type": "女聲",
+      "clips": [
+        {
+          "clip_id": "cut03_kuiiji.mp3",
+          "passage_palace_url": "https://listen.style/p/kuiiji/manipulated-by-meat-money-capitalism",
+          "sentence_name": "何なんですか、バラって。で、バラの色はあれは血の色と一緒なんですよ。",
+          "youtube_video_id": "cut03_kuiiji.mp3",
+          "file": "cut03_kuiiji.mp3",
+          "url": "audio/arewa/q33/arewa/cut03_kuiiji.mp3"
+        },
+        {
+          "clip_id": "cut04_jisabokemaigo.mp3",
+          "passage_palace_url": "https://listen.style/p/jisabokemaigo/ccrib3vt",
+          "sentence_name": "授業参観あるじゃないですか。あれは私にとって恐怖の時間だったんですね。",
+          "youtube_video_id": "cut04_jisabokemaigo.mp3",
+          "file": "cut04_jisabokemaigo.mp3",
+          "url": "audio/arewa/q33/arewa/cut04_jisabokemaigo.mp3"
+        },
+        {
+          "clip_id": "cut05_torauhdanwa.mp3",
+          "passage_palace_url": "https://listen.style/p/torauh_danwa/vol-4-subscriptions-shisonen-magazines-ai-canva",
+          "sentence_name": "いや、私そんな面白いの入って、面白いのというかあれは入ってないな。",
+          "youtube_video_id": "cut05_torauhdanwa.mp3",
+          "file": "cut05_torauhdanwa.mp3",
+          "url": "audio/arewa/q33/arewa/cut05_torauhdanwa.mp3"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "答啱！",
+    "slides": [
+      {
+        "id": "voice_gender",
+        "bins": [
+          {
+            "id": "male",
+            "label": "男聲"
+          },
+          {
+            "id": "female",
+            "label": "女聲"
+          }
+        ]
+      }
+    ],
+    "placements": {
+      "男聲": {
+        "voice_gender": "male"
+      },
+      "女聲": {
+        "voice_gender": "female"
+      }
+    }
+  }
+}

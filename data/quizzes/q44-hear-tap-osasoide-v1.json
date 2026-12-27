@@ -1,0 +1,65 @@
+{
+  "quiz_id": "q44-hear-tap-osasoide-v1",
+  "q_number": "Q44",
+  "question_title": "聽到就撳",
+  "objective": "hear_and_tap",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "chunk": {
+    "id": 6,
+    "text": "お誘いで",
+    "name": "お誘いで"
+  },
+  "instruction": "聽到呢個字就要撳",
+  "target_writing": "お誘いで",
+  "chunk_audio": "audio/ohisashiburidesune/osasoide/chunk-osasoide.mp3",
+  "draw_count": 2,
+  "rates": [
+    1,
+    0.5,
+    0.25
+  ],
+  "items": [
+    {
+      "n": 1,
+      "file": "audio/ohisashiburidesune/q44/osasoide/clip01_fujita-isamu.mp3",
+      "sentence": "自分たちが、こう、そのイベントを開催する側としての視点でなんか見に行こう、学んでこようみたいな、そんなお誘いで、ま、行ってきたんですね。",
+      "mixed_sentence": "我哋自己以活動主辦方嘅角度去睇下、去學下嘢啦咁樣，喺呢種お誘いで，嗯，我就去咗睇啦。",
+      "valid_file_start": 7.535,
+      "valid_file_end": 8.675
+    },
+    {
+      "n": 2,
+      "file": "audio/ohisashiburidesune/q44/osasoide/clip02_aozorafm.mp3",
+      "sentence": "「ことりのリンクシェル通信」というFF14のポッドキャストをやっている、ことりさんのお誘いで、これまたリンクシェル通信のゲストで出られていたホトミネ・クウヤさんとか、あとムクさんですね。",
+      "mixed_sentence": "喺做緊《ことりのリンクシェル通信》呢個 FF14 Podcast 嘅ことり先生嘅お誘いで，仲有同樣上過《リンクシェル通信》做嘉賓嘅ホトミネ・クウヤ先生同埋ムク先生呢。",
+      "valid_file_start": 4.555,
+      "valid_file_end": 5.93
+    },
+    {
+      "n": 3,
+      "file": "audio/ohisashiburidesune/q44/osasoide/clip03_zassouradio.mp3",
+      "sentence": "初めて、あの、それこそ友谷さんのお誘いで、あの、出ることになりですね。",
+      "mixed_sentence": "第一次，嗯，正正係喺友谷先生嘅お誘いで，嗯，我就決定出席參加㗎啦。",
+      "valid_file_start": 2.105,
+      "valid_file_end": 3.205
+    },
+    {
+      "n": 4,
+      "file": "audio/ohisashiburidesune/q44/osasoide/clip04_kayosun.mp3",
+      "sentence": "えー、実はですね、あの、今度月末にお友達のお誘いでインド旅行に行くことにしたんですね。",
+      "mixed_sentence": "嗯，其實呢，今個月尾我喺朋友嘅お誘いで決定咗去印度旅行呀。",
+      "valid_file_start": 5.48,
+      "valid_file_end": 6.78
+    },
+    {
+      "n": 5,
+      "file": "audio/ohisashiburidesune/q44/osasoide/clip05_primenumber.mp3",
+      "sentence": "結構、あの、次の会社も副社長の方からのお誘いで、あの、選ばれたかと思うんですけれども。",
+      "mixed_sentence": "你下一間公司都好似係喺副社長嘅お誘いで，嗯，先至揀咗過去做嘅，係咪呢？",
+      "valid_file_start": 2.905,
+      "valid_file_end": 4.065
+    }
+  ]
+}

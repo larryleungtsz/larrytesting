@@ -1,0 +1,33 @@
+{
+  "quiz_id": "q44-hear-tap-batsudasan-v1",
+  "q_number": "Q44",
+  "question_title": "聽到就撳",
+  "objective": "hear_and_tap",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "chunk": {
+    "id": 2,
+    "text": "場津田さん",
+    "name": "場津田さん"
+  },
+  "instruction": "聽到呢個字就要撳",
+  "target_writing": "場津田さん",
+  "chunk_audio": "audio/ohisashiburidesune/batsudasan/chunk-batsudasan.mp3",
+  "draw_count": 2,
+  "rates": [
+    1,
+    0.5,
+    0.25
+  ],
+  "items": [
+    {
+      "n": 1,
+      "file": "audio/ohisashiburidesune/q44/batsudasan/clip01_shinchan943_hiroshi.mp3",
+      "sentence": "お久しぶりですね、場津田さん。もしかして、そちらも多礼賀さんのお誘いで？",
+      "mixed_sentence": "好耐冇見喇，場津田さん，唔通你哋嗰邊都係應多禮賀先生嘅邀請嚟㗎？",
+      "valid_file_start": 1.49,
+      "valid_file_end": 2.63
+    }
+  ]
+}

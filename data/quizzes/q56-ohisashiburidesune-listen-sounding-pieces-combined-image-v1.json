@@ -1,0 +1,101 @@
+{
+  "quiz_id": "q56-ohisashiburidesune-listen-sounding-pieces-combined-image-v1",
+  "objective": "listen_sounding_pieces_combined_image",
+  "q_number": "Q56",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "passage_slug": "ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide",
+  "chunk": {
+    "id": 1,
+    "text": "お久しぶりですね",
+    "name": "お久しぶりですね",
+    "roman": "ohisashiburidesune",
+    "show_on_question": false
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/ohisashiburidesune/ohisashiburidesune/chunk-ohisashiburidesune.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "slide": 2,
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "窩氣鯊士布梨的士女",
+      "distractors": [
+        "巴豬打山",
+        "毛士咖匙聽",
+        "梳磁喇帽",
+        "塔梨咖山腦",
+        "鵝沙梳耳地"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 3,
+      "type": "sounding_piece",
+      "pieces": [
+        "窩",
+        "氣",
+        "鯊",
+        "士",
+        "布",
+        "梨",
+        "的士",
+        "女"
+      ],
+      "options": [
+        "烤至金黃色、表面佈滿整齊深方格凹紋嘅厚身方形西式甜餅。",
+        "光面天藍色鼓脹圓潤、底部綁住白色短細捲帶嘅輕盈漂浮玩具圓球。",
+        "流線型灰藍身軀配雪白肚腹、背上豎起高聳三角背鰭同半月尾鰭嘅海洋大型魚類陶瓷擺設。",
+        "鮮紅飽滿心形果身、表面綴滿細小淡黃籽粒、頂端帶翠綠葉片花萼嘅新鮮漿果。",
+        "盛喺純白細圓碟上、奶黃圓頂淋滿光亮深褐焦糖醬嘅滑溜甜品。",
+        "淡黃帶微青表皮、上窄下圓配啡色短果蒂同一片鮮綠葉片嘅水潤果實。",
+        "經典鮮紅車身配銀灰車頂、頂部裝住空白長方白燈盒嘅迷你四門載客小車。",
+        "頭戴高聳黑色尖頂帽、身穿深紫長斗篷、雙手捧住亮紫圓球嘅迷你奇幻魔法公仔。"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 4,
+      "type": "select_image",
+      "instruction": "揀啱圖",
+      "correct": "images/ohisashiburidesune/ohisashiburidesune-combined.png",
+      "distractors": [
+        "images/aruimi/aruimi-combined.png",
+        "images/aruimi/taisetsuna-combined.png",
+        "images/aruimi/shoudan-combined.png",
+        "images/aruimi/demoarunda-combined.png",
+        "images/nanoni/nanoni-combined.png",
+        "images/nanoni/tsuretekichattansuka-combined.png",
+        "images/bbq/iika-combined.png",
+        "images/bbq/minna-combined.png",
+        "images/bbq/kyouwa-combined.png",
+        "images/chuusha/chuushajou-kara-combined.png",
+        "images/chuusha/kekkou-combined.png",
+        "images/iyaiya/iyaiya-combined.png",
+        "images/iyaiya/kouiu-combined.png",
+        "images/iyaiya/kotoni-combined.png",
+        "images/iyaiya/hayasugirutte-combined.png",
+        "images/iyaiya/kotowa-combined.png",
+        "images/iyaiya/naizo-combined.png",
+        "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/goku-combined-v1.jpeg",
+        "images/ohisashiburidesune/batsudasan-combined.png",
+        "images/ohisashiburidesune/moshikashite-combined.png",
+        "images/ohisashiburidesune/sochiramo-combined.png",
+        "images/ohisashiburidesune/tareisanno-combined.png",
+        "images/ohisashiburidesune/osasoide-combined.png"
+      ],
+      "shuffle": true,
+      "submit_button": false
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

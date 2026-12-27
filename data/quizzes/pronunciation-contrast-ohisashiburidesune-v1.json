@@ -1,0 +1,98 @@
+{
+  "quiz_id": "pronunciation-contrast-ohisashiburidesune-v1",
+  "objective": "pronunciation_contrast",
+  "q_number": "Q33",
+  "revision": "classification-one-slide-v1",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "chunk": {
+    "id": 1,
+    "text": "お久しぶりですね",
+    "name": "お久しぶりですね"
+  },
+  "confirmed_reading_types": [
+    "男聲",
+    "女聲"
+  ],
+  "reading_type_pools": {
+    "男聲": {
+      "reading_type": "男聲",
+      "clips": [
+        {
+          "clip_id": "cut01_tashizn.mp3",
+          "passage_palace_url": "https://listen.style/p/tashizn/63hr2kfv",
+          "sentence_name": "本当にね、ありがたいなって思いました。空隈さんめちゃめちゃお久しぶりですね、あの、ライデンさんとかの枠で。",
+          "youtube_video_id": "cut01_tashizn.mp3",
+          "file": "cut01_tashizn.mp3",
+          "url": "audio/ohisashiburidesune/q33/ohisashiburidesune/cut01_tashizn.mp3"
+        },
+        {
+          "clip_id": "cut02_magicalfm.mp3",
+          "passage_palace_url": "https://listen.style/p/magicalfm/burari-sanpo-why-billionaires-keep-working",
+          "sentence_name": "で、なんか「あ、お久しぶりですね」みたいな、「偶然ですね」みたいな感じになって。",
+          "youtube_video_id": "cut02_magicalfm.mp3",
+          "file": "cut02_magicalfm.mp3",
+          "url": "audio/ohisashiburidesune/q33/ohisashiburidesune/cut02_magicalfm.mp3"
+        },
+        {
+          "clip_id": "cut03_oss4fun.mp3",
+          "passage_palace_url": "https://listen.style/p/oss4fun/fz7c6inz",
+          "sentence_name": "はい、お久しぶりですね。（あ、ご無沙汰してます。）",
+          "youtube_video_id": "cut03_oss4fun.mp3",
+          "file": "cut03_oss4fun.mp3",
+          "url": "audio/ohisashiburidesune/q33/ohisashiburidesune/cut03_oss4fun.mp3"
+        }
+      ]
+    },
+    "女聲": {
+      "reading_type": "女聲",
+      "clips": [
+        {
+          "clip_id": "cut04_prism_gekijo.mp3",
+          "passage_palace_url": "https://listen.style/p/prism_gekijo/kqm2xszb",
+          "sentence_name": "そのまま社長室でお茶でもしないかと誘われた。いやー、お久しぶりですねー。工場の雰囲気も結構変わったでしょ？",
+          "youtube_video_id": "cut04_prism_gekijo.mp3",
+          "file": "cut04_prism_gekijo.mp3",
+          "url": "audio/ohisashiburidesune/q33/ohisashiburidesune/cut04_prism_gekijo.mp3"
+        },
+        {
+          "clip_id": "cut05_hitomi_standfm.mp3",
+          "passage_palace_url": "https://listen.style/p/hitomi-standfm/unvgmccs",
+          "sentence_name": "あのね、あ、お久しぶりですね、ありがとうございます。",
+          "youtube_video_id": "cut05_hitomi_standfm.mp3",
+          "file": "cut05_hitomi_standfm.mp3",
+          "url": "audio/ohisashiburidesune/q33/ohisashiburidesune/cut05_hitomi_standfm.mp3"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "答啱！",
+    "slides": [
+      {
+        "id": "voice_gender",
+        "bins": [
+          {
+            "id": "male",
+            "label": "男聲"
+          },
+          {
+            "id": "female",
+            "label": "女聲"
+          }
+        ]
+      }
+    ],
+    "placements": {
+      "男聲": {
+        "voice_gender": "male"
+      },
+      "女聲": {
+        "voice_gender": "female"
+      }
+    }
+  }
+}

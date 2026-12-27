@@ -1,0 +1,71 @@
+{
+  "quiz_id": "q49-tashika-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あれは 確か 米月商事の",
+  "chunk": {
+    "id": 2,
+    "text": "確か",
+    "name": "確か",
+    "roman": "tashika",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/arewa/tashika-combined.png",
+  "image_size": {
+    "width": 1344,
+    "height": 756
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "拉絲亮銀金屬方形翻蓋點火用具，頂蓋向左掀開，露出銀色多孔防風罩同細長棉芯。",
+      "sounding": "打",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 19.1,
+        "top": 65.6,
+        "width": 20.6,
+        "height": 28.3,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "一粒飽滿鮮紅、表面佈滿細小淡黃籽點、頂部連住翠綠鋸齒花萼嘅心形鮮果。",
+      "sounding": "士",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 44.3,
+        "top": 72.4,
+        "width": 12.5,
+        "height": 23.6,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "白瓷圓碟托住白瓷矮杯，杯內盛滿深褐熱飲配奶白心形拉花，碟邊擺放三粒中縫深焙黑褐豆粒。",
+      "sounding": "咖",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 59.0,
+        "top": 65.9,
+        "width": 21.7,
+        "height": 30.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

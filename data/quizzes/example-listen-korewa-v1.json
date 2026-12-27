@@ -1,0 +1,28 @@
+{
+  "quiz_id": "example-listen-korewa-v1",
+  "objective": "example_sentences_listening",
+  "q_number": "Q10",
+  "level": 1,
+  "variant": 1,
+  "sentence": "これは 双葉商事の 野原さん じゃないですか?",
+  "chunk": {
+    "id": 1,
+    "text": "これは"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽例句。",
+      "audio": "audio/korewa/q10/korewa-L1-L2-L3.mp3",
+      "self_check": true,
+      "l1": "1. 哎呀，估唔到喺呢度撞到你呀，真係好耐冇見啦！\n2. 哎呀，專登帶埋咁靚嘅手信過嚟，真係唔該晒呀！\n3. 哎呀，稀客喎，估唔到你今日會得閒過嚟坐吓！",
+      "gloss": "1. 哎呀，估唔到喺呢度撞到你呀，真係好耐冇見啦！\n2. 哎呀，專登帶埋咁靚嘅手信過嚟，真係唔該晒呀！\n3. 哎呀，稀客喎，估唔到你今日會得閒過嚟坐吓！"
+    }
+  ],
+  "feedback": {
+    "on_tick": "pass",
+    "on_cross": "retry"
+  },
+  "example_l1": "1. 哎呀，估唔到喺呢度撞到你呀，真係好耐冇見啦！\n2. 哎呀，專登帶埋咁靚嘅手信過嚟，真係唔該晒呀！\n3. 哎呀，稀客喎，估唔到你今日會得閒過嚟坐吓！",
+  "example_sentences": "1. これは、こんなところでお会いするとは、本当にお久しぶりですね。\n2. これは、わざわざ素敵なお土産までいただいて、ありがとうございます。\n3. これは、珍しいですね、今日いらっしゃるとは思いませんでした。"
+}

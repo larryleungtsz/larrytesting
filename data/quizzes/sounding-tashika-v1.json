@@ -1,0 +1,48 @@
+{
+  "quiz_id": "sounding-tashika-v1",
+  "objective": "pronunciation_sounding_select",
+  "q_number": "Q6",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あれは 確か 米月商事の",
+  "chunk": {
+    "id": 2,
+    "text": "確か"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/arewa/tashika/chunk-tashika.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "打士咖",
+      "distractors": [
+        "啞利畫",
+        "啤鋸豬梳芝腦"
+      ],
+      "shuffle": true
+    },
+    {
+      "type": "sounding_piece",
+      "pieces": [
+        "打",
+        "士",
+        "咖"
+      ],
+      "options": [
+        "拉絲亮銀金屬方形翻蓋點火用具，頂蓋向左掀開，露出銀色多孔防風罩同細長棉芯。",
+        "一粒飽滿鮮紅、表面佈滿細小淡黃籽點、頂部連住翠綠鋸齒花萼嘅心形鮮果。",
+        "白瓷圓碟托住白瓷矮杯，杯內盛滿深褐熱飲配奶白心形拉花，碟邊擺放三粒中縫深焙黑褐豆粒。"
+      ],
+      "shuffle": true
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "quiz_id": "yifa-to-spoken-target-ohisashiburidesune-v1",
+  "objective": "yifa_to_spoken_target",
+  "q_number": "Q34",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "chunk": {
+    "id": 1,
+    "text": "お久しぶりですね",
+    "name": "お久しぶりですね",
+    "audio_url": "audio/ohisashiburidesune/ohisashiburidesune/chunk-ohisashiburidesune.mp3"
+  },
+  "yifa_short_name_pool": [
+    "好耐冇見喇喎"
+  ],
+  "confirmed_senses": [
+    {
+      "sense_id": "S1",
+      "yifa_short_name_pool": [
+        "好耐冇見喇喎"
+      ]
+    }
+  ]
+}

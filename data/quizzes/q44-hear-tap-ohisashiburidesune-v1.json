@@ -1,0 +1,65 @@
+{
+  "quiz_id": "q44-hear-tap-ohisashiburidesune-v1",
+  "q_number": "Q44",
+  "question_title": "聽到就撳",
+  "objective": "hear_and_tap",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "chunk": {
+    "id": 1,
+    "text": "お久しぶりですね",
+    "name": "お久しぶりですね"
+  },
+  "instruction": "聽到呢個字就要撳",
+  "target_writing": "お久しぶりですね",
+  "chunk_audio": "audio/ohisashiburidesune/ohisashiburidesune/chunk-ohisashiburidesune.mp3",
+  "draw_count": 2,
+  "rates": [
+    1,
+    0.5,
+    0.25
+  ],
+  "items": [
+    {
+      "n": 1,
+      "file": "audio/ohisashiburidesune/q44/ohisashiburidesune/clip01_tashizn.mp3",
+      "sentence": "本当にね、ありがたいなって思いました。空隈さんめちゃめちゃお久しぶりですね、あの、ライデンさんとかの枠で。",
+      "mixed_sentence": "真係覺得好感激呀。空隈先生真係超級お久しぶりですね，嗯，喺雷電先生佢哋嗰啲直播間度。",
+      "valid_file_start": 2.775,
+      "valid_file_end": 4.235
+    },
+    {
+      "n": 2,
+      "file": "audio/ohisashiburidesune/q44/ohisashiburidesune/clip02_magicalfm.mp3",
+      "sentence": "で、なんか「あ、お久しぶりですね」みたいな、「偶然ですね」みたいな感じになって。",
+      "mixed_sentence": "跟住就好似講「啊，お久しぶりですね」咁樣、「真係巧合喎」咁樣嘅感覺。",
+      "valid_file_start": 0.725,
+      "valid_file_end": 2.125
+    },
+    {
+      "n": 3,
+      "file": "audio/ohisashiburidesune/q44/ohisashiburidesune/clip03_oss4fun.mp3",
+      "sentence": "はい、お久しぶりですね。（あ、ご無沙汰してます。）",
+      "mixed_sentence": "係呀，お久しぶりですね。（啊，好耐冇聯絡喇。）",
+      "valid_file_start": 0.57,
+      "valid_file_end": 2.005
+    },
+    {
+      "n": 4,
+      "file": "audio/ohisashiburidesune/q44/ohisashiburidesune/clip04_prism_gekijo.mp3",
+      "sentence": "そのまま社長室でお茶でもしないかと誘われた。いやー、お久しぶりですねー。工場の雰囲気も結構変わったでしょ？",
+      "mixed_sentence": "跟住就俾人邀請去社長室飲返杯茶。哎呀，お久しぶりですね。工廠嘅氣氛都變咗唔少啦係咪呀？",
+      "valid_file_start": 6.03,
+      "valid_file_end": 7.885
+    },
+    {
+      "n": 5,
+      "file": "audio/ohisashiburidesune/q44/ohisashiburidesune/clip05_hitomi_standfm.mp3",
+      "sentence": "あのね、あ、お久しぶりですね、ありがとうございます。",
+      "mixed_sentence": "話說呀，啊，お久しぶりですね，多謝你呀。",
+      "valid_file_start": 1.08,
+      "valid_file_end": 2.645
+    }
+  ]
+}

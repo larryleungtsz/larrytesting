@@ -1,0 +1,282 @@
+{
+  "quiz_id": "q50-ohisashiburidesune-combined-image-to-meaning-object-v1",
+  "objective": "combined_image_to_meaning_object",
+  "q_number": "Q50",
+  "title": "combined image → 意思物件",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "chunk": {
+    "id": 1,
+    "text": "お久しぶりですね",
+    "name": "お久しぶりですね",
+    "roman": "ohisashiburidesune",
+    "show_on_question": false
+  },
+  "instruction": "請撳相關嘅概念",
+  "slides": [
+    {
+      "slide": 1,
+      "type": "palace_hotspot_preview",
+      "instruction": "",
+      "instruction_shown": false,
+      "image": "images/ohisashiburidesune/ohisashiburidesune-combined.png",
+      "show_hotspot": true,
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            49.3,
+            6.7
+          ],
+          [
+            50.7,
+            6.9
+          ],
+          [
+            51.1,
+            9.0
+          ],
+          [
+            53.7,
+            9.1
+          ],
+          [
+            54.2,
+            7.8
+          ],
+          [
+            55.7,
+            7.8
+          ],
+          [
+            56.1,
+            9.5
+          ],
+          [
+            57.1,
+            10.2
+          ],
+          [
+            57.1,
+            13.8
+          ],
+          [
+            56.0,
+            14.9
+          ],
+          [
+            56.0,
+            22.5
+          ],
+          [
+            57.7,
+            23.8
+          ],
+          [
+            58.9,
+            29.1
+          ],
+          [
+            58.9,
+            31.6
+          ],
+          [
+            60.6,
+            43.1
+          ],
+          [
+            60.4,
+            48.4
+          ],
+          [
+            60.9,
+            54.5
+          ],
+          [
+            62.9,
+            56.2
+          ],
+          [
+            63.2,
+            58.1
+          ],
+          [
+            64.5,
+            59.3
+          ],
+          [
+            64.5,
+            70.6
+          ],
+          [
+            59.7,
+            72.4
+          ],
+          [
+            40.6,
+            72.4
+          ],
+          [
+            36.8,
+            71.0
+          ],
+          [
+            36.0,
+            69.7
+          ],
+          [
+            35.9,
+            63.1
+          ],
+          [
+            36.9,
+            57.0
+          ],
+          [
+            37.9,
+            55.4
+          ],
+          [
+            39.7,
+            54.6
+          ],
+          [
+            39.2,
+            41.8
+          ],
+          [
+            40.3,
+            32.8
+          ],
+          [
+            41.1,
+            29.8
+          ],
+          [
+            42.8,
+            27.5
+          ],
+          [
+            42.7,
+            22.9
+          ],
+          [
+            44.0,
+            20.8
+          ],
+          [
+            43.8,
+            14.6
+          ],
+          [
+            42.8,
+            13.5
+          ],
+          [
+            42.8,
+            10.2
+          ],
+          [
+            43.8,
+            9.7
+          ],
+          [
+            44.3,
+            7.8
+          ],
+          [
+            45.5,
+            7.8
+          ],
+          [
+            46.1,
+            9.1
+          ],
+          [
+            48.8,
+            9.0
+          ]
+        ]
+      },
+      "button": "已記住張圖"
+    },
+    {
+      "slide": 2,
+      "type": "concept_bubbles",
+      "instruction": "請撳相關嘅概念",
+      "shuffle": true,
+      "bubbles": [
+        {
+          "id": "b1",
+          "text": "淺楓木圓角長方低座後方嘅復古銅框玻璃大沙漏",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "お久しぶりですね",
+          "source_chunk_id": 1
+        },
+        {
+          "id": "b2",
+          "text": "沙漏上層接近清空、下層堆滿一大座金黃細沙",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "お久しぶりですね",
+          "source_chunk_id": 1
+        },
+        {
+          "id": "b3",
+          "text": "沙漏前方著綠毛衣同橙黃外套嘅一對微笑男女小人",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "お久しぶりですね",
+          "source_chunk_id": 1
+        },
+        {
+          "id": "b4",
+          "text": "兩個小人面對面微微前傾，雙手緊握對方雙手",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "お久しぶりですね",
+          "source_chunk_id": 1
+        },
+        {
+          "id": "d1",
+          "text": "灰藍石座上眼鏡西裝男小人微笑鞠躬雙手遞出全白卡片，旁有四格翠綠梯田同水上深啡木小碼頭。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d2",
+          "text": "淺橡木圓座上著卡其乾濕褸格仔帽小人一手舉銅框放大鏡、一手食指抵下巴，盯實米白方磚上嘅深啡泥鞋印。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d3",
+          "text": "胡桃木橢圓座上灰西裝小人拎住酒紅火漆信封伸手示意對面，對面駝色西裝小人亦舉起同款信封。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d4",
+          "text": "墨綠雲石座上駝色西裝銀髮紳士右手扶住五層紅金大花球禮盒、左手高舉純金圓印章並以金絲帶相連。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d5",
+          "text": "胡桃木橢圓座上，米白衫小人雙手捧住拆開嘅紅漆信封步入，深藍西裝小人喺茶几旁伸出右手微笑迎入。",
+          "correct": false,
+          "role": "distractor"
+        }
+      ],
+      "correct_texts": [
+        "淺楓木圓角長方低座後方嘅復古銅框玻璃大沙漏",
+        "沙漏上層接近清空、下層堆滿一大座金黃細沙",
+        "沙漏前方著綠毛衣同橙黃外套嘅一對微笑男女小人",
+        "兩個小人面對面微微前傾，雙手緊握對方雙手"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "quiz_id": "q53-arewa-sounding-object-description-to-sounding-split-v1",
+  "objective": "sounding_object_description_to_sounding_split",
+  "q_number": "Q53",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あれは 確か 米月商事の",
+  "passage_slug": "arewa-tashika-beigetsushojino",
+  "chunk": {
+    "id": 1,
+    "text": "あれは",
+    "name": "あれは",
+    "roman": "arewa",
+    "show_on_question": false
+  },
+  "correct": "啞利畫",
+  "distractor_count": 2,
+  "distractor_pool": [
+    {
+      "chunk": "確か",
+      "chunk_id": 2,
+      "text": "打士咖"
+    },
+    {
+      "chunk": "米月商事の",
+      "chunk_id": 3,
+      "text": "啤鋸豬梳芝腦"
+    }
+  ],
+  "slides": [
+    {
+      "slide": 1,
+      "type": "sounding_object_description",
+      "instruction": "",
+      "text": "湖水藍無字六角健身負重棒、大紅燙金雲紋無字直立紙封套同淺原木三角支架托藍天綠山彩色帆布，由左至右排喺前方桌面。",
+      "button": "已經記好"
+    },
+    {
+      "slide": 2,
+      "type": "sounding_split_choice",
+      "instruction": "揀番啱既諧音",
+      "correct": "啞利畫",
+      "choice_count": 4,
+      "distractor_count": 3,
+      "shuffle": true,
+      "fail_message": "唔啱"
+    }
+  ]
+}

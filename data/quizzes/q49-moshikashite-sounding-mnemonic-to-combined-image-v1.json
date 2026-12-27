@@ -1,0 +1,101 @@
+{
+  "quiz_id": "q49-moshikashite-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "chunk": {
+    "id": 3,
+    "text": "もしかして",
+    "name": "もしかして",
+    "roman": "moshikashite",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/ohisashiburidesune/moshikashite-combined.png",
+  "image_size": {
+    "width": 1344,
+    "height": 756
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "天然淡黃竹管配飽滿白毫尖端微沾烏墨嘅粗身傳統書寫竹筆。",
+      "sounding": "毛",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 4.8,
+        "top": 64.6,
+        "width": 23.8,
+        "height": 28.2,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "鮮紅飽滿心形果身、表面佈滿細小淺黃果籽配翠綠葉蒂嘅新鮮莓果。",
+      "sounding": "士",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 25.2,
+        "top": 68.6,
+        "width": 13.4,
+        "height": 23.8,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "純白瓷杯連圓碟盛滿深啡奶泡漩渦熱飲、碟邊配三粒深啡烘焙豆。",
+      "sounding": "咖",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 40.2,
+        "top": 69.2,
+        "width": 19.8,
+        "height": 24.8,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p4",
+      "order": 4,
+      "prompt": "光滑亮銀不鏽鋼橢圓弧形凹面配流線細長手柄嘅西式進食餐具。",
+      "sounding": "匙",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 60.8,
+        "top": 69.8,
+        "width": 17.0,
+        "height": 24.4,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p5",
+      "order": 5,
+      "prompt": "深海軍藍橡膠分叉軟管盤起、配亮銀雙耳掛同圓形胸盤嘅醫用測音器。",
+      "sounding": "聽",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 70.2,
+        "top": 63.2,
+        "width": 25.4,
+        "height": 30.8,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

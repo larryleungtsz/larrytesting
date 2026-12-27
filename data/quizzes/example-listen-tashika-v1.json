@@ -1,0 +1,28 @@
+{
+  "quiz_id": "example-listen-tashika-v1",
+  "objective": "example_sentences_listening",
+  "q_number": "Q10",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あれは 確か 米月商事の",
+  "chunk": {
+    "id": 2,
+    "text": "確か"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽例句。",
+      "audio": "audio/arewa/q10/tashika-L1-L2-L3.mp3",
+      "self_check": true,
+      "l1": "1. 如果冇記錯，呢間拉麵店逢星期三都係休息嘅。\n2. 佢部新手機如果冇記錯係上個月尾先買返嚟。\n3. 如果冇記錯，我哋上年秋天喺大阪見過一次面。",
+      "gloss": "1. 如果冇記錯，呢間拉麵店逢星期三都係休息嘅。\n2. 佢部新手機如果冇記錯係上個月尾先買返嚟。\n3. 如果冇記錯，我哋上年秋天喺大阪見過一次面。"
+    }
+  ],
+  "feedback": {
+    "on_tick": "pass",
+    "on_cross": "retry"
+  },
+  "example_l1": "1. 如果冇記錯，呢間拉麵店逢星期三都係休息嘅。\n2. 佢部新手機如果冇記錯係上個月尾先買返嚟。\n3. 如果冇記錯，我哋上年秋天喺大阪見過一次面。",
+  "example_sentences": "1. 確か、このラーメン屋さんは毎週水曜日が休みだったはずです。\n2. 彼の新しいスマホは、確か先月の終わりごろに買ったばかりです。\n3. 確か、去年の秋に大阪で一度お会いしましたよね。"
+}

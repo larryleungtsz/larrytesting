@@ -1,0 +1,26 @@
+{
+  "quiz_id": "q54-sochiramo-sounding-mnemonic-to-spoken-japanese-v1",
+  "objective": "sounding_mnemonic_to_spoken_japanese",
+  "q_number": "Q54",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "passage_slug": "ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide",
+  "chunk": {
+    "id": 4,
+    "text": "そちらも",
+    "name": "そちらも",
+    "audio_url": "audio/ohisashiburidesune/sochiramo/chunk-sochiramo.mp3"
+  },
+  "prompt": "梳磁喇帽",
+  "instruction": "請讀出對應既日文",
+  "spoken_target": "そちらも",
+  "pages": [
+    {
+      "page": 1,
+      "kind": "sounding_mnemonic_prompt_and_record",
+      "prompt": "梳磁喇帽",
+      "instruction": "請讀出對應既日文"
+    }
+  ]
+}

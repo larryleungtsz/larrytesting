@@ -1,0 +1,64 @@
+{
+  "quiz_id": "q53-batsudasan-sounding-object-description-to-sounding-split-v1",
+  "objective": "sounding_object_description_to_sounding_split",
+  "q_number": "Q53",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "passage_slug": "ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide",
+  "chunk": {
+    "id": 2,
+    "text": "場津田さん",
+    "name": "場津田さん",
+    "roman": "batsudasan",
+    "show_on_question": false
+  },
+  "correct": "巴豬打山",
+  "distractor_count": 3,
+  "distractor_pool": [
+    {
+      "chunk": "お久しぶりですね",
+      "chunk_id": 1,
+      "text": "窩氣鯊士布梨的士女"
+    },
+    {
+      "chunk": "もしかして",
+      "chunk_id": 3,
+      "text": "毛士咖匙聽"
+    },
+    {
+      "chunk": "そちらも",
+      "chunk_id": 4,
+      "text": "梳磁喇帽"
+    },
+    {
+      "chunk": "多礼賀さんの",
+      "chunk_id": 5,
+      "text": "塔梨咖山腦"
+    },
+    {
+      "chunk": "お誘いで",
+      "chunk_id": 6,
+      "text": "鵝沙梳耳地"
+    }
+  ],
+  "slides": [
+    {
+      "slide": 1,
+      "type": "sounding_object_description",
+      "instruction": "",
+      "text": "酒紅配忌廉白雙層無字迷你載客模型車、粉紅光面陶瓷圓鼻豎耳農場小動物擺設、淺原木柄亮銀金屬絲球頭手動攪拌用具，同深紫圓殼配翠綠萼葉連切開露雪白果瓣熱帶圓果實，由左至右排喺前方桌面。",
+      "button": "已經記好"
+    },
+    {
+      "slide": 2,
+      "type": "sounding_split_choice",
+      "instruction": "揀番啱既諧音",
+      "correct": "巴豬打山",
+      "choice_count": 4,
+      "distractor_count": 3,
+      "shuffle": true,
+      "fail_message": "唔啱"
+    }
+  ]
+}

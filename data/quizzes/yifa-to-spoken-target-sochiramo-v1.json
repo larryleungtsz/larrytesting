@@ -1,0 +1,25 @@
+{
+  "quiz_id": "yifa-to-spoken-target-sochiramo-v1",
+  "objective": "yifa_to_spoken_target",
+  "q_number": "Q34",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "chunk": {
+    "id": 4,
+    "text": "そちらも",
+    "name": "そちらも",
+    "audio_url": "audio/ohisashiburidesune/sochiramo/chunk-sochiramo.mp3"
+  },
+  "yifa_short_name_pool": [
+    "你嗰邊都"
+  ],
+  "confirmed_senses": [
+    {
+      "sense_id": "S1",
+      "yifa_short_name_pool": [
+        "你嗰邊都"
+      ]
+    }
+  ]
+}

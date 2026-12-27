@@ -1,0 +1,98 @@
+{
+  "quiz_id": "pronunciation-contrast-osasoide-v1",
+  "objective": "pronunciation_contrast",
+  "q_number": "Q33",
+  "revision": "classification-one-slide-v1",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "chunk": {
+    "id": 6,
+    "text": "お誘いで",
+    "name": "お誘いで"
+  },
+  "confirmed_reading_types": [
+    "男聲",
+    "女聲"
+  ],
+  "reading_type_pools": {
+    "男聲": {
+      "reading_type": "男聲",
+      "clips": [
+        {
+          "clip_id": "cut01_fujita-isamu.mp3",
+          "passage_palace_url": "https://listen.style/p/fujita-isamu/efmzh3yf",
+          "sentence_name": "自分たちが、こう、そのイベントを開催する側としての視点でなんか見に行こう、学んでこようみたいな、そんなお誘いで、ま、行ってきたんですね。",
+          "youtube_video_id": "cut01_fujita-isamu.mp3",
+          "file": "cut01_fujita-isamu.mp3",
+          "url": "audio/ohisashiburidesune/q33/osasoide/cut01_fujita-isamu.mp3"
+        },
+        {
+          "clip_id": "cut02_aozorafm.mp3",
+          "passage_palace_url": "https://listen.style/p/aozorafm/vklcjd2q",
+          "sentence_name": "「ことりのリンクシェル通信」というFF14のポッドキャストをやっている、ことりさんのお誘いで、これまたリンクシェル通信のゲストで出られていたホトミネ・クウヤさんとか、あとムクさんですね。",
+          "youtube_video_id": "cut02_aozorafm.mp3",
+          "file": "cut02_aozorafm.mp3",
+          "url": "audio/ohisashiburidesune/q33/osasoide/cut02_aozorafm.mp3"
+        },
+        {
+          "clip_id": "cut03_zassouradio.mp3",
+          "passage_palace_url": "https://listen.style/p/zassouradio/bnqyoblq",
+          "sentence_name": "初めて、あの、それこそ友谷さんのお誘いで、あの、出ることになりですね。",
+          "youtube_video_id": "cut03_zassouradio.mp3",
+          "file": "cut03_zassouradio.mp3",
+          "url": "audio/ohisashiburidesune/q33/osasoide/cut03_zassouradio.mp3"
+        }
+      ]
+    },
+    "女聲": {
+      "reading_type": "女聲",
+      "clips": [
+        {
+          "clip_id": "cut04_kayosun.mp3",
+          "passage_palace_url": "https://listen.style/p/kayosun/fnkvptzk",
+          "sentence_name": "えー、実はですね、あの、今度月末にお友達のお誘いでインド旅行に行くことにしたんですね。",
+          "youtube_video_id": "cut04_kayosun.mp3",
+          "file": "cut04_kayosun.mp3",
+          "url": "audio/ohisashiburidesune/q33/osasoide/cut04_kayosun.mp3"
+        },
+        {
+          "clip_id": "cut05_primenumber.mp3",
+          "passage_palace_url": "https://listen.style/p/primenumber/ismwryd5",
+          "sentence_name": "結構、あの、次の会社も副社長の方からのお誘いで、あの、選ばれたかと思うんですけれども。",
+          "youtube_video_id": "cut05_primenumber.mp3",
+          "file": "cut05_primenumber.mp3",
+          "url": "audio/ohisashiburidesune/q33/osasoide/cut05_primenumber.mp3"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "答啱！",
+    "slides": [
+      {
+        "id": "voice_gender",
+        "bins": [
+          {
+            "id": "male",
+            "label": "男聲"
+          },
+          {
+            "id": "female",
+            "label": "女聲"
+          }
+        ]
+      }
+    ],
+    "placements": {
+      "男聲": {
+        "voice_gender": "male"
+      },
+      "女聲": {
+        "voice_gender": "female"
+      }
+    }
+  }
+}

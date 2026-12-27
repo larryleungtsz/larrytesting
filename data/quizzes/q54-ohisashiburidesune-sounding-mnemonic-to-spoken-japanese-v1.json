@@ -1,0 +1,26 @@
+{
+  "quiz_id": "q54-ohisashiburidesune-sounding-mnemonic-to-spoken-japanese-v1",
+  "objective": "sounding_mnemonic_to_spoken_japanese",
+  "q_number": "Q54",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "passage_slug": "ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide",
+  "chunk": {
+    "id": 1,
+    "text": "お久しぶりですね",
+    "name": "お久しぶりですね",
+    "audio_url": "audio/ohisashiburidesune/ohisashiburidesune/chunk-ohisashiburidesune.mp3"
+  },
+  "prompt": "窩氣鯊士布梨的士女",
+  "instruction": "請讀出對應既日文",
+  "spoken_target": "お久しぶりですね",
+  "pages": [
+    {
+      "page": 1,
+      "kind": "sounding_mnemonic_prompt_and_record",
+      "prompt": "窩氣鯊士布梨的士女",
+      "instruction": "請讀出對應既日文"
+    }
+  ]
+}

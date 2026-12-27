@@ -1,0 +1,25 @@
+{
+  "quiz_id": "yifa-to-spoken-target-batsudasan-v1",
+  "objective": "yifa_to_spoken_target",
+  "q_number": "Q34",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "chunk": {
+    "id": 2,
+    "text": "場津田さん",
+    "name": "場津田さん",
+    "audio_url": "audio/ohisashiburidesune/batsudasan/chunk-batsudasan.mp3"
+  },
+  "yifa_short_name_pool": [
+    "場津田先生"
+  ],
+  "confirmed_senses": [
+    {
+      "sense_id": "S1",
+      "yifa_short_name_pool": [
+        "場津田先生"
+      ]
+    }
+  ]
+}

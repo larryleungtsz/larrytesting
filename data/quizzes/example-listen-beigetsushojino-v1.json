@@ -1,0 +1,28 @@
+{
+  "quiz_id": "example-listen-beigetsushojino-v1",
+  "objective": "example_sentences_listening",
+  "q_number": "Q10",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あれは 確か 米月商事の",
+  "chunk": {
+    "id": 3,
+    "text": "米月商事の"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽例句。",
+      "audio": "audio/arewa/q10/beigetsushojino-L1-L2-L3.mp3",
+      "self_check": true,
+      "l1": "1. 啱啱喺會議室門口遞卡片畀我嗰位男士，原來係米月商事嘅部長。\n2. 聽日下晝兩點過嚟開會傾合作嘅，係米月商事嘅負責人。\n3. 今朝速遞送嚟嗰本新目錄入面，印住好多米月商事嘅新產品。",
+      "gloss": "1. 啱啱喺會議室門口遞卡片畀我嗰位男士，原來係米月商事嘅部長。\n2. 聽日下晝兩點過嚟開會傾合作嘅，係米月商事嘅負責人。\n3. 今朝速遞送嚟嗰本新目錄入面，印住好多米月商事嘅新產品。"
+    }
+  ],
+  "feedback": {
+    "on_tick": "pass",
+    "on_cross": "retry"
+  },
+  "example_l1": "1. 啱啱喺會議室門口遞卡片畀我嗰位男士，原來係米月商事嘅部長。\n2. 聽日下晝兩點過嚟開會傾合作嘅，係米月商事嘅負責人。\n3. 今朝速遞送嚟嗰本新目錄入面，印住好多米月商事嘅新產品。",
+  "example_sentences": "1. さっき会議室の前で名刺をくれた男性は、米月商事の部長でした。\n2. 明日の午後二時に打ち合わせに来るのは、米月商事の担当者です。\n3. 今朝届いた新しいカタログには、米月商事の新商品がたくさん載っています。"
+}

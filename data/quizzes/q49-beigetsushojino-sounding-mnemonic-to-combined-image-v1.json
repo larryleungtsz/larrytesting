@@ -1,0 +1,116 @@
+{
+  "quiz_id": "q49-beigetsushojino-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あれは 確か 米月商事の",
+  "chunk": {
+    "id": 3,
+    "text": "米月商事の",
+    "name": "米月商事の",
+    "roman": "beigetsushojino",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/arewa/beigetsushojino-combined.png",
+  "image_size": {
+    "width": 1344,
+    "height": 756
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "厚身透明玻璃帶柄大杯，入面盛滿琥珀金黃氣泡飲品並浮住厚厚潔白泡沫。",
+      "sounding": "啤",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 5.6,
+        "top": 68.8,
+        "width": 12.6,
+        "height": 26.1,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "紅啡原木握手配亮銀長條細密尖齒薄鋼片嘅木工手拉切割工具。",
+      "sounding": "鋸",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 17.6,
+        "top": 73.7,
+        "width": 19.0,
+        "height": 19.8,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "粉紅光面陶瓷造、圓扁鼻頭配短胖身軀同微翹捲尾嘅農場四足小動物擺設。",
+      "sounding": "豬",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 37.0,
+        "top": 72.1,
+        "width": 13.8,
+        "height": 23.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p4",
+      "order": 4,
+      "prompt": "湖水藍光面樹脂造、弧形光滑背脊排滿均勻圓頭直齒嘅日常理髮用具。",
+      "sounding": "梳",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 51.3,
+        "top": 75.3,
+        "width": 16.0,
+        "height": 18.3,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p5",
+      "order": 5,
+      "prompt": "鮮明鵝黃色、切面滿佈大小光滑圓孔嘅厚身三角形西式乳製品切塊。",
+      "sounding": "芝",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 68.0,
+        "top": 72.6,
+        "width": 14.2,
+        "height": 21.7,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p6",
+      "order": 6,
+      "prompt": "啞面淺珊瑚粉雙瓣立體教學模型，表面佈滿對稱波浪溝紋並架喺深藍圓座上。",
+      "sounding": "腦",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 83.0,
+        "top": 70.1,
+        "width": 13.1,
+        "height": 24.3,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

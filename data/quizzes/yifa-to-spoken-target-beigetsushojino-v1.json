@@ -1,0 +1,25 @@
+{
+  "quiz_id": "yifa-to-spoken-target-beigetsushojino-v1",
+  "objective": "yifa_to_spoken_target",
+  "q_number": "Q34",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あれは 確か 米月商事の",
+  "chunk": {
+    "id": 3,
+    "text": "米月商事の",
+    "name": "米月商事の",
+    "audio_url": "audio/arewa/beigetsushojino/chunk-beigetsushojino.mp3"
+  },
+  "yifa_short_name_pool": [
+    "米月商事嘅"
+  ],
+  "confirmed_senses": [
+    {
+      "sense_id": "S1",
+      "yifa_short_name_pool": [
+        "米月商事嘅"
+      ]
+    }
+  ]
+}

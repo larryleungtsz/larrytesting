@@ -1,0 +1,55 @@
+{
+  "quiz_id": "sounding-moshikashite-v1",
+  "objective": "pronunciation_sounding_select",
+  "q_number": "Q6",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "chunk": {
+    "id": 3,
+    "text": "もしかして"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/ohisashiburidesune/moshikashite/chunk-moshikashite.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "毛士咖匙聽",
+      "distractors": [
+        "窩氣鯊士布梨的士女",
+        "巴豬打山",
+        "梳磁喇帽",
+        "塔梨咖山腦",
+        "鵝沙梳耳地"
+      ],
+      "shuffle": true
+    },
+    {
+      "type": "sounding_piece",
+      "pieces": [
+        "毛",
+        "士",
+        "咖",
+        "匙",
+        "聽"
+      ],
+      "options": [
+        "天然淡黃竹管配飽滿白毫尖端微沾烏墨嘅粗身傳統書寫竹筆。",
+        "鮮紅飽滿心形果身、表面佈滿細小淺黃果籽配翠綠葉蒂嘅新鮮莓果。",
+        "純白瓷杯連圓碟盛滿深啡奶泡漩渦熱飲、碟邊配三粒深啡烘焙豆。",
+        "光滑亮銀不鏽鋼橢圓弧形凹面配流線細長手柄嘅西式進食餐具。",
+        "深海軍藍橡膠分叉軟管盤起、配亮銀雙耳掛同圓形胸盤嘅醫用測音器。"
+      ],
+      "shuffle": true
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

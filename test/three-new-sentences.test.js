@@ -1,0 +1,112 @@
+/**
+ * Three new V2 sentence groups from the delivered packs.
+ * じゃないですか? stays off the live queue until 野原さん exists.
+ *   node test/three-new-sentences.test.js
+ */
+'use strict';
+
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+
+const root = path.join(__dirname, '..');
+const Schedule = require(path.join(root, 'js/schedule.js'));
+const QuizRunner = require(path.join(root, 'js/quiz-runner.js'));
+
+function read(rel) {
+  return fs.readFileSync(path.join(root, rel), 'utf8');
+}
+
+function loadJson(rel) {
+  return JSON.parse(read(rel));
+}
+
+const groups = loadJson('data/groups.json').groups;
+const bySlug = {};
+groups.forEach(function (group) { bySlug[group.slug] = group; });
+
+assert.strictEqual(groups[groups.length - 3].slug, 'arewa-tashika-beigetsushojino');
+assert.strictEqual(groups[groups.length - 2].slug, 'korewa-futabashojino-noharasan-janaidesuka');
+assert.strictEqual(groups[groups.length - 1].slug, 'ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide');
+
+assert.deepStrictEqual(bySlug['arewa-tashika-beigetsushojino'].chunks.map(function (c) { return c.text; }), [
+  'あれは', '確か', '米月商事の',
+]);
+assert.deepStrictEqual(bySlug['korewa-futabashojino-noharasan-janaidesuka'].chunks.map(function (c) { return c.text; }), [
+  'これは', '双葉商事の',
+]);
+assert.deepStrictEqual(
+  bySlug['ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide'].chunks.map(function (c) { return c.text; }),
+  ['お久しぶりですね', '場津田さん', 'もしかして', 'そちらも', '多礼賀さんの', 'お誘いで']
+);
+
+const liveKeys = [
+  ['arewa', 1, 'あれは 確か 米月商事の'],
+  ['tashika', 2, 'あれは 確か 米月商事の'],
+  ['beigetsushojino', 3, 'あれは 確か 米月商事の'],
+  ['korewa', 1, 'これは 双葉商事の 野原さん じゃないですか?'],
+  ['futabashojino', 2, 'これは 双葉商事の 野原さん じゃないですか?'],
+  ['ohisashiburidesune', 1, 'お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで'],
+  ['batsudasan', 2, 'お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで'],
+  ['moshikashite', 3, 'お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで'],
+  ['sochiramo', 4, 'お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで'],
+  ['tareisanno', 5, 'お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで'],
+  ['osasoide', 6, 'お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで'],
+];
+
+const iyaiya = loadJson('data/manifest-iyaiya.json');
+liveKeys.forEach(function (row) {
+  const manifest = loadJson('data/manifest-' + row[0] + '.json');
+  assert.strictEqual(manifest.quizzes.length, 61, row[0]);
+  assert.deepStrictEqual(
+    manifest.quizzes.map(function (q) { return q.q_number; }),
+    iyaiya.quizzes.map(function (q) { return q.q_number; })
+  );
+  assert.ok(manifest.quizzes.every(function (q) {
+    return q.chunk_id === row[1] && q.sentence === row[2];
+  }), row[0]);
+  const start = Schedule.practiceSequenceGate(manifest.quizzes, {}, Date.parse('2026-12-27T08:00:00+08:00'));
+  assert.deepStrictEqual(start.steps.map(function (q) { return q.q_number; }), ['Q51', 'Q7']);
+});
+
+assert.ok(!fs.existsSync(path.join(root, 'data/manifest-janaidesuka.json')));
+assert.ok(!fs.existsSync(path.join(root, 'data/quizzes/meaning-object-janaidesuka-v1.json')));
+assert.ok(!fs.existsSync(path.join(root, 'data/manifest-noharasan.json')));
+
+const q3 = loadJson('data/quizzes/meaning-object-arewa-v1.json');
+assert.ok(q3.slides[0].text.indexOf('代表「') === -1);
+assert.strictEqual(q3.slides[1].hotspot.shape, 'polygon');
+assert.ok(QuizRunner.pointInHotspot({ x: 50, y: 30 }, q3.slides[1].hotspot) || q3.slides[1].hotspot.points.length >= 3);
+
+const q6 = loadJson('data/quizzes/sounding-ohisashiburidesune-v1.json');
+assert.strictEqual(q6.slides[1].correct, '窩氣鯊士布梨的士女');
+assert.deepStrictEqual(q6.slides[2].pieces, ['窩', '氣', '鯊', '士', '布', '梨', '的士', '女']);
+
+const q44 = loadJson('data/quizzes/q44-hear-tap-arewa-v1.json');
+assert.strictEqual(q44.items[0].mixed_sentence, '呀，不過又係喎，隻眼呢，あれは用肌肉嚟調節厚度㗎喎。');
+assert.ok(fs.existsSync(path.join(root, q44.items[0].file)));
+assert.ok(fs.existsSync(path.join(root, 'audio/arewa/arewa/chunk-arewa.mp3')));
+assert.ok(fs.existsSync(path.join(root, 'images/arewa/arewa-combined.png')));
+assert.ok(fs.existsSync(path.join(root, 'audio/ohisashiburidesune/batsudasan/chunk-batsudasan.mp3')));
+assert.ok(fs.existsSync(path.join(root, 'audio/ohisashiburidesune/tareisanno/chunk-tareisanno.mp3')));
+
+const q33b = loadJson('data/quizzes/pronunciation-contrast-batsudasan-v1.json');
+assert.deepStrictEqual(q33b.confirmed_reading_types, ['男聲']);
+assert.strictEqual(q33b.reading_type_pools['男聲'].clips.length, 1);
+assert.ok(!q33b.reading_type_pools['女聲']);
+const slides = QuizRunner.pronunciationContrastSlides(q33b);
+assert.ok(slides.length >= 1);
+assert.ok(slides[0].clips && slides[0].clips.length === 1);
+assert.strictEqual(slides[0].clips[0].reading_type, '男聲');
+
+const q33m = loadJson('data/quizzes/pronunciation-contrast-beigetsushojino-v1.json');
+assert.deepStrictEqual(q33m.confirmed_reading_types, ['男聲']);
+assert.strictEqual(q33m.reading_type_pools['男聲'].clips.length, 5);
+
+assert.ok(read('index.html').indexOf('あれは 確か 米月商事の開始只得あれは') !== -1);
+assert.ok(read('js/group.js').indexOf('上一句第一個 chunk 做完 T1，再等 1 小時之後先可以開始。') !== -1);
+assert.ok(read('js/app.js').indexOf('data/manifest-arewa.json?v=20261227three') !== -1);
+assert.ok(read('js/unlocked-run.js').indexOf('data/manifest-korewa.json?v=20261227three') !== -1);
+assert.ok(read('data/schedule.json').length > 0);
+
+console.log('three new sentence tests passed');

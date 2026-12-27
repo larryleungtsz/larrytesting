@@ -1,0 +1,252 @@
+{
+  "quiz_id": "q50-arewa-combined-image-to-meaning-object-v1",
+  "objective": "combined_image_to_meaning_object",
+  "q_number": "Q50",
+  "title": "combined image → 意思物件",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あれは 確か 米月商事の",
+  "chunk": {
+    "id": 1,
+    "text": "あれは",
+    "name": "あれは",
+    "roman": "arewa",
+    "show_on_question": false
+  },
+  "instruction": "請撳相關嘅概念",
+  "slides": [
+    {
+      "slide": 1,
+      "type": "palace_hotspot_preview",
+      "instruction": "",
+      "instruction_shown": false,
+      "image": "images/arewa/arewa-combined.png",
+      "show_hotspot": true,
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            28.7,
+            10.7
+          ],
+          [
+            31.0,
+            11.1
+          ],
+          [
+            31.4,
+            15.6
+          ],
+          [
+            38.2,
+            16.3
+          ],
+          [
+            38.2,
+            18.4
+          ],
+          [
+            37.6,
+            19.6
+          ],
+          [
+            32.7,
+            21.2
+          ],
+          [
+            33.0,
+            27.6
+          ],
+          [
+            32.5,
+            28.8
+          ],
+          [
+            32.5,
+            35.3
+          ],
+          [
+            67.0,
+            35.2
+          ],
+          [
+            66.7,
+            27.5
+          ],
+          [
+            69.6,
+            25.4
+          ],
+          [
+            69.7,
+            22.4
+          ],
+          [
+            72.8,
+            21.8
+          ],
+          [
+            74.6,
+            24.2
+          ],
+          [
+            76.5,
+            22.6
+          ],
+          [
+            78.6,
+            22.6
+          ],
+          [
+            79.2,
+            25.7
+          ],
+          [
+            81.0,
+            26.6
+          ],
+          [
+            80.5,
+            35.2
+          ],
+          [
+            82.9,
+            35.6
+          ],
+          [
+            84.2,
+            38.0
+          ],
+          [
+            87.7,
+            48.4
+          ],
+          [
+            87.9,
+            51.6
+          ],
+          [
+            74.0,
+            52.2
+          ],
+          [
+            13.5,
+            52.0
+          ],
+          [
+            13.1,
+            47.0
+          ],
+          [
+            16.8,
+            36.0
+          ],
+          [
+            21.6,
+            35.2
+          ],
+          [
+            20.7,
+            28.3
+          ],
+          [
+            20.7,
+            23.9
+          ],
+          [
+            22.3,
+            19.8
+          ],
+          [
+            23.5,
+            14.0
+          ],
+          [
+            24.3,
+            13.0
+          ],
+          [
+            26.3,
+            13.1
+          ],
+          [
+            27.0,
+            14.4
+          ],
+          [
+            27.1,
+            17.2
+          ],
+          [
+            27.9,
+            15.9
+          ],
+          [
+            27.8,
+            12.2
+          ]
+        ]
+      },
+      "button": "已記住張圖"
+    },
+    {
+      "slide": 2,
+      "type": "concept_bubbles",
+      "instruction": "請撳相關嘅概念",
+      "shuffle": true,
+      "bubbles": [
+        {
+          "id": "b1",
+          "text": "深炭灰磨砂石板長方低座中段留大片空位",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "あれは",
+          "source_chunk_id": 1
+        },
+        {
+          "id": "b2",
+          "text": "左端並肩企埋一齊嘅冷衫女小人同黃褸男小人",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "あれは",
+          "source_chunk_id": 1
+        },
+        {
+          "id": "b3",
+          "text": "黃褸男小人伸長左臂食指筆直遙指最右端",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "あれは",
+          "source_chunk_id": 1
+        },
+        {
+          "id": "b4",
+          "text": "最右端孤零零擺住一個深紫米白絲帶正方盒",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "あれは",
+          "source_chunk_id": 1
+        },
+        {
+          "id": "d1",
+          "text": "灰藍陶瓷圓座上芥末黃毛衣女小人微仰頭用食指輕點太陽穴，左手托住打開嘅無字米白袖珍簿。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d2",
+          "text": "灰石座上現代玻璃商業大廈天台矗立金黃彎月托白米碗雕塑，前方灰西裝小人按住頂置同款飾件嘅深藍公事箱並指向大廈天台。",
+          "correct": false,
+          "role": "distractor"
+        }
+      ],
+      "correct_texts": [
+        "深炭灰磨砂石板長方低座中段留大片空位",
+        "左端並肩企埋一齊嘅冷衫女小人同黃褸男小人",
+        "黃褸男小人伸長左臂食指筆直遙指最右端",
+        "最右端孤零零擺住一個深紫米白絲帶正方盒"
+      ]
+    }
+  ]
+}

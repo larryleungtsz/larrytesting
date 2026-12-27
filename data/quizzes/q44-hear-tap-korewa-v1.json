@@ -1,0 +1,65 @@
+{
+  "quiz_id": "q44-hear-tap-korewa-v1",
+  "q_number": "Q44",
+  "question_title": "聽到就撳",
+  "objective": "hear_and_tap",
+  "level": 1,
+  "variant": 1,
+  "sentence": "これは 双葉商事の 野原さん じゃないですか?",
+  "chunk": {
+    "id": 1,
+    "text": "これは",
+    "name": "これは"
+  },
+  "instruction": "聽到呢個字就要撳",
+  "target_writing": "これは",
+  "chunk_audio": "audio/korewa/korewa/chunk-korewa.mp3",
+  "draw_count": 2,
+  "rates": [
+    1,
+    0.5,
+    0.25
+  ],
+  "items": [
+    {
+      "n": 1,
+      "file": "audio/korewa/q44/korewa/clip01_chariderryu.mp3",
+      "sentence": "非常に多く反応をいただきまして、本当にこれはありがたいです。",
+      "mixed_sentence": "收到非常多回應，これは，真係好感激大家呀。",
+      "valid_file_start": 4.6,
+      "valid_file_end": 5.4
+    },
+    {
+      "n": 2,
+      "file": "audio/korewa/q44/korewa/clip02_miyun.mp3",
+      "sentence": "失礼しました、これは失礼しました。名前じゃないですね。腕からです。",
+      "mixed_sentence": "唔好意思，これは真係唔好意思呀，唔係由名開始，係由手臂開始。",
+      "valid_file_start": 0.64,
+      "valid_file_end": 1.32
+    },
+    {
+      "n": 3,
+      "file": "audio/korewa/q44/korewa/clip03_yosuminoyousumi.mp3",
+      "sentence": "買ってみたら、ちょっとこれはびっくりするくらい、あの、ちょっと人生変わる読書論みたいな。",
+      "mixed_sentence": "買嚟睇吓點知，これは，勁到真係嚇親人，嗯，好似會改變人生嘅讀書論咁。",
+      "valid_file_start": 1.955,
+      "valid_file_end": 2.845
+    },
+    {
+      "n": 4,
+      "file": "audio/korewa/q44/korewa/clip04_mazyonoanone.mp3",
+      "sentence": "それを置いてくれたのね。これは、困った。えーと、扉が外開きなので。",
+      "mixed_sentence": "佢幫我擺低咗喺度呀，これは，今次頭痕啦，嗯，因為度門係向外開嘅。",
+      "valid_file_start": 3.235,
+      "valid_file_end": 4.33
+    },
+    {
+      "n": 5,
+      "file": "audio/korewa/q44/korewa/clip05_queenwoks.mp3",
+      "sentence": "まだ10日あるじゃんって、この締め切りを軽んじられたとすれば、もうほんとこれは困ったもんだと思います。",
+      "mixed_sentence": "如果對方諗住「仲有十日喎」而輕視呢個死線，我都覺得これは真係好頭痕。",
+      "valid_file_start": 6.16,
+      "valid_file_end": 7.12
+    }
+  ]
+}

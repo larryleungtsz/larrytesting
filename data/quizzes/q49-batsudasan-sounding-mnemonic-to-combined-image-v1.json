@@ -1,0 +1,86 @@
+{
+  "quiz_id": "q49-batsudasan-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "chunk": {
+    "id": 2,
+    "text": "場津田さん",
+    "name": "場津田さん",
+    "roman": "batsudasan",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/ohisashiburidesune/batsudasan-combined.png",
+  "image_size": {
+    "width": 1344,
+    "height": 756
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "酒紅配忌廉白雙層無字無牌號圓角車身配黑色橡膠車輪嘅迷你城市載客模型車。",
+      "sounding": "巴",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 8.3,
+        "top": 59.5,
+        "width": 22.7,
+        "height": 34.5,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "粉紅光面陶瓷造、圓滾身軀配大圓扁鼻孔同豎起小耳仔嘅可愛農場四足小動物擺設。",
+      "sounding": "豬",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 32.8,
+        "top": 65.7,
+        "width": 16.5,
+        "height": 26.5,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "光滑淺原木直柄配多圈交錯亮銀不鏽鋼金屬絲球頭嘅廚房手動攪拌用具。",
+      "sounding": "打",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 50.8,
+        "top": 67.3,
+        "width": 21.5,
+        "height": 25.2,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p4",
+      "order": 4,
+      "prompt": "深紫光亮圓殼頂配翠綠厚萼葉，旁邊放住切開露雪白厚果瓣嘅熱帶圓果實。",
+      "sounding": "山",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 71.8,
+        "top": 62.2,
+        "width": 19.6,
+        "height": 31.3,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

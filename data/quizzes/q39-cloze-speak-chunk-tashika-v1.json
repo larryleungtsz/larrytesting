@@ -1,0 +1,24 @@
+{
+  "quiz_id": "q39-cloze-speak-chunk-tashika-v1",
+  "objective": "cloze_speak_chunk",
+  "q_number": "Q39",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あれは 確か 米月商事の",
+  "cloze_sentence": "___，呢間拉麵店逢星期三都係休息嘅。",
+  "spoken_target": "確か",
+  "chunk": {
+    "id": 2,
+    "text": "確か",
+    "name": "確か",
+    "audio_url": "audio/arewa/tashika/chunk-tashika.mp3"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "kind": "cloze_prompt_and_record",
+      "cloze_sentence": "___，呢間拉麵店逢星期三都係休息嘅。",
+      "instruction": "請讀出上面空位嘅日文"
+    }
+  ]
+}
