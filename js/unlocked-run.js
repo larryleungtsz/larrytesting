@@ -151,7 +151,8 @@
                   quizzes: quizzesForChunk(prevGroup || { sentence: null }, prevManifests, pred.chunkId),
                   state: typeof getSlotState === 'function' ? getSlotState(pred.slug, pred.chunkId) : null,
                 };
-              })()
+              })(),
+              group.slug
             )
           : ids.length
             ? [ids[0]]

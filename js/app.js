@@ -209,7 +209,8 @@
             : null;
         },
         nowMs,
-        followOnFor(group)
+        followOnFor(group),
+        group.slug
       );
     }
     return ids.length ? [ids[0]] : [];

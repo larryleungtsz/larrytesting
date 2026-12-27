@@ -2,6 +2,8 @@
  * Cross-sentence unlock: the next sentence's first practice chunk opens
  * 1 hour after the previous sentence's first practice chunk finished T1.
  * It does not wait for that previous sentence's last chunk.
+ * Current sentences on the site have a temporary first-chunk unlock.
+ * Sentences added later still follow the 1-hour wait.
  * Inside one sentence, the next chunk still waits 6 hours after T1.
  *   node test/cross-sentence-unlock.test.js
  */
@@ -77,7 +79,8 @@ function admittedFor(group, groups, manifestsBySlug, getSlotState, nowMs) {
       return typeof getSlotState === 'function' ? getSlotState(group.slug, chunkId) : null;
     },
     nowMs,
-    followOnFor(group, groups, manifestsBySlug, getSlotState)
+    followOnFor(group, groups, manifestsBySlug, getSlotState),
+    group.slug
   );
 }
 
@@ -136,6 +139,15 @@ assert.ok(!Schedule.PRACTICE_GROUP_PREDECESSOR['chuushajou-kara-kekkou-hanaretem
 assert.ok(!Schedule.PRACTICE_GROUP_PREDECESSOR['iika-minna-kyouwa-tadano-bbq-janaizo']);
 assert.ok(!Schedule.PRACTICE_GROUP_PREDECESSOR['aruimi-taisetsuna-shoudan-demoarunda']);
 assert.ok(!Schedule.PRACTICE_GROUP_PREDECESSOR['goku-semai-roji']);
+assert.deepStrictEqual(
+  Object.keys(Schedule.PRACTICE_TEMP_UNLOCK_CURRENT_FIRST_CHUNKS).sort(),
+  groups.map(function (group) { return group.slug; }).sort()
+);
+assert.strictEqual(groups.length, 14);
+groups.forEach(function (group) {
+  assert.strictEqual(Schedule.firstPracticeChunkTempUnlocked(group.slug), true, group.slug);
+});
+assert.strictEqual(Schedule.firstPracticeChunkTempUnlocked('future-added-sentence'), false);
 
 assert.strictEqual(groupsBySlug['aruimi-taisetsuna-shoudan-demoarunda'].chunks[0].text, 'ある意味');
 assert.strictEqual(groupsBySlug['taisetsuna-shoudan-nanoni'].chunks[0].text, 'なのに');
@@ -192,6 +204,8 @@ assert.deepStrictEqual(
 );
 
 const homepage = read('index.html');
+assert.ok(homepage.indexOf('而家站上 14 句嘅第一個練習 chunk 暫時全部解鎖') !== -1);
+assert.ok(homepage.indexOf('之後新加嘅句子，第一個 chunk 仍然要等上一句第一個 chunk 做完 T1，再等 1 小時') !== -1);
 assert.ok(homepage.indexOf('要等ある意味做完 T1，再等 1 小時之後，先加入なのに') !== -1);
 assert.ok(homepage.indexOf('なのに做完 T1，再等 6 小時之後，先加入連れてきちゃったんすか') !== -1);
 assert.ok(homepage.indexOf('なのに做完 T1，再等 1 小時之後，先加入どうしても') !== -1);
@@ -223,9 +237,9 @@ assert.ok(homepage.indexOf('要等でもあるんだ做完 T1，再等 6 小時�
 assert.ok(homepage.indexOf('連れてきちゃったんすか做完 T1，再等 6 小時之後，先加入どうしても') === -1);
 assert.ok(homepage.indexOf('うるさくてな做完 T1，再等 6 小時之後，先加入あそこっすね') === -1);
 assert.ok(homepage.indexOf('早かったですかね做完 T1，再等 6 小時之後，先加入いやいや') === -1);
-assert.ok(homepage.indexOf('js/schedule.js?v=20261227yobare') !== -1);
-assert.ok(read('group.html').indexOf('js/schedule.js?v=20261227yobare') !== -1);
-assert.ok(read('group.html').indexOf('js/group.js?v=20261227yobare') !== -1);
+assert.ok(homepage.indexOf('js/schedule.js?v=20261227unlock') !== -1);
+assert.ok(read('group.html').indexOf('js/schedule.js?v=20261227unlock') !== -1);
+assert.ok(read('group.html').indexOf('js/group.js?v=20261227unlock') !== -1);
 assert.ok(read('js/group.js').indexOf("chunkId: 1") !== -1);
 assert.ok(read('js/group.js').indexOf("url: 'data/manifest-aruimi.json?v=20261224aruimi'") !== -1);
 assert.ok(read('js/group.js').indexOf("url: 'data/manifest-nanoni.json?v=20261225nanoni'") !== -1);
@@ -268,12 +282,59 @@ independentSlugs.forEach(function (slug) {
   );
 });
 laterSlugs.forEach(function (slug) {
+  const firstId = UnlockedRun.practiceChunkIds(groupsBySlug[slug], manifestsBySlug[slug])[0];
   assert.deepStrictEqual(
     admittedFor(groupsBySlug[slug], groups, manifestsBySlug, emptyGet, justFinishedAt),
-    [],
-    slug + ' stays locked with no saved progress'
+    [firstId],
+    slug + ' first practice chunk is temporarily unlocked with no saved progress'
   );
 });
+assert.deepStrictEqual(
+  UnlockedRun.practiceChunkIds(
+    groupsBySlug['moshikashite-sochiramo-tareisanno-osasoide'],
+    manifestsBySlug['moshikashite-sochiramo-tareisanno-osasoide']
+  )[0],
+  3,
+  'second split card first chunk is もしかして, chunk id 3'
+);
+
+assert.deepStrictEqual(
+  Schedule.admittedPracticeChunkIds(
+    [1],
+    function () {
+      return manifestsBySlug['taisetsuna-shoudan-nanoni'][1].quizzes;
+    },
+    function () { return null; },
+    justFinishedAt,
+    {
+      quizzes: manifestsBySlug['aruimi-taisetsuna-shoudan-demoarunda'][1].quizzes,
+      state: null,
+    },
+    'future-added-sentence'
+  ),
+  [],
+  'a sentence added later still waits for the previous first chunk T1 plus 1 hour'
+);
+assert.deepStrictEqual(
+  Schedule.admittedPracticeChunkIds(
+    [1],
+    function () {
+      return manifestsBySlug['taisetsuna-shoudan-nanoni'][1].quizzes;
+    },
+    function () { return null; },
+    hourReadyAt,
+    {
+      quizzes: manifestsBySlug['aruimi-taisetsuna-shoudan-demoarunda'][1].quizzes,
+      state: finishT1(
+        manifestsBySlug['aruimi-taisetsuna-shoudan-demoarunda'][1],
+        t1FinishedAt
+      ),
+    },
+    'future-added-sentence'
+  ),
+  [1],
+  'a sentence added later unlocks 1 hour after the previous first chunk finished T1'
+);
 
 const afterFirstT1 = {
   'aruimi-taisetsuna-shoudan-demoarunda:1': finishT1(
@@ -324,7 +385,8 @@ assert.deepStrictEqual(
     afterFirstGet,
     almostHour
   ),
-  []
+  [1],
+  'なのに is temporarily unlocked even before the 1-hour wait'
 );
 assert.deepStrictEqual(
   admittedFor(
@@ -335,7 +397,7 @@ assert.deepStrictEqual(
     hourReadyAt
   ),
   [1],
-  'なのに unlocks 1 hour after ある意味 finished T1, without でもあるんだ'
+  'なのに stays unlocked after ある意味 finished T1, without needing でもあるんだ'
 );
 assert.deepStrictEqual(
   admittedFor(
@@ -383,8 +445,8 @@ assert.deepStrictEqual(
     slotStore(lastChunkOnly),
     sixHoursReadyAt
   ),
-  [],
-  'finishing でもあるんだ T1 does not unlock なのに'
+  [1],
+  'なのに stays temporarily unlocked even if only でもあるんだ finished T1'
 );
 
 const afterNanoniT1 = {
@@ -402,7 +464,7 @@ assert.deepStrictEqual(
     hourReadyAt
   ),
   [1],
-  'どうしても unlocks 1 hour after なのに finished T1, without 連れてきちゃったんすか'
+  'どうしても is temporarily unlocked after なのに finished T1, without 連れてきちゃったんすか'
 );
 assert.deepStrictEqual(
   admittedFor(
@@ -431,7 +493,7 @@ assert.deepStrictEqual(
     hourReadyAt
   ),
   [1],
-  'あそこっすね unlocks 1 hour after どうしても finished T1, without うるさくてな'
+  'あそこっすね is temporarily unlocked after どうしても finished T1, without うるさくてな'
 );
 
 const afterAsokoT1 = {
@@ -449,7 +511,7 @@ assert.deepStrictEqual(
     hourReadyAt
   ),
   [1],
-  'いやいや unlocks 1 hour after あそこっすね finished T1, without 早かったですかね'
+  'いやいや is temporarily unlocked after あそこっすね finished T1, without 早かったですかね'
 );
 
 const lastNanoniOnly = {
@@ -466,8 +528,8 @@ assert.deepStrictEqual(
     slotStore(lastNanoniOnly),
     sixHoursReadyAt
   ),
-  [],
-  'finishing 連れてきちゃったんすか T1 does not unlock どうしても'
+  [1],
+  'どうしても stays temporarily unlocked even if only 連れてきちゃったんすか finished T1'
 );
 
 const afterIyaiyaT1 = {
@@ -484,7 +546,8 @@ assert.deepStrictEqual(
     slotStore(afterIyaiyaT1),
     almostHour
   ),
-  []
+  [1],
+  'あれは is temporarily unlocked even before the 1-hour wait'
 );
 assert.deepStrictEqual(
   admittedFor(
@@ -495,7 +558,7 @@ assert.deepStrictEqual(
     hourReadyAt
   ),
   [1],
-  'あれは unlocks 1 hour after いやいや finished T1, without ないぞ'
+  'あれは stays unlocked after いやいや finished T1, without ないぞ'
 );
 
 const afterArewaT1 = {
@@ -513,7 +576,7 @@ assert.deepStrictEqual(
     hourReadyAt
   ),
   [1],
-  'これは unlocks 1 hour after あれは finished T1, without 米月商事の'
+  'これは is temporarily unlocked after あれは finished T1, without 米月商事の'
 );
 assert.deepStrictEqual(
   admittedFor(
@@ -552,7 +615,7 @@ assert.deepStrictEqual(
     hourReadyAt
   ),
   [1],
-  'お久しぶりですね unlocks 1 hour after これは finished T1, without 野原さん'
+  'お久しぶりですね is temporarily unlocked after これは finished T1, without 野原さん'
 );
 assert.deepStrictEqual(
   admittedFor(
@@ -667,8 +730,8 @@ assert.deepStrictEqual(
     slotStore(futabaOnlyT1),
     sixHoursReadyAt
   ),
-  [],
-  'finishing 双葉商事の T1 does not unlock お久しぶりですね'
+  [1],
+  'お久しぶりですね stays temporarily unlocked even if only 双葉商事の finished T1'
 );
 
 const lastIyaiyaOnly = {
@@ -685,8 +748,8 @@ assert.deepStrictEqual(
     slotStore(lastIyaiyaOnly),
     sixHoursReadyAt
   ),
-  [],
-  'finishing ないぞ T1 does not unlock あれは'
+  [1],
+  'あれは stays temporarily unlocked even if only ないぞ finished T1'
 );
 
 const afterOhisashiT1 = {
@@ -703,7 +766,8 @@ assert.deepStrictEqual(
     slotStore(afterOhisashiT1),
     almostHour
   ),
-  []
+  [3],
+  'もしかして is temporarily unlocked even before the 1-hour wait'
 );
 assert.deepStrictEqual(
   admittedFor(
@@ -714,7 +778,7 @@ assert.deepStrictEqual(
     hourReadyAt
   ),
   [3],
-  'もしかして unlocks 1 hour after お久しぶりですね finished T1, without 場津田さん'
+  'もしかして stays unlocked after お久しぶりですね finished T1, without 場津田さん'
 );
 assert.deepStrictEqual(
   admittedFor(
@@ -724,8 +788,8 @@ assert.deepStrictEqual(
     slotStore(afterOhisashiT1),
     hourReadyAt
   ),
-  [],
-  'まさか no longer follows お久しぶりですね'
+  [1],
+  'まさか is temporarily unlocked and still does not follow 場津田さん'
 );
 assert.deepStrictEqual(
   admittedFor(
@@ -773,7 +837,8 @@ assert.deepStrictEqual(
     slotStore(afterMoshikashiteT1),
     almostAfterMoshikashiteHour
   ),
-  []
+  [1],
+  'まさか is temporarily unlocked even before the 1-hour wait'
 );
 assert.deepStrictEqual(
   admittedFor(
@@ -784,7 +849,7 @@ assert.deepStrictEqual(
     masakaReadyAt
   ),
   [1],
-  'まさか unlocks 1 hour after もしかして finished T1, without お誘いで'
+  'まさか stays unlocked after もしかして finished T1, without お誘いで'
 );
 assert.deepStrictEqual(
   admittedFor(
@@ -823,8 +888,8 @@ assert.deepStrictEqual(
     slotStore(lastOhisashiOnly),
     sixHoursReadyAt
   ),
-  [],
-  'finishing お誘いで T1 does not unlock まさか'
+  [1],
+  'まさか stays temporarily unlocked even if only お誘いで finished T1'
 );
 assert.deepStrictEqual(
   admittedFor(
@@ -1003,8 +1068,8 @@ assert.deepStrictEqual(
     slotStore(afterMasakaT1),
     masakaT1FinishedAt + Schedule.PRACTICE_CROSS_SENTENCE_WAIT_MS - 1
   ),
-  [],
-  '父ちゃん still waits 1 hour after まさか T1'
+  [1],
+  '父ちゃん is temporarily unlocked even before まさか T1 plus 1 hour'
 );
 assert.deepStrictEqual(
   admittedFor(
@@ -1015,7 +1080,7 @@ assert.deepStrictEqual(
     masakaT1FinishedAt + Schedule.PRACTICE_CROSS_SENTENCE_WAIT_MS
   ),
   [1],
-  '父ちゃん unlocks 1 hour after まさか finished T1, without 呼ばれていたなんて'
+  '父ちゃん stays unlocked after まさか finished T1, without 呼ばれていたなんて'
 );
 assert.deepStrictEqual(
   admittedFor(
@@ -1042,8 +1107,8 @@ assert.deepStrictEqual(
     slotStore(yobareOnlyT1),
     sixHoursReadyAt
   ),
-  [],
-  'finishing 呼ばれていたなんて T1 does not unlock 父ちゃん'
+  [1],
+  '父ちゃん stays temporarily unlocked even if only 呼ばれていたなんて finished T1'
 );
 
 console.log('cross-sentence unlock tests passed');
