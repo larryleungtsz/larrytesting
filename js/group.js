@@ -81,6 +81,9 @@
         '5': 'data/manifest-tareisanno.json?v=20261227three',
         '6': 'data/manifest-osasoide.json?v=20261227three',
       },
+      'masaka-raibaruno-made-yobareteitanante': {
+        '1': 'data/manifest-masaka.json?v=20261227masaka',
+      },
     };
     return maps[groupSlug] || null;
   }
@@ -147,6 +150,9 @@
       5: 'data/manifest-tareisanno.json?v=20261227three',
       6: 'data/manifest-osasoide.json?v=20261227three',
     },
+    'masaka-raibaruno-made-yobareteitanante': {
+      1: 'data/manifest-masaka.json?v=20261227masaka',
+    },
   };
   const laterGroupPredecessor = {
     'taisetsuna-shoudan-nanoni': {
@@ -190,6 +196,12 @@
       slug: 'korewa-futabashojino-noharasan-janaidesuka',
       chunkId: 1,
       sentence: 'これは 双葉商事の 野原さん じゃないですか?',
+    },
+    'masaka-raibaruno-made-yobareteitanante': {
+      url: 'data/manifest-ohisashiburidesune.json?v=20261227three',
+      slug: 'ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide',
+      chunkId: 1,
+      sentence: 'お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで',
     },
   };
   const laterGroup = !!laterGroupManifests[slug];

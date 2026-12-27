@@ -75,6 +75,9 @@
       5: 'data/manifest-tareisanno.json?v=20261227three',
       6: 'data/manifest-osasoide.json?v=20261227three',
     },
+    'masaka-raibaruno-made-yobareteitanante': {
+      1: 'data/manifest-masaka.json?v=20261227masaka',
+    },
   };
 
   function scheduleApi() {

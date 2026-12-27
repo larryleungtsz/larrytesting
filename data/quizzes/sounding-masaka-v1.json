@@ -1,0 +1,52 @@
+{
+  "quiz_id": "sounding-masaka-v1",
+  "objective": "pronunciation_sounding_select",
+  "q_number": "Q6",
+  "level": 1,
+  "variant": 1,
+  "sentence": "まさか ライバルの まで 呼ばれていたなんて",
+  "chunk": {
+    "id": 1,
+    "text": "まさか"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/masaka/masaka/chunk-masaka.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "馬沙咖",
+      "distractors": [
+        "窩氣鯊士布梨的士女",
+        "巴豬打山",
+        "毛士咖匙聽",
+        "梳磁喇帽",
+        "塔梨咖山腦",
+        "鵝沙梳耳地"
+      ],
+      "shuffle": true
+    },
+    {
+      "type": "sounding_piece",
+      "pieces": [
+        "馬",
+        "沙",
+        "咖"
+      ],
+      "options": [
+        "栗棕光滑釉面、四蹄穩站桌面、長頸配深棕短鬃同自然垂彎長尾嘅迷你四足奔駿陶瓷擺設。",
+        "古銅雙圓底座配幼長金屬柱、中間透明雙球玻璃盛住金黃細粒並由腰口緩緩流下嘅復古計時擺設。",
+        "純白橢圓深瓷碟，左邊盛濃稠金黃香料醬汁連紅蘿蔔薯仔塊，右邊鋪白米飯並擱銀色長柄匙羹。"
+      ],
+      "shuffle": true
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

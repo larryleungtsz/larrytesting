@@ -1,0 +1,25 @@
+{
+  "quiz_id": "yifa-to-spoken-target-masaka-v1",
+  "objective": "yifa_to_spoken_target",
+  "q_number": "Q34",
+  "level": 1,
+  "variant": 1,
+  "sentence": "まさか ライバルの まで 呼ばれていたなんて",
+  "chunk": {
+    "id": 1,
+    "text": "まさか",
+    "name": "まさか",
+    "audio_url": "audio/masaka/masaka/chunk-masaka.mp3"
+  },
+  "yifa_short_name_pool": [
+    "估唔到"
+  ],
+  "confirmed_senses": [
+    {
+      "sense_id": "S1",
+      "yifa_short_name_pool": [
+        "估唔到"
+      ]
+    }
+  ]
+}

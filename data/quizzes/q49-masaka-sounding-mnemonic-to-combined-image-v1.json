@@ -1,0 +1,71 @@
+{
+  "quiz_id": "q49-masaka-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "まさか ライバルの まで 呼ばれていたなんて",
+  "chunk": {
+    "id": 1,
+    "text": "まさか",
+    "name": "まさか",
+    "roman": "masaka",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/masaka/masaka-combined.png",
+  "image_size": {
+    "width": 1344,
+    "height": 756
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "栗棕光滑釉面、四蹄穩站桌面、長頸配深棕短鬃同自然垂彎長尾嘅迷你四足奔駿陶瓷擺設。",
+      "sounding": "馬",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 19.7,
+        "top": 61.8,
+        "width": 20.7,
+        "height": 32.1,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "古銅雙圓底座配幼長金屬柱、中間透明雙球玻璃盛住金黃細粒並由腰口緩緩流下嘅復古計時擺設。",
+      "sounding": "沙",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 44.7,
+        "top": 59.9,
+        "width": 11.5,
+        "height": 36.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "純白橢圓深瓷碟，左邊盛濃稠金黃香料醬汁連紅蘿蔔薯仔塊，右邊鋪白米飯並擱銀色長柄匙羹。",
+      "sounding": "咖",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 59.3,
+        "top": 66.0,
+        "width": 27.2,
+        "height": 27.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

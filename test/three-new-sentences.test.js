@@ -25,9 +25,10 @@ const groups = loadJson('data/groups.json').groups;
 const bySlug = {};
 groups.forEach(function (group) { bySlug[group.slug] = group; });
 
-assert.strictEqual(groups[groups.length - 3].slug, 'arewa-tashika-beigetsushojino');
-assert.strictEqual(groups[groups.length - 2].slug, 'korewa-futabashojino-noharasan-janaidesuka');
-assert.strictEqual(groups[groups.length - 1].slug, 'ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide');
+assert.strictEqual(groups[groups.length - 4].slug, 'arewa-tashika-beigetsushojino');
+assert.strictEqual(groups[groups.length - 3].slug, 'korewa-futabashojino-noharasan-janaidesuka');
+assert.strictEqual(groups[groups.length - 2].slug, 'ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide');
+assert.strictEqual(groups[groups.length - 1].slug, 'masaka-raibaruno-made-yobareteitanante');
 
 assert.deepStrictEqual(bySlug['arewa-tashika-beigetsushojino'].chunks.map(function (c) { return c.text; }), [
   'あれは', '確か', '米月商事の',
@@ -39,6 +40,14 @@ assert.deepStrictEqual(
   bySlug['ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide'].chunks.map(function (c) { return c.text; }),
   ['お久しぶりですね', '場津田さん', 'もしかして', 'そちらも', '多礼賀さんの', 'お誘いで']
 );
+assert.deepStrictEqual(
+  bySlug['masaka-raibaruno-made-yobareteitanante'].chunks.map(function (c) { return c.text; }),
+  ['まさか']
+);
+assert.strictEqual(bySlug['masaka-raibaruno-made-yobareteitanante'].sentence, 'まさか ライバルの まで 呼ばれていたなんて');
+assert.ok(bySlug['masaka-raibaruno-made-yobareteitanante'].chunks.every(function (c) {
+  return c.text !== '米月商事' && c.text !== 'ライバルの' && c.text !== 'まで' && c.text !== '呼ばれていたなんて';
+}));
 
 const liveKeys = [
   ['arewa', 1, 'あれは 確か 米月商事の'],
@@ -54,6 +63,7 @@ const liveKeys = [
   ['sochiramo', 4, 'お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで'],
   ['tareisanno', 5, 'お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで'],
   ['osasoide', 6, 'お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで'],
+  ['masaka', 1, 'まさか ライバルの まで 呼ばれていたなんて'],
 ];
 
 const iyaiya = loadJson('data/manifest-iyaiya.json');
@@ -106,6 +116,24 @@ assert.ok(fs.existsSync(path.join(root, 'audio/korewa/noharasan/chunk-noharasan.
 assert.ok(fs.existsSync(path.join(root, 'audio/korewa/janaidesuka/chunk-janaidesuka.mp3')));
 assert.ok(fs.existsSync(path.join(root, 'images/korewa/noharasan-combined.png')));
 assert.ok(fs.existsSync(path.join(root, 'images/korewa/janaidesuka-combined.png')));
+assert.ok(fs.existsSync(path.join(root, 'audio/masaka/masaka/chunk-masaka.mp3')));
+assert.ok(fs.existsSync(path.join(root, 'images/masaka/masaka-combined.png')));
+assert.ok(fs.existsSync(path.join(root, 'audio/masaka/q10/masaka-L1-L2-L3.mp3')));
+const q3m = loadJson('data/quizzes/meaning-object-masaka-v1.json');
+assert.ok(q3m.slides[0].text.indexOf('代表「譯法」') === -1);
+const q50m = loadJson('data/quizzes/q50-masaka-combined-image-to-meaning-object-v1.json');
+q50m.slides[1].bubbles.forEach(function (bubble) {
+  assert.ok(String(bubble.text).indexOf('代表「譯法」') === -1);
+});
+const q6m = loadJson('data/quizzes/sounding-masaka-v1.json');
+assert.strictEqual(q6m.slides[1].correct, '馬沙咖');
+assert.deepStrictEqual(q6m.slides[2].pieces, ['馬', '沙', '咖']);
+const q44m = loadJson('data/quizzes/q44-hear-tap-masaka-v1.json');
+assert.strictEqual(q44m.items[0].mixed_sentence, '咁即係，但係兩個人都まさか會係單身，一直當咗對方已經有伴侶、已經結咗婚，純粹係先入為主。');
+assert.ok(fs.existsSync(path.join(root, q44m.items[0].file)));
+assert.ok(read('index.html').indexOf('お久しぶりですね做完 T1，再等 1 小時之後，先加入まさか') !== -1);
+assert.ok(read('index.html').indexOf('まさか ライバルの まで 呼ばれていたなんて開始只得まさか') !== -1);
+assert.ok(read('js/app.js').indexOf('data/manifest-masaka.json?v=20261227masaka') !== -1);
 
 const q33b = loadJson('data/quizzes/pronunciation-contrast-batsudasan-v1.json');
 assert.deepStrictEqual(q33b.confirmed_reading_types, ['男聲']);
