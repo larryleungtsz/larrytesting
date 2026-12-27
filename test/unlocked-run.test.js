@@ -75,7 +75,7 @@ assert.ok(read('js/group.js').indexOf('filterUnlockedRunQueue') !== -1);
 assert.ok(read('js/group.js').indexOf('continueUnlockedRunOrStop') !== -1);
 assert.ok(read('js/group.js').indexOf('startUnlockedRun') !== -1);
 assert.ok(read('group.html').indexOf('js/unlocked-run.js?v=20261226later') !== -1);
-assert.ok(read('group.html').indexOf('js/group.js?v=20261226later') !== -1);
+assert.ok(read('group.html').indexOf('js/group.js?v=20261227cross') !== -1);
 assert.ok(read('js/schedule.js').indexOf('PRACTICE_T1_T2_WAIT_MS') !== -1);
 assert.strictEqual(Schedule.PRACTICE_T1_T2_WAIT_MS, 6 * 3600 * 1000);
 
@@ -192,8 +192,19 @@ const noneDue = UnlockedRun.unlockedQuestions(
   slotStore(allWaitingSlots),
   waitingNow
 );
-assert.deepStrictEqual(noneDue, []);
-assert.strictEqual(noneDue.length, 0, 'nothing due shows as 0');
+assert.deepStrictEqual(
+  noneDue.map(function (item) { return item.slug + ':' + item.chunkId; }).filter(function (key, i, all) {
+    return all.indexOf(key) === i;
+  }),
+  ['taisetsuna-shoudan-nanoni:1'],
+  '5 hours after ある意味 T1, なのに is due and the earlier first chunks are still waiting for T2'
+);
+assert.ok(noneDue.every(function (item) {
+  return item.slug === 'taisetsuna-shoudan-nanoni' && item.chunkId === 1 && item.schedule_slot === 'T1';
+}));
+assert.ok(!noneDue.some(function (item) {
+  return item.slug === 'doushitemo-tsureteikette-urusakutena';
+}), 'どうしても stays locked until なのに finishes T1');
 
 function homepageDueCountForChunk(group, chunkId, getSlotState, nowMs) {
   const quizzes = UnlockedRun.quizzesForChunk(group, manifestsBySlug[group.slug], chunkId);
