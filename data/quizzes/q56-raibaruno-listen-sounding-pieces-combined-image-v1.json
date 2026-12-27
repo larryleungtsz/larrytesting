@@ -1,0 +1,96 @@
+{
+  "quiz_id": "q56-raibaruno-listen-sounding-pieces-combined-image-v1",
+  "objective": "listen_sounding_pieces_combined_image",
+  "q_number": "Q56",
+  "level": 1,
+  "variant": 1,
+  "sentence": "まさか ライバルの まで 呼ばれていたなんて",
+  "passage_slug": "masaka-raibaruno-made-yobareteitanante",
+  "chunk": {
+    "id": 2,
+    "text": "ライバルの",
+    "name": "ライバルの",
+    "roman": "raibaruno",
+    "show_on_question": false
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/masaka/raibaruno/chunk-raibaruno.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "slide": 2,
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "拉巴老腦",
+      "distractors": [
+        "窩氣鯊士布梨的士女",
+        "巴豬打山",
+        "毛士咖匙聽",
+        "梳磁喇帽",
+        "塔梨咖山腦",
+        "鵝沙梳耳地"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 3,
+      "type": "sounding_piece",
+      "pieces": [
+        "拉",
+        "巴",
+        "老",
+        "腦"
+      ],
+      "options": [
+        "祖母綠厚織布邊配亮金黃銅交錯細齒、上方半張開並連住金屬滑扣撥片嘅長方開合件。",
+        "鮮紅配奶白車身、上下兩層透明方窗、黑膠車轆且全身光滑無字無號碼嘅復古雙層模型車。",
+        "淺灰光面陶瓷造、圓滾坐姿配大圓粉紅內耳、黑珠眼同捲曲粉紅細長尾嘅迷你小獸擺設。",
+        "啞面淡粉珊瑚色陶瓷造、左右對稱雙半球表面佈滿圓潤波浪溝紋嘅立體造型桌面擺設。"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 4,
+      "type": "select_image",
+      "instruction": "揀啱圖",
+      "correct": "images/masaka/raibaruno-combined.png",
+      "distractors": [
+        "images/aruimi/aruimi-combined.png",
+        "images/aruimi/taisetsuna-combined.png",
+        "images/aruimi/shoudan-combined.png",
+        "images/aruimi/demoarunda-combined.png",
+        "images/nanoni/nanoni-combined.png",
+        "images/nanoni/tsuretekichattansuka-combined.png",
+        "images/bbq/iika-combined.png",
+        "images/bbq/minna-combined.png",
+        "images/bbq/kyouwa-combined.png",
+        "images/chuusha/chuushajou-kara-combined.png",
+        "images/chuusha/kekkou-combined.png",
+        "images/iyaiya/iyaiya-combined.png",
+        "images/iyaiya/kouiu-combined.png",
+        "images/iyaiya/kotoni-combined.png",
+        "images/iyaiya/hayasugirutte-combined.png",
+        "images/iyaiya/kotowa-combined.png",
+        "images/iyaiya/naizo-combined.png",
+        "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/goku-combined-v1.jpeg",
+        "images/ohisashiburidesune/ohisashiburidesune-combined.png",
+        "images/ohisashiburidesune/batsudasan-combined.png",
+        "images/ohisashiburidesune/moshikashite-combined.png",
+        "images/ohisashiburidesune/sochiramo-combined.png",
+        "images/ohisashiburidesune/tareisanno-combined.png",
+        "images/ohisashiburidesune/osasoide-combined.png",
+        "images/masaka/masaka-combined.png"
+      ],
+      "shuffle": true,
+      "submit_button": false
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

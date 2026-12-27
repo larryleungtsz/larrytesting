@@ -1,0 +1,24 @@
+{
+  "quiz_id": "q39-cloze-speak-chunk-raibaruno-v1",
+  "objective": "cloze_speak_chunk",
+  "q_number": "Q39",
+  "level": 1,
+  "variant": 1,
+  "sentence": "まさか ライバルの まで 呼ばれていたなんて",
+  "cloze_sentence": "我哋今個星期要睇緊___新產品發佈會。",
+  "spoken_target": "ライバルの",
+  "chunk": {
+    "id": 2,
+    "text": "ライバルの",
+    "name": "ライバルの",
+    "audio_url": "audio/masaka/raibaruno/chunk-raibaruno.mp3"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "kind": "cloze_prompt_and_record",
+      "cloze_sentence": "我哋今個星期要睇緊___新產品發佈會。",
+      "instruction": "請讀出上面空位嘅日文"
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "quiz_id": "q50-raibaruno-combined-image-to-meaning-object-v1",
+  "objective": "combined_image_to_meaning_object",
+  "q_number": "Q50",
+  "title": "combined image → 意思物件",
+  "level": 1,
+  "variant": 1,
+  "sentence": "まさか ライバルの まで 呼ばれていたなんて",
+  "chunk": {
+    "id": 2,
+    "text": "ライバルの",
+    "name": "ライバルの",
+    "roman": "raibaruno",
+    "show_on_question": false
+  },
+  "instruction": "請撳相關嘅概念",
+  "slides": [
+    {
+      "slide": 1,
+      "type": "palace_hotspot_preview",
+      "instruction": "",
+      "instruction_shown": false,
+      "image": "images/masaka/raibaruno-combined.png",
+      "show_hotspot": true,
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            46.9,
+            9.8
+          ],
+          [
+            47.9,
+            10.3
+          ],
+          [
+            51.0,
+            10.1
+          ],
+          [
+            51.6,
+            10.4
+          ],
+          [
+            52.5,
+            9.8
+          ],
+          [
+            53.3,
+            9.9
+          ],
+          [
+            53.6,
+            10.4
+          ],
+          [
+            53.3,
+            14.8
+          ],
+          [
+            54.2,
+            14.3
+          ],
+          [
+            55.1,
+            14.6
+          ],
+          [
+            56.2,
+            16.1
+          ],
+          [
+            56.6,
+            18.9
+          ],
+          [
+            58.2,
+            19.2
+          ],
+          [
+            59.4,
+            20.1
+          ],
+          [
+            61.5,
+            23.7
+          ],
+          [
+            64.1,
+            30.8
+          ],
+          [
+            64.4,
+            36.4
+          ],
+          [
+            64.1,
+            37.4
+          ],
+          [
+            64.1,
+            40.1
+          ],
+          [
+            65.8,
+            42.7
+          ],
+          [
+            67.7,
+            42.9
+          ],
+          [
+            68.3,
+            44.0
+          ],
+          [
+            69.0,
+            47.8
+          ],
+          [
+            70.6,
+            49.1
+          ],
+          [
+            70.6,
+            62.4
+          ],
+          [
+            70.3,
+            63.0
+          ],
+          [
+            29.5,
+            63.0
+          ],
+          [
+            29.2,
+            62.4
+          ],
+          [
+            29.3,
+            55.4
+          ],
+          [
+            31.7,
+            43.8
+          ],
+          [
+            32.3,
+            42.9
+          ],
+          [
+            34.3,
+            42.7
+          ],
+          [
+            35.9,
+            40.3
+          ],
+          [
+            36.0,
+            38.9
+          ],
+          [
+            35.6,
+            36.5
+          ],
+          [
+            36.2,
+            29.9
+          ],
+          [
+            38.5,
+            24.3
+          ],
+          [
+            40.4,
+            20.8
+          ],
+          [
+            41.8,
+            19.2
+          ],
+          [
+            43.5,
+            18.7
+          ],
+          [
+            43.5,
+            16.8
+          ],
+          [
+            44.2,
+            15.2
+          ],
+          [
+            45.3,
+            14.3
+          ],
+          [
+            46.7,
+            14.6
+          ],
+          [
+            46.3,
+            11.5
+          ],
+          [
+            46.4,
+            10.4
+          ]
+        ]
+      },
+      "button": "已記住張圖"
+    },
+    {
+      "slide": 2,
+      "type": "concept_bubbles",
+      "instruction": "請撳相關嘅概念",
+      "shuffle": true,
+      "bubbles": [
+        {
+          "id": "b1",
+          "text": "淺灰石材長方形低座同深胡桃木小方檯",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "ライバルの",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "b2",
+          "text": "左邊著寶藍無袖運動背心、皺眉俯身嘅男小人",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "ライバルの",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "b3",
+          "text": "右邊著緋紅無袖運動背心、緊盯對方嘅男小人",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "ライバルの",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "b4",
+          "text": "兩人右手喺檯面緊握交纏較勁、檯後企住金黃雙耳獎盃",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "ライバルの",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "d1",
+          "text": "楓木座後方立住金沙幾乎漏到底部嘅復古銅框大沙漏，前方一對笑容燦爛嘅男女小人前傾緊握對方雙手。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d2",
+          "text": "灰藍石座上眼鏡西裝男小人微笑鞠躬雙手遞出全白卡片，旁有四格翠綠梯田同水上深啡木小碼頭。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d3",
+          "text": "淺橡木圓座上著卡其乾濕褸格仔帽小人一手舉銅框放大鏡、一手食指抵下巴，盯實米白方磚上嘅深啡泥鞋印。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d4",
+          "text": "胡桃木橢圓座上灰西裝小人拎住酒紅火漆信封伸手示意對面，對面駝色西裝小人亦舉起同款信封。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d5",
+          "text": "墨綠雲石座上駝色西裝銀髮紳士右手扶住五層紅金大花球禮盒、左手高舉純金圓印章並以金絲帶相連。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d6",
+          "text": "胡桃木橢圓座上，米白衫小人雙手捧住拆開嘅紅漆信封步入，深藍西裝小人喺茶几旁伸出右手微笑迎入。",
+          "correct": false,
+          "role": "distractor"
+        }
+      ],
+      "correct_texts": [
+        "淺灰石材長方形低座同深胡桃木小方檯",
+        "左邊著寶藍無袖運動背心、皺眉俯身嘅男小人",
+        "右邊著緋紅無袖運動背心、緊盯對方嘅男小人",
+        "兩人右手喺檯面緊握交纏較勁、檯後企住金黃雙耳獎盃"
+      ]
+    }
+  ]
+}

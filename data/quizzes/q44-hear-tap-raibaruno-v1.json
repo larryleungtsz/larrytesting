@@ -1,0 +1,65 @@
+{
+  "quiz_id": "q44-hear-tap-raibaruno-v1",
+  "q_number": "Q44",
+  "question_title": "聽到就撳",
+  "objective": "hear_and_tap",
+  "level": 1,
+  "variant": 1,
+  "sentence": "まさか ライバルの まで 呼ばれていたなんて",
+  "chunk": {
+    "id": 2,
+    "text": "ライバルの",
+    "name": "ライバルの"
+  },
+  "instruction": "聽到呢個字就要撳",
+  "target_writing": "ライバルの",
+  "chunk_audio": "audio/masaka/raibaruno/chunk-raibaruno.mp3",
+  "draw_count": 2,
+  "rates": [
+    1,
+    0.5,
+    0.25
+  ],
+  "items": [
+    {
+      "n": 1,
+      "file": "audio/masaka/q44/raibaruno/clip01_poetslibrary.mp3",
+      "sentence": "だからこれ運慶の、あの、時代を追うごとに作品がどんどんどんどん磨かれていったってことは、やっぱこのライバルの存在が大きかった。",
+      "mixed_sentence": "所以運慶嘅作品隨著時代越嚟越精益求精，始終都係因為呢個ライバルの存在影響好大。",
+      "valid_file_start": 8.76,
+      "valid_file_end": 9.85
+    },
+    {
+      "n": 2,
+      "file": "audio/masaka/q44/raibaruno/clip02_teradio.mp3",
+      "sentence": "さらに売上を伸ばしたいとき、ライバルの売上につながっているキーワードを自分の広告に追加するのはありでしょうか。",
+      "mixed_sentence": "想進一步谷高營業額嘅時候，將同ライバルの營業額有關嘅關鍵字加落自己嘅廣告度，到底得唔得呢？",
+      "valid_file_start": 2.28,
+      "valid_file_end": 3.3
+    },
+    {
+      "n": 3,
+      "file": "audio/masaka/q44/raibaruno/clip03_katasumi.mp3",
+      "sentence": "これは、ライバルの東宝ですらやってない、えー、座組でしたね。",
+      "mixed_sentence": "呢個係連ライバルの東寶都未試過做嘅陣容嚟㗎。",
+      "valid_file_start": 0.76,
+      "valid_file_end": 1.955
+    },
+    {
+      "n": 4,
+      "file": "audio/masaka/q44/raibaruno/clip04_mosolondon.mp3",
+      "sentence": "えっと、初期段階の、ライバルの人。あー、トンプソン？",
+      "mixed_sentence": "嗯……初期階段ライバルの嗰個人。啊，湯遜？",
+      "valid_file_start": 3.96,
+      "valid_file_end": 4.985
+    },
+    {
+      "n": 5,
+      "file": "audio/masaka/q44/raibaruno/clip05_inyouradio.mp3",
+      "sentence": "あと、その時にちょっと恋仲になっている、仕事上ではライバルの小田切譲がいて",
+      "mixed_sentence": "仲有嗰陣時同佢有啲曖昧、工作上係ライバルの小田切讓喺度。",
+      "valid_file_start": 3.505,
+      "valid_file_end": 4.705
+    }
+  ]
+}

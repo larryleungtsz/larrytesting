@@ -1,0 +1,98 @@
+{
+  "quiz_id": "pronunciation-contrast-raibaruno-v1",
+  "objective": "pronunciation_contrast",
+  "q_number": "Q33",
+  "revision": "classification-one-slide-v1",
+  "level": 1,
+  "variant": 1,
+  "sentence": "まさか ライバルの まで 呼ばれていたなんて",
+  "chunk": {
+    "id": 2,
+    "text": "ライバルの",
+    "name": "ライバルの"
+  },
+  "confirmed_reading_types": [
+    "男聲",
+    "女聲"
+  ],
+  "reading_type_pools": {
+    "男聲": {
+      "reading_type": "男聲",
+      "clips": [
+        {
+          "clip_id": "cut01_poetslibrary.mp3",
+          "passage_palace_url": "https://listen.style/p/poets_library/unkei-final-state-book-impressions",
+          "sentence_name": "だからこれ運慶の、あの、時代を追うごとに作品がどんどんどんどん磨かれていったってことは、やっぱこのライバルの存在が大きかった。",
+          "youtube_video_id": "cut01_poetslibrary.mp3",
+          "file": "cut01_poetslibrary.mp3",
+          "url": "audio/masaka/q33/raibaruno/cut01_poetslibrary.mp3"
+        },
+        {
+          "clip_id": "cut02_teradio.mp3",
+          "passage_palace_url": "https://listen.style/p/teradio/knitlrt8",
+          "sentence_name": "さらに売上を伸ばしたいとき、ライバルの売上につながっているキーワードを自分の広告に追加するのはありでしょうか。",
+          "youtube_video_id": "cut02_teradio.mp3",
+          "file": "cut02_teradio.mp3",
+          "url": "audio/masaka/q33/raibaruno/cut02_teradio.mp3"
+        },
+        {
+          "clip_id": "cut03_katasumi.mp3",
+          "passage_palace_url": "https://listen.style/p/katasumi/cezesfxs",
+          "sentence_name": "これは、ライバルの東宝ですらやってない、えー、座組でしたね。",
+          "youtube_video_id": "cut03_katasumi.mp3",
+          "file": "cut03_katasumi.mp3",
+          "url": "audio/masaka/q33/raibaruno/cut03_katasumi.mp3"
+        }
+      ]
+    },
+    "女聲": {
+      "reading_type": "女聲",
+      "clips": [
+        {
+          "clip_id": "cut04_mosolondon.mp3",
+          "passage_palace_url": "https://listen.style/p/mosolondon/kemfpktz",
+          "sentence_name": "えっと、初期段階の、ライバルの人。あー、トンプソン？",
+          "youtube_video_id": "cut04_mosolondon.mp3",
+          "file": "cut04_mosolondon.mp3",
+          "url": "audio/masaka/q33/raibaruno/cut04_mosolondon.mp3"
+        },
+        {
+          "clip_id": "cut05_inyouradio.mp3",
+          "passage_palace_url": "https://listen.style/p/inyouradio/gufq6jmi",
+          "sentence_name": "あと、その時にちょっと恋仲になっている、仕事上ではライバルの小田切譲がいて",
+          "youtube_video_id": "cut05_inyouradio.mp3",
+          "file": "cut05_inyouradio.mp3",
+          "url": "audio/masaka/q33/raibaruno/cut05_inyouradio.mp3"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "答啱！",
+    "slides": [
+      {
+        "id": "voice_gender",
+        "bins": [
+          {
+            "id": "male",
+            "label": "男聲"
+          },
+          {
+            "id": "female",
+            "label": "女聲"
+          }
+        ]
+      }
+    ],
+    "placements": {
+      "男聲": {
+        "voice_gender": "male"
+      },
+      "女聲": {
+        "voice_gender": "female"
+      }
+    }
+  }
+}

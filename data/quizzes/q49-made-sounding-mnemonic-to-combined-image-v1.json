@@ -1,0 +1,56 @@
+{
+  "quiz_id": "q49-made-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "まさか ライバルの まで 呼ばれていたなんて",
+  "chunk": {
+    "id": 3,
+    "text": "まで",
+    "name": "まで",
+    "roman": "made",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/masaka/made-combined.png",
+  "image_size": {
+    "width": 1344,
+    "height": 756
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "棗紅光面陶瓷四蹄站立、昂首修長頸項配深啡鬃毛同長垂尾嘅迷你坐騎擺設。",
+      "sounding": "馬",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 15.3,
+        "top": 55.7,
+        "width": 19.0,
+        "height": 33.7,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "青藍海洋配暖赭無字大陸輪廓、裝喺黃銅半圓弧支架同深木圓座上嘅迷你旋轉球儀。",
+      "sounding": "地",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 69.1,
+        "top": 48.8,
+        "width": 15.7,
+        "height": 39.7,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

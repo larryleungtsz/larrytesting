@@ -1,0 +1,28 @@
+{
+  "quiz_id": "example-listen-raibaruno-v1",
+  "objective": "example_sentences_listening",
+  "q_number": "Q10",
+  "level": 1,
+  "variant": 1,
+  "sentence": "まさか ライバルの まで 呼ばれていたなんて",
+  "chunk": {
+    "id": 2,
+    "text": "ライバルの"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽例句。",
+      "audio": "audio/masaka/q10/raibaruno-L1-L2-L3.mp3",
+      "self_check": true,
+      "l1": "1. 我哋今個星期要睇緊對手嘅新產品發佈會。\n2. 教練叫大家比賽之前要研究清楚對手嘅弱點。\n3. 估唔到連對手嘅高橋經理今日都有份出席。",
+      "gloss": "1. 我哋今個星期要睇緊對手嘅新產品發佈會。\n2. 教練叫大家比賽之前要研究清楚對手嘅弱點。\n3. 估唔到連對手嘅高橋經理今日都有份出席。"
+    }
+  ],
+  "feedback": {
+    "on_tick": "pass",
+    "on_cross": "retry"
+  },
+  "example_l1": "1. 我哋今個星期要睇緊對手嘅新產品發佈會。\n2. 教練叫大家比賽之前要研究清楚對手嘅弱點。\n3. 估唔到連對手嘅高橋經理今日都有份出席。",
+  "example_sentences": "1. 私たちは今週、ライバルの新製品発表会に注目しなければなりません。\n2. コーチはみんなに、試合の前にライバルの弱点をしっかり研究するように言いました。\n3. まさか、ライバルの高橋部長まで今日出席しているとは思いませんでした。"
+}

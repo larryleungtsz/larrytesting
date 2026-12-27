@@ -1,0 +1,65 @@
+{
+  "quiz_id": "q44-hear-tap-made-v1",
+  "q_number": "Q44",
+  "question_title": "聽到就撳",
+  "objective": "hear_and_tap",
+  "level": 1,
+  "variant": 1,
+  "sentence": "まさか ライバルの まで 呼ばれていたなんて",
+  "chunk": {
+    "id": 3,
+    "text": "まで",
+    "name": "まで"
+  },
+  "instruction": "聽到呢個字就要撳",
+  "target_writing": "まで",
+  "chunk_audio": "audio/masaka/made/chunk-made.mp3",
+  "draw_count": 2,
+  "rates": [
+    1,
+    0.5,
+    0.25
+  ],
+  "items": [
+    {
+      "n": 1,
+      "file": "audio/masaka/q44/made/clip01_fujitaisamu.mp3",
+      "sentence": "例えば、身近な人が楽しそうに何かに挑戦をしていたり、自分らしく生きている姿を見たりして、なんだか自分まで勇気をもらった。",
+      "mixed_sentence": "舉例講，見到身邊嘅人開開心心咁挑戰緊啲咩、或者活出真我嘅樣，唔知點解 まで 自己都得到勇氣。",
+      "valid_file_start": 9.425,
+      "valid_file_end": 10.215
+    },
+    {
+      "n": 2,
+      "file": "audio/masaka/q44/made/clip02_ikehaya.mp3",
+      "sentence": "ま、そんな感じで、あの、うちのゲームはただ楽しく遊べるだけではなくて、え、なんと、そう、あの、お金まで稼げます。",
+      "mixed_sentence": "大致就係咁樣，我哋隻遊戲唔單止淨係可以玩得開心，竟然，冇錯，まで 錢都賺得到。",
+      "valid_file_start": 4.895,
+      "valid_file_end": 5.595
+    },
+    {
+      "n": 3,
+      "file": "audio/masaka/q44/made/clip03_kuiiji.mp3",
+      "sentence": "で、もうすごく自分まで具合悪くなるじゃないですか、知らない人のゲップって。",
+      "mixed_sentence": "跟住真係會 まで 自己都覺得好唔舒服呀嘛，唔識嘅人打嗝真係。",
+      "valid_file_start": 1.34,
+      "valid_file_end": 2.105
+    },
+    {
+      "n": 4,
+      "file": "audio/masaka/q44/made/clip04_wasuyoru.mp3",
+      "sentence": "なんか友達の幸せな報告とかで、私まで幸せな気持ちになることっていうのは、もちろんあるんだけど。",
+      "mixed_sentence": "好似見到朋友報喜講開心事嗰陣，まで 我自己都會覺得好幸福，呢啲情況當然係有嘅。",
+      "valid_file_start": 4.185,
+      "valid_file_end": 4.945
+    },
+    {
+      "n": 5,
+      "file": "audio/masaka/q44/made/clip05_kasmine.mp3",
+      "sentence": "レベルがね、あの、常に受けてる方のレベルが上がってるんですけど、あの、私まで一緒にレベルを上げてっちゃうとね、本当に初めて入る人がどんどん入りづらくなっちゃうかもしれないので、そこだけはちょっと気をつけていきたいなと思っています。",
+      "mixed_sentence": "程度呢，一直上開堂嘅學員程度係不斷升緊嘅，但係如果 まで 我都一齊拉高個程度嘅話，真係第一次入嚟嘅人可能會愈嚟愈難加入，所以我淨係喺呢一點上面想特別留意返。",
+      "valid_file_start": 5.7,
+      "valid_file_end": 6.435
+    }
+  ]
+}
