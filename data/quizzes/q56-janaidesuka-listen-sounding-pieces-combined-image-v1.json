@@ -1,0 +1,91 @@
+{
+  "quiz_id": "q56-janaidesuka-listen-sounding-pieces-combined-image-v1",
+  "objective": "listen_sounding_pieces_combined_image",
+  "q_number": "Q56",
+  "level": 1,
+  "variant": 1,
+  "sentence": "これは 双葉商事の 野原さん じゃないですか?",
+  "passage_slug": "korewa-futabashojino-noharasan-janaidesuka",
+  "chunk": {
+    "id": 4,
+    "text": "じゃないですか?",
+    "name": "じゃないですか?",
+    "roman": "janaidesuka",
+    "show_on_question": false
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/korewa/janaidesuka/chunk-janaidesuka.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "slide": 2,
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "炸奶地書咖",
+      "distractors": [
+        "高梨畫",
+        "斧打巴小芝腦",
+        "腦蝦喇山"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 3,
+      "type": "sounding_piece",
+      "pieces": [
+        "じゃ",
+        "ない",
+        "で",
+        "す",
+        "か"
+      ],
+      "options": [
+        "啞黑圓球身、頂部配黃銅圓柱頸口同捲曲淺啡粗麻繩嘅經典圓球形玩具擺設。",
+        "薄荷綠弧形圓盾、平滑圓環手柄配半透明淡黃軟膠吮頭嘅嬰兒安撫用品。",
+        "緋紅配暖金菱格幾何織紋、兩端帶米白流蘇鬚邊並微捲一角嘅迷你編織長方織墊。",
+        "祖母綠硬皮光面無字封面、側邊露米白紙頁兼夾一條鮮紅絲帶標記嘅厚身精裝本。",
+        "純白厚瓷杯連同色圓碟，杯內盛滿深啡熱飲並喺表面拉出純白幼滑泡沫心形花紋嘅杯碟。"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 4,
+      "type": "select_image",
+      "instruction": "揀啱圖",
+      "correct": "images/korewa/janaidesuka-combined.png",
+      "distractors": [
+        "images/aruimi/aruimi-combined.png",
+        "images/aruimi/taisetsuna-combined.png",
+        "images/aruimi/shoudan-combined.png",
+        "images/aruimi/demoarunda-combined.png",
+        "images/nanoni/nanoni-combined.png",
+        "images/nanoni/tsuretekichattansuka-combined.png",
+        "images/bbq/iika-combined.png",
+        "images/bbq/minna-combined.png",
+        "images/bbq/kyouwa-combined.png",
+        "images/chuusha/chuushajou-kara-combined.png",
+        "images/chuusha/kekkou-combined.png",
+        "images/iyaiya/iyaiya-combined.png",
+        "images/iyaiya/kouiu-combined.png",
+        "images/iyaiya/kotoni-combined.png",
+        "images/iyaiya/hayasugirutte-combined.png",
+        "images/iyaiya/kotowa-combined.png",
+        "images/iyaiya/naizo-combined.png",
+        "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/goku-combined-v1.jpeg",
+        "images/korewa/korewa-combined.png",
+        "images/korewa/futabashojino-combined.png",
+        "images/korewa/noharasan-combined.png"
+      ],
+      "shuffle": true,
+      "submit_button": false
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

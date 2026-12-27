@@ -1,0 +1,65 @@
+{
+  "quiz_id": "q44-hear-tap-janaidesuka-v1",
+  "q_number": "Q44",
+  "question_title": "聽到就撳",
+  "objective": "hear_and_tap",
+  "level": 1,
+  "variant": 1,
+  "sentence": "これは 双葉商事の 野原さん じゃないですか?",
+  "chunk": {
+    "id": 4,
+    "text": "じゃないですか?",
+    "name": "じゃないですか?"
+  },
+  "instruction": "聽到呢個字就要撳",
+  "target_writing": "じゃないですか?",
+  "chunk_audio": "audio/korewa/janaidesuka/chunk-janaidesuka.mp3",
+  "draw_count": 2,
+  "rates": [
+    1,
+    0.5,
+    0.25
+  ],
+  "items": [
+    {
+      "n": 1,
+      "file": "audio/korewa/q44/janaidesuka/clip01_kikuhito.mp3",
+      "sentence": "ゲームの、で、ゲームの世界もすごいじゃないですか、今や。",
+      "mixed_sentence": "講起遊戲，遊戲嘅世界而家都好犀利，じゃないですか。",
+      "valid_file_start": 3.03,
+      "valid_file_end": 3.97
+    },
+    {
+      "n": 2,
+      "file": "audio/korewa/q44/janaidesuka/clip02_posh.mp3",
+      "sentence": "で、なんか最近それが妙に好きで、あのふわふわのとろっとろの感じあるじゃないですか。もうフライパンに卵入れたら、もうすぐ回収したぐらいの、この美味しいやつが最近なんかすごい好きだな。",
+      "mixed_sentence": "同埋我最近莫名其妙好鍾意嗰樣嘢，平時都有嗰種鬆軟又滑捋捋嘅感覺，じゃないですか。一落蛋落鑊就好快兜起嗰種好好食嘅蛋，我最近真係超鍾意呀。",
+      "valid_file_start": 5.55,
+      "valid_file_end": 6.49
+    },
+    {
+      "n": 3,
+      "file": "audio/korewa/q44/janaidesuka/clip03_swaaikoradio.mp3",
+      "sentence": "まあすごい感謝だし、で、実際に元彼に私は振られた側じゃないですか。",
+      "mixed_sentence": "老實講我係好感激嘅，同埋實際上我係俾前男友飛嗰一邊，じゃないですか。",
+      "valid_file_start": 4.48,
+      "valid_file_end": 5.565
+    },
+    {
+      "n": 4,
+      "file": "audio/korewa/q44/janaidesuka/clip04_totanitranslations.mp3",
+      "sentence": "でね、あとは、まあ私がそもそも中華エンタメ好きじゃないですか。",
+      "mixed_sentence": "跟住呢，仲有就係我本身就好鍾意華語娛樂作品，じゃないですか。",
+      "valid_file_start": 3.855,
+      "valid_file_end": 5.07
+    },
+    {
+      "n": 5,
+      "file": "audio/korewa/q44/janaidesuka/clip05_kon39000.mp3",
+      "sentence": "いや、なんかAIってこんなことできるんやでって、あの、聞くじゃないですか。いや、私ももちろんね。",
+      "mixed_sentence": "咦，平時都會聽到人講「原來 AI 可以做到咁多嘢㗎喎」，じゃないですか。係呀，我自己當然都有用啦。",
+      "valid_file_start": 3.94,
+      "valid_file_end": 5.0
+    }
+  ]
+}

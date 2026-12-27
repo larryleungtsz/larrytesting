@@ -1,0 +1,25 @@
+{
+  "quiz_id": "yifa-to-spoken-target-noharasan-v1",
+  "objective": "yifa_to_spoken_target",
+  "q_number": "Q34",
+  "level": 1,
+  "variant": 1,
+  "sentence": "これは 双葉商事の 野原さん じゃないですか?",
+  "chunk": {
+    "id": 3,
+    "text": "野原さん",
+    "name": "野原さん",
+    "audio_url": "audio/korewa/noharasan/chunk-noharasan.mp3"
+  },
+  "yifa_short_name_pool": [
+    "野原先生"
+  ],
+  "confirmed_senses": [
+    {
+      "sense_id": "S1",
+      "yifa_short_name_pool": [
+        "野原先生"
+      ]
+    }
+  ]
+}

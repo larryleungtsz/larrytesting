@@ -1,6 +1,6 @@
 /**
  * Three new V2 sentence groups from the delivered packs.
- * じゃないですか? stays off the live queue until 野原さん exists.
+ * 野原さん and じゃないですか? are live after their packs arrived.
  *   node test/three-new-sentences.test.js
  */
 'use strict';
@@ -33,7 +33,7 @@ assert.deepStrictEqual(bySlug['arewa-tashika-beigetsushojino'].chunks.map(functi
   'あれは', '確か', '米月商事の',
 ]);
 assert.deepStrictEqual(bySlug['korewa-futabashojino-noharasan-janaidesuka'].chunks.map(function (c) { return c.text; }), [
-  'これは', '双葉商事の',
+  'これは', '双葉商事の', '野原さん', 'じゃないですか?',
 ]);
 assert.deepStrictEqual(
   bySlug['ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide'].chunks.map(function (c) { return c.text; }),
@@ -46,6 +46,8 @@ const liveKeys = [
   ['beigetsushojino', 3, 'あれは 確か 米月商事の'],
   ['korewa', 1, 'これは 双葉商事の 野原さん じゃないですか?'],
   ['futabashojino', 2, 'これは 双葉商事の 野原さん じゃないですか?'],
+  ['noharasan', 3, 'これは 双葉商事の 野原さん じゃないですか?'],
+  ['janaidesuka', 4, 'これは 双葉商事の 野原さん じゃないですか?'],
   ['ohisashiburidesune', 1, 'お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで'],
   ['batsudasan', 2, 'お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで'],
   ['moshikashite', 3, 'お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで'],
@@ -69,12 +71,23 @@ liveKeys.forEach(function (row) {
   assert.deepStrictEqual(start.steps.map(function (q) { return q.q_number; }), ['Q51', 'Q7']);
 });
 
-assert.ok(!fs.existsSync(path.join(root, 'data/manifest-janaidesuka.json')));
-assert.ok(!fs.existsSync(path.join(root, 'data/quizzes/meaning-object-janaidesuka-v1.json')));
-assert.ok(!fs.existsSync(path.join(root, 'data/manifest-noharasan.json')));
+assert.ok(fs.existsSync(path.join(root, 'data/manifest-janaidesuka.json')));
+assert.ok(fs.existsSync(path.join(root, 'data/quizzes/meaning-object-janaidesuka-v1.json')));
+assert.ok(fs.existsSync(path.join(root, 'data/manifest-noharasan.json')));
+assert.ok(fs.existsSync(path.join(root, 'data/quizzes/meaning-object-noharasan-v1.json')));
 
 const q3 = loadJson('data/quizzes/meaning-object-arewa-v1.json');
 assert.ok(q3.slides[0].text.indexOf('代表「') === -1);
+['meaning-object-noharasan-v1.json', 'meaning-object-janaidesuka-v1.json'].forEach(function (name) {
+  const quiz = loadJson('data/quizzes/' + name);
+  assert.ok(quiz.slides[0].text.indexOf('代表「譯法」') === -1, name);
+});
+['q50-noharasan-combined-image-to-meaning-object-v1.json', 'q50-janaidesuka-combined-image-to-meaning-object-v1.json'].forEach(function (name) {
+  const quiz = loadJson('data/quizzes/' + name);
+  quiz.slides[1].bubbles.forEach(function (bubble) {
+    assert.ok(String(bubble.text).indexOf('代表「譯法」') === -1, name);
+  });
+});
 assert.strictEqual(q3.slides[1].hotspot.shape, 'polygon');
 assert.ok(QuizRunner.pointInHotspot({ x: 50, y: 30 }, q3.slides[1].hotspot) || q3.slides[1].hotspot.points.length >= 3);
 
@@ -89,6 +102,10 @@ assert.ok(fs.existsSync(path.join(root, 'audio/arewa/arewa/chunk-arewa.mp3')));
 assert.ok(fs.existsSync(path.join(root, 'images/arewa/arewa-combined.png')));
 assert.ok(fs.existsSync(path.join(root, 'audio/ohisashiburidesune/batsudasan/chunk-batsudasan.mp3')));
 assert.ok(fs.existsSync(path.join(root, 'audio/ohisashiburidesune/tareisanno/chunk-tareisanno.mp3')));
+assert.ok(fs.existsSync(path.join(root, 'audio/korewa/noharasan/chunk-noharasan.mp3')));
+assert.ok(fs.existsSync(path.join(root, 'audio/korewa/janaidesuka/chunk-janaidesuka.mp3')));
+assert.ok(fs.existsSync(path.join(root, 'images/korewa/noharasan-combined.png')));
+assert.ok(fs.existsSync(path.join(root, 'images/korewa/janaidesuka-combined.png')));
 
 const q33b = loadJson('data/quizzes/pronunciation-contrast-batsudasan-v1.json');
 assert.deepStrictEqual(q33b.confirmed_reading_types, ['男聲']);
@@ -104,6 +121,9 @@ assert.deepStrictEqual(q33m.confirmed_reading_types, ['男聲']);
 assert.strictEqual(q33m.reading_type_pools['男聲'].clips.length, 5);
 
 assert.ok(read('index.html').indexOf('あれは 確か 米月商事の開始只得あれは') !== -1);
+assert.ok(read('index.html').indexOf('双葉商事の做完 T1，再等 6 小時之後，先加入野原さん') !== -1);
+assert.ok(read('index.html').indexOf('野原さん做完 T1，再等 6 小時之後，先加入じゃないですか?') !== -1);
+assert.ok(read('index.html').indexOf('野原さん未有材料，じゃないですか?未加入') === -1);
 assert.ok(read('js/group.js').indexOf('上一句第一個 chunk 做完 T1，再等 1 小時之後先可以開始。') !== -1);
 assert.ok(read('js/app.js').indexOf('data/manifest-arewa.json?v=20261227three') !== -1);
 assert.ok(read('js/unlocked-run.js').indexOf('data/manifest-korewa.json?v=20261227three') !== -1);

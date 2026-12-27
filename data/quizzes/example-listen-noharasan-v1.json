@@ -1,0 +1,28 @@
+{
+  "quiz_id": "example-listen-noharasan-v1",
+  "objective": "example_sentences_listening",
+  "q_number": "Q10",
+  "level": 1,
+  "variant": 1,
+  "sentence": "これは 双葉商事の 野原さん じゃないですか?",
+  "chunk": {
+    "id": 3,
+    "text": "野原さん"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽例句。",
+      "audio": "audio/korewa/q10/noharasan-L1-L2-L3.mp3",
+      "self_check": true,
+      "l1": "1. 今朝開會嗰陣，野原先生提出嘅方案大家都好贊成。\n2. 麻煩你幫我將呢份合約交俾營業部嘅野原先生。\n3. 聽日下晝三點，我約咗野原先生喺車站附近傾合作。",
+      "gloss": "1. 今朝開會嗰陣，野原先生提出嘅方案大家都好贊成。\n2. 麻煩你幫我將呢份合約交俾營業部嘅野原先生。\n3. 聽日下晝三點，我約咗野原先生喺車站附近傾合作。"
+    }
+  ],
+  "feedback": {
+    "on_tick": "pass",
+    "on_cross": "retry"
+  },
+  "example_l1": "1. 今朝開會嗰陣，野原先生提出嘅方案大家都好贊成。\n2. 麻煩你幫我將呢份合約交俾營業部嘅野原先生。\n3. 聽日下晝三點，我約咗野原先生喺車站附近傾合作。",
+  "example_sentences": "1. 今朝の会議で、野原さんが提案した案にはみんな賛成でした。\n2. すみませんが、この契約書を営業部の野原さんに渡してもらえますか。\n3. 明日の午後三時に、駅の近くで野原さんと仕事の打ち合わせをする約束があります。"
+}

@@ -1,0 +1,25 @@
+{
+  "quiz_id": "yifa-to-spoken-target-janaidesuka-v1",
+  "objective": "yifa_to_spoken_target",
+  "q_number": "Q34",
+  "level": 1,
+  "variant": 1,
+  "sentence": "これは 双葉商事の 野原さん じゃないですか?",
+  "chunk": {
+    "id": 4,
+    "text": "じゃないですか?",
+    "name": "じゃないですか?",
+    "audio_url": "audio/korewa/janaidesuka/chunk-janaidesuka.mp3"
+  },
+  "yifa_short_name_pool": [
+    "唔係咩"
+  ],
+  "confirmed_senses": [
+    {
+      "sense_id": "S1",
+      "yifa_short_name_pool": [
+        "唔係咩"
+      ]
+    }
+  ]
+}

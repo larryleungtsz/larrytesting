@@ -1,0 +1,230 @@
+{
+  "quiz_id": "yifa-to-yue-example-janaidesuka-v1",
+  "objective": "yifa_to_yue_example",
+  "q_number": "Q36",
+  "question_title": "譯法 → 揀返廣東話例子",
+  "level": 1,
+  "variant": 1,
+  "sentence": "これは 双葉商事の 野原さん じゃないですか?",
+  "chunk": {
+    "id": 4,
+    "text": "じゃないですか?",
+    "name": "じゃないですか?"
+  },
+  "item_spec": {
+    "prompt": "以下邊句例子啱",
+    "learner_facing_prompt": "以下邊句例子啱",
+    "grading": {
+      "on_fail_message": "情況不對",
+      "on_fail_allow_retry": true,
+      "on_fail_do_not_reveal_answers": true
+    }
+  },
+  "pages": [
+    {
+      "sense": "S1",
+      "sense_title": "じゃないですか?",
+      "tid": "S1-T1",
+      "yifa_short": "唔係咩",
+      "label": "譯法",
+      "correct_pool": [
+        {
+          "original_yue": "咦，企喺大堂門口嗰位係我哋以前公司嘅林經理嚟㗎，唔係咩？",
+          "cleaned_yue": "咦，企喺大堂門口嗰位係我哋以前公司嘅林經理嚟㗎，？",
+          "display_yue": "咦，企喺大堂門口嗰位係我哋以前公司嘅林經理嚟㗎，____？",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "唔係咩",
+          "blank_match_short": "唔係咩",
+          "blank_mode": "literal",
+          "display_note": null,
+          "id": "E1"
+        },
+        {
+          "original_yue": "今次呢個展覽嘅主打設計係由佐藤小姐負責㗎，唔係咩？",
+          "cleaned_yue": "今次呢個展覽嘅主打設計係由佐藤小姐負責㗎，？",
+          "display_yue": "今次呢個展覽嘅主打設計係由佐藤小姐負責㗎，____？",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "唔係咩",
+          "blank_match_short": "唔係咩",
+          "blank_mode": "literal",
+          "display_note": null,
+          "id": "E2"
+        },
+        {
+          "original_yue": "車站對面嗰間麵包舖嘅牛角包喺呢區好出名㗎，唔係咩？",
+          "cleaned_yue": "車站對面嗰間麵包舖嘅牛角包喺呢區好出名㗎，？",
+          "display_yue": "車站對面嗰間麵包舖嘅牛角包喺呢區好出名㗎，____？",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "唔係咩",
+          "blank_match_short": "唔係咩",
+          "blank_mode": "literal",
+          "display_note": null,
+          "id": "E3"
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw_min": 1,
+        "draw_max": 3,
+        "draw_range": [
+          1,
+          2,
+          3
+        ],
+        "from_pool_size": 3,
+        "locked": false
+      },
+      "distractors": [
+        {
+          "cleaned_yue": "，估唔到喺呢度撞到你呀，真係好耐冇見啦！",
+          "original_yue": "哎呀，估唔到喺呢度撞到你呀，真係好耐冇見啦！",
+          "display_yue": "____，估唔到喺呢度撞到你呀，真係好耐冇見啦！",
+          "source_chunk": "これは",
+          "source_yifa": "哎呀",
+          "source_eid": "korewa-E1"
+        },
+        {
+          "cleaned_yue": "，專登帶埋咁靚嘅手信過嚟，真係唔該晒呀！",
+          "original_yue": "哎呀，專登帶埋咁靚嘅手信過嚟，真係唔該晒呀！",
+          "display_yue": "____，專登帶埋咁靚嘅手信過嚟，真係唔該晒呀！",
+          "source_chunk": "これは",
+          "source_yifa": "哎呀",
+          "source_eid": "korewa-E2"
+        },
+        {
+          "cleaned_yue": "，稀客喎，估唔到你今日會得閒過嚟坐吓！",
+          "original_yue": "哎呀，稀客喎，估唔到你今日會得閒過嚟坐吓！",
+          "display_yue": "____，稀客喎，估唔到你今日會得閒過嚟坐吓！",
+          "source_chunk": "これは",
+          "source_yifa": "哎呀",
+          "source_eid": "korewa-E3"
+        },
+        {
+          "cleaned_yue": "聽講今次負責傾呢單大生意嘅，係營業部經理。",
+          "original_yue": "聽講今次負責傾呢單大生意嘅，係雙葉商事嘅營業部經理。",
+          "display_yue": "聽講今次負責傾呢單大生意嘅，係____營業部經理。",
+          "source_chunk": "双葉商事の",
+          "source_yifa": "雙葉商事嘅",
+          "source_eid": "futabashojino-E1"
+        },
+        {
+          "cleaned_yue": "我喺車站門口啱啱撞到舊同事，仲順便傾咗兩句。",
+          "original_yue": "我喺車站門口啱啱撞到雙葉商事嘅舊同事，仲順便傾咗兩句。",
+          "display_yue": "我喺車站門口啱啱撞到____舊同事，仲順便傾咗兩句。",
+          "source_chunk": "双葉商事の",
+          "source_yifa": "雙葉商事嘅",
+          "source_eid": "futabashojino-E2"
+        },
+        {
+          "cleaned_yue": "呢份報價單係代表今朝親手送過嚟我哋寫字樓嘅。",
+          "original_yue": "呢份報價單係雙葉商事嘅代表今朝親手送過嚟我哋寫字樓嘅。",
+          "display_yue": "呢份報價單係____代表今朝親手送過嚟我哋寫字樓嘅。",
+          "source_chunk": "双葉商事の",
+          "source_yifa": "雙葉商事嘅",
+          "source_eid": "futabashojino-E3"
+        },
+        {
+          "cleaned_yue": "今朝開會嗰陣，提出嘅方案大家都好贊成。",
+          "original_yue": "今朝開會嗰陣，野原先生提出嘅方案大家都好贊成。",
+          "display_yue": "今朝開會嗰陣，____提出嘅方案大家都好贊成。",
+          "source_chunk": "野原さん",
+          "source_yifa": "野原先生",
+          "source_eid": "noharasan-E1"
+        },
+        {
+          "cleaned_yue": "麻煩你幫我將呢份合約交俾營業部嘅。",
+          "original_yue": "麻煩你幫我將呢份合約交俾營業部嘅野原先生。",
+          "display_yue": "麻煩你幫我將呢份合約交俾營業部嘅____。",
+          "source_chunk": "野原さん",
+          "source_yifa": "野原先生",
+          "source_eid": "noharasan-E2"
+        },
+        {
+          "cleaned_yue": "聽日下晝三點，我約咗喺車站附近傾合作。",
+          "original_yue": "聽日下晝三點，我約咗野原先生喺車站附近傾合作。",
+          "display_yue": "聽日下晝三點，我約咗____喺車站附近傾合作。",
+          "source_chunk": "野原さん",
+          "source_yifa": "野原先生",
+          "source_eid": "noharasan-E3"
+        }
+      ],
+      "distractor_pool": [
+        {
+          "cleaned_yue": "，估唔到喺呢度撞到你呀，真係好耐冇見啦！",
+          "original_yue": "哎呀，估唔到喺呢度撞到你呀，真係好耐冇見啦！",
+          "display_yue": "____，估唔到喺呢度撞到你呀，真係好耐冇見啦！",
+          "source_chunk": "これは",
+          "source_yifa": "哎呀",
+          "source_eid": "korewa-E1"
+        },
+        {
+          "cleaned_yue": "，專登帶埋咁靚嘅手信過嚟，真係唔該晒呀！",
+          "original_yue": "哎呀，專登帶埋咁靚嘅手信過嚟，真係唔該晒呀！",
+          "display_yue": "____，專登帶埋咁靚嘅手信過嚟，真係唔該晒呀！",
+          "source_chunk": "これは",
+          "source_yifa": "哎呀",
+          "source_eid": "korewa-E2"
+        },
+        {
+          "cleaned_yue": "，稀客喎，估唔到你今日會得閒過嚟坐吓！",
+          "original_yue": "哎呀，稀客喎，估唔到你今日會得閒過嚟坐吓！",
+          "display_yue": "____，稀客喎，估唔到你今日會得閒過嚟坐吓！",
+          "source_chunk": "これは",
+          "source_yifa": "哎呀",
+          "source_eid": "korewa-E3"
+        },
+        {
+          "cleaned_yue": "聽講今次負責傾呢單大生意嘅，係營業部經理。",
+          "original_yue": "聽講今次負責傾呢單大生意嘅，係雙葉商事嘅營業部經理。",
+          "display_yue": "聽講今次負責傾呢單大生意嘅，係____營業部經理。",
+          "source_chunk": "双葉商事の",
+          "source_yifa": "雙葉商事嘅",
+          "source_eid": "futabashojino-E1"
+        },
+        {
+          "cleaned_yue": "我喺車站門口啱啱撞到舊同事，仲順便傾咗兩句。",
+          "original_yue": "我喺車站門口啱啱撞到雙葉商事嘅舊同事，仲順便傾咗兩句。",
+          "display_yue": "我喺車站門口啱啱撞到____舊同事，仲順便傾咗兩句。",
+          "source_chunk": "双葉商事の",
+          "source_yifa": "雙葉商事嘅",
+          "source_eid": "futabashojino-E2"
+        },
+        {
+          "cleaned_yue": "呢份報價單係代表今朝親手送過嚟我哋寫字樓嘅。",
+          "original_yue": "呢份報價單係雙葉商事嘅代表今朝親手送過嚟我哋寫字樓嘅。",
+          "display_yue": "呢份報價單係____代表今朝親手送過嚟我哋寫字樓嘅。",
+          "source_chunk": "双葉商事の",
+          "source_yifa": "雙葉商事嘅",
+          "source_eid": "futabashojino-E3"
+        },
+        {
+          "cleaned_yue": "今朝開會嗰陣，提出嘅方案大家都好贊成。",
+          "original_yue": "今朝開會嗰陣，野原先生提出嘅方案大家都好贊成。",
+          "display_yue": "今朝開會嗰陣，____提出嘅方案大家都好贊成。",
+          "source_chunk": "野原さん",
+          "source_yifa": "野原先生",
+          "source_eid": "noharasan-E1"
+        },
+        {
+          "cleaned_yue": "麻煩你幫我將呢份合約交俾營業部嘅。",
+          "original_yue": "麻煩你幫我將呢份合約交俾營業部嘅野原先生。",
+          "display_yue": "麻煩你幫我將呢份合約交俾營業部嘅____。",
+          "source_chunk": "野原さん",
+          "source_yifa": "野原先生",
+          "source_eid": "noharasan-E2"
+        },
+        {
+          "cleaned_yue": "聽日下晝三點，我約咗喺車站附近傾合作。",
+          "original_yue": "聽日下晝三點，我約咗野原先生喺車站附近傾合作。",
+          "display_yue": "聽日下晝三點，我約咗____喺車站附近傾合作。",
+          "source_chunk": "野原さん",
+          "source_yifa": "野原先生",
+          "source_eid": "noharasan-E3"
+        }
+      ]
+    }
+  ]
+}
