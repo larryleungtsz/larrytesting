@@ -1,0 +1,24 @@
+{
+  "quiz_id": "q39-cloze-speak-chunk-arewa-v1",
+  "objective": "cloze_speak_chunk",
+  "q_number": "Q39",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あれは 確か 米月商事の",
+  "cloze_sentence": "你睇對面山坡上面棟白色建築物，___好似係新起嘅天文館。",
+  "spoken_target": "あれは",
+  "chunk": {
+    "id": 1,
+    "text": "あれは",
+    "name": "あれは",
+    "audio_url": "audio/arewa/arewa/chunk-arewa.mp3"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "kind": "cloze_prompt_and_record",
+      "cloze_sentence": "你睇對面山坡上面棟白色建築物，___好似係新起嘅天文館。",
+      "instruction": "請讀出上面空位嘅日文"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "quiz_id": "q53-beigetsushojino-sounding-object-description-to-sounding-split-v1",
+  "objective": "sounding_object_description_to_sounding_split",
+  "q_number": "Q53",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あれは 確か 米月商事の",
+  "passage_slug": "arewa-tashika-beigetsushojino",
+  "chunk": {
+    "id": 3,
+    "text": "米月商事の",
+    "name": "米月商事の",
+    "roman": "beigetsushojino",
+    "show_on_question": false
+  },
+  "correct": "啤鋸豬梳芝腦",
+  "distractor_count": 2,
+  "distractor_pool": [
+    {
+      "chunk": "あれは",
+      "chunk_id": 1,
+      "text": "啞利畫"
+    },
+    {
+      "chunk": "確か",
+      "chunk_id": 2,
+      "text": "打士咖"
+    }
+  ],
+  "slides": [
+    {
+      "slide": 1,
+      "type": "sounding_object_description",
+      "instruction": "",
+      "text": "盛滿琥珀金黃氣泡飲品同厚白泡嘅透明帶柄玻璃杯、紅啡木柄亮銀尖齒手拉切割工具、粉紅光面陶瓷圓鼻捲尾農場小動物擺設、湖水藍光面樹脂弧背直齒理髮用具、鵝黃色多孔厚身三角形西式乳製品切塊同架喺深藍圓座上嘅淺珊瑚粉波浪溝紋雙瓣立體教學模型，由左至右排喺前方桌面。",
+      "button": "已經記好"
+    },
+    {
+      "slide": 2,
+      "type": "sounding_split_choice",
+      "instruction": "揀番啱既諧音",
+      "correct": "啤鋸豬梳芝腦",
+      "choice_count": 4,
+      "distractor_count": 3,
+      "shuffle": true,
+      "fail_message": "唔啱"
+    }
+  ]
+}

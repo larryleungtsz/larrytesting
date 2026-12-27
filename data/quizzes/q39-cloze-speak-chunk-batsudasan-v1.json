@@ -1,0 +1,24 @@
+{
+  "quiz_id": "q39-cloze-speak-chunk-batsudasan-v1",
+  "objective": "cloze_speak_chunk",
+  "q_number": "Q39",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "cloze_sentence": "好耐冇見喇，___，近排公司嘅新企劃進行得順唔順利呀？",
+  "spoken_target": "場津田さん",
+  "chunk": {
+    "id": 2,
+    "text": "場津田さん",
+    "name": "場津田さん",
+    "audio_url": "audio/ohisashiburidesune/batsudasan/chunk-batsudasan.mp3"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "kind": "cloze_prompt_and_record",
+      "cloze_sentence": "好耐冇見喇，___，近排公司嘅新企劃進行得順唔順利呀？",
+      "instruction": "請讀出上面空位嘅日文"
+    }
+  ]
+}

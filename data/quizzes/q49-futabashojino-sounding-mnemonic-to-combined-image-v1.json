@@ -1,0 +1,116 @@
+{
+  "quiz_id": "q49-futabashojino-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "これは 双葉商事の 野原さん じゃないですか?",
+  "chunk": {
+    "id": 2,
+    "text": "双葉商事の",
+    "name": "双葉商事の",
+    "roman": "futabashojino",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/korewa/futabashojino-combined.png",
+  "image_size": {
+    "width": 1344,
+    "height": 756
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "溫潤淺木長柄配拉絲亮銀弧形厚鋼刃嘅傳統伐木手工具。",
+      "sounding": "斧",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 5.8,
+        "top": 71.8,
+        "width": 17.7,
+        "height": 20.5,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "寶藍色光滑圓角長方膠身配亮銀金屬防風蓋同滾輪嘅袖珍起火用具。",
+      "sounding": "打",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 25.1,
+        "top": 70.4,
+        "width": 6.6,
+        "height": 21.6,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "鮮紅配奶白車頂、雙層無字透明車窗同四輪嘅迷你載客大車模型。",
+      "sounding": "巴",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 34.5,
+        "top": 69.6,
+        "width": 15.0,
+        "height": 24.3,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p4",
+      "order": 4,
+      "prompt": "深栗啡光面彎腰木琴身配四條細弦、腮托同長弓嘅迷你弓弦樂器。",
+      "sounding": "小",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 49.7,
+        "top": 70.4,
+        "width": 16.5,
+        "height": 24.7,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p5",
+      "order": 5,
+      "prompt": "鮮黃啞面三角形厚切乳製品塊，側面佈滿圓潤氣孔。",
+      "sounding": "芝",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 67.0,
+        "top": 71.2,
+        "width": 12.9,
+        "height": 20.8,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p6",
+      "order": 6,
+      "prompt": "柔和粉紅陶瓷造、表面呈現立體彎曲溝回紋路嘅左右對稱圓拱形器官模型。",
+      "sounding": "腦",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 80.5,
+        "top": 72.2,
+        "width": 14.4,
+        "height": 21.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

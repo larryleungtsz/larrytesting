@@ -1,0 +1,64 @@
+{
+  "quiz_id": "q53-ohisashiburidesune-sounding-object-description-to-sounding-split-v1",
+  "objective": "sounding_object_description_to_sounding_split",
+  "q_number": "Q53",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "passage_slug": "ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide",
+  "chunk": {
+    "id": 1,
+    "text": "お久しぶりですね",
+    "name": "お久しぶりですね",
+    "roman": "ohisashiburidesune",
+    "show_on_question": false
+  },
+  "correct": "窩氣鯊士布梨的士女",
+  "distractor_count": 3,
+  "distractor_pool": [
+    {
+      "chunk": "場津田さん",
+      "chunk_id": 2,
+      "text": "巴豬打山"
+    },
+    {
+      "chunk": "もしかして",
+      "chunk_id": 3,
+      "text": "毛士咖匙聽"
+    },
+    {
+      "chunk": "そちらも",
+      "chunk_id": 4,
+      "text": "梳磁喇帽"
+    },
+    {
+      "chunk": "多礼賀さんの",
+      "chunk_id": 5,
+      "text": "塔梨咖山腦"
+    },
+    {
+      "chunk": "お誘いで",
+      "chunk_id": 6,
+      "text": "鵝沙梳耳地"
+    }
+  ],
+  "slides": [
+    {
+      "slide": 1,
+      "type": "sounding_object_description",
+      "instruction": "",
+      "text": "金黃方格方形甜餅、天藍繫白捲帶圓潤漂浮球、灰藍高背鰭海洋大魚陶瓷擺設、鮮紅綠萼心形漿果、白碟焦糖奶黃圓頂甜品、黃青帶葉水潤果實、紅身銀頂白燈盒迷你載客小車同黑尖帽紫斗篷捧圓球魔法公仔，由左至右排喺前方桌面。",
+      "button": "已經記好"
+    },
+    {
+      "slide": 2,
+      "type": "sounding_split_choice",
+      "instruction": "揀番啱既諧音",
+      "correct": "窩氣鯊士布梨的士女",
+      "choice_count": 4,
+      "distractor_count": 3,
+      "shuffle": true,
+      "fail_message": "唔啱"
+    }
+  ]
+}

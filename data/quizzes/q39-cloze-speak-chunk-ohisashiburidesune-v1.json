@@ -1,0 +1,24 @@
+{
+  "quiz_id": "q39-cloze-speak-chunk-ohisashiburidesune-v1",
+  "objective": "cloze_speak_chunk",
+  "q_number": "Q39",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "cloze_sentence": "林小姐，___，你近排份新工適應得點呀？",
+  "spoken_target": "お久しぶりですね",
+  "chunk": {
+    "id": 1,
+    "text": "お久しぶりですね",
+    "name": "お久しぶりですね",
+    "audio_url": "audio/ohisashiburidesune/ohisashiburidesune/chunk-ohisashiburidesune.mp3"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "kind": "cloze_prompt_and_record",
+      "cloze_sentence": "林小姐，___，你近排份新工適應得點呀？",
+      "instruction": "請讀出上面空位嘅日文"
+    }
+  ]
+}

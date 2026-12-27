@@ -1,0 +1,28 @@
+{
+  "quiz_id": "example-listen-moshikashite-v1",
+  "objective": "example_sentences_listening",
+  "q_number": "Q10",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "chunk": {
+    "id": 3,
+    "text": "もしかして"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽例句。",
+      "audio": "audio/ohisashiburidesune/q10/moshikashite-L1-L2-L3.mp3",
+      "self_check": true,
+      "l1": "1. 你咁急住拎晒啲文件走，唔通突然間要趕住去開會？\n2. 見你企喺門口周圍搵嘢，唔通你唔記得帶鎖匙出街？\n3. 佢今日成朝都笑到見牙唔見眼，唔通終於收到好消息？",
+      "gloss": "1. 你咁急住拎晒啲文件走，唔通突然間要趕住去開會？\n2. 見你企喺門口周圍搵嘢，唔通你唔記得帶鎖匙出街？\n3. 佢今日成朝都笑到見牙唔見眼，唔通終於收到好消息？"
+    }
+  ],
+  "feedback": {
+    "on_tick": "pass",
+    "on_cross": "retry"
+  },
+  "example_l1": "1. 你咁急住拎晒啲文件走，唔通突然間要趕住去開會？\n2. 見你企喺門口周圍搵嘢，唔通你唔記得帶鎖匙出街？\n3. 佢今日成朝都笑到見牙唔見眼，唔通終於收到好消息？",
+  "example_sentences": "1. そんなに急いで書類を持って行くなんて、もしかして急に会議に行くことになったんですか？\n2. 玄関の前でいろいろ探しているけど、もしかして鍵を持って出るのを忘れたんですか？\n3. あの人、今朝ずっとニコニコしているけど、もしかしてついにいい知らせが届いたのかな？"
+}

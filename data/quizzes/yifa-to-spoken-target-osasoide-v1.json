@@ -1,0 +1,25 @@
+{
+  "quiz_id": "yifa-to-spoken-target-osasoide-v1",
+  "objective": "yifa_to_spoken_target",
+  "q_number": "Q34",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "chunk": {
+    "id": 6,
+    "text": "お誘いで",
+    "name": "お誘いで",
+    "audio_url": "audio/ohisashiburidesune/osasoide/chunk-osasoide.mp3"
+  },
+  "yifa_short_name_pool": [
+    "邀請之下"
+  ],
+  "confirmed_senses": [
+    {
+      "sense_id": "S1",
+      "yifa_short_name_pool": [
+        "邀請之下"
+      ]
+    }
+  ]
+}

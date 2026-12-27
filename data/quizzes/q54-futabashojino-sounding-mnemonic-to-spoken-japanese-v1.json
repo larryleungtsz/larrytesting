@@ -1,0 +1,26 @@
+{
+  "quiz_id": "q54-futabashojino-sounding-mnemonic-to-spoken-japanese-v1",
+  "objective": "sounding_mnemonic_to_spoken_japanese",
+  "q_number": "Q54",
+  "level": 1,
+  "variant": 1,
+  "sentence": "これは 双葉商事の 野原さん じゃないですか?",
+  "passage_slug": "korewa-futabashojino-noharasan-janaidesuka",
+  "chunk": {
+    "id": 2,
+    "text": "双葉商事の",
+    "name": "双葉商事の",
+    "audio_url": "audio/korewa/futabashojino/chunk-futabashojino.mp3"
+  },
+  "prompt": "斧打巴小芝腦",
+  "instruction": "請讀出對應既日文",
+  "spoken_target": "双葉商事の",
+  "pages": [
+    {
+      "page": 1,
+      "kind": "sounding_mnemonic_prompt_and_record",
+      "prompt": "斧打巴小芝腦",
+      "instruction": "請讀出對應既日文"
+    }
+  ]
+}

@@ -828,6 +828,18 @@
       slug: 'asokossune-chotto-tsukuno-hayakattadesukane',
       chunkId: 1,
     },
+    'arewa-tashika-beigetsushojino': {
+      slug: 'iyaiya-kouiu-kotoni-hayasugirutte-kotowa-naizo',
+      chunkId: 1,
+    },
+    'korewa-futabashojino-noharasan-janaidesuka': {
+      slug: 'arewa-tashika-beigetsushojino',
+      chunkId: 1,
+    },
+    'ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide': {
+      slug: 'korewa-futabashojino-noharasan-janaidesuka',
+      chunkId: 1,
+    },
   };
 
   function admittedPracticeChunkIds(chunkIds, quizzesByChunk, getSlotState, now, followOn) {

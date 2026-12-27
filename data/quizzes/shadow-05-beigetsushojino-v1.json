@@ -1,0 +1,22 @@
+{
+  "quiz_id": "shadow-05-beigetsushojino-v1",
+  "objective": "tone_shadowing_05",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あれは 確か 米月商事の",
+  "chunk": {
+    "id": 3,
+    "text": "米月商事の"
+  },
+  "slides": [
+    {
+      "type": "audio_shadow",
+      "instruction": "請聽 0.5× 詞塊示範，然後開始錄音跟讀。",
+      "audio": "audio/arewa/beigetsushojino/chunk-beigetsushojino.mp3",
+      "rate": 0.5
+    }
+  ],
+  "feedback": {
+    "on_complete": "pass"
+  }
+}

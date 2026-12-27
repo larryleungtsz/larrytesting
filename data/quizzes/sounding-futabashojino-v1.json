@@ -1,0 +1,53 @@
+{
+  "quiz_id": "sounding-futabashojino-v1",
+  "objective": "pronunciation_sounding_select",
+  "q_number": "Q6",
+  "level": 1,
+  "variant": 1,
+  "sentence": "これは 双葉商事の 野原さん じゃないですか?",
+  "chunk": {
+    "id": 2,
+    "text": "双葉商事の"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/korewa/futabashojino/chunk-futabashojino.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "斧打巴小芝腦",
+      "distractors": [
+        "高梨畫"
+      ],
+      "shuffle": true
+    },
+    {
+      "type": "sounding_piece",
+      "pieces": [
+        "斧",
+        "打",
+        "巴",
+        "小",
+        "芝",
+        "腦"
+      ],
+      "options": [
+        "溫潤淺木長柄配拉絲亮銀弧形厚鋼刃嘅傳統伐木手工具。",
+        "寶藍色光滑圓角長方膠身配亮銀金屬防風蓋同滾輪嘅袖珍起火用具。",
+        "鮮紅配奶白車頂、雙層無字透明車窗同四輪嘅迷你載客大車模型。",
+        "深栗啡光面彎腰木琴身配四條細弦、腮托同長弓嘅迷你弓弦樂器。",
+        "鮮黃啞面三角形厚切乳製品塊，側面佈滿圓潤氣孔。",
+        "柔和粉紅陶瓷造、表面呈現立體彎曲溝回紋路嘅左右對稱圓拱形器官模型。"
+      ],
+      "shuffle": true
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

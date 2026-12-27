@@ -1,0 +1,101 @@
+{
+  "quiz_id": "q49-osasoide-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "chunk": {
+    "id": 6,
+    "text": "お誘いで",
+    "name": "お誘いで",
+    "roman": "osasoide",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/ohisashiburidesune/osasoide-combined.png",
+  "image_size": {
+    "width": 1344,
+    "height": 756
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "灰褐配純白羽毛、額頭帶鮮橙肉瘤同橘黃扁嘴嘅直立家禽陶瓷擺設。",
+      "sounding": "鵝",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 6.2,
+        "top": 55.7,
+        "width": 16.0,
+        "height": 37.4,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "原木雙圓蓋三幼柱、透明葫蘆玻璃入面流落金黃幼粒嘅計時器具。",
+      "sounding": "沙",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 24.8,
+        "top": 60.2,
+        "width": 11.1,
+        "height": 32.8,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "溫潤蜜糖啡木質半月背、下方整齊排列圓頭粗齒嘅日常理髮木具。",
+      "sounding": "梳",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 39.3,
+        "top": 71.0,
+        "width": 20.9,
+        "height": 20.9,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p4",
+      "order": 4,
+      "prompt": "湖水藍頭帶配亮銀金屬支架同厚實米白軟墊雙圓罩嘅頭戴式聽音裝置。",
+      "sounding": "耳",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 62.0,
+        "top": 58.6,
+        "width": 16.1,
+        "height": 35.3,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p5",
+      "order": 5,
+      "prompt": "淺木圓柄末端紮緊潔白純棉粗線穗、配深灰扣頭嘅清潔拖把。",
+      "sounding": "地",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 79.2,
+        "top": 50.4,
+        "width": 14.8,
+        "height": 43.3,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

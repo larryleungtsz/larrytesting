@@ -1,0 +1,248 @@
+{
+  "quiz_id": "q52-tareisanno-sounding-short-to-sounding-split-link-v1",
+  "objective": "sounding_short_to_sounding_split_link",
+  "q_number": "Q52",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "passage_slug": "ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide",
+  "chunk": {
+    "id": 5,
+    "text": "多礼賀さんの",
+    "name": "多礼賀さんの",
+    "roman": "tareisanno",
+    "show_on_question": false
+  },
+  "instruction": "左邊連去右邊",
+  "submit_label": "提交",
+  "extra_chunk_counts": [
+    1,
+    2
+  ],
+  "sampling": {
+    "always_include_required": true,
+    "draw_from": "same_sentence_only",
+    "never_draw": [],
+    "include_every_piece_of_drawn_chunk": true,
+    "shuffle_columns": "independent"
+  },
+  "grading": {
+    "grade_on_submit_only": true,
+    "require_all_connected": true,
+    "one_to_one": true,
+    "on_wrong": "mark_wrong_lines_and_name_left",
+    "reveal_correct_pairing": false,
+    "on_correct": "next_question"
+  },
+  "chunks": [
+    {
+      "id": "ohisashiburidesune",
+      "chunk": "お久しぶりですね",
+      "chunk_id": 1,
+      "required": false,
+      "never_draw": false,
+      "pieces": [
+        {
+          "id": "ohisashiburidesune-1",
+          "left": "烤至金黃色、表面佈滿整齊深方格凹紋嘅厚身方形西式甜餅。",
+          "right": "窩"
+        },
+        {
+          "id": "ohisashiburidesune-2",
+          "left": "光面天藍色鼓脹圓潤、底部綁住白色短細捲帶嘅輕盈漂浮玩具圓球。",
+          "right": "氣"
+        },
+        {
+          "id": "ohisashiburidesune-3",
+          "left": "流線型灰藍身軀配雪白肚腹、背上豎起高聳三角背鰭同半月尾鰭嘅海洋大型魚類陶瓷擺設。",
+          "right": "鯊"
+        },
+        {
+          "id": "ohisashiburidesune-4",
+          "left": "鮮紅飽滿心形果身、表面綴滿細小淡黃籽粒、頂端帶翠綠葉片花萼嘅新鮮漿果。",
+          "right": "士"
+        },
+        {
+          "id": "ohisashiburidesune-5",
+          "left": "盛喺純白細圓碟上、奶黃圓頂淋滿光亮深褐焦糖醬嘅滑溜甜品。",
+          "right": "布"
+        },
+        {
+          "id": "ohisashiburidesune-6",
+          "left": "淡黃帶微青表皮、上窄下圓配啡色短果蒂同一片鮮綠葉片嘅水潤果實。",
+          "right": "梨"
+        },
+        {
+          "id": "ohisashiburidesune-7",
+          "left": "經典鮮紅車身配銀灰車頂、頂部裝住空白長方白燈盒嘅迷你四門載客小車。",
+          "right": "的士"
+        },
+        {
+          "id": "ohisashiburidesune-8",
+          "left": "頭戴高聳黑色尖頂帽、身穿深紫長斗篷、雙手捧住亮紫圓球嘅迷你奇幻魔法公仔。",
+          "right": "女"
+        }
+      ]
+    },
+    {
+      "id": "batsudasan",
+      "chunk": "場津田さん",
+      "chunk_id": 2,
+      "required": false,
+      "never_draw": false,
+      "pieces": [
+        {
+          "id": "batsudasan-1",
+          "left": "酒紅配忌廉白雙層無字無牌號圓角車身配黑色橡膠車輪嘅迷你城市載客模型車。",
+          "right": "巴"
+        },
+        {
+          "id": "batsudasan-2",
+          "left": "粉紅光面陶瓷造、圓滾身軀配大圓扁鼻孔同豎起小耳仔嘅可愛農場四足小動物擺設。",
+          "right": "豬"
+        },
+        {
+          "id": "batsudasan-3",
+          "left": "光滑淺原木直柄配多圈交錯亮銀不鏽鋼金屬絲球頭嘅廚房手動攪拌用具。",
+          "right": "打"
+        },
+        {
+          "id": "batsudasan-4",
+          "left": "深紫光亮圓殼頂配翠綠厚萼葉，旁邊放住切開露雪白厚果瓣嘅熱帶圓果實。",
+          "right": "山"
+        }
+      ]
+    },
+    {
+      "id": "moshikashite",
+      "chunk": "もしかして",
+      "chunk_id": 3,
+      "required": false,
+      "never_draw": false,
+      "pieces": [
+        {
+          "id": "moshikashite-1",
+          "left": "天然淡黃竹管配飽滿白毫尖端微沾烏墨嘅粗身傳統書寫竹筆。",
+          "right": "毛"
+        },
+        {
+          "id": "moshikashite-2",
+          "left": "鮮紅飽滿心形果身、表面佈滿細小淺黃果籽配翠綠葉蒂嘅新鮮莓果。",
+          "right": "士"
+        },
+        {
+          "id": "moshikashite-3",
+          "left": "純白瓷杯連圓碟盛滿深啡奶泡漩渦熱飲、碟邊配三粒深啡烘焙豆。",
+          "right": "咖"
+        },
+        {
+          "id": "moshikashite-4",
+          "left": "光滑亮銀不鏽鋼橢圓弧形凹面配流線細長手柄嘅西式進食餐具。",
+          "right": "匙"
+        },
+        {
+          "id": "moshikashite-5",
+          "left": "深海軍藍橡膠分叉軟管盤起、配亮銀雙耳掛同圓形胸盤嘅醫用測音器。",
+          "right": "聽"
+        }
+      ]
+    },
+    {
+      "id": "sochiramo",
+      "chunk": "そちらも",
+      "chunk_id": 4,
+      "required": false,
+      "never_draw": false,
+      "pieces": [
+        {
+          "id": "sochiramo-1",
+          "left": "天然淺原木色、頂背微弧、下方排滿整齊細密直齒嘅光滑無字木製理髮排齒片。",
+          "right": "梳"
+        },
+        {
+          "id": "sochiramo-2",
+          "left": "鮮紅漆面、兩端帶亮銀金屬平頭嘅光滑無字U形馬蹄金屬塊。",
+          "right": "磁"
+        },
+        {
+          "id": "sochiramo-3",
+          "left": "亮銀金屬圓環邊框、啞黑波紋圓錐震膜配光滑黑圓頂中心嘅單體圓形發聲元件。",
+          "right": "喇"
+        },
+        {
+          "id": "sochiramo-4",
+          "left": "純色寶藍棉質帆布、圓頂配微彎硬質前簷、正面光滑無字無標誌嘅立體運動頭飾。",
+          "right": "帽"
+        }
+      ]
+    },
+    {
+      "id": "tareisanno",
+      "chunk": "多礼賀さんの",
+      "chunk_id": 5,
+      "required": true,
+      "never_draw": false,
+      "pieces": [
+        {
+          "id": "tareisanno-1",
+          "left": "五層漸收、配翹角深灰瓦簷同紅褐磚身嘅迷你中式古樓閣模型。",
+          "right": "塔"
+        },
+        {
+          "id": "tareisanno-2",
+          "left": "金黃帶淺褐細斑、上窄下圓配短褐果柄同鮮綠小葉嘅飽滿多汁鮮果。",
+          "right": "梨"
+        },
+        {
+          "id": "tareisanno-3",
+          "left": "純白圓耳瓷杯盛滿深褐熱飲，面層有奶白拉花，配白瓷小碟同幾粒深焙豆。",
+          "right": "咖"
+        },
+        {
+          "id": "tareisanno-4",
+          "left": "深翠綠陡峭斜坡頂住雪白尖峰、立喺圓石底盤上嘅立體地貌峰頂模型。",
+          "right": "山"
+        },
+        {
+          "id": "tareisanno-5",
+          "left": "粉紅光滑陶瓷造、左右對稱並刻滿彎曲圓潤溝紋嘅圓頂思維器官雕塑。",
+          "right": "腦"
+        }
+      ]
+    },
+    {
+      "id": "osasoide",
+      "chunk": "お誘いで",
+      "chunk_id": 6,
+      "required": false,
+      "never_draw": false,
+      "pieces": [
+        {
+          "id": "osasoide-1",
+          "left": "灰褐配純白羽毛、額頭帶鮮橙肉瘤同橘黃扁嘴嘅直立家禽陶瓷擺設。",
+          "right": "鵝"
+        },
+        {
+          "id": "osasoide-2",
+          "left": "原木雙圓蓋三幼柱、透明葫蘆玻璃入面流落金黃幼粒嘅計時器具。",
+          "right": "沙"
+        },
+        {
+          "id": "osasoide-3",
+          "left": "溫潤蜜糖啡木質半月背、下方整齊排列圓頭粗齒嘅日常理髮木具。",
+          "right": "梳"
+        },
+        {
+          "id": "osasoide-4",
+          "left": "湖水藍頭帶配亮銀金屬支架同厚實米白軟墊雙圓罩嘅頭戴式聽音裝置。",
+          "right": "耳"
+        },
+        {
+          "id": "osasoide-5",
+          "left": "淺木圓柄末端紮緊潔白純棉粗線穗、配深灰扣頭嘅清潔拖把。",
+          "right": "地"
+        }
+      ]
+    }
+  ]
+}

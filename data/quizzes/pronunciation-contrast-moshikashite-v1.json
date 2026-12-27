@@ -1,0 +1,98 @@
+{
+  "quiz_id": "pronunciation-contrast-moshikashite-v1",
+  "objective": "pronunciation_contrast",
+  "q_number": "Q33",
+  "revision": "classification-one-slide-v1",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "chunk": {
+    "id": 3,
+    "text": "もしかして",
+    "name": "もしかして"
+  },
+  "confirmed_reading_types": [
+    "男聲",
+    "女聲"
+  ],
+  "reading_type_pools": {
+    "男聲": {
+      "reading_type": "男聲",
+      "clips": [
+        {
+          "clip_id": "cut01_spacerock.mp3",
+          "passage_palace_url": "https://listen.style/p/space-rock-diner/ep30",
+          "sentence_name": "これってもしかしてさ、もう明けましておめでとうみたいな話？",
+          "youtube_video_id": "cut01_spacerock.mp3",
+          "file": "cut01_spacerock.mp3",
+          "url": "audio/ohisashiburidesune/q33/moshikashite/cut01_spacerock.mp3"
+        },
+        {
+          "clip_id": "cut02_takamiya.mp3",
+          "passage_palace_url": "https://listen.style/p/takamiya/gvs7y9er",
+          "sentence_name": "あー、なってないのかな、もしかしてこれ。",
+          "youtube_video_id": "cut02_takamiya.mp3",
+          "file": "cut02_takamiya.mp3",
+          "url": "audio/ohisashiburidesune/q33/moshikashite/cut02_takamiya.mp3"
+        },
+        {
+          "clip_id": "cut03_kounoubu.mp3",
+          "passage_palace_url": "https://listen.style/p/kounoubu/realhomeroom-level3-industrial-agriculture-high-school-2026",
+          "sentence_name": "もしかしてあれはマスボー様？",
+          "youtube_video_id": "cut03_kounoubu.mp3",
+          "file": "cut03_kounoubu.mp3",
+          "url": "audio/ohisashiburidesune/q33/moshikashite/cut03_kounoubu.mp3"
+        }
+      ]
+    },
+    "女聲": {
+      "reading_type": "女聲",
+      "clips": [
+        {
+          "clip_id": "cut04_ayano.mp3",
+          "passage_palace_url": "https://listen.style/p/ayano_zaitaku_hodohodo/wpozdqck",
+          "sentence_name": "思ったし、あれっと思ってて、マジでなんかもしかして病院行かなきゃいけないのかなって思ってたんだけど",
+          "youtube_video_id": "cut04_ayano.mp3",
+          "file": "cut04_ayano.mp3",
+          "url": "audio/ohisashiburidesune/q33/moshikashite/cut04_ayano.mp3"
+        },
+        {
+          "clip_id": "cut05_akikokoe.mp3",
+          "passage_palace_url": "https://listen.style/p/akikokoe/akiko-voice-diary-live-stream-2026-12-25",
+          "sentence_name": "でも画像は、静止画で出ている。もしかして。",
+          "youtube_video_id": "cut05_akikokoe.mp3",
+          "file": "cut05_akikokoe.mp3",
+          "url": "audio/ohisashiburidesune/q33/moshikashite/cut05_akikokoe.mp3"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "答啱！",
+    "slides": [
+      {
+        "id": "voice_gender",
+        "bins": [
+          {
+            "id": "male",
+            "label": "男聲"
+          },
+          {
+            "id": "female",
+            "label": "女聲"
+          }
+        ]
+      }
+    ],
+    "placements": {
+      "男聲": {
+        "voice_gender": "male"
+      },
+      "女聲": {
+        "voice_gender": "female"
+      }
+    }
+  }
+}

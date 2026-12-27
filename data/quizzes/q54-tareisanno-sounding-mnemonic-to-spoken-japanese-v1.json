@@ -1,0 +1,26 @@
+{
+  "quiz_id": "q54-tareisanno-sounding-mnemonic-to-spoken-japanese-v1",
+  "objective": "sounding_mnemonic_to_spoken_japanese",
+  "q_number": "Q54",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "passage_slug": "ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide",
+  "chunk": {
+    "id": 5,
+    "text": "多礼賀さんの",
+    "name": "多礼賀さんの",
+    "audio_url": "audio/ohisashiburidesune/tareisanno/chunk-tareisanno.mp3"
+  },
+  "prompt": "塔梨咖山腦",
+  "instruction": "請讀出對應既日文",
+  "spoken_target": "多礼賀さんの",
+  "pages": [
+    {
+      "page": 1,
+      "kind": "sounding_mnemonic_prompt_and_record",
+      "prompt": "塔梨咖山腦",
+      "instruction": "請讀出對應既日文"
+    }
+  ]
+}

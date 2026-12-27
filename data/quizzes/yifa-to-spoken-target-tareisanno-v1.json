@@ -1,0 +1,25 @@
+{
+  "quiz_id": "yifa-to-spoken-target-tareisanno-v1",
+  "objective": "yifa_to_spoken_target",
+  "q_number": "Q34",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "chunk": {
+    "id": 5,
+    "text": "多礼賀さんの",
+    "name": "多礼賀さんの",
+    "audio_url": "audio/ohisashiburidesune/tareisanno/chunk-tareisanno.mp3"
+  },
+  "yifa_short_name_pool": [
+    "多禮賀先生嘅"
+  ],
+  "confirmed_senses": [
+    {
+      "sense_id": "S1",
+      "yifa_short_name_pool": [
+        "多禮賀先生嘅"
+      ]
+    }
+  ]
+}

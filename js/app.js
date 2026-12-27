@@ -4,7 +4,7 @@
   }
   const list = document.getElementById('group-list');
   list.innerHTML = '';
-  const [groupsRes, manifestRes, semaiManifestRes, rojinoManifestRes, okuniManifestRes, chuushaManifestRes, kekkouManifestRes, hanareManifestRes, iikaManifestRes, minnaManifestRes, kyouwaManifestRes, tadanoManifestRes, bbqManifestRes, janaizoManifestRes, aruimiManifestRes, taisetsunaManifestRes, shoudanManifestRes, demoarundaManifestRes, nanoniManifestRes, tsureteManifestRes, doushitemoManifestRes, tsureteiketteManifestRes, urusakutenaManifestRes, asokossuneManifestRes, tsukunoManifestRes, hayakattadesukaneManifestRes, iyaiyaManifestRes, kouiuManifestRes, kotoniManifestRes, hayasugirutteManifestRes, kotowaManifestRes, naizoManifestRes] = await Promise.all([
+  const [groupsRes, manifestRes, semaiManifestRes, rojinoManifestRes, okuniManifestRes, chuushaManifestRes, kekkouManifestRes, hanareManifestRes, iikaManifestRes, minnaManifestRes, kyouwaManifestRes, tadanoManifestRes, bbqManifestRes, janaizoManifestRes, aruimiManifestRes, taisetsunaManifestRes, shoudanManifestRes, demoarundaManifestRes, nanoniManifestRes, tsureteManifestRes, doushitemoManifestRes, tsureteiketteManifestRes, urusakutenaManifestRes, asokossuneManifestRes, tsukunoManifestRes, hayakattadesukaneManifestRes, iyaiyaManifestRes, kouiuManifestRes, kotoniManifestRes, hayasugirutteManifestRes, kotowaManifestRes, naizoManifestRes, arewaManifestRes, tashikaManifestRes, beigetsushojinoManifestRes, korewaManifestRes, futabashojinoManifestRes, ohisashiburidesuneManifestRes, batsudasanManifestRes, moshikashiteManifestRes, sochiramoManifestRes, tareisannoManifestRes, osasoideManifestRes] = await Promise.all([
     fetch('data/groups.json'),
     fetch('data/manifest.json?v=20261223v2'),
     fetch('data/manifest-semai.json?v=20261223v2'),
@@ -37,6 +37,17 @@
     fetch('data/manifest-hayasugirutte.json?v=20261226later'),
     fetch('data/manifest-kotowa.json?v=20261226later'),
     fetch('data/manifest-naizo.json?v=20261226later'),
+    fetch('data/manifest-arewa.json?v=20261227three'),
+    fetch('data/manifest-tashika.json?v=20261227three'),
+    fetch('data/manifest-beigetsushojino.json?v=20261227three'),
+    fetch('data/manifest-korewa.json?v=20261227three'),
+    fetch('data/manifest-futabashojino.json?v=20261227three'),
+    fetch('data/manifest-ohisashiburidesune.json?v=20261227three'),
+    fetch('data/manifest-batsudasan.json?v=20261227three'),
+    fetch('data/manifest-moshikashite.json?v=20261227three'),
+    fetch('data/manifest-sochiramo.json?v=20261227three'),
+    fetch('data/manifest-tareisanno.json?v=20261227three'),
+    fetch('data/manifest-osasoide.json?v=20261227three'),
   ]);
   const groupsData = await groupsRes.json();
   const manifestsBySlug = {
@@ -86,6 +97,23 @@
       4: await hayasugirutteManifestRes.json(),
       5: await kotowaManifestRes.json(),
       6: await naizoManifestRes.json(),
+    },
+    'arewa-tashika-beigetsushojino': {
+      1: await arewaManifestRes.json(),
+      2: await tashikaManifestRes.json(),
+      3: await beigetsushojinoManifestRes.json(),
+    },
+    'korewa-futabashojino-noharasan-janaidesuka': {
+      1: await korewaManifestRes.json(),
+      2: await futabashojinoManifestRes.json(),
+    },
+    'ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide': {
+      1: await ohisashiburidesuneManifestRes.json(),
+      2: await batsudasanManifestRes.json(),
+      3: await moshikashiteManifestRes.json(),
+      4: await sochiramoManifestRes.json(),
+      5: await tareisannoManifestRes.json(),
+      6: await osasoideManifestRes.json(),
     },
   };
   if (typeof Progress.reconcileEnteredT1 === 'function') {

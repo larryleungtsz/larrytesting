@@ -62,6 +62,23 @@
         '5': 'data/manifest-kotowa.json?v=20261226later',
         '6': 'data/manifest-naizo.json?v=20261226later',
       },
+      'arewa-tashika-beigetsushojino': {
+        '1': 'data/manifest-arewa.json?v=20261227three',
+        '2': 'data/manifest-tashika.json?v=20261227three',
+        '3': 'data/manifest-beigetsushojino.json?v=20261227three',
+      },
+      'korewa-futabashojino-noharasan-janaidesuka': {
+        '1': 'data/manifest-korewa.json?v=20261227three',
+        '2': 'data/manifest-futabashojino.json?v=20261227three',
+      },
+      'ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide': {
+        '1': 'data/manifest-ohisashiburidesune.json?v=20261227three',
+        '2': 'data/manifest-batsudasan.json?v=20261227three',
+        '3': 'data/manifest-moshikashite.json?v=20261227three',
+        '4': 'data/manifest-sochiramo.json?v=20261227three',
+        '5': 'data/manifest-tareisanno.json?v=20261227three',
+        '6': 'data/manifest-osasoide.json?v=20261227three',
+      },
     };
     return maps[groupSlug] || null;
   }
@@ -109,6 +126,23 @@
       5: 'data/manifest-kotowa.json?v=20261226later',
       6: 'data/manifest-naizo.json?v=20261226later',
     },
+    'arewa-tashika-beigetsushojino': {
+      1: 'data/manifest-arewa.json?v=20261227three',
+      2: 'data/manifest-tashika.json?v=20261227three',
+      3: 'data/manifest-beigetsushojino.json?v=20261227three',
+    },
+    'korewa-futabashojino-noharasan-janaidesuka': {
+      1: 'data/manifest-korewa.json?v=20261227three',
+      2: 'data/manifest-futabashojino.json?v=20261227three',
+    },
+    'ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide': {
+      1: 'data/manifest-ohisashiburidesune.json?v=20261227three',
+      2: 'data/manifest-batsudasan.json?v=20261227three',
+      3: 'data/manifest-moshikashite.json?v=20261227three',
+      4: 'data/manifest-sochiramo.json?v=20261227three',
+      5: 'data/manifest-tareisanno.json?v=20261227three',
+      6: 'data/manifest-osasoide.json?v=20261227three',
+    },
   };
   const laterGroupPredecessor = {
     'taisetsuna-shoudan-nanoni': {
@@ -134,6 +168,24 @@
       slug: 'asokossune-chotto-tsukuno-hayakattadesukane',
       chunkId: 1,
       sentence: 'あそこっすね ちょっと 着くの 早かったですかね',
+    },
+    'arewa-tashika-beigetsushojino': {
+      url: 'data/manifest-iyaiya.json?v=20261226later',
+      slug: 'iyaiya-kouiu-kotoni-hayasugirutte-kotowa-naizo',
+      chunkId: 1,
+      sentence: 'いやいや こういう事に早すぎるって事はないぞ',
+    },
+    'korewa-futabashojino-noharasan-janaidesuka': {
+      url: 'data/manifest-arewa.json?v=20261227three',
+      slug: 'arewa-tashika-beigetsushojino',
+      chunkId: 1,
+      sentence: 'あれは 確か 米月商事の',
+    },
+    'ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide': {
+      url: 'data/manifest-korewa.json?v=20261227three',
+      slug: 'korewa-futabashojino-noharasan-janaidesuka',
+      chunkId: 1,
+      sentence: 'これは 双葉商事の 野原さん じゃないですか?',
     },
   };
   const laterGroup = !!laterGroupManifests[slug];
@@ -388,7 +440,11 @@
       return;
     }
     titleEl.textContent = practiceChunkLabel || '找不到 chunk';
-    metaEl.textContent = '呢個 chunk 未加入。上一個 chunk 做完 T1，再等 6 小時之後先可以開始。';
+    if (laterGroup && laterGroupPredecessor[slug] && practiceChunkId === laterChunkIds[0]) {
+      metaEl.textContent = '呢個 chunk 未加入。上一句第一個 chunk 做完 T1，再等 1 小時之後先可以開始。';
+    } else {
+      metaEl.textContent = '呢個 chunk 未加入。上一個 chunk 做完 T1，再等 6 小時之後先可以開始。';
+    }
     return;
   }
 

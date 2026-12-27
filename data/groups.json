@@ -213,6 +213,71 @@
           "text": "ないぞ"
         }
       ]
+    },
+    {
+      "slug": "arewa-tashika-beigetsushojino",
+      "title": "あれは 確か 米月商事の",
+      "sentence": "あれは 確か 米月商事の",
+      "chunks": [
+        {
+          "id": 1,
+          "text": "あれは"
+        },
+        {
+          "id": 2,
+          "text": "確か"
+        },
+        {
+          "id": 3,
+          "text": "米月商事の"
+        }
+      ]
+    },
+    {
+      "slug": "korewa-futabashojino-noharasan-janaidesuka",
+      "title": "これは 双葉商事の 野原さん じゃないですか?",
+      "sentence": "これは 双葉商事の 野原さん じゃないですか?",
+      "chunks": [
+        {
+          "id": 1,
+          "text": "これは"
+        },
+        {
+          "id": 2,
+          "text": "双葉商事の"
+        }
+      ]
+    },
+    {
+      "slug": "ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide",
+      "title": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+      "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+      "chunks": [
+        {
+          "id": 1,
+          "text": "お久しぶりですね"
+        },
+        {
+          "id": 2,
+          "text": "場津田さん"
+        },
+        {
+          "id": 3,
+          "text": "もしかして"
+        },
+        {
+          "id": 4,
+          "text": "そちらも"
+        },
+        {
+          "id": 5,
+          "text": "多礼賀さんの"
+        },
+        {
+          "id": 6,
+          "text": "お誘いで"
+        }
+      ]
     }
   ]
 }

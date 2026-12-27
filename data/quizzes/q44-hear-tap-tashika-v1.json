@@ -1,0 +1,65 @@
+{
+  "quiz_id": "q44-hear-tap-tashika-v1",
+  "q_number": "Q44",
+  "question_title": "聽到就撳",
+  "objective": "hear_and_tap",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あれは 確か 米月商事の",
+  "chunk": {
+    "id": 2,
+    "text": "確か",
+    "name": "確か"
+  },
+  "instruction": "聽到呢個字就要撳",
+  "target_writing": "確か",
+  "chunk_audio": "audio/arewa/tashika/chunk-tashika.mp3",
+  "draw_count": 2,
+  "rates": [
+    1,
+    0.5,
+    0.25
+  ],
+  "items": [
+    {
+      "n": 1,
+      "file": "audio/arewa/q44/tashika/clip01_zattoh.mp3",
+      "sentence": "TBSラジオのアフター6ジャンクションでもハロプロ総選挙っていうのが行われていて、それの確か10位とかやったかな。",
+      "mixed_sentence": "TBS電台嘅《After 6 Junction》入面都有搞一個早安家族總選舉，佢確か好似係排第10位左右㗎喎。",
+      "valid_file_start": 9.535,
+      "valid_file_end": 10.33
+    },
+    {
+      "n": 2,
+      "file": "audio/arewa/q44/tashika/clip02_kaidan.mp3",
+      "sentence": "で、イコラブって確か去年も話したんですけど、多分去年も当確って言われてたんですよね。",
+      "mixed_sentence": "跟住呢，=LOVE 確か上年都有講過嘅，大概上年都已經俾人話實入圍㗎啦。",
+      "valid_file_start": 1.445,
+      "valid_file_end": 2.185
+    },
+    {
+      "n": 3,
+      "file": "audio/arewa/q44/tashika/clip03_bookcatalyst.mp3",
+      "sentence": "じゃあ、何回か聞いていただいてるのかな。あ、えっとね、確かね、このね、ランキングが、えっと、全部の。",
+      "mixed_sentence": "咁即係佢應該聽過幾次啦啩。啊，嗯，確か呢，呢個排行榜係，嗯，全部嘅。",
+      "valid_file_start": 2.665,
+      "valid_file_end": 3.56
+    },
+    {
+      "n": 4,
+      "file": "audio/arewa/q44/tashika/clip04_shinrin.mp3",
+      "sentence": "で、最後は2023年、これは確かですね、えー、東京マラソンというのは一般抽選の後、一般抽選で外れた人は都民枠という。",
+      "mixed_sentence": "跟住最後係2023年，呢個確か呢，嗯，東京馬拉松係一般抽籤之後，一般抽籤落選嘅人有個叫做都民名額。",
+      "valid_file_start": 3.21,
+      "valid_file_end": 4.02
+    },
+    {
+      "n": 5,
+      "file": "audio/arewa/q44/tashika/clip05_taiwaclub.mp3",
+      "sentence": "多分、その2月の時にこの問いを出したのは、確か私だったと思います。",
+      "mixed_sentence": "大概嗰次二月提出呢條問題嘅，確か應該係我嚟㗎。",
+      "valid_file_start": 4.105,
+      "valid_file_end": 5.0
+    }
+  ]
+}

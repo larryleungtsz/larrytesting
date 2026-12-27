@@ -1,0 +1,101 @@
+{
+  "quiz_id": "q49-tareisanno-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "chunk": {
+    "id": 5,
+    "text": "多礼賀さんの",
+    "name": "多礼賀さんの",
+    "roman": "tareisanno",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/ohisashiburidesune/tareisanno-combined.png",
+  "image_size": {
+    "width": 1344,
+    "height": 756
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "五層漸收、配翹角深灰瓦簷同紅褐磚身嘅迷你中式古樓閣模型。",
+      "sounding": "塔",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 5.5,
+        "top": 51.5,
+        "width": 16.2,
+        "height": 43.3,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "金黃帶淺褐細斑、上窄下圓配短褐果柄同鮮綠小葉嘅飽滿多汁鮮果。",
+      "sounding": "梨",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 23.4,
+        "top": 61.8,
+        "width": 12.9,
+        "height": 32.6,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "純白圓耳瓷杯盛滿深褐熱飲，面層有奶白拉花，配白瓷小碟同幾粒深焙豆。",
+      "sounding": "咖",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 40.0,
+        "top": 70.5,
+        "width": 19.9,
+        "height": 25.9,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p4",
+      "order": 4,
+      "prompt": "深翠綠陡峭斜坡頂住雪白尖峰、立喺圓石底盤上嘅立體地貌峰頂模型。",
+      "sounding": "山",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 61.5,
+        "top": 68.1,
+        "width": 17.7,
+        "height": 26.6,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p5",
+      "order": 5,
+      "prompt": "粉紅光滑陶瓷造、左右對稱並刻滿彎曲圓潤溝紋嘅圓頂思維器官雕塑。",
+      "sounding": "腦",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 80.0,
+        "top": 71.6,
+        "width": 16.1,
+        "height": 22.8,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "quiz_id": "sounding-korewa-v1",
+  "objective": "pronunciation_sounding_select",
+  "q_number": "Q6",
+  "level": 1,
+  "variant": 1,
+  "sentence": "これは 双葉商事の 野原さん じゃないですか?",
+  "chunk": {
+    "id": 1,
+    "text": "これは"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/korewa/korewa/chunk-korewa.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "高梨畫",
+      "distractors": [
+        "斧打巴小芝腦"
+      ],
+      "shuffle": true
+    },
+    {
+      "type": "sounding_piece",
+      "pieces": [
+        "高",
+        "梨",
+        "畫"
+      ],
+      "options": [
+        "酒紅亮漆尖頭配纖幼細長鞋跟嘅單隻女裝鞋。",
+        "表皮金黃微帶淺綠、頂連深啡曲果蒂同翠綠小葉嘅水滴形飽滿鮮果。",
+        "迷你原木三角支架承托、深啡木框鑲住彩繪藍海白雲布面嘅桌上藝術立架。"
+      ],
+      "shuffle": true
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

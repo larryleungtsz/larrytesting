@@ -1,0 +1,86 @@
+{
+  "quiz_id": "q49-sochiramo-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "chunk": {
+    "id": 4,
+    "text": "そちらも",
+    "name": "そちらも",
+    "roman": "sochiramo",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/ohisashiburidesune/sochiramo-combined.png",
+  "image_size": {
+    "width": 1344,
+    "height": 756
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "天然淺原木色、頂背微弧、下方排滿整齊細密直齒嘅光滑無字木製理髮排齒片。",
+      "sounding": "梳",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 6.2,
+        "top": 72.9,
+        "width": 24.8,
+        "height": 19.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "鮮紅漆面、兩端帶亮銀金屬平頭嘅光滑無字U形馬蹄金屬塊。",
+      "sounding": "磁",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 34.6,
+        "top": 67.1,
+        "width": 14.8,
+        "height": 25.1,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "亮銀金屬圓環邊框、啞黑波紋圓錐震膜配光滑黑圓頂中心嘅單體圓形發聲元件。",
+      "sounding": "喇",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 52.5,
+        "top": 66.9,
+        "width": 17.1,
+        "height": 27.3,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p4",
+      "order": 4,
+      "prompt": "純色寶藍棉質帆布、圓頂配微彎硬質前簷、正面光滑無字無標誌嘅立體運動頭飾。",
+      "sounding": "帽",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 71.5,
+        "top": 65.6,
+        "width": 22.4,
+        "height": 29.9,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "quiz_id": "q52-korewa-sounding-short-to-sounding-split-link-v1",
+  "objective": "sounding_short_to_sounding_split_link",
+  "q_number": "Q52",
+  "level": 1,
+  "variant": 1,
+  "sentence": "これは 双葉商事の 野原さん じゃないですか?",
+  "passage_slug": "korewa-futabashojino-noharasan-janaidesuka",
+  "chunk": {
+    "id": 1,
+    "text": "これは",
+    "name": "これは",
+    "roman": "korewa",
+    "show_on_question": false
+  },
+  "instruction": "左邊連去右邊",
+  "submit_label": "提交",
+  "extra_chunk_counts": [
+    1,
+    2
+  ],
+  "sampling": {
+    "always_include_required": true,
+    "draw_from": "same_sentence_only",
+    "never_draw": [],
+    "include_every_piece_of_drawn_chunk": true,
+    "shuffle_columns": "independent"
+  },
+  "grading": {
+    "grade_on_submit_only": true,
+    "require_all_connected": true,
+    "one_to_one": true,
+    "on_wrong": "mark_wrong_lines_and_name_left",
+    "reveal_correct_pairing": false,
+    "on_correct": "next_question"
+  },
+  "chunks": [
+    {
+      "id": "korewa",
+      "chunk": "これは",
+      "chunk_id": 1,
+      "required": true,
+      "never_draw": false,
+      "pieces": [
+        {
+          "id": "korewa-1",
+          "left": "酒紅亮漆尖頭配纖幼細長鞋跟嘅單隻女裝鞋。",
+          "right": "高"
+        },
+        {
+          "id": "korewa-2",
+          "left": "表皮金黃微帶淺綠、頂連深啡曲果蒂同翠綠小葉嘅水滴形飽滿鮮果。",
+          "right": "梨"
+        },
+        {
+          "id": "korewa-3",
+          "left": "迷你原木三角支架承托、深啡木框鑲住彩繪藍海白雲布面嘅桌上藝術立架。",
+          "right": "畫"
+        }
+      ]
+    },
+    {
+      "id": "futabashojino",
+      "chunk": "双葉商事の",
+      "chunk_id": 2,
+      "required": false,
+      "never_draw": false,
+      "pieces": [
+        {
+          "id": "futabashojino-1",
+          "left": "溫潤淺木長柄配拉絲亮銀弧形厚鋼刃嘅傳統伐木手工具。",
+          "right": "斧"
+        },
+        {
+          "id": "futabashojino-2",
+          "left": "寶藍色光滑圓角長方膠身配亮銀金屬防風蓋同滾輪嘅袖珍起火用具。",
+          "right": "打"
+        },
+        {
+          "id": "futabashojino-3",
+          "left": "鮮紅配奶白車頂、雙層無字透明車窗同四輪嘅迷你載客大車模型。",
+          "right": "巴"
+        },
+        {
+          "id": "futabashojino-4",
+          "left": "深栗啡光面彎腰木琴身配四條細弦、腮托同長弓嘅迷你弓弦樂器。",
+          "right": "小"
+        },
+        {
+          "id": "futabashojino-5",
+          "left": "鮮黃啞面三角形厚切乳製品塊，側面佈滿圓潤氣孔。",
+          "right": "芝"
+        },
+        {
+          "id": "futabashojino-6",
+          "left": "柔和粉紅陶瓷造、表面呈現立體彎曲溝回紋路嘅左右對稱圓拱形器官模型。",
+          "right": "腦"
+        }
+      ]
+    }
+  ]
+}

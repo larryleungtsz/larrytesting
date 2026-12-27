@@ -1,0 +1,49 @@
+{
+  "quiz_id": "q53-tashika-sounding-object-description-to-sounding-split-v1",
+  "objective": "sounding_object_description_to_sounding_split",
+  "q_number": "Q53",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あれは 確か 米月商事の",
+  "passage_slug": "arewa-tashika-beigetsushojino",
+  "chunk": {
+    "id": 2,
+    "text": "確か",
+    "name": "確か",
+    "roman": "tashika",
+    "show_on_question": false
+  },
+  "correct": "打士咖",
+  "distractor_count": 2,
+  "distractor_pool": [
+    {
+      "chunk": "あれは",
+      "chunk_id": 1,
+      "text": "啞利畫"
+    },
+    {
+      "chunk": "米月商事の",
+      "chunk_id": 3,
+      "text": "啤鋸豬梳芝腦"
+    }
+  ],
+  "slides": [
+    {
+      "slide": 1,
+      "type": "sounding_object_description",
+      "instruction": "",
+      "text": "掀開頂蓋嘅拉絲銀色翻蓋點火用具、飽滿鮮紅綠蒂心形鮮果，同白瓷碟杯深褐心形拉花熱飲配三粒深焙豆粒，由左至右排喺前方桌面。",
+      "button": "已經記好"
+    },
+    {
+      "slide": 2,
+      "type": "sounding_split_choice",
+      "instruction": "揀番啱既諧音",
+      "correct": "打士咖",
+      "choice_count": 4,
+      "distractor_count": 3,
+      "shuffle": true,
+      "fail_message": "唔啱"
+    }
+  ]
+}

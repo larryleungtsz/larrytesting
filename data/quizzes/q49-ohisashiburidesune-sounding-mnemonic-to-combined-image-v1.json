@@ -1,0 +1,146 @@
+{
+  "quiz_id": "q49-ohisashiburidesune-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "chunk": {
+    "id": 1,
+    "text": "お久しぶりですね",
+    "name": "お久しぶりですね",
+    "roman": "ohisashiburidesune",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/ohisashiburidesune/ohisashiburidesune-combined.png",
+  "image_size": {
+    "width": 1344,
+    "height": 756
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "烤至金黃色、表面佈滿整齊深方格凹紋嘅厚身方形西式甜餅。",
+      "sounding": "窩",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 3.3,
+        "top": 71.3,
+        "width": 12.5,
+        "height": 22.9,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "光面天藍色鼓脹圓潤、底部綁住白色短細捲帶嘅輕盈漂浮玩具圓球。",
+      "sounding": "氣",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 15.8,
+        "top": 70.6,
+        "width": 10.0,
+        "height": 22.8,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "流線型灰藍身軀配雪白肚腹、背上豎起高聳三角背鰭同半月尾鰭嘅海洋大型魚類陶瓷擺設。",
+      "sounding": "鯊",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 25.6,
+        "top": 75.8,
+        "width": 16.6,
+        "height": 17.6,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p4",
+      "order": 4,
+      "prompt": "鮮紅飽滿心形果身、表面綴滿細小淡黃籽粒、頂端帶翠綠葉片花萼嘅新鮮漿果。",
+      "sounding": "士",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 42.3,
+        "top": 75.4,
+        "width": 9.2,
+        "height": 17.9,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p5",
+      "order": 5,
+      "prompt": "盛喺純白細圓碟上、奶黃圓頂淋滿光亮深褐焦糖醬嘅滑溜甜品。",
+      "sounding": "布",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 51.0,
+        "top": 77.6,
+        "width": 12.9,
+        "height": 16.4,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p6",
+      "order": 6,
+      "prompt": "淡黃帶微青表皮、上窄下圓配啡色短果蒂同一片鮮綠葉片嘅水潤果實。",
+      "sounding": "梨",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 63.8,
+        "top": 71.3,
+        "width": 8.7,
+        "height": 22.2,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p7",
+      "order": 7,
+      "prompt": "經典鮮紅車身配銀灰車頂、頂部裝住空白長方白燈盒嘅迷你四門載客小車。",
+      "sounding": "的士",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 72.5,
+        "top": 76.6,
+        "width": 16.5,
+        "height": 17.6,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p8",
+      "order": 8,
+      "prompt": "頭戴高聳黑色尖頂帽、身穿深紫長斗篷、雙手捧住亮紫圓球嘅迷你奇幻魔法公仔。",
+      "sounding": "女",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 88.7,
+        "top": 71.0,
+        "width": 7.7,
+        "height": 22.2,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

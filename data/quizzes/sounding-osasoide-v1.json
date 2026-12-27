@@ -1,0 +1,55 @@
+{
+  "quiz_id": "sounding-osasoide-v1",
+  "objective": "pronunciation_sounding_select",
+  "q_number": "Q6",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "chunk": {
+    "id": 6,
+    "text": "お誘いで"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/ohisashiburidesune/osasoide/chunk-osasoide.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "鵝沙梳耳地",
+      "distractors": [
+        "窩氣鯊士布梨的士女",
+        "巴豬打山",
+        "毛士咖匙聽",
+        "梳磁喇帽",
+        "塔梨咖山腦"
+      ],
+      "shuffle": true
+    },
+    {
+      "type": "sounding_piece",
+      "pieces": [
+        "鵝",
+        "沙",
+        "梳",
+        "耳",
+        "地"
+      ],
+      "options": [
+        "灰褐配純白羽毛、額頭帶鮮橙肉瘤同橘黃扁嘴嘅直立家禽陶瓷擺設。",
+        "原木雙圓蓋三幼柱、透明葫蘆玻璃入面流落金黃幼粒嘅計時器具。",
+        "溫潤蜜糖啡木質半月背、下方整齊排列圓頭粗齒嘅日常理髮木具。",
+        "湖水藍頭帶配亮銀金屬支架同厚實米白軟墊雙圓罩嘅頭戴式聽音裝置。",
+        "淺木圓柄末端紮緊潔白純棉粗線穗、配深灰扣頭嘅清潔拖把。"
+      ],
+      "shuffle": true
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

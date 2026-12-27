@@ -1,0 +1,28 @@
+{
+  "quiz_id": "example-listen-tareisanno-v1",
+  "objective": "example_sentences_listening",
+  "q_number": "Q10",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "chunk": {
+    "id": 5,
+    "text": "多礼賀さんの"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽例句。",
+      "audio": "audio/ohisashiburidesune/q10/tareisanno-L1-L2-L3.mp3",
+      "self_check": true,
+      "l1": "1. 今朝收到多禮賀先生嘅電郵，話下個禮拜二要開會。\n2. 唔該幫我將呢份文件放喺多禮賀先生嘅枱面呀。\n3. 呢個計劃可以咁快傾掂，多得晒多禮賀先生嘅介紹呀。",
+      "gloss": "1. 今朝收到多禮賀先生嘅電郵，話下個禮拜二要開會。\n2. 唔該幫我將呢份文件放喺多禮賀先生嘅枱面呀。\n3. 呢個計劃可以咁快傾掂，多得晒多禮賀先生嘅介紹呀。"
+    }
+  ],
+  "feedback": {
+    "on_tick": "pass",
+    "on_cross": "retry"
+  },
+  "example_l1": "1. 今朝收到多禮賀先生嘅電郵，話下個禮拜二要開會。\n2. 唔該幫我將呢份文件放喺多禮賀先生嘅枱面呀。\n3. 呢個計劃可以咁快傾掂，多得晒多禮賀先生嘅介紹呀。",
+  "example_sentences": "1. 今朝、多礼賀さんのメールが届いて、来週の火曜日に会議があるって。\n2. すみません、この書類を多礼賀さんの机の上に置いておいてくれますか。\n3. この企画がこんなに早く決まったのは、多礼賀さんの紹介のおかげだよ。"
+}

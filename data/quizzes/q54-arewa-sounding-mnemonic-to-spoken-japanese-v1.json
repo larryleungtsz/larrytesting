@@ -1,0 +1,26 @@
+{
+  "quiz_id": "q54-arewa-sounding-mnemonic-to-spoken-japanese-v1",
+  "objective": "sounding_mnemonic_to_spoken_japanese",
+  "q_number": "Q54",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あれは 確か 米月商事の",
+  "passage_slug": "arewa-tashika-beigetsushojino",
+  "chunk": {
+    "id": 1,
+    "text": "あれは",
+    "name": "あれは",
+    "audio_url": "audio/arewa/arewa/chunk-arewa.mp3"
+  },
+  "prompt": "啞利畫",
+  "instruction": "請讀出對應既日文",
+  "spoken_target": "あれは",
+  "pages": [
+    {
+      "page": 1,
+      "kind": "sounding_mnemonic_prompt_and_record",
+      "prompt": "啞利畫",
+      "instruction": "請讀出對應既日文"
+    }
+  ]
+}

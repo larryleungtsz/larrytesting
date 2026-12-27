@@ -1,0 +1,91 @@
+{
+  "quiz_id": "q56-beigetsushojino-listen-sounding-pieces-combined-image-v1",
+  "objective": "listen_sounding_pieces_combined_image",
+  "q_number": "Q56",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あれは 確か 米月商事の",
+  "passage_slug": "arewa-tashika-beigetsushojino",
+  "chunk": {
+    "id": 3,
+    "text": "米月商事の",
+    "name": "米月商事の",
+    "roman": "beigetsushojino",
+    "show_on_question": false
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/arewa/beigetsushojino/chunk-beigetsushojino.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "slide": 2,
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "啤鋸豬梳芝腦",
+      "distractors": [
+        "啞利畫",
+        "打士咖"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 3,
+      "type": "sounding_piece",
+      "pieces": [
+        "啤",
+        "鋸",
+        "豬",
+        "梳",
+        "芝",
+        "腦"
+      ],
+      "options": [
+        "厚身透明玻璃帶柄大杯，入面盛滿琥珀金黃氣泡飲品並浮住厚厚潔白泡沫。",
+        "紅啡原木握手配亮銀長條細密尖齒薄鋼片嘅木工手拉切割工具。",
+        "粉紅光面陶瓷造、圓扁鼻頭配短胖身軀同微翹捲尾嘅農場四足小動物擺設。",
+        "湖水藍光面樹脂造、弧形光滑背脊排滿均勻圓頭直齒嘅日常理髮用具。",
+        "鮮明鵝黃色、切面滿佈大小光滑圓孔嘅厚身三角形西式乳製品切塊。",
+        "啞面淺珊瑚粉雙瓣立體教學模型，表面佈滿對稱波浪溝紋並架喺深藍圓座上。"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 4,
+      "type": "select_image",
+      "instruction": "揀啱圖",
+      "correct": "images/arewa/beigetsushojino-combined.png",
+      "distractors": [
+        "images/aruimi/aruimi-combined.png",
+        "images/aruimi/taisetsuna-combined.png",
+        "images/aruimi/shoudan-combined.png",
+        "images/aruimi/demoarunda-combined.png",
+        "images/nanoni/nanoni-combined.png",
+        "images/nanoni/tsuretekichattansuka-combined.png",
+        "images/bbq/iika-combined.png",
+        "images/bbq/minna-combined.png",
+        "images/bbq/kyouwa-combined.png",
+        "images/chuusha/chuushajou-kara-combined.png",
+        "images/chuusha/kekkou-combined.png",
+        "images/iyaiya/iyaiya-combined.png",
+        "images/iyaiya/kouiu-combined.png",
+        "images/iyaiya/kotoni-combined.png",
+        "images/iyaiya/hayasugirutte-combined.png",
+        "images/iyaiya/kotowa-combined.png",
+        "images/iyaiya/naizo-combined.png",
+        "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/goku-combined-v1.jpeg",
+        "images/arewa/arewa-combined.png",
+        "images/arewa/tashika-combined.png"
+      ],
+      "shuffle": true,
+      "submit_button": false
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

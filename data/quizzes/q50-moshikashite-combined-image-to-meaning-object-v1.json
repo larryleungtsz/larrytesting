@@ -1,0 +1,262 @@
+{
+  "quiz_id": "q50-moshikashite-combined-image-to-meaning-object-v1",
+  "objective": "combined_image_to_meaning_object",
+  "q_number": "Q50",
+  "title": "combined image → 意思物件",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "chunk": {
+    "id": 3,
+    "text": "もしかして",
+    "name": "もしかして",
+    "roman": "moshikashite",
+    "show_on_question": false
+  },
+  "instruction": "請撳相關嘅概念",
+  "slides": [
+    {
+      "slide": 1,
+      "type": "palace_hotspot_preview",
+      "instruction": "",
+      "instruction_shown": false,
+      "image": "images/ohisashiburidesune/moshikashite-combined.png",
+      "show_hotspot": true,
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            41.8,
+            6.2
+          ],
+          [
+            44.2,
+            6.2
+          ],
+          [
+            46.2,
+            9.2
+          ],
+          [
+            46.8,
+            12.6
+          ],
+          [
+            45.6,
+            14.5
+          ],
+          [
+            45.5,
+            18.8
+          ],
+          [
+            46.3,
+            22.8
+          ],
+          [
+            47.6,
+            22.2
+          ],
+          [
+            49.5,
+            22.6
+          ],
+          [
+            49.9,
+            25.8
+          ],
+          [
+            48.4,
+            29.0
+          ],
+          [
+            46.0,
+            29.8
+          ],
+          [
+            43.8,
+            32.8
+          ],
+          [
+            43.8,
+            41.2
+          ],
+          [
+            49.3,
+            41.2
+          ],
+          [
+            51.9,
+            31.0
+          ],
+          [
+            67.8,
+            33.8
+          ],
+          [
+            65.7,
+            44.6
+          ],
+          [
+            68.8,
+            47.0
+          ],
+          [
+            70.2,
+            51.2
+          ],
+          [
+            70.1,
+            57.6
+          ],
+          [
+            68.0,
+            61.6
+          ],
+          [
+            63.5,
+            64.6
+          ],
+          [
+            56.0,
+            66.6
+          ],
+          [
+            48.0,
+            67.0
+          ],
+          [
+            40.0,
+            65.8
+          ],
+          [
+            33.8,
+            63.2
+          ],
+          [
+            30.2,
+            59.5
+          ],
+          [
+            29.8,
+            51.8
+          ],
+          [
+            31.2,
+            47.0
+          ],
+          [
+            35.7,
+            43.8
+          ],
+          [
+            35.9,
+            41.4
+          ],
+          [
+            34.4,
+            39.2
+          ],
+          [
+            35.9,
+            24.0
+          ],
+          [
+            36.3,
+            16.5
+          ],
+          [
+            39.2,
+            13.0
+          ],
+          [
+            40.3,
+            11.2
+          ],
+          [
+            40.4,
+            8.2
+          ]
+        ]
+      },
+      "button": "已記住張圖"
+    },
+    {
+      "slide": 2,
+      "type": "concept_bubbles",
+      "instruction": "請撳相關嘅概念",
+      "shuffle": true,
+      "bubbles": [
+        {
+          "id": "b1",
+          "text": "淺橡木圓形低座上嘅卡其長乾濕褸格仔帽小人",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "もしかして",
+          "source_chunk_id": 3
+        },
+        {
+          "id": "b2",
+          "text": "小人微傾前眉頭輕挑、右手舉起黃銅圓框放大鏡",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "もしかして",
+          "source_chunk_id": 3
+        },
+        {
+          "id": "b3",
+          "text": "小人左手屈起並豎起食指輕抵下巴",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "もしかして",
+          "source_chunk_id": 3
+        },
+        {
+          "id": "b4",
+          "text": "右邊米白方形瓷磚正中印住一隻深啡色泥鞋印",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "もしかして",
+          "source_chunk_id": 3
+        },
+        {
+          "id": "d1",
+          "text": "楓木座後方立住金沙幾乎漏到底部嘅復古銅框大沙漏，前方一對笑容燦爛嘅男女小人前傾緊握對方雙手。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d2",
+          "text": "灰藍石座上眼鏡西裝男小人微笑鞠躬雙手遞出全白卡片，旁有四格翠綠梯田同水上深啡木小碼頭。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d3",
+          "text": "胡桃木橢圓座上灰西裝小人拎住酒紅火漆信封伸手示意對面，對面駝色西裝小人亦舉起同款信封。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d4",
+          "text": "墨綠雲石座上駝色西裝銀髮紳士右手扶住五層紅金大花球禮盒、左手高舉純金圓印章並以金絲帶相連。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d5",
+          "text": "胡桃木橢圓座上，米白衫小人雙手捧住拆開嘅紅漆信封步入，深藍西裝小人喺茶几旁伸出右手微笑迎入。",
+          "correct": false,
+          "role": "distractor"
+        }
+      ],
+      "correct_texts": [
+        "淺橡木圓形低座上嘅卡其長乾濕褸格仔帽小人",
+        "小人微傾前眉頭輕挑、右手舉起黃銅圓框放大鏡",
+        "小人左手屈起並豎起食指輕抵下巴",
+        "右邊米白方形瓷磚正中印住一隻深啡色泥鞋印"
+      ]
+    }
+  ]
+}

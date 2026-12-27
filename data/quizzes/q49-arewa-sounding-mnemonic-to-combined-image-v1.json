@@ -1,0 +1,71 @@
+{
+  "quiz_id": "q49-arewa-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あれは 確か 米月商事の",
+  "chunk": {
+    "id": 1,
+    "text": "あれは",
+    "name": "あれは",
+    "roman": "arewa",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/arewa/arewa-combined.png",
+  "image_size": {
+    "width": 1344,
+    "height": 756
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "霧面湖水藍防滑包膠六角形手握健身負重棒，切面光滑無數字無字。",
+      "sounding": "啞",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 10.1,
+        "top": 62.3,
+        "width": 23.7,
+        "height": 27.8,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "直身亮面大紅配燙金雲紋邊框同微弧金邊折蓋嘅無字直立紙封套。",
+      "sounding": "利",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 43.3,
+        "top": 55.4,
+        "width": 13.5,
+        "height": 35.7,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "淺原木三角斜撐桌面支架，托住塗滿藍天白雲青翠山丘嘅細幅無字帆布。",
+      "sounding": "畫",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 70.7,
+        "top": 55.4,
+        "width": 15.0,
+        "height": 36.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "quiz_id": "sounding-beigetsushojino-v1",
+  "objective": "pronunciation_sounding_select",
+  "q_number": "Q6",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あれは 確か 米月商事の",
+  "chunk": {
+    "id": 3,
+    "text": "米月商事の"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/arewa/beigetsushojino/chunk-beigetsushojino.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "啤鋸豬梳芝腦",
+      "distractors": [
+        "啞利畫",
+        "打士咖"
+      ],
+      "shuffle": true
+    },
+    {
+      "type": "sounding_piece",
+      "pieces": [
+        "啤",
+        "鋸",
+        "豬",
+        "梳",
+        "芝",
+        "腦"
+      ],
+      "options": [
+        "厚身透明玻璃帶柄大杯，入面盛滿琥珀金黃氣泡飲品並浮住厚厚潔白泡沫。",
+        "紅啡原木握手配亮銀長條細密尖齒薄鋼片嘅木工手拉切割工具。",
+        "粉紅光面陶瓷造、圓扁鼻頭配短胖身軀同微翹捲尾嘅農場四足小動物擺設。",
+        "湖水藍光面樹脂造、弧形光滑背脊排滿均勻圓頭直齒嘅日常理髮用具。",
+        "鮮明鵝黃色、切面滿佈大小光滑圓孔嘅厚身三角形西式乳製品切塊。",
+        "啞面淺珊瑚粉雙瓣立體教學模型，表面佈滿對稱波浪溝紋並架喺深藍圓座上。"
+      ],
+      "shuffle": true
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

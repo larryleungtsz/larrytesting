@@ -1,0 +1,198 @@
+{
+  "quiz_id": "q50-futabashojino-combined-image-to-meaning-object-v1",
+  "objective": "combined_image_to_meaning_object",
+  "q_number": "Q50",
+  "title": "combined image → 意思物件",
+  "level": 1,
+  "variant": 1,
+  "sentence": "これは 双葉商事の 野原さん じゃないですか?",
+  "chunk": {
+    "id": 2,
+    "text": "双葉商事の",
+    "name": "双葉商事の",
+    "roman": "futabashojino",
+    "show_on_question": false
+  },
+  "instruction": "請撳相關嘅概念",
+  "slides": [
+    {
+      "slide": 1,
+      "type": "palace_hotspot_preview",
+      "instruction": "",
+      "instruction_shown": false,
+      "image": "images/korewa/futabashojino-combined.png",
+      "show_hotspot": true,
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            51.9,
+            7.4
+          ],
+          [
+            59.0,
+            10.6
+          ],
+          [
+            58.9,
+            32.4
+          ],
+          [
+            60.9,
+            32.5
+          ],
+          [
+            61.3,
+            30.0
+          ],
+          [
+            63.4,
+            29.9
+          ],
+          [
+            64.2,
+            31.3
+          ],
+          [
+            64.1,
+            35.2
+          ],
+          [
+            65.5,
+            36.5
+          ],
+          [
+            65.8,
+            43.8
+          ],
+          [
+            67.0,
+            44.0
+          ],
+          [
+            67.5,
+            45.5
+          ],
+          [
+            69.1,
+            45.4
+          ],
+          [
+            69.6,
+            46.2
+          ],
+          [
+            69.6,
+            67.6
+          ],
+          [
+            30.9,
+            67.6
+          ],
+          [
+            30.6,
+            61.0
+          ],
+          [
+            31.2,
+            58.9
+          ],
+          [
+            31.2,
+            55.7
+          ],
+          [
+            32.3,
+            53.7
+          ],
+          [
+            32.1,
+            50.5
+          ],
+          [
+            32.8,
+            46.2
+          ],
+          [
+            34.0,
+            44.8
+          ],
+          [
+            35.4,
+            45.2
+          ],
+          [
+            35.5,
+            41.1
+          ],
+          [
+            39.3,
+            40.3
+          ],
+          [
+            40.6,
+            41.3
+          ],
+          [
+            40.5,
+            10.2
+          ]
+        ]
+      },
+      "button": "已記住張圖"
+    },
+    {
+      "slide": 2,
+      "type": "concept_bubbles",
+      "instruction": "請撳相關嘅概念",
+      "shuffle": true,
+      "bubbles": [
+        {
+          "id": "b1",
+          "text": "門頂鑲住鮮翠綠雙葉雕塑嘅深藍玻璃大廈",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "双葉商事の",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "b2",
+          "text": "大廈側邊疊放紅藍黃三隻無字迷你貨櫃箱",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "双葉商事の",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "b3",
+          "text": "著炭灰西裝配紅領呔左手提公事包嘅男小人",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "双葉商事の",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "b4",
+          "text": "男小人右手舉起印住同款雙葉嘅純白證件牌",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "双葉商事の",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "d1",
+          "text": "淺橡木圓座上湖水綠針織衫女小人睜眼張口雙手捧臉驚喜前傾，對面駝色風衣男小人轉身微笑揮手。",
+          "correct": false,
+          "role": "distractor"
+        }
+      ],
+      "correct_texts": [
+        "門頂鑲住鮮翠綠雙葉雕塑嘅深藍玻璃大廈",
+        "大廈側邊疊放紅藍黃三隻無字迷你貨櫃箱",
+        "著炭灰西裝配紅領呔左手提公事包嘅男小人",
+        "男小人右手舉起印住同款雙葉嘅純白證件牌"
+      ]
+    }
+  ]
+}

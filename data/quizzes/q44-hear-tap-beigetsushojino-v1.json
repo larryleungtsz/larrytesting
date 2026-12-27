@@ -1,0 +1,65 @@
+{
+  "quiz_id": "q44-hear-tap-beigetsushojino-v1",
+  "q_number": "Q44",
+  "question_title": "聽到就撳",
+  "objective": "hear_and_tap",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あれは 確か 米月商事の",
+  "chunk": {
+    "id": 3,
+    "text": "米月商事の",
+    "name": "米月商事の"
+  },
+  "instruction": "聽到呢個字就要撳",
+  "target_writing": "米月商事の",
+  "chunk_audio": "audio/arewa/beigetsushojino/chunk-beigetsushojino.mp3",
+  "draw_count": 2,
+  "rates": [
+    1,
+    0.5,
+    0.25
+  ],
+  "items": [
+    {
+      "n": 1,
+      "file": "audio/arewa/q44/beigetsushojino/clip01_shinchan943_hiroshi_0118.mp3",
+      "sentence": "あれは確か、米月商事の……",
+      "mixed_sentence": "嗰個如果我冇記錯，係米月商事の……",
+      "valid_file_start": 0.96,
+      "valid_file_end": 2.68
+    },
+    {
+      "n": 2,
+      "file": "audio/arewa/q44/beigetsushojino/clip02_shinchan943_batsuda_0228.mp3",
+      "sentence": "よしっと。米月商事、着火完了！",
+      "mixed_sentence": "好嘞！米月商事，生火完成！",
+      "valid_file_start": 1.1,
+      "valid_file_end": 2.43
+    },
+    {
+      "n": 3,
+      "file": "audio/arewa/q44/beigetsushojino/clip03_shinchan943_batsuda_0632.mp3",
+      "sentence": "米月商事、焼き上がりました！",
+      "mixed_sentence": "米月商事，燒好晒啦！",
+      "valid_file_start": 0.06,
+      "valid_file_end": 1.47
+    },
+    {
+      "n": 4,
+      "file": "audio/arewa/q44/beigetsushojino/clip04_shinchan943_tarega_0654.mp3",
+      "sentence": "うん。まずは米月商事。",
+      "mixed_sentence": "嗯，首先係米月商事。",
+      "valid_file_start": 1.22,
+      "valid_file_end": 2.32
+    },
+    {
+      "n": 5,
+      "file": "audio/arewa/q44/beigetsushojino/clip05_shinchan943_tarega_0816.mp3",
+      "sentence": "今度のプロジェクトは、双葉商事と米月商事、両方に手伝ってもらおう！",
+      "mixed_sentence": "今次個項目，就搵双葉商事同米月商事兩邊一齊幫手啦！",
+      "valid_file_start": 2.6,
+      "valid_file_end": 3.96
+    }
+  ]
+}

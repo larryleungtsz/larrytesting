@@ -1,0 +1,24 @@
+{
+  "quiz_id": "q39-cloze-speak-chunk-sochiramo-v1",
+  "objective": "cloze_speak_chunk",
+  "q_number": "Q39",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "cloze_sentence": "聽日個商務會議，唔知___會唔會派代表出席呢？",
+  "spoken_target": "そちらも",
+  "chunk": {
+    "id": 4,
+    "text": "そちらも",
+    "name": "そちらも",
+    "audio_url": "audio/ohisashiburidesune/sochiramo/chunk-sochiramo.mp3"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "kind": "cloze_prompt_and_record",
+      "cloze_sentence": "聽日個商務會議，唔知___會唔會派代表出席呢？",
+      "instruction": "請讀出上面空位嘅日文"
+    }
+  ]
+}

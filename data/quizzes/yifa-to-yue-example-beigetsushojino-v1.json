@@ -1,0 +1,182 @@
+{
+  "quiz_id": "yifa-to-yue-example-beigetsushojino-v1",
+  "objective": "yifa_to_yue_example",
+  "q_number": "Q36",
+  "question_title": "譯法 → 揀返廣東話例子",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あれは 確か 米月商事の",
+  "chunk": {
+    "id": 3,
+    "text": "米月商事の",
+    "name": "米月商事の"
+  },
+  "item_spec": {
+    "prompt": "以下邊句例子啱",
+    "learner_facing_prompt": "以下邊句例子啱",
+    "grading": {
+      "on_fail_message": "情況不對",
+      "on_fail_allow_retry": true,
+      "on_fail_do_not_reveal_answers": true
+    }
+  },
+  "pages": [
+    {
+      "sense": "S1",
+      "sense_title": "米月商事の",
+      "tid": "S1-T1",
+      "yifa_short": "米月商事嘅",
+      "label": "譯法",
+      "correct_pool": [
+        {
+          "id": "E1",
+          "original_yue": "啱啱喺會議室門口遞卡片畀我嗰位男士，原來係米月商事嘅部長。",
+          "cleaned_yue": "啱啱喺會議室門口遞卡片畀我嗰位男士，原來係部長。",
+          "display_yue": "啱啱喺會議室門口遞卡片畀我嗰位男士，原來係____部長。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "米月商事嘅",
+          "blank_match_short": "米月商事嘅",
+          "blank_mode": "literal",
+          "display_note": null
+        },
+        {
+          "id": "E2",
+          "original_yue": "聽日下晝兩點過嚟開會傾合作嘅，係米月商事嘅負責人。",
+          "cleaned_yue": "聽日下晝兩點過嚟開會傾合作嘅，係負責人。",
+          "display_yue": "聽日下晝兩點過嚟開會傾合作嘅，係____負責人。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "米月商事嘅",
+          "blank_match_short": "米月商事嘅",
+          "blank_mode": "literal",
+          "display_note": null
+        },
+        {
+          "id": "E3",
+          "original_yue": "今朝速遞送嚟嗰本新目錄入面，印住好多米月商事嘅新產品。",
+          "cleaned_yue": "今朝速遞送嚟嗰本新目錄入面，印住好多新產品。",
+          "display_yue": "今朝速遞送嚟嗰本新目錄入面，印住好多____新產品。",
+          "display_status": "ok",
+          "blank_occurrences": 1,
+          "blank_short": "米月商事嘅",
+          "blank_match_short": "米月商事嘅",
+          "blank_mode": "literal",
+          "display_note": null
+        }
+      ],
+      "correct_answers_selection": {
+        "method": "runtime_random_draw",
+        "draw_min": 1,
+        "draw_max": 3,
+        "draw_range": [
+          1,
+          2,
+          3
+        ],
+        "from_pool_size": 3,
+        "locked": false
+      },
+      "distractors": [
+        {
+          "cleaned_yue": "你睇對面山坡上面棟白色建築物，好似係新起嘅天文館。",
+          "original_yue": "你睇對面山坡上面棟白色建築物，嗰個好似係新起嘅天文館。",
+          "display_yue": "你睇對面山坡上面棟白色建築物，____好似係新起嘅天文館。",
+          "source_chunk": "あれは",
+          "source_yifa": "嗰個",
+          "source_eid": "arewa-E1"
+        },
+        {
+          "cleaned_yue": "走廊最盡頭擺喺門口旁邊件紅色行李，應該係剛才位客人留低嘅。",
+          "original_yue": "走廊最盡頭擺喺門口旁邊件紅色行李，嗰個應該係剛才位客人留低嘅。",
+          "display_yue": "走廊最盡頭擺喺門口旁邊件紅色行李，____應該係剛才位客人留低嘅。",
+          "source_chunk": "あれは",
+          "source_yifa": "嗰個",
+          "source_eid": "arewa-E2"
+        },
+        {
+          "cleaned_yue": "河對岸碼頭停住艘藍色木船，就係我哋一陣要搭嘅渡輪。",
+          "original_yue": "河對岸碼頭停住艘藍色木船，嗰個就係我哋一陣要搭嘅渡輪。",
+          "display_yue": "河對岸碼頭停住艘藍色木船，____就係我哋一陣要搭嘅渡輪。",
+          "source_chunk": "あれは",
+          "source_yifa": "嗰個",
+          "source_eid": "arewa-E3"
+        },
+        {
+          "cleaned_yue": "，呢間拉麵店逢星期三都係休息嘅。",
+          "original_yue": "如果冇記錯，呢間拉麵店逢星期三都係休息嘅。",
+          "display_yue": "____，呢間拉麵店逢星期三都係休息嘅。",
+          "source_chunk": "確か",
+          "source_yifa": "如果冇記錯",
+          "source_eid": "tashika-E1"
+        },
+        {
+          "cleaned_yue": "佢部新手機係上個月尾先買返嚟。",
+          "original_yue": "佢部新手機如果冇記錯係上個月尾先買返嚟。",
+          "display_yue": "佢部新手機____係上個月尾先買返嚟。",
+          "source_chunk": "確か",
+          "source_yifa": "如果冇記錯",
+          "source_eid": "tashika-E2"
+        },
+        {
+          "cleaned_yue": "，我哋上年秋天喺大阪見過一次面。",
+          "original_yue": "如果冇記錯，我哋上年秋天喺大阪見過一次面。",
+          "display_yue": "____，我哋上年秋天喺大阪見過一次面。",
+          "source_chunk": "確か",
+          "source_yifa": "如果冇記錯",
+          "source_eid": "tashika-E3"
+        }
+      ],
+      "distractor_pool": [
+        {
+          "cleaned_yue": "你睇對面山坡上面棟白色建築物，好似係新起嘅天文館。",
+          "original_yue": "你睇對面山坡上面棟白色建築物，嗰個好似係新起嘅天文館。",
+          "display_yue": "你睇對面山坡上面棟白色建築物，____好似係新起嘅天文館。",
+          "source_chunk": "あれは",
+          "source_yifa": "嗰個",
+          "source_eid": "arewa-E1"
+        },
+        {
+          "cleaned_yue": "走廊最盡頭擺喺門口旁邊件紅色行李，應該係剛才位客人留低嘅。",
+          "original_yue": "走廊最盡頭擺喺門口旁邊件紅色行李，嗰個應該係剛才位客人留低嘅。",
+          "display_yue": "走廊最盡頭擺喺門口旁邊件紅色行李，____應該係剛才位客人留低嘅。",
+          "source_chunk": "あれは",
+          "source_yifa": "嗰個",
+          "source_eid": "arewa-E2"
+        },
+        {
+          "cleaned_yue": "河對岸碼頭停住艘藍色木船，就係我哋一陣要搭嘅渡輪。",
+          "original_yue": "河對岸碼頭停住艘藍色木船，嗰個就係我哋一陣要搭嘅渡輪。",
+          "display_yue": "河對岸碼頭停住艘藍色木船，____就係我哋一陣要搭嘅渡輪。",
+          "source_chunk": "あれは",
+          "source_yifa": "嗰個",
+          "source_eid": "arewa-E3"
+        },
+        {
+          "cleaned_yue": "，呢間拉麵店逢星期三都係休息嘅。",
+          "original_yue": "如果冇記錯，呢間拉麵店逢星期三都係休息嘅。",
+          "display_yue": "____，呢間拉麵店逢星期三都係休息嘅。",
+          "source_chunk": "確か",
+          "source_yifa": "如果冇記錯",
+          "source_eid": "tashika-E1"
+        },
+        {
+          "cleaned_yue": "佢部新手機係上個月尾先買返嚟。",
+          "original_yue": "佢部新手機如果冇記錯係上個月尾先買返嚟。",
+          "display_yue": "佢部新手機____係上個月尾先買返嚟。",
+          "source_chunk": "確か",
+          "source_yifa": "如果冇記錯",
+          "source_eid": "tashika-E2"
+        },
+        {
+          "cleaned_yue": "，我哋上年秋天喺大阪見過一次面。",
+          "original_yue": "如果冇記錯，我哋上年秋天喺大阪見過一次面。",
+          "display_yue": "____，我哋上年秋天喺大阪見過一次面。",
+          "source_chunk": "確か",
+          "source_yifa": "如果冇記錯",
+          "source_eid": "tashika-E3"
+        }
+      ]
+    }
+  ]
+}

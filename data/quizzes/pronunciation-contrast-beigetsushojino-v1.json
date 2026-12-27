@@ -1,0 +1,92 @@
+{
+  "quiz_id": "pronunciation-contrast-beigetsushojino-v1",
+  "objective": "pronunciation_contrast",
+  "q_number": "Q33",
+  "revision": "classification-one-slide-v1",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あれは 確か 米月商事の",
+  "chunk": {
+    "id": 3,
+    "text": "米月商事の",
+    "name": "米月商事の"
+  },
+  "confirmed_reading_types": [
+    "男聲"
+  ],
+  "reading_type_pools": {
+    "男聲": {
+      "reading_type": "男聲",
+      "clips": [
+        {
+          "clip_id": "cut01_shinchan943_hiroshi_0118.mp3",
+          "passage_palace_url": "https://youtu.be/4WkB8QbMRbA?t=78",
+          "sentence_name": "あれは確か、米月商事の……",
+          "youtube_video_id": "cut01_shinchan943_hiroshi_0118.mp3",
+          "file": "cut01_shinchan943_hiroshi_0118.mp3",
+          "url": "audio/arewa/q33/beigetsushojino/cut01_shinchan943_hiroshi_0118.mp3"
+        },
+        {
+          "clip_id": "cut02_shinchan943_batsuda_0228.mp3",
+          "passage_palace_url": "https://youtu.be/4WkB8QbMRbA?t=148",
+          "sentence_name": "よしっと。米月商事、着火完了！",
+          "youtube_video_id": "cut02_shinchan943_batsuda_0228.mp3",
+          "file": "cut02_shinchan943_batsuda_0228.mp3",
+          "url": "audio/arewa/q33/beigetsushojino/cut02_shinchan943_batsuda_0228.mp3"
+        },
+        {
+          "clip_id": "cut03_shinchan943_batsuda_0632.mp3",
+          "passage_palace_url": "https://youtu.be/4WkB8QbMRbA?t=392",
+          "sentence_name": "米月商事、焼き上がりました！",
+          "youtube_video_id": "cut03_shinchan943_batsuda_0632.mp3",
+          "file": "cut03_shinchan943_batsuda_0632.mp3",
+          "url": "audio/arewa/q33/beigetsushojino/cut03_shinchan943_batsuda_0632.mp3"
+        },
+        {
+          "clip_id": "cut04_shinchan943_tarega_0654.mp3",
+          "passage_palace_url": "https://youtu.be/4WkB8QbMRbA?t=413",
+          "sentence_name": "うん。まずは米月商事。",
+          "youtube_video_id": "cut04_shinchan943_tarega_0654.mp3",
+          "file": "cut04_shinchan943_tarega_0654.mp3",
+          "url": "audio/arewa/q33/beigetsushojino/cut04_shinchan943_tarega_0654.mp3"
+        },
+        {
+          "clip_id": "cut05_shinchan943_tarega_0816.mp3",
+          "passage_palace_url": "https://youtu.be/4WkB8QbMRbA?t=496",
+          "sentence_name": "今度のプロジェクトは、双葉商事と米月商事、両方に手伝ってもらおう！",
+          "youtube_video_id": "cut05_shinchan943_tarega_0816.mp3",
+          "file": "cut05_shinchan943_tarega_0816.mp3",
+          "url": "audio/arewa/q33/beigetsushojino/cut05_shinchan943_tarega_0816.mp3"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "答啱！",
+    "slides": [
+      {
+        "id": "voice_gender",
+        "bins": [
+          {
+            "id": "male",
+            "label": "男聲"
+          },
+          {
+            "id": "female",
+            "label": "女聲"
+          }
+        ]
+      }
+    ],
+    "placements": {
+      "男聲": {
+        "voice_gender": "male"
+      },
+      "女聲": {
+        "voice_gender": "female"
+      }
+    }
+  }
+}

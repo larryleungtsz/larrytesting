@@ -1,0 +1,48 @@
+{
+  "quiz_id": "sounding-arewa-v1",
+  "objective": "pronunciation_sounding_select",
+  "q_number": "Q6",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あれは 確か 米月商事の",
+  "chunk": {
+    "id": 1,
+    "text": "あれは"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/arewa/arewa/chunk-arewa.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "啞利畫",
+      "distractors": [
+        "打士咖",
+        "啤鋸豬梳芝腦"
+      ],
+      "shuffle": true
+    },
+    {
+      "type": "sounding_piece",
+      "pieces": [
+        "啞",
+        "利",
+        "畫"
+      ],
+      "options": [
+        "霧面湖水藍防滑包膠六角形手握健身負重棒，切面光滑無數字無字。",
+        "直身亮面大紅配燙金雲紋邊框同微弧金邊折蓋嘅無字直立紙封套。",
+        "淺原木三角斜撐桌面支架，托住塗滿藍天白雲青翠山丘嘅細幅無字帆布。"
+      ],
+      "shuffle": true
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

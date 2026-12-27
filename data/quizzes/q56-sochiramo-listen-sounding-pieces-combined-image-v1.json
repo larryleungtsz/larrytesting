@@ -1,0 +1,93 @@
+{
+  "quiz_id": "q56-sochiramo-listen-sounding-pieces-combined-image-v1",
+  "objective": "listen_sounding_pieces_combined_image",
+  "q_number": "Q56",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "passage_slug": "ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide",
+  "chunk": {
+    "id": 4,
+    "text": "そちらも",
+    "name": "そちらも",
+    "roman": "sochiramo",
+    "show_on_question": false
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/ohisashiburidesune/sochiramo/chunk-sochiramo.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "slide": 2,
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "梳磁喇帽",
+      "distractors": [
+        "窩氣鯊士布梨的士女",
+        "巴豬打山",
+        "毛士咖匙聽",
+        "塔梨咖山腦",
+        "鵝沙梳耳地"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 3,
+      "type": "sounding_piece",
+      "pieces": [
+        "梳",
+        "磁",
+        "喇",
+        "帽"
+      ],
+      "options": [
+        "天然淺原木色、頂背微弧、下方排滿整齊細密直齒嘅光滑無字木製理髮排齒片。",
+        "鮮紅漆面、兩端帶亮銀金屬平頭嘅光滑無字U形馬蹄金屬塊。",
+        "亮銀金屬圓環邊框、啞黑波紋圓錐震膜配光滑黑圓頂中心嘅單體圓形發聲元件。",
+        "純色寶藍棉質帆布、圓頂配微彎硬質前簷、正面光滑無字無標誌嘅立體運動頭飾。"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 4,
+      "type": "select_image",
+      "instruction": "揀啱圖",
+      "correct": "images/ohisashiburidesune/sochiramo-combined.png",
+      "distractors": [
+        "images/aruimi/aruimi-combined.png",
+        "images/aruimi/taisetsuna-combined.png",
+        "images/aruimi/shoudan-combined.png",
+        "images/aruimi/demoarunda-combined.png",
+        "images/nanoni/nanoni-combined.png",
+        "images/nanoni/tsuretekichattansuka-combined.png",
+        "images/bbq/iika-combined.png",
+        "images/bbq/minna-combined.png",
+        "images/bbq/kyouwa-combined.png",
+        "images/chuusha/chuushajou-kara-combined.png",
+        "images/chuusha/kekkou-combined.png",
+        "images/iyaiya/iyaiya-combined.png",
+        "images/iyaiya/kouiu-combined.png",
+        "images/iyaiya/kotoni-combined.png",
+        "images/iyaiya/hayasugirutte-combined.png",
+        "images/iyaiya/kotowa-combined.png",
+        "images/iyaiya/naizo-combined.png",
+        "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/goku-combined-v1.jpeg",
+        "images/ohisashiburidesune/ohisashiburidesune-combined.png",
+        "images/ohisashiburidesune/batsudasan-combined.png",
+        "images/ohisashiburidesune/moshikashite-combined.png",
+        "images/ohisashiburidesune/tareisanno-combined.png",
+        "images/ohisashiburidesune/osasoide-combined.png"
+      ],
+      "shuffle": true,
+      "submit_button": false
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

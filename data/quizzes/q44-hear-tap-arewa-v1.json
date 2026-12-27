@@ -1,0 +1,65 @@
+{
+  "quiz_id": "q44-hear-tap-arewa-v1",
+  "q_number": "Q44",
+  "question_title": "聽到就撳",
+  "objective": "hear_and_tap",
+  "level": 1,
+  "variant": 1,
+  "sentence": "あれは 確か 米月商事の",
+  "chunk": {
+    "id": 1,
+    "text": "あれは",
+    "name": "あれは"
+  },
+  "instruction": "聽到呢個字就要撳",
+  "target_writing": "あれは",
+  "chunk_audio": "audio/arewa/arewa/chunk-arewa.mp3",
+  "draw_count": 2,
+  "rates": [
+    1,
+    0.5,
+    0.25
+  ],
+  "items": [
+    {
+      "n": 1,
+      "file": "audio/arewa/q44/arewa/clip01_yasashisaangle.mp3",
+      "sentence": "あ、でもそうだよね。目もね、あれは筋肉で調整してるんだよね、厚さ。",
+      "mixed_sentence": "呀，不過又係喎，隻眼呢，あれは用肌肉嚟調節厚度㗎喎。",
+      "valid_file_start": 2.23,
+      "valid_file_end": 2.99
+    },
+    {
+      "n": 2,
+      "file": "audio/arewa/q44/arewa/clip02_shirampa.mp3",
+      "sentence": "めちゃめちゃでかかったですね。すごかったです、あれは。あの、ちょっとぜひ興味ある人は一度見に行ってもらいたい",
+      "mixed_sentence": "真係超級大呀，好犀利呀，あれは。嗯，有興趣嘅人真係不妨去睇一次。",
+      "valid_file_start": 4.145,
+      "valid_file_end": 4.99
+    },
+    {
+      "n": 3,
+      "file": "audio/arewa/q44/arewa/clip03_kuiiji.mp3",
+      "sentence": "何なんですか、バラって。で、バラの色はあれは血の色と一緒なんですよ。",
+      "mixed_sentence": "玫瑰究竟係咩嚟㗎？而且玫瑰嘅顏色，あれは同血嘅顏色一樣嚟㗎。",
+      "valid_file_start": 2.445,
+      "valid_file_end": 3.31
+    },
+    {
+      "n": 4,
+      "file": "audio/arewa/q44/arewa/clip04_jisabokemaigo.mp3",
+      "sentence": "授業参観あるじゃないですか。あれは私にとって恐怖の時間だったんですね。",
+      "mixed_sentence": "唔係有家長觀課日嘅咩？あれは對我嚟講真係好恐怖嘅時間嚟㗎。",
+      "valid_file_start": 1.695,
+      "valid_file_end": 2.55
+    },
+    {
+      "n": 5,
+      "file": "audio/arewa/q44/arewa/clip05_torauhdanwa.mp3",
+      "sentence": "いや、私そんな面白いの入って、面白いのというかあれは入ってないな。",
+      "mixed_sentence": "唔係呀，我冇訂咩咁得意嘅，或者應該講，あれは我冇訂到呀。",
+      "valid_file_start": 2.545,
+      "valid_file_end": 3.41
+    }
+  ]
+}

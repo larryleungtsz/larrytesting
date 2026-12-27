@@ -1,0 +1,95 @@
+{
+  "quiz_id": "q56-moshikashite-listen-sounding-pieces-combined-image-v1",
+  "objective": "listen_sounding_pieces_combined_image",
+  "q_number": "Q56",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "passage_slug": "ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide",
+  "chunk": {
+    "id": 3,
+    "text": "もしかして",
+    "name": "もしかして",
+    "roman": "moshikashite",
+    "show_on_question": false
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/ohisashiburidesune/moshikashite/chunk-moshikashite.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "slide": 2,
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "毛士咖匙聽",
+      "distractors": [
+        "窩氣鯊士布梨的士女",
+        "巴豬打山",
+        "梳磁喇帽",
+        "塔梨咖山腦",
+        "鵝沙梳耳地"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 3,
+      "type": "sounding_piece",
+      "pieces": [
+        "毛",
+        "士",
+        "咖",
+        "匙",
+        "聽"
+      ],
+      "options": [
+        "天然淡黃竹管配飽滿白毫尖端微沾烏墨嘅粗身傳統書寫竹筆。",
+        "鮮紅飽滿心形果身、表面佈滿細小淺黃果籽配翠綠葉蒂嘅新鮮莓果。",
+        "純白瓷杯連圓碟盛滿深啡奶泡漩渦熱飲、碟邊配三粒深啡烘焙豆。",
+        "光滑亮銀不鏽鋼橢圓弧形凹面配流線細長手柄嘅西式進食餐具。",
+        "深海軍藍橡膠分叉軟管盤起、配亮銀雙耳掛同圓形胸盤嘅醫用測音器。"
+      ],
+      "shuffle": true
+    },
+    {
+      "slide": 4,
+      "type": "select_image",
+      "instruction": "揀啱圖",
+      "correct": "images/ohisashiburidesune/moshikashite-combined.png",
+      "distractors": [
+        "images/aruimi/aruimi-combined.png",
+        "images/aruimi/taisetsuna-combined.png",
+        "images/aruimi/shoudan-combined.png",
+        "images/aruimi/demoarunda-combined.png",
+        "images/nanoni/nanoni-combined.png",
+        "images/nanoni/tsuretekichattansuka-combined.png",
+        "images/bbq/iika-combined.png",
+        "images/bbq/minna-combined.png",
+        "images/bbq/kyouwa-combined.png",
+        "images/chuusha/chuushajou-kara-combined.png",
+        "images/chuusha/kekkou-combined.png",
+        "images/iyaiya/iyaiya-combined.png",
+        "images/iyaiya/kouiu-combined.png",
+        "images/iyaiya/kotoni-combined.png",
+        "images/iyaiya/hayasugirutte-combined.png",
+        "images/iyaiya/kotowa-combined.png",
+        "images/iyaiya/naizo-combined.png",
+        "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/9bb9cbac845d0da464e3e275835569e4dcc6cc10/images/goku-combined-v1.jpeg",
+        "images/ohisashiburidesune/ohisashiburidesune-combined.png",
+        "images/ohisashiburidesune/batsudasan-combined.png",
+        "images/ohisashiburidesune/sochiramo-combined.png",
+        "images/ohisashiburidesune/tareisanno-combined.png",
+        "images/ohisashiburidesune/osasoide-combined.png"
+      ],
+      "shuffle": true,
+      "submit_button": false
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

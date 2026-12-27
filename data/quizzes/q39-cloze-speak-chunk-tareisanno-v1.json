@@ -1,0 +1,24 @@
+{
+  "quiz_id": "q39-cloze-speak-chunk-tareisanno-v1",
+  "objective": "cloze_speak_chunk",
+  "q_number": "Q39",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "cloze_sentence": "今朝收到___電郵，話下個禮拜二要開會。",
+  "spoken_target": "多礼賀さんの",
+  "chunk": {
+    "id": 5,
+    "text": "多礼賀さんの",
+    "name": "多礼賀さんの",
+    "audio_url": "audio/ohisashiburidesune/tareisanno/chunk-tareisanno.mp3"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "kind": "cloze_prompt_and_record",
+      "cloze_sentence": "今朝收到___電郵，話下個禮拜二要開會。",
+      "instruction": "請讀出上面空位嘅日文"
+    }
+  ]
+}

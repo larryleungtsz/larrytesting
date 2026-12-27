@@ -1,0 +1,53 @@
+{
+  "quiz_id": "sounding-batsudasan-v1",
+  "objective": "pronunciation_sounding_select",
+  "q_number": "Q6",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "chunk": {
+    "id": 2,
+    "text": "場津田さん"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/ohisashiburidesune/batsudasan/chunk-batsudasan.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "巴豬打山",
+      "distractors": [
+        "窩氣鯊士布梨的士女",
+        "毛士咖匙聽",
+        "梳磁喇帽",
+        "塔梨咖山腦",
+        "鵝沙梳耳地"
+      ],
+      "shuffle": true
+    },
+    {
+      "type": "sounding_piece",
+      "pieces": [
+        "巴",
+        "豬",
+        "打",
+        "山"
+      ],
+      "options": [
+        "酒紅配忌廉白雙層無字無牌號圓角車身配黑色橡膠車輪嘅迷你城市載客模型車。",
+        "粉紅光面陶瓷造、圓滾身軀配大圓扁鼻孔同豎起小耳仔嘅可愛農場四足小動物擺設。",
+        "光滑淺原木直柄配多圈交錯亮銀不鏽鋼金屬絲球頭嘅廚房手動攪拌用具。",
+        "深紫光亮圓殼頂配翠綠厚萼葉，旁邊放住切開露雪白厚果瓣嘅熱帶圓果實。"
+      ],
+      "shuffle": true
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

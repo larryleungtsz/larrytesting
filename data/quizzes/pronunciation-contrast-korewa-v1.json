@@ -1,0 +1,98 @@
+{
+  "quiz_id": "pronunciation-contrast-korewa-v1",
+  "objective": "pronunciation_contrast",
+  "q_number": "Q33",
+  "revision": "classification-one-slide-v1",
+  "level": 1,
+  "variant": 1,
+  "sentence": "これは 双葉商事の 野原さん じゃないですか?",
+  "chunk": {
+    "id": 1,
+    "text": "これは",
+    "name": "これは"
+  },
+  "confirmed_reading_types": [
+    "男聲",
+    "女聲"
+  ],
+  "reading_type_pools": {
+    "男聲": {
+      "reading_type": "男聲",
+      "clips": [
+        {
+          "clip_id": "cut01_chariderryu.mp3",
+          "passage_palace_url": "https://listen.style/p/chariderryu/sxcdfljc",
+          "sentence_name": "非常に多く反応をいただきまして、本当にこれはありがたいです。",
+          "youtube_video_id": "cut01_chariderryu.mp3",
+          "file": "cut01_chariderryu.mp3",
+          "url": "audio/korewa/q33/korewa/cut01_chariderryu.mp3"
+        },
+        {
+          "clip_id": "cut02_miyun.mp3",
+          "passage_palace_url": "https://listen.style/p/miyun/sghylg0d",
+          "sentence_name": "失礼しました、これは失礼しました。名前じゃないですね。腕からです。",
+          "youtube_video_id": "cut02_miyun.mp3",
+          "file": "cut02_miyun.mp3",
+          "url": "audio/korewa/q33/korewa/cut02_miyun.mp3"
+        },
+        {
+          "clip_id": "cut03_yosuminoyousumi.mp3",
+          "passage_palace_url": "https://listen.style/p/yosuminoyousumi/25-first-half-culture-review-waragai-edition",
+          "sentence_name": "買ってみたら、ちょっとこれはびっくりするくらい、あの、ちょっと人生変わる読書論みたいな。",
+          "youtube_video_id": "cut03_yosuminoyousumi.mp3",
+          "file": "cut03_yosuminoyousumi.mp3",
+          "url": "audio/korewa/q33/korewa/cut03_yosuminoyousumi.mp3"
+        }
+      ]
+    },
+    "女聲": {
+      "reading_type": "女聲",
+      "clips": [
+        {
+          "clip_id": "cut04_mazyonoanone.mp3",
+          "passage_palace_url": "https://listen.style/p/mazyonoanone/2026-11-17-majo-ano-ne",
+          "sentence_name": "それを置いてくれたのね。これは、困った。えーと、扉が外開きなので。",
+          "youtube_video_id": "cut04_mazyonoanone.mp3",
+          "file": "cut04_mazyonoanone.mp3",
+          "url": "audio/korewa/q33/korewa/cut04_mazyonoanone.mp3"
+        },
+        {
+          "clip_id": "cut05_queenwoks.mp3",
+          "passage_palace_url": "https://listen.style/p/queenwoks/ixdsfsak",
+          "sentence_name": "まだ10日あるじゃんって、この締め切りを軽んじられたとすれば、もうほんとこれは困ったもんだと思います。",
+          "youtube_video_id": "cut05_queenwoks.mp3",
+          "file": "cut05_queenwoks.mp3",
+          "url": "audio/korewa/q33/korewa/cut05_queenwoks.mp3"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "答啱！",
+    "slides": [
+      {
+        "id": "voice_gender",
+        "bins": [
+          {
+            "id": "male",
+            "label": "男聲"
+          },
+          {
+            "id": "female",
+            "label": "女聲"
+          }
+        ]
+      }
+    ],
+    "placements": {
+      "男聲": {
+        "voice_gender": "male"
+      },
+      "女聲": {
+        "voice_gender": "female"
+      }
+    }
+  }
+}

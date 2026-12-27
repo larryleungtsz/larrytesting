@@ -1,0 +1,238 @@
+{
+  "quiz_id": "q50-batsudasan-combined-image-to-meaning-object-v1",
+  "objective": "combined_image_to_meaning_object",
+  "q_number": "Q50",
+  "title": "combined image → 意思物件",
+  "level": 1,
+  "variant": 1,
+  "sentence": "お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで",
+  "chunk": {
+    "id": 2,
+    "text": "場津田さん",
+    "name": "場津田さん",
+    "roman": "batsudasan",
+    "show_on_question": false
+  },
+  "instruction": "請撳相關嘅概念",
+  "slides": [
+    {
+      "slide": 1,
+      "type": "palace_hotspot_preview",
+      "instruction": "",
+      "instruction_shown": false,
+      "image": "images/ohisashiburidesune/batsudasan-combined.png",
+      "show_hotspot": true,
+      "hotspot": {
+        "shape": "polygon",
+        "unit": "percent",
+        "points": [
+          [
+            38.3,
+            6.7
+          ],
+          [
+            40.6,
+            7.8
+          ],
+          [
+            42.3,
+            10.7
+          ],
+          [
+            41.9,
+            18.9
+          ],
+          [
+            43.0,
+            20.6
+          ],
+          [
+            46.0,
+            37.4
+          ],
+          [
+            45.5,
+            39.2
+          ],
+          [
+            41.5,
+            40.2
+          ],
+          [
+            41.3,
+            43.4
+          ],
+          [
+            49.2,
+            43.4
+          ],
+          [
+            49.9,
+            40.5
+          ],
+          [
+            51.9,
+            39.8
+          ],
+          [
+            63.4,
+            39.9
+          ],
+          [
+            65.7,
+            41.1
+          ],
+          [
+            69.7,
+            41.4
+          ],
+          [
+            71.0,
+            44.6
+          ],
+          [
+            74.1,
+            59.1
+          ],
+          [
+            73.9,
+            64.8
+          ],
+          [
+            72.2,
+            65.6
+          ],
+          [
+            26.3,
+            65.2
+          ],
+          [
+            25.9,
+            60.3
+          ],
+          [
+            28.5,
+            46.8
+          ],
+          [
+            29.8,
+            43.5
+          ],
+          [
+            33.7,
+            43.3
+          ],
+          [
+            32.7,
+            37.2
+          ],
+          [
+            33.0,
+            33.6
+          ],
+          [
+            32.2,
+            30.3
+          ],
+          [
+            32.6,
+            22.9
+          ],
+          [
+            33.4,
+            20.2
+          ],
+          [
+            35.6,
+            18.1
+          ],
+          [
+            35.0,
+            15.2
+          ],
+          [
+            35.7,
+            8.7
+          ]
+        ]
+      },
+      "button": "已記住張圖"
+    },
+    {
+      "slide": 2,
+      "type": "concept_bubbles",
+      "instruction": "請撳相關嘅概念",
+      "shuffle": true,
+      "bubbles": [
+        {
+          "id": "b1",
+          "text": "深灰藍長方形石低座",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "場津田さん",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "b2",
+          "text": "右邊四格翠綠梯田小方塊同水上深啡木小碼頭",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "場津田さん",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "b3",
+          "text": "左邊戴圓框金絲眼鏡著深藍西裝嘅微笑男小人",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "場津田さん",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "b4",
+          "text": "男小人微微鞠躬雙手向前遞出全白無字卡片",
+          "correct": true,
+          "role": "correct_concept",
+          "source_chunk": "場津田さん",
+          "source_chunk_id": 2
+        },
+        {
+          "id": "d1",
+          "text": "楓木座後方立住金沙幾乎漏到底部嘅復古銅框大沙漏，前方一對笑容燦爛嘅男女小人前傾緊握對方雙手。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d2",
+          "text": "淺橡木圓座上著卡其乾濕褸格仔帽小人一手舉銅框放大鏡、一手食指抵下巴，盯實米白方磚上嘅深啡泥鞋印。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d3",
+          "text": "胡桃木橢圓座上灰西裝小人拎住酒紅火漆信封伸手示意對面，對面駝色西裝小人亦舉起同款信封。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d4",
+          "text": "墨綠雲石座上駝色西裝銀髮紳士右手扶住五層紅金大花球禮盒、左手高舉純金圓印章並以金絲帶相連。",
+          "correct": false,
+          "role": "distractor"
+        },
+        {
+          "id": "d5",
+          "text": "胡桃木橢圓座上，米白衫小人雙手捧住拆開嘅紅漆信封步入，深藍西裝小人喺茶几旁伸出右手微笑迎入。",
+          "correct": false,
+          "role": "distractor"
+        }
+      ],
+      "correct_texts": [
+        "深灰藍長方形石低座",
+        "右邊四格翠綠梯田小方塊同水上深啡木小碼頭",
+        "左邊戴圓框金絲眼鏡著深藍西裝嘅微笑男小人",
+        "男小人微微鞠躬雙手向前遞出全白無字卡片"
+      ]
+    }
+  ]
+}
