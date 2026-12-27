@@ -112,27 +112,27 @@
   };
   const laterGroupPredecessor = {
     'taisetsuna-shoudan-nanoni': {
-      url: 'data/manifest-demoarunda.json?v=20261224aruimi',
+      url: 'data/manifest-aruimi.json?v=20261224aruimi',
       slug: 'aruimi-taisetsuna-shoudan-demoarunda',
-      chunkId: 4,
+      chunkId: 1,
       sentence: 'ある意味 大切な商談でもあるんだ',
     },
     'doushitemo-tsureteikette-urusakutena': {
-      url: 'data/manifest-tsuretekichattansuka.json?v=20261225tsurete',
+      url: 'data/manifest-nanoni.json?v=20261225nanoni',
       slug: 'taisetsuna-shoudan-nanoni',
-      chunkId: 2,
+      chunkId: 1,
       sentence: '大切な商談なのに 連れてきちゃったんすか',
     },
     'asokossune-chotto-tsukuno-hayakattadesukane': {
-      url: 'data/manifest-urusakutena.json?v=20261226later',
+      url: 'data/manifest-doushitemo.json?v=20261226later',
       slug: 'doushitemo-tsureteikette-urusakutena',
-      chunkId: 3,
+      chunkId: 1,
       sentence: 'どうしても連れていけってうるさくてな',
     },
     'iyaiya-kouiu-kotoni-hayasugirutte-kotowa-naizo': {
-      url: 'data/manifest-hayakattadesukane.json?v=20261226later',
+      url: 'data/manifest-asokossune.json?v=20261226later',
       slug: 'asokossune-chotto-tsukuno-hayakattadesukane',
-      chunkId: 3,
+      chunkId: 1,
       sentence: 'あそこっすね ちょっと 着くの 早かったですかね',
     },
   };

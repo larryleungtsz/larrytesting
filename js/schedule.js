@@ -775,6 +775,27 @@
     return nowMs >= readyAt;
   }
 
+  /** Cross-sentence wait: 1 hour after the previous sentence's first practice chunk finished T1. */
+  const PRACTICE_CROSS_SENTENCE_WAIT_MS = 1 * HOUR_MS;
+
+  /**
+   * The next sentence's first practice chunk may unlock when the previous
+   * sentence's first practice chunk has finished T1 and 1 hour has passed.
+   * Finished T1 uses the same clock as the next-chunk gate: every T1 step
+   * is stored and t1FinishedAt is set. Opening T2 is not required. A chunk
+   * already past T2 stays finished, so existing progress is not relocked.
+   */
+  function practiceChunkAllowsNextSentence(quizzes, state, now) {
+    const slotState = state || {};
+    if (practicePastT2Start(quizzes, slotState)) return true;
+    const sequence = fixedPracticeSequence(quizzes);
+    if (!sequence) return false;
+    if (!practiceSlotFinished(sequence, slotState, 'T1')) return false;
+    const nowMs = now == null ? Date.now() : now;
+    const readyAt = Date.parse(slotState.t1FinishedAt) + PRACTICE_CROSS_SENTENCE_WAIT_MS;
+    return nowMs >= readyAt;
+  }
+
   /**
    * Practice chunks with V2 materials, in passage order.
    * The first chunk is available at the start. Each later chunk is added
@@ -783,30 +804,29 @@
    */
   /**
    * Cross-sentence follow-on. The first practice chunk of a later sentence
-   * group waits for the last practice chunk of the earlier sentence, using
-   * the same rule as the next chunk inside one sentence: that chunk finished
-   * T1 and the 6-hour wait after T1 has elapsed.
-   * 「大切な商談なのに 連れてきちゃったんすか」 skips 大切な and 商談, so なのに
-   * follows でもあるんだ.
+   * waits for the previous sentence's first practice chunk: that chunk
+   * finished T1 and the 1-hour wait after T1 has elapsed. The previous
+   * sentence's last chunk is not required. Non-practice chunks that are
+   * not in the practice list, such as ちょっと, are skipped.
+   * 「大切な商談なのに 連れてきちゃったんすか」 skips 大切な and 商談, so its
+   * first practice chunk is なのに, which follows ある意味.
    */
   const PRACTICE_GROUP_PREDECESSOR = {
     'taisetsuna-shoudan-nanoni': {
       slug: 'aruimi-taisetsuna-shoudan-demoarunda',
-      chunkId: 4,
+      chunkId: 1,
     },
-    // Later sentences follow the last practice chunk of the sentence before,
-    // with the same rule: that chunk finished T1 and the 6-hour wait elapsed.
     'doushitemo-tsureteikette-urusakutena': {
       slug: 'taisetsuna-shoudan-nanoni',
-      chunkId: 2,
+      chunkId: 1,
     },
     'asokossune-chotto-tsukuno-hayakattadesukane': {
       slug: 'doushitemo-tsureteikette-urusakutena',
-      chunkId: 3,
+      chunkId: 1,
     },
     'iyaiya-kouiu-kotoni-hayasugirutte-kotowa-naizo': {
       slug: 'asokossune-chotto-tsukuno-hayakattadesukane',
-      chunkId: 3,
+      chunkId: 1,
     },
   };
 
@@ -818,7 +838,7 @@
       if (i === 0) {
         if (
           followOn &&
-          !practiceChunkAllowsNext(followOn.quizzes || [], followOn.state || null, now)
+          !practiceChunkAllowsNextSentence(followOn.quizzes || [], followOn.state || null, now)
         ) {
           break;
         }
@@ -986,9 +1006,11 @@
     practiceSlotComplete,
     practiceT1Finished,
     practiceChunkAllowsNext,
+    practiceChunkAllowsNextSentence,
     admittedPracticeChunkIds,
     PRACTICE_GROUP_PREDECESSOR,
     PRACTICE_T1_T2_WAIT_MS,
+    PRACTICE_CROSS_SENTENCE_WAIT_MS,
     PRACTICE_T2_T3_WAIT_MS,
     PRACTICE_T3_T4_WAIT_MS,
     PRACTICE_T4_T5_WAIT_MS,
