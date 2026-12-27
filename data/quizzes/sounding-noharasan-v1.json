@@ -1,0 +1,51 @@
+{
+  "quiz_id": "sounding-noharasan-v1",
+  "objective": "pronunciation_sounding_select",
+  "q_number": "Q6",
+  "level": 1,
+  "variant": 1,
+  "sentence": "これは 双葉商事の 野原さん じゃないですか?",
+  "chunk": {
+    "id": 3,
+    "text": "野原さん"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/korewa/noharasan/chunk-noharasan.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "腦蝦喇山",
+      "distractors": [
+        "高梨畫",
+        "斧打巴小芝腦",
+        "炸奶地書咖"
+      ],
+      "shuffle": true
+    },
+    {
+      "type": "sounding_piece",
+      "pieces": [
+        "の",
+        "は",
+        "ら",
+        "さん"
+      ],
+      "options": [
+        "淡粉紅半圓球狀、表面佈滿彎曲溝紋褶皺嘅立體顱內思維器官模型。",
+        "鮮橙紅彎身成弧、帶清晰橫節紋路同細長雙鬚嘅熟海產節肢擺設。",
+        "深胡桃木直立小方箱、正面鑲住一大一小兩個啞黑圓形震膜嘅桌面發聲箱。",
+        "冷灰棱角岩壁層疊向上收尖、頂部覆蓋雪白積雪嘅迷你立體高峰模型。"
+      ],
+      "shuffle": true
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

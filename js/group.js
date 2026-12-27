@@ -70,6 +70,8 @@
       'korewa-futabashojino-noharasan-janaidesuka': {
         '1': 'data/manifest-korewa.json?v=20261227three',
         '2': 'data/manifest-futabashojino.json?v=20261227three',
+        '3': 'data/manifest-noharasan.json?v=20261227chunks',
+        '4': 'data/manifest-janaidesuka.json?v=20261227chunks',
       },
       'ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide': {
         '1': 'data/manifest-ohisashiburidesune.json?v=20261227three',
@@ -134,6 +136,8 @@
     'korewa-futabashojino-noharasan-janaidesuka': {
       1: 'data/manifest-korewa.json?v=20261227three',
       2: 'data/manifest-futabashojino.json?v=20261227three',
+      3: 'data/manifest-noharasan.json?v=20261227chunks',
+      4: 'data/manifest-janaidesuka.json?v=20261227chunks',
     },
     'ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide': {
       1: 'data/manifest-ohisashiburidesune.json?v=20261227three',

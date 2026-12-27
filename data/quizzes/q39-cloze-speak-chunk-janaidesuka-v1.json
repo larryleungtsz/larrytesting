@@ -1,0 +1,24 @@
+{
+  "quiz_id": "q39-cloze-speak-chunk-janaidesuka-v1",
+  "objective": "cloze_speak_chunk",
+  "q_number": "Q39",
+  "level": 1,
+  "variant": 1,
+  "sentence": "これは 双葉商事の 野原さん じゃないですか?",
+  "cloze_sentence": "咦，企喺大堂門口嗰位係我哋以前公司嘅林經理嚟㗎，___？",
+  "spoken_target": "じゃないですか?",
+  "chunk": {
+    "id": 4,
+    "text": "じゃないですか?",
+    "name": "じゃないですか?",
+    "audio_url": "audio/korewa/janaidesuka/chunk-janaidesuka.mp3"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "kind": "cloze_prompt_and_record",
+      "cloze_sentence": "咦，企喺大堂門口嗰位係我哋以前公司嘅林經理嚟㗎，___？",
+      "instruction": "請讀出上面空位嘅日文"
+    }
+  ]
+}

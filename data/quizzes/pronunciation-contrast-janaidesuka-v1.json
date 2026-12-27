@@ -1,0 +1,98 @@
+{
+  "quiz_id": "pronunciation-contrast-janaidesuka-v1",
+  "objective": "pronunciation_contrast",
+  "q_number": "Q33",
+  "revision": "classification-one-slide-v1",
+  "level": 1,
+  "variant": 1,
+  "sentence": "これは 双葉商事の 野原さん じゃないですか?",
+  "chunk": {
+    "id": 4,
+    "text": "じゃないですか?",
+    "name": "じゃないですか?"
+  },
+  "confirmed_reading_types": [
+    "男聲",
+    "女聲"
+  ],
+  "reading_type_pools": {
+    "男聲": {
+      "reading_type": "男聲",
+      "clips": [
+        {
+          "clip_id": "cut01_kikuhito.mp3",
+          "passage_palace_url": "https://listen.style/p/kikuhito/s7qysgjf",
+          "sentence_name": "ゲームの、で、ゲームの世界もすごいじゃないですか、今や。",
+          "youtube_video_id": "cut01_kikuhito.mp3",
+          "file": "cut01_kikuhito.mp3",
+          "url": "audio/korewa/q33/janaidesuka/cut01_kikuhito.mp3"
+        },
+        {
+          "clip_id": "cut02_posh.mp3",
+          "passage_palace_url": "https://listen.style/p/posh/jkxs2rv4",
+          "sentence_name": "で、なんか最近それが妙に好きで、あのふわふわのとろっとろの感じあるじゃないですか。もうフライパンに卵入れたら、もうすぐ回収したぐらいの、この美味しいやつが最近なんかすごい好きだな。",
+          "youtube_video_id": "cut02_posh.mp3",
+          "file": "cut02_posh.mp3",
+          "url": "audio/korewa/q33/janaidesuka/cut02_posh.mp3"
+        }
+      ]
+    },
+    "女聲": {
+      "reading_type": "女聲",
+      "clips": [
+        {
+          "clip_id": "cut03_swaaikoradio.mp3",
+          "passage_palace_url": "https://listen.style/p/swa-aiko-radio/2cgkg5l3",
+          "sentence_name": "まあすごい感謝だし、で、実際に元彼に私は振られた側じゃないですか。",
+          "youtube_video_id": "cut03_swaaikoradio.mp3",
+          "file": "cut03_swaaikoradio.mp3",
+          "url": "audio/korewa/q33/janaidesuka/cut03_swaaikoradio.mp3"
+        },
+        {
+          "clip_id": "cut04_totanitranslations.mp3",
+          "passage_palace_url": "https://listen.style/p/totani_translations/005",
+          "sentence_name": "でね、あとは、まあ私がそもそも中華エンタメ好きじゃないですか。",
+          "youtube_video_id": "cut04_totanitranslations.mp3",
+          "file": "cut04_totanitranslations.mp3",
+          "url": "audio/korewa/q33/janaidesuka/cut04_totanitranslations.mp3"
+        },
+        {
+          "clip_id": "cut05_kon39000.mp3",
+          "passage_palace_url": "https://listen.style/p/kon39000/x9va6k8p",
+          "sentence_name": "いや、なんかAIってこんなことできるんやでって、あの、聞くじゃないですか。いや、私ももちろんね。",
+          "youtube_video_id": "cut05_kon39000.mp3",
+          "file": "cut05_kon39000.mp3",
+          "url": "audio/korewa/q33/janaidesuka/cut05_kon39000.mp3"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "答啱！",
+    "slides": [
+      {
+        "id": "voice_gender",
+        "bins": [
+          {
+            "id": "male",
+            "label": "男聲"
+          },
+          {
+            "id": "female",
+            "label": "女聲"
+          }
+        ]
+      }
+    ],
+    "placements": {
+      "男聲": {
+        "voice_gender": "male"
+      },
+      "女聲": {
+        "voice_gender": "female"
+      }
+    }
+  }
+}

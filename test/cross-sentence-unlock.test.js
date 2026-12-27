@@ -139,12 +139,7 @@ assert.strictEqual(groupsBySlug['arewa-tashika-beigetsushojino'].chunks[0].text,
 assert.strictEqual(groupsBySlug['korewa-futabashojino-noharasan-janaidesuka'].chunks[0].text, 'これは');
 assert.deepStrictEqual(
   groupsBySlug['korewa-futabashojino-noharasan-janaidesuka'].chunks.map(function (chunk) { return chunk.text; }),
-  ['これは', '双葉商事の']
-);
-assert.ok(
-  groupsBySlug['korewa-futabashojino-noharasan-janaidesuka'].chunks.every(function (chunk) {
-    return chunk.text !== '野原さん' && chunk.text !== 'じゃないですか?';
-  })
+  ['これは', '双葉商事の', '野原さん', 'じゃないですか?']
 );
 assert.strictEqual(
   groupsBySlug['ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide'].chunks[0].text,
@@ -160,7 +155,9 @@ assert.ok(homepage.indexOf('あそこっすね做完 T1，再等 1 小時之後�
 assert.ok(homepage.indexOf('いやいや做完 T1，再等 1 小時之後，先加入あれは') !== -1);
 assert.ok(homepage.indexOf('あれは做完 T1，再等 1 小時之後，先加入これは') !== -1);
 assert.ok(homepage.indexOf('これは做完 T1，再等 1 小時之後，先加入お久しぶりですね') !== -1);
-assert.ok(homepage.indexOf('野原さん未有材料，じゃないですか?未加入') !== -1);
+assert.ok(homepage.indexOf('双葉商事の做完 T1，再等 6 小時之後，先加入野原さん') !== -1);
+assert.ok(homepage.indexOf('野原さん做完 T1，再等 6 小時之後，先加入じゃないですか?') !== -1);
+assert.ok(homepage.indexOf('野原さん未有材料，じゃないですか?未加入') === -1);
 assert.ok(homepage.indexOf('同一個 chunk 做完 T1，再等 6 小時之後，先加入下一個 chunk') !== -1);
 assert.ok(homepage.indexOf('要等でもあるんだ做完 T1，再等 6 小時之後，先加入なのに') === -1);
 assert.ok(homepage.indexOf('連れてきちゃったんすか做完 T1，再等 6 小時之後，先加入どうしても') === -1);
@@ -168,7 +165,7 @@ assert.ok(homepage.indexOf('うるさくてな做完 T1，再等 6 小時之後�
 assert.ok(homepage.indexOf('早かったですかね做完 T1，再等 6 小時之後，先加入いやいや') === -1);
 assert.ok(homepage.indexOf('js/schedule.js?v=20261227three') !== -1);
 assert.ok(read('group.html').indexOf('js/schedule.js?v=20261227three') !== -1);
-assert.ok(read('group.html').indexOf('js/group.js?v=20261227three') !== -1);
+assert.ok(read('group.html').indexOf('js/group.js?v=20261227chunks') !== -1);
 assert.ok(read('js/group.js').indexOf("chunkId: 1") !== -1);
 assert.ok(read('js/group.js').indexOf("url: 'data/manifest-aruimi.json?v=20261224aruimi'") !== -1);
 assert.ok(read('js/group.js').indexOf("url: 'data/manifest-nanoni.json?v=20261225nanoni'") !== -1);
@@ -503,7 +500,112 @@ assert.deepStrictEqual(
     sixHoursReadyAt
   ),
   [1, 2],
-  '双葉商事の can join after これは T1 plus 6 hours; じゃないですか? stays off the live queue'
+  '双葉商事の can join after これは T1 plus 6 hours'
+);
+
+const futabaT1FinishedAt = new Date(sixHoursReadyAt).toISOString();
+const afterFutabaT1 = {
+  'korewa-futabashojino-noharasan-janaidesuka:1': finishT1(
+    manifestsBySlug['korewa-futabashojino-noharasan-janaidesuka'][1],
+    t1FinishedAt
+  ),
+  'korewa-futabashojino-noharasan-janaidesuka:2': finishT1(
+    manifestsBySlug['korewa-futabashojino-noharasan-janaidesuka'][2],
+    futabaT1FinishedAt
+  ),
+};
+const almostAfterFutaba = sixHoursReadyAt + Schedule.PRACTICE_T1_T2_WAIT_MS - 1;
+const noharaReadyAt = sixHoursReadyAt + Schedule.PRACTICE_T1_T2_WAIT_MS;
+assert.deepStrictEqual(
+  admittedFor(
+    groupsBySlug['korewa-futabashojino-noharasan-janaidesuka'],
+    groups,
+    manifestsBySlug,
+    slotStore(Object.assign({}, afterArewaT1, afterFutabaT1)),
+    almostAfterFutaba
+  ),
+  [1, 2],
+  '野原さん still waits 6 hours after 双葉商事の T1'
+);
+assert.deepStrictEqual(
+  admittedFor(
+    groupsBySlug['korewa-futabashojino-noharasan-janaidesuka'],
+    groups,
+    manifestsBySlug,
+    slotStore(Object.assign({}, afterArewaT1, afterFutabaT1)),
+    noharaReadyAt
+  ),
+  [1, 2, 3],
+  '野原さん joins after 双葉商事の T1 plus 6 hours; じゃないですか? does not unlock from 双葉商事の'
+);
+assert.deepStrictEqual(
+  admittedFor(
+    groupsBySlug['ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide'],
+    groups,
+    manifestsBySlug,
+    slotStore(Object.assign({}, afterArewaT1, afterFutabaT1)),
+    hourReadyAt
+  ),
+  [1],
+  'お久しぶりですね still unlocks from これは, not from 野原さん or じゃないですか?'
+);
+
+const noharaT1FinishedAt = new Date(noharaReadyAt).toISOString();
+const afterNoharaT1 = {
+  'korewa-futabashojino-noharasan-janaidesuka:1': finishT1(
+    manifestsBySlug['korewa-futabashojino-noharasan-janaidesuka'][1],
+    t1FinishedAt
+  ),
+  'korewa-futabashojino-noharasan-janaidesuka:2': finishT1(
+    manifestsBySlug['korewa-futabashojino-noharasan-janaidesuka'][2],
+    futabaT1FinishedAt
+  ),
+  'korewa-futabashojino-noharasan-janaidesuka:3': finishT1(
+    manifestsBySlug['korewa-futabashojino-noharasan-janaidesuka'][3],
+    noharaT1FinishedAt
+  ),
+};
+const almostAfterNohara = noharaReadyAt + Schedule.PRACTICE_T1_T2_WAIT_MS - 1;
+const janaidesukaReadyAt = noharaReadyAt + Schedule.PRACTICE_T1_T2_WAIT_MS;
+assert.deepStrictEqual(
+  admittedFor(
+    groupsBySlug['korewa-futabashojino-noharasan-janaidesuka'],
+    groups,
+    manifestsBySlug,
+    slotStore(Object.assign({}, afterArewaT1, afterNoharaT1)),
+    almostAfterNohara
+  ),
+  [1, 2, 3],
+  'じゃないですか? still waits 6 hours after 野原さん T1'
+);
+assert.deepStrictEqual(
+  admittedFor(
+    groupsBySlug['korewa-futabashojino-noharasan-janaidesuka'],
+    groups,
+    manifestsBySlug,
+    slotStore(Object.assign({}, afterArewaT1, afterNoharaT1)),
+    janaidesukaReadyAt
+  ),
+  [1, 2, 3, 4],
+  'じゃないですか? joins after 野原さん T1 plus 6 hours'
+);
+
+const futabaOnlyT1 = {
+  'korewa-futabashojino-noharasan-janaidesuka:2': finishT1(
+    manifestsBySlug['korewa-futabashojino-noharasan-janaidesuka'][2],
+    t1FinishedAt
+  ),
+};
+assert.deepStrictEqual(
+  admittedFor(
+    groupsBySlug['ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide'],
+    groups,
+    manifestsBySlug,
+    slotStore(futabaOnlyT1),
+    sixHoursReadyAt
+  ),
+  [],
+  'finishing 双葉商事の T1 does not unlock お久しぶりですね'
 );
 
 const lastIyaiyaOnly = {

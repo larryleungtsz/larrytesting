@@ -1,0 +1,65 @@
+{
+  "quiz_id": "q44-hear-tap-noharasan-v1",
+  "q_number": "Q44",
+  "question_title": "聽到就撳",
+  "objective": "hear_and_tap",
+  "level": 1,
+  "variant": 1,
+  "sentence": "これは 双葉商事の 野原さん じゃないですか?",
+  "chunk": {
+    "id": 3,
+    "text": "野原さん",
+    "name": "野原さん"
+  },
+  "instruction": "聽到呢個字就要撳",
+  "target_writing": "野原さん",
+  "chunk_audio": "audio/korewa/noharasan/chunk-noharasan.mp3",
+  "draw_count": 2,
+  "rates": [
+    1,
+    0.5,
+    0.25
+  ],
+  "items": [
+    {
+      "n": 1,
+      "file": "audio/korewa/q44/noharasan/clip01_eigashitasugi.mp3",
+      "sentence": "河村りらさんと野原さんの脚本でよる、えっと、三度目の正直っていう作品が、ま、ヌーボーでやってるの。",
+      "mixed_sentence": "由河村莉拉小姐同野原さん編劇嘅、嗯、叫做《三度目の正直》嘅作品，而家喺 Nouveau 戲院上緊。",
+      "valid_file_start": 1.04,
+      "valid_file_end": 2.12
+    },
+    {
+      "n": 2,
+      "file": "audio/korewa/q44/noharasan/clip02_yamazaki.mp3",
+      "sentence": "もうなんかインタビューとか受けんの嫌だと、もうなんかこう得意ではないんだという野原さんに無理を言って、今ちょっとお話をお伺いしようと思ってます。",
+      "mixed_sentence": "我夾硬拜託話「唔鍾意做訪問、唔太擅長呢啲嘢」嘅野原さん，而家想稍微同佢傾幾句訪問下。",
+      "valid_file_start": 4.81,
+      "valid_file_end": 5.79
+    },
+    {
+      "n": 3,
+      "file": "audio/korewa/q44/noharasan/clip03_harakazuo.mp3",
+      "sentence": "それで、野原さんはそん時は悔しい思いを抱きながらも、まあしょうがないかっていうことで大人しく沖縄に帰って行ったんですか？",
+      "mixed_sentence": "咁之後野原さん當時雖然心入面好唔甘心，但都覺得「算啦冇辦法」，就乖乖哋返咗沖繩咩？",
+      "valid_file_start": 0.94,
+      "valid_file_end": 1.95
+    },
+    {
+      "n": 4,
+      "file": "audio/korewa/q44/noharasan/clip04_kkkg.mp3",
+      "sentence": "でも、その、野原さんから教わった、え、当時子供だった人の話を聞いたり、",
+      "mixed_sentence": "不過，聽返嗰啲由野原さん教過、嗯、當年仲係細路仔嘅人講故事，又或者……",
+      "valid_file_start": 1.17,
+      "valid_file_end": 2.185
+    },
+    {
+      "n": 5,
+      "file": "audio/korewa/q44/noharasan/clip05_kaojapan.mp3",
+      "sentence": "最後に、野原さんにとって、マーケティングとは？",
+      "mixed_sentence": "最後，對野原さん嚟講，Marketing 究竟係啲咩呢？",
+      "valid_file_start": 0.95,
+      "valid_file_end": 1.98
+    }
+  ]
+}

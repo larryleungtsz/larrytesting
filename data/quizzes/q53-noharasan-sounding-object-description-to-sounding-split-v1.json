@@ -1,0 +1,54 @@
+{
+  "quiz_id": "q53-noharasan-sounding-object-description-to-sounding-split-v1",
+  "objective": "sounding_object_description_to_sounding_split",
+  "q_number": "Q53",
+  "level": 1,
+  "variant": 1,
+  "sentence": "これは 双葉商事の 野原さん じゃないですか?",
+  "passage_slug": "korewa-futabashojino-noharasan-janaidesuka",
+  "chunk": {
+    "id": 3,
+    "text": "野原さん",
+    "name": "野原さん",
+    "roman": "noharasan",
+    "show_on_question": false
+  },
+  "correct": "腦蝦喇山",
+  "distractor_count": 3,
+  "distractor_pool": [
+    {
+      "chunk": "これは",
+      "chunk_id": 1,
+      "text": "高梨畫"
+    },
+    {
+      "chunk": "双葉商事の",
+      "chunk_id": 2,
+      "text": "斧打巴小芝腦"
+    },
+    {
+      "chunk": "じゃないですか?",
+      "chunk_id": 4,
+      "text": "炸奶地書咖"
+    }
+  ],
+  "slides": [
+    {
+      "slide": 1,
+      "type": "sounding_object_description",
+      "instruction": "",
+      "text": "淡粉紅皺褶顱內思維器官模型、鮮橙紅彎身雙鬚熟海產擺設、深胡桃木雙黑圓震膜桌面發聲箱同冷灰雪頂立體高峰模型，由左至右排喺前方桌面。",
+      "button": "已經記好"
+    },
+    {
+      "slide": 2,
+      "type": "sounding_split_choice",
+      "instruction": "揀番啱既諧音",
+      "correct": "腦蝦喇山",
+      "choice_count": 4,
+      "distractor_count": 3,
+      "shuffle": true,
+      "fail_message": "唔啱"
+    }
+  ]
+}

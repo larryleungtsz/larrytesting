@@ -1,0 +1,53 @@
+{
+  "quiz_id": "sounding-janaidesuka-v1",
+  "objective": "pronunciation_sounding_select",
+  "q_number": "Q6",
+  "level": 1,
+  "variant": 1,
+  "sentence": "これは 双葉商事の 野原さん じゃないですか?",
+  "chunk": {
+    "id": 4,
+    "text": "じゃないですか?"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/korewa/janaidesuka/chunk-janaidesuka.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "炸奶地書咖",
+      "distractors": [
+        "高梨畫",
+        "斧打巴小芝腦",
+        "腦蝦喇山"
+      ],
+      "shuffle": true
+    },
+    {
+      "type": "sounding_piece",
+      "pieces": [
+        "じゃ",
+        "ない",
+        "で",
+        "す",
+        "か"
+      ],
+      "options": [
+        "啞黑圓球身、頂部配黃銅圓柱頸口同捲曲淺啡粗麻繩嘅經典圓球形玩具擺設。",
+        "薄荷綠弧形圓盾、平滑圓環手柄配半透明淡黃軟膠吮頭嘅嬰兒安撫用品。",
+        "緋紅配暖金菱格幾何織紋、兩端帶米白流蘇鬚邊並微捲一角嘅迷你編織長方織墊。",
+        "祖母綠硬皮光面無字封面、側邊露米白紙頁兼夾一條鮮紅絲帶標記嘅厚身精裝本。",
+        "純白厚瓷杯連同色圓碟，杯內盛滿深啡熱飲並喺表面拉出純白幼滑泡沫心形花紋嘅杯碟。"
+      ],
+      "shuffle": true
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}

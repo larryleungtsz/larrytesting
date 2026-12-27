@@ -1,0 +1,101 @@
+{
+  "quiz_id": "q49-janaidesuka-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "これは 双葉商事の 野原さん じゃないですか?",
+  "chunk": {
+    "id": 4,
+    "text": "じゃないですか?",
+    "name": "じゃないですか?",
+    "roman": "janaidesuka",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/korewa/janaidesuka-combined.png",
+  "image_size": {
+    "width": 1344,
+    "height": 756
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "啞黑圓球身、頂部配黃銅圓柱頸口同捲曲淺啡粗麻繩嘅經典圓球形玩具擺設。",
+      "sounding": "じゃ",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 5.7,
+        "top": 61.4,
+        "width": 15.0,
+        "height": 28.3,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "薄荷綠弧形圓盾、平滑圓環手柄配半透明淡黃軟膠吮頭嘅嬰兒安撫用品。",
+      "sounding": "ない",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 20.7,
+        "top": 67.9,
+        "width": 13.4,
+        "height": 23.3,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "緋紅配暖金菱格幾何織紋、兩端帶米白流蘇鬚邊並微捲一角嘅迷你編織長方織墊。",
+      "sounding": "で",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 33.9,
+        "top": 67.6,
+        "width": 27.5,
+        "height": 24.3,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p4",
+      "order": 4,
+      "prompt": "祖母綠硬皮光面無字封面、側邊露米白紙頁兼夾一條鮮紅絲帶標記嘅厚身精裝本。",
+      "sounding": "す",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 57.4,
+        "top": 67.5,
+        "width": 20.2,
+        "height": 24.9,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p5",
+      "order": 5,
+      "prompt": "純白厚瓷杯連同色圓碟，杯內盛滿深啡熱飲並喺表面拉出純白幼滑泡沫心形花紋嘅杯碟。",
+      "sounding": "か",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 77.7,
+        "top": 66.8,
+        "width": 18.2,
+        "height": 23.8,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}
