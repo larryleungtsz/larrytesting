@@ -117,6 +117,8 @@
     'ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide': {
       1: await ohisashiburidesuneManifestRes.json(),
       2: await batsudasanManifestRes.json(),
+    },
+    'moshikashite-sochiramo-tareisanno-osasoide': {
       3: await moshikashiteManifestRes.json(),
       4: await sochiramoManifestRes.json(),
       5: await tareisannoManifestRes.json(),
@@ -159,7 +161,11 @@
     const source = manifests[chunkId | 0];
     if (!source) return [];
     return (source.quizzes || []).filter(function (q) {
-      return q.sentence === group.sentence && (q.chunk_id | 0) === (chunkId | 0);
+      const sentenceOk =
+        typeof Schedule.quizMatchesGroupSentence === 'function'
+          ? Schedule.quizMatchesGroupSentence(q, group)
+          : q.sentence === group.sentence;
+      return sentenceOk && (q.chunk_id | 0) === (chunkId | 0);
     });
   }
 
@@ -170,7 +176,12 @@
     const manifests = manifestsBySlug[pred.slug] || {};
     const source = manifests[pred.chunkId | 0];
     const quizzes = source ? (source.quizzes || []).filter(function (q) {
-      return (!prevGroup || q.sentence === prevGroup.sentence) && (q.chunk_id | 0) === (pred.chunkId | 0);
+      const sentenceOk =
+        !prevGroup ||
+        (typeof Schedule.quizMatchesGroupSentence === 'function'
+          ? Schedule.quizMatchesGroupSentence(q, prevGroup)
+          : q.sentence === prevGroup.sentence);
+      return sentenceOk && (q.chunk_id | 0) === (pred.chunkId | 0);
     }) : [];
     return {
       quizzes: quizzes,

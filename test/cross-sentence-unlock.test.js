@@ -119,9 +119,13 @@ assert.deepStrictEqual(Schedule.PRACTICE_GROUP_PREDECESSOR, {
     slug: 'korewa-futabashojino-noharasan-janaidesuka',
     chunkId: 1,
   },
-  'masaka-raibaruno-made-yobareteitanante': {
+  'moshikashite-sochiramo-tareisanno-osasoide': {
     slug: 'ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide',
     chunkId: 1,
+  },
+  'masaka-raibaruno-made-yobareteitanante': {
+    slug: 'moshikashite-sochiramo-tareisanno-osasoide',
+    chunkId: 3,
   },
 });
 assert.ok(!Schedule.PRACTICE_GROUP_PREDECESSOR['chuushajou-kara-kekkou-hanaretemasune']);
@@ -149,6 +153,18 @@ assert.strictEqual(
   groupsBySlug['ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide'].chunks[0].text,
   'お久しぶりですね'
 );
+assert.deepStrictEqual(
+  groupsBySlug['ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide'].chunks.map(function (chunk) { return chunk.text; }),
+  ['お久しぶりですね', '場津田さん']
+);
+assert.strictEqual(
+  groupsBySlug['moshikashite-sochiramo-tareisanno-osasoide'].chunks[0].text,
+  'もしかして'
+);
+assert.deepStrictEqual(
+  groupsBySlug['moshikashite-sochiramo-tareisanno-osasoide'].chunks.map(function (chunk) { return chunk.text; }),
+  ['もしかして', 'そちらも', '多礼賀さんの', 'お誘いで']
+);
 assert.strictEqual(
   groupsBySlug['masaka-raibaruno-made-yobareteitanante'].chunks[0].text,
   'まさか'
@@ -172,7 +188,13 @@ assert.ok(homepage.indexOf('あそこっすね做完 T1，再等 1 小時之後�
 assert.ok(homepage.indexOf('いやいや做完 T1，再等 1 小時之後，先加入あれは') !== -1);
 assert.ok(homepage.indexOf('あれは做完 T1，再等 1 小時之後，先加入これは') !== -1);
 assert.ok(homepage.indexOf('これは做完 T1，再等 1 小時之後，先加入お久しぶりですね') !== -1);
-assert.ok(homepage.indexOf('お久しぶりですね做完 T1，再等 1 小時之後，先加入まさか') !== -1);
+assert.ok(homepage.indexOf('お久しぶりですね做完 T1，再等 6 小時之後，先加入場津田さん') !== -1);
+assert.ok(homepage.indexOf('お久しぶりですね做完 T1，再等 1 小時之後，先加入もしかして') !== -1);
+assert.ok(homepage.indexOf('もしかして做完 T1，再等 6 小時之後，先加入そちらも') !== -1);
+assert.ok(homepage.indexOf('そちらも做完 T1，再等 6 小時之後，先加入多礼賀さんの') !== -1);
+assert.ok(homepage.indexOf('多礼賀さんの做完 T1，再等 6 小時之後，先加入お誘いで') !== -1);
+assert.ok(homepage.indexOf('もしかして做完 T1，再等 1 小時之後，先加入まさか') !== -1);
+assert.ok(homepage.indexOf('お久しぶりですね做完 T1，再等 1 小時之後，先加入まさか') === -1);
 assert.ok(homepage.indexOf('まさか ライバルの まで 呼ばれていたなんて開始只得まさか') !== -1);
 assert.ok(homepage.indexOf('まさか做完 T1，再等 6 小時之後，先加入ライバルの') !== -1);
 assert.ok(homepage.indexOf('ライバルの做完 T1，再等 6 小時之後，先加入まで') !== -1);
@@ -184,9 +206,9 @@ assert.ok(homepage.indexOf('要等でもあるんだ做完 T1，再等 6 小時�
 assert.ok(homepage.indexOf('連れてきちゃったんすか做完 T1，再等 6 小時之後，先加入どうしても') === -1);
 assert.ok(homepage.indexOf('うるさくてな做完 T1，再等 6 小時之後，先加入あそこっすね') === -1);
 assert.ok(homepage.indexOf('早かったですかね做完 T1，再等 6 小時之後，先加入いやいや') === -1);
-assert.ok(homepage.indexOf('js/schedule.js?v=20261227raibaruno') !== -1);
-assert.ok(read('group.html').indexOf('js/schedule.js?v=20261227raibaruno') !== -1);
-assert.ok(read('group.html').indexOf('js/group.js?v=20261227raibaruno') !== -1);
+assert.ok(homepage.indexOf('js/schedule.js?v=20261227split') !== -1);
+assert.ok(read('group.html').indexOf('js/schedule.js?v=20261227split') !== -1);
+assert.ok(read('group.html').indexOf('js/group.js?v=20261227split') !== -1);
 assert.ok(read('js/group.js').indexOf("chunkId: 1") !== -1);
 assert.ok(read('js/group.js').indexOf("url: 'data/manifest-aruimi.json?v=20261224aruimi'") !== -1);
 assert.ok(read('js/group.js').indexOf("url: 'data/manifest-nanoni.json?v=20261225nanoni'") !== -1);
@@ -210,6 +232,7 @@ const laterSlugs = [
   'arewa-tashika-beigetsushojino',
   'korewa-futabashojino-noharasan-janaidesuka',
   'ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide',
+  'moshikashite-sochiramo-tareisanno-osasoide',
   'masaka-raibaruno-made-yobareteitanante',
 ];
 const independentSlugs = [
@@ -656,7 +679,7 @@ const afterOhisashiT1 = {
 };
 assert.deepStrictEqual(
   admittedFor(
-    groupsBySlug['masaka-raibaruno-made-yobareteitanante'],
+    groupsBySlug['moshikashite-sochiramo-tareisanno-osasoide'],
     groups,
     manifestsBySlug,
     slotStore(afterOhisashiT1),
@@ -666,14 +689,25 @@ assert.deepStrictEqual(
 );
 assert.deepStrictEqual(
   admittedFor(
+    groupsBySlug['moshikashite-sochiramo-tareisanno-osasoide'],
+    groups,
+    manifestsBySlug,
+    slotStore(afterOhisashiT1),
+    hourReadyAt
+  ),
+  [3],
+  'もしかして unlocks 1 hour after お久しぶりですね finished T1, without 場津田さん'
+);
+assert.deepStrictEqual(
+  admittedFor(
     groupsBySlug['masaka-raibaruno-made-yobareteitanante'],
     groups,
     manifestsBySlug,
     slotStore(afterOhisashiT1),
     hourReadyAt
   ),
-  [1],
-  'まさか unlocks 1 hour after お久しぶりですね finished T1, without お誘いで'
+  [],
+  'まさか no longer follows お久しぶりですね'
 );
 assert.deepStrictEqual(
   admittedFor(
@@ -686,10 +720,80 @@ assert.deepStrictEqual(
   [1],
   '場津田さん still waits 6 hours after お久しぶりですね T1'
 );
+assert.deepStrictEqual(
+  admittedFor(
+    groupsBySlug['ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide'],
+    groups,
+    manifestsBySlug,
+    slotStore(Object.assign({}, afterKorewaT1, afterOhisashiT1)),
+    sixHoursReadyAt
+  ),
+  [1, 2],
+  '場津田さん joins after お久しぶりですね T1 plus 6 hours'
+);
+
+const afterMoshikashiteT1 = {
+  'ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide:1': finishT1(
+    manifestsBySlug['ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide'][1],
+    t1FinishedAt
+  ),
+  'moshikashite-sochiramo-tareisanno-osasoide:3': finishT1(
+    manifestsBySlug['moshikashite-sochiramo-tareisanno-osasoide'][3],
+    new Date(hourReadyAt).toISOString()
+  ),
+};
+const moshikashiteT1FinishedAt = hourReadyAt;
+const almostAfterMoshikashiteHour = moshikashiteT1FinishedAt + Schedule.PRACTICE_CROSS_SENTENCE_WAIT_MS - 1;
+const masakaReadyAt = moshikashiteT1FinishedAt + Schedule.PRACTICE_CROSS_SENTENCE_WAIT_MS;
+const almostAfterMoshikashiteSix = moshikashiteT1FinishedAt + Schedule.PRACTICE_T1_T2_WAIT_MS - 1;
+const sochiramoReadyAt = moshikashiteT1FinishedAt + Schedule.PRACTICE_T1_T2_WAIT_MS;
+assert.deepStrictEqual(
+  admittedFor(
+    groupsBySlug['masaka-raibaruno-made-yobareteitanante'],
+    groups,
+    manifestsBySlug,
+    slotStore(afterMoshikashiteT1),
+    almostAfterMoshikashiteHour
+  ),
+  []
+);
+assert.deepStrictEqual(
+  admittedFor(
+    groupsBySlug['masaka-raibaruno-made-yobareteitanante'],
+    groups,
+    manifestsBySlug,
+    slotStore(afterMoshikashiteT1),
+    masakaReadyAt
+  ),
+  [1],
+  'まさか unlocks 1 hour after もしかして finished T1, without お誘いで'
+);
+assert.deepStrictEqual(
+  admittedFor(
+    groupsBySlug['moshikashite-sochiramo-tareisanno-osasoide'],
+    groups,
+    manifestsBySlug,
+    slotStore(afterMoshikashiteT1),
+    almostAfterMoshikashiteSix
+  ),
+  [3],
+  'そちらも still waits 6 hours after もしかして T1'
+);
+assert.deepStrictEqual(
+  admittedFor(
+    groupsBySlug['moshikashite-sochiramo-tareisanno-osasoide'],
+    groups,
+    manifestsBySlug,
+    slotStore(afterMoshikashiteT1),
+    sochiramoReadyAt
+  ),
+  [3, 4],
+  'そちらも joins after もしかして T1 plus 6 hours'
+);
 
 const lastOhisashiOnly = {
-  'ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide:6': finishT1(
-    manifestsBySlug['ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide'][6],
+  'moshikashite-sochiramo-tareisanno-osasoide:6': finishT1(
+    manifestsBySlug['moshikashite-sochiramo-tareisanno-osasoide'][6],
     t1FinishedAt
   ),
 };
@@ -721,12 +825,16 @@ const afterMasakaT1 = {
     manifestsBySlug['ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide'][1],
     t1FinishedAt
   ),
-  'masaka-raibaruno-made-yobareteitanante:1': finishT1(
-    manifestsBySlug['masaka-raibaruno-made-yobareteitanante'][1],
+  'moshikashite-sochiramo-tareisanno-osasoide:3': finishT1(
+    manifestsBySlug['moshikashite-sochiramo-tareisanno-osasoide'][3],
     new Date(hourReadyAt).toISOString()
   ),
+  'masaka-raibaruno-made-yobareteitanante:1': finishT1(
+    manifestsBySlug['masaka-raibaruno-made-yobareteitanante'][1],
+    new Date(masakaReadyAt).toISOString()
+  ),
 };
-const masakaT1FinishedAt = hourReadyAt;
+const masakaT1FinishedAt = masakaReadyAt;
 const almostAfterMasaka = masakaT1FinishedAt + Schedule.PRACTICE_T1_T2_WAIT_MS - 1;
 const raibarunoReadyAt = masakaT1FinishedAt + Schedule.PRACTICE_T1_T2_WAIT_MS;
 assert.deepStrictEqual(
@@ -758,9 +866,13 @@ const afterRaibarunoT1 = {
     manifestsBySlug['ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide'][1],
     t1FinishedAt
   ),
+  'moshikashite-sochiramo-tareisanno-osasoide:3': finishT1(
+    manifestsBySlug['moshikashite-sochiramo-tareisanno-osasoide'][3],
+    new Date(hourReadyAt).toISOString()
+  ),
   'masaka-raibaruno-made-yobareteitanante:1': finishT1(
     manifestsBySlug['masaka-raibaruno-made-yobareteitanante'][1],
-    new Date(hourReadyAt).toISOString()
+    new Date(masakaReadyAt).toISOString()
   ),
   'masaka-raibaruno-made-yobareteitanante:2': finishT1(
     manifestsBySlug['masaka-raibaruno-made-yobareteitanante'][2],
@@ -797,9 +909,13 @@ const masakaOnlyT1 = {
     manifestsBySlug['ohisashiburidesune-batsudasan-moshikashite-sochiramo-tareisanno-osasoide'][1],
     t1FinishedAt
   ),
+  'moshikashite-sochiramo-tareisanno-osasoide:3': finishT1(
+    manifestsBySlug['moshikashite-sochiramo-tareisanno-osasoide'][3],
+    new Date(hourReadyAt).toISOString()
+  ),
   'masaka-raibaruno-made-yobareteitanante:1': finishT1(
     manifestsBySlug['masaka-raibaruno-made-yobareteitanante'][1],
-    new Date(hourReadyAt).toISOString()
+    new Date(masakaReadyAt).toISOString()
   ),
 };
 assert.deepStrictEqual(
