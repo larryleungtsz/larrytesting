@@ -77,6 +77,8 @@
     },
     'masaka-raibaruno-made-yobareteitanante': {
       1: 'data/manifest-masaka.json?v=20261227masaka',
+      2: 'data/manifest-raibaruno.json?v=20261227raibaruno',
+      3: 'data/manifest-made.json?v=20261227raibaruno',
     },
   };
 

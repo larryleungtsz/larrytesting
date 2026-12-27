@@ -1,0 +1,69 @@
+{
+  "quiz_id": "q53-raibaruno-sounding-object-description-to-sounding-split-v1",
+  "objective": "sounding_object_description_to_sounding_split",
+  "q_number": "Q53",
+  "level": 1,
+  "variant": 1,
+  "sentence": "まさか ライバルの まで 呼ばれていたなんて",
+  "passage_slug": "masaka-raibaruno-made-yobareteitanante",
+  "chunk": {
+    "id": 2,
+    "text": "ライバルの",
+    "name": "ライバルの",
+    "roman": "raibaruno",
+    "show_on_question": false
+  },
+  "correct": "拉巴老腦",
+  "distractor_count": 3,
+  "distractor_pool": [
+    {
+      "chunk": "お久しぶりですね",
+      "chunk_id": 1,
+      "text": "窩氣鯊士布梨的士女"
+    },
+    {
+      "chunk": "場津田さん",
+      "chunk_id": 2,
+      "text": "巴豬打山"
+    },
+    {
+      "chunk": "もしかして",
+      "chunk_id": 3,
+      "text": "毛士咖匙聽"
+    },
+    {
+      "chunk": "そちらも",
+      "chunk_id": 4,
+      "text": "梳磁喇帽"
+    },
+    {
+      "chunk": "多礼賀さんの",
+      "chunk_id": 5,
+      "text": "塔梨咖山腦"
+    },
+    {
+      "chunk": "お誘いで",
+      "chunk_id": 6,
+      "text": "鵝沙梳耳地"
+    }
+  ],
+  "slides": [
+    {
+      "slide": 1,
+      "type": "sounding_object_description",
+      "instruction": "",
+      "text": "祖母綠布邊亮金黃銅齒半開滑扣開合件、鮮紅奶白無字復古雙層模型車、淺灰大粉耳捲尾坐姿陶瓷小獸擺設同啞面淡粉珊瑚色雙半球波浪溝紋陶瓷擺設，由左至右排喺前方桌面。",
+      "button": "已經記好"
+    },
+    {
+      "slide": 2,
+      "type": "sounding_split_choice",
+      "instruction": "揀番啱既諧音",
+      "correct": "拉巴老腦",
+      "choice_count": 4,
+      "distractor_count": 3,
+      "shuffle": true,
+      "fail_message": "唔啱"
+    }
+  ]
+}

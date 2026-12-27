@@ -1,0 +1,98 @@
+{
+  "quiz_id": "pronunciation-contrast-made-v1",
+  "objective": "pronunciation_contrast",
+  "q_number": "Q33",
+  "revision": "classification-one-slide-v1",
+  "level": 1,
+  "variant": 1,
+  "sentence": "まさか ライバルの まで 呼ばれていたなんて",
+  "chunk": {
+    "id": 3,
+    "text": "まで",
+    "name": "まで"
+  },
+  "confirmed_reading_types": [
+    "男聲",
+    "女聲"
+  ],
+  "reading_type_pools": {
+    "男聲": {
+      "reading_type": "男聲",
+      "clips": [
+        {
+          "clip_id": "cut01_fujitaisamu.mp3",
+          "passage_palace_url": "https://listen.style/p/fujita-isamu/os2tlfsl",
+          "sentence_name": "例えば、身近な人が楽しそうに何かに挑戦をしていたり、自分らしく生きている姿を見たりして、なんだか自分まで勇気をもらった。",
+          "youtube_video_id": "cut01_fujitaisamu.mp3",
+          "file": "cut01_fujitaisamu.mp3",
+          "url": "audio/masaka/q33/made/cut01_fujitaisamu.mp3"
+        },
+        {
+          "clip_id": "cut02_ikehaya.mp3",
+          "passage_palace_url": "https://listen.style/p/ikehaya/ocul4yzo",
+          "sentence_name": "ま、そんな感じで、あの、うちのゲームはただ楽しく遊べるだけではなくて、え、なんと、そう、あの、お金まで稼げます。",
+          "youtube_video_id": "cut02_ikehaya.mp3",
+          "file": "cut02_ikehaya.mp3",
+          "url": "audio/masaka/q33/made/cut02_ikehaya.mp3"
+        }
+      ]
+    },
+    "女聲": {
+      "reading_type": "女聲",
+      "clips": [
+        {
+          "clip_id": "cut03_kuiiji.mp3",
+          "passage_palace_url": "https://listen.style/p/kuiiji/dont-talk-during-third-bite-gratin-peak",
+          "sentence_name": "で、もうすごく自分まで具合悪くなるじゃないですか、知らない人のゲップって。",
+          "youtube_video_id": "cut03_kuiiji.mp3",
+          "file": "cut03_kuiiji.mp3",
+          "url": "audio/masaka/q33/made/cut03_kuiiji.mp3"
+        },
+        {
+          "clip_id": "cut04_wasuyoru.mp3",
+          "passage_palace_url": "https://listen.style/p/wasuyoru/hixjna94",
+          "sentence_name": "なんか友達の幸せな報告とかで、私まで幸せな気持ちになることっていうのは、もちろんあるんだけど。",
+          "youtube_video_id": "cut04_wasuyoru.mp3",
+          "file": "cut04_wasuyoru.mp3",
+          "url": "audio/masaka/q33/made/cut04_wasuyoru.mp3"
+        },
+        {
+          "clip_id": "cut05_kasmine.mp3",
+          "passage_palace_url": "https://listen.style/p/kasmine/sspcxzvm",
+          "sentence_name": "レベルがね、あの、常に受けてる方のレベルが上がってるんですけど、あの、私まで一緒にレベルを上げてっちゃうとね、本当に初めて入る人がどんどん入りづらくなっちゃうかもしれないので、そこだけはちょっと気をつけていきたいなと思っています。",
+          "youtube_video_id": "cut05_kasmine.mp3",
+          "file": "cut05_kasmine.mp3",
+          "url": "audio/masaka/q33/made/cut05_kasmine.mp3"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "submit_label": "提交",
+    "fail_message": "分類不對",
+    "success_message": "答啱！",
+    "slides": [
+      {
+        "id": "voice_gender",
+        "bins": [
+          {
+            "id": "male",
+            "label": "男聲"
+          },
+          {
+            "id": "female",
+            "label": "女聲"
+          }
+        ]
+      }
+    ],
+    "placements": {
+      "男聲": {
+        "voice_gender": "male"
+      },
+      "女聲": {
+        "voice_gender": "female"
+      }
+    }
+  }
+}

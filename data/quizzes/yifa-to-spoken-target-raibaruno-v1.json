@@ -1,0 +1,25 @@
+{
+  "quiz_id": "yifa-to-spoken-target-raibaruno-v1",
+  "objective": "yifa_to_spoken_target",
+  "q_number": "Q34",
+  "level": 1,
+  "variant": 1,
+  "sentence": "まさか ライバルの まで 呼ばれていたなんて",
+  "chunk": {
+    "id": 2,
+    "text": "ライバルの",
+    "name": "ライバルの",
+    "audio_url": "audio/masaka/raibaruno/chunk-raibaruno.mp3"
+  },
+  "yifa_short_name_pool": [
+    "對手嘅"
+  ],
+  "confirmed_senses": [
+    {
+      "sense_id": "S1",
+      "yifa_short_name_pool": [
+        "對手嘅"
+      ]
+    }
+  ]
+}

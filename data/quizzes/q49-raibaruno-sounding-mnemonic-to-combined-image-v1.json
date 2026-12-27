@@ -1,0 +1,86 @@
+{
+  "quiz_id": "q49-raibaruno-sounding-mnemonic-to-combined-image-v1",
+  "objective": "sounding_mnemonic_to_combined_image",
+  "q_number": "Q49",
+  "level": 1,
+  "variant": 1,
+  "sentence": "まさか ライバルの まで 呼ばれていたなんて",
+  "chunk": {
+    "id": 2,
+    "text": "ライバルの",
+    "name": "ライバルの",
+    "roman": "raibaruno",
+    "show_on_question": false
+  },
+  "instruction": "請點圖中相應既物件",
+  "image": "images/masaka/raibaruno-combined.png",
+  "image_size": {
+    "width": 1344,
+    "height": 756
+  },
+  "prompts": [
+    {
+      "id": "p1",
+      "order": 1,
+      "prompt": "祖母綠厚織布邊配亮金黃銅交錯細齒、上方半張開並連住金屬滑扣撥片嘅長方開合件。",
+      "sounding": "拉",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 6.2,
+        "top": 62.2,
+        "width": 22.7,
+        "height": 31.0,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "prompt": "鮮紅配奶白車身、上下兩層透明方窗、黑膠車轆且全身光滑無字無號碼嘅復古雙層模型車。",
+      "sounding": "巴",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 28.3,
+        "top": 57.1,
+        "width": 20.5,
+        "height": 33.7,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "prompt": "淺灰光面陶瓷造、圓滾坐姿配大圓粉紅內耳、黑珠眼同捲曲粉紅細長尾嘅迷你小獸擺設。",
+      "sounding": "老",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 54.9,
+        "top": 56.1,
+        "width": 15.0,
+        "height": 35.1,
+        "unit": "percent"
+      },
+      "on_correct": "next_prompt"
+    },
+    {
+      "id": "p4",
+      "order": 4,
+      "prompt": "啞面淡粉珊瑚色陶瓷造、左右對稱雙半球表面佈滿圓潤波浪溝紋嘅立體造型桌面擺設。",
+      "sounding": "腦",
+      "show_sounding": false,
+      "hotspot": {
+        "left": 73.3,
+        "top": 61.0,
+        "width": 21.1,
+        "height": 30.8,
+        "unit": "percent"
+      },
+      "on_correct": "next_question"
+    }
+  ],
+  "grading": {
+    "on_fail_message": "錯咗"
+  }
+}

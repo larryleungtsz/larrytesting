@@ -1,0 +1,69 @@
+{
+  "quiz_id": "q53-made-sounding-object-description-to-sounding-split-v1",
+  "objective": "sounding_object_description_to_sounding_split",
+  "q_number": "Q53",
+  "level": 1,
+  "variant": 1,
+  "sentence": "まさか ライバルの まで 呼ばれていたなんて",
+  "passage_slug": "masaka-raibaruno-made-yobareteitanante",
+  "chunk": {
+    "id": 3,
+    "text": "まで",
+    "name": "まで",
+    "roman": "made",
+    "show_on_question": false
+  },
+  "correct": "馬地",
+  "distractor_count": 3,
+  "distractor_pool": [
+    {
+      "chunk": "お久しぶりですね",
+      "chunk_id": 1,
+      "text": "窩氣鯊士布梨的士女"
+    },
+    {
+      "chunk": "場津田さん",
+      "chunk_id": 2,
+      "text": "巴豬打山"
+    },
+    {
+      "chunk": "もしかして",
+      "chunk_id": 3,
+      "text": "毛士咖匙聽"
+    },
+    {
+      "chunk": "そちらも",
+      "chunk_id": 4,
+      "text": "梳磁喇帽"
+    },
+    {
+      "chunk": "多礼賀さんの",
+      "chunk_id": 5,
+      "text": "塔梨咖山腦"
+    },
+    {
+      "chunk": "お誘いで",
+      "chunk_id": 6,
+      "text": "鵝沙梳耳地"
+    }
+  ],
+  "slides": [
+    {
+      "slide": 1,
+      "type": "sounding_object_description",
+      "instruction": "",
+      "text": "棗紅光面陶瓷深啡鬃毛長垂尾迷你坐騎擺設，同青藍海洋暖赭無字大陸黃銅支架迷你旋轉球儀，由左至右排喺前方桌面。",
+      "button": "已經記好"
+    },
+    {
+      "slide": 2,
+      "type": "sounding_split_choice",
+      "instruction": "揀番啱既諧音",
+      "correct": "馬地",
+      "choice_count": 4,
+      "distractor_count": 3,
+      "shuffle": true,
+      "fail_message": "唔啱"
+    }
+  ]
+}

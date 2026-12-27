@@ -42,11 +42,11 @@ assert.deepStrictEqual(
 );
 assert.deepStrictEqual(
   bySlug['masaka-raibaruno-made-yobareteitanante'].chunks.map(function (c) { return c.text; }),
-  ['まさか']
+  ['まさか', 'ライバルの', 'まで']
 );
 assert.strictEqual(bySlug['masaka-raibaruno-made-yobareteitanante'].sentence, 'まさか ライバルの まで 呼ばれていたなんて');
 assert.ok(bySlug['masaka-raibaruno-made-yobareteitanante'].chunks.every(function (c) {
-  return c.text !== '米月商事' && c.text !== 'ライバルの' && c.text !== 'まで' && c.text !== '呼ばれていたなんて';
+  return c.text !== '米月商事' && c.text !== '呼ばれていたなんて';
 }));
 
 const liveKeys = [
@@ -64,6 +64,8 @@ const liveKeys = [
   ['tareisanno', 5, 'お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで'],
   ['osasoide', 6, 'お久しぶりですね 場津田さん もしかして そちらも 多礼賀さんの お誘いで'],
   ['masaka', 1, 'まさか ライバルの まで 呼ばれていたなんて'],
+  ['raibaruno', 2, 'まさか ライバルの まで 呼ばれていたなんて'],
+  ['made', 3, 'まさか ライバルの まで 呼ばれていたなんて'],
 ];
 
 const iyaiya = loadJson('data/manifest-iyaiya.json');
@@ -131,9 +133,41 @@ assert.deepStrictEqual(q6m.slides[2].pieces, ['馬', '沙', '咖']);
 const q44m = loadJson('data/quizzes/q44-hear-tap-masaka-v1.json');
 assert.strictEqual(q44m.items[0].mixed_sentence, '咁即係，但係兩個人都まさか會係單身，一直當咗對方已經有伴侶、已經結咗婚，純粹係先入為主。');
 assert.ok(fs.existsSync(path.join(root, q44m.items[0].file)));
+assert.ok(fs.existsSync(path.join(root, 'audio/masaka/raibaruno/chunk-raibaruno.mp3')));
+assert.ok(fs.existsSync(path.join(root, 'audio/masaka/made/chunk-made.mp3')));
+assert.ok(fs.existsSync(path.join(root, 'images/masaka/raibaruno-combined.png')));
+assert.ok(fs.existsSync(path.join(root, 'images/masaka/made-combined.png')));
+assert.ok(fs.existsSync(path.join(root, 'audio/masaka/q10/raibaruno-L1-L2-L3.mp3')));
+assert.ok(fs.existsSync(path.join(root, 'audio/masaka/q10/made-L1-L2-L3.mp3')));
+['meaning-object-raibaruno-v1.json', 'meaning-object-made-v1.json'].forEach(function (name) {
+  const quiz = loadJson('data/quizzes/' + name);
+  assert.ok(quiz.slides[0].text.indexOf('代表「譯法」') === -1, name);
+});
+['q50-raibaruno-combined-image-to-meaning-object-v1.json', 'q50-made-combined-image-to-meaning-object-v1.json'].forEach(function (name) {
+  const quiz = loadJson('data/quizzes/' + name);
+  quiz.slides[1].bubbles.forEach(function (bubble) {
+    assert.ok(String(bubble.text).indexOf('代表「譯法」') === -1, name);
+  });
+});
+const q6r = loadJson('data/quizzes/sounding-raibaruno-v1.json');
+assert.strictEqual(q6r.slides[1].correct, '拉巴老腦');
+assert.deepStrictEqual(q6r.slides[2].pieces, ['拉', '巴', '老', '腦']);
+const q6made = loadJson('data/quizzes/sounding-made-v1.json');
+assert.strictEqual(q6made.slides[1].correct, '馬地');
+assert.deepStrictEqual(q6made.slides[2].pieces, ['馬', '地']);
+const q44r = loadJson('data/quizzes/q44-hear-tap-raibaruno-v1.json');
+assert.strictEqual(q44r.items[0].mixed_sentence, '所以運慶嘅作品隨著時代越嚟越精益求精，始終都係因為呢個ライバルの存在影響好大。');
+assert.ok(fs.existsSync(path.join(root, q44r.items[0].file)));
+const q44made = loadJson('data/quizzes/q44-hear-tap-made-v1.json');
+assert.strictEqual(q44made.items[0].mixed_sentence, '舉例講，見到身邊嘅人開開心心咁挑戰緊啲咩、或者活出真我嘅樣，唔知點解 まで 自己都得到勇氣。');
+assert.ok(fs.existsSync(path.join(root, q44made.items[0].file)));
 assert.ok(read('index.html').indexOf('お久しぶりですね做完 T1，再等 1 小時之後，先加入まさか') !== -1);
 assert.ok(read('index.html').indexOf('まさか ライバルの まで 呼ばれていたなんて開始只得まさか') !== -1);
+assert.ok(read('index.html').indexOf('まさか做完 T1，再等 6 小時之後，先加入ライバルの') !== -1);
+assert.ok(read('index.html').indexOf('ライバルの做完 T1，再等 6 小時之後，先加入まで') !== -1);
 assert.ok(read('js/app.js').indexOf('data/manifest-masaka.json?v=20261227masaka') !== -1);
+assert.ok(read('js/app.js').indexOf('data/manifest-raibaruno.json?v=20261227raibaruno') !== -1);
+assert.ok(read('js/app.js').indexOf('data/manifest-made.json?v=20261227raibaruno') !== -1);
 
 const q33b = loadJson('data/quizzes/pronunciation-contrast-batsudasan-v1.json');
 assert.deepStrictEqual(q33b.confirmed_reading_types, ['男聲']);

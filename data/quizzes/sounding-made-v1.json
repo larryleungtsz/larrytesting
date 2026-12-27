@@ -1,0 +1,50 @@
+{
+  "quiz_id": "sounding-made-v1",
+  "objective": "pronunciation_sounding_select",
+  "q_number": "Q6",
+  "level": 1,
+  "variant": 1,
+  "sentence": "まさか ライバルの まで 呼ばれていたなんて",
+  "chunk": {
+    "id": 3,
+    "text": "まで"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽。",
+      "audio": "audio/masaka/made/chunk-made.mp3",
+      "rate": 1,
+      "self_check": false
+    },
+    {
+      "type": "select_text",
+      "instruction": "選出正確的諧音串。",
+      "correct": "馬地",
+      "distractors": [
+        "窩氣鯊士布梨的士女",
+        "巴豬打山",
+        "毛士咖匙聽",
+        "梳磁喇帽",
+        "塔梨咖山腦",
+        "鵝沙梳耳地"
+      ],
+      "shuffle": true
+    },
+    {
+      "type": "sounding_piece",
+      "pieces": [
+        "馬",
+        "地"
+      ],
+      "options": [
+        "棗紅光面陶瓷四蹄站立、昂首修長頸項配深啡鬃毛同長垂尾嘅迷你坐騎擺設。",
+        "青藍海洋配暖赭無字大陸輪廓、裝喺黃銅半圓弧支架同深木圓座上嘅迷你旋轉球儀。"
+      ],
+      "shuffle": true
+    }
+  ],
+  "feedback": {
+    "on_wrong": "show_correct"
+  }
+}
