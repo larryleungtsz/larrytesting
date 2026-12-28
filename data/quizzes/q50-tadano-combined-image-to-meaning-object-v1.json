@@ -234,19 +234,19 @@
         },
         {
           "id": "d1",
-          "text": "石膏半身雕像，右手兜喺耳背，左手面側豎起食指。",
+          "text": "石膏半身雕像兜耳豎起食指",
           "correct": false,
           "role": "distractor"
         },
         {
           "id": "d2",
-          "text": "深木圓座上六個彩色木雕小人，手拖手圍成一個圓圈。",
+          "text": "深木圓座六個木雕小人拖手圍圈",
           "correct": false,
           "role": "distractor"
         },
         {
           "id": "d3",
-          "text": "無字方格座枱月曆，前格劃灰交叉，緊接一格紅圈插紅頭針。",
+          "text": "無字方格月曆灰叉紅圈插針",
           "correct": false,
           "role": "distractor"
         }
