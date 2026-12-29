@@ -1287,8 +1287,68 @@
     return false;
   }
 
+  const Q3_SHORT_CACHE = '20261229q3short';
+  const Q3_SHORT_FILES = [
+    'meaning-object-arewa-v1.json',
+    'meaning-object-aruimi-v1.json',
+    'meaning-object-asokossune-v1.json',
+    'meaning-object-batsudasan-v1.json',
+    'meaning-object-beigetsushojino-v1.json',
+    'meaning-object-chuushajou-v1.json',
+    'meaning-object-demoarunda-v1.json',
+    'meaning-object-doushitemo-v1.json',
+    'meaning-object-futabashojino-v1.json',
+    'meaning-object-hanaretemasune-v1.json',
+    'meaning-object-hayakattadesukane-v1.json',
+    'meaning-object-hayasugirutte-v1.json',
+    'meaning-object-iyaiya-v1.json',
+    'meaning-object-janaidesuka-v1.json',
+    'meaning-object-kekkou-v1.json',
+    'meaning-object-korewa-v1.json',
+    'meaning-object-kotoni-v1.json',
+    'meaning-object-kotowa-v1.json',
+    'meaning-object-kouiu-v1.json',
+    'meaning-object-made-v1.json',
+    'meaning-object-masaka-v1.json',
+    'meaning-object-moshikashite-v1.json',
+    'meaning-object-naizo-v1.json',
+    'meaning-object-nanoni-v1.json',
+    'meaning-object-noharasan-v1.json',
+    'meaning-object-ohisashiburidesune-v1.json',
+    'meaning-object-osasoide-v1.json',
+    'meaning-object-raibaruno-v1.json',
+    'meaning-object-roji-1-v1.json',
+    'meaning-object-roji-10-v1.json',
+    'meaning-object-roji-2-v1.json',
+    'meaning-object-roji-3-v1.json',
+    'meaning-object-roji-4-v1.json',
+    'meaning-object-roji-5-v1.json',
+    'meaning-object-roji-7-v1.json',
+    'meaning-object-roji-8-v1.json',
+    'meaning-object-roji-9-v1.json',
+    'meaning-object-shoudan-v1.json',
+    'meaning-object-sochiramo-v1.json',
+    'meaning-object-taisetsuna-v1.json',
+    'meaning-object-tareisanno-v1.json',
+    'meaning-object-tashika-v1.json',
+    'meaning-object-touchan-v1.json',
+    'meaning-object-tsukuno-v1.json',
+    'meaning-object-tsureteikette-v1.json',
+    'meaning-object-tsuretekichattansuka-v1.json',
+    'meaning-object-urusakutena-v1.json',
+    'meaning-object-yobareteitanante-v1.json'
+  ];
+
+  function q3ShortQuiz(file) {
+    for (let i = 0; i < Q3_SHORT_FILES.length; i++) {
+      if (file.indexOf('data/quizzes/' + Q3_SHORT_FILES[i]) !== -1) return true;
+    }
+    return false;
+  }
+
   function quizCacheQuery(meta) {
     const file = meta && meta.file ? String(meta.file) : '';
+    if (q3ShortQuiz(file)) return '?v=' + Q3_SHORT_CACHE;
     if (bbqFiveSceneQuiz(file)) return '?v=' + BBQ_FIVE_SCENE_CACHE;
     if (tadanoSceneTrial2Quiz(file)) return '?v=' + TADANO_SCENE_TRIAL2_CACHE;
     if (file.indexOf('hanaretemasune') !== -1) return '?v=' + HANARETEMASUNE_CACHE;

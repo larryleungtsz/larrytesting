@@ -83,7 +83,7 @@ assert.strictEqual(q6.slides[1].correct, '蝦奶梨梯馬書女');
 assert.deepStrictEqual(q6.slides[1].distractors, ['廚沙蕉卡喇', '屐糕', '哥拳']);
 
 const q3hanare = JSON.parse(read('data/quizzes/meaning-object-hanaretemasune-v1.json'));
-assert.strictEqual(q3hanare.slides[0].text, '綠色立體山丘小地圖，近邊兩隻淺木小人一齊指住對面，中間隔住條長彎白路，最遠端插住粒細紅定位針。');
+assert.strictEqual(q3hanare.slides[0].text, '綠色小地圖，兩隻小人指住長彎白路最遠端細紅定位針。');
 assert.ok(q3hanare.slides[0].text.indexOf('代表「') === -1);
 assert.strictEqual(q3hanare.slides[1].hotspot.points.length, 28);
 
