@@ -196,6 +196,126 @@
     return HOTSPOT;
   }
 
+  function hotspotPolygonPoints(hotspot) {
+    if (!hotspot || typeof hotspot !== 'object') return null;
+    var raw = hotspot.points || hotspot.vertices || hotspot.polygon || hotspot.points_pct;
+    if (!Array.isArray(raw) || raw.length < 3) return null;
+    var out = [];
+    for (var i = 0; i < raw.length; i++) {
+      var item = raw[i];
+      var x;
+      var y;
+      if (Array.isArray(item) && item.length >= 2) {
+        x = Number(item[0]);
+        y = Number(item[1]);
+      } else if (item && typeof item === 'object') {
+        x = Number(item.x);
+        y = Number(item.y);
+      } else {
+        return null;
+      }
+      if (!isFinite(x) || !isFinite(y)) return null;
+      out.push([x, y]);
+    }
+    return out;
+  }
+
+  function isMultiPolygonHotspot(hotspot) {
+    return !!(hotspot && typeof hotspot === 'object' && Array.isArray(hotspot.polygons) && hotspot.polygons.length);
+  }
+
+  function hotspotZValue(hotspot, index) {
+    if (hotspot && hotspot.z != null && isFinite(Number(hotspot.z))) return Number(hotspot.z);
+    if (hotspot && hotspot.z_index != null && isFinite(Number(hotspot.z_index))) return Number(hotspot.z_index);
+    if (hotspot && hotspot.order != null && isFinite(Number(hotspot.order))) return Number(hotspot.order);
+    return index;
+  }
+
+  function copyHotspot(hotspot) {
+    if (!hotspot || typeof hotspot !== 'object') return null;
+    var points = hotspotPolygonPoints(hotspot);
+    if (points) {
+      return { shape: 'polygon', unit: hotspot.unit || 'percent', points: points };
+    }
+    var left = Number(hotspot.left);
+    var top = Number(hotspot.top);
+    var width = Number(hotspot.width);
+    var height = Number(hotspot.height);
+    if (![left, top, width, height].every(function (n) { return isFinite(n); })) return null;
+    if (width <= 0 || height <= 0) return null;
+    return { left: left, top: top, width: width, height: height, unit: hotspot.unit || 'percent' };
+  }
+
+  function soundingBoxesFromSource(source) {
+    if (!source || typeof source !== 'object') return [];
+    if (isMultiPolygonHotspot(source)) {
+      var boxes = [];
+      source.polygons.forEach(function (poly, index) {
+        var copied = copyHotspot(poly);
+        if (!copied) return;
+        copied.z = hotspotZValue(poly, index);
+        copied.index = index;
+        boxes.push(copied);
+      });
+      return boxes;
+    }
+    var one = copyHotspot(source);
+    if (!one) return [];
+    one.z = hotspotZValue(source, 0);
+    one.index = 0;
+    return [one];
+  }
+
+  function firstMultiSoundingSource(quiz) {
+    var candidates = [];
+    if (quiz) {
+      candidates.push(quiz.sounding_whole, quiz.hotspot);
+      (quiz.slides || []).forEach(function (slide) {
+        if (!slide) return;
+        candidates.push(slide.sounding_whole, slide.hotspot);
+      });
+    }
+    for (var i = 0; i < candidates.length; i++) {
+      if (isMultiPolygonHotspot(candidates[i])) return candidates[i];
+    }
+    return null;
+  }
+
+  function quizSoundingBoxes(quiz) {
+    var multi = firstMultiSoundingSource(quiz);
+    if (multi) return soundingBoxesFromSource(multi);
+    return soundingBoxesFromSource(quizHotspot(quiz));
+  }
+
+  function paintPreviewBox(wrap, hotspot) {
+    var points = hotspotPolygonPoints(hotspot);
+    if (points) {
+      var svg = document.createElementNS
+        ? document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+        : document.createElement('svg');
+      svg.setAttribute('class', 'hotspot-hint q61-hotspot hotspot-polygon');
+      svg.setAttribute('viewBox', '0 0 100 100');
+      svg.setAttribute('preserveAspectRatio', 'none');
+      svg.setAttribute('aria-hidden', 'true');
+      var polygon = document.createElementNS
+        ? document.createElementNS('http://www.w3.org/2000/svg', 'polygon')
+        : document.createElement('polygon');
+      polygon.setAttribute('points', points.map(function (pt) {
+        return pt[0] + ',' + pt[1];
+      }).join(' '));
+      svg.appendChild(polygon);
+      wrap.appendChild(svg);
+      return svg;
+    }
+    var box = el('div', 'hotspot-hint q61-hotspot');
+    box.style.left = hotspot.left + '%';
+    box.style.top = hotspot.top + '%';
+    box.style.width = hotspot.width + '%';
+    box.style.height = hotspot.height + '%';
+    wrap.appendChild(box);
+    return box;
+  }
+
   function quizChunkName(quiz) {
     if (quiz && quiz.chunk && quiz.chunk.name) return String(quiz.chunk.name);
     if (quiz && quiz.chunk && quiz.chunk.text) return String(quiz.chunk.text);
@@ -214,6 +334,7 @@
     var finished = false;
     var image = quizImage(quiz);
     var hotspot = quizHotspot(quiz);
+    var boxes = quizSoundingBoxes(quiz);
     var chunkName = quizChunkName(quiz);
     var quizId = quizIdOf(quiz);
 
@@ -250,28 +371,14 @@
       img.width = 2752;
       img.height = 1536;
       wrap.appendChild(img);
-      var points = hotspot && (hotspot.points || hotspot.vertices || hotspot.polygon);
-      if (Array.isArray(points) && points.length >= 3) {
-        var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        svg.setAttribute('class', 'hotspot-hint q61-hotspot hotspot-polygon');
-        svg.setAttribute('viewBox', '0 0 100 100');
-        svg.setAttribute('preserveAspectRatio', 'none');
-        svg.setAttribute('aria-hidden', 'true');
-        var polygon = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
-        polygon.setAttribute('points', points.map(function (pt) {
-          if (Array.isArray(pt)) return pt[0] + ',' + pt[1];
-          return pt.x + ',' + pt.y;
-        }).join(' '));
-        svg.appendChild(polygon);
-        wrap.appendChild(svg);
-      } else {
-        var box = el('div', 'hotspot-hint q61-hotspot');
-        box.style.left = hotspot.left + '%';
-        box.style.top = hotspot.top + '%';
-        box.style.width = hotspot.width + '%';
-        box.style.height = hotspot.height + '%';
-        wrap.appendChild(box);
-      }
+      var previewBoxes = boxes.length ? boxes.slice() : soundingBoxesFromSource(hotspot);
+      previewBoxes.sort(function (a, b) {
+        if (a.z !== b.z) return a.z - b.z;
+        return a.index - b.index;
+      });
+      previewBoxes.forEach(function (box) {
+        paintPreviewBox(wrap, box);
+      });
       root.appendChild(wrap);
       var remember = el('button', 'btn btn-primary q61-remember', REMEMBER_LABEL);
       remember.type = 'button';
@@ -522,6 +629,7 @@
 
   var api = {
     run: run,
+    quizSoundingBoxes: quizSoundingBoxes,
     IMAGE: IMAGE,
     HOTSPOT: HOTSPOT,
     REMEMBER_LABEL: REMEMBER_LABEL,

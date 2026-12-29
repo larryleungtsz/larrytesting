@@ -222,6 +222,7 @@ node test/sounding-mnemonic-to-spoken-japanese.test.js
 node test/combined-image-to-sounding-short-bubbles.test.js
 node test/listen-sounding-pieces-combined-image.test.js
 node test/combined-image-to-sounding-object.test.js
+node test/multi-sounding-hotspots.test.js
 node test/passage-yifa-to-scene.test.js
 node test/passage-yifa-to-yue-example.test.js
 node test/practice-schedule-t1-t3.test.js

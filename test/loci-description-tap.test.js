@@ -260,7 +260,7 @@ test('ten official Q1 quizzes stay on disk and off the manifest; Q39–Q46 stay 
     assert.ok(due.every(function (meta) { return meta.quiz_id !== id; }), id);
   });
   assert.ok(Schedule.compareObjectives('loci_description_tap', 'pronunciation_contrast') < 0);
-  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261224aruimi') !== -1);
+  assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261229multihs') !== -1);
   assert.ok(read('group.html').indexOf('js/group.js?v=20261229tadano2') !== -1);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261223v2') !== -1);
   assert.ok(read('index.html').indexOf('js/app.js?v=20261225nanoni') !== -1);

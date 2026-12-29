@@ -328,8 +328,8 @@ test('schedule site continues Q60 and Q61 instead of returning to the single qui
   assert.ok(read('js/q61.js').indexOf('index.html') === -1);
   assert.ok(read('js/group.js').indexOf('window.Q60') !== -1);
   assert.ok(read('js/group.js').indexOf('window.Q61') !== -1);
-  assert.ok(read('group.html').indexOf('js/q60.js?v=20261221semai') !== -1);
-  assert.ok(read('group.html').indexOf('js/q61.js?v=20261221semai') !== -1);
+  assert.ok(read('group.html').indexOf('js/q60.js?v=20261229multihs') !== -1);
+  assert.ok(read('group.html').indexOf('js/q61.js?v=20261229multihs') !== -1);
   assert.ok(read('README.md').indexOf('node test/practice-schedule-t4-t6.test.js') !== -1);
 });
 

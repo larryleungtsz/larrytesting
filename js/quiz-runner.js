@@ -984,7 +984,7 @@
 
   function hotspotPolygonPoints(hotspot) {
     if (!hotspot || typeof hotspot !== 'object') return null;
-    var raw = hotspot.points || hotspot.vertices || hotspot.polygon;
+    var raw = hotspot.points || hotspot.vertices || hotspot.polygon || hotspot.points_pct;
     if (!Array.isArray(raw) || raw.length < 3) return null;
     var out = [];
     for (var i = 0; i < raw.length; i++) {
@@ -1042,6 +1042,114 @@
     if (![left, top, width, height].every(function (n) { return Number.isFinite(n); })) return null;
     if (width <= 0 || height <= 0) return null;
     return { left: left, top: top, width: width, height: height, unit: hotspot.unit || 'percent' };
+  }
+
+  function isMultiPolygonHotspot(hotspot) {
+    return !!(hotspot && typeof hotspot === 'object' && Array.isArray(hotspot.polygons) && hotspot.polygons.length);
+  }
+
+  function hotspotZValue(hotspot, index) {
+    if (hotspot && hotspot.z != null && Number.isFinite(Number(hotspot.z))) return Number(hotspot.z);
+    if (hotspot && hotspot.z_index != null && Number.isFinite(Number(hotspot.z_index))) return Number(hotspot.z_index);
+    if (hotspot && hotspot.order != null && Number.isFinite(Number(hotspot.order))) return Number(hotspot.order);
+    return index;
+  }
+
+  function decorateSoundingBox(copied, source, index) {
+    if (!copied) return null;
+    copied.id = source && source.id != null && source.id !== ''
+      ? String(source.id)
+      : (source && source.part != null && source.part !== '' ? String(source.part) : String(index));
+    if (source && source.part != null) copied.part = String(source.part);
+    if (source && source.label != null) copied.label = String(source.label);
+    copied.z = hotspotZValue(source, index);
+    copied.index = index;
+    return copied;
+  }
+
+  /**
+   * Old quizzes keep one `hotspot` rectangle or polygon. A later quiz may
+   * store `type: "multi_polygon"` with a `polygons` array. Each polygon may
+   * use `points_pct` (percent of image width and height), plus `part` and
+   * `label`. `z`, `z_index`, or `order` says which box is in front; a higher
+   * number wins. If none is set, a later polygon in the array is in front.
+   */
+  function soundingBoxesFromSource(source) {
+    if (!source || typeof source !== 'object') return [];
+    if (isMultiPolygonHotspot(source)) {
+      var boxes = [];
+      source.polygons.forEach(function (poly, index) {
+        var copied = copyHotspot(poly);
+        if (!copied) return;
+        boxes.push(decorateSoundingBox(copied, poly, index));
+      });
+      return boxes;
+    }
+    var one = copyHotspot(source);
+    if (!one) return [];
+    return [decorateSoundingBox(one, source, 0)];
+  }
+
+  function firstMultiSoundingSource(quiz, slide) {
+    var candidates = [];
+    if (slide) {
+      candidates.push(slide.sounding_whole, slide.hotspot);
+      if (slide.locus) candidates.push(slide.locus.sounding_whole, slide.locus.hotspot);
+    }
+    if (quiz) {
+      candidates.push(quiz.sounding_whole, quiz.hotspot);
+      var slides = quiz.slides || [];
+      slides.forEach(function (item) {
+        if (!item) return;
+        candidates.push(item.sounding_whole, item.hotspot);
+      });
+    }
+    for (var i = 0; i < candidates.length; i++) {
+      if (isMultiPolygonHotspot(candidates[i])) return candidates[i];
+    }
+    return null;
+  }
+
+  function copySoundingHotspots(quiz, slide) {
+    var multi = firstMultiSoundingSource(quiz, slide);
+    if (multi) return soundingBoxesFromSource(multi);
+    var single = null;
+    if (slide) single = slide.hotspot || (slide.locus && slide.locus.hotspot) || slide.sounding_whole || null;
+    if (!single && quiz) single = quiz.hotspot || quiz.sounding_whole || null;
+    return soundingBoxesFromSource(single);
+  }
+
+  function soundingBoxesBackToFront(boxes) {
+    return (boxes || []).slice().sort(function (a, b) {
+      if (a.z !== b.z) return a.z - b.z;
+      return a.index - b.index;
+    });
+  }
+
+  /**
+   * Overlap: the front box wins. A tap in the shared region counts for the
+   * front object only, even if that front box was already collected.
+   */
+  function frontSoundingBoxAt(point, boxes) {
+    var best = null;
+    (boxes || []).forEach(function (box) {
+      if (!pointInHotspot(point, box)) return;
+      if (!best) {
+        best = box;
+        return;
+      }
+      if (box.z > best.z || (box.z === best.z && box.index > best.index)) best = box;
+    });
+    return best;
+  }
+
+  function paintHotspotShapes(wrap, boxes, className) {
+    var painted = [];
+    soundingBoxesBackToFront(boxes).forEach(function (box) {
+      var node = paintHotspotShape(wrap, box, className);
+      if (node) painted.push(node);
+    });
+    return painted;
   }
 
   function paintHotspotShape(wrap, hotspot, className) {
@@ -2454,6 +2562,11 @@
       if (slide.type === 'palace_hotspot_preview') {
         var rawHs = slide.hotspot || (slide.locus && slide.locus.hotspot) || null;
         var previewHotspot = copyHotspot(rawHs);
+        var previewHotspots = null;
+        if (quiz && quiz.objective === COMBINED_SOUNDING_BUBBLES_OBJECTIVE) {
+          previewHotspots = copySoundingHotspots(quiz, slide);
+          if (!previewHotspot && previewHotspots.length) previewHotspot = previewHotspots[0];
+        }
         var previewInstruction = CONCEPT_BUBBLES_PREVIEW_INSTRUCTION;
         if (slide.instruction_shown === false) previewInstruction = '';
         else if (slide.instruction != null && String(slide.instruction) !== '') previewInstruction = String(slide.instruction);
@@ -2464,7 +2577,7 @@
             : (quiz && quiz.objective === COMBINED_SOUNDING_BUBBLES_OBJECTIVE
               ? COMBINED_SOUNDING_BUBBLES_REMEMBER_LABEL
               : CONCEPT_BUBBLES_PREVIEW_BUTTON));
-        slides.push({
+        var previewSlide = {
           type: 'palace_hotspot_preview',
           instruction: previewInstruction,
           image: slide.image || '',
@@ -2472,7 +2585,9 @@
           button: previewButton,
           learner_taps_hotspot: false,
           show_chunk_text: false,
-        });
+        };
+        if (previewHotspots && previewHotspots.length) previewSlide.hotspots = previewHotspots;
+        slides.push(previewSlide);
         return;
       }
       if (slide.type !== 'concept_bubbles') return;
@@ -5015,7 +5130,9 @@
    */
   function combinedSoundingObjectSlides(quiz) {
     var hs = quiz && quiz.hotspot && typeof quiz.hotspot === 'object' ? quiz.hotspot : null;
+    var boxes = copySoundingHotspots(quiz, null);
     var rect = copyHotspot(hs);
+    if (!rect && boxes.length) rect = boxes[0];
     var grading = quiz && quiz.grading && typeof quiz.grading === 'object' ? quiz.grading : {};
     var fail = grading.on_fail_message != null && String(grading.on_fail_message) !== ''
       ? String(grading.on_fail_message)
@@ -5028,6 +5145,7 @@
       instruction: instruction,
       image: quiz && quiz.image != null ? String(quiz.image) : '',
       hotspot: rect,
+      hotspots: boxes,
       fail_message: fail,
       show_hotspots_while_answering: false,
       show_prompt_text: false,
@@ -8117,10 +8235,17 @@
     function mountCombinedSoundingObjectTap(slide) {
       var locked = false;
       var hint = null;
+      var hints = [];
       var correctBox = null;
       var correctMark = null;
       var correctBtn = null;
       var hotspot = slide && slide.hotspot ? slide.hotspot : null;
+      var boxes = slide && Array.isArray(slide.hotspots) && slide.hotspots.length
+        ? slide.hotspots
+        : (hotspot ? [hotspot] : []);
+      var multi = boxes.length > 1;
+      var collected = {};
+      var selectedBoxes = {};
       body.appendChild(el('p', 'instruction', slide.instruction || COMBINED_SOUNDING_OBJECT_INSTRUCTION));
       var wrap = el('div', 'tap-wrap q57-combined');
       var img = document.createElement('img');
@@ -8139,6 +8264,10 @@
           hint.remove();
           hint = null;
         }
+        hints.forEach(function (node) {
+          if (node && node.remove) node.remove();
+        });
+        hints = [];
       }
 
       function clearCorrectUi() {
@@ -8165,6 +8294,30 @@
         hint = paintBox(boxHotspot, 'hotspot-hint q49-hotspot');
       }
 
+      function showRemainingHints() {
+        clearHint();
+        boxes.forEach(function (box) {
+          if (collected[box.id]) return;
+          var node = paintBox(box, 'hotspot-hint q49-hotspot');
+          if (node) hints.push(node);
+        });
+      }
+
+      function collectedCount() {
+        var n = 0;
+        boxes.forEach(function (box) {
+          if (collected[box.id]) n += 1;
+        });
+        return n;
+      }
+
+      function markCollected(box) {
+        if (!box || collected[box.id]) return;
+        collected[box.id] = true;
+        var node = paintBox(box, 'hotspot-selected q49-correct-box');
+        if (node) selectedBoxes[box.id] = node;
+      }
+
       function showCorrect() {
         locked = true;
         clearHint();
@@ -8174,7 +8327,7 @@
           clearTimeout(combinedImageTimer);
           combinedImageTimer = null;
         }
-        correctBox = paintBox(hotspot, 'hotspot-selected q49-correct-box');
+        if (!multi) correctBox = paintBox(hotspot, 'hotspot-selected q49-correct-box');
         correctMark = el('p', 'q49-ok-line', COMBINED_IMAGE_OK_MARK);
         correctMark.style.color = 'var(--ok)';
         correctMark.style.fontWeight = '800';
@@ -8194,22 +8347,32 @@
 
       img.addEventListener('click', function (evt) {
         if (locked) return;
-        if (!hotspot) return;
+        if (!hotspot && !boxes.length) return;
         var rect = img.getBoundingClientRect();
         var point = {
           x: ((evt.clientX - rect.left) / rect.width) * 100,
           y: ((evt.clientY - rect.top) / rect.height) * 100,
         };
-        if (gradeCombinedImageTap(point, hotspot)) {
-          showCorrect();
-          return;
+        if (!multi) {
+          if (gradeCombinedImageTap(point, hotspot)) {
+            showCorrect();
+            return;
+          }
+        } else {
+          var hit = frontSoundingBoxAt(point, boxes);
+          if (hit) {
+            if (!collected[hit.id]) markCollected(hit);
+            if (collectedCount() >= boxes.length) showCorrect();
+            return;
+          }
         }
         locked = true;
         clearHint();
-        clearCorrectUi();
+        if (!multi) clearCorrectUi();
         feedback.textContent = slide.fail_message || COMBINED_IMAGE_FAIL_MESSAGE;
         feedback.className = 'quiz-feedback bad q42-fail q49-fail';
-        showHint(hotspot);
+        if (multi) showRemainingHints();
+        else showHint(hotspot);
         if (hooks.onFail) hooks.onFail(quiz);
         var missToken = combinedImageEpoch;
         if (combinedImageTimer != null) clearTimeout(combinedImageTimer);
@@ -9913,7 +10076,9 @@
         previewImg.setAttribute('alt', '');
         previewWrap.appendChild(previewImg);
         var previewHs = slide.hotspot;
-        if (previewHs) paintHotspotShape(previewWrap, previewHs, 'hotspot-hint q43-hotspot');
+        var previewBoxes = slide.hotspots && slide.hotspots.length ? slide.hotspots : (previewHs ? [previewHs] : []);
+        if (previewBoxes.length > 1) paintHotspotShapes(previewWrap, previewBoxes, 'hotspot-hint q43-hotspot');
+        else if (previewHs) paintHotspotShape(previewWrap, previewHs, 'hotspot-hint q43-hotspot');
         body.appendChild(previewWrap);
         var previewNext = el('button', 'btn btn-primary q43-next', slide.button || CONCEPT_BUBBLES_PREVIEW_BUTTON);
         previewNext.type = 'button';
@@ -10243,6 +10408,8 @@
     gradeCombinedImageTap: gradeCombinedImageTap,
     pointInHotspot: pointInHotspot,
     copyHotspot: copyHotspot,
+    copySoundingHotspots: copySoundingHotspots,
+    frontSoundingBoxAt: frontSoundingBoxAt,
     hotspotPolygonPoints: hotspotPolygonPoints,
     soundingMnemonicCombinedSlides: soundingMnemonicCombinedSlides,
     sampleNativeMeaningToMeaningObject: sampleNativeMeaningToMeaningObject,
