@@ -53,7 +53,7 @@
       "slide": 4,
       "type": "select_image",
       "instruction": "揀啱圖",
-      "correct": "images/bbq/tadano-combined.png",
+      "correct": "images/bbq/tadano-combined-scene-trial-2.png",
       "distractors": [
         "images/bbq/iika-combined.png",
         "images/bbq/minna-combined.png",

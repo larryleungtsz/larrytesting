@@ -125,9 +125,10 @@ const q44kyouwa = JSON.parse(read('data/quizzes/q44-hear-tap-kyouwa-v1.json'));
 assert.ok(q44kyouwa.items[0].file.indexOf('clip01_karaage.mp3') !== -1);
 
 const q3tadano = JSON.parse(read('data/quizzes/meaning-object-tadano-v1.json'));
-assert.strictEqual(q3tadano.slides[0].text, '淺原木長方托盤並排三隻陶瓷杯，左杯深藍鑲金浮雕彩珠，右杯彩紋配金皇冠蓋，正中紅杯墊放全素無紋純白光身杯。');
+assert.strictEqual(q3tadano.slides[0].text, '木托盤三隻陶瓷杯，左右鑲金戴皇冠，正中紅杯墊放全素純白杯。');
 assert.ok(q3tadano.slides[0].text.indexOf('代表「') === -1);
-assert.strictEqual(q3tadano.slides[1].hotspot.points.length, 41);
+assert.strictEqual(q3tadano.slides[1].hotspot.points.length, 72);
+assert.strictEqual(q3tadano.slides[1].image, 'images/bbq/tadano-combined-scene-trial-2.png');
 
 const q6tadano = JSON.parse(read('data/quizzes/sounding-tadano-v1.json'));
 assert.strictEqual(q6tadano.slides[1].correct, '塔蛋腦');
