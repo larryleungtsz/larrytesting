@@ -13,7 +13,7 @@
     "show_on_question": false
   },
   "instruction": "請點圖中相應既物件",
-  "image": "images/bbq/bbq-combined.png",
+  "image": "images/bbq/bbq-combined-scene-trial.png",
   "image_size": {
     "width": 1344,
     "height": 756
@@ -26,10 +26,10 @@
       "sounding": "巴",
       "show_sounding": false,
       "hotspot": {
-        "left": 28.3,
-        "top": 58.0,
-        "width": 25.9,
-        "height": 36.7,
+        "left": 55.2,
+        "top": 33,
+        "width": 27.7,
+        "height": 37,
         "unit": "percent"
       },
       "on_correct": "next_prompt"
@@ -41,10 +41,10 @@
       "sounding": "啤",
       "show_sounding": false,
       "hotspot": {
-        "left": 55.4,
-        "top": 51.4,
-        "width": 17.5,
-        "height": 40.4,
+        "left": 74.4,
+        "top": 61.2,
+        "width": 16.2,
+        "height": 32.4,
         "unit": "percent"
       },
       "on_correct": "next_prompt"
@@ -56,10 +56,10 @@
       "sounding": "箍",
       "show_sounding": false,
       "hotspot": {
-        "left": 33.2,
-        "top": 23.1,
-        "width": 17.2,
-        "height": 41.1,
+        "left": 19.7,
+        "top": 71.1,
+        "width": 23.2,
+        "height": 24.8,
         "unit": "percent"
       },
       "on_correct": "next_question"

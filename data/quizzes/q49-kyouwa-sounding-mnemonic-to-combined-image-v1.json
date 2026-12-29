@@ -13,7 +13,7 @@
     "show_on_question": false
   },
   "instruction": "請點圖中相應既物件",
-  "image": "images/bbq/kyouwa-combined.png",
+  "image": "images/bbq/kyouwa-combined-scene-trial.png",
   "image_size": {
     "width": 1344,
     "height": 756
@@ -26,10 +26,10 @@
       "sounding": "橋",
       "show_sounding": false,
       "hotspot": {
-        "left": 33.4,
-        "top": 58.3,
-        "width": 48.1,
-        "height": 36.6,
+        "left": 47.2,
+        "top": 56.1,
+        "width": 46.4,
+        "height": 32.8,
         "unit": "percent"
       },
       "on_correct": "next_prompt"
@@ -41,10 +41,10 @@
       "sounding": "蛙",
       "show_sounding": false,
       "hotspot": {
-        "left": 52.6,
-        "top": 47.4,
-        "width": 16.7,
-        "height": 28.2,
+        "left": 63,
+        "top": 41.1,
+        "width": 18.4,
+        "height": 29.2,
         "unit": "percent"
       },
       "on_correct": "next_question"

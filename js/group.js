@@ -1066,6 +1066,7 @@
 
   const TADANO_CACHE = '20261225sibtadano';
   const TADANO_SCENE_TRIAL2_CACHE = '20261229tadano2';
+  const BBQ_FIVE_SCENE_CACHE = '20261229bbq5img';
   const BBQ_CHUNK_CACHE = '20261225sibbbqchunk';
   const JANAIZO_CACHE = '20261225sibjanaizo';
   const ARUIMI_CACHE = '20261225sib2aruimi';
@@ -1079,6 +1080,15 @@
   function replacedFiveChunkAsset(url) {
     const value = String(url || '');
     if (!value || value.indexOf('?') !== -1) return '';
+    if (
+      value.indexOf('images/bbq/iika-combined-scene-trial.png') !== -1 ||
+      value.indexOf('images/bbq/minna-combined-scene-trial.png') !== -1 ||
+      value.indexOf('images/bbq/kyouwa-combined-scene-trial.png') !== -1 ||
+      value.indexOf('images/bbq/bbq-combined-scene-trial.png') !== -1 ||
+      value.indexOf('images/bbq/janaizo-combined-scene-story.png') !== -1
+    ) {
+      return BBQ_FIVE_SCENE_CACHE;
+    }
     if (value.indexOf('images/bbq/tadano-combined-scene-trial-2.png') !== -1) {
       return TADANO_SCENE_TRIAL2_CACHE;
     }
@@ -1184,20 +1194,102 @@
       file.indexOf('data/quizzes/q50-tadano-combined-image-to-meaning-object-v1.json') !== -1 ||
       file.indexOf('data/quizzes/q53-tadano-sounding-object-description-to-sounding-split-v1.json') !== -1 ||
       file.indexOf('data/quizzes/q55-tadano-combined-image-to-sounding-short-bubbles-v1.json') !== -1 ||
-      file.indexOf('data/quizzes/q56-tadano-listen-sounding-pieces-combined-image-v1.json') !== -1 ||
-      file.indexOf('data/quizzes/q56-iika-listen-sounding-pieces-combined-image-v1.json') !== -1 ||
-      file.indexOf('data/quizzes/q56-minna-listen-sounding-pieces-combined-image-v1.json') !== -1 ||
-      file.indexOf('data/quizzes/q56-kyouwa-listen-sounding-pieces-combined-image-v1.json') !== -1 ||
-      file.indexOf('data/quizzes/q56-bbq-listen-sounding-pieces-combined-image-v1.json') !== -1 ||
-      file.indexOf('data/quizzes/q56-janaizo-listen-sounding-pieces-combined-image-v1.json') !== -1 ||
       file.indexOf('data/quizzes/q57-tadano-combined-image-to-sounding-object-v1.json') !== -1 ||
       file.indexOf('data/quizzes/q60-tadano-yifa-to-sounding-object-v1.json') !== -1 ||
       file.indexOf('data/quizzes/q61-tadano-sounding-object-to-speaking-v1.json') !== -1
     );
   }
 
+  const BBQ_FIVE_SCENE_QUIZZES = [
+    'meaning-object-bbq-v1.json',
+    'meaning-object-iika-v1.json',
+    'meaning-object-janaizo-v1.json',
+    'meaning-object-kyouwa-v1.json',
+    'meaning-object-minna-v1.json',
+    'q49-bbq-sounding-mnemonic-to-combined-image-v1.json',
+    'q49-iika-sounding-mnemonic-to-combined-image-v1.json',
+    'q49-janaizo-sounding-mnemonic-to-combined-image-v1.json',
+    'q49-kyouwa-sounding-mnemonic-to-combined-image-v1.json',
+    'q49-minna-sounding-mnemonic-to-combined-image-v1.json',
+    'q50-bbq-combined-image-to-meaning-object-v1.json',
+    'q50-iika-combined-image-to-meaning-object-v1.json',
+    'q50-janaizo-combined-image-to-meaning-object-v1.json',
+    'q50-kyouwa-combined-image-to-meaning-object-v1.json',
+    'q50-minna-combined-image-to-meaning-object-v1.json',
+    'q55-bbq-combined-image-to-sounding-short-bubbles-v1.json',
+    'q55-iika-combined-image-to-sounding-short-bubbles-v1.json',
+    'q55-janaizo-combined-image-to-sounding-short-bubbles-v1.json',
+    'q55-kyouwa-combined-image-to-sounding-short-bubbles-v1.json',
+    'q55-minna-combined-image-to-sounding-short-bubbles-v1.json',
+    'q56-arewa-listen-sounding-pieces-combined-image-v1.json',
+    'q56-aruimi-listen-sounding-pieces-combined-image-v1.json',
+    'q56-asokossune-listen-sounding-pieces-combined-image-v1.json',
+    'q56-batsudasan-listen-sounding-pieces-combined-image-v1.json',
+    'q56-bbq-listen-sounding-pieces-combined-image-v1.json',
+    'q56-beigetsushojino-listen-sounding-pieces-combined-image-v1.json',
+    'q56-demoarunda-listen-sounding-pieces-combined-image-v1.json',
+    'q56-doushitemo-listen-sounding-pieces-combined-image-v1.json',
+    'q56-futabashojino-listen-sounding-pieces-combined-image-v1.json',
+    'q56-hayakattadesukane-listen-sounding-pieces-combined-image-v1.json',
+    'q56-hayasugirutte-listen-sounding-pieces-combined-image-v1.json',
+    'q56-iika-listen-sounding-pieces-combined-image-v1.json',
+    'q56-iyaiya-listen-sounding-pieces-combined-image-v1.json',
+    'q56-janaidesuka-listen-sounding-pieces-combined-image-v1.json',
+    'q56-janaizo-listen-sounding-pieces-combined-image-v1.json',
+    'q56-korewa-listen-sounding-pieces-combined-image-v1.json',
+    'q56-kotoni-listen-sounding-pieces-combined-image-v1.json',
+    'q56-kotowa-listen-sounding-pieces-combined-image-v1.json',
+    'q56-kouiu-listen-sounding-pieces-combined-image-v1.json',
+    'q56-kyouwa-listen-sounding-pieces-combined-image-v1.json',
+    'q56-made-listen-sounding-pieces-combined-image-v1.json',
+    'q56-masaka-listen-sounding-pieces-combined-image-v1.json',
+    'q56-minna-listen-sounding-pieces-combined-image-v1.json',
+    'q56-moshikashite-listen-sounding-pieces-combined-image-v1.json',
+    'q56-naizo-listen-sounding-pieces-combined-image-v1.json',
+    'q56-nanoni-listen-sounding-pieces-combined-image-v1.json',
+    'q56-noharasan-listen-sounding-pieces-combined-image-v1.json',
+    'q56-ohisashiburidesune-listen-sounding-pieces-combined-image-v1.json',
+    'q56-osasoide-listen-sounding-pieces-combined-image-v1.json',
+    'q56-raibaruno-listen-sounding-pieces-combined-image-v1.json',
+    'q56-shoudan-listen-sounding-pieces-combined-image-v1.json',
+    'q56-sochiramo-listen-sounding-pieces-combined-image-v1.json',
+    'q56-tadano-listen-sounding-pieces-combined-image-v1.json',
+    'q56-taisetsuna-listen-sounding-pieces-combined-image-v1.json',
+    'q56-tareisanno-listen-sounding-pieces-combined-image-v1.json',
+    'q56-tashika-listen-sounding-pieces-combined-image-v1.json',
+    'q56-touchan-listen-sounding-pieces-combined-image-v1.json',
+    'q56-tsukuno-listen-sounding-pieces-combined-image-v1.json',
+    'q56-tsureteikette-listen-sounding-pieces-combined-image-v1.json',
+    'q56-tsuretekichattansuka-listen-sounding-pieces-combined-image-v1.json',
+    'q56-urusakutena-listen-sounding-pieces-combined-image-v1.json',
+    'q56-yobareteitanante-listen-sounding-pieces-combined-image-v1.json',
+    'q57-bbq-combined-image-to-sounding-object-v1.json',
+    'q57-iika-combined-image-to-sounding-object-v1.json',
+    'q57-janaizo-combined-image-to-sounding-object-v1.json',
+    'q57-kyouwa-combined-image-to-sounding-object-v1.json',
+    'q57-minna-combined-image-to-sounding-object-v1.json',
+    'q60-bbq-yifa-to-sounding-object-v1.json',
+    'q60-iika-yifa-to-sounding-object-v1.json',
+    'q60-janaizo-yifa-to-sounding-object-v1.json',
+    'q60-kyouwa-yifa-to-sounding-object-v1.json',
+    'q60-minna-yifa-to-sounding-object-v1.json',
+    'q61-bbq-sounding-object-to-speaking-v1.json',
+    'q61-iika-sounding-object-to-speaking-v1.json',
+    'q61-janaizo-sounding-object-to-speaking-v1.json',
+    'q61-kyouwa-sounding-object-to-speaking-v1.json',
+    'q61-minna-sounding-object-to-speaking-v1.json'
+  ];
+
+  function bbqFiveSceneQuiz(file) {
+    for (let i = 0; i < BBQ_FIVE_SCENE_QUIZZES.length; i++) {
+      if (file.indexOf('data/quizzes/' + BBQ_FIVE_SCENE_QUIZZES[i]) !== -1) return true;
+    }
+    return false;
+  }
+
   function quizCacheQuery(meta) {
     const file = meta && meta.file ? String(meta.file) : '';
+    if (bbqFiveSceneQuiz(file)) return '?v=' + BBQ_FIVE_SCENE_CACHE;
     if (tadanoSceneTrial2Quiz(file)) return '?v=' + TADANO_SCENE_TRIAL2_CACHE;
     if (file.indexOf('hanaretemasune') !== -1) return '?v=' + HANARETEMASUNE_CACHE;
     if (file.indexOf('iika') !== -1) return '?v=' + IIKA_CACHE;
