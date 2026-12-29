@@ -80,7 +80,7 @@ assert.ok(read('js/group.js').indexOf('UnlockedRun.nextChunkTarget') !== -1);
 assert.ok(read('js/group.js').indexOf('UnlockedRun.sequencesForChunk(remaining, slug, practiceChunkId)') !== -1);
 assert.ok(read('js/group.js').indexOf('if (!hasHere || !queue.length)') !== -1);
 assert.ok(read('group.html').indexOf('js/unlocked-run.js?v=20261227randunlock') !== -1);
-assert.ok(read('group.html').indexOf('js/group.js?v=20261229bbq5img') !== -1);
+assert.ok(read('group.html').indexOf('js/group.js?v=20261229q49ov') !== -1);
 assert.ok(read('js/schedule.js').indexOf('PRACTICE_TEMP_UNLOCK_CURRENT_FIRST_CHUNKS') !== -1);
 assert.ok(read('js/schedule.js').indexOf('PRACTICE_T1_T2_WAIT_MS') !== -1);
 assert.strictEqual(Schedule.PRACTICE_T1_T2_WAIT_MS, 6 * 3600 * 1000);

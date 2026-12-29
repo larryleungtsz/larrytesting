@@ -1066,7 +1066,7 @@
 
   const TADANO_CACHE = '20261225sibtadano';
   const TADANO_SCENE_TRIAL2_CACHE = '20261229tadano2';
-  const BBQ_FIVE_SCENE_CACHE = '20261229bbq5img';
+  const BBQ_FIVE_SCENE_CACHE = '20261229q49ov';
   const BBQ_CHUNK_CACHE = '20261225sibbbqchunk';
   const JANAIZO_CACHE = '20261225sibjanaizo';
   const ARUIMI_CACHE = '20261225sib2aruimi';

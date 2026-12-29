@@ -289,7 +289,7 @@ assert.ok(fs.existsSync(path.join(root, 'images/bbq/minna-combined.png')));
 assert.ok(fs.existsSync(path.join(root, 'images/bbq/minna-combined-scene-trial.png')));
 assert.ok(fs.existsSync(path.join(root, 'images/bbq/kyouwa-combined.png')));
 assert.ok(fs.existsSync(path.join(root, 'images/bbq/kyouwa-combined-scene-trial.png')));
-assert.ok(groupJs.indexOf("BBQ_FIVE_SCENE_CACHE = '20261229bbq5img'") !== -1);
+assert.ok(groupJs.indexOf("BBQ_FIVE_SCENE_CACHE = '20261229q49ov'") !== -1);
 assert.ok(fs.existsSync(path.join(root, 'audio/bbq/q44/minna/clip01_rony.mp3')));
 assert.ok(fs.existsSync(path.join(root, 'audio/bbq/q33/kyouwa/cut01_karaage.mp3')));
 
