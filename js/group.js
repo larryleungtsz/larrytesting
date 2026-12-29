@@ -1065,6 +1065,7 @@
   }
 
   const TADANO_CACHE = '20261225sibtadano';
+  const TADANO_SCENE_TRIAL2_CACHE = '20261229tadano2';
   const BBQ_CHUNK_CACHE = '20261225sibbbqchunk';
   const JANAIZO_CACHE = '20261225sibjanaizo';
   const ARUIMI_CACHE = '20261225sib2aruimi';
@@ -1078,6 +1079,9 @@
   function replacedFiveChunkAsset(url) {
     const value = String(url || '');
     if (!value || value.indexOf('?') !== -1) return '';
+    if (value.indexOf('images/bbq/tadano-combined-scene-trial-2.png') !== -1) {
+      return TADANO_SCENE_TRIAL2_CACHE;
+    }
     if (
       value.indexOf('audio/bbq/tadano/') !== -1 ||
       value.indexOf('audio/bbq/q10/tadano-') !== -1 ||
@@ -1173,8 +1177,28 @@
     return node;
   }
 
+  function tadanoSceneTrial2Quiz(file) {
+    return (
+      file.indexOf('data/quizzes/meaning-object-tadano-v1.json') !== -1 ||
+      file.indexOf('data/quizzes/q49-tadano-sounding-mnemonic-to-combined-image-v1.json') !== -1 ||
+      file.indexOf('data/quizzes/q50-tadano-combined-image-to-meaning-object-v1.json') !== -1 ||
+      file.indexOf('data/quizzes/q53-tadano-sounding-object-description-to-sounding-split-v1.json') !== -1 ||
+      file.indexOf('data/quizzes/q55-tadano-combined-image-to-sounding-short-bubbles-v1.json') !== -1 ||
+      file.indexOf('data/quizzes/q56-tadano-listen-sounding-pieces-combined-image-v1.json') !== -1 ||
+      file.indexOf('data/quizzes/q56-iika-listen-sounding-pieces-combined-image-v1.json') !== -1 ||
+      file.indexOf('data/quizzes/q56-minna-listen-sounding-pieces-combined-image-v1.json') !== -1 ||
+      file.indexOf('data/quizzes/q56-kyouwa-listen-sounding-pieces-combined-image-v1.json') !== -1 ||
+      file.indexOf('data/quizzes/q56-bbq-listen-sounding-pieces-combined-image-v1.json') !== -1 ||
+      file.indexOf('data/quizzes/q56-janaizo-listen-sounding-pieces-combined-image-v1.json') !== -1 ||
+      file.indexOf('data/quizzes/q57-tadano-combined-image-to-sounding-object-v1.json') !== -1 ||
+      file.indexOf('data/quizzes/q60-tadano-yifa-to-sounding-object-v1.json') !== -1 ||
+      file.indexOf('data/quizzes/q61-tadano-sounding-object-to-speaking-v1.json') !== -1
+    );
+  }
+
   function quizCacheQuery(meta) {
     const file = meta && meta.file ? String(meta.file) : '';
+    if (tadanoSceneTrial2Quiz(file)) return '?v=' + TADANO_SCENE_TRIAL2_CACHE;
     if (file.indexOf('hanaretemasune') !== -1) return '?v=' + HANARETEMASUNE_CACHE;
     if (file.indexOf('iika') !== -1) return '?v=' + IIKA_CACHE;
     if (file.indexOf('minna') !== -1) return '?v=' + MINNA_CACHE;

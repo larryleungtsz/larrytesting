@@ -239,7 +239,7 @@ assert.ok(homepage.indexOf('うるさくてな做完 T1，再等 6 小時之後�
 assert.ok(homepage.indexOf('早かったですかね做完 T1，再等 6 小時之後，先加入いやいや') === -1);
 assert.ok(homepage.indexOf('js/schedule.js?v=20261227unlock') !== -1);
 assert.ok(read('group.html').indexOf('js/schedule.js?v=20261227unlock') !== -1);
-assert.ok(read('group.html').indexOf('js/group.js?v=20261227unlock') !== -1);
+assert.ok(read('group.html').indexOf('js/group.js?v=20261229tadano2') !== -1);
 assert.ok(read('js/group.js').indexOf("chunkId: 1") !== -1);
 assert.ok(read('js/group.js').indexOf("url: 'data/manifest-aruimi.json?v=20261224aruimi'") !== -1);
 assert.ok(read('js/group.js').indexOf("url: 'data/manifest-nanoni.json?v=20261225nanoni'") !== -1);
