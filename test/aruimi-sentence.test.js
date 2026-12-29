@@ -112,7 +112,7 @@ assert.deepStrictEqual(q56.slides[3].distractors.slice(0, 3), [
   'images/aruimi/demoarunda-combined.png',
 ]);
 assert.strictEqual(q56.slides[3].distractors.length, 9);
-assert.ok(q56.slides[3].distractors.indexOf('images/bbq/iika-combined.png') !== -1);
+assert.ok(q56.slides[3].distractors.indexOf('images/bbq/iika-combined-scene-trial.png') !== -1);
 assert.ok(q56.slides[3].distractors.indexOf('images/chuusha/chuushajou-kara-combined.png') !== -1);
 assert.ok(q56.slides[3].distractors.some(function (src) { return src.indexOf('goku-combined-v1.jpeg') !== -1; }));
 

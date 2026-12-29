@@ -270,8 +270,8 @@ function q61Multi(polygons) {
 assert.strictEqual(Q57.hotspot.left, GO.left);
 assert.strictEqual(Q57.hotspot.width, GO.width);
 assert.ok(!Q57.hotspot.polygons);
-assert.ok(!BBQ_Q57.hotspot.polygons);
-assert.strictEqual(BBQ_Q57.hotspot.shape, 'polygon');
+assert.strictEqual(BBQ_Q57.hotspot.type, 'multi_polygon');
+assert.strictEqual(BBQ_Q57.hotspot.polygons.length, 3);
 assert.ok(TADANO_Q57.hotspot);
 assert.ok(!TADANO_Q57.hotspot.polygons);
 

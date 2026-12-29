@@ -5085,6 +5085,49 @@
     return pointInHotspot(point, hotspot);
   }
 
+  function combinedImagePromptPolygon(prompt) {
+    if (!prompt || typeof prompt !== 'object') return null;
+    var raw = prompt.polygon || prompt.grading_polygon || null;
+    if (!raw) return null;
+    var copied = copyHotspot(raw);
+    if (!copied || !hotspotPolygonPoints(copied)) return null;
+    copied.z = hotspotZValue(raw, 0);
+    return copied;
+  }
+
+  /**
+   * Q49 keeps the approved rectangle. When prompts also store sounding-part
+   * polygons, a tap inside another part's polygon belongs to that other
+   * object. If two polygons contain the tap, the front polygon wins. A
+   * background tap that stays inside the current rectangle, and is not on
+   * another object, remains correct.
+   */
+  function gradeCombinedImagePromptTap(point, prompt, prompts) {
+    if (!prompt || !gradeCombinedImageTap(point, prompt.hotspot)) return false;
+    var list = Array.isArray(prompts) ? prompts : [];
+    var parts = [];
+    list.forEach(function (item, index) {
+      var polygon = combinedImagePromptPolygon(item);
+      if (!polygon) return;
+      polygon.index = index;
+      polygon.z = hotspotZValue(item.polygon || item.grading_polygon, index);
+      parts.push({ prompt: item, polygon: polygon, index: index });
+    });
+    if (!parts.length) return true;
+    var hits = [];
+    parts.forEach(function (part) {
+      if (pointInHotspot(point, part.polygon)) hits.push(part);
+    });
+    if (!hits.length) return true;
+    var front = hits[0];
+    hits.forEach(function (part) {
+      if (part.polygon.z > front.polygon.z || (part.polygon.z === front.polygon.z && part.index > front.index)) {
+        front = part;
+      }
+    });
+    return front.prompt === prompt || (prompt.id && front.prompt && front.prompt.id === prompt.id);
+  }
+
   /**
    * Q49. One page, two prompts, one combined image. The slide copies the
    * short description and that prompt's hotspot only. Sounding characters
@@ -5097,13 +5140,16 @@
       if (!item) return;
       var hs = item.hotspot && typeof item.hotspot === 'object' ? item.hotspot : null;
       var rect = copyHotspot(hs);
+      var polygon = combinedImagePromptPolygon(item);
       var onward = item.on_correct != null ? String(item.on_correct) : '';
-      prompts.push({
+      var promptSlide = {
         id: item.id != null ? String(item.id) : '',
         prompt: item.prompt != null ? String(item.prompt) : '',
         hotspot: rect,
         on_correct: onward || (prompts.length + 1 >= list.length ? 'next_question' : 'next_prompt'),
-      });
+      };
+      if (polygon) promptSlide.polygon = polygon;
+      prompts.push(promptSlide);
     });
     var grading = quiz && quiz.grading && typeof quiz.grading === 'object' ? quiz.grading : {};
     var fail = grading.on_fail_message != null && String(grading.on_fail_message) !== ''
@@ -8200,7 +8246,7 @@
           x: ((evt.clientX - rect.left) / rect.width) * 100,
           y: ((evt.clientY - rect.top) / rect.height) * 100,
         };
-        if (gradeCombinedImageTap(point, target.hotspot)) {
+        if (gradeCombinedImagePromptTap(point, target, prompts)) {
           showCorrect(target);
           return;
         }
@@ -10406,6 +10452,7 @@
     COMBINED_IMAGE_NEXT_LABEL: COMBINED_IMAGE_NEXT_LABEL,
     COMBINED_IMAGE_REVEAL_MS: COMBINED_IMAGE_REVEAL_MS,
     gradeCombinedImageTap: gradeCombinedImageTap,
+    gradeCombinedImagePromptTap: gradeCombinedImagePromptTap,
     pointInHotspot: pointInHotspot,
     copyHotspot: copyHotspot,
     copySoundingHotspots: copySoundingHotspots,

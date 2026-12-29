@@ -66,25 +66,30 @@ const admitted = Schedule.admittedPracticeChunkIds(
 assert.deepStrictEqual(admitted, [1]);
 
 const q3 = JSON.parse(read('data/quizzes/meaning-object-iika-v1.json'));
+assert.strictEqual(q3.slides[1].image, 'images/bbq/iika-combined-scene-trial.png');
 assert.strictEqual(q3.slides[1].hotspot.shape, 'polygon');
 assert.ok(q3.slides[1].hotspot.points.length >= 3);
-assert.ok(QuizRunner.pointInHotspot({ x: 50, y: 30 }, q3.slides[1].hotspot));
+assert.ok(QuizRunner.pointInHotspot({ x: 28, y: 30 }, q3.slides[1].hotspot));
 assert.ok(!QuizRunner.pointInHotspot({ x: 90, y: 10 }, q3.slides[1].hotspot));
-assert.strictEqual(q3.slides[0].text, '企喺深啡圓木座上嘅米白色石膏半身雕像，右手掌心向前杯形兜喺耳背，左手喺面側舉高豎起一隻食指。');
+assert.strictEqual(q3.slides[0].text, '石膏半身雕像，右手兜喺耳背，左手面側豎起食指。');
 assert.ok(q3.slides[0].text.indexOf('代表「') === -1);
-assert.strictEqual(q3.slides[1].hotspot.points.length, 47);
+assert.strictEqual(q3.slides[1].hotspot.points.length, 95);
 
 const gokuTap = JSON.parse(read('data/quizzes/meaning-object-roji-1-v1.json'));
 assert.ok(QuizRunner.pointInHotspot({ x: 30, y: 10 }, gokuTap.slides[1].hotspot));
 assert.ok(!QuizRunner.pointInHotspot({ x: 1, y: 1 }, gokuTap.slides[1].hotspot));
 
 const q57 = JSON.parse(read('data/quizzes/q57-iika-combined-image-to-sounding-object-v1.json'));
-assert.strictEqual(q57.hotspot.shape, 'polygon');
-assert.ok(QuizRunner.pointInHotspot({ x: 50, y: 80 }, q57.hotspot));
-assert.ok(!QuizRunner.pointInHotspot({ x: 5, y: 5 }, q57.hotspot));
-assert.strictEqual(q57.hotspot.points.length, 36);
+assert.strictEqual(q57.image, 'images/bbq/iika-combined-scene-trial.png');
+assert.strictEqual(q57.hotspot.type, 'multi_polygon');
+assert.strictEqual(q57.hotspot.polygons.length, 3);
+const q57Boxes = QuizRunner.copySoundingHotspots(q57, null);
+assert.strictEqual(q57Boxes.length, 3);
+assert.ok(QuizRunner.frontSoundingBoxAt({ x: 40, y: 75 }, q57Boxes));
+assert.ok(!QuizRunner.frontSoundingBoxAt({ x: 5, y: 5 }, q57Boxes));
 
 const q50 = JSON.parse(read('data/quizzes/q50-iika-combined-image-to-meaning-object-v1.json'));
+assert.strictEqual(q50.slides[0].image, 'images/bbq/iika-combined-scene-trial.png');
 assert.strictEqual(q50.slides[0].hotspot.shape, 'polygon');
 
 const q44 = JSON.parse(read('data/quizzes/q44-hear-tap-janaizo-v1.json'));
@@ -95,14 +100,24 @@ assert.strictEqual(q44.items[0].valid_file_start, 0.845);
 assert.strictEqual(q44.items[0].valid_file_end, 1.775);
 
 const q3minna = JSON.parse(read('data/quizzes/meaning-object-minna-v1.json'));
-assert.strictEqual(q3minna.slides[0].text, '企喺深胡桃木圓底座上嘅六個彩繪木雕小人，著住唔同顏色衫，肩並肩手拖手圍成一個完整圓圈。');
+assert.strictEqual(q3minna.slides[0].text, '深木圓座上六個彩色木雕小人，手拖手圍成一個圓圈。');
 assert.ok(q3minna.slides[0].text.indexOf('代表「') === -1);
-assert.strictEqual(q3minna.slides[1].hotspot.points.length, 47);
+assert.strictEqual(q3minna.slides[1].image, 'images/bbq/minna-combined-scene-trial.png');
+assert.strictEqual(q3minna.slides[1].hotspot.points.length, 88);
 
 const q3kyouwa = JSON.parse(read('data/quizzes/meaning-object-kyouwa-v1.json'));
-assert.strictEqual(q3kyouwa.slides[0].text, '白色無字方格雙環座枱月曆，前面方格劃滿灰交叉，緊接一格畫住粗鮮紅大圓圈並插住紅頭圓珠大頭針。');
+assert.strictEqual(q3kyouwa.slides[0].text, '無字方格座枱月曆，前格劃灰交叉，緊接一格紅圈插紅頭針。');
 assert.ok(q3kyouwa.slides[0].text.indexOf('代表「') === -1);
-assert.strictEqual(q3kyouwa.slides[1].hotspot.points.length, 21);
+assert.strictEqual(q3kyouwa.slides[1].image, 'images/bbq/kyouwa-combined-scene-trial.png');
+assert.strictEqual(q3kyouwa.slides[1].hotspot.points.length, 34);
+
+const q3bbq = JSON.parse(read('data/quizzes/meaning-object-bbq-v1.json'));
+assert.strictEqual(q3bbq.slides[0].text, '黑圓摺腳炭爐，紅炭銀網上烤住金黃雞翼同彩椒肉串。');
+assert.strictEqual(q3bbq.slides[1].image, 'images/bbq/bbq-combined-scene-trial.png');
+
+const q3janaizo = JSON.parse(read('data/quizzes/meaning-object-janaizo-v1.json'));
+assert.strictEqual(q3janaizo.slides[0].text, '啞黑底托鮮紅圓環斜槓無字禁止牌，頂部裝亮紅圓頂警示燈。');
+assert.strictEqual(q3janaizo.slides[1].image, 'images/bbq/janaizo-combined-scene-story.png');
 
 const q6minna = JSON.parse(read('data/quizzes/sounding-minna-v1.json'));
 assert.strictEqual(q6minna.slides[1].correct, '棉奶');
@@ -142,9 +157,10 @@ assert.strictEqual(q6janaizo.slides[1].correct, '榨泥座');
 assert.deepStrictEqual(q6janaizo.slides[2].pieces, ['榨', '泥', '座']);
 
 const q49janaizo = JSON.parse(read('data/quizzes/q49-janaizo-sounding-mnemonic-to-combined-image-v1.json'));
-assert.strictEqual(q49janaizo.prompts[2].hotspot.left, 23.1);
-assert.strictEqual(q49janaizo.prompts[2].hotspot.width, 19.8);
-assert.ok(Math.abs((q49janaizo.prompts[2].hotspot.left + q49janaizo.prompts[2].hotspot.width) - 42.9) < 1e-9);
+assert.strictEqual(q49janaizo.image, 'images/bbq/janaizo-combined-scene-story.png');
+assert.strictEqual(q49janaizo.prompts[2].hotspot.left, 70.6);
+assert.strictEqual(q49janaizo.prompts[2].hotspot.width, 23.8);
+assert.ok(Math.abs((q49janaizo.prompts[2].hotspot.left + q49janaizo.prompts[2].hotspot.width) - 94.4) < 1e-9);
 
 const q39tadano = JSON.parse(read('data/quizzes/q39-cloze-speak-chunk-tadano-v1.json'));
 assert.strictEqual(q39tadano.cloze_sentence, '呢部唔係___相機，落大雨嗰陣都可以照樣影相。');
@@ -260,13 +276,20 @@ assert.ok(read('js/app.js').indexOf('iika-minna-kyouwa-tadano-bbq-janaizo') !== 
 assert.ok(read('js/group.js').indexOf('data/manifest-iika.json') !== -1);
 assert.ok(read('index.html').indexOf('いいか みんな今日はただのバーベキューじゃないぞ開始只得いいか') !== -1);
 assert.ok(fs.existsSync(path.join(root, 'images/bbq/iika-combined.png')));
+assert.ok(fs.existsSync(path.join(root, 'images/bbq/iika-combined-scene-trial.png')));
 assert.ok(fs.existsSync(path.join(root, 'audio/bbq/q44/janaizo/clip03_suichu.mp3')));
 assert.ok(fs.existsSync(path.join(root, 'audio/bbq/tadano/chunk-tadano.mp3')));
 assert.ok(fs.existsSync(path.join(root, 'images/bbq/tadano-combined.png')));
+assert.ok(fs.existsSync(path.join(root, 'images/bbq/tadano-combined-scene-trial-2.png')));
 assert.ok(fs.existsSync(path.join(root, 'images/bbq/bbq-combined.png')));
+assert.ok(fs.existsSync(path.join(root, 'images/bbq/bbq-combined-scene-trial.png')));
 assert.ok(fs.existsSync(path.join(root, 'images/bbq/janaizo-combined.png')));
+assert.ok(fs.existsSync(path.join(root, 'images/bbq/janaizo-combined-scene-story.png')));
 assert.ok(fs.existsSync(path.join(root, 'images/bbq/minna-combined.png')));
+assert.ok(fs.existsSync(path.join(root, 'images/bbq/minna-combined-scene-trial.png')));
 assert.ok(fs.existsSync(path.join(root, 'images/bbq/kyouwa-combined.png')));
+assert.ok(fs.existsSync(path.join(root, 'images/bbq/kyouwa-combined-scene-trial.png')));
+assert.ok(groupJs.indexOf("BBQ_FIVE_SCENE_CACHE = '20261229q49ov'") !== -1);
 assert.ok(fs.existsSync(path.join(root, 'audio/bbq/q44/minna/clip01_rony.mp3')));
 assert.ok(fs.existsSync(path.join(root, 'audio/bbq/q33/kyouwa/cut01_karaage.mp3')));
 
