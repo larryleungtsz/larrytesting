@@ -34,16 +34,16 @@ const Q3_IDS = [
   'meaning-object-roji-10-v1',
 ];
 const SHA256 = {
-  1: '4a93dd71465484586e12886219d91448a53967fdcbf661796107ba604449b648',
-  2: '0e388fad49212a9226e327cfc71ae8dacebad5daa5887f3a8cb07261932711ed',
-  3: '6229447b07bb921adbcfb743fed6350a2f6774f1134dfc5b2499e06c70535dc2',
-  4: '601a37db6065550d12efee61bc4eb75cb9356f187fe5c493d49fd508048895f8',
-  5: '36a3a4364cf2758838753c87cfb51a4f7455678b4abbf5c986dd9dd16f7a539c',
+  1: 'd30b8116dbd8b9277cbf3461fa6eca2141c80af2eca5ff9b012c9975179b55c3',
+  2: '6988ba64266b409b255185eac73908765ca2c9969673090c23070ef8604ded8e',
+  3: '18c1e450acced2fa50271369477d7cc1b00570003403defbaca919b7297ca268',
+  4: '2cae0676b13e5ae8cbbe214c1c7482e59f1ce8b89881026438a13f199bd4da4a',
+  5: 'b42a59eb0c4a3790f1370715f4f077a06279e2870e52244f5a8992aa7e3e3250',
   6: '04f2d460368c30d39a61b6470254737db4e3ea2fbe5b665d5c29ca3e2f770c9e',
-  7: '2dc32dca813e4d4d323aebe590418e0d6e1e21714f777e43ffec2a2a04e41747',
-  8: '5f34c1dc5ea91c9dccec26fe4dc7c4ae5e91e1fa786273ca21d44dfcaba4a238',
-  9: 'ce8167bf66abe8371dd6954f37969294780c9fb649e417b55b4a7891b79e526e',
-  10: '2265f1fc4e55756ce34552442d095674854a078d90a0f1d398087d06fe3268e8',
+  7: '2006493b1f714671a6ac801aee822cacc1e48df70169bc1d7e4436d23f509cbe',
+  8: 'ab36c50def3fcb56bcdb103e2894d1bb033dbf6d24fa7f18c133e406b0a063f5',
+  9: 'f6653d3470a2913e1c040f99acd94e59318b77fc1c797fa774dd6600b520c8b3',
+  10: 'f3b53fb55b412871f7101412330db531520d54db2e29ce85a2dab398911bfd08',
 };
 const OFF_PREFIXES = ['q39-', 'q40-', 'q41-', 'q42-', 'q43-', 'q44-', 'q45-', 'q46-', 'loci-roji-', 'gloss-palace-roji-'];
 
@@ -169,6 +169,9 @@ test('ten official Q3 quizzes stay on disk and off the manifest', function () {
     assert.ok(due.every(function (meta) { return meta.quiz_id !== id; }), id);
   });
   assert.ok(read('group.html').indexOf('js/quiz-runner.js?v=20261229q49ov') !== -1);
+  assert.ok(read('group.html').indexOf('js/group.js?v=20261229q3short') !== -1);
+  assert.ok(read('js/group.js').indexOf("Q3_SHORT_CACHE = '20261229q3short'") !== -1);
+  assert.ok(read('js/group.js').indexOf('if (q3ShortQuiz(file)) return \'?v=\' + Q3_SHORT_CACHE;') !== -1);
   assert.ok(read('js/group.js').indexOf('data/manifest.json?v=20261223v2') !== -1);
   const how = read('README.md').split('\n').filter(function (line) {
     return line.indexOf('Q3 `meaning_object_select_and_tap`') !== -1 && line.indexOf('暫時下架') !== -1;

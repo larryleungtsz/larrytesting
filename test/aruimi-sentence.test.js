@@ -58,7 +58,7 @@ const admitted = Schedule.admittedPracticeChunkIds(
 assert.deepStrictEqual(admitted, [1]);
 
 const q3 = JSON.parse(read('data/quizzes/meaning-object-aruimi-v1.json'));
-assert.strictEqual(q3.slides[0].text, '深炭灰長方木座上直立插住兩塊部分交疊嘅半透明圓玻璃片，左藍右暖琥珀黃，中間重疊出透光翠綠杏仁形交疊區。');
+assert.strictEqual(q3.slides[0].text, '深灰木座上兩塊部分交疊嘅藍黃玻璃圓片，中間疊出翠綠區。');
 assert.ok(q3.slides[0].text.indexOf('代表「') === -1);
 assert.strictEqual(q3.slides[1].hotspot.shape, 'polygon');
 assert.ok(q3.slides[1].hotspot.points.length >= 3);
